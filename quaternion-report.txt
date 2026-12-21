@@ -1,0 +1,22 @@
+Lean (version 4.35.0, arm64-apple-darwin24.6.0, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)
+56a005855ea17e0b0958f73ec801ae140b0a1679
+Replaying 16598 declarations from an empty kernel at trust level 0
+Axioms [Classical.choice, Quot.sound, propext]
+PASS QV.Quaternion.norm_product
+PASS QV.Quaternion.norm_factor
+PASS QV.Quaternion.nonsquare_of_involution
+PASS QV.Quaternion.first_lift
+PASS QV.Quaternion.second_lift
+PASS QV.Quaternion.first_square
+PASS QV.Quaternion.second_square
+PASS QV.Quaternion.anticommute
+PASS QV.Quaternion.integer_trace
+PASS QV.Quaternion.no_torsion
+PASS QV.Quaternion.no_square_torsion
+PASS QV.Quaternion.square_expression
+PASS QV.Quaternion.maximal_expression
+PASS QV.Quaternion.nonmaximal_row
+PASS QV.Quaternion.zero_row
+PASS QV.Quaternion.counts
+PASS QV.Quaternion.table_input
+PASS QV.Quaternion.table_persistence

@@ -1,8 +1,10 @@
-# Langlands status, 21 December 2026, 15:28 Dubai
+# Langlands status, 21 December 2026, 15:52 Dubai
 
 These notes distinguish research proposals from formally replayed results. See [the research scope](PROGRAM.md) and the [arithmetic literature updates](GLOBAL.md).
 
 ## New candidates for review
+
+[Quaternion systems with four central zeros](claims/20261221-quaternion.md) classifies the 120 systems with geometric quaternion image on the specified genus-two curves. The proposed counts with central zero are 7, 20, 26 and 28 and persist after all further constant extensions. [A family in every genus](claims/20261221-triples.md) constructs systems with distinct projectivizations using a degree-four base change. The later automorphic applications of both drafts use the proposed occurrence criterion.
 
 [Cuspidal lifts with a single Arthur block](claims/20261221-occurs.md) gives a proposed central-value criterion in split odd orthogonal groups and all spherical cuspidal multiplicities for split SO₅ over function fields, assuming the full unramified comparison. The [nine-page draft](claims/occurs.pdf) uses an extension of spherical Hecke modules and a Whittaker test. The [16 Lean results](occurs-report.txt) cover splitting over a normal domain, the effect of a leading functional, a trace-power test and weight constraints.
 

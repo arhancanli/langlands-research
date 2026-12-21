@@ -1,0 +1,222 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=29mm,top=27mm,bottom=27mm,headheight=14pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs,xcolor,fancyhdr,microtype,enumitem}
+\definecolor{ink}{HTML}{172940}
+\definecolor{teal}{HTML}{086A68}
+\usepackage[colorlinks=true,linkcolor=teal,urlcolor=teal,citecolor=teal,pdftitle={A family of spherical lifts in every genus},pdfauthor={Research draft}]{hyperref}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\footnotesize\color{teal}\textsc{Langlands research}\enspace / \enspace Global function fields}
+\fancyhead[R]{\footnotesize\color{ink}Review draft \enspace 21 December 2026}
+\fancyfoot[L]{\footnotesize\color{ink}A family of spherical lifts in every genus}
+\fancyfoot[R]{\footnotesize\color{ink}\thepage}
+\renewcommand{\headrulewidth}{0.35pt}
+\setlength{\parskip}{3pt}
+\setlength{\parindent}{1em}
+\setlist{itemsep=3pt,topsep=4pt,leftmargin=1.6em}
+\setlength{\emergencystretch}{1.8em}
+\allowdisplaybreaks[2]
+\newtheorem{thm}{Theorem}
+\newtheorem{lem}[thm]{Lemma}
+\newtheorem{cor}[thm]{Corollary}
+\newtheorem{prop}[thm]{Proposition}
+\newcommand{\A}{\mathbb A}
+\newcommand{\C}{\mathbb C}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\OO}{\mathcal O}
+\newcommand{\GL}{\mathrm{GL}}
+\newcommand{\authnote}[1]{{\small\noindent\color{teal}#1\par}}
+\newcommand{\F}{\mathbb F}
+\newcommand{\SL}{\mathrm{SL}}
+
+\newcommand{\SO}{\mathrm{SO}}
+\newcommand{\Sp}{\mathrm{Sp}}
+\newcommand{\Pic}{\mathrm{Pic}}
+\newcommand{\Gal}{\operatorname{Gal}}
+\newcommand{\Hom}{\operatorname{Hom}}
+\newcommand{\PP}{\mathbf P}
+\newcommand{\ord}{\operatorname{ord}}
+\newcommand{\et}{\mathrm{\acute et}}
+\begin{document}
+\begin{center}
+{\Large\bfseries\color{ink}A family of spherical lifts in every genus\par}
+\medskip
+{\small\color{teal}Quaternion covers, central zeros and the odd orthogonal spectrum}
+\end{center}
+\authnote{Research draft, 21 December 2026. The construction of local systems is independent of the proposed criterion for automorphic occurrence.}
+
+\begin{abstract}
+For every $g\ge2$ and prime $p\equiv5,7\bmod8$ we construct, over a finite extension of $\F_p$, a curve $X$ of genus $g$ with at least $\binom{\lfloor(2g+6)/3\rfloor}{3}$ geometrically irreducible quaternionic rank-two local systems of determinant one with distinct projectivizations and central order at least two. The same bound holds after any further finite extension. A single degree-four map handles all triples of branch points. The proposed spherical occurrence criterion of the companion paper would give at least $2\cdot4^g$ times this many non-tempered spherical cusp forms for split $\SO_5$ after a constant extension.
+\end{abstract}
+
+\section{The construction and its size}
+
+A local system here means a continuous $\overline{\Q}_\ell$-representation of $\pi_1(X)$ for $\ell\ne p$. We count arithmetic isomorphism classes. Write $L(X,U,s)$ with local inverse factors $\det(1-q_x^{-s}\operatorname{Frob}_x\mid U)$ using geometric Frobenius. A projectivization means the composite with $\SL_2\to\mathrm{PGL}_2$.
+
+\begin{thm}\label{thm:systems}
+Let $g\ge2$, $p\equiv5,7\bmod8$ prime, $b=\lfloor(2g+6)/3\rfloor$ and $z=\binom b3$. There exist a power $q$ of $p$, a smooth projective geometrically connected curve $X/\F_q$ of genus $g$, and $z$ unramified rank-two local systems $U_T$ on $X$ with the following properties.
+\begin{enumerate}
+\item The arithmetic and geometric images are the quaternion group $Q_8\subset\SL_2$. The projective systems are pairwise distinct even geometrically.
+\item For each $T$, $\ord_{s=1/2} L(X,U_T,s)\ge2$. This holds over all further finite constant extensions with the corresponding $L$-function.
+\item All $2$-torsion of the Jacobian of $X$ is rational over $\F_q$.
+\end{enumerate}
+\end{thm}
+
+For $g=2$ the construction gives one system. The first cohomology of such a geometrically irreducible system has dimension four, by the Euler characteristic formula. The assertion concerns a subspace of dimension at least two.
+
+\section{A fixed cover with scalar Frobenius}
+Let $C$ be the smooth completion of
+\[
+ y^2=x^5-x.
+\]
+The five finite roots and infinity give six simple branch points of the hyperelliptic projection, so $C$ has genus two. Choose $i^2=-1$ over $\F_{p^2}$. The maps
+\[
+ a(x,y)=(-x,iy),\qquad d(x,y)=(1/x,iy/x^3)
+\]
+preserve the equation. Their squares are the hyperelliptic involution $z_0$, and $ad=z_0da$. They generate a group of order eight since modulo $z_0$ they act by the four distinct transformations $x,-x,1/x,-1/x$. This identifies the action with $Q_8$.
+
+The quotient by the full group is
+\[
+ C\longrightarrow\PP^1_t,\qquad t=x^2+x^{-2}.
+\]
+The degree-four map from the $x$-line has index two exactly above $2,-2,\infty$, at the pairs $\{1,-1\}$, $\{i,-i\}$ and $\{0,\infty\}$ respectively. All six points are branch points of the first double cover. The composite has index four over the three values and is unramified elsewhere. The quotient by the center gives the projective degree-four Galois cover with group $Q_8/\langle z_0\rangle\simeq (\Z/2)^2$ over the $t$-line, branched at exactly those three values.
+
+
+Write $H^1$ for geometric étale cohomology with coefficients in $k=\overline{\Q}_\ell$. The center acts on $H^1(C)$ by $-1$ since its quotient has genus zero. The four one-dimensional representations of $Q_8$ kill the center. Its remaining irreducible representation $S$ is faithful, two dimensional and symplectic. One can take
+\[
+ a\mapsto\begin{pmatrix}i&0\\0&-i\end{pmatrix},
+ \qquad d\mapsto\begin{pmatrix}0&1\\-1&0\end{pmatrix}
+\]
+with $i$ now a square root of $-1$ in $k$. Thus $H^1(C)\simeq S\otimes M$ for a two-dimensional multiplicity space $M$.
+
+\begin{lem}\label{lem:scalar}
+All eigenvalues of geometric Frobenius over $\F_{p^4}$ on $H^1(C)$ are $p^2$.
+\end{lem}
+\begin{proof}
+Suppose first that $p\equiv7\bmod8$. Over $\F_{p^2}$ the projective Hermitian curve $u^{p+1}+v^{p+1}=1$ dominates $w^8+z^8=1$ by taking powers $(p+1)/8$. The latter dominates $C$ by $x=w^2,\ y=i w z^4$. The Hermitian curve has genus $p(p-1)/2$. It has $p^3+1$ points over $\F_{p^2}$ by the norm map. Indeed the affine count is $2(p+1)+(p-2)(p+1)^2$ and there are $p+1$ points at infinity. This attains the upper Weil bound. The trace formula and absolute values force every eigenvalue to be $-p$. Pullback on $H^1$ is injective, by trace, and squaring gives the claim.
+
+If $p\equiv5\bmod8$, both generators act over $\F_p$. Frobenius therefore acts as $1\otimes A$ on $S\otimes M$. Poincaré duality is an alternating pairing, the product of the invariant alternating pairing on $S$ and a nondegenerate symmetric pairing on $M$. The multiplier of $A$ is $p$, hence $(\det A)^2=p^2$. On the other hand $i\in\F_p$ is a nonsquare and $(ix)^5-ix=i(x^5-x)$. The sum of the quadratic character of $x^5-x$ is zero. Hence $\#C(\F_p)=p+1$, so $2\operatorname{tr} A=0$. By Cayley--Hamilton, $A^2=-(\det A)I$, giving $A^4=p^2 I$.
+\end{proof}
+
+\section{One base change for every triple}
+Choose $b$ distinct marked points on a projective line over $\overline{\F}_p$ and another $r=2g+6-3b\in\{0,1,2\}$ points outside them. We construct a separable degree-four map
+\[
+ f:X\longrightarrow\PP^1
+\]
+with geometric monodromy $S_4$, totally ramified at each marked value, simply branched at each additional value and unramified elsewhere.
+
+Use the prime-to-$p$ presentation of the geometric fundamental group of a punctured projective line with inertia generators whose product is one \cite[Exposé XIII, Corollaire 2.12]{SGA}. Here $p\ge5$, so $24$ is prime to $p$. The following are branch tuples, with products acting from right to left. Set $a_0=(1234)$ and $b_0=(1243)$. They generate $S_4$, since $a_0 b_0 a_0=(34)$ and conjugation by $a_0$ supplies adjacent transpositions.
+\begin{itemize}
+\item For $b$ even, $b\ge4$, start with $a_0,a_0^{-1},b_0,b_0^{-1}$. Append inverse pairs of four-cycles up to length $b$. If $r=2$, append a repeated transposition.
+\item For $b$ odd, $b\ge3$ and $r=1$, start with $a_0,b_0,a_0$. Append inverse pairs of four-cycles up to length $b$, then append $(34)$.
+\end{itemize}
+Both prescriptions have product one and the required cycle types. Take the degree-four permutation representation of the resulting connected Galois cover, and pass to smooth completion. Riemann--Hurwitz gives $2g(X)-2=-8+3b+r=2g-2$. The point stabilizer $S_3$ is maximal in $S_4$, so the degree-four function field extension has no proper intermediate fields. It is not Galois.
+
+For each three-element subset $T$ of the $b$ marked values, take the above $Q_8$-cover with its branch values carried to $T$ by a fractional linear transformation. Write $C_T$ for this cover. Normalize the fiber product $Y_T=X\times_{\PP^1} C_T$ (in this notation $Y_T$ denotes the normalization). The map $Y_T\to X$ is finite étale by tame base change, since every index four is absorbed. Locally over the algebraic closure both maps at the marked point are fourth powers of a uniformizer, so the normalized pullback is split there.
+
+Every Galois extension of the rational function field of $2$-power degree is linearly disjoint from the field of $X$ over the algebraic closure of the constants. In fact a nontrivial intersection would contain the entire field of $X$ by maximality, whereas the normal closure of that field has group $S_4$. This proves geometric connectedness and preserves the full $Q_8$-group. It also proves distinctness. For two different triples take the compositum of the two projective covers. This is still a Galois extension of $2$-power degree and the two subfields are different since they have different branch loci. After pullback to $X$ the two subfields stay different. Thus the projective representations have distinct geometric kernels.
+
+
+\begin{proof}[Proof of Theorem~\ref{thm:systems}]
+All the finite data, including all covering actions, descend simultaneously to a finite field $\F_q$ containing $\F_{p^4}$. Enlarge it to rationalize the Jacobian $2$-torsion. For each $T$, take the rank-two system $U_T$ associated to $Y_T\to X$ by $S$. Its geometric image already equals $Q_8$, and the arithmetic image lies in this same group by the chosen descent.
+
+The other projection $Y_T\to C_T$ has degree four. Pullback is a split injection on $H^1$ by the trace map and is equivariant for Frobenius and $Q_8$. Since $Y_T\to X$ is étale, finite-group descent gives
+\[
+ H^1(X_{\overline{\F}_q},U_T)
+ \ \simeq\ \Hom_{Q_8}\big(S,H^1(Y_T)\big)
+ \ \supset\ \Hom_{Q_8}\big(S,H^1(C_T)\big).
+\]
+Here one can equally use $S^\vee\simeq S$, and the right side has dimension two. Its Frobenius eigenvalues are both $\sqrt q$ by Lemma~\ref{lem:scalar}. The geometric $H^0$ and $H^2$ of $U_T$ vanish by irreducibility and duality. The trace formula therefore gives at least a double central zero. Raising $\sqrt q$ to any positive integral power gives the positive square root for the new field, proving persistence.
+\end{proof}
+
+\section{A degree-four map in genus two over a specified field}\label{sec:explicit}
+The existence proof left the finite extension unspecified. For a concrete example over $\F_{13}$ take the normalization of the plane quartic
+\begin{equation}\label{eq:model}
+ v^4+t(t-1)(144v+180t+108)=0 .
+\end{equation}
+Use the indicated integers reduced modulo $13$. The projection to $t$ is geometrically irreducible by Eisenstein at $t=0$ applied to the polynomial in $v$. There is total ramification at $0,1,\infty$, at the last point using $v/t$ as uniformizer. The discriminant in $v$, up to a nonzero constant, is
+\[
+ t^3(t-1)^3(t-3)^2(125t+3).
+\]
+At $t=3$ the repeated root is $v=-6$. Substituting $v=-6+u(t-3)$ and dividing by $(t-3)^2$ gives
+\[
+ u^4(t-3)^2+(-24u^3+144u+180)(t-3)+216u^2+720u+684=0.
+\]
+The tangent equation is $6u^2+20u+19=0$, with two distinct roots over $\F_{13}$. Both branches are unramified. The other zero of the discriminant is simple and gives a transposition. This proves genus two by Riemann--Hurwitz. The geometric group is $S_4$. In fact a proper transitive subgroup containing a four-cycle and a transposition is contained in a dihedral group of order eight. All its four-cycles then belong to one cyclic group of order four, and the product of three cannot be a transposition. This contradicts the inertia relation. The quotient by the hyperelliptic involution is the $u$-line, with branch polynomial
+\[
+ (-24u^3+144u+180)^2-4u^4(216u^2+720u+684).
+\]
+Its six roots are $3,4,6,9,10\pm2\sqrt 2$ in $\F_{169}$. Hence all Jacobian $2$-torsion is rational over that field.
+
+For the quaternion map choose $t=(x+x^{-1})^2/4$ on $C$. It is defined over $\F_{13}$ with the full action. Write $Z=Y/\langle z_0\rangle$ for the intermediate cover after pullback and normalization. Direct point counts are as follows.
+\begin{center}
+\begin{tabular}{@{}rrrrr@{}}
+\toprule
+Field size & $\#X$ & $\#Z$ & $\#Y$ & $\operatorname{Tr}(H^1(X,U))$\\
+\midrule
+13 &14&8&8&0\\
+169&150&184&80&52\\
+\bottomrule
+\end{tabular}
+\end{center}
+We give the counting rule to make the computation reproducible. For $t$ off the three branch values, multiply the number of points of $X$ at $t$ by the number of nonzero $x$ with $(x+x^{-1})^2=4t$ for $Z$. For $Y$ weight each such $x$ by the number of $y$ with $y^2=x^5-x$. At $t=3$ replace the repeated root by the two branches. At $0,1,\infty$ respectively use
+\[
+ R=16/108,\quad -16/288,\quad -1/720.
+\]
+At each such value add twice the number of solutions of $w^2=R$ to $\#Z$ and twice the number of solutions of $w^4=R$ to $\#Y$. Indeed the leading coefficients of the base parameter $t,t-1,1/t$ on $X$ in the fourth powers of the uniformizers are $1/108,-1/288,-1/180$. For $C$ the corresponding coefficients at the two ramification points are $1/16,1/16,4$ up to fourth powers. Their ratios are $R$. The quotient by the central sign replaces the fourth-root equation on branches by the square-root equation. These counts and the separate slope enumeration are implemented in \href{https://github.com/arhancanli/langlands-research/blob/main/check_triples.py}{the accompanying exact check}.
+
+The difference $\#Z-\#Y$ is twice the trace in the last column by the decomposition of the regular representation, since $H^1(Y)/H^1(Z)\simeq S\otimes H^1(X,U)$. Over $\F_{169}$, $52=4\cdot13$ attains the trace bound. Thus all four eigenvalues are $13$, and in the Euler variable $T$ one obtains the exact polynomial $(1-13T)^4$. This verifies maximal order, independently of the existence of any twist.
+
+\section{Consequences for the spherical spectrum}
+Let $h_2(X)$ count the unramified quadratic characters including the trivial one. For these curves it is $2\cdot4^g$. Indeed the group of geometric quadratic characters is the rationalized Jacobian $2$-torsion under the Kummer sequence. Each such character has two arithmetic lifts since the finite-field Galois group has cohomological dimension one and exactly two characters into $\mu_2$.
+
+Let $B_n(X)$ denote the non-tempered dimension of the everywhere spherical cusp space of split $\SO_{2n+1}$. The following consequence uses the proposed multiplicity result \cite{single}, including its full comparison and characteristic hypotheses. It is the only point where occurrence is needed.
+\begin{cor}\label{cor:grow}
+On the curves of Theorem~\ref{thm:systems}, under the hypotheses of \cite[Theorem 1]{single},
+\[
+ B_2(X)\ \ge\ 2\cdot4^g\binom{\lfloor(2g+6)/3\rfloor}{3}.
+\]
+More generally let $N$ count all unramified irreducible rank-two determinant-one systems. For $n\ge2$ in the scope of the comparison for $\SO_{2n+1}$ and $\SO_{2n-1}$,
+\[
+ B_n(X)\ \ge\ 2\cdot4^g
+ \left(\binom N{n-1}-\binom{N-z}{n-1}\right),
+\]
+where $\binom ab=0$ when $b>a$. The same inequalities hold over each further constant extension, using its own $N$.
+\end{cor}
+\begin{proof}
+Fix $\chi$ with $\chi^2=1$. Among the $N$ systems, the $z$ distinguished ones are $U_T\otimes\chi$. Choose an unordered subset of $n-1$ distinct systems containing at least one distinguished element. Their sum $V$ is an elliptic symplectic parameter of dimension $2n-2$. Its twist by $\chi$ has central zero by multiplicativity and the absence of poles at $1/2$. Now use \cite[Theorem 1]{single} with $W=\chi$. The specialized parameter determines $\chi$ by its two extreme Frobenius weights and determines the subset by unique decomposition at weight zero. Distinct choices thus give distinct lines.
+\end{proof}
+
+\begin{center}
+\begin{tabular}{@{}rrrrr@{}}
+\toprule
+$g$ & $b$ & $z$ & $h_2(X)$ & Lower bound for $B_2(X)$\\
+\midrule
+2 & 3 & 1 & 32 & 32\\
+3 & 4 & 4 & 128 & 512\\
+4 & 4 & 4 & 512 & 2048\\
+5 & 5 & 10 & 2048 & 20480\\
+6 & 6 & 20 & 8192 & 163840\\
+\bottomrule
+\end{tabular}
+\end{center}
+For example in genus two, the construction gives a geometrically quaternionic system and the scalar argument fixes two eigenvalues in its four-dimensional first cohomology. The factor $32$ comes from varying the character in the Arthur block and twisting the middle part at the same time. It does not require $32$ different projective quaternion covers.
+
+For fixed $g,n$ and growing constant extensions, the rank-two dimension estimate in \cite{rank} would further give
+\[
+ B_n(X)\ \ge\
+ \left(\frac{2^{n-1}4^g z}{(n-2)!}+o(1)\right)
+ q^{3(g-1)(n-2)} .
+\]
+Indeed $N\sim2q^{3(g-1)}$ there, and the leading term in the binomial difference for fixed $z$ is $zN^{n-2}/(n-2)!$. No claim is made that these lower bounds have the optimal exponent. The construction allows an extension of the base field depending on the curve and the covers. It does not supply the same count in every prescribed constant field.
+
+\begin{thebibliography}{9}
+\bibitem{SGA} A. Grothendieck et al., \href{https://arxiv.org/abs/math/0206203}{Revêtements étales et groupe fondamental (SGA 1)}, Exposé XIII.
+\bibitem{single} Companion research draft, \href{https://github.com/arhancanli/langlands-research/blob/main/claims/occurs.pdf}{Cuspidal lifts with a single Arthur block}, Theorems 1 and 2.
+\bibitem{rank} Companion research draft, \href{https://github.com/arhancanli/langlands-research/blob/main/claims/supply.pdf}{Dense rank-two systems on varying curves}, Theorem 2.
+\bibitem{GLR} D. Gaitsgory, V. Lafforgue and S. Raskin, \href{https://arxiv.org/abs/2612.29494}{The unramified Arthur--Ramanujan conjecture}, 2026, Appendix D, on the existence of non-tempered spherical cusp forms.
+\end{thebibliography}
+\end{document}

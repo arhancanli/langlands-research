@@ -252,6 +252,26 @@ S 3 group order 6 orbit 3 tests 6 terms 135 exact divisions 45 wrong sign detect
 S 4 group order 24 orbit 4 tests 6 terms 240 exact divisions 60 wrong sign detected 1
 S 5 group order 120 orbit 5 tests 6 terms 375 exact divisions 75 wrong sign detected 1
 Rejected all 80 finite truncations of the Weyl relation
+## check_quaternion.py
+p=7, roots=(1, 2, 3, 4, 5, 6), #X(q)=46, maximal 7, [(0, 32), (4, 9), (12, 6), (20, 6), (28, 7)]
+  #X(q^2)=2590
+  (|trace|,trace of square,second coefficient): [((0, -92, 46), 14), ((0, 164, -82), 18), ((4, -188, 102), 9), ((12, -124, 134), 6), ((20, 4, 198), 6), ((28, 196, 294), 7)]
+  Orders over q: [(0, 113), (4, 7)]
+p=13, roots=(1, 3, 4, 9, 10, 12), #X(q)=214, maximal 20, [(12, 12), (20, 16), (44, 12), (52, 20)]
+  #X(q^2)=28270
+  (|trace|,trace of square,second coefficient): [((12, -604, 374), 12), ((20, -476, 438), 16), ((44, 292, 822), 12), ((52, 676, 1014), 20)]
+  Orders over q: [(0, 100), (4, 20)]
+p=17, roots=(0, 8, 9, 11, 14, 16), #X(q)=286, maximal 26, [(4, 16), (60, 18), (68, 26)]
+  (|trace|,trace of square,second coefficient): [((4, -1148, 582), 16), ((60, 644, 1478), 18), ((68, 1156, 1734), 26)]
+  Orders over q: [(0, 94), (4, 26)]
+p=41, roots=(0, 6, 20, 26, 27, 40), #X(q)=1774, maximal 28, [(36, 24), (92, 8), (164, 28)]
+  (|trace|,trace of square,second coefficient): [((36, -6076, 3686), 24), ((92, -2492, 5478), 8), ((164, 6724, 10086), 28)]
+  Orders over q: [(0, 92), (4, 28)]
+## check_quaternion_direct.py
+p=7 verified by counting lifts [(0, 32), (4, 9), (12, 6), (20, 6), (28, 7)], maximal 7
+p=13 verified by counting lifts [(12, 12), (20, 16), (44, 12), (52, 20)], maximal 20
+p=17 verified by counting lifts [(4, 16), (60, 18), (68, 26)], maximal 26
+p=41 verified by counting lifts [(36, 24), (92, 8), (164, 28)], maximal 28
 ## check_quintics.py
 PASS ascending (1, -4, 0, 0, 0, 1) disc -259019 real roots 3 5 at 3, 2+3 at 13 quadratic (7, 7)
 PASS ascending (-1, -1, 0, 0, 0, 1) disc 2869 real roots 1 5 at 3, 2+3 at 2 quadratic (1, 1)
@@ -347,6 +367,13 @@ PASS p 2 depth 4 product entries 138 and reject missing root correction
 PASS p 3 depth 4 product entries 483 and reject missing root correction
 PASS p 5 depth 4 product entries 2811 and reject missing root correction
 PASS p 7 depth 4 product entries 9603 and reject missing root correction
+## check_triples.py
+Branch test 10000 genera, tuple products in 198, full S4 generated
+q=13 node branches=2 #X=14 tr H1(X,U)=0 tr H1(C)=0
+  #Y=8 #Y/center=8 rational sextic roots=[3, 4, 6, 9]
+q=169 node branches=2 #X=150 tr H1(X,U)=52 tr H1(C)=52
+  #Y=80 #Y/center=184 rational sextic roots=[3, 4, 6, 9, 36, 153]
+  Absolute twisted trace distribution [(20, 8), (44, 4), (52, 4)]
 ## check_vertical.py
 translate 100000001 m 2 residue abs 0.02742657 cutoffs (8, 42, 84) errors ['3.42523', '3.31939e-54', '3.27349e-56'] filter value error 3.44739e-55 log reciprocal 25.4995 wrong turn log cost 2.92433e+9 missing height log drift -73.6827
 translate -100000001 m 3 residue abs 0.01496339 cutoffs (8, 42, 84) errors ['1.01525', '8.11952e-40', '3.49822e-58'] filter value error 1.61543e-56 log reciprocal 26.0998 wrong turn log cost 2.92433e+9 missing height log drift -110.524

@@ -1,0 +1,16 @@
+QV.Triples.genus_data
+QV.Triples.hermitian_count
+QV.Triples.fermat_to_curve
+QV.Triples.square_a
+QV.Triples.cover_b
+QV.Triples.square_b
+QV.Triples.cross_sign
+QV.Triples.scalar_fourth
+QV.Triples.quartic_discriminant
+QV.Triples.nodal_substitution
+QV.Triples.trace_max
+QV.Triples.trace_min
+QV.Triples.genus_two_order
+QV.Triples.mem_tested
+QV.Triples.tested_card
+QV.Triples.cusp_lower_bound

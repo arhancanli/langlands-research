@@ -1,0 +1,4 @@
+p=7 verified by counting lifts [(0, 32), (4, 9), (12, 6), (20, 6), (28, 7)], maximal 7
+p=13 verified by counting lifts [(12, 12), (20, 16), (44, 12), (52, 20)], maximal 20
+p=17 verified by counting lifts [(4, 16), (60, 18), (68, 26)], maximal 26
+p=41 verified by counting lifts [(36, 24), (92, 8), (164, 28)], maximal 28

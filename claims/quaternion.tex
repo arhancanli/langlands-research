@@ -1,0 +1,219 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=29mm,top=27mm,bottom=27mm,headheight=14pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs,xcolor,fancyhdr,microtype,enumitem}
+\definecolor{ink}{HTML}{172940}
+\definecolor{teal}{HTML}{086A68}
+\usepackage[colorlinks=true,linkcolor=teal,urlcolor=teal,citecolor=teal,pdftitle={Quaternion systems with four central zeros},pdfauthor={Research draft}]{hyperref}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\footnotesize\color{teal}\textsc{Langlands research}\enspace / \enspace Global function fields}
+\fancyhead[R]{\footnotesize\color{ink}Review draft \enspace 21 December 2026}
+\fancyfoot[L]{\footnotesize\color{ink}Quaternion systems with four central zeros}
+\fancyfoot[R]{\footnotesize\color{ink}\thepage}
+\renewcommand{\headrulewidth}{0.35pt}
+\setlength{\parskip}{3pt}
+\setlength{\parindent}{1em}
+\setlist{itemsep=3pt,topsep=4pt,leftmargin=1.6em}
+\setlength{\emergencystretch}{1.8em}
+\allowdisplaybreaks[2]
+\newtheorem{thm}{Theorem}
+\newtheorem{lem}[thm]{Lemma}
+\newtheorem{cor}[thm]{Corollary}
+\newtheorem{prop}[thm]{Proposition}
+\newcommand{\A}{\mathbb A}
+\newcommand{\C}{\mathbb C}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\OO}{\mathcal O}
+\newcommand{\GL}{\mathrm{GL}}
+\newcommand{\authnote}[1]{{\small\noindent\color{teal}#1\par}}
+\newcommand{\F}{\mathbb F}
+\newcommand{\SL}{\mathrm{SL}}
+
+\newcommand{\Spec}{\operatorname{Spec}}
+\newcommand{\SO}{\mathrm{SO}}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\Aut}{\operatorname{Aut}}
+\newcommand{\PP}{\mathbf P}
+\newcommand{\ord}{\operatorname{ord}}
+\begin{document}
+\begin{center}
+{\Large\bfseries\color{ink}Quaternion systems with four central zeros\par}
+\medskip
+{\small\color{teal}All geometric quaternion images on four curves of genus two}
+\end{center}
+\authnote{Research draft, 21 December 2026. Exact finite calculations accompany this paper. Only the last application uses the proposed spherical multiplicity formula.}
+
+\begin{abstract}
+For four genus-two curves over square fields we count all unramified determinant-one rank-two local systems of geometric image $Q_8$ whose $L$-function vanishes at the center. The counts are $7,20,26,28$, and all these zeros have order four. They persist with the same counts over every further constant extension. We give two explicit norm equations for the quaternion covers, check completeness using the symplectic cup product, and perform the finite counts by Frobenius characters and independently by counting rational lifts. A consequence of a separate occurrence criterion would be lower bounds from $224$ to $896$ for the corresponding non-tempered spherical cusp dimensions on split $\SO_5$.
+\end{abstract}
+
+\section{Statement}
+Let $p$ be an odd prime, $q=p^2$, and $R$ a set of six distinct elements of $\F_p$. Write $X_R$ for the smooth completion over $\F_q$ of
+\[
+ y^2=D(t),\qquad D(t)=\prod_{r\in R}(t-r).
+\]
+For a finite extension $k/\F_q$, let $\mathcal Q_R(k)$ denote the arithmetic isomorphism classes of continuous rank-two $\overline{\Q}_\ell$-representations $U$ of $\pi_1(X_R\times_{\F_q}k)$ with trivial determinant and geometric image the quaternion group of order eight. Here $\ell\ne p$. We write $L(U,s)$ with the usual geometric Frobenius convention and Euler variable $T=|k|^{-s}$.
+
+\begin{thm}\label{thm:main}
+For every such $R$ and every $k$, $\#\mathcal Q_R(k)=120$. In the following four cases, the column $z$ gives the number with $L(U,1/2)=0$, for \emph{every} $k/\F_q$ finite. Each of these zeros has order four. The point counts in the third column use the initial field.
+\begin{center}
+\begin{tabular}{@{}rlrr@{}}
+\toprule
+$p$ & $R$ & $\#X_R(\F_q)$ & $z$\\
+\midrule
+7 & $1,2,3,4,5,6$ & 46 & 7\\
+13 & $1,3,4,9,10,12$ & 214 & 20\\
+17 & $0,8,9,11,14,16$ & 286 & 26\\
+41 & $0,6,20,26,27,40$ & 1774 & 28\\
+\bottomrule
+\end{tabular}
+\end{center}
+\end{thm}
+The image condition is part of the theorem. In particular the table does not give the number of central zeros in the full $\SL_2$ family. We first construct all the systems by pairing the six branch points.
+
+
+\section{Two norm equations and an unramified cover}
+Choose a perfect matching on $R$ and write $A,B,C$ for the three monic quadratic polynomials with those pairs of roots. They may also stand for the corresponding pairs. Over $\F_q(X_R)$ put
+\[
+ a^2=A,\qquad b^2=B,\qquad c^2=C,\qquad abc=y .
+\]
+This defines a geometrically connected degree-four étale cover $Z$. Indeed each polynomial has even divisor on $X_R$. The only relation among their three geometric square classes is $ABC=D$. A rational function from the $t$-line that becomes a square in its quadratic extension by $\sqrt D$ is already a square or $D$ times a square, as is seen by squaring $u+v\sqrt D$. Thus $Z$ has group $(\Z/2)^2$ acting by even sign changes.
+
+\begin{lem}\label{lem:norm}
+There exist polynomials $f_0,f_1,e_0,e_1$ over $\F_q$ of degrees at most $1,0,2,1$, respectively, with
+\[
+ f_0^2-Af_1^2=B,\qquad e_0^2-Ce_1^2=AB.
+\]
+\end{lem}
+\begin{proof}
+More generally let $P=(t-u)(t-v)$ and let $T$ consist of $2d$ other prime-field roots. On $r^2=(t-v)/(t-u)$, write
+\[
+ b_x^2=(x-v)/(x-u)\quad(x\in T),\qquad
+ s^2=\prod_{x\in T}(1-b_x^2).
+\]
+All these square roots exist in the quadratic constant extension and $s\ne0$. The norm of $(t-u)^d\prod_{x\in T}(r-b_x)/s$ is $\prod_{x\in T}(t-x)$, by multiplying with the expression at $-r$. The even terms are a polynomial in $t$ of degree at most $d$, and the odd terms are $\sqrt P$ times one of degree at most $d-1$. Use $(P,T)=(A,B)$ and $(C,A\cup B)$.
+\end{proof}
+
+Fix $i^2=-1$ and a root $r_*\in R$. On $Z$ define
+\[
+ F=f_0+af_1,\qquad H=ab+i c e_1,\qquad
+ G=(t-r_*)FH.
+\]
+The identities to be used are
+\begin{equation}\label{eq:products}
+ F(f_0-af_1)=B,\qquad H(ab-i c e_1)=e_0^2.
+\end{equation}
+\begin{prop}\label{prop:cover}
+Adjoining $\sqrt G$ gives a geometrically connected étale $Q_8$-cover $Y\to X_R$, defined over $\F_q$.
+\end{prop}
+\begin{proof}
+At a finite point, $F$ can vanish only at a root of $B$. There the two factors of its product cannot both vanish, since that would force a double zero of the polynomial $B$ on the line. Hence its order is zero or two on $Z$. The two factors of the second product cannot simultaneously vanish. This would require $AB=0$ and $ce_1=0$. Here $C\ne0$, so $e_1=e_0=0$ would contradict the simple zero of $AB$. Thus the order of $H$ is even. The divisor of $t-r_*$ is even at finite points of $Z$. At infinity divide the three factors of $G$ by $t,t,t^2$ respectively, which divides $G$ by a fourth power. Now the first factor is a unit, the norm product of the second is a unit, and the sum of the two normalized factors of the second identity has value $\pm 2$. Its product is again a square. This proves the even-divisor assertion, including infinity.
+
+Let $\alpha$ change the signs of $a,c$, and $\beta$ those of $b,c$. We have $\beta(G)=-G$, so $G$ cannot be a square even over the geometric field. Indeed $\beta$ would act on its square root by $\pm i$, contradicting $\beta^2=1$. With $w=\sqrt G$ lift the sign changes by
+\[
+ \widetilde\alpha(w)=i(b/F)w,\qquad \widetilde\beta(w)=iw.
+\]
+The first is valid by $\alpha(F)=B/F$ and $\alpha(H)=-H$. The two squares act by $-1$ on $w$ and the two compositions differ by $-1$, since $\beta$ fixes $F$ and negates $b$. These are the quaternion relations and give the full group.
+\end{proof}
+
+Take the faithful irreducible two-dimensional representation of $Q_8$ with central sign $-I$, unique since there are already four one-dimensional representations. It has determinant one, as seen from the eigenvalues $\pm i$ on the order-four elements. Composing with the cover gives $U$ as desired.
+
+
+\section{Completeness and twisting}
+
+We explain why the matching and twist enumeration loses no classes. Over the algebraic closure let $E=H^1(X_R,\F_2)$, so $\dim E=4$. Its cup product, with the fundamental-class identification of $H^2$ with $\F_2$, is nondegenerate by duality \cite{Milne} and alternating. For example, every character lifts to a $\Z/4$ character by the prime-to-$p$ surface presentation \cite{SGA}, and its square is the Bockstein. The fifteen unordered pairs from $R$ give exactly the fifteen nontrivial geometric quadratic characters. Each is represented by $(t-r)(t-s)$, and different pairs give different geometric classes by the square test used for $Z$. All are defined over $\F_q$.
+
+Any geometric surjection onto $Q_8$ gives a two-dimensional plane of characters via the quotient by the center. This plane is isotropic. Indeed, writing the quotient coordinates as $x,y$, the cocycle of its central extension has class
+\[
+ x\smile x+y\smile x+y\smile y.
+\]
+To see this, use representatives $I^u J^v$ with $I^2=J^2=-1$, $JI=-IJ$ and $u,v$ zero or one. Multiplication contributes one sign for each carry and one for interchanging the middle powers. The pulled-back class is zero since the cover lifts, so alternation gives $x\smile y=0$. Equivalently one may compute with the transition cocycles of the covers.
+
+There are $15\cdot6/(3\cdot2)=15$ isotropic planes. Having chosen a nonzero first vector, there are six orthogonal choices outside its span, and each plane has six ordered bases. Proposition~\ref{prop:cover} realizes fifteen different planes, one per matching, since the three nonzero characters in the plane are exactly the three pairs. This exhausts the planes.
+
+A geometric projective representation is determined up to conjugacy by this plane. All automorphisms of the quotient $(\Z/2)^2$ lift to automorphisms of $Q_8$ by choosing generating order-four elements over a basis. These automorphisms preserve the unique two-dimensional irreducible, so are realized by conjugation, and a scalar adjustment makes the conjugator have determinant one. Thus two lifts of the same plane differ geometrically by a quadratic character after conjugation.
+
+The arithmetic images are also $Q_8$. Frobenius acts trivially on the plane, so conjugation on the geometric image fixes the quotient by the center pointwise. Changing the signs of two quaternion generators is inner. After this inner adjustment the Frobenius matrix centralizes the irreducible image and so is $\pm I$. Equivalently the geometric lifts all have arithmetic models and there are just two possible arithmetic signs for any fixed geometric isomorphism class, by Schur's lemma.
+
+The stabilizer of $U$ under quadratic twisting consists of precisely four characters, the plane including zero. In fact a stabilizing character must vanish on the kernel of the representation, hence factors through $Q_8$, and each linear character of $Q_8$ preserves its two-dimensional irreducible. The sixteen geometric twists therefore give four classes for each matching. Writing the pairs as $\{a_1,a_2\},\{b_1,b_2\},\{c_1,c_2\}$, representatives are the trivial character and the three pairs
+\[
+  \{a_1,b_1\},\qquad \{a_1,c_1\},\qquad \{b_1,c_1\}.
+\]
+The product of two of these three is the third modulo squares, and none belongs to the plane. Choosing the second element of every pair instead gives the same four cosets. Both arithmetic signs are obtained by twisting with the two characters of the constant field of order dividing two. This proves $\#\mathcal Q_R(k)=15\cdot4\cdot2=120$, with sixty geometric classes.
+
+\section{Computing both traces}
+Write $a_U,b_U$ for the traces of $\operatorname{Frob}_q$ and $\operatorname{Frob}_q^2$ on $H^1(X_{\overline{\F}_q},U)$. This space has dimension four by the Euler characteristic formula. Its other cohomology vanishes since the finite image acts geometrically irreducibly. Thus the trace formula gives the \emph{negative} sum of local traces over the corresponding rational points. Reversing the arithmetic sign negates $a_U$ and preserves $b_U$.
+
+Here is a formula for both sums using one of the representatives just specified. Write $K=\F_q$ or $\F_{q^2}$, and $\lambda$ for its quadratic character. Loop over $t\in\PP^1(K)$. At infinity normalize each factor by the power of $t$ for its indicated degree bound. For $A,B,C$ use degree two, for their roots $a,b,c$ degree one, and for $F,H$ degrees one and two. At $t$ a root of $D$ put $t-r=1/D'(r)$ when $r=t$ in the factors $t-r_*$ and the quadratic twist factors. This substitutes the leading unit in the local coordinate $y$, since $t-r\sim y^2/D'(r)$. Keep the zero values in evaluating $A,B,C$.
+
+If any of $A,B,C$ is a nonsquare the contribution is zero. Indeed if a point of $X$ exists, its projective Frobenius is nontrivial, with zero trace upstairs. Otherwise choose square roots $a,b,c$ in $K$, allowing zero. The number of points of $X$ at this $t$ is two, or one at a branch value. Let $J$ be the selected quadratic twist polynomial, possibly one. For a point with $abc=y$, the local trace is
+\begin{equation}\label{eq:local}
+  2\lambda\big(J(t)(t-r_*) F H\big),
+\end{equation}
+using the above unit conventions. To handle vanishing factors use either nonzero member of the corresponding product in \eqref{eq:products}. For $H$ the product is a square of a regular function. For $F$ the product is $b^2$ on $Z$. The replacements thus give the correct leading square class, even when the original factor is zero. The value is independent of the signs, since changes in $F$ multiply by squares, changes in $H$ give either a sign or exchange the two factors up to sign, and $-1$ is a square. In particular it is the same at both points over a nonbranch value. Formula~\eqref{eq:local} follows since projective Frobenius is then trivial, with central sign determined by the square class defining the double cover over $Z$.
+
+
+As an independent check over $\F_q$ one can count the points of $Z$ and $Y$ (with $G$ multiplied by $J$ for a twisted cover). For the corresponding arithmetic sign the trace is
+\begin{equation}\label{eq:count}
+ a_U=\tfrac12(\# Z(\F_q)-\# Y(\F_q)).
+\end{equation}
+This is the decomposition of the regular representation of $Q_8$ into the regular representation of the projective quotient and twice the faithful irreducible. This check uses a separate construction of the norm polynomials. For the norm of $f+g\sqrt P$ with target $\prod_{x\in T}(t-x)$ solve the linear system $f(x)=\sqrt{P(x)}g(x)$ at all $x\in T$, with the degree bounds from Lemma~\ref{lem:norm}, and normalize the leading coefficient of the norm. In each case the code verifies the norm identity. It counts all choices of rational square roots, resolving vanishing factors by expansion at the base point in a uniformizer. For a branch $r$ one may take $t=r+s^2/D'(r)$ locally since the other unit has a square root with constant term one. At infinity take $t=1/s$. When the radicand vanishes the check requires an even initial degree strictly below the expansion cutoff.
+
+\section{Tables and persistence}
+The following are the exact totals for the sixty geometric classes on each curve. The two choices of sign are represented just once by using $a=|a_U|$. We write $b=b_U$ and $h=(a^2-b)/2$. The last column is the multiplicity among the sixty.
+\begin{center}
+\begin{tabular}{@{}rrrrr@{}}
+\toprule
+$p$ & $a$ & $b$ & $h$ & Count\\
+\midrule
+7&0&$-92$&46&14\\
+ &0&164&$-82$&18\\
+ &4&$-188$&102&9\\
+ &12&$-124$&134&6\\
+ &20&4&198&6\\
+ &28&196&294&7\\
+\midrule
+13&12&$-604$&374&12\\
+ &20&$-476$&438&16\\
+ &44&292&822&12\\
+ &52&676&1014&20\\
+\midrule
+17&4&$-1148$&582&16\\
+ &60&644&1478&18\\
+ &68&1156&1734&26\\
+\midrule
+41&36&$-6076$&3686&24\\
+ &92&$-2492$&5478&8\\
+ &164&6724&10086&28\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+The accompanying \href{https://github.com/arhancanli/langlands-research/blob/main/check_quaternion.py}{character sum program} uses Lemma~\ref{lem:norm} and \eqref{eq:local} over both fields, with scalar and array implementations compared over the smaller extensions. The \href{https://github.com/arhancanli/langlands-research/blob/main/check_quaternion_direct.py}{point enumeration} uses \eqref{eq:count} for every first trace. The distribution of $a$ agrees in both counts. In particular the maximal rows can be checked without the second traces.
+
+\begin{proof}[Conclusion of the proof of Theorem~\ref{thm:main}]
+Cup product together with the alternating coefficient pairing gives a symmetric perfect pairing on $H^1$, with Frobenius multiplier $q=p^2$. Thus the normalized spectrum after division by $p$ is invariant under inversion. Its determinant is $1$ or $-1$. The latter case would force vanishing second elementary symmetric function, since the middle coefficient of a degree-four anti-reciprocal polynomial is zero. All $h$ in the table are nonzero. The characteristic polynomial for the choice of positive trace (or either sign for trace zero) is therefore
+\[
+ P(Z)=Z^4-aZ^3+h Z^2-p^2aZ+p^4.
+\]
+If $a=4p$, the polynomial is $(Z-p)^4$. Among the two signs over every constant extension exactly one is then central and its zero has order four.
+
+For $0<a<4p$ the table gives $4h=8p^2+a^2$ and $a/(2p)\notin\Z$. Thus $P(Z)=(Z^2-(a/2)Z+p^2)^2$. A root divided by $p$ cannot be a root of unity, since its sum with its inverse would be a rational algebraic integer equal to $a/(2p)$. When $a=0$, the corresponding sum for the square of a normalized root is $-h/p^2$, again not an integer. Changing the sign does not change the root-of-unity condition. Over a further extension the geometric systems are the same sixty classes, each with its two possible signs. No power of a nontorsion normalized root can give a central root with either sign. This proves the asserted invariance and the counts.
+\end{proof}
+
+\section{Contribution to a cuspidal dimension}
+Assume \cite[Theorem 2]{single}, including the full unramified comparison used there. Let $B(X)$ be the non-tempered spherical cuspidal dimension for split $\SO_5$. All sixteen geometric quadratic characters are defined over the ground field and have two arithmetic signs. Hence \cite[(1)]{single} gives
+\[
+ B(X_R\times_{\F_q}k)\ \ge\ 32 z .
+\]
+In order of increasing $p$ this gives $224,640,832,896$. More precisely these are the contributions in that formula of systems with geometric image $Q_8$. There may be other contributions. The point-count and persistence statements preceding this application do not require the multiplicity criterion.
+
+\begin{thebibliography}{9}
+\bibitem{Milne} J. S. Milne, \href{https://www.jmilne.org/math/CourseNotes/LEC.pdf}{Lectures on étale cohomology}, Section 14.
+\bibitem{SGA} A. Grothendieck et al., \href{https://arxiv.org/abs/math/0206203}{Revêtements étales et groupe fondamental (SGA 1)}, Exposé XIII.
+\bibitem{single} Companion research draft, \href{https://github.com/arhancanli/langlands-research/blob/main/claims/occurs.pdf}{Cuspidal lifts with a single Arthur block}, 2026.
+\end{thebibliography}
+\end{document}

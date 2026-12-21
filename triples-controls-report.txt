@@ -1,0 +1,6 @@
+Branch test 10000 genera, tuple products in 198, full S4 generated
+q=13 node branches=2 #X=14 tr H1(X,U)=0 tr H1(C)=0
+  #Y=8 #Y/center=8 rational sextic roots=[3, 4, 6, 9]
+q=169 node branches=2 #X=150 tr H1(X,U)=52 tr H1(C)=52
+  #Y=80 #Y/center=184 rational sextic roots=[3, 4, 6, 9, 36, 153]
+  Absolute twisted trace distribution [(20, 8), (44, 4), (52, 4)]

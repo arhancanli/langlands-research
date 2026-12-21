@@ -8,6 +8,7 @@ Research drafts, Lean 4 proofs and reproducible calculations on local converse t
 
 | Question | Manuscript | Evidence and open steps |
 |---|---|---|
+| How often do quaternion systems have central zeros? | [Four exact genus-two counts](claims/quaternion.pdf) and [a construction in every genus](claims/triples.pdf) | [Two independent counts](claims/20261221-quaternion.md) · [Geometric construction](claims/20261221-triples.md) |
 | Which spherical parameters contribute cusp forms on split SO₅? | [A central-value criterion](claims/occurs.pdf) | [Scope and checks](claims/20261221-occurs.md) |
 | How common are non-tempered unramified cusp forms? | [Replacing the Arthur SL₂](claims/exchange.pdf) | [Geometric inputs and review](claims/20261221-exchange.md) |
 | How many dense rank-two systems are there? | [Uniform count and joint Hecke moments](claims/supply.pdf) | [Proof checks](claims/20261221-supply.md) |
@@ -37,7 +38,7 @@ lake exe cache get
 python3 -I verify.py -j 2
 ```
 
-The [combined Lean report](lean-report.txt) records 1,277 selected theorems and 80,982 distinct declarations in their dependency closure, replayed together.
+The [combined Lean report](lean-report.txt) records 1,311 selected theorems and 81,080 distinct declarations in their dependency closure, replayed together.
 
 
 The [combined Python output](python-report.txt) records the numerical and exact examples. Run `shasum -a 256 -c SHA256SUMS` from the project root to check the research files against this snapshot.
