@@ -1,7 +1,7 @@
 Lean (version 4.35.0, arm64-apple-darwin24.6.0, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)
 56a005855ea17e0b0958f73ec801ae140b0a1679
-Compiled 281 source modules, selected 1325 theorems
-Replaying 81123 declarations from an empty kernel at trust level 0
+Compiled 286 source modules, selected 1345 theorems
+Replaying 81181 declarations from an empty kernel at trust level 0
 Axioms [Classical.choice, Quot.sound, propext]
 PASS QV.Angular.ClassData.rapid
 PASS QV.Angular.Classes.abs_conv
@@ -128,6 +128,26 @@ PASS QV.BT.Qp.generator
 PASS QV.BT.Qp.pgl_characterization
 PASS QV.BT.Qp.reduction
 PASS QV.BT.Qp.satake_sum
+PASS QV.Blocks.column_sum
+PASS QV.Blocks.either_side
+PASS QV.Blocks.long_cost
+PASS QV.Blocks.lower_slot
+PASS QV.Blocks.max_neighbor
+PASS QV.Blocks.no_generalized_vector
+PASS QV.Blocks.no_shift_eigenvector
+PASS QV.Blocks.one_long_string
+PASS QV.Blocks.row_sum
+PASS QV.Blocks.same_label
+PASS QV.Blocks.sharp_lower
+PASS QV.Blocks.shift_minus_scalar_injective
+PASS QV.Blocks.single_count
+PASS QV.Blocks.square_terms
+PASS QV.Blocks.tangent
+PASS QV.Blocks.trace_injective
+PASS QV.Blocks.trace_one
+PASS QV.Blocks.transfer
+PASS QV.Blocks.union_transform
+PASS QV.Blocks.upper_slot
 PASS QV.Breaks.affine_sum
 PASS QV.Breaks.all_low
 PASS QV.Breaks.char_add

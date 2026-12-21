@@ -1,0 +1,397 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=29mm,top=27mm,bottom=27mm,headheight=14pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs,xcolor,fancyhdr,microtype,enumitem}
+\definecolor{ink}{HTML}{172940}
+\definecolor{teal}{HTML}{086A68}
+\usepackage[colorlinks=true,linkcolor=teal,urlcolor=teal,citecolor=teal,pdftitle={Several Arthur blocks and cuspidal multiplicities},pdfauthor={Research draft}]{hyperref}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\footnotesize\color{teal}\textsc{Langlands research}\enspace / \enspace Global function fields}
+\fancyhead[R]{\footnotesize\color{ink}Review draft \enspace 21 December 2026}
+\fancyfoot[L]{\footnotesize\color{ink}Several Arthur blocks and cuspidal multiplicities}
+\fancyfoot[R]{\footnotesize\color{ink}\thepage}
+\renewcommand{\headrulewidth}{0.35pt}
+\setlength{\parskip}{3pt}
+\setlength{\parindent}{1em}
+\setlist{itemsep=3pt,topsep=4pt,leftmargin=1.6em}
+\setlength{\emergencystretch}{1.8em}
+\allowdisplaybreaks[2]
+\newtheorem{thm}{Theorem}
+\newtheorem{lem}[thm]{Lemma}
+\newtheorem{cor}[thm]{Corollary}
+\newtheorem{prop}[thm]{Proposition}
+\newcommand{\A}{\mathbb A}
+\newcommand{\C}{\mathbb C}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\OO}{\mathcal O}
+\newcommand{\GL}{\mathrm{GL}}
+\newcommand{\authnote}[1]{{\small\noindent\color{teal}#1\par}}
+\newcommand{\F}{\mathbb F}
+\newcommand{\SL}{\mathrm{SL}}
+
+\newcommand{\Sp}{\mathrm{Sp}}
+\newcommand{\SO}{\mathrm{SO}}
+\newcommand{\Lie}{\operatorname{Lie}}
+\newcommand{\bo}{\boxtimes}
+\newcommand{\Aut}{\operatorname{Aut}}
+\newcommand{\Spec}{\operatorname{Spec}}
+\newcommand{\Exc}{\operatorname{Exc}}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\ls}{\mathcal X}
+\newcommand{\ft}{\mathcal F}
+\newcommand{\mm}{\mathfrak m}
+\newcommand{\WT}{C_{\mathrm W}}
+\newcommand{\supp}{\mathsf S}
+\newcommand{\DD}{\mathcal D}
+\newcommand{\Hom}{\operatorname{Hom}}
+\newcommand{\Sym}{\operatorname{Sym}}
+\newcommand{\LieN}{\mathfrak n}
+\newcommand{\LieP}{\mathfrak p}
+\newcommand{\LieL}{\mathfrak l}
+\newcommand{\Gm}{\mathbb G_m}
+\begin{document}
+\begin{center}
+{\Large\bfseries\color{ink}Several Arthur blocks and cuspidal multiplicities\par}
+\medskip
+{\small\color{teal}Levi reduction and independent central zeros over function fields}
+\end{center}
+\authnote{Research draft, 21 December 2026. Proposed deductions from the full unramified comparison and a companion single-block argument. The supported comparisons require independent review.}
+
+\begin{abstract}
+We consider everywhere spherical cuspidal representations of split odd special orthogonal groups over a global function field. For an elliptic parameter whose Arthur strings have length at most two, we propose that multiplicity is one precisely when every length-two block has a central zero against the tempered part. A sum of orders of vanishing would lose information. We give a necessary condition for longer strings as well. The arguments compare sections of dualizing complexes with support on arithmetic fibers. A Levi argument detects a missing interaction, and an étale comparison assembles several length-two blocks from the single-block case.
+\end{abstract}
+
+\section{Statements}
+Fix a smooth projective geometrically connected curve $X/\F_q$ of characteristic $p\ne 2$, and $k=\overline{\Q}_\ell$ with $\ell\ne p$. Identify $k$ with $\C$, write $\nu(\operatorname{Frob}_x)=q_x=q^{\deg x}$, and use the positive square root. All Weil systems on $X$ are everywhere unramified. Use
+\[
+ L(X,U,s)=\prod_{x\in |X|}\det(1-q_x^{-s}\operatorname{Frob}_x\mid U)^{-1}
+\]
+with rational continuation, and put $L(X,0,s)=1$. For $G_n=\SO_{2n+1}$ split, the dual group is $D_n=\Sp_{2n}$, allowing $G_0=D_0=1$. Write
+\[
+ R[d]=\bigoplus_{j=0}^{d-1} R\nu^{(1-d+2j)/2}
+\]
+for the specialization of $R\bo S_d$ with $S_d=\Sym^{d-1}(k^2)$ for Arthur's $\SL_2$.
+
+We use the full unramified comparison specified in Section~\ref{sec:input} for $G_a$ with $0\le a\le n$ and their split Levis. In particular we keep all the characteristic hypotheses there. Write $m_n(y)$ for the dimension of the cuspidal space at hyperspecial level with the normalized spherical parameters of the semisimple $D_n$-system $y$ at all closed points.
+
+\begin{thm}\label{thm:many}
+Let $V$ be a sum of pairwise nonisomorphic irreducible symplectic systems, possibly empty. Let $W_1,\ldots,W_t$ be pairwise nonisomorphic irreducible orthogonal systems. Suppose
+\[
+ y=V\oplus\bigoplus_{i=1}^t W_i[2],\qquad
+ 2n=\dim V+2\sum_i\dim W_i .
+\]
+Then, under the stated inputs,
+\[
+ m_n(y)=
+ \begin{cases}
+ 1 & L(X,V\otimes W_i,1/2)=0\quad\text{for every }i,\\
+ 0 & \text{otherwise}.
+ \end{cases}
+\]
+\end{thm}
+
+The condition is vacuous for $t=0$. The case $t=1$ is the single-block calculation of \cite{single}. When $V=0$ and $t>0$ there is no contribution. In general a very high order of vanishing for one block cannot compensate for a missing zero for a different block. The test also gives a count. For fixed $V$ let $\mathcal W_V$ be the set of irreducible orthogonal $W$ with $L(X,V\otimes W,1/2)=0$. Then for $r=n-\dim V/2$ the total multiplicity in this family is
+\begin{equation}\label{eq:count}
+ [z^r]\prod_{\substack{W\in\mathcal W_V\\\dim W\le r}} (1+z^{\dim W}).
+\end{equation}
+Indeed the specialized weights recover the set of $W_i$, and there are finitely many such systems in each rank by finiteness for irreducible systems of finite determinant, or by the unramified general linear correspondence \cite{Laf}.
+
+\begin{thm}\label{thm:neighbor}
+Consider any elliptic Arthur parameter into $D_n$, with specialization
+\[
+ y=\bigoplus_{i}R_i[d_i].
+\]
+The $R_i$ are irreducible, orthogonal for even $d_i$ and symplectic for odd $d_i$, and the pairs $(R_i,d_i)$ are distinct. For each label $R$ let $d$ be the greatest length with that label. If $d\ge 2$ and $m_n(y)>0$, then there is a $j$ with
+\begin{equation}\label{eq:neighbor}
+ d_j\not\equiv d\pmod 2,\qquad d_j\ge d-1,\qquad
+ L(X,R\otimes R_j,1/2)=0.
+\end{equation}
+\end{thm}
+
+For instance, no single string of length at least three can be added to a tempered elliptic system on its own. If the longest string has length $D>1$, there must be a string of length $D-1$ with the required zero against it. This only gives a necessary condition in general. The geometric argument for this test applies to arbitrary split semisimple groups in the form of Proposition~\ref{prop:levi}.
+
+\begin{cor}\label{cor:seven}
+For $n\le3$ Theorem~\ref{thm:many} accounts for the entire everywhere spherical cusp space. For $\SO_7$ the non-tempered possibilities, subject to the individual vanishing tests, are
+\[
+\begin{array}{ll}
+ V_4\oplus\chi[2], & V_2\oplus W[2],\\
+ V_2\oplus\chi[2]\oplus\chi'[2] & (\chi\ne\chi').
+\end{array}
+\]
+Here subscripts give the rank, the $V_a$ are tempered elliptic, $W$ is irreducible orthogonal of rank two, and the $\chi$ are quadratic characters, allowing the trivial character.
+\end{cor}
+\begin{proof}
+The unramified Arthur theorem in \cite{GLR} and the separation of spherical characters below reduce the problem to elliptic Arthur parameters. If $D\ge3$ is the greatest length, there must be a length $D-1$. An odd length has a symplectic label and costs at least twice the length in dimension. Thus $2n\ge 3D-1$ for $D$ odd and $2n\ge 3D-2$ for $D$ even. Both require $2n\ge8$. The remaining possibilities in dimension six follow by listing the partitions of $3-\dim V/2$ with $V\ne0$.
+\end{proof}
+
+\section{Automorphic and spectral inputs}\label{sec:input}
+
+For a linear algebraic group $H$ over $k$, write $\ls_H$ for the derived stack of arithmetic local systems with restricted variation as in \cite[Sections 24--25]{AGK}. For reductive $H$ we have $\ls_H=[Y_H/H]$ with $Y_H$ derived affine almost of finite type, framed at a geometric point. Its invariant quotient $\Spec A_H$ for $A_H=\Exc(X,H)$ classifies semisimple parameters on closed points, with each classical fiber having a unique closed orbit. Write $\ft_{H,y}$ for the reduced fiber. These assertions for reductive groups and the finiteness over one spherical algebra are from \cite[Sections 3.6--3.7 and Theorem 4.4.2]{Exc}. In particular the map
+\[
+ \Spec A_M\longrightarrow\Spec A_L
+\]
+for a Levi $M\subset L$ is finite. Indeed it lies over the finite map from the common maximal torus modulo the Levi Weyl group to the torus modulo the full Weyl group at one closed point.
+
+For a derived stack $\mathcal Y$ locally almost of finite type put $\DD_{\mathcal Y}=\Psi\omega_{\mathcal Y}$ for the underlying quasi-coherent complex of its ind-coherent dualizing object. For a closed support $Z$ put
+\[
+ \supp(\mathcal Y,Z)=R\Gamma_Z(\mathcal Y,\DD_{\mathcal Y}),\qquad
+ \supp_H(y)=\supp(\ls_H,\ft_{H,y}).
+\]
+Use the full comparison for a split group $G$ with dual $L$, including the excursion action,
+\begin{equation}\label{eq:full}
+ R\Gamma(\ls_L,\DD_{\ls_L})\simeq C_c(\operatorname{Bun}_G(\F_q),k).
+\end{equation}
+This is the input of \cite[Section 1.1, Remark 1.1.2]{GLR} and \cite[Sections 0.1 and 2.4]{Gen}, using \cite{GR} and \cite[Theorem 1.4, regime A]{full}. We retain \cite[Section 0.1.9]{GR} and \cite[Hypotheses 1.1--1.2]{full}. These include the invariant form condition on Levi Lie centers, Chevalley restriction, the Levi condition for semisimple Lie centralizers, and the rational parabolic condition on nilpotents. For the present odd orthogonal groups and Levis one may for example take $p>n$ odd, as checked in \cite[Section 2]{single}. We rely on these recent preprints. The componentwise upper bound alone does not supply the existence statement here.
+
+By a finite Čech complex in generators of $\mm_y\subset A_L$, the supported complex $\supp_L(y)$ is the local cohomology of \eqref{eq:full} at $\mm_y$. It lies in nonnegative degrees, and $H^0$ is exactly the space of vectors killed by some power of $\mm_y$. For semisimple $G$ these vectors are cuspidal \cite[Section 0.3.4]{GLR}. Conversely the cusp space is the sum of these finite dimensional generalized eigenspaces.
+
+For $L=D_n$ the spherical algebra surjects onto $A_L$ by \cite[Lemma 3]{single}, using the trace generators for symplectic invariants and \cite[Theorem 4.4.2]{Exc} for the general linear group. The spherical action on the cusp space is semisimple, since the commuting double coset operators are closed under adjoints. Thus $\dim H^0\supp_{D_n}(y)=m_n(y)$. Moreover $m_n(y)\le 1$. Indeed the filtration in \cite[Theorems 1.2.6 and 1.4.6, Section 2.2]{GLR} bounds this dimension by the number of elliptic Arthur preimages. For clarity, each graded line bundle over a component finite over $\Spec A_L$ has no locally finite vectors unless the component is a point, in which case the contribution is one. Only the elliptic preimages give points. Purity recovers the multiplicities of $R[d]$ from the weight multiplicities $c_{R,j}$ of the specialized constituents $R\nu^{j/2}$ by $c_{R,d-1}-c_{R,d+1}$. On a given semisimple module invariant forms of prescribed sign, when nondegenerate, are unique up to equivariant isometry by the isotypic decomposition. This proves uniqueness. The zero orbit gives multiplicity one for tempered elliptic parameters. For $t=1$ we also use \cite[Theorem 1]{single}, with its Eisenstein and Whittaker inputs. No higher rank simultaneous Eisenstein expansion is used below.
+
+\section{Comparing supports}
+
+We collect the local facts used in the proof. We work in characteristic zero on the spectral side. All maps of stacks below are between derived Artin stacks locally almost of finite type. We use the conventions on dualizing objects in \cite[Sections 4, 7 and 11]{Ind}.
+
+\begin{lem}\label{lem:compare}
+Let $\mathcal X,\mathcal U$ be quasi-compact quotient stacks of quasi-compact separated derived schemes by affine algebraic groups. Let $\mathcal X$ have closed support $Z$ cut out set-theoretically by finitely many functions, and let $f:\mathcal U\to\mathcal X$ be representable and étale near an open and closed part $T$ of $(f^{-1}Z)_{\rm red}$. Suppose $T\to Z_{\rm red}$ is finite étale and surjective. Then
+\[
+ \supp(\mathcal X,Z)\quad\text{is a direct summand of}\quad\supp(\mathcal U,T).
+\]
+If the map on these reduced supports is an isomorphism the comparison is an isomorphism.
+\end{lem}
+\begin{proof}
+By excision remove the other parts of $f^{-1}Z$ and restrict to the étale neighborhood. Write $\mathcal X_a$ for the derived zero locus of the $a$-th powers of the chosen functions, so $\OO_{\mathcal X_a}$ pushed forward is the Koszul complex $K_a$ in nonpositive degrees. The base changes $\mathcal U_a\to\mathcal X_a$ are finite étale surjections. Indeed the base changes are already étale, and étale maps of a derived stack are uniquely lifted from its classical truncation. For an étale map finiteness over a nilpotent thickening follows from finiteness on the reduction, by the equivalence of étale sites and lifting of finite étale covers. These assertions can be checked on affine charts. In this application the étale property of $f$ itself is already known.
+
+Supported sections on $\mathcal X$ are computed by
+\[
+ \operatorname*{colim}_a R\Gamma(\mathcal X,K_a^\vee\otimes\DD_{\mathcal X}).
+\]
+The formula also applies on the open of $\mathcal U$ used above. Indeed on the smooth charts $\DD$ is bounded below by finite-map duality as recalled in Lemma~\ref{lem:product}. The tensor products in this colimit have a uniform lower bound. Global sections commute with such filtered colimits by smooth descent, since only finitely many degrees of the cosimplicial direction enter a fixed cohomological degree. This uses affine charts or finite affine covers on the levels of the quotient presentation. The dual Koszul complex is a shift by the number of equations of $K_a$. Thus the terms are sections on the thickenings with a common shift. On $\mathcal U$ the coefficient object is $f^*\DD_{\mathcal X}$ by étaleness. The unit and the trace divided by the local degree for the finite étale covers give a compatible splitting. Compatibility follows from base change to smaller thickenings and the transition maps of dual Koszul complexes, given by multiplication by the appropriate products of the functions. For degree one these are equivalences at every stage.
+\end{proof}
+
+\begin{lem}\label{lem:product}
+For reductive $H_i$ and points $y_i$ as above,
+\[
+ \supp\Big(\prod_i\ls_{H_i},\prod_i\ft_{H_i,y_i}\Big)
+ \simeq\bigotimes_i\supp_{H_i}(y_i).
+\]
+\end{lem}
+\begin{proof}
+On affine charts the dualizing complexes of a product are exterior tensor products. To see this also for unbounded structure rings, present a chart by a connective algebra $B$ over a polynomial ring $S$ in $N$ variables surjecting on $H^0$. The underlying dualizing object pushed to $\Spec S$ is
+$\operatorname{RHom}_S(B,S[N])$ up to the constant canonical line, by bounded truncation as in \cite[Lemma 3]{fiber}. The formula for exterior products follows first on bounded truncations by finite free resolutions over the polynomial rings. The discarded tails of the duals start in arbitrarily high degrees, so the formula passes to the limit in each degree. It is natural for the group actions. Smooth pullback to the framing charts contributes inverse relative canonical lines with shifts by minus the dimensions of the groups, also multiplicative. Take the exterior product of the stable Koszul complexes and take invariants by the product of the reductive groups. Invariants are exact and factor on exterior tensor products.
+\end{proof}
+
+We recall two geometric facts about the stacks used below, including nonreductive subgroups. A subgroup $P\subset L$ defines a representable map $\ls_P\to\ls_L$. An invariant reduction is given by a point of the homogeneous space in the fiber, with closed conditions from geometric monodromy and the Weil isomorphism. For the geometric part see \cite[Proposition 3.3.8]{AGK}. Taking the extra fixed-point condition after a path identification of the two framings gives the Weil version, as in \cite[Section 25.1.1]{AGK}. Thus the map is proper if $L/P$ is proper. The framed closed embedding into the framed stack for $L$ also gives algebraicity locally almost of finite type. We can apply the same construction to any of the linear groups below by embedding it in a general linear group.
+
+For a Weil system $U$ write
+\[
+ \WT(U)=\operatorname{Fib}\big(R\Gamma(X_{\overline{\F}_q},U)
+      \xrightarrow{F-1} R\Gamma(X_{\overline{\F}_q},U)\big).
+\]
+The tangent of $\ls_H$ at $\rho$ is $\WT((\Lie H)_\rho)[1]$ by \cite[Sections 2.4 and 24.5.1]{AGK}. For a morphism induced by a group homomorphism use the fiber of the corresponding map of tangent complexes. We use the étale criterion of vanishing relative cotangent complex on the representable locus. To spell out the finiteness in applying it, the cotangent complexes are almost perfect on these locally almost finite type stacks. Their derived fibers have uniformly bounded amplitude by this calculation, since the geometric curve has cohomology only in degrees $0$ through $2$. Hence the complexes are perfect. This last criterion follows on a smooth affine chart by reducing to the classical truncation and testing a bounded above finite free resolution on residue fields. Uniform vanishing cuts off that resolution with a locally free syzygy, and finite Tor amplitude of an almost perfect complex is tested on discrete modules. In particular acyclicity persists on an open neighborhood. For a projection with unipotent kernel, zero infinitesimal relative inertia implies trivial relative inertia at the point, since a finite subgroup of a unipotent group is trivial here. We only use representability on opens where this holds.
+
+For a pure $U$ of weight $a$, the possible nonzero terms in $\WT$ come from geometric degree $-a$, by weights \cite{Deligne}. That degree contributes its $F$-invariants and coinvariants in degrees $-a$ and $1-a$ respectively. At $a=-1$ this means that acyclicity is equivalent to nonvanishing of $L(X,U\nu^{1/2},1/2)$. At $a=0$ acyclicity amounts to having no Weil invariants. At $a=-2$ it amounts to absence of Weil invariants on $U^\vee\nu^{-1}$, by duality. We use the tests on pure semisimple graded factors. A filtration by acyclic factors gives an acyclic complex.
+
+\section{A Levi exclusion}\label{sec:levi}
+
+Let $G$ now be any split connected semisimple group with dual $L$. Let $y$ be a semisimple $L$-system and $\mu:\Gm\to Z_L(y)$ a nontrivial cocharacter. Write $M=Z_L(\mu)$, and $P=MN$ for the parabolic whose radical has negative $\mu$-weights. Write $y_M$ for the parameter in $M$. Since the algebraic monodromy is reductive, it is semisimple there. Use the full comparison for $G$ and the corresponding Levi with dual $M$.
+
+\begin{prop}\label{prop:levi}
+If
+\begin{equation}\label{eq:levi}
+ \WT\big((\LieL/\LieP)_y\big)=0,\qquad
+ H^a\WT\big((\LieN)_y\big)=0\quad (a=0,1),
+\end{equation}
+then $H^0\supp_L(y)=0$. In particular there is no cusp form with this excursion parameter.
+\end{prop}
+The two conditions differ. Obstructions in degrees two or three of the negative radical are allowed.
+
+\begin{proof}
+Write $f:\ls_P\to\ls_L$ and $\pi:\ls_P\to\ls_M$, and $s$ for the split section of $\pi$. Let $T$ be the reduced inverse image by $\pi$ of $\ft_{M,y_M}$. It is open and closed in $(f^{-1}\ft_{L,y})_{\rm red}$. Indeed semisimplification of a parabolic system in $L$ is that of its Levi projection, since the radical contracts by $\mu^{-1}$, and the possible semisimple Levi classes form a finite set by Section~\ref{sec:input}.
+
+The relative tangent of $f$ at the split point is the first complex in \eqref{eq:levi}. At all points of $T$ it vanishes as well. Every such point specializes up to isomorphism to the split one by contraction, followed by the closure of the Levi orbit. The étale locus is open and invariant. Equivalently one can filter the Lie quotient by $\mu$-degree and check the complexes on the Levi factors. Now $T\to\ft_{L,y}$ is finite étale, being an open and closed part of a proper map after base change which is also étale there. Its image is open and closed and contains the unique closed orbit. Hence it is surjective. By Lemma~\ref{lem:compare},
+\begin{equation}\label{eq:summand}
+ \supp_L(y)\ \text{is a summand of}\ \supp(\ls_P,T).
+\end{equation}
+
+Next we show
+\begin{equation}\label{eq:inertia}
+ \supp(\ls_P,T)\simeq\supp_M(y_M).
+\end{equation}
+First restrict on the Levi side to a principal invariant open containing its fiber so that $H^{-1}$ and $H^0$ of the relative tangent of $\pi$ vanish along the section. This is possible by \eqref{eq:levi}, the relative tangent formula $\WT((\LieN)_y)[1]$, semicontinuity and the invariant quotient. More explicitly, the closed invariant failure locus on the framed Levi chart misses the entire fiber and its image in the affine quotient is closed. Contraction then shows the same vanishing everywhere above this open. Relative stabilizers are trivial by unipotence. The classical truncation of $\pi$ is unramified, so the section on classical truncations is an open immersion. It is surjective. In fact any point above the open contracts to its split section point by the action of $\mu^{-1}$ on $N$, and the section image is invariant. Thus $\pi$ is a representable derived map which is an isomorphism on classical truncations. In particular it is affine and finite in the derived sense, though its algebra can be unbounded below.
+
+Here are details of the dualizing calculation for this last map. Pull back to the framed affine Levi chart $Y=\Spec B$ of the chosen open. The pullback of the parabolic stack is an affine $\Spec B'$ with an $M$-action, and $B\to B'$ induces an isomorphism on $H^0$. The central torus given by $\mu$ acts trivially on $B$. On the pullback it acts by changing the Levi framing. In terms of $P$-systems with that framing, the action is conjugation on the radical, up to the choice of inverse in the framing convention. Take the sign contracting the radical. This action extends to the multiplicative monoid $\mathbb A^1$, with zero acting by the projection to the split section. Indeed the family of endomorphisms of $P$ which is identity on $M$ and multiplies the degree $-j$ part of $\LieN$ by $t^j$ induces the family on systems, compatibly with the Weil isomorphism and the framing. The description on the unipotent group follows by the exponential map in characteristic zero. Consequently
+\[
+ H^*(B')_{\text{weight }0}=H^*(B).
+\]
+For a rational representation of this monoid the zero endomorphism of the monoid acts as projection onto weight zero.
+
+The same equality, with direction reversed by duality, holds for the underlying dualizing complexes on the two charts. For precision one can choose an $M$-equivariant polynomial presentation of $H^0 B$ and lift it to $B$ using reductivity of $M$. All generators come from the framed Levi chart, with trivial $\mu$-action. Use the same polynomial ring $S$ for $B'$. In the formula of Lemma~\ref{lem:product}, first dualize bounded truncations over $S$. Taking the weight-zero part commutes with this duality on the weight-zero summand, and other weights dualize to their opposites. This follows for each finite cohomology module by resolving over the weight-zero polynomial ring, and then for the truncations by exact triangles. The dual tails start in arbitrarily high degrees, so no infinite product of varying weights is needed. The chart shifts and relative canonical lines on both sides are those for $M$, with trivial central action. The projection to weight zero therefore identifies the two sides after $M$-invariants. The same calculation holds in the supported complexes, since the localizing functions come from $\Spec A_M$. Excision gives \eqref{eq:inertia}.
+
+Finally $H^0\supp_M(y_M)=0$. The split Levi group on the automorphic side has a positive-dimensional split center. A central translation at any fixed place can be chosen to change the degree of a rational character by a nonzero integer. Indeed the characters span the rational dual of its central cocharacter space. A nonzero compactly supported function has nonzero values at finitely many degrees. A sequence of widely spaced powers of this translation therefore gives linearly independent vectors. The translation lies in the spherical algebra, which acts through $A_M$, so there are no nonzero locally finite vectors. Using \eqref{eq:full} and \eqref{eq:summand} proves the proposition.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:neighbor}]
+Take $L=D_n$. Fix the label $R$ and put $h=d-1>0$. On the standard module let the cocharacter $\mu$ act with exponents $1$ on $A=R\nu^{h/2}$, $-1$ on $A^\vee=R\nu^{-h/2}$, and $0$ on the remaining space $B$. This is a symplectic cocharacter centralizing $y$. Each of the two extreme constituents of label $R$ occurs just once, by maximality of $d$, distinctness of the pairs and purity. All other occurrences of this label have absolute weight strictly below $h$.
+
+The positive and negative radicals, as Levi modules, are
+\begin{align*}
+ \LieL/\LieP &\simeq (A\otimes B)\oplus\Sym^2 A,\\
+ \LieN &\simeq (A^\vee\otimes B)\oplus\Sym^2 A^\vee.
+\end{align*}
+This follows by taking the symmetric square of the standard module. At weight zero neither side has Weil invariants, since that would require another extreme of the label $R$. At weight $-2$ the positive radical cannot contribute cohomology, since that would require a constituent of $B$ with label $R$ at weight $-h-2$. In these tests duality uses the self-duality of the labels. The negative weight $-2$ terms in $\LieN$ need no test for degrees $0,1$.
+
+The only remaining possibility in \eqref{eq:levi} is weight $-1$. In $A^\vee\otimes B$ it needs a string containing weight $h-1$, and in $A\otimes B$ one containing weight $-h-1$. Both have length at least $d-1$ and parity opposite to $d$. The possible cohomology of each such term requires the central zero in \eqref{eq:neighbor}. If none is present, Proposition~\ref{prop:levi} gives $m_n(y)=0$.
+\end{proof}
+
+This proves necessity in Theorem~\ref{thm:many}, by applying the test separately to every $W_i$.
+
+\section{Putting the blocks together}\label{sec:assemble}
+
+Now take $y$ as in Theorem~\ref{thm:many}, with $t\ge1$. Write
+\[
+ B_i=W_i\nu^{-1/2},\quad B=\bigoplus_{i=1}^t B_i,\quad
+ y=B\oplus V\oplus B^\vee,\quad y_i=B_i\oplus V\oplus B_i^\vee.
+\]
+Use the same letters for the spaces at the framing point. Write $L=\Sp(y)$, $L_i=\Sp(y_i)$ and $K=\Sp(V)$ for the isometry groups of these spaces. Let $P'$ preserve the isotropic subspace $B$ and each of its summands, with Levi
+\[
+ M'=\prod_i\GL(B_i)\times K.
+\]
+This subgroup uses the full unipotent radical of the parabolic stabilizing $B$, but only the indicated block diagonal part of its Levi. In particular $P'$ need not be parabolic. Write $P_i\subset L_i$ for the stabilizer of $B_i$, with Levi $M_i$. In each stack for one of these groups use the support consisting of systems with the displayed Levi semisimplification. Denote these supports by $T'$ and $T_i$, respectively, always with reduced structure. They are open and closed in the inverse images of the corresponding $\ft_{L,y}$ and $\ft_{L_i,y_i}$. Indeed the possible Levi classes are finite, either by the torus argument of Section~\ref{sec:input} or by listing the allocations of the constituents. The radical again contracts.
+
+\begin{lem}\label{lem:flag}
+The map $\ls_{P'}\to\ls_L$ is étale near $T'$ and induces an isomorphism $T'\to\ft_{L,y}$. The corresponding statements hold for $P_i$ and $L_i$.
+\end{lem}
+\begin{proof}
+At the split point the Lie quotient has terms of strictly positive weights and the terms $\Hom(B_i,B_j)$ of weight zero for $i\ne j$. The latter have no Weil invariants. Thus its Weil complex is acyclic. As in Proposition~\ref{prop:levi} the étale locus contains $T'$.
+
+Every point over $y$ has its unique increasing weight filtration, with lowest piece a totally isotropic space with factors $B_i$, and middle subquotient having the factors of $V$. For the filtration see \cite[Lemma 5]{fiber}, or reorder the factors by the vanishing of extensions of lower weight quotients by higher weight subsystems. Isotropy and orthogonal complements follow by duality. Each pure layer here is a sum of pairwise inequivalent irreducibles with multiplicity one. Indeed an extension between two distinct factors of the same weight splits uniquely by the $\WT$ calculation. Hence the decomposition of the lowest layer into the specified $B_i$ is unique. The middle layer is isometric to $V$, by uniqueness of the invariant form up to equivariant isometry. Conversely these data give the $P'$-reduction. All such reductions in the chosen support are the same, also after fixing the underlying $L$-object. The representable étale map on reduced fibers therefore has one geometric point in each fiber, so is an isomorphism. The same argument works for $P_i$.
+\end{proof}
+
+Define
+\[
+ H=P_1\times_K P_2\times_K\cdots\times_K P_t,
+\]
+where the product uses the middle projections. Reduction by the isotropic subspace $\bigoplus_{j\ne i}B_j$ and passage to its symplectic subquotient gives a homomorphism $P'\to P_i$. Together these give
+\begin{equation}\label{eq:kernel}
+ 1\longrightarrow E=\bigoplus_{i<j} B_i\otimes B_j
+ \longrightarrow P'\xrightarrow{\,a\,}H\longrightarrow 1.
+\end{equation}
+Here $E$ is a vector group with the indicated action of $M'$, central in the unipotent radical. To check the sequence use the grading with weights $-1,0,1$ on $B,V,B^\vee$. The radical Lie algebra has pieces $B\otimes V$ and $\Sym^2 B$. The projections keep all of the first piece and the $\Sym^2 B_i$ in the second piece. The remaining cross terms give precisely $E$, and no bracket with the radical can have degree below $-2$. The exponential map gives the group assertion. Let $T_H$ denote the chosen Levi support as above for $H$.
+
+\begin{lem}\label{lem:kernel}
+The map $a_*:\ls_{P'}\to\ls_H$ is representable étale near $T'$ and induces an isomorphism $T'\simeq T_H$.
+\end{lem}
+\begin{proof}
+For $i\ne j$, $B_i\otimes B_j$ has weight $-2$, and $\Hom(W_i,W_j)=0$ as Weil systems. By duality its entire Weil complex vanishes. This gives both representability and étaleness by the relative tangent formula for $E$ and the triviality of unipotent relative inertia. The action on $E$ factors through the Levi, which is fixed up to isomorphism on this support. Also $T'$ is exactly the reduced inverse image of $T_H$.
+
+The image on reduced supports is open and contains every split system in $T_H$. It is invariant under the contracting cocharacter, since $a$ respects the grading. Each point contracts to the split locus, so this image is all of $T_H$. To check uniqueness, fix an $H$-object with an identified lift. Differences of two lifts with the same identification are crossed cocycles in the twisted vector group $E$, modulo coboundaries. Their classes vanish since $H^1\WT(E)=0$, and $H^0\WT(E)=0$ gives trivial relative automorphisms. Explicitly such a cocycle defines an extension of the trivial Weil system by $E$. Its underlying geometric extension splits by vanishing of the invariant class on geometric first cohomology. The failure of a splitting to be Weil-equivariant can be corrected because the coinvariants of geometric sections vanish. This argument only compares existing lifts. Existence used openness and contraction and does not require identifying higher group cohomology with sheaf cohomology. We again have a representable étale bijection on reduced supports.
+\end{proof}
+
+\begin{lem}\label{lem:diagonal}
+The map $b:\ls_H\to\prod_i\ls_{P_i}$ is representable étale near $T_H$. On reduced supports it is finite étale surjective onto $\prod_i T_i$, of degree $|\Aut_K(V)|^{t-1}$.
+\end{lem}
+\begin{proof}
+It is induced by the subgroup with equal middle projections. The Lie quotient at the split point is $\Lie K$ repeated $t-1$ times. This has weight zero and no Weil invariants since $V$ is elliptic for $K$. The tangent calculation proves étaleness. The stack of $H$-systems is the product over the common stack of $K$-systems, by the definition of a reduction with identifications of the middle systems. This can also be verified directly on framed systems and then by descent.
+
+Write $D=\Aut_K(V)$, a finite group. The reduced fiber at $V$ in $\ls_K$ is $BD$. Indeed its points are all isomorphic to $V$ by the multiplicity-one splitting in Lemma~\ref{lem:flag}. The orbit is closed and smooth, and the reduced fiber consists of that orbit in the framing chart. On reduced supports we are therefore taking the base change of
+\[
+ BD\longrightarrow (BD)^t.
+\]
+More explicitly, the fiber of this map over a collection of middle systems consists of a choice of isomorphisms from the first to each of the others. This is finite étale surjective of the asserted degree. Its base change to the reduced product is reduced, and the identification on reduced test schemes proves the claimed description.
+\end{proof}
+
+\begin{proof}[Proof of sufficiency in Theorem~\ref{thm:many}]
+Take $t>0$. The composite $\ls_{P'}\to\prod_i\ls_{P_i}\to\prod_i\ls_{L_i}$ is étale near $T'$ by the last three lemmas. Over the product of the $\ft_{L_i,y_i}$ the chosen support is open and closed. Indeed specifying $T_i$ in each factor is open and closed there, and their simultaneous inverse image is $T'$ after reduction. We can thus use Lemma~\ref{lem:compare} directly for the composite, avoiding any need for functions on the intermediate nonreductive stacks. It gives, with Lemmas~\ref{lem:product} and \ref{lem:flag}, a split inclusion
+\[
+ \bigotimes_i \supp_{L_i}(y_i)
+ \ \lhook\joinrel\longrightarrow\ \supp(\ls_{P'},T')
+ \ \simeq\ \supp_L(y).
+\]
+Each complex on the left lies in nonnegative degrees by \eqref{eq:full}. If the individual central values vanish, each has $H^0$ of dimension one by \cite[Theorem 1]{single}. The split inclusion gives $m_n(y)\ge1$, and Section~\ref{sec:input} gives $m_n(y)\le1$. This proves the result, including simultaneous zeros of any orders.
+\end{proof}
+
+\subsection*{Limits of the argument}
+The diagonal comparison yields a summand. A zero input on the left by itself gives no vanishing on the right. This is why the independent Levi exclusion above is needed. For higher strings even the étale comparison can fail. In particular the cross terms in degree $-2$ need no longer be acyclic. We have made no claim of sufficiency of \eqref{eq:neighbor} in that range, or of a statement with ramification.
+\section{Counts with several quadratic characters}
+Write $h$ for the number of quadratic characters, $N$ for the number of irreducible determinant-one rank-two systems and $Z$ for the number of these with central zero, all over the chosen finite field. Choose $1\le k_0\le N$ and $1\le t\le h$ and set $n=k_0+t$. Only use a rank for which the comparison assumptions hold. Put
+\[
+ C=\binom N{k_0},\qquad A=h\left(C-\binom{N-Z}{k_0}\right),\qquad
+ A=c C+r,\quad 0\le r<C.
+\]
+Use zero for binomial coefficients with upper argument smaller than lower argument.
+
+\begin{cor}\label{cor:count}
+The non-tempered dimension with $k_0$ distinct rank-two tempered constituents and $t$ distinct quadratic length-two blocks is at least
+\[
+ (C-r)\binom ct+r\binom{c+1}t.
+\]
+For $t=1$ the dimension with these labels is exactly $A$.
+\end{cor}
+\begin{proof}
+For each $k_0$-element subset $S$ of the rank-two family, let $d(S)$ be the number of characters $\chi$ for which $S$ contains a system with central zero after twisting by $\chi$. Then
+\[
+ \sum_S d(S)=A,\qquad
+ \text{dimension}=\sum_S\binom{d(S)}t .
+\]
+The first identity follows by counting for each $\chi$, since twisting permutes the family. The second follows from Theorem~\ref{thm:many} and multiplicativity, with no poles at the center. Nonnegativity of the second difference of a binomial coefficient gives the bound. More explicitly, replacing two entries $a,b$ with $a+1<b$ by $a+1,b-1$ cannot increase the sum, by Pascal's identity. Iterate until all entries differ by at most one.
+\end{proof}
+
+There are examples with arbitrarily many simultaneous blocks, with the characteristic allowed to vary. For each $g\ge2$ take a curve and one system $U$ as in \cite[Theorem 1]{triples}, so $h=2\cdot4^g$ and the image is $Q_8$. The stabilizer of $U$ under quadratic twists has size four. Indeed a stabilizing character is trivial on its kernel, and all four linear characters of $Q_8$ stabilize its unique irreducible two-dimensional representation. Use the $h/4$ distinct twists of $U$ as the pool of rank-two labels. Each label supplies four available characters from its own coset, and these cosets partition the $h$ characters. Thus with $k_0$ chosen labels and $1\le t\le 4k_0$ we obtain at least
+\begin{equation}\label{eq:large}
+ \binom{h/4}{k_0}\binom{4k_0}t
+\end{equation}
+distinct lines, provided $k_0\le h/4$. We may take $p>k_0+t$ with $p\equiv 7\bmod 8$ by Dirichlet's theorem. This construction requires no uniform comparison statement in small characteristic.
+
+\subsection*{An exact subfamily on four curves}
+Take the four curves of \cite[Theorem 1]{quaternion}, with $X$ the smooth completion of $y^2=\prod_{r\in R}(x-r)$ over $\F_{p^2}$. Restrict $V$ to sums from the $120$ determinant-one systems with geometric image $Q_8$, and the length-two labels to the $32$ quadratic characters. The table counts the non-tempered parameters in precisely this subfamily. Under our inputs these give lower bounds for cusp dimensions. They persist over every further constant extension.
+\begin{center}
+\begin{tabular}{@{}rllrrr@{}}
+\toprule
+$p$ & $R$ & $(h_0,h_1,h_2,h_3,h_4)$ & $\SO_5$ & $\SO_7$ & $\SO_9$\\
+\midrule
+7 & $1,2,3,4,5,6$ & $(11,1,3,0,0)$ & 224 & 26\,704 & 1\,597\,728\\
+13 & $1,3,4,9,10,12$ & $(7,2,0,6,0)$ & 640 & 73\,344 & 4\,303\,264\\
+17 & $0,8,9,11,14,16$ & $(0,10,0,4,1)$ & 832 & 92\,160 & 5\,310\,672\\
+41 & $0,6,20,26,27,40$ & $(5,0,6,0,4)$ & 896 & 99\,712 & 5\,764\,192\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+Here $h_j$ counts matchings of the six branch points with $j$ maximal absolute traces out of the four geometric twists. The trace calculation is that in \cite[Sections 3--4]{quaternion}. A central zero occurs for just one arithmetic sign of each maximal geometric class, with order four. Within each matching the maximal entries have a common sign for the representatives specified there, checked by the finite sums in the accompanying program. Twists by even subsets of the six branch points, taken modulo complements, form a group $D$ of order $16$ already over the ground field. These representatives multiply without a constant sign since the product of all six monic linear factors is a square on $X$. The stabilizer plane of each matching lies in this group. We may therefore interchange the two arithmetic signs separately in each matching to put all the zeros in its first half. The same applies over constant extensions, since the normalized maximal eigenvalues are signs, and the other eigenvalues never become central by \cite{quaternion}.
+
+For example the $\SO_7$ column is
+\[
+ 32\left(\binom{120}2-\binom{120-\sum j h_j}2\right)
+    + 8\sum_j h_j\binom{4j}2 .
+\]
+The two terms count one and two quadratic blocks respectively. To compute every coefficient, work in one half with $60$ rows and $16$ columns. A row is a geometric twist in a matching, and its set of eligible columns is the translate in $D$ of the union of the cosets with maximal trace. The other arithmetic half has the identical pattern on the other $16$ columns, with no edges between halves. For $S\subset D$ put $a(S)$ equal to the number of rows contained in $S$, counting empty rows. Then the non-tempered count for rank $n$ is
+\begin{equation}\label{eq:poly}
+ [z^n]\left\{\left(\sum_{S\subset D}
+      (1+z)^{a(S)+|S|}(-z)^{16-|S|}\right)^2-(1+z)^{120}\right\}.
+\end{equation}
+Indeed for a fixed set of chosen rows with union $U$ the sum over $S\supset U$ of $(1+z)^{|S|}(-z)^{16-|S|}$ is $(1+z)^{|U|}$. The subtraction removes the choices with no length-two blocks. The companion calculation checks \eqref{eq:poly} independently by a recurrence over unions. Its coefficients for $n\ge p$ count tested parameters only, unless the full hypotheses are verified separately for that rank.
+
+\begin{thebibliography}{99}
+\bibitem{GLR} D. Gaitsgory, V. Lafforgue and S. Raskin,
+\href{https://arxiv.org/abs/2612.29494}{The unramified Arthur--Ramanujan conjecture}, 2026.
+\bibitem{Gen} D. Gaitsgory, V. Lafforgue and S. Raskin,
+\href{https://arxiv.org/abs/2603.26925}{Tempered vs generic automorphic functions and the canonical filtration on automorphic functions}, 2026.
+\bibitem{Exc} D. Gaitsgory, K. Lin and W. Reeves,
+\href{https://arxiv.org/abs/2602.11343}{On the excursion algebra}, 2026.
+\bibitem{GR} D. Gaitsgory and S. Raskin,
+\href{https://arxiv.org/abs/2508.02237}{Geometric Langlands in positive characteristic from characteristic zero}, Theorem 1.3.9 and Corollary 1.5.6.
+\bibitem{full} OpenAI,
+\href{https://github.com/openai/math/blob/main/preprints/The-Restricted-Geometric-Langlands-Equivalence-in-Positive-Characteristic-September-24-2026/paper.pdf}{The restricted geometric Langlands equivalence in positive characteristic}, 2026.
+\bibitem{Laf} L. Lafforgue, \href{https://doi.org/10.1007/s002220100174}{Chtoucas de Drinfeld et correspondance de Langlands}, Invent. Math. 147 (2002), 1--241.
+\bibitem{AGK} D. Arinkin, D. Gaitsgory, D. Kazhdan, S. Raskin, N. Rozenblyum and Y. Varshavsky, \href{https://arxiv.org/abs/2010.01906v2}{The stack of local systems with restricted variation and geometric Langlands theory with nilpotent singular support}, Sections 2--3 and 24--25.
+\bibitem{Ind} D. Gaitsgory, \href{https://arxiv.org/abs/1105.4857}{Ind-coherent sheaves}, Sections 4, 7 and 11.
+\bibitem{Deligne} P. Deligne, \href{https://www.numdam.org/item/PMIHES_1980__52__137_0/}{La conjecture de Weil. II}, Publ. Math. IHÉS 52 (1980), 137--252.
+\bibitem{single} Companion research draft, \href{https://github.com/arhancanli/langlands-research/blob/main/claims/occurs.pdf}{Cuspidal lifts with a single Arthur block}, 2026.
+\bibitem{fiber} Companion research draft, \href{https://github.com/arhancanli/langlands-research/blob/main/claims/fiber.pdf}{A dimension obstruction to cuspidality}, 2026.
+\bibitem{triples} Companion research draft, \href{https://github.com/arhancanli/langlands-research/blob/main/claims/triples.pdf}{A family of spherical lifts in every genus}, 2026.
+\bibitem{quaternion} Companion research draft, \href{https://github.com/arhancanli/langlands-research/blob/main/claims/quaternion.pdf}{Quaternion systems with four central zeros}, 2026.
+\end{thebibliography}
+\end{document}

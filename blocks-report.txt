@@ -1,0 +1,24 @@
+Lean (version 4.35.0, arm64-apple-darwin24.6.0, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)
+56a005855ea17e0b0958f73ec801ae140b0a1679
+Replaying 13650 declarations from an empty kernel at trust level 0
+Axioms [Classical.choice, Quot.sound, propext]
+PASS QV.Blocks.lower_slot
+PASS QV.Blocks.upper_slot
+PASS QV.Blocks.either_side
+PASS QV.Blocks.same_label
+PASS QV.Blocks.square_terms
+PASS QV.Blocks.max_neighbor
+PASS QV.Blocks.long_cost
+PASS QV.Blocks.one_long_string
+PASS QV.Blocks.transfer
+PASS QV.Blocks.tangent
+PASS QV.Blocks.sharp_lower
+PASS QV.Blocks.single_count
+PASS QV.Blocks.column_sum
+PASS QV.Blocks.row_sum
+PASS QV.Blocks.union_transform
+PASS QV.Blocks.no_shift_eigenvector
+PASS QV.Blocks.shift_minus_scalar_injective
+PASS QV.Blocks.no_generalized_vector
+PASS QV.Blocks.trace_injective
+PASS QV.Blocks.trace_one

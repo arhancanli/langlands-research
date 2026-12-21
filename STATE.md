@@ -1,8 +1,10 @@
-# Langlands status, 21 December 2026, 16:14 Dubai
+# Langlands status, 21 December 2026, 16:28 Dubai
 
 These notes distinguish research proposals from formally replayed results. See [the research scope](PROGRAM.md) and the [arithmetic literature updates](GLOBAL.md).
 
 ## New candidates for review
+
+[Several Arthur blocks and cuspidal multiplicities](claims/20261221-blocks.md) proposes an exact test for all strings of length at most two in split odd special orthogonal groups. Each length-two label needs its own central zero against the tempered part. A separate necessary condition on longer strings would make this a full classification for split SO₇. The argument assumes the full comparison and the single-block draft. Check the supported étale maps and central weights in the Levi argument. The example in characteristic 41 gives 99,712 non-tempered SO₇ parameters from quaternion and quadratic labels under these inputs.
 
 [A dimension obstruction to cuspidality](claims/20261221-fiber.md) proposes a constraint for every split semisimple group under the unramified comparison on the relevant components. The degree −1 adjoint summand must have at least as many actual fixed vectors on twisted first cohomology as the rank of the specialized centralizer. This would exclude all nonzero even Arthur orbits. The geometric bounds are the main review points. The 14 Lean results check the fixed-space calculation and numerical implications, including the formula for arbitrary string lengths.
 
