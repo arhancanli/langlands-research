@@ -1,0 +1,4 @@
+Lie orbit determinant over Z: 62 label patterns, 304 regular, 68 singular samples, largest matrix 55 by 55
+Separate boundary points over F_1009: 144 terminal weights
+Direct weight -1 tensor cancellation through length 64: 32768 exponents
+Dimension, signs, determinant and all adjacent labels through N=240: 3973 cases

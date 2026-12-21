@@ -4,10 +4,11 @@ These are unrefereed drafts. The Lean links list selected statements. Several ar
 
 ## Global function fields
 
-The proposed general formula tests which global parameters contribute to the everywhere spherical cusp space. The several-block and single-block papers provide checks from different approaches. The quaternion and triple constructions of central zeros are independent of the trace comparison. The ramified differential argument needs an additional compatibility theorem.
+The proposed general criterion tests which global parameters contribute to the everywhere spherical cusp space. The classical-groups paper reduces it to central zeros at consecutive lengths and constructs examples reaching the resulting Satake bounds. The several-block and single-block papers use other approaches. The quaternion and triple constructions of central zeros are independent of the trace comparison. The ramified differential argument needs an additional compatibility theorem.
 
 | Manuscript | Pages | Source | Review | Lean |
 |---|---:|---|---|---|
+| [Consecutive strings and the spherical cusp spectrum](claims/strings.pdf) | 9 | [TeX](claims/strings.tex) | [Guide](claims/20261221-strings.md) | [Theorems](strings.roots) |
 | [A local formula for spherical cusp multiplicity](claims/formula.pdf) | 16 | [TeX](claims/formula.tex) | [Guide](claims/20261221-formula.md) | [Theorems](formula.roots) |
 | [Several Arthur blocks and cuspidal multiplicities](claims/blocks.pdf) | 12 | [TeX](claims/blocks.tex) | [Guide](claims/20261221-blocks.md) | [Theorems](blocks.roots) |
 | [A dimension obstruction to cuspidality](claims/fiber.pdf) | 7 | [TeX](claims/fiber.tex) | [Guide](claims/20261221-fiber.md) | [Theorems](fiber.roots) |

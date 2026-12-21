@@ -1,8 +1,10 @@
-# Langlands status, 21 December 2026, 17:11 Dubai
+# Langlands status, 21 December 2026, 17:24 Dubai
 
 These notes distinguish research proposals from formally replayed results. See [the research scope](PROGRAM.md) and the [arithmetic literature updates](GLOBAL.md).
 
 ## New candidates for review
+
+[Consecutive strings](claims/20261221-strings.md) reduces the proposed test for all classical types to central zeros for neighboring labels. For the matrix dual groups it gives a sharp uniform bound on the largest standard Satake absolute value and constructions at every permitted maximum length for every genus at least two. The application to cusp forms uses the general multiplicity draft and its unramified comparison inputs. The geometric argument is still under review.
 
 [A local formula for spherical cusp multiplicity](claims/20261221-formula.md) proposes a test for every semisimple parameter, using the whole arithmetic fiber and a polynomial divisibility condition. Theorem 1 concerns local systems alone. Corollary 2 applies the unramified trace comparison to split semisimple groups under its characteristic assumptions. The most important checks are the étale reduction, equivariant free algebra model, identification of the cup-product differential and passage to supported sections. The determinant ideal admits two proofs. The elementary one, a filtration argument and the exterior equations have selected formal checks. The geometric proof needs independent review.
 

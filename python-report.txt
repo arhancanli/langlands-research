@@ -355,6 +355,11 @@ PASS unique exterior sign at transpositions and nonnegative endomorphism cost at
 PASS five Sylow-2 subgroups, quotient map on 57600 products, 49 ordinary inner products
 PASS every exterior and symmetric square identity for W and Y and every odd power of W
 PASS sharp coprimality tests on the two remaining pairs of spectra
+## check_strings.py
+Lie orbit determinant over Z: 62 label patterns, 304 regular, 68 singular samples, largest matrix 55 by 55
+Separate boundary points over F_1009: 144 terminal weights
+Direct weight -1 tensor cancellation through length 64: 32768 exponents
+Dimension, signs, determinant and all adjacent labels through N=240: 3973 cases
 ## check_supply.py
 lattices 2 1 subspaces 4 t-stable 4 full bounds 4 2 3
 lattices 2 2 subspaces 51 t-stable 11 full bounds 10 4 7

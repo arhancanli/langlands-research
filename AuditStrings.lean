@@ -1,0 +1,3 @@
+import StringsWeight
+import StringsFactors
+import StringsDimension

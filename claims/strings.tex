@@ -1,0 +1,343 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=29mm,top=27mm,bottom=27mm,headheight=14pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs,xcolor,fancyhdr,microtype,enumitem}
+\definecolor{ink}{HTML}{172940}
+\definecolor{teal}{HTML}{086A68}
+\usepackage[colorlinks=true,linkcolor=teal,urlcolor=teal,citecolor=teal,pdftitle={Consecutive strings and the spherical cusp spectrum},pdfauthor={Research draft}]{hyperref}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\footnotesize\color{teal}\textsc{Langlands research}\enspace / \enspace Global function fields}
+\fancyhead[R]{\footnotesize\color{ink}Review draft \enspace 21 December 2026}
+\fancyfoot[L]{\footnotesize\color{ink}Consecutive strings and the spherical cusp spectrum}
+\fancyfoot[R]{\footnotesize\color{ink}\thepage}
+\renewcommand{\headrulewidth}{0.35pt}
+\setlength{\parskip}{3pt}
+\setlength{\parindent}{1em}
+\setlist{itemsep=3pt,topsep=4pt,leftmargin=1.6em}
+\setlength{\emergencystretch}{1.8em}
+\allowdisplaybreaks[2]
+\newtheorem{thm}{Theorem}
+\newtheorem{lem}[thm]{Lemma}
+\newtheorem{cor}[thm]{Corollary}
+\newtheorem{prop}[thm]{Proposition}
+\newcommand{\A}{\mathbb A}
+\newcommand{\C}{\mathbb C}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\OO}{\mathcal O}
+\newcommand{\GL}{\mathrm{GL}}
+\newcommand{\authnote}[1]{{\small\noindent\color{teal}#1\par}}
+\newcommand{\F}{\mathbb F}
+\newcommand{\SL}{\mathrm{SL}}
+
+\newcommand{\Sp}{\mathrm{Sp}}
+\newcommand{\SO}{\mathrm{SO}}
+\newcommand{\Lie}{\operatorname{Lie}}
+\newcommand{\Ad}{\operatorname{Ad}}
+\newcommand{\Sym}{\operatorname{Sym}}
+\newcommand{\Hom}{\operatorname{Hom}}
+\newcommand{\bo}{\boxtimes}
+\newcommand{\Gm}{\mathbb G_m}
+\newcommand{\barx}{X_{\overline{\F}_q}}
+\newcommand{\std}{\mathrm{std}}
+\newcommand{\sgn}{\operatorname{sgn}}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\lk}{\mathfrak l}
+\newcommand{\frob}{\operatorname{Frob}}
+\begin{document}
+\begin{center}
+{\Large\bfseries\color{ink}Consecutive strings and the spherical cusp spectrum\par}
+\medskip
+{\small\color{teal}An explicit central-value test for split classical groups over function fields}
+\end{center}
+\authnote{Research draft, 21 December 2026. The occurrence statements use the proposed geometric formula of \cite{formula}. The reduction of that polynomial test to successive lengths is the subject of this paper.}
+
+\begin{abstract}
+For an elliptic Arthur parameter with symplectic or orthogonal dual group, we reduce a proposed occurrence formula to central zeros between strings of consecutive lengths. Each string of length $d>1$ needs a string of length $d-1$ with a central zero for the tensor product of their labels. Repetitions of a label at different lengths are allowed. We compute the characteristic determinant on the homomorphism spaces between successive weights, and prove that a missing factor cannot be supplied by central zeros of arbitrarily high order elsewhere. We treat central isogenies and explain the different conclusion in type $A$. For the symplectic and orthogonal matrix duals we derive a sharp uniform bound on the largest standard Satake absolute value, and give finite-image constructions attaining every permitted maximum length in every genus at least two.
+\end{abstract}
+
+\section{Criterion}
+Let $X/\F_q$ be a smooth projective geometrically connected curve. Fix $k=\overline{\Q}_\ell$, $\ell\nmid q$, an identification with $\C$ and the positive square root of $q$. We work at everywhere hyperspecial level. Write $\nu(\frob_x)=q^{\deg x}$ for geometric Frobenius. Let $G$ be split connected semisimple, with dual $L$. First take $L$ equal to $\Sp_{2n}$, $\SO_{2n+1}$ or $\SO_{2n}$, with semisimple group understood.
+
+Write $S_d=\Sym^{d-1}(k^2)$ for the irreducible $\SL_2$-module of dimension $d$. Take an elliptic Arthur parameter $(\tau,\phi)$, a pure semisimple weight-zero Weil $L$-system commuting with an algebraic $\phi:\SL_2\to L$, with finite joint centralizer. On the standard representation write
+\begin{equation}\label{eq:strings}
+ \bigoplus_{(R,d)\in\mathcal A} R\bo S_d,\qquad
+ y=\bigoplus_{(R,d)\in\mathcal A} R[d],\qquad
+ R[d]=\bigoplus_{i=0}^{d-1}R\nu^{(1-d+2i)/2}.
+\end{equation}
+Here $y$ denotes the specialization. A label is an isomorphism class of an irreducible system $R$. The pairs $(R,d)$ are distinct. Each $R$ is self-dual and
+\begin{equation}\label{eq:sign}
+ \sgn(R)=\epsilon(-1)^{d-1},\qquad
+ \epsilon=1\text{ in the orthogonal case},\quad
+ \epsilon=-1\text{ in the symplectic case}.
+\end{equation}
+Indeed a non-self-dual pair or a self-dual pair of the wrong sign would give a positive-dimensional centralizer, as would multiplicity greater than one of a pair of the right sign. This follows by separating the isotypic spaces with their nondegenerate multiplicity pairings. Passing to determinant one does not remove a connected centralizer. In even orthogonal dimension retain the given orientation and conjugacy class throughout.
+
+\begin{thm}\label{thm:strings}
+For these data the polynomial divisibility condition of \cite[Theorem 1]{formula} is equivalent to the condition
+\begin{equation}\label{eq:step}
+ \boxed{\ \forall (R,d)\in\mathcal A,\ d\ge2,\quad
+ \exists (S,d-1)\in\mathcal A\quad
+ L(X,R\otimes S,1/2)=0.\ }
+\end{equation}
+In particular the condition is unchanged by replacing zeros by higher-order zeros. With the geometric formula and the unramified comparison, the generalized cusp multiplicity for the global excursion character of $y$ is one if \eqref{eq:step} holds and zero otherwise. Every cusp parameter then arises from such an elliptic pair.
+\end{thm}
+
+The $L$-function is the rational continuation of the Euler product of inverse factors $\det(1-q^{-s\deg x}\frob_x\mid R\otimes S)^{-1}$. The two inputs to the automorphic implication are the proposed calculation of supported sections in \cite[Theorem 1]{formula} and the full comparison in \cite[Section 1.1]{GLR}, using \cite{gen,GR,full}. We retain the characteristic and group hypotheses there, in particular \cite[Section 0.1.9]{GR} and \cite[Hypotheses 1.1--1.2]{full}. The algebraic factorization below needs no automorphic comparison. The implication concerns globally specified parameters. For a character of the spherical operators one sums over all distinct passing global parameters with those eigenvalues.
+
+A first consequence of \eqref{eq:step} is that all lengths from one up to the maximum $D_{\max}$ must occur. Further, every single label at a given length must pass the test. An appropriate zero at length $d+1$ cannot replace the required one at $d-1$. For a symplectic dual with $D_{\max}=2$ one recovers the individual central-value tests of \cite{blocks}, since a product of these $L$-functions has no pole at the center.
+
+\section{The multiplicity spaces and their forms}\label{sec:model}
+
+Use the notation of \cite{formula}. Set
+\[
+ \lambda(z)=\phi(\diag(z,z^{-1})),\quad
+ J=Z_L(y),\quad D=Z_L(\tau,\phi),\quad
+ \lk_j=(\Lie L)_{\lambda=j},\quad V=\lk_2^\tau .
+\]
+Write $e$ for the raising element. We recall the short group calculation to make the criterion explicit. The centralizer $J$ preserves individual weights, by purity, so $J=Z_L(\tau,\lambda)$. On $(\Lie L)^\tau$ every trivial $\SL_2$ summand would lie in $\Lie D=0$. Thus raising gives an isomorphism from $\Lie J$ to $V$. In particular $J^\circ e$ is open, dense and equal to $Je$. The stabilizer of $e$ in $J$ fixes the entire triple since the lowering element is determined in weight $-2$ by its bracket with $e$. It follows that $J=J^\circ D$.
+
+Define
+\begin{align*}
+ B&=H^1(\barx,(\lk_{-1})_\tau)^{F=q^{1/2}},&
+ \delta&=\det(B^\vee),\\
+ \Delta(\eta)&=\det\left(\Lie J\longrightarrow V,\ a\mapsto[a,\eta]\right),&
+ P_\delta(ge)&=\delta(g).
+\end{align*}
+Use $F$ for geometric Frobenius, and normalize $\Delta(e)=1$. The test asks that the rational function $P_\delta/\Delta$ extend to a polynomial on $V$. Well-definedness uses triviality of $\delta$ on $D$ as in \cite[Lemma 5]{formula}. For the matrix groups here the parity argument below gives this directly. To compute the functions it suffices to use $J^\circ$, by density. In particular any nonzero polynomial of a specified relative character on $J^\circ$ is determined up to scalar, since it is nonzero on the open orbit.
+
+For each label $R$, all its lengths have a common parity by \eqref{eq:sign}. Let $U^R_h$ be its multiplicity space in standard weight $h$ for $\lambda$. For nonnegative indices put
+\begin{equation}\label{eq:a}
+ a^R_h=\dim U^R_h
+ =\#\{d:(R,d)\in\mathcal A,\ d>h,\ d\equiv h+1\bmod 2\}.
+\end{equation}
+Thus $a^R_h-a^R_{h+2}$ is either zero or one, equal to one exactly when $(R,h+1)$ occurs. We identify $U^R_{-h}$ with $(U^R_h)^\vee$ for $h>0$. As a consequence of \eqref{eq:sign}, the pairing on the full multiplicity space for $R$ is symmetric for odd lengths and alternating for even lengths. In particular $U^R_0$ always carries a symmetric form when nonzero. Therefore
+\begin{equation}\label{eq:J}
+ J^\circ=\prod_R\left(\SO(U^R_0)\times\prod_{h>0}\GL(U^R_h)\right).
+\end{equation}
+We omit zero spaces and allow $\SO_1=1$. The special orthogonal condition on the full space is automatic on this connected group.
+
+\begin{lem}\label{lem:arrows}
+For a fixed $R$ suppress the superscript. Its contribution to $V$ consists of arbitrary arrows
+\[
+ A_h: U_h\longrightarrow U_{h+2}\quad(h\ge0,\ a_{h+2}>0)
+\]
+and, in the even-length case, a variable $Q_1\in\Sym^2 U_1$. In the odd-length case let $Q_0:U_0^\vee\to U_0$ be the fixed inverse symmetric form. The full $V$ is the direct sum of the contributions. The action on an arrow is $A_h\mapsto g_{h+2} A_h g_h^{-1}$ and that on a symmetric matrix is $Q_h\mapsto g_h Q_h g_h^{\mathsf t}$.
+\end{lem}
+\begin{proof}
+Taking $\tau$-invariants leaves precisely the skew-adjoint endomorphisms of the multiplicity spaces, separately for each irreducible label. In degree two their entries $h\to h+2$ and $-h-2\to-h$ determine one another by the adjoint rule. The sole self-paired entry goes from $-1$ to $1$. Here the multiplicity form is alternating, so the skew-adjoint condition makes this entry symmetric.
+\end{proof}
+
+Define recursively for all successive spaces in the chain
+\begin{equation}\label{eq:F}
+ Q_{h+2}=A_h Q_h A_h^{\mathsf t},\qquad F_h=\det Q_h\quad(h>0).
+\end{equation}
+Each $F_h$ is a nonzero polynomial of relative character $(\det g_h)^2$. Indeed all $Q_h$ can be made identity matrices by choosing orthonormal bases, starting with the identity matrix and using coordinate projections. We write $F^R_h$ when labels might be ambiguous.
+
+\section{The fixed-vector determinant}
+
+For two labels of opposite length parity set
+\[
+ b_{RS}=\dim H^1(\barx,R\otimes S)^{F=q^{1/2}}.
+\]
+This dimension need not be replaced by an algebraic multiplicity.
+\begin{lem}\label{lem:even}
+The integer $b_{RS}$ is even and it is positive exactly when $L(X,R\otimes S,1/2)=0$.
+\end{lem}
+\begin{proof}
+The system $R\otimes S$ is symplectic and pure of weight zero. The degree zero and degree two factors do not vanish at the center by weights, so the assertion about positivity follows from the cohomological formula. For parity use the argument of \cite[Lemma 5]{formula}. The symplectic system has even central order by the product formula of \cite[Theorem 3.2.1.1]{Laumon}. Dual pairs have equal orders, orthogonal constituents occur in even multiplicity and irreducible symplectic constituents have determinant one and unramified sign $+1$. On the generalized $1$-space for $q^{-1/2}F$ the invariant symmetric form of Poincaré duality is nondegenerate. The logarithm of the normalized Frobenius is skew-adjoint for this form. Its rank is even by the alternating form obtained by composing with the logarithm. Its kernel is the actual fixed space, so that space too has even dimension.
+\end{proof}
+
+\begin{prop}\label{prop:gamma}
+For each nonzero $U_h^R$, $h>0$, put
+\[
+ \gamma^R_h=\sum_{S:(S,h)\in\mathcal A} b_{RS}.
+\]
+Then $\delta$ on $J^\circ$ is the product of $(\det g_h^R)^{\gamma^R_h}$, and, up to a nonzero scalar,
+\begin{equation}\label{eq:P}
+ P_\delta=\prod_{R,h>0} (F^R_h)^{\gamma^R_h/2}.
+\end{equation}
+\end{prop}
+\begin{proof}
+The Lie algebra is the symmetric square of the standard module in the symplectic case, and its exterior square in the orthogonal case. Weight $-1$ pairs precisely an even and an odd weight. Thus in either case one takes each cross term once. For the exponent on $\GL(U_h^R)$ in $\det B^\vee$, the term involving weight $-h$ contributes $b_{RS}a^S_{h-1}$ and that involving $h$ contributes $-b_{RS}a^S_{h+1}$. Here $S$ ranges over the labels of opposite parity and $h=1$ allows the weight-zero space. The difference of these two counts singles out precisely length $h$. The actions of the zero-weight factors enter only through their determinants, which are one on $\SO(U_0^R)$ even in dimension two.
+
+On $D$ each pair $(R,d)$ has a sign by Schur's lemma. Each weight $-1$ term from two such pairs contributes a product of signs raised to an even exponent by Lemma~\ref{lem:even}. This proves $\delta|_D=1$. The right side of \eqref{eq:P} has the indicated character by \eqref{eq:F}, so equality up to a nonzero constant follows on the dense orbit.
+\end{proof}
+
+
+\section{Factoring the orbit determinant}
+
+Again fix a label $R$. Split its nonzero positive weights into maximal consecutive intervals $I=[s,t]$ of constant dimension, with step two. A singleton is allowed. Define
+\[
+ H_I=\prod_{h=s,s+2,\ldots,t-2}\det A_h,\qquad
+ T_I=
+ \begin{cases}
+  \det A_0 & s=2,\ a_0=a_2,\\
+  F_s & \text{otherwise}.
+ \end{cases}
+\]
+Only square arrows occur in these determinants. An empty product equals one.
+
+\begin{prop}\label{prop:delta}
+Up to a nonzero scalar,
+\[
+ \Delta=\prod_R\prod_{I} T_I H_I .
+\]
+For each interval $I=[s,t]$ its factor $T_I H_I$ divides $F_t$.
+\end{prop}
+\begin{proof}
+The relative character of $\Delta$ on $J^\circ$ is $\det(V)$ since this connected reductive group has trivial adjoint determinant. By Lemma~\ref{lem:arrows} the exponent on $\det g_h$ is
+\[
+ c_h=
+ \begin{cases}
+   a_1+1-a_3 & h=1,\\
+   a_{h-2}-a_{h+2} & h\ge2.
+ \end{cases}
+\]
+Indeed $\det(\Sym^2 g_1)=(\det g_1)^{a_1+1}$, by diagonalization on a torus. All $\SO(U_0)$ determinants are trivial. On an interval the character of $H_I$ is $\det g_t/\det g_s$. That of $T_I$ is $(\det g_s)^2$ except for the indicated start at weight two with $a_0=a_2$, when it is $\det g_s$. At the right endpoint there is always a drop by one in dimension, including the drop to the zero space. At the left endpoint there is a drop by one from the preceding space, counting a virtual preceding dimension $a_1+1$ for weight one, except in the special weight-two case. Thus the exponents of $T_I H_I$ on the interval are exactly $c_h$, also when $s=t$. No other positive-weight character occurs. The displayed product is nonzero by the projection example, so density proves the formula.
+
+Finally $F_t=F_s H_I^2$ by the determinant multiplication rule. In the exceptional start case $F_s=(\det Q_0)(\det A_0)^2$. This proves the asserted divisibility.
+\end{proof}
+
+\begin{lem}\label{lem:witness}
+For each terminal weight $t$ of a fixed label $R$ there is a point of $V$ at which $\Delta=0$ and all $F^S_h$ except $F^R_t$ are nonzero.
+\end{lem}
+\begin{proof}
+For the other labels and for earlier weights choose identity forms and coordinate projections. Write $a=a_t$. If $t=1$, choose $Q_1=\diag(1,\ldots,1,0)$ of size $a$. If $t\ge2$ and $a_{t-2}=a$, use this same diagonal matrix as $A_{t-2}$, of determinant zero. It is an internal arrow of the interval or the special initial arrow from weight zero. In both cases the determinant in Proposition~\ref{prop:delta} vanishes. In the remaining case $a_{t-2}=a+1$, take $A_{t-2}$ with rows
+\[
+ e_1^{\mathsf t},\ldots,e_{a-1}^{\mathsf t},
+ \quad e_a^{\mathsf t}+\sqrt{-1}\,e_{a+1}^{\mathsf t}.
+\]
+It has full rank but $F_t=0$ and $t$ is a singleton interval with $T_I=F_t$. This construction works also for $a=1$. In the first case $t=1$ the interval is likewise a singleton and $T_I=F_t$. In every case $Q_t$ has precisely its last coordinate null. Since $a_{t+2}=a-1$, dropping that coordinate restores the identity form if a next space exists. Continue with projections thereafter.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:strings}]
+The terminal weights $t$ of $R$ are exactly the positive indices with $(R,t+1)\in\mathcal A$. By Lemma~\ref{lem:even}, the condition at such an index is $\gamma^R_t/2\ge1$. If this holds throughout, the product in \eqref{eq:P} supplies a separate copy of $F^R_t$ for every interval. Proposition~\ref{prop:delta} gives divisibility by their required factors simultaneously. If it fails, the point of Lemma~\ref{lem:witness} has $P_\delta\ne0$ and $\Delta=0$, precluding polynomial divisibility. This proves both directions. Apply \cite[Theorem 1 and Corollary 2]{formula} for the stated implications.
+\end{proof}
+
+
+\section{Other central forms}
+
+\begin{cor}\label{cor:adj}
+For a general split semisimple group the polynomial criterion is a conjunction over the simple adjoint factors of its dual. On each factor of type $B,C,D$, use the matrix rule \eqref{eq:step} on the common central extension of the Weil group described below. The tensors in the rule descend to $X$. On a type $A$ factor the criterion holds exactly when the Arthur $\SL_2$ projects trivially to that factor.
+\end{cor}
+\begin{proof}
+Pass from $L$ to $L_{\rm ad}$. A central isogeny induces an equivariant identification on the Lie algebras in characteristic zero. The centralizers have the same Lie algebras under this identification, and the maps on their identity components are isogenies. These assertions follow by taking simultaneous invariants in the Lie algebras and using smoothness. In particular ellipticity can be checked factor by factor. Both $V$ and $B$ are direct sums, and $\Delta$ and $P_\delta$ are products. For the latter equality compare on the open orbit for the identity component, using \cite[Lemma 5]{formula} for the original and the adjoint group. Divisibility is separate in the disjoint variable sets. For instance one can hold every other entry at its raising vector.
+
+Let $L_0\to L_1$ be the map to a simple adjoint factor from a standard matrix form, using $\SL_m$ in type $A$. Let $W_X$ denote the unramified Weil group of the curve. Pull back the map along $\tau_1:W_X\to L_1(k)$ to get
+\[
+ \widetilde W_X=W_X\times_{L_1(k)}L_0(k).
+\]
+This is an extension by the finite central kernel. It is equipped with a continuous lift to $L_0(k)$ and the lifted $\SL_2$ commutes with it, since $\SL_2$ is simply connected and connected. Indeed the finite central commutator is constant on $\SL_2$. The lifted Weil image has reductive Zariski closure by the central isogeny. All ordinary weights of the lift are zero, since weight zero may be checked on any positive powers of torus characters and a multiple of each descends. The multiplicity-space argument now applies with irreducibles of $\widetilde W_X$. In the symplectic and orthogonal cases the kernel acts by the same scalar sign on each label. Every pair tensor descends, and its Euler product and cohomology are those for an actual Weil system on $X$. This gives exactly the calculation on the adjoint Lie algebra. A decomposition into simple factors takes care of low-rank coincidences, including type $D_2$.
+
+For $\SL_m$ ellipticity forces the full standard representation to be a single irreducible $R\bo S_d$. More than one constituent or a multiplicity would leave a positive-dimensional centralizer in determinant one. All weights in the adjoint module are even. When $d>1$, the orbit determinant has positive degree while $B=0$, so the criterion fails. For $d=1$ both determinants are one.
+\end{proof}
+
+The assertion deals only with parameters already given in the specified global group. It imposes no assertion that a parameter of an adjoint group lifts on $W_X$.
+
+
+\section{A sharp bound on the largest Satake absolute value}\label{sec:bound}
+
+Let $N$ be the dimension of the standard representation of the matrix dual. For an Arthur parameter write $D_{\max}$ for its largest string length. At a closed point $x$ put $q_x=q^{\deg x}$. By purity the largest absolute value among the standard eigenvalues of the normalized Satake parameter of $y$ is exactly $q_x^{(D_{\max}-1)/2}$. In particular this exponent is the same at all places.
+
+Define the two increasing functions of a positive integer $u$ by
+\begin{align}
+ C_-(u)&=\frac{u(u+1)}2+\lceil u/2\rceil^2,\label{eq:sp}\\
+ C_+(u)&=\frac{u(u+1)}2+\lfloor u/2\rfloor(\lfloor u/2\rfloor+1).\label{eq:so}
+\end{align}
+Use $C_-$ for a symplectic dual, $C_+$ for an orthogonal dual. The sign refers to the form on the dual standard representation.
+
+\begin{thm}\label{thm:max}
+For the matrix duals, every parameter passing the polynomial criterion satisfies $C_\epsilon(D_{\max})\le N$. For $\SO_6$ as dual one has the stronger $D_{\max}=1$. These restrictions are sharp, in the following sense.
+
+Fix $g\ge2$, a prime $p\equiv5,7\bmod8$ and a finite list of such matrix groups. There is a single curve of genus $g$ over a finite extension of $\F_p$ such that, simultaneously for all groups on the list, \emph{every} positive length $u$ allowed as a maximum by these restrictions is the maximum of some passing parameter. This holds over every further finite constant extension.
+
+With the inputs of Theorem~\ref{thm:strings} for the groups on the list, these are sharp bounds on the standard Satake absolute values of everywhere spherical cusp forms. In particular, at fixed genus at least two, allowing the field and curve to vary, the predicted largest exponent grows as $\sqrt{N/3}+O(1)$ in either family.
+\end{thm}
+
+For example, the beginning of the table is
+\begin{center}
+\begin{tabular}{c*{8}{r}}
+\toprule
+$u$ &1&2&3&4&5&6&7&8\\
+\midrule
+$C_-(u)$ &2&4&10&14&24&30&44&52\\
+$C_+(u)$ &1&5&8&16&21&33&40&56\\
+\bottomrule
+\end{tabular}
+\end{center}
+For split $\SO_9$ the dual dimension is eight and the maximum is at most two. For split $\SO_{11}$ a maximum of three forces exactly $R[3]+\chi[2]+S[1]$, with $R,S$ symplectic of rank two and $\chi^2=1$. Both $L(X,R\otimes\chi,1/2)$ and $L(X,S\otimes\chi,1/2)$ must vanish. It is allowed that $R=S$.
+
+\begin{proof}[Proof of the upper bound]
+Theorem~\ref{thm:strings} requires every length $j$ from one to $D_{\max}$. A nonzero symplectic label has rank at least two and an orthogonal label has rank at least one. Thus in addition to the triangular number one pays at least the sum of the odd lengths in the symplectic-dual case, and at least the sum of the even lengths in the orthogonal-dual case. These sums give \eqref{eq:sp} and \eqref{eq:so}. For $\SO_6$ a length two would leave an orthogonal dimension two at length one, necessarily of determinant one. Two character summands would coincide, and an irreducible orthogonal rank-two system cannot have image in the torus $\SO_2$. This rules out length two. The asymptotic follows from $C_\epsilon(u)=3u^2/4+O(u)$ once sharpness is shown.
+\end{proof}
+
+\subsection{Finite-image systems used for padding}
+
+\begin{lem}\label{lem:padding}
+On any curve of genus $g\ge2$ in odd characteristic, after finite constant extension, one can choose arbitrarily many pairwise geometrically distinct irreducible rank-two symplectic systems of finite image of order greater than eight. One can also choose arbitrarily many pairs of geometrically distinct irreducible orthogonal rank-two systems of finite image with product of determinants one, all members of the pairs distinct geometrically. For each finite request one extension suffices.
+\end{lem}
+\begin{proof}
+By the prime-to-$p$ surface presentation \cite[Exposé XIII, Corollaire 2.12]{SGA}, the geometric fundamental group surjects onto any two-generated finite $2$-group. Send two of the first generators of the handles to the required generators and their partners to one. Take $\zeta$ of order $2^m$ with $m\ge3$. Use the groups generated by
+\[
+ r=\diag(\zeta,\zeta^{-1}),\qquad
+ s_{\pm}=\begin{pmatrix}0&1\\ \pm1&0\end{pmatrix}.
+\]
+With $s_-$ one gets a symplectic irreducible by the two distinct eigenlines of $r$ being exchanged. With $s_+$ one gets an orthogonal irreducible preserving the symmetric matrix $s_+$. On this same dihedral quotient a second representation sends $r$ to $r^3$ and fixes $s_+$. It is inequivalent since $3\not\equiv\pm1\bmod 2^m$, with the same determinant. Vary $m$ to distinguish orders of images.
+
+For each finite collection, all quotient maps can be fixed by one power of a Frobenius lift since there are only finitely many maps to each group. This lift of the corresponding power generates a section over the enlarged constant field, using the free procyclic absolute Galois group of a finite field. Send it to the identity for all quotient maps. Thus the systems extend, and the determinant equalities hold arithmetically and persist.
+\end{proof}
+
+
+\subsection{Filling all the lengths}
+
+\begin{proof}[Proof of sharpness in Theorem~\ref{thm:max}]
+Take the curve and a geometrically quaternionic $U$ of \cite[Theorem 1]{triples}. Thus $U$ is symplectic of rank two, its projective image is the four-group, and $L(X,U,1/2)=0$ persists over all further constant extensions. Write $1,a,b,ab$ for the four characters of its projective quotient. These are distinct even geometrically. Twisting $U$ by any of them gives $U$ again, since the quaternion group of order eight has just one irreducible representation of dimension two. Complete $a,b$ to independent geometric quadratic characters $a,b,c,d$ extending arithmetically, after a constant extension. This is possible since the geometric group has $2g$ independent quadratic characters. Choose all the auxiliary systems of Lemma~\ref{lem:padding} needed for the finite list on a common extension.
+
+For symplectic dual dimension $N$ take one string at each length $1\le j\le u$, with label $U$ at odd lengths and $1$ at even lengths. All products of successive labels are $U$. This uses $C_-(u)$ dimensions. Add $(N-C_-(u))/2$ distinct further symplectic systems of rank two at length one from Lemma~\ref{lem:padding}. This preserves the criterion and ellipticity.
+
+For orthogonal dual and $u\ge2$ start with one string at each length, with label $1$ at odd lengths and $U$ at even lengths. This has determinant one and uses $C_+(u)$ dimensions. Write $m=N-C_+(u)$. Any multiple of four can be filled with orthogonal pairs from Lemma~\ref{lem:padding} at length one. The following recipes handle the remainder, keeping all pairs of label and length distinct and total determinant one.
+\begin{itemize}
+\item For residue two, replace the single character at length one by $a,b,ab$. For residue three take $1,a,b,ab$.
+\item For residue one and $u\ge3$, add $a$ at length one and replace the label at length three by $a$. Both changes together preserve determinant one. Reusing $a$ at two lengths is essential to this recipe.
+\item For residue one and $u=2$, the excluded case $N=6$ would have $m=1$. Otherwise $m\ge5$. Replace the length-one label by the six characters $1,a,b,c,d,abcd$, and fill $m-5$ dimensions by pairs.
+\end{itemize}
+In each construction, at least one available neighbor for each longer string gives tensor $U$ up to isomorphism. All added length-one terms have no further condition.
+
+Finally if $u=1$ and the dual is orthogonal, take pairs as above together with a set of quadratic characters of size $0,1,6,3$ for $N$ congruent to $0,1,2,3$ modulo four respectively. Use the empty set, the trivial character, the six characters above or the triple $a,b,ab$. The size six is available since dimension two is outside the semisimple setting. This completes the proof. All criteria use geometric distinctness and the persistent zero, so the constructions work over every further extension.
+\end{proof}
+
+\begin{cor}\label{cor:many}
+For $u\ge2$ and split $\SO_{2n+1}$ with $2n=C_-(u)$, set
+\[
+ z=\binom{\lfloor(2g+6)/3\rfloor}{3}.
+\]
+On the curves of \cite[Theorem 1]{triples} there are at least
+\[
+  2\cdot 4^g\, z^{\lceil u/2\rceil}
+\]
+distinct passing parameters of maximum length $u$ over every further constant extension. With the automorphic inputs they give at least this many distinct spherical cusp eigencharacters. In particular we may take primes $p>n$ in the indicated congruence classes, as in \cite[Section 2]{single}.
+\end{cor}
+\begin{proof}
+Fix a quadratic character $\chi$ (including the trivial one) as label at every even length. Independently at every odd length take any of the $z$ labels $U_T\otimes\chi$ of \cite[Theorem 1]{triples}. Each consecutive tensor is an appropriate $U_T$. Distinct choices are recovered from the specialization by subtracting the multiplicities in weights $h$ and $h+2$ as in \eqref{eq:a}. The projective systems are distinct geometrically. There are $2\cdot4^g$ arithmetic quadratic characters since all geometric ones extend and have two choices of extension, with the choices made afresh over each field. For the spherical distinction use \cite[Lemma 3]{single}, or Chebotarev on the finite labels after separating the weights of each Frobenius.
+\end{proof}
+
+\section{What needs checking}
+
+The algebraic computation is independent of the construction of the spectral complex. In particular it can be tested by forming the matrix of the infinitesimal action directly, with $\SO(U_0)$ included, and comparing its determinant with Proposition~\ref{prop:delta}. A test using only the scalar action on the weight spaces would lose the internal square arrows. The examples attaining the bound additionally require the quaternion construction in \cite{triples}. The main unverified geometric input for the application to cusp forms is the proposed proof in \cite{formula}. Neither ramified multiplicities nor the full discrete spectrum are calculated here.
+
+\begin{thebibliography}{99}
+\bibitem{formula} Companion research draft, \href{https://github.com/arhancanli/langlands-research/blob/4d402af/claims/formula.pdf}{A local formula for spherical cusp multiplicity}, 2026.
+\bibitem{blocks} Companion research draft, \href{https://github.com/arhancanli/langlands-research/blob/main/claims/blocks.pdf}{Several Arthur blocks and cuspidal multiplicities}, 2026.
+\bibitem{triples} Companion research draft, \href{https://github.com/arhancanli/langlands-research/blob/main/claims/triples.pdf}{A family of spherical lifts in every genus}, 2026.
+\bibitem{single} Companion research draft, \href{https://github.com/arhancanli/langlands-research/blob/main/claims/occurs.pdf}{Cuspidal lifts with a single Arthur block}, 2026.
+\bibitem{SGA} A. Grothendieck et al., \href{https://arxiv.org/abs/math/0206203}{Revêtements étales et groupe fondamental (SGA 1)}, Exposé XIII.
+\bibitem{GLR} D. Gaitsgory, V. Lafforgue and S. Raskin, \href{https://arxiv.org/abs/2612.29494}{The unramified Arthur--Ramanujan conjecture}, 2026.
+\bibitem{gen} D. Gaitsgory, V. Lafforgue and S. Raskin, \href{https://arxiv.org/abs/2603.26925}{Tempered vs generic automorphic functions and the canonical filtration on automorphic functions}, 2026.
+\bibitem{GR} D. Gaitsgory and S. Raskin, \href{https://arxiv.org/abs/2508.02237}{Geometric Langlands in positive characteristic from characteristic zero}, Theorem 1.3.9 and Corollary 1.5.6.
+\bibitem{full} OpenAI, \href{https://github.com/openai/math/blob/main/preprints/The-Restricted-Geometric-Langlands-Equivalence-in-Positive-Characteristic-September-24-2026/paper.pdf}{The restricted geometric Langlands equivalence in positive characteristic}, 2026.
+\bibitem{Laumon} G. Laumon, \href{https://www.numdam.org/item/PMIHES_1987__65__131_0/}{Transformation de Fourier, constantes d'équations fonctionnelles et conjecture de Weil}, Publ. Math. IHÉS 65 (1987), 131--210.
+\end{thebibliography}
+\end{document}
