@@ -1,0 +1,6 @@
+SL2(5) projective generating pairs 2280 inner labels 38 full labels 19
+independent [(14400, 171)] same projective label [(120, 19), (240, 57)] outer automorphism control passed
+rank 2 labels 19 successful replacements 855 largest fibers [2, 1]
+rank 3 labels 19 successful replacements 28158 largest fibers [3, 3, 1]
+rank 4 labels 8 successful replacements 18214 largest fibers [4, 6, 4, 1]
+rank 6 labels 5 successful replacements 44545 largest fibers [4, 6, 4, 1, 0, 0]

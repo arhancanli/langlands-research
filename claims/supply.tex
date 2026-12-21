@@ -1,0 +1,392 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=29mm,top=27mm,bottom=27mm,headheight=14pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs,xcolor,fancyhdr,microtype,enumitem}
+\definecolor{ink}{HTML}{172940}
+\definecolor{teal}{HTML}{086A68}
+\usepackage[colorlinks=true,linkcolor=teal,urlcolor=teal,citecolor=teal,pdftitle={Dense rank-two systems on varying curves},pdfauthor={Research draft}]{hyperref}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\footnotesize\color{teal}\textsc{Langlands research}\enspace / \enspace Global function fields}
+\fancyhead[R]{\footnotesize\color{ink}Review draft \enspace 21 December 2026}
+\fancyfoot[L]{\footnotesize\color{ink}Dense rank-two systems on varying curves}
+\fancyfoot[R]{\footnotesize\color{ink}\thepage}
+\renewcommand{\headrulewidth}{0.35pt}
+\setlength{\parskip}{3pt}
+\setlength{\parindent}{1em}
+\setlist{itemsep=3pt,topsep=4pt,leftmargin=1.6em}
+\setlength{\emergencystretch}{1.8em}
+\allowdisplaybreaks[2]
+\newtheorem{thm}{Theorem}
+\newtheorem{lem}[thm]{Lemma}
+\newtheorem{cor}[thm]{Corollary}
+\newtheorem{prop}[thm]{Proposition}
+\newcommand{\A}{\mathbb A}
+\newcommand{\C}{\mathbb C}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\OO}{\mathcal O}
+\newcommand{\GL}{\mathrm{GL}}
+\newcommand{\authnote}[1]{{\small\noindent\color{teal}#1\par}}
+\newcommand{\F}{\mathbb F}
+\newcommand{\SL}{\mathrm{SL}}
+
+\newcommand{\PGL}{\mathrm{PGL}}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\rk}{\operatorname{rk}}
+\newcommand{\Pic}{\operatorname{Pic}}
+\newcommand{\Aut}{\operatorname{Aut}}
+\newcommand{\Ext}{\operatorname{Ext}}
+\newcommand{\Hom}{\operatorname{Hom}}
+\newcommand{\End}{\operatorname{End}}
+\newcommand{\hh}{\mathrm h}
+\newcommand{\Spec}{\operatorname{Spec}}
+\newcommand{\scl}{\mathrm{sc}}
+\newcommand{\Un}{\mathcal U}
+\newcommand{\St}{\mathcal V}
+\begin{document}
+\begin{center}
+{\Large\bfseries\color{ink}Dense rank-two systems on varying curves\par}
+\medskip
+{\small\color{teal}Unramified Plancherel moments and a count with fixed determinant}
+\end{center}
+\authnote{Research draft, 21 December 2026. Independent verification is pending.}
+
+\begin{abstract}
+On a smooth projective curve of genus $g\ge2$ over $\F_q$, we propose a uniform asymptotic for the number of everywhere unramified, determinant-one, Zariski-dense $\SL_2$ local systems. The main term is $2q^{3g-3}\zeta_X(2)$ as $q^g$ grows. A count of bundles admitting a twisted endomorphism bounds the difference between joint spherical moments and products of moments on regular trees. The proof includes inseparable spectral curves in characteristic two. A polynomial test at several places removes the exceptional finite subgroups. This supplies the rank-two input for a density estimate for other split groups.
+\end{abstract}
+
+\section{Results}
+
+Let $X/\F_q$ be smooth, projective and geometrically connected, of genus $g\ge 2$. Fix $\ell\nmid q$. Write $N(X)$ for the number of isomorphism classes of everywhere unramified continuous rank-two $\overline{\Q}_\ell$ representations of $\pi_1(X)$ with determinant one and Zariski closure $\SL_2$. We count isomorphism over $\overline{\Q}_\ell$, keeping the arithmetic action. Set
+\[
+ h=\#\Pic^0(X),\quad u=\#\Pic^0(X)[2],\quad
+ M=q^{3g-3}\zeta_X(2),\quad
+ \zeta_X(s)=\prod_{x\in|X|}(1-q^{-s\deg x})^{-1}.
+\]
+Here and below, line bundles and isomorphisms are defined over the stated finite field unless otherwise specified.
+
+\begin{thm}\label{th:main}
+Uniformly in $X$ as $q^g\to\infty$,
+\[
+ N(X)=(2+o(1))M.
+\]
+The number of distinct projectivizations of these systems is $N(X)/(2u)$.
+\end{thm}
+
+For the local statement write $\Un$ for the space of everywhere spherical cuspidal automorphic forms on $\PGL_2$ over $\F_q(X)$. Let $Q_x=q^{\deg x}$ and $T_x$ be the sum over the $Q_x+1$ elementary modifications at $x$, divided by $\sqrt{Q_x}$. Write $m_j(Q)$ for the number of closed walks of length $j$ based at one vertex of the $(Q+1)$-regular tree, divided by $Q^{j/2}$.
+
+\begin{thm}\label{th:moment}
+We have $\dim\Un=(2+o(1))M$ uniformly as $q^g\to\infty$. Take $c=1/512$ and $\eta=1/32$. For all sufficiently large $g$ and all nonnegative integers $n_x$ of weighted sum $d=\sum_x n_x\deg x\le cg$,
+\begin{equation}\label{eq:mom}
+ \left|\frac{1}{\dim\Un}\Tr_{\Un}\prod_x T_x^{n_x}
+           -\prod_x m_{n_x}(Q_x)\right|\le q^{-\eta g}.
+\end{equation}
+The constants and the lower threshold for $g$ are independent of the curve and the field.
+\end{thm}
+
+The distinction between large genus and large constant field matters in the second statement. When the genus is fixed, the argument for Theorem~\ref{th:main} only uses the dimension estimate and a finite-group bound, without a growing range of moments.
+
+Counting rank-two systems has a long history, beginning with Drinfeld. See \cite{Flicker,Yu} for related exact counts with their specific equivalences, local conditions and fixed-point conventions. Here the issue is uniformity as the curve changes, density of the monodromy group and the arithmetic determinant. We use the classical rank-two correspondence, including the Ramanujan bound, in the form recalled in Section~\ref{sec:subgroups}. We do not need a geometric Langlands comparison for a general reductive group.
+
+\section{Uniform estimates from the zeta function}\label{sec:field}
+
+Let $n_j=\#X(\F_{q^j})$. We use the Weil bounds and the Jacobian formula
+\begin{equation}\label{eq:log}
+ |n_j-1-q^j|\le2g q^{j/2},\qquad
+ \log(h/q^g)=\sum_{j\ge1}\frac{n_j-1-q^j}{j q^j}.
+\end{equation}
+In particular $X$ has divisors of degree one by the bound over all sufficiently large extensions, so every degree has $h$ line bundles. The notation $\ll$ in this paper has absolute implied constants. A factor $(g+1)^{O(1)}$ means a fixed polynomial bound with absolute constants. We will need the small exponential constant in the following estimate.
+
+\begin{lem}\label{lem:h}
+Uniformly in $X$,
+\[
+ h\ll q^g(15/8)^g,\qquad
+ u\le\begin{cases}2^g&\text{in characteristic two},\\ 4^g&\text{otherwise}.\end{cases}
+\]
+\end{lem}
+\begin{proof}
+The torsion bounds are the $p$-rank bound in characteristic $p=2$ and the degree of multiplication by two otherwise. For $q\ge8$ use $h\le(\sqrt q+1)^{2g}$. For $q\le7$ put $K=24$, $b_j=1-j/(K+1)$ for $1\le j\le K$. Summing the nonnegative trigonometric polynomial
+\[
+ 1+2\sum_{j=1}^K b_j\cos(j\theta)
+  =\frac{1}{K+1}\left|\sum_{a=0}^K e^{\mathrm i a\theta}\right|^2
+\]
+over the $2g$ normalized Frobenius eigenangles gives
+$\sum_{j\le K} b_j n_j q^{-j/2}\le g+O(1)$, since $q\le7$. For $q\ge3$ each $1/(j q^j)$ is at most $0.61 b_j q^{-j/2}$, using $jb_j\ge24/25$. For $q=2$ the same holds from $j=2$ on. Combine the $j=1$ term with an equal number of points at $j=2$, possible since $n_2\ge n_1$. The coefficient ratio for the pair is
+\[
+ \frac{1/2+1/8}{(24/25)2^{-1/2}+(23/25)/2}<0.55.
+\]
+The tail of \eqref{eq:log} after $K$ is bounded by $2g q^{-K/2}/((K+1)(\sqrt q-1))<0.001g$. Thus $\log(h/q^g)\le0.611g+O(1)$, which suffices.
+\end{proof}
+
+\begin{lem}\label{lem:zeta}
+Write $A_b$ for the number of effective divisors of degree $b\ge0$. For $0\le b\le 3g$ and any set $S_0$ of closed points of total degree at most $3g$,
+\begin{equation}\label{eq:short}
+ A_b q^{-b},\quad \prod_{x\in S_0}(1-Q_x^{-1})^{-1}
+ \ \ll\ (g+1)^{O(1)} h q^{-g}.
+\end{equation}
+For a connected smooth projective separable double cover $Y\to X$, with geometric genus at most $2g-1+k$ if geometrically connected, $0\le k\le g$, write $h_Y$ for the size of its degree-zero class group. Then
+\begin{equation}\label{eq:cover}
+ h_Y \ll (g+1)^{O(1)} q^k h^2 .
+\end{equation}
+This includes the constant quadratic cover.
+\end{lem}
+\begin{proof}
+For $L\ge 2\log_q(6g+2)$, truncating \eqref{eq:log} at $L$ has bounded error. Hence
+\[
+ \sum_{j\le L}n_j/(j q^j)=\log(h/q^g)+\log(L+1)+O(1).
+\]
+To bound $A_b q^{-b}$ take $L=\lceil 2\log_q(6g+2)\rceil+3g$. The exponential of the left side dominates this term by positivity and the zeta expansion. For the product, the terms of its logarithm of total degree up to $L$ are dominated by the same sum. For each point of degree $a$ the omitted tail is at most $2q^{-L}$ by a geometric series. There are at most $3g$ points.
+
+For \eqref{eq:cover}, use the truncation also for $Y$. Its point counts satisfy $n_j(Y)\le2n_j$. If geometrically connected, subtraction of twice the formula for $X$ bounds $\log(h_Y/q^{g_Y})-2\log(h/q^g)$ by $O(\log(g+1))$. For the constant cover use $h_Y=\#\Pic_X^0(\F_{q^2})$ and replace $q^{g_Y}$ by $q^{2g}$. The main term $1+q^j$ is then replaced by $(1+(-1)^j)(1+q^j)$ since $n_j(Y)$ vanishes for odd $j$ and equals $2n_j$ for even $j$. The same bound follows.
+\end{proof}
+
+We record the margins used throughout. By Lemma~\ref{lem:h} we can take $a=1/16$ in
+\begin{equation}\label{eq:margins}
+ hq^{g-2}+u h\ \ll\ q^{3g-3}q^{-ag}
+ \qquad(g\ge 8).
+\end{equation}
+Indeed, after division by the right side, bounds for the two terms up to absolute constants are
+\[
+ q\left(\frac{15}{8q^{15/16}}\right)^g,\qquad
+ q^3\left(\frac{15u^{1/g}}{8q^{31/16}}\right)^g .
+\]
+The first expression is largest at $q=2$. For the second, use $u^{1/g}\le2$ for $q=2$ and $u^{1/g}\le 4$ for $q\ge3$, with the latter bound worst at $q=3$. Each of the resulting exponential bases is below one. For any fixed $g\ge2$, the original two terms are $o(q^{3g-3})$ as $q$ grows.
+
+\section{Counting vertices and equations}\label{sec:vertices}
+
+Vertices of the adelic spherical quotient for $\PGL_2$ are rank-two vector bundles modulo tensoring by line bundles. We use the usual bundle description of Hecke operators, as in \cite{Lorscheid}. Represent either parity by bundles of one degree $e=0$ or $1$, modulo $\Pic^0(X)$. For each bundle $E$ put
+\[
+ s_E=\#\{B\in\Pic^0(X):E\otimes B\simeq E\},
+ \qquad a_E=s_E\,\#\Aut(E)/(q-1).
+\]
+The latter is the number of projective automorphisms. Indeed, an automorphism of the projective bundle changes the relative hyperplane bundle by a pullback from $X$, and each such lift is unique up to a scalar. Conversely every twisted isomorphism gives a projective automorphism. The stabilizer of a vertex in the adelic description is precisely this group of projective automorphisms. Vertex measure is proportional to $1/a_E$. In counting vertices of the quotient the weight of an entire orbit is obtained by multiplying the sum of the usual bundle masses by $(q-1)/h$.
+
+\begin{lem}\label{lem:mass}
+In each parity the total vertex mass $\sum_{[E]}1/a_E$ is $M$.
+\end{lem}
+\begin{proof}
+Here is a rank-two derivation of the usual mass identity. Fix a line bundle $L$ of degree $-m$. Count a bundle of degree $e$ with a nonzero map $L\to E$, weighted by inverse automorphisms. Its saturation is $L(D)$ with $D$ effective. The quotient is a line bundle $Q$ of degree $e+m-\deg D$. For fixed $D,Q$, the mass of extensions with both ends identified is
+\[
+ \#\Ext^1(Q,L(D))/\#\Hom(Q,L(D))=q^{g-1+e+2m-2\deg D}.
+\]
+The left identification is fixed by the original map. Forgetting the right identification divides by $q-1$. Summing first over $D,Q$ gives
+\[
+ \sum_{\deg E=e}\frac{q^{\hh^0(E\otimes L^{-1})}-1}{\#\Aut(E)}
+ =\frac{h}{q-1}\,q^{g-1+e+2m}\zeta_X(2)
+\]
+where this sum uses ordinary isomorphism classes before line twists.
+
+Divide by $q^{e+2m+2-2g}$ and let $m\to\infty$. For each bundle the normalized numerator tends to one by duality and Riemann--Roch. For domination, bundles with bounded maximal rational line degree form a finite set at fixed $e$ over the finite field. Indeed Riemann--Roch applied after a fixed sufficiently positive twist gives a uniform lower bound for that maximum, and each possible pair of line bundles has finitely many extensions. For a subline of degree $(e+b)/2$ with $b>2g-2$ all such extensions split. For fixed $X,q$ there are at most $h^2$ bundles per $b$, each with at least $q^{b+1-g}$ automorphisms from the off-diagonal entry. The normalized numerator is $O_{X,q}(q^{b/2})$ for $m\ge0$, by the elementary bound $\hh^0(A)\le\max(0,1+\deg A)$ on a line bundle. These tails are summable. Multiplication by $(q-1)/h$ gives the formula.
+\end{proof}
+
+Call $E$ stable in this proof if every rational line subbundle has degree $<\deg E/2$. Write $\St$ for the space of functions supported on those vertices. Only rational sublines are used, even if geometric stability is stronger.
+
+\begin{lem}\label{lem:comparison}
+The stable mass in each parity differs from $M$ by at most $O(hq^{g-2})$. For an absolute constant $C$,
+\begin{equation}\label{eq:rank}
+ \dim\St+\dim\Un-2\dim(\St\cap\Un)\ll (g+1)^C hq^{g-2}.
+\end{equation}
+\end{lem}
+\begin{proof}
+For the mass of the complement, count a subline $L$ with $b=2\deg L-e\ge0$, allowing overcount. Before line twists, fixing the ends of an extension gives mass $q^{g-1-b}$ for each of $h^2$ pairs. Forgetting both identifications divides by $(q-1)^2$. Multiply by $(q-1)/h$ and sum the geometric series.
+
+For the number of possible nonstable vertices on cuspidal support we only need $0\le b\le2g-2$. Indeed, after tensoring by the inverse quotient a bundle with a given subline is an extension of $\OO$ by a line bundle $A$ of degree $b$. For $b>2g-2$ the extension space vanishes, so the constant term at $A$ is a nonzero multiple of the value on this split vertex. For each remaining $b$, allowing all $A$, the number of extension classes up to scalar is
+\[
+ h+\sum_{\deg A=b}\frac{q^{\hh^1(A)}-1}{q-1}=h+A_{2g-2-b}
+\]
+by Serre duality. This bounds the number of vertices from above. Use Lemma~\ref{lem:zeta}. This bounds $\dim\Un-\dim(\St\cap\Un)$.
+
+For the other codimension it is important to account for constant terms arbitrarily far in the negative direction. Given a line bundle $A$, the constant term for extensions of $\OO$ by $A$, up to a nonzero scalar depending only on $A$, is
+\[
+ C(A)=\sum_{\det E\simeq A}\frac{f(E)}{\#\Aut(E)}
+        \#\{\text{saturated injections } A\to E\}.
+\]
+Here we use ordinary isomorphism classes and evaluate $f$ on the projective class. In fact the unipotent adelic integration sums with equal weights over $H^1(X,A)$, by the adelic description of line bundle cohomology. For each injection the identifications of its quotient with $\OO$ contribute $q-1$, and each sequence has stabilizer $\Hom(\OO,A)$ with fixed ends. Both factors are independent of $E$. Varying $A$ includes all constant terms, by the spherical Iwasawa decomposition.
+
+Replace the count of saturated injections by the number of all nonzero maps and call the resulting quantity $U(A)$. A nonzero map with zero divisor $D$ gives a saturated injection $A(D)\to E$ with quotient $\OO(-D)$. Tensor by $\OO(D)$ to get
+\[
+ U(A)=\sum_{D\ge0}C(A(2D)).
+\]
+For $f\in\St$ all terms with $\deg A+2\deg D\ge0$ are zero. Hence vanishing of every $U(A)$ implies vanishing of every $C(A)$ by downward induction.
+
+If $\deg A<-(4g-4)$ then $H^1(E\otimes A^{-1})=0$ for stable $E$ of determinant $A$. A nonzero map $E\to A\otimes\Omega_X$ would have a quotient of degree at most $\deg A+2g-2<\deg E/2$. The count of all nonzero maps is therefore a constant depending only on the degree. The remaining sum $\sum_{\det E\simeq A}f(E)/\#\Aut(E)$ depends only on the class of $A$ modulo squares, by tensoring. There are $2u$ such classes. Thus at most $(4g-4)h+2u$ equations suffice on $\St$. This proves \eqref{eq:rank}.
+\end{proof}
+
+\section{Bundles with short returns}\label{sec:return}
+
+For an effective divisor $D$ of even degree $2k$ let $\mathcal E_D$ be the stable projective classes admitting a generically nonscalar map
+\begin{equation}\label{eq:theta}
+ \theta:E\longrightarrow E\otimes A,\qquad A^2\simeq\OO(D).
+\end{equation}
+Here and below $A^2$ is the tensor square. Nonscalar is tested over the function field after any trivialization of $A$. We count all these maps as possible obstructions, even without prescribing their determinant section.
+
+\begin{prop}\label{prop:exception}
+With absolute constants, for $0\le k\le g$,
+\begin{align}
+ \#\mathcal E_0&\ll (g+1)^{O(1)}u h,\label{eq:zero}\\
+ \#\mathcal E_D&\ll (g+1)^{O(1)}q^{7k+2}(h q^g+u h).\label{eq:bad}
+\end{align}
+\end{prop}
+
+We give details including the local count at singularities. A large conductor of a purely inseparable normalization would spoil the estimate if treated as a general subspace count.
+
+\subsection*{A split characteristic polynomial}
+Suppose the characteristic polynomial splits over the function field, possibly with a repeated root. Its roots are sections of $A$ by integrality. For a repeated root subtract the scalar and take the kernel line $L$. The resulting nonzero nilpotent gives a map $E/L\to L\otimes A$, so
+\[
+ 0<\deg E-2\deg L\le k .
+\]
+For distinct roots use their kernel lines $L_1,L_2$. Subtracting one root gives a nonzero map from $E/L_1$ to $L_2\otimes A$. Hence the two positive differences $\deg E-2\deg L_i$ sum to at most $2k$, and one is at most $k$. All the kernels are saturated. Thus this case is empty for $k=0$. Otherwise, normalize the quotient of one such line to $\OO$ by a twist. For a difference $j$ with $1\le j\le k$, the new subline has degree $-j$ and its extension space has dimension $g-1+j$. Counting all these possibilities costs at most $O((k+1)h q^{g+k})$ projective classes, independently of the number of square roots $A$.
+
+\subsection*{Integral spectral curves}
+
+Now exclude every stable class counted in the split case. For each parity count triples $(E,A,[\theta])$ over the remaining classes with $E$ of degree $e=0$ or $1$, up to ordinary bundle isomorphism, and $[\theta]$ up to a nonzero scalar. A given projective class has $h/s_E$ underlying bundles in degree $e$. For each such bundle, fix one $\theta$. Postcompose by an isomorphism $E\simeq E\otimes B$ tensored by $A$, for each of the $s_E$ possible $B$. This yields maps with different line labels $A\otimes B$, all still square roots of $\OO(D)$. At most one can be generically scalar. Indeed $\theta$ has nonzero determinant over the function field, since its characteristic polynomial is irreducible. Two scalar composites would make the two isomorphisms proportional there, and the proportionality would be an everywhere invertible section of the quotient of their line labels. A nonscalar composite cannot have split polynomial by our exclusion. Including the original choice, every projective class thus contributes at least
+\begin{equation}\label{eq:weights}
+ (h/s_E)\max(1,s_E-1)\ge h/2
+\end{equation}
+triples. This division by $h/2$ will be used also for inseparable covers.
+
+There are at most $u$ choices of $A$. Given $A$, trace and determinant lie in $H^0(A)$ and $H^0(A^2)$, so at most $q^{3k+2}$ polynomials occur. When $k=0$ there is a bound by an absolute constant for the necessary models per $A$:
+\begin{itemize}
+\item If $A\ne\OO$ there is no trace term. Up to scaling $\theta$, the determinant has at most two nonzero square classes after a choice $A^2\simeq\OO$.
+\item For $A=\OO$ the irreducible polynomials define the same constant quadratic algebra. For counting underlying $E$ with this label, choose one model of the algebra and a fixed generator. Each such $E$ then carries an action of that model. We may count one triple per $E$ for this label, since \eqref{eq:weights} only used different labels.
+\end{itemize}
+
+The spectral curve $Z$ of a chosen irreducible polynomial is finite flat of degree two, integral, and has direct image algebra with underlying module $\OO\oplus A^{-1}$. Multiplication by the spectral coordinate is exactly $\theta$. Over the generic field $E$ has rank one for this algebra, and is torsion-free. Conversely the module on the curve, pushed forward, determines both $E$ and its map. This is the elementary finite morphism argument of the spectral correspondence \cite{BNR}; it only uses the quadratic equation and works also in characteristic two.
+
+Write $\nu:Y\to Z$ for the normalization. Let $\delta$ denote the length over $\F_q$ of $\nu_*\OO_Y/\OO_Z$. The Euler characteristic of $\OO_Z$ is $2-2g-k$. We distinguish three cases.
+\begin{enumerate}
+\item For a separable geometrically connected double cover, Riemann--Hurwitz gives $2g-1\le g_Y\le2g-1+k$ and $\delta\le k$.
+\item For the constant cover, $\chi(\OO_Y)=2-2g$, so $\delta=k$.
+\item For a purely inseparable cover in characteristic two, the function field of $Y$ is the square-root extension of the function field of $X$. Indeed the latter function field has degree two over its squares. Thus $Y$ is a Frobenius twist of $X$, $h_Y=h$, and $\delta=g-1+k$.
+\end{enumerate}
+
+\subsection*{The local lattice count}
+
+The extension of the rank-one module to $Y$ modulo torsion is a line bundle $J$. The original module lies inside $\nu_*J$, and spans $J$ over the normalization. Complete at $x\in X$. Put $R=\widehat{\OO}_{X,x}$ with uniformizer $\pi$, residue size $Q=Q_x$, and let $O$ be the completed normalization above $x$, a degree-two free $R$-algebra. The order $B\subseteq O$ coming from $Z$ is
+\[
+ B=R+\pi^{a}O,\qquad \sum_x a_x\deg x=\delta .
+\]
+Indeed the element $1$ is primitive, so $O/R$ is free of rank one. Here $a=a_x$ is the local colength.
+
+Trivialize $J$ locally. A $B$-lattice $U\subseteq O$ spanning $O$ contains a unit. In the local case this follows by reduction at the maximal ideal. In the split case the two nonunit conditions are proper linear subspaces on the reduction of $U$, and two proper subspaces cannot cover a vector space. Divide by that unit. The resulting lattice contains $B$ and $1$ and hence is $R+\pi^i O$ for $0\le i\le a$. The number of lattices for this $i$ is the unit index
+\[
+ [O^\times:(R+\pi^i O)^\times].
+\]
+It is one at $i=0$. For $i>0$, reduction modulo $\pi^i O$ gives, respectively for the inert, split and ramified cases,
+\[
+ Q^i(1+Q^{-1}),\qquad Q^i(1-Q^{-1}),\qquad Q^i.
+\]
+For the last case only the residue field size and the free rank matter, so it includes the purely inseparable case. The lattice has $R$-colength $i$.
+
+For each tuple $(i_x)$ the Euler characteristic of $J$ is fixed, being $\chi(E)+\sum_x i_x\deg x$. Thus there are at most $h_Y$ choices of $J$, including when its degree is computed over the larger field of constants. For a fixed $J$, local lattices determine the global subsheaf, since the quotient is supported on finitely many points. Counting these lattices without dividing by automorphisms of $J$ gives an upper bound.
+
+In the separable cases the product of the sums of local indices is at most $q^{3k}$, since $\delta\le k$ and a local sum for $a>0$ is at most $3Q^a$. In the purely inseparable case it is at most
+\[
+ q^{g-1+k}\prod_{a_x>0}(1-Q_x^{-1})^{-1}
+ \ \ll\ (g+1)^{O(1)} q^{k-1}h
+\]
+by \eqref{eq:short}. The product is over points of total degree at most $\delta\le2g$. This estimate uses the exact ramified index without a constant loss per place.
+
+\begin{proof}[Conclusion of Proposition~\ref{prop:exception}]
+For separable covers, multiply $u q^{3k+2}$ by $q^{3k}h_Y$ and use \eqref{eq:cover}, then divide by $h/2$. For inseparable covers multiply the same polynomial count by the last display and $h_Y=h$, then use the same division. At $k=0$ use the absolute model bound per $A$ instead of $q^2$. Adding the split estimate and both parities gives both claims.
+\end{proof}
+
+\section{Comparison with tree moments}\label{sec:moments}
+
+A stable vertex with $a_E>1$ belongs to $\mathcal E_0$. A projective automorphism different from the identity gives a twisted isomorphism, and one that is scalar over the generic point would be the identity on the projective bundle. Consequently
+\begin{equation}\label{eq:stable}
+ |\dim\St-2M|+|\dim\Un-2M|
+  \ll (g+1)^{O(1)}(h q^{g-2}+u h)
+\end{equation}
+by Lemma~\ref{lem:comparison} and \eqref{eq:zero}. This proves the dimension asymptotic by \eqref{eq:margins} and the fixed-genus observation following it.
+
+Give the full function space the weighted $\ell^2$ norm on vertices. Each $T_x$ is self-adjoint by inversion of the double coset and has norm at most $(Q_x+1)/\sqrt{Q_x}$. This follows equally by averaging right translations on the adelic quotient. For $T=\prod T_x^{n_x}$, we have $\|T\|\le q^{2d}$. For two finite-dimensional subspaces the traces of the compressions of a bounded operator differ by at most its norm times the sum of codimensions of their intersection. To see this, extend the same orthonormal basis of the intersection separately. Thus Lemma~\ref{lem:comparison} compares the trace on cusp forms with the sum of the diagonal entries on stable vertices.
+
+Start at a bundle $E$ and perform the successive modifications as sublattices of index $Q_x$. An endpoint $E'$ giving a return in the projective quotient has $E'\simeq E\otimes A^{-1}$ with
+\[
+ A^2\simeq\OO(D),\qquad D=\sum n_x x,
+\]
+by determinants. In particular $d$ must be even. The inclusion $E'\hookrightarrow E$ gives \eqref{eq:theta}. If the resulting map is generically scalar, then all endpoint lattices are homothetic to the initial ones. Conversely if this homothety holds at every place, the endpoint differs from $E$ by tensoring with the ideal of a divisor and returns in the projective quotient.
+
+At an individual place the index-$Q_x$ sublattices of any representative are in bijection with the neighbors of its homothety class. Thus each walk in the local tree lifts uniquely once the starting lattice is fixed. Modifications at distinct places are independent. Their multiplicities count actual choices of sublattice, even if some intermediate projective classes have automorphisms. Hence for a starting vertex outside $\mathcal E_D$ the normalized diagonal entry is exactly $\prod m_{n_x}(Q_x)$. If $d$ is odd no return is possible, and at least one of the tree factors is zero.
+
+\begin{proof}[Conclusion of Theorem~\ref{th:moment}]
+Both a diagonal entry and the tree prediction are at most $q^{2d}$ in absolute value. Use \eqref{eq:rank} and \eqref{eq:bad} for the trace and \eqref{eq:stable} for the normalization. For $d\le g$ and sufficiently large $g$ the error is at most
+\[
+ (g+1)^{O(1)}q^{11d/2+4}
+ \frac{h q^{g-2}+u h}{q^{3g-3}}.
+\]
+All the constants are absolute. Since $1/16-11/(2\cdot512)>1/32$, equation~\eqref{eq:margins} proves \eqref{eq:mom}, absorbing the polynomial and the fixed power of $q$ for sufficiently large $g$.
+\end{proof}
+
+\section{Removing proper monodromy}\label{sec:subgroups}
+
+By the unramified rank-two Langlands correspondence \cite{LL} and multiplicity one, $\dim\Un$ counts irreducible rank-two systems with trivial determinant. Indeed a cuspidal representation of $\GL_2$ with trivial central character descends to $\PGL_2$, and each everywhere unramified one contributes a single spherical line. In this correspondence $T_x$ has eigenvalue the local trace, which belongs to $[-2,2]$ under any chosen complex realization. We use the determinant-one normalization throughout.
+
+An irreducible system with proper algebraic monodromy in $\SL_2$ is either contained in a torus normalizer or has exceptional finite projective image $A_4,S_4,A_5$. Indeed the closure is reductive by irreducibility. A positive-dimensional proper connected reductive subgroup is a torus, and the remaining assertion is the classical finite subgroup classification in $\PGL_2$ in characteristic zero. For the latter one can also use the quotient of the projective line. Riemann--Hurwitz for a finite rotation group yields the cyclic case or the signatures $(2,2,m),(2,3,3),(2,3,4),(2,3,5)$. In the first triple case a cyclic index-two subgroup preserves an axis, giving containment in a torus normalizer (also for the Klein four group). In the last three cases every element has order dividing one of the stabilizer orders, since every nonidentity element fixes a point. All that we use from the exceptional cases is the bound $60$ on the projective order of the group and the fact that every projective element order divides $60$.
+
+\subsection*{Torus normalizers}
+
+An irreducible parameter in a torus normalizer is induced from a character on a connected \'etale double cover $Y\to X$ corresponding to its nontrivial sign. There are at most $2u$ covers by unramified class field theory. The inducing character on $\Pic(Y)$ has prescribed restriction along pullback from $\Pic(X)$. In fact the determinant of the induction is the sign times the character composed with transfer. The pullback description can be checked directly on closed points by the cycle decomposition of Frobenius on the two sheets.
+
+The index of $\Pic(X)$'s image in $\Pic(Y)$ is at most $4h_Y/h$. The index on degrees is at most two, using degrees over the full field of constants. The kernel on degree-zero classes has size at most two. To see this, a divisor class killed by pullback is killed by two by the norm. If $2D_0=\operatorname{div}(f)$ and pullback of $D_0$ is principal, $f$ becomes a square up to a constant upstairs. For a geometrically connected cover in odd characteristic, the corresponding square class modulo constants is trivial or the defining quadratic class. In characteristic two a separable extension cannot supply a missing square root. For the constant double cover, triviality after constant extension implies triviality by descent, or by base change of sections in degree zero. This proves the kernel bound.
+
+It follows by \eqref{eq:cover} with $k=0$ that the total number of induced classes is
+\[
+ \ll (g+1)^{O(1)}u h.
+\]
+Counting characters instead of inductions only enlarges this upper bound.
+
+\subsection*{Exceptional finite groups}
+
+For fixed $g$ the number is bounded independently of the field. The geometric fundamental group is topologically generated by at most $2g$ elements, by lifting the smooth proper curve and specialization of the fundamental group \cite{SGA}. One Frobenius lift suffices in addition. Each finite image has order at most $120$. There are only finitely many abstract groups of bounded order and each has finitely many irreducible representations over an algebraically closed characteristic-zero field.
+
+For growing genus use the following polynomial. Define $S_0=1,S_1=t,S_{j+2}=tS_{j+1}-S_j$. Put
+\begin{equation}\label{eq:P}
+ P(t)=\frac{2+S_{120}(t)-S_{118}(t)}4 .
+\end{equation}
+For $t=z+z^{-1}$ the numerator equals $2+z^{120}+z^{-120}$ by the recurrence, including at $z=\pm1$. Thus $0\le P(t)\le1$ on $[-2,2]$. Every local eigenvalue on a system in the exceptional list has $P(t)=1$, because the lifted element has order dividing $120$.
+
+Let $\mathbb E_Q$ denote evaluation of a polynomial at normalized tree adjacency followed by taking its root diagonal. Write $B_j$ for the sum over the sphere of radius $j$ divided by $Q^{j/2}$. For $T=B_1$ the tree relation is $TB_1=B_2+(1+Q^{-1})B_0$ and $TB_j=B_{j+1}+B_{j-1}$ for $j\ge2$. It follows by induction that
+\[
+ S_{j+2}(T)-Q^{-1}S_j(T)=B_{j+2}.
+\]
+Since only $B_0$ has nonzero root diagonal we obtain
+\begin{equation}\label{eq:tree}
+ \mathbb E_Q P=\frac{2+Q^{-60}-Q^{-59}}4\le\frac12.
+\end{equation}
+
+Take $b=\lceil4\log_q(4g+4)\rceil$. There are at least $q^b/(2b)$ closed points of degree $b$ for sufficiently large $g$, uniformly in $q$. In fact $n_b\ge q^b+1-2g q^{b/2}$, and points of proper subdegrees account for at most $\sum_{j\le b/2}(q^j+1+2g q^{j/2})=O((g+1)q^{b/2})$. Choose
+\[
+ m=\lfloor c' g/b\rfloor
+\]
+distinct points of degree $b$. Take $c'=1/61440$. Then $120c'=c$ and $L^{c'}\le2^{\eta/2}$, where $L\ge1$ is the sum of absolute coefficient values of $P$ or one, whichever is larger. Indeed the coefficient sums of $S_j$ are at most $2^j$ by the recurrence, so $L\le2^{120}$. Expand the product of the $m$ tests in ordinary powers. The sum of absolute coefficient values is at most $L^m$. Applying Theorem~\ref{th:moment} term by term and \eqref{eq:tree} gives
+\[
+ \frac{\#\{\text{exceptional finite systems}\}}{\dim\Un}
+ \le \frac{\Tr_\Un\prod_{x\ \mathrm{chosen}}P(T_x)}{\dim\Un}
+ \le 2^{-m}+ q^{-\eta g/2}.
+\]
+The first inequality uses positivity on every spherical cusp eigenline. As $b=O(\log(g+1))$ this tends to zero, with a bound of the form $O(\exp(-c''g/\log(g+1)))$ for an absolute $c''>0$.
+
+\begin{proof}[Conclusion of Theorem~\ref{th:main}]
+Subtract the two upper bounds for proper monodromy from \eqref{eq:stable}. The large-genus estimates are uniform, and on any remaining finite set of genera the fixed-genus bounds apply as $q$ grows. Finally, two determinant-one lifts of a projective system differ up to conjugacy by a character into $\{\pm1\}$. For a dense system no nonidentity such twist gives an isomorphic lift, since its conjugator would be projectively central. Every twist is still dense because a subgroup of finite index has the same connected closure. Class field theory identifies the number of twists with $2u$, giving the last claim.
+\end{proof}
+
+\section*{Checks on the argument}
+
+The comparison with vertex mass has two distinct error terms. The finite set of constant term equations in Lemma~\ref{lem:comparison} controls the dimension lost on passing to cusp forms. The count in Proposition~\ref{prop:exception} controls actual short returns and projective automorphisms. Neither estimate requires an assertion about independence of Frobenius at different points. Equation~\eqref{eq:mom} is what supplies the needed joint estimate. The lower bound on the available number of points and the use of a fixed polynomial avoid any assumption that $X$ has a rational point.
+
+\begin{thebibliography}{9}
+\bibitem{Flicker} Y. Z. Flicker,
+\href{https://people.math.osu.edu/flicker.1/ffa.pdf}{Counting rank two local systems with at most one, unipotent, monodromy}. See the discussion of Drinfeld's unramified count.
+\bibitem{Yu} H. Yu, \href{https://annals.math.princeton.edu/2023/197-2/p01}{Comptage des syst\`emes locaux $\ell$-adiques sur une courbe}, Annals of Mathematics 197 (2023).
+\bibitem{Lorscheid} O. Lorscheid, \href{https://arxiv.org/abs/1012.3513}{Graphs of Hecke operators}, Algebra \& Number Theory 7 (2013).
+\bibitem{BNR} A. Beauville, M. S. Narasimhan and S. Ramanan,
+\href{https://math.univ-cotedazur.fr/~beauvill/pubs/bnr.pdf}{Spectral curves and the generalised theta divisor}, J. reine angew. Math. 398 (1989).
+\bibitem{LL} L. Lafforgue, \href{https://www.laurentlafforgue.org/math/fulltext.pdf}{Chtoucas de Drinfeld et correspondance de Langlands}, Invent. Math. 147 (2002).
+\bibitem{SGA} A. Grothendieck et al.,
+\href{https://arxiv.org/abs/math/0206203}{Rev\^etements \'etales et groupe fondamental}, SGA 1, Expos\'e X. Use also unobstructed lifting of smooth curves.
+\end{thebibliography}
+\end{document}

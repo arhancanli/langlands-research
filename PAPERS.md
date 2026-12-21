@@ -4,10 +4,12 @@ These are unrefereed drafts. The Lean links list selected statements. Several ar
 
 ## Global function fields
 
-The first question is ellipticity of cuspidal parameters at arbitrary level. The differential argument is conditional on an identification of the actual automorphic module with the required geometric structure.
+How common are non-tempered unramified cusp forms? The replacement argument uses the full unramified comparison, and its asymptotic uses the rank-two estimate. At ramified level the differential argument is conditional on a compatibility still to be proved.
 
 | Manuscript | Pages | Source | Review | Lean |
 |---|---:|---|---|---|
+| [How often are unramified cusp forms tempered?](claims/exchange.pdf) | 5 | [TeX](claims/exchange.tex) | [Guide](claims/20261221-exchange.md) | [Theorems](exchange.roots) |
+| [Dense rank-two systems on varying curves](claims/supply.pdf) | 10 | [TeX](claims/supply.tex) | [Guide](claims/20261221-supply.md) | [Theorems](supply.roots) |
 | [A differential criterion for ellipticity](claims/pure.pdf) | 10 | [TeX](claims/pure.tex) | [Guide](claims/20261221-pure.md) | [Theorems](pure.roots) |
 
 ## Local converse theorems

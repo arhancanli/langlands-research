@@ -1,0 +1,30 @@
+Lean (version 4.35.0, arm64-apple-darwin24.6.0, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)
+56a005855ea17e0b0958f73ec801ae140b0a1679
+Replaying 6575 declarations from an empty kernel at trust level 0
+Axioms [Classical.choice, Quot.sound, propext]
+PASS QV.Exchange.full_product
+PASS QV.Exchange.descended
+PASS QV.Exchange.joint_alternative
+PASS QV.Exchange.discrepancy
+PASS QV.Exchange.perfect_trivial
+PASS QV.Exchange.lift_unique
+PASS QV.Exchange.recover
+PASS QV.Exchange.central_lifts
+PASS QV.Exchange.factor_kernel
+PASS QV.Exchange.factor_exists
+PASS QV.Exchange.factor_central
+PASS QV.Exchange.centralizer
+PASS QV.Exchange.bounded_image
+PASS QV.Exchange.label_bound
+PASS QV.Exchange.marked_fiber
+PASS QV.Exchange.replacement
+PASS QV.Exchange.density
+PASS QV.Exchange.full_kernel_image
+PASS QV.Exchange.meet_onto
+PASS QV.Exchange.isolate
+PASS QV.Exchange.quotient_interpolation
+PASS QV.Exchange.quotient_product
+PASS QV.Exchange.input_count
+PASS QV.Exchange.output_count
+PASS QV.Exchange.simultaneous
+PASS QV.Exchange.fraction

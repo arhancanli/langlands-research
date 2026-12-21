@@ -1,0 +1,9 @@
+lattices 2 1 subspaces 4 t-stable 4 full bounds 4 2 3
+lattices 2 2 subspaces 51 t-stable 11 full bounds 10 4 7
+lattices 2 3 subspaces 2110 t-stable 26 full bounds 22 8 15
+lattices 2 4 subspaces 308993 t-stable 57 full bounds 46 16 31
+lattices 3 2 subspaces 171 t-stable 18 full bounds 17 9 13
+lattices 3 3 subspaces 45256 t-stable 58 full bounds 53 27 40
+lattices 5 2 subspaces 963 t-stable 38 full bounds 37 25 31
+tree 671 even moments, 120th-root identity, 11 reversed signs rejected
+PASS rational checks on field, margin and moment constants

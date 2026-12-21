@@ -1,7 +1,7 @@
 Lean (version 4.35.0, arm64-apple-darwin24.6.0, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)
 56a005855ea17e0b0958f73ec801ae140b0a1679
-Compiled 252 source modules, selected 1214 theorems
-Replaying 80748 declarations from an empty kernel at trust level 0
+Compiled 264 source modules, selected 1261 theorems
+Replaying 80903 declarations from an empty kernel at trust level 0
 Axioms [Classical.choice, Quot.sound, propext]
 PASS QV.Angular.ClassData.rapid
 PASS QV.Angular.Classes.abs_conv
@@ -454,6 +454,32 @@ PASS QV.Edge.tail_room
 PASS QV.Edge.tangent_room
 PASS QV.Edge.weight_bound
 PASS QV.Edge.weight_value
+PASS QV.Exchange.bounded_image
+PASS QV.Exchange.central_lifts
+PASS QV.Exchange.centralizer
+PASS QV.Exchange.density
+PASS QV.Exchange.descended
+PASS QV.Exchange.discrepancy
+PASS QV.Exchange.factor_central
+PASS QV.Exchange.factor_exists
+PASS QV.Exchange.factor_kernel
+PASS QV.Exchange.fraction
+PASS QV.Exchange.full_kernel_image
+PASS QV.Exchange.full_product
+PASS QV.Exchange.input_count
+PASS QV.Exchange.isolate
+PASS QV.Exchange.joint_alternative
+PASS QV.Exchange.label_bound
+PASS QV.Exchange.lift_unique
+PASS QV.Exchange.marked_fiber
+PASS QV.Exchange.meet_onto
+PASS QV.Exchange.output_count
+PASS QV.Exchange.perfect_trivial
+PASS QV.Exchange.quotient_interpolation
+PASS QV.Exchange.quotient_product
+PASS QV.Exchange.recover
+PASS QV.Exchange.replacement
+PASS QV.Exchange.simultaneous
 PASS QV.Flags.Family.annihilator
 PASS QV.Flags.Family.dense
 PASS QV.Flags.Family.spans
@@ -1072,6 +1098,27 @@ PASS QV.Spin.split_test
 PASS QV.Spin.subtract_root
 PASS QV.Spin.transposition
 PASS QV.Spin.undo
+PASS QV.Supply.divide_unit
+PASS QV.Supply.even_moment
+PASS QV.Supply.exceptional
+PASS QV.Supply.has_unit
+PASS QV.Supply.lattice
+PASS QV.Supply.local_diagonal
+PASS QV.Supply.local_interval
+PASS QV.Supply.mean_bound
+PASS QV.Supply.odd_moment
+PASS QV.Supply.order_coordinates
+PASS QV.Supply.positive_sphere
+PASS QV.Supply.retreat
+PASS QV.Supply.root_of_unity
+PASS QV.Supply.score_full
+PASS QV.Supply.score_interval
+PASS QV.Supply.score_polynomial
+PASS QV.Supply.sphere_diff
+PASS QV.Supply.telescopes
+PASS QV.Supply.twin_parameter
+PASS QV.Supply.twin_root
+PASS QV.Supply.twin_unit
 PASS QV.Swan.all_shifts
 PASS QV.Swan.base_separation
 PASS QV.Swan.block_nonzero

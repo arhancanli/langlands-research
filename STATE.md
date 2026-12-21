@@ -1,8 +1,11 @@
-# Langlands status, 21 December 2026, 14:23 Dubai
+# Langlands status, 21 December 2026, 15:03 Dubai
 
 These notes distinguish research proposals from formally replayed results. See [the research scope](PROGRAM.md) and the [arithmetic literature updates](GLOBAL.md).
 
 ## New candidates for review
+
+* [How often are unramified cusp forms tempered?](claims/20261221-exchange.md) replaces each commuting Arthur factor by a dense rank-two system. It gives a binomial counting inequality for parameters. The proposed application uses the full spectral support assertion in the unramified geometric correspondence. The [26 selected results](exchange-report.txt) include the simultaneous count, joint image alternative and recovery from a marked quotient.
+* [Dense rank-two systems on varying curves](claims/20261221-supply.md) proposes an asymptotic with trivial determinant and joint spherical moment bounds in growing genus. The proof includes the purely inseparable normalization and an exceptional finite image test. The [21 selected results](supply-report.txt) cover lattice classification, tree moments and parts of the polynomial argument.
 
 * [Pure parameters at finite level](claims/20261221-pure.md) gives a conditional route to ellipticity in the global Arthur conjecture. On the smooth slice, an equivariant differential module with finite pushforward would have torsion-free completed sections. The identification for ramified automorphic functions remains an input. The alternative in Proposition 10 needs only finitely many operators for a single good place. The manuscript explains why resonance in ordinary cohomology obstructs this slice argument. The [35 selected theorems](pure-report.txt) cover algebraic parts of the reduction.
 

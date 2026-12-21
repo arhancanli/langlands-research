@@ -1,0 +1,203 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=29mm,top=27mm,bottom=27mm,headheight=14pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs,xcolor,fancyhdr,microtype,enumitem}
+\definecolor{ink}{HTML}{172940}
+\definecolor{teal}{HTML}{086A68}
+\usepackage[colorlinks=true,linkcolor=teal,urlcolor=teal,citecolor=teal,pdftitle={How often are unramified cusp forms tempered?},pdfauthor={Research draft}]{hyperref}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\footnotesize\color{teal}\textsc{Langlands research}\enspace / \enspace Arthur parameters}
+\fancyhead[R]{\footnotesize\color{ink}Review draft \enspace 21 December 2026}
+\fancyfoot[L]{\footnotesize\color{ink}How often are unramified cusp forms tempered?}
+\fancyfoot[R]{\footnotesize\color{ink}\thepage}
+\renewcommand{\headrulewidth}{0.35pt}
+\setlength{\parskip}{3pt}
+\setlength{\parindent}{1em}
+\setlist{itemsep=3pt,topsep=4pt,leftmargin=1.6em}
+\setlength{\emergencystretch}{1.8em}
+\allowdisplaybreaks[2]
+\newtheorem{thm}{Theorem}
+\newtheorem{lem}[thm]{Lemma}
+\newtheorem{cor}[thm]{Corollary}
+\newtheorem{prop}[thm]{Proposition}
+\newcommand{\A}{\mathbb A}
+\newcommand{\C}{\mathbb C}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\OO}{\mathcal O}
+\newcommand{\GL}{\mathrm{GL}}
+\newcommand{\authnote}[1]{{\small\noindent\color{teal}#1\par}}
+\newcommand{\F}{\mathbb F}
+\newcommand{\SL}{\mathrm{SL}}
+
+\newcommand{\PGL}{\mathrm{PGL}}
+\newcommand{\Lie}{\operatorname{Lie}}
+\newcommand{\rk}{\operatorname{rk}}
+\newcommand{\Ad}{\operatorname{Ad}}
+\newcommand{\Wh}{W_X}
+\newcommand{\Sg}{\mathrm{SL}_2}
+\newcommand{\Pg}{\mathrm{PGL}_2}
+\newcommand{\Id}{\operatorname{id}}
+\newcommand{\Zap}{\check G}
+\newcommand{\Aut}{\operatorname{Aut}}
+\begin{document}
+\begin{center}
+{\Large\bfseries\color{ink}How often are unramified cusp forms tempered?\par}
+\medskip
+{\small\color{teal}Replacing the Arthur $\SL_2$ by rank-two local systems}
+\end{center}
+\authnote{Research draft, 21 December 2026. The automorphic application uses the full unramified trace comparison specified in Section~\ref{sec:comparison}. Independent verification is pending.}
+
+\begin{abstract}
+For a curve $X/\F_q$ let $D$ count distinct projectivizations of everywhere unramified, Zariski-dense $\SL_2$ local systems. We give a bound $r/(D+1)$ on the fraction of non-tempered everywhere unramified cusp forms, counted with multiplicity, for a split semisimple group of rank $r$ in the scope of the full comparison of Gaitsgory, Lafforgue and Raskin. This addresses the statistics question in their Appendix~D. The parameter argument applies to every semisimple dual group and needs no packet classification. It gives a binomial bound when several commuting factors can be replaced. With the rank-two estimate of the companion paper, the exceptional fraction is at most $(1+o(1))r\,4^g q^{-3(g-1)}$ uniformly over curves of genus $g\ge2$ as $q^g$ grows.
+\end{abstract}
+
+\section{The counting problem}\label{sec:start}
+
+Let $X/\F_q$ be smooth, projective and geometrically connected. Write $\Wh$ for the Weil group of $X$, $L$ for a connected semisimple group of rank $r>0$ over $E=\overline{\Q}_\ell$, $\ell\nmid q$, and $S=\Sg$, $P=\Pg$ over $E$. Write $p:S\to P$ for the quotient. We work with continuous Weil parameters (over finite coefficient extensions), up to conjugacy. A parameter is semisimple if its Zariski closure is reductive, allowing disconnected groups. All local systems here are unramified on the whole curve.
+
+Let $\mathcal T$ be the set of semisimple parameters $\Wh\to L$ with finite centralizer. Let $\mathcal B$ be the set of $L$-classes of pairs
+\[
+ \tau:\Wh\to L,\qquad \phi:S\to L
+\]
+such that $\tau$ is semisimple, $\phi$ is algebraic and nontrivial, the two images commute, and their joint centralizer is finite. In particular these pairs are elliptic. For $1\le k\le r$, let $\mathcal B_k\subseteq\mathcal B$ consist of pairs for which $\phi$ is the diagonal restriction of a homomorphism
+\[
+ \Phi:S^k\longrightarrow Z_L(\tau)
+\]
+nontrivial on each factor. Thus $\mathcal B_1=\mathcal B$. The notion is existential. A choice of $\Phi$ is not counted.
+
+Take a set $\mathcal R$ of representatives $\rho:\Wh\to S$ of Zariski-dense rank-two systems of determinant one, one per distinct $P$-conjugacy class of $p\rho$. For the bounds it suffices to use any finite subcollection. Write $D=\#\mathcal R$.
+
+\begin{thm}\label{th:replace}
+For every finite $B\subseteq\mathcal B_k$ there exists a finite $T\subseteq\mathcal T$ with
+\begin{equation}\label{eq:multi}
+ \#B\,\binom{\max(0,D-r+k)}{k}
+ \ \le\ \#T\,\binom{r}{k}.
+\end{equation}
+For $k=1$ this implies
+\begin{equation}\label{eq:one}
+ (D+1)\#B\ \le\ r(\#T+\#B).
+\end{equation}
+\end{thm}
+
+For an interpretation of the count, consider a pair $(\tau,\phi)$ and a new $\rho$. We try the ordinary parameter $w\mapsto\tau(w)\phi(\rho(w))$. It is elliptic if the joint image of $(\tau,\rho)$ is dense in the product of the two closures. The choices where this test fails, and the choices that can give a specified output, are both controlled by quotients onto $P$. This is why the rank enters the bound.
+
+\begin{cor}\label{cor:prop}
+Assume the full everywhere unramified comparison of Section~\ref{sec:comparison} for a split connected semisimple $G$ with $L=\Zap$. Let $T_G$ and $B_G$ be the dimensions of the tempered and non-tempered summands of its everywhere unramified cusp forms. Then
+\[
+ (D+1) B_G\le r(T_G+B_G).
+\]
+If $D>0$ the tempered subspace is nonzero. For $g\ge2$, uniformly over the curves and groups in this scope as $q^g\to\infty$,
+\begin{equation}\label{eq:rate}
+ \frac{B_G}{T_G+B_G}\le (1+o(1))
+ \frac{r\,h_2(X)}{2q^{3(g-1)}\zeta_X(2)}
+ \ \le\ (1+o(1))\,r\,4^g q^{-3(g-1)} ,
+\end{equation}
+where $h_2(X)$ counts quadratic characters of $\Wh$, including the trivial character, and $\zeta_X$ is the zeta function in the $s$-variable.
+\end{cor}
+
+In particular the proportion tends to zero for a fixed group as the genus grows, even with a fixed constant field. For fixed genus at least two it also tends to zero as the field grows. Here the sampling measure counts the lines in any simultaneous spherical eigenbasis, with their multiplicities. There is no choice of a uniform distribution on all vectors in a complex vector space. The estimate concerns every place at once. It allows rare non-tempered parameters, as in the example of \cite[Appendix D]{GLR}.
+
+\section{How many rank-one quotients can occur?}\label{sec:quot}
+
+Let $M$ be a reductive group, possibly disconnected. By a quotient onto $P$ we mean a surjective algebraic homomorphism $M\to P$, modulo conjugation by $P$. We will use the following characteristic-zero facts. All automorphisms of the adjoint group of type $A_1$ are inner. The only proper closed normal subgroups of $S$ are central. The group $P(E)$ is simple and perfect. These also follow from the elementary structure theory of the rank-one groups. For instance an automorphism of $P$ can first be arranged to preserve a Borel and a torus, then the positive root parametrization by conjugation in the torus. It fixes the pinning.
+
+\begin{lem}\label{lem:slots}
+There are at most $\rk M^\circ$ quotients onto $P$. The simultaneous map from any family of pairwise inequivalent such quotients is surjective onto the product.
+\end{lem}
+\begin{proof}
+Two surjections with the same kernel differ by an algebraic automorphism of the target, hence represent the same quotient. We work with $E$-points. For distinct kernels $K_i,K_j$ of maps $d_i,d_j$, simplicity implies $d_i(K_j)=P(E)$. Indeed the kernels are distinct maximal proper normal subgroups. If two normal subgroups map onto $P(E)$ under $d_i$, so does their intersection, since it contains their mutual commutator and $P(E)$ is perfect. Thus $d_i$ maps the intersection of the other kernels onto $P(E)$ for any finite list. This gives every single coordinate, hence the product. Surjectivity onto $P^m$ forces $\rk M^\circ\ge m$, since the identity component still surjects and ranks cannot increase under a quotient. The finite-list bound proves the assertion.
+\end{proof}
+
+\begin{lem}\label{lem:goursat}
+Let $\tau$ have Zariski closure $M$, and $\rho:\Wh\to S$ have dense image. If $(\tau,\rho)$ does not have dense image in $M\times S$, there is an algebraic surjection $d:M\to P$ satisfying $d\tau=p\rho$.
+\end{lem}
+\begin{proof}
+The closure $I$ projects onto each factor, since algebraic group images are closed. The kernel of $I\to M$, identified with a normal subgroup of $S$, is proper, for otherwise $I=M\times S$. It is central. The second projection composed with $p$ therefore descends to the quotient $M$ and is surjective. This is descent of an algebraic homomorphism by its kernel in characteristic zero.
+\end{proof}
+
+If $\rho_1,\ldots,\rho_k$ represent distinct members of $\mathcal R$ and none of the $p\rho_i$ comes from a quotient of $M$ through $\tau$, the map
+\begin{equation}\label{eq:indep}
+ (\tau,\rho_1,\ldots,\rho_k):\Wh\longrightarrow M\times S^k
+\end{equation}
+has dense image. Apply Lemma~\ref{lem:goursat} successively. A surjection from $M\times S^j$ onto $P$ comes from exactly one factor. Indeed the factor images are commuting normal subgroups of the centerless simple target. A surjection from $S$ is $p$ up to conjugacy. This proves the assertion, including when $M$ is disconnected.
+
+\section{Recovering the pair}\label{sec:recover}
+
+Fix one representative and one extension $\Phi$ for a class of $\mathcal B_k$. Write $\phi_i$ for its factors. Each is nontrivial with central kernel. The commuting images generate a semisimple group of rank $k$, since the multiplication map from $S^k$ has finite kernel. To see finiteness, the image of each coordinate of a kernel element centralizes the whole image of that coordinate. Its preimage is central in $S$. The same argument with $M=\overline{\tau(\Wh)}$ present gives a homomorphism
+\[
+ m:M\times S^k\to L,\qquad (a,s_1,\ldots,s_k)\mapsto a\prod_i\phi_i(s_i)
+\]
+with finite central kernel. Here $M$ centralizes the $\phi_i$ by density, and for a tuple in the kernel each $s_i$ is central and $a$ is then determined and central in $M$. Consequently
+\[
+ \rk M^\circ\le r-k.
+\]
+
+Choose a $k$-element subset of $\mathcal R$ avoiding the classes obtained from quotients of $M$. List its members in increasing order for one fixed total ordering of $\mathcal R$. Put
+\begin{equation}\label{eq:output}
+ u(w)=\tau(w)\prod_i \phi_i(\rho_i(w)).
+\end{equation}
+Its Zariski closure is $H=m(M\times S^k)$ by \eqref{eq:indep}, and is reductive. Its centralizer is contained in the centralizer of $\tau$ and the original diagonal $\phi$, so is finite. Thus $u$ defines a member of $\mathcal T$. For each $i$ there is a surjective homomorphism
+\[
+ d_i:H\to P,\qquad d_i(m(a,s_1,\ldots,s_k))=p(s_i).
+\]
+Indeed the right side kills the kernel of $m$. It satisfies $d_i u=p\rho_i$. The image of $\phi_i$ centralizes $\ker d_i$, since the $i$-th coordinate of every lift of a kernel element is central.
+
+\begin{lem}\label{lem:recover}
+The conjugacy class of $u$ together with the chosen subset of $\mathcal R$ determines the original pair up to conjugacy.
+\end{lem}
+\begin{proof}
+Identify two output representatives by conjugation, transporting all the data. Their ordered lists of actual $\rho_i$ are the same, since we fixed representatives. The two maps $d_i$ are identical by their values on the dense subgroup $u(\Wh)$. Given $d_i$, there is at most one lift $b:S\to H$ of $p$ centralizing $\ker d_i$. In fact, for two such lifts $a,b$ the element $a(s)^{-1}b(s)$ lies in the center of $\ker d_i$ for each $s$. It commutes with both images, so these elements form a homomorphism into an abelian group. Perfectness of $S(E)$ makes it trivial. This recovers all $\phi_i$. Equation~\eqref{eq:output} now recovers $\tau$ and taking the diagonal recovers $\phi$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{th:replace}]
+For each input in $B$ we excluded at most $r-k$ labels by Lemma~\ref{lem:slots}. Form all outputs \eqref{eq:output} and take for $T$ the resulting set of classes. For each output, every label in its subset arises from a quotient onto $P$ of its monodromy group $H$. There are at most $r$ such labels. Lemma~\ref{lem:recover} bounds the fiber over this output by $\binom rk$. Counting the input-subset pairs proves \eqref{eq:multi}. For $k=1$ use $\max(0,D-r+1)+r\ge D+1$.
+\end{proof}
+
+\section{What the unramified comparison supplies}\label{sec:comparison}
+
+We specify the external hypotheses because a one-sided version of the geometric correspondence need not give the denominator in this problem. Let $G$ be split connected semisimple over $\F_q$, $L=\Zap$. Use the full isomorphism (1.1) of \cite{GLR}, with the action and filtration there. This is the setting of \cite[Section 1.1, especially Remark 1.1.2 and footnote 9]{GLR}, using \cite{GR} and the full support assertion in \cite{full} in its finite-field regime. Use algebraically closed $\ell$-adic coefficients. We retain all characteristic assumptions in \cite[Section 0.1.9]{GR} and \cite[Hypotheses 1.1--1.2]{full}. In particular the Lie algebra must have an invariant nondegenerate symmetric form nondegenerate on the centers of Levi Lie algebras, Chevalley restriction must hold for all Levis, semisimple Lie centralizers must be Levis and the stated rational parabolic condition for nilpotents over extensions must hold. The results of these recent preprints are inputs here.
+
+Write $C$ for the space of compactly supported everywhere unramified automorphic functions. We spell out the two consequences that we use.
+\begin{enumerate}
+\item Each element of $\mathcal T$ contributes a line to the tempered cuspidal space. Indeed, for the zero orbit, the subquotient of $C$ in \cite[Section 1.1.8]{GLR} is already a subspace of $C$, since there is no smaller orbit. In it, the locally excursion-finite part is a sum of lines indexed by the elliptic $L$-parameters, by \cite[Corollary 2.5.5 and Remark 2.5.7]{GLR}. It lies in the cuspidal space by the equivalence of local finiteness and cuspidality for semisimple $G$ recalled in \cite[Sections 2.4 and 2.6.1]{GLR}. Its parameters are pure of weight zero by \cite[Proposition 2.1.6]{GLR}, hence tempered at every place. The lines are independent even if one forgets some of the observables.
+\item For a nonzero orbit with chosen $\phi$, the corresponding cuspidal contribution has dimension at most the number of elliptic $Z_L(\phi)$-parameters. Indeed, (2.9) in \cite{GLR} is an injection into the locally finite part of the corresponding subquotient. Use Corollary 2.5.5 and Remark 2.5.7 there again. An elliptic parameter for $Z_L(\phi)$ gives exactly one of our pairs for that orbit, by fixing the representative $\phi$ before taking conjugacy. Corollary 2.6.7 there gives the direct sum on cusp forms and identifies the orbit at every place. The nonzero orbits give precisely the non-tempered summands. The weight of the nontrivial $\SL_2$ cannot be canceled by a commuting pure factor in a faithful representation.
+\end{enumerate}
+
+In particular there is a finite set $B\subset\mathcal B$ of cardinality $B_G$, chosen orbit by orbit, and every finite subset of $\mathcal T$ has cardinality at most $T_G$. This argument does not require that all elliptic pairs with nonzero orbit occur cuspidally. Such a surjectivity assertion would be false in general, as noted in \cite[Remark 2.6.3]{GLR}.
+
+\begin{proof}[Proof of Corollary~\ref{cor:prop}]
+Apply \eqref{eq:one}. If $D>0$, composing one dense system with a principal $\SL_2$ in $L$ gives a member of $\mathcal T$. The principal triple has finite centralizer in a semisimple group. For example its diagonal has regular differential, and centralizing the raising element in that torus requires all simple roots to be trivial.
+
+Use all projectivizations for the asymptotic. Let $N$ count the isomorphism classes of Zariski-dense $\SL_2$ systems obtained from the unramified rank-two correspondence with trivial determinant. Two with conjugate projectivizations differ, after conjugation, by a continuous quadratic character. Conversely every such twist preserves density. A dense system has no nontrivial self-twist, since a conjugating element in $P$ would centralize a dense subgroup of $P$. Hence $D\ge N/h_2(X)$, with equality for the collection arising from those systems. By \cite{ranktwo}
+\[
+ N=(2+o(1))q^{3(g-1)}\zeta_X(2).
+\]
+Class field theory gives $h_2(X)=2\#\operatorname{Pic}^0_X(\F_q)[2]\le 2\cdot4^g$. Use $\zeta_X(2)\ge1$. This proves \eqref{eq:rate}.
+\end{proof}
+
+\subsection*{Several factors}
+For fixed $r,k$ and $D\to\infty$, \eqref{eq:multi} gives
+\[
+ \# B\le \big(r(r-1)\cdots(r-k+1)+o(1)\big) D^{-k} T_G .
+\]
+This applies to the dimension contributed by orbits for which the pairs admit the specified factorization, whenever one counts the corresponding lines in the algebraic discrete subquotients. One can always bound an entire orbit this way if every pair in it admits the factorization. No assertion about a canonical splitting of the filtration is needed.
+
+For example, for $L=\mathrm{Sp}_{2n}$, an elliptic pair decomposes in the standard representation into pairwise inequivalent symplectic irreducibles for the product of the Weil image and $S$, each with multiplicity one. In fact a dual pair of non-self-dual constituents would have a torus of automorphisms, an orthogonal constituent would have a nonzero symplectic multiplicity space, and repeated symplectic constituents would have an orthogonal multiplicity space of dimension at least two. All three cases give a positive-dimensional centralizer. Consequently $k$ distinct summands with nontrivial $S$-action allow $k$ independent replacements, acting separately on the orthogonal summands. If there are more than $k$, group the excess with the last factor.
+
+\subsection*{Scope}
+The bound is on dimensions or on eigenlines counted with multiplicity. For general dual groups it does not identify the count of distinct collections of spherical conjugacy classes. It does not give the frequency of a particular non-tempered packet, an asymptotic equivalent for the exceptional dimension, or an estimate for ramified level without the necessary comparison. It uses the recent unramified classification in both directions. The replacement argument itself proves \eqref{eq:multi} independently of that classification.
+
+\begin{thebibliography}{9}
+\bibitem{GLR} D. Gaitsgory, V. Lafforgue and S. Raskin,
+\href{https://arxiv.org/abs/2612.29494}{The unramified Arthur--Ramanujan conjecture}, preprint, 2026. See in particular Sections 1 and 2 and the question in D.3.3.
+\bibitem{GR} D. Gaitsgory and S. Raskin,
+\href{https://arxiv.org/abs/2508.02237}{Geometric Langlands in positive characteristic from characteristic zero}, preprint, Theorem 1.3.9 and Corollary 1.5.6.
+\bibitem{full} OpenAI,
+\href{https://github.com/openai/math/blob/main/preprints/The-Restricted-Geometric-Langlands-Equivalence-in-Positive-Characteristic-September-24-2026/paper.pdf}{The restricted geometric Langlands equivalence in positive characteristic}, preprint, 2026, Sections 1, 8 and 9.
+\bibitem{ranktwo} Companion research draft,
+\href{https://github.com/arhancanli/langlands-research/blob/main/claims/supply.pdf}{Dense rank-two systems on varying curves}, 2026. Only the asymptotic in Corollary~\ref{cor:prop} uses this estimate.
+\end{thebibliography}
+\end{document}

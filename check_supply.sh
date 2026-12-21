@@ -1,0 +1,11 @@
+#!/bin/sh
+set -eu
+here=$(cd "$(dirname "$0")" && pwd)
+cd "${QV_MATHLIB_ENV:-$here}"
+export PATH="$HOME/.elan/bin:$PATH"
+lean --version
+git -C .lake/packages/mathlib rev-parse HEAD
+lake env printenv LEAN_PATH > "$here/.lean-path-local"
+cd "$here"
+./dev.sh Tree SupplyLattice SupplySphere SupplyCharacter SupplyTest AuditSupply
+./replay.sh AuditSupply $(cat supply.roots)

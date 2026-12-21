@@ -74,6 +74,13 @@ PASS 120 pole sizes and 14640 equality vectors for the plane order
 m 2 eta -1 contour 2.84104e-46 wrong signs 0.0737345 heights (6, 40) errors ['0.295857', '1.88406e-33']
 m 3 eta 1 contour 2.1496e-47 wrong signs 0.0223647 heights (6, 40) errors ['0.0133504', '1.04966e-20']
 PASS
+## check_exchange.py
+SL2(5) projective generating pairs 2280 inner labels 38 full labels 19
+independent [(14400, 171)] same projective label [(120, 19), (240, 57)] outer automorphism control passed
+rank 2 labels 19 successful replacements 855 largest fibers [2, 1]
+rank 3 labels 19 successful replacements 28158 largest fibers [3, 3, 1]
+rank 4 labels 8 successful replacements 18214 largest fibers [4, 6, 4, 1]
+rank 6 labels 5 successful replacements 44545 largest fibers [4, 6, 4, 1, 0, 0]
 ## check_flags.py
 controls: 208 unit and nonunit shears, 9 changes of character
 block exchanges: 1296 conjugations passed, failed column-only rule reproduced
@@ -288,6 +295,16 @@ PASS unique exterior sign at transpositions and nonnegative endomorphism cost at
 PASS five Sylow-2 subgroups, quotient map on 57600 products, 49 ordinary inner products
 PASS every exterior and symmetric square identity for W and Y and every odd power of W
 PASS sharp coprimality tests on the two remaining pairs of spectra
+## check_supply.py
+lattices 2 1 subspaces 4 t-stable 4 full bounds 4 2 3
+lattices 2 2 subspaces 51 t-stable 11 full bounds 10 4 7
+lattices 2 3 subspaces 2110 t-stable 26 full bounds 22 8 15
+lattices 2 4 subspaces 308993 t-stable 57 full bounds 46 16 31
+lattices 3 2 subspaces 171 t-stable 18 full bounds 17 9 13
+lattices 3 3 subspaces 45256 t-stable 58 full bounds 53 27 40
+lattices 5 2 subspaces 963 t-stable 38 full bounds 37 25 31
+tree 671 even moments, 120th-root identity, 11 reversed signs rejected
+PASS rational checks on field, margin and moment constants
 ## check_swan.py
 monodromy cancellation and normalized formula 540
 summand multisets 54027 test signatures 49991 two possible final labels 4036

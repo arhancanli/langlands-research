@@ -8,6 +8,8 @@ Research drafts, Lean 4 proofs and reproducible calculations on local converse t
 
 | Question | Manuscript | Evidence and open steps |
 |---|---|---|
+| How common are non-tempered unramified cusp forms? | [Replacing the Arthur SL₂](claims/exchange.pdf) | [Geometric inputs and review](claims/20261221-exchange.md) |
+| How many dense rank-two systems are there? | [Uniform count and joint Hecke moments](claims/supply.pdf) | [Proof checks](claims/20261221-supply.md) |
 | Can a pure cuspidal parameter have infinite centralizer? | [A differential criterion](claims/pure.pdf) | [Ramified hypothesis and review](claims/20261221-pure.md) |
 | How deep must the twists be in the local converse theorem? | [An explicit rank-three obstruction](claims/breaks.pdf) and [the proposed classification for $p>n$](claims/cutoff.pdf) | [Example](claims/20261221-breaks.md) · [Classification](claims/20261221-cutoff.md) |
 | Can one use a single depth when rank and Swan conductor are coprime? | [Single-depth twists](claims/nearby.pdf) | [Review guide](claims/20261221-nearby.md) |
@@ -16,6 +18,8 @@ Research drafts, Lean 4 proofs and reproducible calculations on local converse t
 | What is missing over real quadratic fields? | [Unit frequencies](claims/period.pdf) and [vertical accumulation](claims/mesh.pdf) | [Remaining analytic obstruction](claims/20261221-mesh.md) |
 | Can a short interval of noisy traces detect a fixed vector? | [Power-sum criterion](ARTHUR.md) | [Conditional theorem](ArthurCounts.lean) · [Replay](arthur-report.txt) |
 | What does the formalized spherical calculation say? | [The projective tree and Satake transform](LOCAL.md) | [Lean declarations](matrix.roots) · [Replay](matrix-report.txt) |
+
+The [density draft](claims/exchange.pdf) addresses a question raised in [Gaitsgory, Lafforgue and Raskin, Appendix D.3.3](https://arxiv.org/pdf/2612.29494#page=130). Under the full unramified comparison there, the proposed bound on the non-tempered fraction is $r/(D+1)$. Here $r$ is the rank of the split semisimple group and $D$ counts distinct projectivizations of dense rank-two systems of determinant one. The [companion paper](claims/supply.pdf) gives a proposed uniform estimate for $D$ as the curve varies. Together the arguments predict that the fraction tends to zero for fixed rank as the genus grows, even over a fixed field. Both drafts need review.
 
 The [ellipticity paper](claims/pure.pdf) concerns split semisimple groups over global function fields at arbitrary finite level. It shows how a local differential structure would rule out pure cuspidal parameters with infinite centralizer. **Hypothesis D remains open here.** The application needs a comparison with the excursion action on actual compactly supported functions. [Gaitsgory, Lafforgue and Raskin, §0.7.4](https://arxiv.org/pdf/2612.29494#page=15) discuss the ramified setting. The paper also gives a finite list of operator identities sufficient for the contradiction.
 
@@ -32,7 +36,7 @@ lake exe cache get
 python3 -I verify.py -j 2
 ```
 
-The [combined Lean report](lean-report.txt) records 1,214 selected theorems and 80,748 distinct declarations in their dependency closure, replayed together.
+The [combined Lean report](lean-report.txt) records 1,261 selected theorems and 80,903 distinct declarations in their dependency closure, replayed together.
 
 
 The [combined Python output](python-report.txt) records the numerical and exact examples. Run `shasum -a 256 -c SHA256SUMS` from the project root to check the research files against this snapshot.
