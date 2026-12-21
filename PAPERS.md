@@ -4,10 +4,11 @@ These are unrefereed drafts. The Lean links list selected statements. Several ar
 
 ## Global function fields
 
-The paper on flags proposes a lower bound in split semisimple type. Its geometric assumptions include an identification on pointwise coefficient maps. The translation argument compares spectral evaluations under a discrete list and a geometric vanishing test. The all-ranks draft counts lines in the discrete spectrum for two families under a lower-rank cusp input. It uses the chamber quotient. The cusp rule itself uses the proposed geometric formula and an unramified comparison with characteristic restrictions. The several-block and single-block papers give other approaches. The quaternion and triple constructions of central zeros are independent of that comparison. The ramified differential argument needs an additional compatibility theorem.
+The comparison for general and projective linear groups uses a direct calculation on compact Hecke quotients and the cited orbit-trace results. The paper on flags proposes a lower bound in split semisimple type. Its geometric assumptions include an identification on pointwise coefficient maps. The translation argument compares spectral evaluations under a discrete list and a geometric vanishing test. The all-ranks draft counts lines in the discrete spectrum for two families under a lower-rank cusp input. It uses the chamber quotient. The cusp rule itself uses the proposed geometric formula and an unramified comparison with characteristic restrictions. The several-block and single-block papers give other approaches. The quaternion and triple constructions of central zeros are independent of that comparison. The ramified differential argument needs an additional compatibility theorem.
 
 | Manuscript | Pages | Source | Review | Lean |
 |---|---:|---|---|---|
+| [Compact Hecke fibers and the Arthur filtration](claims/cyclic.pdf) | 14 | [TeX](claims/cyclic.tex) | [Guide](claims/20261221-cyclic.md) | [Theorems](cyclic.roots) |
 | [Flags in the trace of Eisenstein series](claims/flagtrace.pdf) | 17 | [TeX](claims/flagtrace.tex) | [Guide](claims/20261221-flagtrace.md) | [Theorems](flagtrace.roots) |
 | [Spherical spectrum from translations](claims/bridge.pdf) | 14 | [TeX](claims/bridge.tex) | [Guide](claims/20261221-bridge.md) | [Theorems](bridge.roots) |
 | [The spherical discrete spectrum in all ranks](claims/discrete.pdf) | 24 | [TeX](claims/discrete.tex) | [Guide](claims/20261221-discrete.md) | [Theorems](discrete.roots) |

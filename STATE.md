@@ -1,8 +1,10 @@
-# Langlands status, 21 December 2026, 22:57 Dubai
+# Langlands status, 21 December 2026, 23:19 Dubai
 
 These notes distinguish research proposals from formally replayed results. See [the research scope](PROGRAM.md) and the [arithmetic literature updates](GLOBAL.md).
 
 ## New candidates for review
+
+[Compact Hecke fibers and the Arthur filtration](claims/20261221-cyclic.md) proposes a direct comparison in all ranks for general and projective linear groups. The algebraic test of spectral membership uses ordinary automorphic functions. The application to the canonical filtration uses the geometric comparison and the orbit-trace results with their characteristic hypotheses. No input from the other proposed multiplicity formulas is used.
 
 [Flags in the trace of Eisenstein series](claims/20261221-flagtrace.md) proposes a lower bound for the spherical discrete spectrum in split semisimple type. The geometric input on maps in the partial enhancement, the passage to Frobenius and the filtered trace calculation require independent review. In the two classical families the Hilbert space comparison also needs the separate upper bound.
 

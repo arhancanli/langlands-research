@@ -1,0 +1,5 @@
+Tangent inputs, including repeated roots 6421 5063
+String patterns, chamber orders, attaining all poles 44 84503 13390
+Projective rank two support bounds with exact mass tests 527
+Satake sign and exterior power identities 295511
+Determinant components, components in disconnected families, moving ratios 3157 618 63050

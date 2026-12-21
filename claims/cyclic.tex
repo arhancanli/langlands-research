@@ -1,0 +1,434 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=29mm,top=27mm,bottom=27mm,headheight=14pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs,xcolor,fancyhdr,microtype,enumitem}
+\definecolor{ink}{HTML}{172940}
+\definecolor{teal}{HTML}{086A68}
+\usepackage[colorlinks=true,linkcolor=teal,urlcolor=teal,citecolor=teal,pdftitle={Compact Hecke fibers and the Arthur filtration},pdfauthor={Research draft}]{hyperref}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\footnotesize\color{teal}\textsc{Langlands research}\enspace / \enspace Function fields}
+\fancyhead[R]{\footnotesize\color{ink}Review draft \enspace 21 December 2026}
+\fancyfoot[L]{\footnotesize\color{ink}Compact Hecke fibers and the Arthur filtration}
+\fancyfoot[R]{\footnotesize\color{ink}\thepage}
+\renewcommand{\headrulewidth}{0.35pt}
+\setlength{\parskip}{3pt}
+\setlength{\parindent}{1em}
+\setlist{itemsep=3pt,topsep=4pt,leftmargin=1.6em}
+\setlength{\emergencystretch}{1.8em}
+\allowdisplaybreaks[2]
+\newtheorem{thm}{Theorem}
+\newtheorem{lem}[thm]{Lemma}
+\newtheorem{cor}[thm]{Corollary}
+\newtheorem{prop}[thm]{Proposition}
+\newcommand{\A}{\mathbb A}
+\newcommand{\C}{\mathbb C}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\OO}{\mathcal O}
+\newcommand{\GL}{\mathrm{GL}}
+\newcommand{\authnote}[1]{{\small\noindent\color{teal}#1\par}}
+\newcommand{\F}{\mathbb F}
+\newcommand{\SL}{\mathrm{SL}}
+\newcommand{\SO}{\mathrm{SO}}
+\newcommand{\Sp}{\mathrm{Sp}}
+\newcommand{\cusp}{\mathrm{cusp}}
+\newcommand{\disc}{\mathrm{disc}}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\LL}{\mathcal L}
+\newcommand{\bC}{\mathcal C}
+\newcommand{\U}{\mathbb U}
+\newcommand{\Spec}{\operatorname{Spec}}
+\newcommand{\Hom}{\operatorname{Hom}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\rank}{\operatorname{rk}}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\cO}{\mathcal O}
+\newcommand{\inv}{^{-1}}
+\newcommand{\mt}{\mathfrak m}
+\newcommand{\Frob}{\operatorname{Frob}}
+\newcommand{\ch}{\operatorname{ch}}
+\newcommand{\Tr}{\operatorname{tr}}
+\newcommand{\vol}{\operatorname{vol}}
+\newcommand{\wh}{\widehat}
+\newcommand{\nf}{\mathfrak n}
+\newcommand{\PGL}{\mathrm{PGL}}
+\newcommand{\Pic}{\operatorname{Pic}}
+\newcommand{\Sym}{\operatorname{Sym}}
+\newcommand{\Gal}{\operatorname{Gal}}
+\newcommand{\orb}{\operatorname{orb}}
+\newcommand{\Hil}{\mathfrak H}
+\newcommand{\Uone}{\mathrm U(1)}
+\newcommand{\et}{\mathrm{et}}
+\begin{document}
+\begin{center}
+{\Large\bfseries\color{ink}Compact Hecke fibers and the Arthur filtration\par}
+\medskip
+{\small\color{teal}General and projective linear groups over function fields}
+\end{center}
+\authnote{Research draft for independent review, 21 December 2026.}
+
+\begin{abstract}
+We propose an identification of the canonical orbit filtration with the intersections of compact tests with the Arthur summands of the spherical Hilbert space for $\GL_n$ and $\PGL_n$. The inputs on the geometric side are the unramified comparison and the description of the orbit quotients by Gaitsgory, Lafforgue and Raskin, under their characteristic hypotheses. The main step on the automorphic side is a cyclicity calculation. For almost every character of \emph{each} spectral family, including the isolated points at fixed central character, the full compact Hecke quotient is a line. A single ordering of the cuspidal constituents attains all possible poles in the constant terms. This also gives an analytic description over $\Q$ in every characteristic using algebraic specializations, and a test by rational functions on the twist tori.
+\end{abstract}
+
+\section{The comparison problem}
+Let $X/\F_q$ be a smooth projective geometrically connected curve, $F$ its function field, $\A$ the adeles, $G=\GL_n$ or $\PGL_n$, $n\ge 1$, and $K=G(\OO)$. Put
+\[
+   B_G=G(F)\backslash G(\A)/K,\qquad
+   C_G=\C_c(B_G),\qquad \Hil_G=L^2(B_G).
+\]
+Use the automorphic measure, with compact subgroups of volume one. We use the same space of compact tests as in \cite{gen}. In the projective case the generic torsor of a bundle is trivial by the vanishing of the Brauer group of the curve over the finite field. Equivalently the set $B_{\PGL_n}$ is the quotient of $B_{\GL_n}$ by line bundles. Use right spherical convolution on tests and the transposed action for their bilinear dual. Write $\HH_G$ for the simultaneous complex spherical algebra. The Satake normalization is the one with positive square root.
+
+Partitions $\lambda$ of $n$ label nilpotent orbits of the dual group, with closure order given by dominance. They also label spectral sets. A unitary Arthur parameter in the defining representation has the form
+\begin{equation}\label{eq:pair}
+                 \psi=\bigoplus_{i=1}^s R_i z_i^{\deg}\boxtimes [d_i],
+       \qquad [d]=\Sym^{d-1}(\C^2),\qquad |z_i|=1.
+\end{equation}
+Here $R_i$ is an irreducible unramified Weil system of rank $r_i$ with finite determinant, written over $\C$ via a coefficient identification. Use geometric Frobenius and $\nu(\Frob_v)=q_v$. Require determinant one for the dual $\SL_n$ of $\PGL_n$. Write $\lambda(\psi)$ for the partition with $r_i$ copies of each $d_i$. Its Hecke character $y$ is given by the standard Frobenius multisets of
+\begin{equation}\label{eq:strings}
+           y=\bigoplus_{i=1}^s\ \bigoplus_{j=0}^{d_i-1}
+                      R_i z_i^{\deg}\nu^{(d_i-1)/2-j}.
+\end{equation}
+We call the inner direct sum a string. Inverting all eigenvalues replaces the parameter by its dual with the same partition. Put $\Hil_{G,\lambda}$ for the corresponding spectral summand and write $\Hil_{G,Y}$ for the orthogonal sum for $\lambda\in Y$. The exact spectral input is recalled in Section~\ref{sec:measure}.
+
+Under the unramified geometric hypotheses of Section~\ref{sec:geo}, denote the canonical filtration of \cite{gen,GLR} by $F_Y\subset C_G$ for lower sets $Y$. Set $M_\lambda=F_{\le\lambda}/F_{<\lambda}$.
+
+\begin{thm}[Proposed comparison]\label{thm:comparison}
+With these geometric inputs,
+\begin{equation}\label{eq:conj}
+          F_Y=C_G\cap\Hil_{G,Y},\qquad
+          \overline{F_Y}^{\,\Hil_G}=\Hil_{G,Y}.
+\end{equation}
+Orthogonal projection induces an injection $M_\lambda\to\Hil_{G,\lambda}$ with dense image. For $\PGL_n$ it carries the locally Hecke-finite subspace isomorphically to the discrete summand for $\lambda$. The filtration is defined over $\Q$ independently of the coefficient identification.
+\end{thm}
+These are the comparisons of \cite[Conjectures 3.3.2, 3.3.3 and 3.3.9]{gen}, the last one in its semisimple setting. The main problem concerns the \emph{natural map}. Counting eigenlines in two spaces would leave open which compact tests project to them. For rationality see \cite[Conjecture 2.7.3]{gen} and the broader result for semisimple groups in \cite{rat}.
+
+Here is the result on ordinary unramified functions that we will use. It does not require geometric Langlands. Fix any closed point $x$. Write $\mt_y$ for the ideal of the full spherical character, and $C_G(y)=C_G/\mt_y C_G$.
+\begin{thm}[Cyclicity and an algebraic test]\label{thm:cyclic}
+In every characteristic the following hold.
+\begin{enumerate}[label=(\roman*)]
+\item For each family \eqref{eq:strings}, allowing complex twists on a nonempty Zariski open subset of every component of the parameter space, $C_G(y)$ has dimension one. This includes every family consisting of one string. The same holds after imposing any fixed compatible unitary central character on $\GL_n$.
+\item For any collection $Y$ of partitions, $C_G\cap\Hil_{G,Y}$ is the intersection of the subspaces $\mt_y C_G$ as $y$ runs over the \emph{excluded} partitions at the separated finite-order twists specified below. This subspace is defined over $\Q$. There is a finite list of rational function identities for membership using the cuspidal data of ranks at most $n$.
+\end{enumerate}
+\end{thm}
+The algebraic test is for $\GL_n$ with full center or for $\PGL_n$. No field of definition is asserted here for an arbitrary individually prescribed unitary central character. Genericity in (i) is inside a specified family. An open dense subset just of the largest parameter spaces would miss the residual spectrum.
+
+\section{Spectral families and separation}\label{sec:measure}
+Use the usual unramified normalizations of \cite{LL,MW}. For $\GL_r$ we use cusp lines with finite order central character. There are finitely many up to degree twist at bounded rank. Indeed cut the degree modulo $r$ using a central translation from a line bundle of degree one, which exists since the degrees of closed points have greatest common divisor one. Make the translation act trivially by a twist. Uniform support of spherical cusp forms modulo the center gives a finite-dimensional space \cite[Section 9.2]{BL}, and multiplicity one gives the assertion. It has a basis over $\Q$ before simultaneous diagonalization, since the constant term conditions use rational measures. More precisely the finite support bound reduces these conditions to rational linear equations, possibly redundant. In particular the finitely many Hecke characters after this normalization are algebraic.
+
+By \cite{LL}, such lines correspond to irreducible systems of finite determinant. Local Frobenius eigenvalues have absolute value one for every coefficient identification. For general irreducible Weil systems there is only an extra degree twist. In rank one the unramified character group has finite part from the degree-zero class group and an arbitrary degree value. Apply this to the determinant and take a root to remove the degree value. We use the standard passage from irreducible Weil systems of finite determinant to lisse sheaves in this assertion \cite{Deligne,LL}.
+
+\subsection{The analytic measure}
+For a fixed unitary unramified central character $\omega$, \cite[Theorem II.3 and Part IV]{MW} gives the following description of the spherical spectrum. With our convention on transposition, choose $\omega$ on tests, or its inverse on dual forms. The families are \eqref{eq:strings} subject to
+\begin{equation}\label{eq:det}
+          \prod_i (\det R_i)^{d_i}
+            \ \cdot\ \left(\prod_i z_i^{r_i d_i}\right)^{\deg}
+               =\omega .
+\end{equation}
+For $\PGL_n$ take $\omega=1$. Measure class is the image of Haar measure on the compact parts of these tori, including all their connected components, with positive mass on each point of a zero-dimensional torus. The description includes the identifications by permutations and finite self-twists. Each single string at fixed central character gives a spherical discrete line.
+
+Here are the features of that result used in passing to this statement. The residual datum for a block of $d$ equal cuspidal factors is their Langlands quotient at exponents $(d-1)/2,\ldots,(1-d)/2$. Taking spherical vectors is exact, and by Iwasawa decomposition there are no such vectors if a cuspidal input has no spherical vector. For spherical inputs the quotient has its spherical line, by the unramified Langlands classification and temperedness of the inputs. Normalized induction of several such blocks again has a one-dimensional space of spherical vectors. Its Satake parameters are precisely the unions in \eqref{eq:strings}. On a positive-dimensional component the covariance under the finite family identifications retains a full line almost everywhere. Indeed work on effective twists modulo the individual self-twists. A permutation can fix a generic datum only if two coordinates are forced to agree up to a constant, which never holds by \eqref{eq:det}. The self-twist identifications on the covering parameter space have free translation action. In dimension zero use the discrete list in \cite[Part IV]{MW}. In particular one must keep all solutions of the determinant condition modulo the self-twists.
+
+For $\GL_n$ without a central constraint, decompose along the discrete unramified center $\Pic(X)$ by Fourier transform, then integrate these descriptions. One can choose representatives for its orbits in $B_{\GL_n}$. A stabilizer is finite since a stabilizing line has $n$-th power trivial by taking determinants. Fourier transform on each orbit gives exactly the characters trivial on that stabilizer, with the quotient measure up to the orbit mass. Equivalently this is the direct integral for the central action in the automorphic quotient. Disintegrating ordinary Haar measure by the character $\prod_i z_i^{r_i d_i}$ recovers the full compact tori in this case.
+
+At a single place $x$ the $2\log_{q_x}$ of the absolute values of the eigenvalues give the multiset
+\[
+                 \coprod_i r_i\{d_i-1,d_i-3,\ldots,1-d_i\}.
+\]
+Subtract the multiplicity of $j+2$ from that of $j$, for $j\ge0$, to get the number of parts $j+1$. Thus the compact spectral sets of distinct partitions are disjoint, and the corresponding subspaces are reducing for the spherical algebra. This is \cite[Conjecture 3.1.7]{gen} in these cases.
+
+\subsection{Separated specializations}
+We work with the complex tori before quotienting by finite identifications. In \eqref{eq:det}, once the degree-zero condition holds the remaining equation is $\prod z_i^{N_i}=c$ with $N_i=r_id_i>0$. In the projective case $c$ is a root of unity. On every connected component with $s\ge2$, each ratio $z_i/z_k$ for $i\ne k$ is nonconstant. Indeed the cocharacter varying $z_i$ by $a^{N_k}$ and $z_k$ by $a^{-N_i}$ preserves the equation and changes the ratio by $a^{N_k+N_i}$. When there is no determinant equation the same conclusion holds.
+
+Index the individual cuspidal constituents in \eqref{eq:strings} by $a=(i,j)$ and set
+\[
+       u_a=z_i q^{(d_i-1)/2-j},\qquad R_a=R_i.
+\]
+A specialization is called separated at $x$ when both conditions below hold.
+\begin{enumerate}
+\item The spectra of $R_a(\Frob_x)u_a^{\deg x}$ for different $a$ are pairwise disjoint. Repeated eigenvalues inside one $R_a$ are allowed.
+\item For $a,b$ from different strings the rational intertwiner factors \eqref{eq:factor} in either direction are regular and nonzero.
+\end{enumerate}
+The first condition is automatic inside one string by absolute values. Between strings both conditions remove only finitely many levels of the ratios. Thus separation holds on a nonempty Zariski open in every component, of full measure on its unitary part. For $\GL_n$ and $\PGL_n$ the finite-order points there are Zariski dense in each component. This follows by monomial coordinates reducing the determinant equation to one power equation and using density of tuples of roots of unity in the remaining compact torus. For a single string both conditions are automatic.
+
+\section{The compact test module}
+Here we work first with $\GL_n$ and unrestricted center. We give the details since evaluating only ordinary Eisenstein series at a singular parameter can lose an entire quotient.
+
+\begin{lem}\label{lem:unique}
+The standard Frobenius multisets at all places of a direct sum of finite determinant irreducible systems with arbitrary degree twists determine its simple summands with multiplicities.
+\end{lem}
+\begin{proof}
+This also follows from \cite[Theorem 4.4.2(b)]{Exc}. For a direct argument compare two lists and take a constituent $S$ of greatest twist modulus in their union. Tensor both lists by $S^\vee$ and use the Euler product variable $t$, with $t^{\deg v}$ at $v$. By the cohomological formula and purity on a smooth proper curve \cite{Deligne}, a pure weight-zero tensor product has possible numerator zeros only on $|t|=q^{-1/2}$ and denominator zeros only on $|t|=1,q^{-1}$. Constant degree twists multiply the argument. Smaller twist modulus after tensoring gives a unit at $q^{-1}$. Among the equal-modulus summands the pole order at $q^{-1}$ counts copies of $S$. Indeed by duality the contributing part in degree two is dual to geometric invariants in the dual tensor product with a Tate twist. The multiplicity of Frobenius eigenvalue one on the invariants before the Tate twist is the dimension of Weil invariants. The Frobenius action on this space of geometric homomorphisms is semisimple. For instance, the joint Zariski closure of the Weil image on the direct sum is reductive because the representation is faithful there and semisimple. The action on geometric invariants factors through its reductive abelian quotient generated densely by Frobenius. Schur's lemma now gives the count. Remove matching summands and repeat.
+\end{proof}
+
+\subsection{Coordinates by Eisenstein series}
+Choose one base cusp line per degree twist class and reuse the same normalized vector in every copy. Take a multiset of such lines of total rank $n$, with an indexing set $I$, and put
+\[
+       T=(\C^\times)^I,\qquad A=\C[T].
+\]
+On the associated Levi, with blocks of ranks $r_a$, the family of inducing forms is
+\[
+    f_u(m)=\prod_{a\in I} f_a(m_a)u_a^{h_a},\qquad
+          h_a=\log_q|\det m_a|_{\A}.
+\]
+The $f_a$ are unitary cusp data. We label by the Satake parameters $R_a$ on \emph{tests}, so the ordinary parameters of $f_a$ are $R_a^\vee$. Indeed on $\varpi_v$ the degree $h$ is $-\deg v$, and transposition inverts the Satake class. Thus the parameter on tests is the direct sum of the $R_a u_a^{\deg}$.
+
+Each total order $D$ on $I$ gives a parabolic $P_D$ with this Levi. Use normalized induction, inserting $\delta_{P_D}^{1/2}$, and denote the Eisenstein series by $E_D(u)$. Every order occurs, including reorderings of unequal ranks, using permutation matrices integral at every place. For a fixed reference order $0$, use the rational functional equations to write
+\[
+            E_0(u)=a_D(u)E_D(u),\qquad a_0=1 .
+\]
+These are rational functions of the twists at every bundle \cite[Sections 6, 8 and 9]{BL}. The intertwining operators between the given spherical lines are scalars. Crossing $a$ before $b$ to $b$ before $a$ contributes, up to a nonzero constant,
+\begin{equation}\label{eq:factor}
+ A_{ab}(u)=\frac{L(R_a^\vee\otimes R_b,u_b/u_a)}
+                  {L(R_a^\vee\otimes R_b,q^{-1}u_b/u_a)} .
+\end{equation}
+Here $L(S,t)=\prod_v\det(1-t^{\deg v}S(\Frob_v))^{-1}$. This follows by the spherical intertwining integral, whose factor for a root with quotient of Satake values $w$ is $(1-q_v^{-1}w)/(1-w)$ in the convergence chamber, and then by rationality \cite{MWbook,CS}. The product over the roots between the two blocks is \eqref{eq:factor}, with the constant allowing for measures. The scalar $a_D$ is a product over the inversions of $D$ relative to $0$. We use the actual scalars for identifications and only their divisors for pole counts.
+
+Let $H$ be the finite group of permutations of equal labels and translations by the individual degree self-twists. A self-twist has order dividing the rank by determinants. For $w\in H$, write
+\[
+       E_0(u)=c_w(u)E_0(wu),\qquad (U_w b)(u)=c_w(u)b(wu).
+\]
+The rational series is generically nonzero by its identity constant term. Consequently these are consistent transport maps, with action order determined by substitution. Define the fractional $A$-module in $\C(T)$
+\begin{equation}\label{eq:ideal}
+                   J=\sum_D a_D A .
+\end{equation}
+It is stable under the transport since changing the labels transports $E_D$ to the corresponding ordered series up to a nonzero constant. Thus $U_w$ transports each summand to another one.
+
+\begin{prop}\label{prop:module}
+Taking the rational functions
+\begin{equation}\label{eq:R}
+        b\longmapsto R_b(u)=\int_{\GL_n(F)\backslash\GL_n(\A)}
+                                b(g)E_0(u,g)\,dg
+\end{equation}
+over all multisets identifies $C_{\GL_n}$ with the finite direct sum of the spaces $J^H$. The spherical action on each is multiplication by the simultaneous character in the $u$ variables.
+\end{prop}
+\begin{proof}
+\emph{Spanning by degree slices.}
+By \cite[Equation (9.3)]{BL} the compact tests are spanned by sums over $P_D(F)\backslash\GL_n(F)$ of compact cusp packets on the Levi, extended by normalized induction. In spherical level we may take the packets to be the conjugate of $\prod f_a$ cut off at an individual height vector $h$. Indeed, on each block a single degree slice of cuspidal data can be periodized under central translations from a chosen degree-one line bundle. These shift the determinant degree by the rank. The periodized vector is in the finite-dimensional cusp space on the quotient, where the commuting spherical operators are normal. Simultaneous diagonalization, multiplicity one and restriction back to the slice prove spanning. A degree twist on a slice is a scalar. The sum for a Levi equal to the whole group is the identity on the corresponding compact cusp packets.
+
+\emph{Injectivity.}
+If \eqref{eq:R} vanishes for all the data, the same holds with every order by the functional equations. In an absolute convergence chamber of that order the Laurent coefficients of the integral are the pairings with the corresponding single-height sums. In detail one integrates over the arguments of the $u_a$ on a product of circles there. The test has finite support and the absolutely convergent series at these finitely many points permit termwise integration. This recovers each coefficient with the appropriate nonzero radii factors. The families include the conjugates needed for bilinear duality. Thus all such pairings vanish and spanning proves injectivity.
+
+\emph{Image.}
+Unfold a single-height packet against $E_0$. By the cuspidal constant term formula \cite{BL,MWbook}, only matching Levi blocks up to permutation can contribute. A proper constant term of a cusp vector is zero, and a term properly induced on a target block is orthogonal to the cusp slices there. In the remaining terms the modulus factors cancel with the integration measure on the Levi. For a target order $D$ the identity matching contributes a fixed nonzero measure factor times
+\[
+               a_D(u)\,u^h\,\prod_a m_a(h_a)
+\]
+where $m_a(h_a)$ is the squared norm of $f_a$ on degree $h_a$. Other matchings use the transported expressions.
+
+To see exactly which matchings occur, periodize at the fixed central lattice as above. The inner product on an individual degree is a Fourier coefficient for the finite group $\Z/r_a\Z$. It vanishes between different twist classes, by orthogonality of the distinct joint cusp lines after each finite twist. For a single line let $\eta$ be a self-twist and write $\eta^h f_a=b_\eta f_a$. With the same normalization the squared norm on a slice is a positive constant times
+\[
+                \sum_{\eta}\eta^{h_a}/b_\eta .
+\]
+Indeed the finite Fourier projector onto that degree gives the inverse character sum, which has the same value since it is the sum of all values of a character on the self-twist group. In particular the constant is independent of the slice. The factor $c_\eta$ for this translation is $b_\eta^{-1}$.
+
+The remaining permutations of matching blocks account for all the other terms of the average over $H$. More explicitly, use $E_0(u)=c_w(u)E_0(wu)$ for the permutation performing that matching, then the identity coefficient for the target chamber $D$ at $wu$. Composition of the intertwiners gives this coefficient for the given Weyl term, since it is the coefficient of the corresponding distinct exponent at generic $u$. The permutation uses equal base vectors and leaves the volume factors unchanged. Combining with the preceding self-twist sum yields, up to a common nonzero factor, the Reynolds average of $a_D u^h$. This also gives zero for an empty slice. All other multisets give zero. These averages for all $h$ and $D$ span $J^H$. Finally transposition in \eqref{eq:R} gives exactly the stated Hecke action.
+\end{proof}
+
+\section{The fiber at a separated string system}\label{sec:local}
+In the family of Proposition~\ref{prop:module}, the map from $T$ to the Satake quotient at $x$ is finite. Each $u_a^{\deg x}$ times a fixed nonzero eigenvalue is a root of the monic characteristic polynomial with invertible constant term, so $u_a$ and $u_a^{-1}$ are integral over the local spherical image. It follows that the rings $A$ and the modules $J$, as well as their invariant parts, are finite modules over the Hecke algebra at $x$. This also applies to the simultaneous Hecke image.
+
+\begin{lem}\label{lem:fiber}
+At a separated $y$, exactly one multiset contributes, and for any lift $u\in T$ in that multiset there is an identification
+\[
+      C_{\GL_n}(y)\ \simeq\ J_{\nf_u}/\nf_u J_{\nf_u},
+      \qquad \nf_u=\ker(A\xrightarrow{\mathrm{ev}_u}\C).
+\]
+\end{lem}
+\begin{proof}
+By Lemma~\ref{lem:unique} the lifts are one $H$-orbit in that multiset. For every other multiset $\mt_y A=A$, so its contribution is zero. No nonidentity element fixes $u$. A permutation with a compensating twist would identify two constituents and hence their local spectra. Translations alone act freely.
+
+We claim $\mt_y A_{\nf_u}=\nf_u A_{\nf_u}$. Write $m=\deg x$ and let $P_a(Z)$ be the monic polynomials of the individual local constituents, with nonzero constant terms. The $P_a$ are pairwise relatively prime. Any tangent that kills the coefficients of $\prod P_a$ satisfies
+\[
+                       \sum_a \dot P_a\prod_{b\ne a}P_b=0 .
+\]
+Reduce modulo $P_a$ to get $P_a\mid\dot P_a$, so $\dot P_a=0$ by degree. Its constant term derivative is $m r_a P_a(0)\dot u_a/u_a$, giving $\dot u_a=0$. The coefficients tested are Hecke functions at $x$. This proves spanning on cotangent spaces and hence the claim by Nakayama's lemma. No separability of an individual $P_a$ is used.
+
+The algebra $A/\mt_y A$ is finite-dimensional and therefore the product of its localizations, each now a copy of the field. The corresponding statement for $J/\mt_yJ$ is a direct sum of the indicated module fibers. Taking $H$-invariants commutes with this quotient. Indeed average an expression in $\mt_y J$, whose coefficients from the Hecke ideal are invariant multipliers. The action permutes the local summands by invertible semilinear identifications even when some rational scalars have poles. This follows from stability of the fractional module, without evaluating a pole. The orbit is free and transitive, so invariants project isomorphically to the chosen summand.
+\end{proof}
+
+\begin{lem}\label{lem:pole}
+Use a reference order grouping the strings, with $j=0,\ldots,d_i-1$ in order in string $i$. Let $U$ be the variable of $T$ near $u$ and set
+\begin{equation}\label{eq:delta}
+      \Delta(U)=\prod_i\prod_{j=0}^{d_i-2}
+                   (1-q U_{i,j+1}/U_{i,j}).
+\end{equation}
+Then $J_{\nf_u}=\Delta^{-1} A_{\nf_u}$.
+\end{lem}
+\begin{proof}
+Factors between distinct strings are units. Inside each string the ratio $u_{i,k}/u_{i,j}$ for $k>j$ is $q^{-(k-j)}$. The numerator of \eqref{eq:factor} for $k=j+1$ has a simple pole at the point, by the degree-two contribution for $\operatorname{End}(R_i)$ computed in Lemma~\ref{lem:unique}. Its local equation is the corresponding factor in \eqref{eq:delta}. The denominator is a unit. Larger gaps yield units in both terms. This uses the cohomological bounds after the labels are normalized to finite determinant. Consequently $\Delta a_D$ is regular at $u$ for every $D$. Reversing each string in its entirety inverts every adjacent pair, so $\Delta a_D$ is a unit for this order. This proves equality of the modules.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:cyclic}(i)]
+The lemmas prove the assertion for $\GL_n$ with full center. A nonzero functional on the quotient is
+\begin{equation}\label{eq:eval}
+          b\longmapsto (\Delta R_b)(u),
+\end{equation}
+where we take a regular value \emph{after} multiplication. If a base label in the list differs from the chosen representative by a finite twist, absorb that twist in the coordinates, using the same representative throughout each string. Changing the reference order amounts to a rational change of trivialization before taking the fiber.
+
+The unramified central translations belong to the simultaneous spherical algebra. Their eigenvalues are determined by the determinants in \eqref{eq:strings}. Thus passing to coinvariants with those prescribed eigenvalues leaves the character quotient unchanged. For $\PGL_n$ these are the trivial coinvariants. The sum of coefficients on each $\Pic(X)$-orbit identifies the coinvariants of compact functions with $C_{\PGL_n}$, by the elementary calculation on each transitive set. Finite stabilizers do not change this assertion. A spherical double coset of $\GL_n(F_v)$ projects onto the corresponding projective one with a bijection of right compact cosets. Indeed a scalar relating two representatives of the given determinant valuation must be a unit. Consequently the Hecke action descends to the usual projective action. The projected operators span that algebra, giving the required identification of fibers. This proves the assertion including fixed central character.
+\end{proof}
+
+\subsection{An example and the need to multiply first}
+For $\PGL_4$ take two strings of length two with trivial rank-one base labels. The allowed lifts are
+\[
+   (q^{1/2}z,q^{-1/2}z,q^{1/2}w,q^{-1/2}w),
+                   \qquad z^2w^2=1.
+\]
+Both circles $zw=1$ and $zw=-1$ occur. Away from the excluded levels the test is the value after multiplication by
+$(1-q U_2/U_1)(1-q U_4/U_3)$ in the four independent coordinates. Reversing within both strings attains both poles. Substituting the four coordinates into these factors before clearing the denominators would give zero identically. On $z=w$ the proof of the fiber lemma also fails, since local spectra coincide. No assertion about the dimension of that particular quotient is required.
+
+\section{From fibers to Hilbert subspaces}\label{sec:spectral}
+The following elementary point avoids an assumption about a choice of Eisenstein normalizations in a Plancherel isomorphism.
+
+\begin{lem}\label{lem:field}
+For any fixed $b\in C_G$, its image in the Hilbert fiber at $y$ vanishes if and only if $b\in\mt_y C_G$, almost everywhere in each family. Moreover each Hilbert fiber is a line almost everywhere.
+\end{lem}
+\begin{proof}
+Use the direct integral for the simultaneous bounded commuting normal Hecke operators, with multiplicities. Take the countable basis of point masses of $C_G$, and choose measurable representatives of their fields. Off one null set the resulting evaluation on $C_G$ intertwines all spherical operators, by testing a countable basis of the algebra and the point masses. Indeed each image of a point mass has finite support for each basis operator. Almost everywhere these vectors span a dense subspace of the fiber. Otherwise the orthogonal complement of their measurable span admits a nonzero square-integrable measurable section, contradicting density of $C_G$. We take the measure class on the nonzero fibers. Thus we have a nonzero map from the compact quotient with dense image. Theorem~\ref{thm:cyclic}(i) makes the source a line almost everywhere, so the map is an isomorphism there. The measure assertion in Section~\ref{sec:measure} permits pulling this statement back to every family, including atoms.
+\end{proof}
+
+For each parameter family and each of its components, use \eqref{eq:eval} as a rational function of the string centers $z_i$. It is defined by first making the product regular at separated lifts in the full $U$-space, then restricting to the strings. If necessary take a compact lift of a projective test. Its value is independent of the lift by the central quotient. Changing representatives or order with the corresponding trivialization multiplies the functional by a unit locally at separated specializations. Its zero condition is therefore intrinsic.
+
+\begin{proof}[Proof of Theorem~\ref{thm:cyclic}(ii)]
+For each component outside $Y$, Lemma~\ref{lem:field} says that the projection vanishes precisely when this rational function vanishes almost everywhere on its compact torus. This is equivalent to the rational identity, by uniqueness of Fourier coefficients after clearing a denominator. A zero-dimensional component uses the value at the point. Equivalently one can test the identity on the separated torsion points by density. The kernels are exactly $\mt_y C_G$, proving the intersection rule and finiteness of the list of rational identities.
+
+We detail the descent to $\Q$. An automorphism $\sigma$ of $\C$ sends a spherical character, in the rational double-coset basis, to its conjugate. Put $\epsilon=\sigma(\sqrt q)/\sqrt q$. In the Satake convention at rank $n$ this changes every conjugated eigenvalue at $v$ by the common factor $\epsilon^{(n-1)\deg v}$. Indeed the elementary symmetric operator of degree $k$ has normalizing exponent $k(n-k)$ in $\sqrt{q_v}$, congruent to $k(n-1)$ modulo two. The same argument works after passing to the projective quotient. Write $R_i'$ for the finite-determinant datum for the conjugate cusp line at rank $r_i$. Its multisets are those of $\sigma R_i$ multiplied by $\epsilon^{(r_i-1)\deg v}$, by the same calculation. Such a line exists by the rational realization on a central periodic quotient in Section~\ref{sec:measure}, or by conjugating the finite-order central condition.
+
+It follows that the conjugate test character has the form \eqref{eq:strings} with $R_i'$ and
+\[
+                z_i'=\sigma(z_i)\,\epsilon^{n-r_i+d_i-1}.
+\]
+The determinant condition in the projective case persists, since $n(n-1)$ is even. The first separation condition is preserved by conjugation and the common sign. For the second one combine the twist ratio with the labels in \eqref{eq:factor}. The eigenvalues of the individual constituents transform by the same total sign, which cancels in their ratios. More explicitly, insert an extra indeterminate $t$ in place of $1$ in the two arguments $u_b/u_a$ and $q^{-1}u_b/u_a$ by multiplying both by $t$. The Euler series at $t=0$ are conjugated coefficientwise, hence their rational quotient is conjugated. Being a unit at $t=1$ is preserved. Thus the separated torsion tests are permuted by every $\sigma$. The intersection is invariant in the rational point-mass basis. Intersect it with each finite coordinate space. Uniqueness of reduced row echelon form gives a fixed, hence rational, basis there. These subspaces exhaust the intersection.
+\end{proof}
+
+The field-of-definition argument for $\GL_n$ has used all central characters in the Hilbert decomposition. The finite-order specializations already suffice on every component. It uses no assertion that a field automorphism preserves the circle of all unitary complex numbers.
+
+\section{Comparison with the geometric filtration}\label{sec:geo}
+We now assume the characteristic hypotheses of \cite[Section 0.1.9]{GR} and use the geometric comparison there with the orbit-trace theorems of \cite{GLR}. Choose $\ell\nmid q$ and a coefficient identification $\overline{\Q}_\ell\simeq\C$, matching square roots. We give a way to use just the comparison with the selected components of \cite[Theorem 1.3.9]{GR}. One may instead use full support as in \cite[Remark 1.1.2]{GLR} and \cite{full} under the stated hypotheses there.
+
+\subsection{Support on arithmetic components}
+Write $L$ for the dual group and $R=\operatorname{Exc}(X,L)$ for the full arithmetic function ring. The union of selected components in \cite[Section 1.5.4]{GR} is Frobenius invariant and open and closed. On arithmetic fixed points let $\epsilon\in R$ be its characteristic idempotent.
+
+\begin{prop}\label{prop:ar}
+In both groups, $\epsilon=1$. In particular using just the selected components gives the entire trace filtration.
+\end{prop}
+\begin{proof}
+First $C_G(y)\ne0$ for \emph{every} semisimple unramified Weil system of the dual group. Indeed start with $\GL_n$. Write its standard system as a sum of irreducibles with arbitrary twists, hence as a point $u$ of one of the cuspidal parameter spaces in Proposition~\ref{prop:module}. The corresponding module $J^H$ is nonzero, as can be seen by taking generic twists for the family with all strings of length one in Lemmas~\ref{lem:fiber} and \ref{lem:pole}. Alternatively use nonvanishing of the generic Eisenstein series and the projection of \eqref{eq:R} onto that multiset. The image $B$ of the simultaneous Hecke algebra in $A$ is a domain. The module $J^H$ is finite over $B$ and torsion-free since it lies in $\C(T)$. Its localization at the character of $u$ is thus nonzero, and Nakayama gives the assertion, without a separation condition at $u$. For $\PGL_n$ use the determinant-one coinvariant argument of Theorem~\ref{thm:cyclic}(i).
+
+The finite type algebra $R$ is finite over the spherical algebra at $x$ \cite[Theorem 4.4.2(a)]{Exc}. Its closed points are semisimple Weil systems, which are distinguished here by the simultaneous spherical characters by Lemma~\ref{lem:unique}. For $\SL_n$, a conjugator of standard systems can be made special linear by scaling it. The ring $R$ acts on $C_G$ through the selected components, with the prescribed spherical action \cite[Sections 1.1.3--1.1.5 and 2.4]{GLR}. In particular $\epsilon$ acts by the identity. At each closed point with Hecke character $y$ the algebra $R/\mt_y R$ is local Artinian by finiteness and uniqueness, and acts on the nonzero quotient $C_G(y)$. Therefore the idempotent is one in this algebra. It follows that $1-\epsilon$ vanishes at all closed points of $R$. Being an idempotent in the nilradical, it is zero.
+
+For clarity, the two Frobenius-invariant open and closed parts split each support category, hence its trace, as a direct sum. The coefficient action of $R$ on each summand factors through the corresponding part of the arithmetic function ring by the trace action of quasi-coherent sheaves \cite[Section 1.1.4]{GLR}. Consequently the omitted summand is zero for every support. This proves the assertion on traces. It concerns arithmetic fixed points and makes no assertion about geometric systems without a Weil structure.
+\end{proof}
+
+\subsection{The geometric inputs}
+Write $H_\lambda$ for the centralizer of a triple of partition $\lambda$ in $L$. The canonical filtration by closed nilpotent supports is exact on lower sets. Under \cite[Theorems 1.2.6, 1.2.9 and Corollary 1.4.8]{GLR} the orbit quotient is
+\begin{equation}\label{eq:line}
+            M_\lambda\simeq\Gamma(S_\lambda,\mathcal L_\lambda),
+\end{equation}
+with $S_\lambda$ the reduced affine arithmetic coarse space for $H_\lambda$ and $\mathcal L_\lambda$ an invertible sheaf. The shifted Hecke action gives the character \eqref{eq:strings} with \emph{arbitrary} nonzero $z_i$, and $S_\lambda$ maps finitely to the Satake quotient at $x$ \cite[Lemma 2.3.3 and Section 2.4]{GLR}. Proposition~\ref{prop:ar} permits us to use all arithmetic systems here. By \cite[Corollary 1.1.7]{GLR}, exactness here includes $F_{U\cap V}=F_U\cap F_V$ and $F_{U\cup V}=F_U+F_V$. Indeed adjoining a minimal missing orbit has the same subquotient for every lower set where it can be adjoined. This follows from support localization and the orbit traces being in degree zero. Add the orbits of $V\setminus U$ in increasing order to $U\cap V$ and to $U$ and compare the quotients to get the two identities.
+
+\begin{lem}\label{lem:dense}
+The separated unitary points are Zariski dense in $S_\lambda$, and one may take just the finite-order centers there. For a nonzero section in \eqref{eq:line} there is a component of a parameter family of this partition on which its pullback is nonzero on a positive-measure subset of the compact torus.
+\end{lem}
+\begin{proof}
+With $m_d$ the number of parts of size $d$, $H_\lambda$ for $\GL_n$ is $\prod_d \GL_{m_d}$. In the projective case it is the kernel of $\prod_d\det(g_d)^d$ on this product, possibly disconnected. Its semisimple systems are precisely lists of semisimple systems of the indicated ranks satisfying the determinant condition in the second case. To see that there is no finer conjugacy invariant, adjust a conjugator by a scalar on a nonempty multiplicity space, taking a root in the coefficient field. Semisimplicity follows equally by considering the reductive image or by splitting the lists.
+
+Every such system is a sum of irreducibles with degree twists as in Section~\ref{sec:measure}. Varying these degree twists is an algebraic family on the arithmetic stack. Indeed keep the geometric system on each irreducible summand fixed and multiply its Frobenius identification by the variable scalar. The determinant law keeps the chosen volume identification when required. This defines the desired morphism to the coarse space, and these finitely many families cover its closed points. Apply density from Section~\ref{sec:measure} on each component. Reducedness and the line bundle description show that a nonzero section is nonzero at a closed point. On its component of the parameter space its pullback remains nonzero on a nonempty Zariski open. This has positive compact Haar measure, as is seen in Laurent coordinates.
+\end{proof}
+
+\subsection{Which orbit supplies the line?}
+For a partition $\lambda$ set $Y^-_\lambda=\{\kappa:\kappa\not\ge\lambda\}$. The quotient $D_\lambda=C_G/F_{Y^-_\lambda}$ starts with $M_\lambda$, followed by the strictly larger orbits in a linear extension of the order.
+\begin{lem}\label{lem:weight}
+For a unitary point of partition $\lambda$ with character $y$, no $M_\kappa$ for $\kappa>\lambda$ has support at $y$. There is a unique point of $S_\lambda$ over $y$. The composite
+\begin{equation}\label{eq:special}
+    C_G\longrightarrow D_\lambda
+      \longrightarrow (D_\lambda)_{\mt_y}\simeq (M_\lambda)_{\mt_y}
+      \longrightarrow \mathcal L_\lambda|_\psi
+\end{equation}
+is a nonzero Hecke eigenfunctional. It is the usual evaluation of a section on $F_{\le\lambda}$.
+\end{lem}
+\begin{proof}
+The sum of squares of the doubled logarithmic absolute values at $x$ is
+\[
+          E(\lambda)=\sum_{d\in\lambda}\frac{d^3-d}{3}.
+\]
+In another presentation of character $y$ by strings of partition $\kappa$ with arbitrary centers it is
+\[
+                E(\kappa)+\sum_i r_i d_i b_i^2,
+                 \qquad b_i=2\log_q|z_i|.
+\]
+Indeed the centered string has sum zero and the stated sum of squares. Strict dominance strictly increases $E$, by strict convexity on the nonnegative integers, or by moving a box from a smaller row to a weakly larger row. This excludes all larger partitions. Equality for $\kappa=\lambda$ forces all centers unitary.
+
+For unitary centers Lemma~\ref{lem:unique} recovers the simple systems of \eqref{eq:strings}. Separate them by doubled weight and untwist by that weight. For each simple unitary label the difference between the multiplicities at weights $j$ and $j+2$ gives its multiplicity at length $j+1$. Thus the whole point is unique. By finiteness the other localized quotients just excluded vanish. Exactness identifies the two localizations in \eqref{eq:special}, and global sections on the affine space surject onto the line at the point. This proves the lemma.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:comparison}]
+At every separated unitary point the nonzero functional \eqref{eq:special} must have kernel $\mt_y C_G$ by Theorem~\ref{thm:cyclic}(i). These are exactly the kernels of the tests in Theorem~\ref{thm:cyclic}(ii) when the centers have finite order. If $\lambda\notin Y$, then $Y\subset Y^-_\lambda$, so the functional annihilates $F_Y$. This gives the inclusion of $F_Y$ in the indicated intersection.
+
+Conversely take $b\notin F_Y$. Let $U$ be the smallest lower set with $b\in F_U$, using the intersection identity. Some maximal member $\lambda$ of $U$ is outside $Y$. The section of $M_\lambda$ given by $b$ modulo $F_{U\setminus\{\lambda\}}$ is nonzero. Indeed $F_U=F_{U\setminus\{\lambda\}}+F_{\le\lambda}$ and their overlap is $F_{<\lambda}$. Since $U\setminus\{\lambda\}\subset Y^-_\lambda$, evaluation of this section is \eqref{eq:special} on $b$. Lemma~\ref{lem:dense} gives a separated finite-order point where it is nonzero. Thus $b$ fails the test for membership in the intersection. This proves the first equality of \eqref{eq:conj}, and rationality and independence follow from the intrinsic test. Equivalently the rational subspace is obtained by intersecting the specified compact Hilbert intersection with the rational point-mass span, then extending scalars.
+
+For closure, $F_Y$ is stable under the Hecke algebra including adjoints, so its closure is reducing. If $\lambda\in Y$, evaluation of $F_{\le\lambda}$ is onto the line at every separated unitary point by Lemma~\ref{lem:weight}. By Lemma~\ref{lem:field} it is therefore nonzero on almost every fiber of this partition. Here one may use a countable basis of $F_{\le\lambda}$ to take a common conull set. Since the fibers are lines, the closure contains $\Hil_{G,\lambda}$ by the spectral theorem. This proves the other equality. Apply the two equalities to $\le\lambda$ and $<\lambda$ to get injectivity and density for the projection.
+
+For $\PGL_n$, \cite[Proposition 2.3.2 and Corollary 2.5.5]{GLR} identify the locally finite vectors in $M_\lambda$ with one line for each elliptic point. These are precisely the single strings. In fact when there are $s$ simple summands counted with multiplicity the group of commuting scalars contains the kernel of $\prod t_i^{r_i d_i}$, of dimension $s-1$. For a single string its centralizer is finite by Schur's lemma, and no proper Levi contains the pair. Its center parameter has finite order by the determinant condition. The discrete list in Section~\ref{sec:measure} consists exactly of these lines, without duplication by Lemma~\ref{lem:weight}. The injection already proved therefore exhausts the discrete part.
+\end{proof}
+
+\begin{cor}
+For $\PGL_n$ the intersection of the spherical cusp space with $F_Y$ is the sum of its eigenspaces of partitions in $Y$, as in \cite[Conjecture 3.3.11]{gen}.
+\end{cor}
+\begin{proof}
+The cusp space is finite dimensional at this level, stable under the spherical operators and their adjoints, and contained in the compact functions. Apply \eqref{eq:conj}. Its eigencharacters have partition $(1^n)$ by \cite{LL}.
+\end{proof}
+
+\section{An explicit ideal over the projective line}\label{sec:example}
+Here is an application in which neither an Eisenstein series nor a geometric object is needed to carry out the membership test. Take $X=\mathbb P^1$ and $x$ rational. Put
+\[
+ A_n=\C[X_1^{\pm1},\ldots,X_n^{\pm1}],\qquad
+ \mathcal S_n=A_n^{\mathfrak S_n}.
+\]
+For the projective group impose $X_1\cdots X_n=1$ before taking invariants, using the same notation. Under Satake, $\mathcal S_n$ is the spherical algebra at $x$. Let $b_0$ be the point mass of the trivial bundle.
+
+\begin{prop}\label{prop:projective}
+The map $h\mapsto h b_0$ identifies $\mathcal S_n$ with $C_G$. In these coordinates
+\begin{equation}\label{eq:idealrule}
+ C_G\cap\Hil_{G,Y}
+       =\bigcap_{\lambda\notin Y}\ker\left(
+       h\longmapsto h\left((z_i q^{(d_i-1)/2-j})_{i,\,0\le j<d_i}\right)\right),
+\end{equation}
+where the $d_i$ are the parts of $\lambda$ and the maps are Laurent substitution, with $\prod z_i^{d_i}=1$ in the projective case. In particular the ideal for the tempered spectrum alone is generated by
+\begin{equation}\label{eq:tempered}
+                      \prod_{i\ne j}(X_i-qX_j).
+\end{equation}
+\end{prop}
+\begin{proof}
+By the splitting theorem on the projective line a bundle is indexed by decreasing degrees $b_1\ge\cdots\ge b_n$, up to common translation in the projective case. Take the double coset at $x$ for $t^a$, $a_1\ge\cdots\ge a_n$. Its action on $b_0$ is supported on bundles obtained from the trivial one by the inverse modification. Their degree is $\sum a_i$. For the $k$-th exterior power every local lattice in this modification is contained in the trivial lattice with pole bound $\sum_{i\le k}a_i$ at $x$, by elementary divisors. Hence the top summand of the exterior power has degree $\sum_{i\le k} b_i\le\sum_{i\le k}a_i$. The split modification of degree tuple $a$ occurs with positive coefficient. At fixed total degree there are only finitely many decreasing tuples dominated by $a$, so this triangular matrix gives a basis. For the projective case normalize total degree in a given residue class modulo $n$ and apply the same argument after lifting. Or take the central coinvariants using $\Pic(\mathbb P^1)=\Z$.
+
+The geometric fundamental group of the projective line is trivial, so all simple systems have rank one and are degree characters. At a separated point the image of $b_0$ generates the nonzero quotient, hence testing $h b_0$ simply evaluates $h$. Theorem~\ref{thm:cyclic}(ii) and density give \eqref{eq:idealrule}, retaining every component of the determinant equation.
+
+For $n\ge2$ the excluded partition $(2,1^{n-2})$ for the tempered test gives exactly the condition of vanishing when two coordinates have ratio $q$, by symmetry. Every longer or multiple string system outside the tempered set contains such a pair. In the Laurent ring these divisors have no common irreducible factors for distinct ordered pairs and are reduced. In the projective case with $n\ge3$ the characters $X_i/X_j$ are primitive modulo the diagonal character, as one sees by taking a cocharacter supported on $i$ and a third index with values $1,-1$. Distinct directions give distinct divisors and the two orientations are disjoint since $q\ne q^{-1}$. When $n=2$ the projective equations are $X_1^2=q^{\pm1}$, again reduced and disjoint. Thus vanishing is divisibility by the displayed product in the Laurent ring. The product is symmetric and the quotient remains symmetric. For $n=1$ the empty product gives the unit ideal as required.
+\end{proof}
+
+For example when $G=\PGL_2$, write $T$ for the degree-one adjacency operator, with Satake polynomial $\sqrt q\,(X_1+X_2)$. Formula~\eqref{eq:tempered} is a nonzero multiple of $T^2-(q+1)^2$. In coordinates on bundles $\OO(d)\oplus\OO$ for $d\ge0$, one has $(T f)(0)=(q+1)f(1)$ and $(T f)(d)=q f(d-1)+f(d+1)$ for $d>0$. Indeed the elementary modifications are indexed by lines in the fiber. Only the line of the higher summand keeps that summand unchanged when $d>0$. Hence $(T^2-(q+1)^2)b_0$ takes values $-(q+1)$ at $0$ and $q^2$ at $2$, and vanishes elsewhere. This gives one compact generator of the tempered tests.
+
+\section{Scope and checks}
+The argument compares the natural subspaces using the \emph{full} compact quotient and its projection to a line. In particular it does not assume a comparison of parabolic induction with a morphism of geometric filtrations. The characteristic hypotheses in Section~\ref{sec:geo} are used only for the identification with that specific filtration. The rational intersection test and the cyclicity calculation concern the ordinary automorphic spaces. No claim is made for a ramified analogue of the orbit filtration, for general split groups, or for number fields.
+
+The accompanying formal and finite checks cover parts of the local algebra. The analytic inputs, comparison theorems and their use here require separate mathematical review. In particular one should check the self-twist averages in Proposition~\ref{prop:module}, the passage through a singular fiber in Lemma~\ref{lem:fiber}, and the use of every component in the fixed determinant Plancherel formula.
+
+\begin{thebibliography}{99}
+\bibitem{BL} J. Bernstein and E. Lapid, \href{https://arxiv.org/abs/1911.02342}{On the meromorphic continuation of Eisenstein series}, Sections 6, 8 and 9.
+\bibitem{CS} W. Casselman and J. Shalika, \href{https://www.numdam.org/item/CM_1980__41_2_207_0/}{The unramified principal series of $p$-adic groups. II. The Whittaker function}, Compositio Math. 41 (1980), 207--231.
+\bibitem{Deligne} P. Deligne, \href{https://www.numdam.org/item/PMIHES_1980__52__137_0/}{La conjecture de Weil. II}, Publ. Math. IHÉS 52 (1980), 137--252.
+\bibitem{Exc} D. Gaitsgory, K. Lin and W. Reeves, \href{https://arxiv.org/abs/2602.11343}{On the excursion algebra}, 2026.
+\bibitem{gen} D. Gaitsgory, V. Lafforgue and S. Raskin, \href{https://arxiv.org/abs/2603.26925}{Tempered vs generic automorphic functions and the canonical filtration on automorphic functions}, 2026.
+\bibitem{GLR} D. Gaitsgory, V. Lafforgue and S. Raskin, \href{https://arxiv.org/abs/2612.29494}{The unramified Arthur--Ramanujan conjecture}, 2026.
+\bibitem{GR} D. Gaitsgory and S. Raskin, \href{https://arxiv.org/abs/2508.02237}{Geometric Langlands in positive characteristic from characteristic zero}, 2026.
+\bibitem{LL} L. Lafforgue, \href{https://doi.org/10.1007/s002220100174}{Chtoucas de Drinfeld et correspondance de Langlands}, Invent. Math. 147 (2002), 1--241.
+\bibitem{MW} C. M\oe glin and J.-L. Waldspurger, \href{https://doi.org/10.24033/asens.1595}{Le spectre r\'esiduel de $\GL(n)$}, Ann. Sci. \'ENS 22 (1989), 605--674, including Part IV.
+\bibitem{MWbook} C. M\oe glin and J.-L. Waldspurger, \href{https://www.cambridge.org/core/books/spectral-decomposition-and-eisenstein-series/C93EDD4830D758305FF2E71E0A8D06CB}{Spectral Decomposition and Eisenstein Series}, Cambridge Tracts in Mathematics 113, 1995.
+\bibitem{rat} OpenAI, \href{https://github.com/openai/math/tree/main/preprints/Rationality-of-the-Canonical-Unramified-Arthur-Filtration-September-24-2026}{Rationality of the canonical unramified Arthur filtration}, 2026.
+\bibitem{full} OpenAI, \href{https://github.com/openai/math/blob/main/preprints/The-Restricted-Geometric-Langlands-Equivalence-in-Positive-Characteristic-September-24-2026/paper.pdf}{The restricted geometric Langlands equivalence in positive characteristic}, 2026.
+\end{thebibliography}
+\end{document}

@@ -87,6 +87,12 @@ p=11 n=10 k=5 N=2 u=7 b=13 collisions=5 layers=11 mixed=6 log=5 shallow=0 produc
 p=13 n=12 k=3 N=4 u=7 b=27 collisions=3 layers=24 mixed=6 log=17 shallow=1 product_comparisons=2204 sums=9099
 p=13 n=12 k=4 N=3 u=7 b=20 collisions=4 layers=18 mixed=6 log=12 shallow=0 product_comparisons=1374 sums=8416
 p=13 n=12 k=6 N=2 u=5 b=9 collisions=6 layers=8 mixed=4 log=4 shallow=0 product_comparisons=416 sums=4358
+## check_cyclic.py
+Tangent inputs, including repeated roots 6421 5063
+String patterns, chamber orders, attaining all poles 44 84503 13390
+Projective rank two support bounds with exact mass tests 527
+Satake sign and exterior power identities 295511
+Determinant components, components in disconnected families, moving ratios 3157 618 63050
 ## check_density.py
 a 3/4 old 2/3 long 17/27 short 1 18/29
 a 4/5 old 3/5 long 57/107 short 1 9/17

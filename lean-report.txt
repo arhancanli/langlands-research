@@ -1,7 +1,7 @@
 Lean (version 4.35.0, arm64-apple-darwin24.6.0, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)
 56a005855ea17e0b0958f73ec801ae140b0a1679
-Compiled 314 source modules, selected 1468 theorems
-Replaying 83225 declarations from an empty kernel at trust level 0
+Compiled 321 source modules, selected 1492 theorems
+Replaying 83291 declarations from an empty kernel at trust level 0
 Axioms [Classical.choice, Quot.sound, propext]
 PASS QV.Angular.ClassData.rapid
 PASS QV.Angular.Classes.abs_conv
@@ -411,6 +411,30 @@ PASS QV.Cut.trace_at_pole
 PASS QV.Cut.trace_clear
 PASS QV.Cut.trace_degree
 PASS QV.Cut.upper_loss
+PASS QV.Cyclic.chamber_quotient
+PASS QV.Cyclic.clear_iff
+PASS QV.Cyclic.common_pole
+PASS QV.Cyclic.component_divides
+PASS QV.Cyclic.extend_pole
+PASS QV.Cyclic.faithful_quotient
+PASS QV.Cyclic.free_orbit_equiv
+PASS QV.Cyclic.onFiber_comp
+PASS QV.Cyclic.onFiber_mk
+PASS QV.Cyclic.onFiber_retraction
+PASS QV.Cyclic.pullback_maximal
+PASS QV.Cyclic.quotient_of_line
+PASS QV.Cyclic.recover_factors
+PASS QV.Cyclic.reverse_walls
+PASS QV.Cyclic.reversed_chamber
+PASS QV.Cyclic.selected_components
+PASS QV.Cyclic.separated_tangent
+PASS QV.Cyclic.specialize_projection
+PASS QV.Cyclic.trivial_action_avoids_radical
+PASS QV.Cyclic.twist_coeff
+PASS QV.Cyclic.twist_degree
+PASS QV.Cyclic.twist_injective
+PASS QV.Cyclic.value_injective
+PASS QV.Cyclic.value_surjective
 PASS QV.Density.count
 PASS QV.Density.count_plain
 PASS QV.Density.cross_bound
