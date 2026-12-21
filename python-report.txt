@@ -98,6 +98,23 @@ Hecke jets max relative 1.29e-14, wrong phase 1.85
 Fricke jets max relative 2.3e-15
 angular Mellin relative 3.02e-12, quadrature estimate 2.6e-13
 lower translates max 6.23e-14, local polynomial 7.57e-16, wrong dual phase 0.222
+## check_discrete.py
+Exhaustive finite grids: {'systems': 24747, 'elliptic': 136, 'classes': 25532, 'symmetries': 16146, 'changed': 521}
+Odd orthogonal dual: {'systems': 82623, 'elliptic': 21, 'classes': 83395, 'symmetries': 28991, 'changed': 80}
+Distinct homogeneous quotient calculations: 35198
+(('o', 4), ('o', 2), ('s', 1)) order 0, sole seed (('s', 1),)
+(('o', 4), ('o', 2), ('s', 1)) order 2, sole seed (('s', 1),)
+(('o', 4), ('o', 2), ('s', 1)) order 4, sole seed (('s', 1),)
+(('o', 6), ('o', 4), ('o', 2)) order 0, sole seed ()
+(('o', 6), ('o', 4), ('o', 2)) order 2, sole seed ()
+(('o', 6), ('o', 4), ('o', 2)) order 4, sole seed ()
+(('s', 3), ('s', 1), ('o', 2)) order 0, sole seed ()
+(('s', 3), ('s', 1), ('o', 2)) order 2, sole seed (('o', 2), ('s', 1), ('s', 3))
+(('s', 3), ('s', 1), ('o', 2)) order 4, sole seed (('o', 2), ('s', 1), ('s', 3))
+(('o', 4), ('o', 2), ('s', 3), ('s', 1)) order 0, sole seed ()
+(('o', 4), ('o', 2), ('s', 3), ('s', 1)) order 2, sole seed (('o', 2), ('o', 4), ('s', 1), ('s', 3))
+(('o', 4), ('o', 2), ('s', 3), ('s', 1)) order 4, sole seed (('o', 2), ('o', 4), ('s', 1), ('s', 3))
+All comparisons passed.
 ## check_divisor.py
 PASS 90 supported matrices, 30 killed by a central commutator
 PASS 60 order-four generators with either line giving the square root

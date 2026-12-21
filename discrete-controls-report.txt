@@ -1,0 +1,16 @@
+Exhaustive finite grids: {'systems': 24747, 'elliptic': 136, 'classes': 25532, 'symmetries': 16146, 'changed': 521}
+Odd orthogonal dual: {'systems': 82623, 'elliptic': 21, 'classes': 83395, 'symmetries': 28991, 'changed': 80}
+Distinct homogeneous quotient calculations: 35198
+(('o', 4), ('o', 2), ('s', 1)) order 0, sole seed (('s', 1),)
+(('o', 4), ('o', 2), ('s', 1)) order 2, sole seed (('s', 1),)
+(('o', 4), ('o', 2), ('s', 1)) order 4, sole seed (('s', 1),)
+(('o', 6), ('o', 4), ('o', 2)) order 0, sole seed ()
+(('o', 6), ('o', 4), ('o', 2)) order 2, sole seed ()
+(('o', 6), ('o', 4), ('o', 2)) order 4, sole seed ()
+(('s', 3), ('s', 1), ('o', 2)) order 0, sole seed ()
+(('s', 3), ('s', 1), ('o', 2)) order 2, sole seed (('o', 2), ('s', 1), ('s', 3))
+(('s', 3), ('s', 1), ('o', 2)) order 4, sole seed (('o', 2), ('s', 1), ('s', 3))
+(('o', 4), ('o', 2), ('s', 3), ('s', 1)) order 0, sole seed ()
+(('o', 4), ('o', 2), ('s', 3), ('s', 1)) order 2, sole seed (('o', 2), ('o', 4), ('s', 1), ('s', 3))
+(('o', 4), ('o', 2), ('s', 3), ('s', 1)) order 4, sole seed (('o', 2), ('o', 4), ('s', 1), ('s', 3))
+All comparisons passed.

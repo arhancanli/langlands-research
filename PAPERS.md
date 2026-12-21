@@ -4,10 +4,11 @@ These are unrefereed drafts. The Lean links list selected statements. Several ar
 
 ## Global function fields
 
-The discrete spectrum paper uses constant terms and a finite quotient. Its application to parameters with distinct labels uses the proposed general cusp formula and the central-zero test in the classical-groups paper. The several-block and single-block papers give other approaches. The quaternion and triple constructions of central zeros are independent of the trace comparison. The ramified differential argument needs an additional compatibility theorem.
+The all-ranks draft counts lines in the discrete spectrum for two families under a lower-rank cusp input. It uses the chamber quotient. The cusp rule itself uses the proposed geometric formula and an unramified comparison with characteristic restrictions. The several-block and single-block papers give other approaches. The quaternion and triple constructions of central zeros are independent of that comparison. The ramified differential argument needs an additional compatibility theorem.
 
 | Manuscript | Pages | Source | Review | Lean |
 |---|---:|---|---|---|
+| [The spherical discrete spectrum in all ranks](claims/discrete.pdf) | 24 | [TeX](claims/discrete.tex) | [Guide](claims/20261221-discrete.md) | [Theorems](discrete.roots) |
 | [Square integrability from cusp packets](claims/chambers.pdf) | 15 | [TeX](claims/chambers.tex) | [Guide](claims/20261221-chambers.md) | [Theorems](chambers.roots) |
 | [Consecutive strings and the spherical cusp spectrum](claims/strings.pdf) | 9 | [TeX](claims/strings.tex) | [Guide](claims/20261221-strings.md) | [Theorems](strings.roots) |
 | [A local formula for spherical cusp multiplicity](claims/formula.pdf) | 16 | [TeX](claims/formula.tex) | [Guide](claims/20261221-formula.md) | [Theorems](formula.roots) |

@@ -1,8 +1,10 @@
-# Langlands status, 21 December 2026, 17:58 Dubai
+# Langlands status, 21 December 2026, 21:53 Dubai
 
 These notes distinguish research proposals from formally replayed results. See [the research scope](PROGRAM.md) and the [arithmetic literature updates](GLOBAL.md).
 
 ## New candidates for review
+
+[The spherical discrete spectrum in all ranks](claims/20261221-discrete.md) proposes a full multiplicity calculation for split odd orthogonal and symplectic groups, conditional on the lower-rank spherical cusp rule for the residual part. The proof of the finite identity includes repeated labels and exclusion of nonelliptic systems. It uses an auxiliary complex with a cubic potential and a transfer on flags. The flag construction, identifications of relations, and geometric cusp input need independent review.
 
 [Square integrability from cusp packets](claims/20261221-chambers.md) proposes a finite quotient at one unramified place for the discrete spectrum at arbitrary fixed level, given the Levi cusp data and rational intertwining matrices. In split odd orthogonal groups with everywhere spherical level, the graph argument gives discrete multiplicity one at elliptic parameters with each label at one length, assuming the proposed cusp rule for the group and its smaller groups. It identifies the unique inducing class. The quotient proof needs analytic review. The general cusp criterion in that application still needs geometric review.
 

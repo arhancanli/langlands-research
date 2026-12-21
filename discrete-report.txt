@@ -1,0 +1,22 @@
+Lean (version 4.35.0, arm64-apple-darwin24.6.0, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)
+56a005855ea17e0b0958f73ec801ae140b0a1679
+Replaying 8881 declarations from an empty kernel at trust level 0
+Axioms [Quot.sound, Classical.choice, propext]
+PASS QV.Discrete.recover
+PASS QV.Discrete.class_recover
+PASS QV.Discrete.combine_injective
+PASS QV.Discrete.combine_bijective
+PASS QV.Discrete.coset_sum
+PASS QV.Discrete.multiply_piece
+PASS QV.Discrete.smaller_sum
+PASS QV.Discrete.restriction_identity
+PASS QV.Discrete.lower_erase
+PASS QV.Discrete.orbit_span
+PASS QV.Discrete.separate
+PASS QV.Discrete.normalized_sum
+PASS QV.Discrete.invariant_sum
+PASS QV.Discrete.orbit_average
+PASS QV.Discrete.power_derivative
+PASS QV.Discrete.divided_derivative
+PASS QV.Discrete.exp_derivative
+PASS QV.Discrete.conjugate

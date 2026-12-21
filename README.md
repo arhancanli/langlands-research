@@ -4,14 +4,17 @@ Research drafts, Lean 4 proofs and reproducible calculations on local converse t
 
 **Status** — These are AI-assisted working papers for independent review. The Langlands programme remains open. A successful Lean run establishes the statements in the selected declarations under their actual hypotheses. The manuscripts include additional arguments and external inputs. Each review guide identifies steps that still need checking.
 
-## Main result under review
+## Main results under review
 
 For split semisimple groups over function fields, **which parameters give cusp forms at every place with no ramification?** The [proposed test](claims/formula.pdf) compares a determinant with a polynomial built from Frobenius fixed vectors. It predicts exactly one line for each passing global parameter. The argument on the parameter space is separate from the comparison that transfers the result to automorphic functions. The [review guide](claims/20261221-formula.md) identifies the hypotheses and the steps most likely to change the conclusion.
+
+For split odd orthogonal and symplectic groups, the [all-ranks draft](claims/discrete.pdf) asks how many square-integrable eigenfunctions share a given spherical character. Under the proposed cusp rule, the answer is one for each elliptic Arthur parameter and zero elsewhere. The residual part uses only the lower-rank cusp input. The argument includes repeated labels. Its [review guide](claims/20261221-discrete.md) explains the remaining geometric and analytic checks.
 
 ## Where to start
 
 | Question | Manuscript | Evidence and open steps |
 |---|---|---|
+| Can repeated labels or colliding exponents change the predicted discrete multiplicities? | [The spherical discrete spectrum in all ranks](claims/discrete.pdf) | [Finite identity and assumptions](claims/20261221-discrete.md) |
 | Which square-integrable forms arise from residues of Eisenstein series? | [Discrete multiplicities and inducing data](claims/chambers.pdf) | [Inputs, recursion and checks](claims/20261221-chambers.md) |
 | How large can standard Satake eigenvalues be for the split classical groups? | [Consecutive strings and sharp bounds](claims/strings.pdf) | [Criterion and examples](claims/20261221-strings.md) |
 | Which global parameters actually give everywhere spherical cusp forms? | [Proposed general multiplicity formula](claims/formula.pdf) | [Argument and risks](claims/20261221-formula.md) |
@@ -47,7 +50,7 @@ lake exe cache get
 python3 -I verify.py -j 2
 ```
 
-The [combined Lean report](lean-report.txt) records 1,419 selected theorems and 82,757 distinct declarations in their dependency closure, replayed together.
+The [combined Lean report](lean-report.txt) records 1,437 selected theorems and 82,836 distinct declarations in their dependency closure, replayed together.
 
 
 The [combined Python output](python-report.txt) records the numerical and exact examples. Run `shasum -a 256 -c SHA256SUMS` from the project root to check the research files against this snapshot.
