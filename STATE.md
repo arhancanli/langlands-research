@@ -1,8 +1,10 @@
-# Langlands status, 21 December 2026, 22:32 Dubai
+# Langlands status, 21 December 2026, 22:57 Dubai
 
 These notes distinguish research proposals from formally replayed results. See [the research scope](PROGRAM.md) and the [arithmetic literature updates](GLOBAL.md).
 
 ## New candidates for review
+
+[Flags in the trace of Eisenstein series](claims/20261221-flagtrace.md) proposes a lower bound for the spherical discrete spectrum in split semisimple type. The geometric input on maps in the partial enhancement, the passage to Frobenius and the filtered trace calculation require independent review. In the two classical families the Hilbert space comparison also needs the separate upper bound.
 
 [Spherical spectrum from translations](claims/20261221-bridge.md) proposes a direct bound on measure and multiplicity for the joint spherical spectrum using translates in closed chambers. It gives a comparison criterion for the singular support filtration and the Hilbert space. The criterion needs a vanishing statement on maximal parabolics in addition to the discrete and geometric inputs.
 

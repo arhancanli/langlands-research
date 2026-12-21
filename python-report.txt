@@ -150,6 +150,10 @@ rank 3, q^d=4, exhaustive integral lower factor 16/16
 rank 4, q^d=3, exhaustive integral lower factor 27/81
 rank 5, q^d=2, exhaustive integral lower factor 32768/65536
 Exact finite matrix checks passed. The analytic converse is not tested here.
+## check_flagtrace.py
+quotient inputs, primary, strictly generalized, failed without kill, failed without injectivity 19683 2187 1458 1458 13122
+graded subspaces, raising stable, neutral, mixing coordinates 304960 2472 204 2192
+local frames modulo irrelevant lifts, maximal pole, distinct radical graphs 50832 35636 118
 ## check_formula.py
 Infinitesimal orbit determinant = 4 * det(Q) * (v Q v^t)
 All 25 adjugate entries checked. Both separate rank drops detected.

@@ -1,0 +1,3 @@
+quotient inputs, primary, strictly generalized, failed without kill, failed without injectivity 19683 2187 1458 1458 13122
+graded subspaces, raising stable, neutral, mixing coordinates 304960 2472 204 2192
+local frames modulo irrelevant lifts, maximal pole, distinct radical graphs 50832 35636 118

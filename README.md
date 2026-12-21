@@ -14,6 +14,7 @@ For split odd orthogonal and symplectic groups, the [all-ranks draft](claims/dis
 
 | Question | Manuscript | Evidence and open steps |
 |---|---|---|
+| Which induced characters survive the orbit quotient? | [Flags in the trace of Eisenstein series](claims/flagtrace.pdf) | [Geometric inputs and tests](claims/20261221-flagtrace.md) |
 | When do singular support and Hilbert space projections pick out exactly the same compact functions? | [Spherical spectrum from translations](claims/bridge.pdf) | [Analytic argument and remaining test](claims/20261221-bridge.md) |
 | Can repeated labels or colliding exponents change the predicted discrete multiplicities? | [The spherical discrete spectrum in all ranks](claims/discrete.pdf) | [Finite identity and assumptions](claims/20261221-discrete.md) |
 | Which square-integrable forms arise from residues of Eisenstein series? | [Discrete multiplicities and inducing data](claims/chambers.pdf) | [Inputs, recursion and checks](claims/20261221-chambers.md) |
@@ -51,7 +52,7 @@ lake exe cache get
 python3 -I verify.py -j 2
 ```
 
-The [combined Lean report](lean-report.txt) records 1,455 selected theorems and 83,203 distinct declarations in their dependency closure, replayed together.
+The [combined Lean report](lean-report.txt) records 1,468 selected theorems and 83,225 distinct declarations in their dependency closure, replayed together.
 
 
 The [combined Python output](python-report.txt) records the numerical and exact examples. Run `shasum -a 256 -c SHA256SUMS` from the project root to check the research files against this snapshot.

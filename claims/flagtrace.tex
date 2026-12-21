@@ -1,0 +1,506 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=29mm,top=27mm,bottom=27mm,headheight=14pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs,xcolor,fancyhdr,microtype,enumitem}
+\definecolor{ink}{HTML}{172940}
+\definecolor{teal}{HTML}{086A68}
+\usepackage[colorlinks=true,linkcolor=teal,urlcolor=teal,citecolor=teal,pdftitle={Flags in the trace of Eisenstein series},pdfauthor={Research draft}]{hyperref}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\footnotesize\color{teal}\textsc{Langlands research}\enspace / \enspace Spectral geometry}
+\fancyhead[R]{\footnotesize\color{ink}Review draft \enspace 21 December 2026}
+\fancyfoot[L]{\footnotesize\color{ink}Flags in the trace of Eisenstein series}
+\fancyfoot[R]{\footnotesize\color{ink}\thepage}
+\renewcommand{\headrulewidth}{0.35pt}
+\setlength{\parskip}{3pt}
+\setlength{\parindent}{1em}
+\setlist{itemsep=3pt,topsep=4pt,leftmargin=1.6em}
+\setlength{\emergencystretch}{1.8em}
+\allowdisplaybreaks[2]
+\newtheorem{thm}{Theorem}
+\newtheorem{lem}[thm]{Lemma}
+\newtheorem{cor}[thm]{Corollary}
+\newtheorem{prop}[thm]{Proposition}
+\newcommand{\A}{\mathbb A}
+\newcommand{\C}{\mathbb C}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\OO}{\mathcal O}
+\newcommand{\GL}{\mathrm{GL}}
+\newcommand{\authnote}[1]{{\small\noindent\color{teal}#1\par}}
+\newcommand{\F}{\mathbb F}
+\newcommand{\SL}{\mathrm{SL}}
+\newcommand{\SO}{\mathrm{SO}}
+\newcommand{\Sp}{\mathrm{Sp}}
+\newcommand{\Gm}{\mathbb G_m}
+\newcommand{\Lie}{\operatorname{Lie}}
+\newcommand{\LS}{\operatorname{LS}^{\mathrm{restr}}}
+\newcommand{\Gr}{\operatorname{Gr}}
+\newcommand{\Bun}{\operatorname{Bun}}
+\newcommand{\Ind}{\operatorname{IndCoh}}
+\newcommand{\Shv}{\operatorname{Shv}}
+\newcommand{\QC}{\operatorname{QCoh}}
+\newcommand{\Rep}{\operatorname{Rep}}
+\newcommand{\Nil}{\mathcal N}
+\newcommand{\Sing}{\operatorname{Sing}}
+\newcommand{\Ad}{\operatorname{Ad}}
+\newcommand{\id}{\operatorname{id}}
+\newcommand{\Frob}{\operatorname{Frob}}
+\newcommand{\Hom}{\operatorname{Hom}}
+\newcommand{\inv}{^{-1}}
+\newcommand{\mt}{\mathfrak m}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\im}{\operatorname{im}}
+\newcommand{\rank}{\operatorname{rk}}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\xx}{\mathcal X}
+\newcommand{\pp}{\mathcal P}
+\newcommand{\mm}{\mathcal M}
+\newcommand{\zz}{\mathcal Z}
+\newcommand{\yy}{\mathcal Y}
+\newcommand{\nf}{\mathfrak n}
+\newcommand{\pf}{\mathfrak p}
+\newcommand{\lf}{\mathfrak l}
+\newcommand{\ef}{\mathsf E}
+\newcommand{\liftE}{\widehat{\mathsf E}}
+\newcommand{\Cat}{\mathcal C}
+\newcommand{\fil}{\mathrm{Fil}}
+\newcommand{\wt}{\mathrm{wt}}
+\newcommand{\rad}{\mathrm{rad}}
+\newcommand{\pr}{\mathrm{pr}}
+
+\begin{document}
+\begin{center}
+{\Large\bfseries\color{ink}Flags in the trace of Eisenstein series\par}
+\medskip
+{\small\color{teal}A proposed comparison of singular support and the spherical spectrum}
+\end{center}
+\authnote{Research draft for independent review, 21 December 2026. The passages involving enhancement, Frobenius and filtered traces require specialist scrutiny.}
+
+\begin{abstract}
+We propose a proof of a vanishing criterion for the image of compact parabolic induction on the canonical orbit filtration of unramified functions over a curve. A flag at one closed point retains the central translation of the inducing space. We keep this flag through the trace of the orbit quotient and test for arithmetic fixed points by finite mapping cones before forgetting the filtration. An inequality on weights then restricts the possible central eigenvalues. We treat split odd special orthogonal and symplectic groups, including curves without a rational point. With the full excursion character the argument proposes a lower bound on spherical discrete multiplicities for split semisimple groups under the same geometric inputs. We separate a categorical implication, the proposed verification of its Eisenstein input, and the application to comparison conjectures using the discrete spectrum.
+\end{abstract}
+
+\section{The assertion}
+Fix a smooth projective geometrically connected curve $X/\F_q$, function field $F$, adeles $\A$ and a closed point $x$ of degree $m$. Write $q_x=q^m$. Let $G$ be split $\SO_{2n+1}$ or $\Sp_{2n}$ and $L$ its dual, respectively $\Sp_{2n}$ or $\SO_{2n+1}$. Use coefficients $k=\overline{\Q}_\ell\simeq\C$ with $\ell\nmid q$ and use the positive square root. We keep the assumptions on the characteristic, groups and invariant forms of \cite[Section 0.1.9]{GR} and \cite[Hypotheses 1.1--1.2, regime A]{full}, in particular odd characteristic, wherever applying the unramified comparison. We use that comparison for $G$ and the Levis involved. All orbits below are geometric nilpotent orbits in $\lf=\Lie L$.
+
+Write $C_G$ for compactly supported functions on $G(F)\backslash G(\A)/G(\OO)$ and $\HH_G$ for the simultaneous spherical Hecke algebra. Denote the filtration in \cite{gen,GLR} by $F_Y\subset C_G$, with $Y$ any lower set in the closure order. This filtration is obtained by taking the trace of Frobenius on categories with prescribed coherent singular support. For an orbit $O$ put
+\[
+      Y^-_O=\{O':O'\not\ge O\},\qquad D_O=C_G/F_{Y^-_O}.
+\]
+In this quotient the orbit $O$ comes first and all other orbits are strictly larger.
+
+Let $P=MU\subset G$ be a maximal parabolic corresponding to isotropic dimension $r$. Denote by $P^\vee$ the corresponding parabolic of $L$, by $M^\vee$ its Levi and by $W_0$ its standard isotropic step. We use a cocharacter $c$ with weight one on the initial step on the automorphic side and zero on the middle. Thus $c$ is central in $M$ and nonnegative on $U$. Dually it is the character $\det W_0$ of $P^\vee$. Write
+\[
+ z_c=c(\varpi_x\inv),\quad (X^c b)(a)=b(z_c\inv a),\qquad
+ (\Theta_P b)(g)=\sum_{\gamma\in P(F)\backslash G(F)}
+     \delta_P(m(\gamma g))^{1/2} b(m(\gamma g)).
+\]
+Here $b\in C_M$ and $m(g)$ denotes the Levi coordinate. The normalization gives equivariance for $\HH_G$ by normalized Satake on $C_M$.
+
+Let $(\tau,\phi)$ be a unitary Arthur pair as in \cite[Section 6]{bridge}. Thus $\tau$ is an unramified semisimple Weil system for $L$ with Frobenius eigenvalues of modulus one in the defining representation, and $\phi:\SL_2\to L$ commutes with it. Put
+\[
+ \nu(\Frob_v)=q_v,\quad y=\tau\,\phi(\diag(\nu^{1/2},\nu^{-1/2})),\quad
+ e=d\phi\left(\begin{smallmatrix}0&1\\0&0\end{smallmatrix}\right),\quad O=L e .
+\]
+Use geometric Frobenius. Write $\mt_y$ for the ideal of its character in $\HH_G$.
+
+We make explicit the geometric inputs. Besides the cited comparison, we use its partial enhancement on evaluation coefficients in \eqref{eq:partial}, including the identification of the highest-line maps with the operations on the constructible Eisenstein kernel described in Section~\ref{sec:lift}. This last identification specifies the comparison at the level of natural transformations. We give our reading of the geometric construction there. We state separately what follows assuming just the trace lift $\mathsf{Lift}_\chi$ of Section~\ref{sec:flag}.
+
+\begin{thm}[Proposed flag criterion]\label{thm:goal}
+Under these geometric inputs consider the natural map
+\begin{equation}\label{eq:main}
+           C_M/\mt_y C_M\xrightarrow{\ \Theta_P\ }D_O/\mt_y D_O .
+\end{equation}
+On a generalized $X^c$-space with value $t$, the map vanishes if $|t|>1$. If $|t|=1$, it vanishes unless some dimension $r$ isotropic subspace $W$ invariant under $(\tau,\phi)$ satisfies
+\[
+                    t^{-2}=\det(y(\Frob_x)|_W)^2.
+\]
+In particular, for an elliptic pair all generalized spaces with $|t|\ge1$ are killed.
+\end{thm}
+
+We use the square of the determinant line throughout. This suffices for the comparison implication of \cite[Section 7]{bridge}, since the relevant parameter group there has no torsion. We first give the argument with the lift of the Eisenstein functor stated separately, to specify the exact compatibility being used.
+
+\subsection{A consequence in arbitrary type}
+There is a version for split connected semisimple $G$ with connected reductive dual $L$, under the same geometric hypotheses on the groups and characteristic. For a parabolic of maximal type, take a positive integral generator $c$ of the central ray, or a positive multiple. On the dual side $\chi=2c$ is the highest weight of a representation having $P^\vee$ as stabilizer of its highest line. For $\tau$ require unit modulus on the eigenvalues in all algebraic representations. We use the full excursion character of $y$ on the target, writing $\mathfrak n_y$ for its ideal. We put $\mt_y$ for the spherical ideal on the source as before. The map
+\[
+       C_M/\mt_y C_M\longrightarrow D_O/\mathfrak n_y D_O
+\]
+makes sense without a map of excursion algebras acting on the induction. The general version of the conclusion uses the value of $\chi$ on the reduction of $y(\Frob_x)$ to a parabolic of this type containing the entire pair. The character on a conjugate parabolic is transported by conjugation. It is this value that must equal $t^{-2}$ when $|t|=1$.
+
+\begin{thm}[Proposed discrete lower bound]\label{thm:lower}
+Assume the geometric inputs of Theorem~\ref{thm:goal} for all maximal parabolics, with the stated group and characteristic hypotheses. Then every elliptic Arthur pair gives a nonzero square-integrable spherical functional on $C_G$ with its Hecke character. Different conjugacy classes of elliptic pairs give independent functionals even if their Hecke characters agree. In particular the discrete multiplicity at a given Hecke character is at least the number of elliptic pairs giving it.
+\end{thm}
+Here the functional is represented by a form in the bilinear pairing, with the transposed action on forms. Dualizing all parameters if necessary gives the convention on eigenfunctions. This lower bound uses no proposed classification of cuspidal or residual multiplicities.
+
+\section{A spectral category retaining a flag}\label{sec:flag}
+Use the conventions of \cite[Section 1.3.4]{gen}. The automorphic endofunctor is direct image by geometric Frobenius. On the spectral category it is !-pullback by the automorphism $\varphi$ sending a geometric local system to its pullback under geometric Frobenius of the curve. Write
+\[
+ \xx=\LS_L,\quad \mm=\LS_{M^\vee},\quad \pp=\LS_{P^\vee}.
+\]
+At the $m$ geometric points above $x$ form
+\[
+ \zz=\xx\times_{(BL)^m}(BP^\vee)^m,\qquad
+ \mm\xleftarrow{q_s}\pp\xrightarrow{i}\zz\xrightarrow{\pi}\xx.
+\]
+Frobenius cycles the points. The map $\pi$ is smooth proper, and $i$ records the values of a horizontal reduction. It is proper, since the composite is proper and $\pi$ is separated. On reduced points it identifies $\pp$ with the closed locus of horizontal flags. Indeed a reduction is determined by the value at one geometric point, by parallel transport. On a framed base the conditions say that the flag is invariant under the geometric monodromy and the others are its transports. These conditions are closed, and we only use this description on reduced supports. Alternatively one can take the proper image throughout.
+
+As $\pi$ is smooth, reduced singular directions on $\zz$ are pulled back from $\xx$. In the description by Verdier duality and an invariant form, a direction at $\sigma$ corresponds, forgetting the Tate line for the moment, to $A\in H^0(X_{\overline{\F}_q},\lf_\sigma)$. Let $\Sigma$ be the closed conical locus
+\[
+ \{\text{horizontal reduction to }P^\vee,\quad
+                   A\text{ nilpotent},\quad A\in\pf_\sigma\},
+ \qquad \pf=\Lie P^\vee .
+\]
+For $G$ of arbitrary type use a nondegenerate invariant form on $\lf$ compatible with the Levi decomposition. We have
+\[
+ \Cat=\Ind_{\Sigma}(\zz),\qquad
+ \Cat_Y=\Ind_{\Sigma\cap\{A\in Y\}}(\zz).
+\]
+Here and below support subscripts use the reduced closed loci for closed supports and the corresponding subquotient for locally closed loci.
+
+\begin{lem}\label{lem:sp}
+The functor $i_*^{\Ind}q_s^{*,\Ind}$ from $\Ind_{\Nil}(\mm)$ has image in $\Cat$. The functor $\pi_*^{\Ind}$ sends $\Cat_Y$ to $\Ind_Y(\xx)$.
+\end{lem}
+\begin{proof}
+Use the singular codifferential estimates for quasi-smooth pullback and proper pushforward \cite{AG1,AG2}. For the former use the finite Tor amplitude pullback of the spectral Eisenstein convention in \cite[Section 1.4]{GR}. Its singular map is the same as for !-pullback, by the relative dualizing line and shift. The map $q_s$ is quasi-smooth by the relative tangent $R\Gamma(X_{\overline{\F}_q},\nf_\sigma)[1]$ with $\nf$ the Lie algebra of the dual radical. These estimates can be made in the smooth framed presentations, using the description by relative crystals in \cite[Sections 3.2.4--3.2.9]{GLR}.
+
+At a reduction the codifferential for $i$ sends $A$ to its restriction as a functional on $\pf$. The extra smooth flag directions give no singular term. A direction coming from $\mm$ vanishes on $\nf$ and is nilpotent on the Levi. Thus $A\in\nf^\perp=\pf$ with nilpotent Levi projection, which implies nilpotence in $\lf$. This gives the first assertion. The codifferential for $\pi$ is the identification of singular directions, proving the second. Proper direct images preserve compactness here. The compactness for the pullback used on compact inputs also follows from bounded coherent pullback, or from the flag lift in Section~\ref{sec:lift}.
+\end{proof}
+
+\subsection{The specific lift that is needed}
+Use the character $\chi=2c$ above. Let $\mathcal L$ on $\zz$ be the external product of the tautological highest lines at the $m$ points. It has its cyclic Frobenius structure. Put $T$ for its operator on categorical traces, with the convention that a line at a fixed point acts by the trace of the return isomorphism on that line. Equivalently it is the trace action of the object of $\Rep((P^\vee)^m)$ equipped with the cyclic permutation. It gives an invertible operator.
+
+We use the following statement, denoted by $\mathsf{Lift}_\chi$.
+\begin{enumerate}
+\item There is a compactness-preserving continuous functor
+\[
+   \liftE:\Shv_{\Nil}(\Bun_M)\longrightarrow\Cat
+\]
+intertwining the two Frobenius endofunctors.
+\item On traces the composite with $\pi_*^{\Ind}$ is $\Theta_P$ up to one nonzero scalar. On the trace of $\liftE$ the input translation $X^{-2c}$ goes to $T$, in the sense of intertwining operators.
+\end{enumerate}
+A uniform unit scalar in the translation identity can be incorporated by rescaling $T$. For the displayed squared equality we take the normalized identity. All applications to elliptic systems use only absolute values. The argument leading to comparison in the two classical families also works with a scalar in the fixed field of constants used in \cite{bridge}.
+
+We do not require a Frobenius identification of two constructions of the spectral Eisenstein functor. We will first prove the implication from $\mathsf{Lift}_\chi$ and then discuss its construction.
+
+\section{Support for the flagged trace}\label{sec:trace}
+Write
+\[
+       R=\Gamma(\xx^\varphi,\OO)=\operatorname{Exc}(X,L).
+\]
+This is an ordinary finitely generated algebra \cite{Exc}. One can work either with $R$ or with the image in it of the spherical operators. The trace of $\Cat$ and its support subquotients receives commuting actions of $R$ and $T$. Indeed the categories have compatible actions of $\QC(\xx)$ and $\Rep((P^\vee)^m)$, with cyclic permutation for Frobenius on the latter. The spectral action is the one of \cite[Section 2.1.3]{gen}. The projection by $\pi_*$ preserves the former by the projection formula.
+
+\subsection{An integral relation}
+The operator $T$ satisfies a monic polynomial over the image of $\HH_{G,x}$, with invertible constant coefficient. Here is a direct way to see the identity on the trace complex including higher degrees. Take a maximal torus of $L$, with Weyl group $W_L$, and form
+\[
+             p(u)=\prod_{\gamma\in W_L\chi}(u-\gamma).
+\]
+Its coefficients are Weyl invariant Laurent polynomials and hence virtual characters with coefficients in $k$. Restrict to $P^\vee$ and its Levi. The identity $p(\chi)=0$ holds in the representation ring of $P^\vee$ since taking associated gradeds for the unipotent radical identifies this ring with that of the Levi. Equivalently take traces on $\Rep((P^\vee)^m)$ with the cyclic shift. The corresponding degree-zero functions on the twisted adjoint quotient are evaluated on the product around the cycle, in cyclic order. The relation holds there as a regular identity. Indeed the degree-zero invariants are ordinary conjugation-invariant functions, and the group is reduced. The coefficients act via $\HH_{G,x}$ since the map to $(BL)^m$ is the evaluation of the underlying system. This proves the identity, with normalizations as in \cite[Section 2.4]{GLR}. In particular it continues to hold after finite derived base changes in $R$. One can use simultaneous modules for the two trace algebras for these operations.
+
+\subsection{The fixed point condition}
+For an orbit $O'$ let $\Cat_{O'}$ denote the support subquotient at $O'$. A point of interest is the following tuple:
+\begin{enumerate}
+\item a Weil $L$-system $\sigma$, possibly nonsplit, with a horizontal Weil $P^\vee$-reduction,
+\item a geometric horizontal $A$ of type $O'$ in its parabolic Lie algebra such that, for the Weil action,
+\begin{equation}\label{eq:raise}
+                \Ad(\sigma(w))A=\nu(w)A ,
+\end{equation}
+\item the character of $R$ of the semisimplification of $\sigma$ and the value of $\chi$ on the Frobenius at $x$ of the given reduction.
+\end{enumerate}
+The reduction is part of the data before semisimplifying. Let $\eta$ denote either the excursion character or the spherical character being tested.
+
+\begin{prop}[Exclusion by cones]\label{prop:exclude}
+If no such point has characters $\eta,u_0$, there is a finite list of functions $f_i$ vanishing at $\eta$ such that
+\begin{equation}\label{eq:cone}
+ K(f_1,\ldots,f_s,T-u_0\,;\,\Tr(\varphi^!,\Cat_{O'}))=0 .
+\end{equation}
+Here $K$ means successive cofibers of the endomorphisms. The functions can be taken in the chosen character algebra. The same assertion holds for a union of consecutive strata if the exclusion holds on each of them.
+\end{prop}
+
+\begin{proof}
+\emph{Orbit localization.}
+Let $P_{e'}$ be the Jacobson--Morozov parabolic of a representative of $O'$ and set
+\[
+      \yy=\zz\times_\xx\LS_{P_{e'}}.
+\]
+Inside the relative singularities $\Sing(\zz/\yy)$ take the locally closed subset $V$ obtained by imposing the open-orbit condition in degree at least two of \cite[Section 3.3.4]{GLR}, and the pullback of $\Sigma$. Then
+\begin{equation}\label{eq:micro}
+                \Cat_{O'}\simeq\Ind_{0,V}(\zz^\wedge_\yy).
+\end{equation}
+For clarity, the proof of \cite[Proposition 3.3.6]{GLR} gives this statement as follows. In the crystal description in Sections 3.2 and 3.3 there, the relative category is obtained by tensoring over the action on the singularities with the category of sheared D-modules on the prescribed relative locus. Its projection to the orbit category is induced by forgetting the Jacobson--Morozov reduction on that locus. On reductions of the singularity spaces this is an isomorphism by \cite[Equation (3.14)]{GLR}. Both sides of that isomorphism pull back under $\zz\to\xx$ by smooth base change and the relative tangent identity for a Cartesian square. Intersecting with the same pulled-back condition $\Sigma$ over $\Sing(\zz)$ retains the isomorphism. This proves \eqref{eq:micro} by the same tensor description. The equivalence intertwines Frobenius and tensoring by perfect coefficients from $\zz$ by functoriality and the projection formula. The action from $\QC(\xx)$ is obtained similarly, using the continuous projection formula.
+
+\emph{Presentation for the completeness theorem.}
+Use the framed presentation of \cite[Section 7.1.2, including footnote 27]{GLR} at all geometric points of $x$. The frame group for $\zz$ is $H=(P^\vee)^m$ acting on the space of full frames for the underlying system. The presentation upstairs can be written as the zero fiber of local tame logarithms in $\lf^m$ on the smooth framed formal space of punctured systems completed along the unramified ones. This is the construction there with one factor per geometric puncture. Concretely the punctured curve is affine, so the geometric obstruction in degree two vanishes, framing kills infinitesimal automorphisms, and removing the logarithms by derived base change restores the unramified systems. The logarithms are in the formal completion at zero, which gives the same derived zero fiber. Frobenius permutes these factors with the common Tate scaling. Pull back this frame presentation to $\yy$. The two framed spaces satisfy the formal scheme hypotheses in \cite[Sections 3.2.9 and 6.10]{GLR}. The presence of the flags changes the frame group from $L^m$ to $H$.
+
+We spell out one way to handle the cyclic permutation if a presentation by a commuting endomorphism is desired. Let $\rho$ act on $H$ by the cyclic shift in $\widetilde\varphi(hz)=\rho(h)\widetilde\varphi(z)$ on the framed space. Form $H'=H\rtimes\langle s\rangle$ with $s^m=1$ and $shs^{-1}=\rho(h)$. Replace every framed space $B$ in the pair by $H'\times^H B$ with endomorphism
+\[
+                  [a,b]\longmapsto [as^{-1},\widetilde\varphi(b)].
+\]
+This is well-defined, commutes with $H'$ and induces the original map of quotients. The new spaces are disjoint unions of $m$ copies. The logarithm representation extends to $H'$ by permutation, and the new equation map is $[a,b]\mapsto a\cdot\log(b)$. Its endomorphism on the vector space is the old linear map followed by $s^{-1}$, which commutes with $H'$. Thus the hypotheses of \cite[Section 6.10.4]{GLR} apply also here.
+
+\emph{Deforming and retaining the operators.}
+By \cite[Corollary 6.4.11 and Section 6.10]{GLR}, the trace in \eqref{eq:micro} has a complete filtration given by deformation to the normal cone. For invariant opens $U_2\subset U_1$ in the relative singularities with $V=U_1\setminus U_2$, the associated graded is the shearing of
+\begin{equation}\label{eq:graded}
+    \operatorname{Fib}\left(
+       R\Gamma(U_1^\varphi,\OO)\longrightarrow R\Gamma(U_2^\varphi,\OO)
+                         \right).
+\end{equation}
+Indeed use the open calculation in \cite[Section 6.4.4]{GLR} and the localization triangle of Section 6.4.10 there. Fixed points denote the derived intersection for the singular correspondence, as in equation (6.16) there. We can take the opens from the closure of $V$ and its boundary. Shearing shifts cohomological degrees according to the dilation grading. All functions we test have dilation degree zero.
+
+Here are details about linearity in this use of the deformation. The family in \cite[Equation (6.1)]{GLR} maps equivariantly to $\zz\times\mathbb A^1$, where $\mathbb A^1$ here denotes the affine line. Tensor by pullbacks from $\xx$ or by the indicated representations therefore acts on the family. It preserves the subcategory defined by the quasi-coherent restriction to $\yy$, by the projection formula. It also preserves the support localizations. One way to check the latter is to compose with the projection to the complementary open and check vanishing over the punctured line and at zero. Vanishing on both detects zero by localization over the line: multiplication by the coordinate is then invertible and inverting it gives zero. On the punctured line use ordinary singular support. At zero use \cite[Equations (6.8)--(6.13)]{GLR}, where tensor by base coefficients is tensor via $\yy\to\zz$. In this last identification the restriction of the deformation map at zero factors through $\yy$, and the symmetric algebra description in (6.10) is $\QC(\yy)$-linear. Support is preserved there by ordinary restriction to opens. These actions thus descend to the subquotient.
+
+Taking trace over the affine line as in \cite[Section 6.4.3]{GLR} gives filtered actions. More explicitly, use the enhanced trace for the commuting coefficient categories, as in \cite[Section 2.1.3]{gen} and \cite[Section 6.10.5]{GLR}. The formal-stack version for $\QC(\xx)$ uses semi-rigidity \cite[Sections 7.4--7.10 and Appendix C]{AGK}. One may apply the same trace construction in linear categories over the affine line: the coefficient actions are constant in that variable and duality and the trace maps base change to both fibers. On \eqref{eq:graded} this gives multiplication by the pullbacks of the arithmetic functions and by the trace of the cyclic line. This uses precisely the coefficient action on the special fiber just described. For the spherical version it suffices to take ordinary evaluation representations at finitely many places and the tautological lines.
+
+\emph{Arithmetic points.}
+The relative singular variable carries the Tate line from Verdier duality. In the convention of \cite[Sections 3.3.3 and 7.1.8]{GLR} it is an invariant vector in the adjoint system twisted by $(1)$, hence satisfies \eqref{eq:raise}. Invariance of the flag tuple under the return isomorphism makes the horizontal reduction a Weil reduction, since its value at one point determines it. The additional Jacobson--Morozov reduction is canonical. The points of $V$ in the fixed locus therefore have exactly the data used in the proposition. The cyclic line evaluates as $\chi(\sigma_{P^\vee}(\Frob_x))$: on the tensor product of the $m$ lines the trace of the cycle is the trace of the composite around it.
+
+Only finitely many functions are needed to exclude the indicated characters. For $R$ this follows from finite generation. For the spherical algebra use the ideal in $R$ generated by all differences of spherical functions from the prescribed values. It is generated by a finite sublist since $R$ is Noetherian. Thus no issue of compactness of a union of formal charts arises.
+
+\emph{Applying the cones.}
+Apply the finite list of cones, including $T-u_0$, to the filtered trace. On \eqref{eq:graded} this is the corresponding Koszul complex of functions applied to sections with support. There are no common zeros on that support, by the exclusion. It suffices to check ordinary geometric points, since the arithmetic systems form a quasi-compact algebraic stack locally almost of finite type \cite[Theorem 24.1.4]{AGK}, and the relative directions and flags here are of finite type on the classical fixed locus. The latter description can also be obtained by imposing parallel transport conditions in the finite-dimensional bundle at one point, with the Weil isomorphism and parabolic reduction. In particular the Koszul complex is zero in a neighborhood of the support: wherever one function is a unit its two-term cone is contractible. Its sections with support vanish. Since taking finite cones preserves completeness, this implies vanishing of the original cones. Indeed a complete filtered object with zero associated graded has constant filtration with zero limit at the negative end. Localizing the unfiltered trace in advance would not justify this reasoning.
+
+For a succession of strata take the union of the finite lists. Additional cones preserve zero. Apply trace additivity for support localizations and the finite filtration by orbits. This proves the proposition.
+\end{proof}
+
+\subsection{From cones to ordinary generalized characters}
+
+For a union of strata consisting of $O$ and all larger orbits write
+\[
+       B=\Tr(\varphi^!,\Cat/\Cat_{Y^-_O}).
+\]
+Projection $\pi_*$ induces an $R$-linear map $B\to D_O$. Indeed proper direct image preserves the orbit bounds, the support functors admit the indicated localizations, and on the target the trace quotient is $D_O$ in degree zero by \cite[Theorems 1.2.6 and 1.2.9]{GLR}. Under $\mathsf{Lift}_\chi$ we have on degree zero a factorization
+\begin{equation}\label{eq:factor}
+              C_M\longrightarrow H^0 B \longrightarrow D_O .
+\end{equation}
+Here the first map intertwines $X^{-2c}$ with $T$ and the second map is $R$-linear. The composite is a scalar multiple of the ordinary $\HH_G$-linear induction followed by projection. No $R$-linearity on the first map is required.
+
+\begin{lem}\label{lem:ordinary}
+Suppose the fixed point exclusion of Proposition~\ref{prop:exclude} holds for all $O'\ge O$, at the specified target character and $u_0$. Then the composite to the target fiber is zero on the generalized $X^{-2c}$-space at $u_0$ in $C_M/\mt_y C_M$.
+\end{lem}
+\begin{proof}
+Take the cones in the target functions first. Write $B'$ for the resulting complex and include among the functions the coefficients of $p$ minus their values. Then $T-u_0$ is an automorphism of $H^0 B'$ by the proposition. A power of the specialized polynomial $p_y(T)$ is zero on $H^0 B'$. One justification is the finite Koszul filtration. Its first page is the unmodified trace cohomology tensored with the finite exterior complex of generators. The polynomial relation with coefficients before specialization holds there. The next page is the Koszul homology on those groups, where the additional functions act by zero, hence $p_y(T)$ acts by zero. Finite filtration yields the power assertion, even for an unbounded original complex.
+
+Divide that power by every factor $T-u_0$. The remaining polynomial $b(T)$ is still an annihilator, and $b(u_0)\ne0$. By functoriality of the cones the composite from $C_M$ to the target fiber factors through $H^0 B'$. In fact on $D_O$ the zeroth cohomology after taking the same cones is the ordinary quotient by the chosen functions, with a further quotient to the desired fiber. The natural map into the cones commutes with $T$. Hence the composite kills $b(X^{-2c})C_M$. It also kills $\mt_y C_M$ by ordinary spherical equivariance. On the indicated generalized primary part $b(X^{-2c})$ is invertible. The source fiber is finite dimensional by the finite generation argument of \cite[Lemma 2]{chambers}, applied to the Levi sources. Alternatively one can invert the polynomial separately on each finite cyclic primary module. This proves the claim.
+\end{proof}
+
+\section{The arithmetic obstruction}\label{sec:weights}
+
+\begin{lem}\label{lem:arithmetic}
+Suppose the semisimplification of $\sigma$ is $y$ and $A$ satisfies \eqref{eq:raise} with orbit $O'\ge O$. Then $O'=O$. For any horizontal Weil parabolic reduction of the indicated type preserved by $A$ one has
+\[
+              |\chi(\sigma_{P^\vee}(\Frob_x))|\ge1.
+\]
+In case of equality, a parabolic of this type contains the full pair $(\tau,\phi)$, and the indicated value equals $\chi$ of $y(\Frob_x)$ on that reduction.
+\end{lem}
+\begin{proof}
+\emph{Passing to semisimple data.}
+Use the functorial increasing weight filtration on Weil systems \cite[Section 25.3]{AGK}. Purity of irreducibles after a constant twist follows from \cite{LL}. In the present situation all weights in algebraic representations come from the diagonal of $\phi$. The filtration is exact, strict and compatible with tensor products. For example decreasingly ordered extensions can be sorted since extensions of a lower-weight quotient by a higher-weight subobject vanish, by the weight bounds on geometric cohomology and Frobenius invariants and coinvariants. Morphisms between disjoint pure weights vanish in degree zero. This gives the intrinsic filtration, and strictness follows by using the filtration of the image. Equivalently apply the weight filtration to the kernel, image and cokernel. In particular $A^j$, viewed as a Weil map into the suitable twist, retains its rank on the associated graded.
+
+The reduction gives a filtered highest line in the representation of highest weight $\chi$. Its associated graded is still a highest line in the sense of belonging to the closed orbit in projective space. Indeed the tensor weight filtration is a parabolic reduction admitting a splitting over the algebraically closed field. Taking the graded line in a splitting is a cocharacter limit in the same closed orbit. It remains stable under the graded Weil action and the graded $A$ kills it, by strictness and compatibility with the twist. The value of Frobenius on this line has not changed.
+
+On the associated graded one can remove the unipotent part coming from the Weil structure. Here are details to avoid a semisimplicity assumption on individual Frobenius elements. Untwist each weight by its degree character. The resulting pure weight-zero system has semisimple geometric restriction by \cite[Theorem 3.4.1]{Deligne}. The geometric monodromy is reductive and normal. The unipotent radical of the Weil monodromy maps injectively to the abelian quotient by geometric monodromy, so is central. It splits off from a Levi factor and its map factors through degree. This applies to a faithful tensor realization including the weight torus. The connected unipotent part acts trivially on the line and commutes with the graded $A$ by the Weil equation, using its algebraic extension to the monodromy group with the degree character adjoined. Removing it preserves both conditions and the Frobenius value. We may thus use the semisimple $y$, with the graded $A$ denoted by $A_0$. The grading is now the one from the diagonal of $\phi$ since the weights are intrinsic. In particular $A_0$ is of degree two and commutes with $\tau$.
+
+\emph{Recovering the triple.}
+Use a faithful representation containing also the adjoint representation. Write $V_i$ for its weight spaces with grading operator $h$. The ranks of the powers of $A_0$ are at least those of $e$ by orbit closure and strictness. Split a homogeneous Jordan basis for $A_0$ into chains. Such bases exist by choosing homogeneous lifts in the successive primitive quotients, or by the usual Jordan algorithm applied degree by degree. A chain of length $d$ and weight center $b$ has sum of squares
+\[
+                 d b^2+\frac{d^3-d}{3}.
+\]
+Consequently
+\[
+ \Tr(h^2)=\sum_{\rm chains}d b^2+
+                     2\sum_{j\ge1}j\,\rank(A_0^j)
+           =2\sum_{j\ge1}j\,\rank(e^j).
+\]
+The last equality holds by the centered strings for $e$. Thus every chain is centered and all ranks agree. In particular $O'=O$, since a strictly larger orbit would have strictly larger dimension and therefore strictly larger first adjoint rank, with all other ranks nondecreasing.
+
+For completeness, the lowering operator supplied by the centered chains is in $\lf$. The operators $h,A_0$ and the lowering operator form a triple in $\operatorname{End}(V)$. Project the lowering operator onto $\lf$ by an $L$-equivariant projection, possible by reductivity. Its bracket with $A_0$ is still $h$, and its weight is $-2$. In the triple representation on $\operatorname{End}(V)$ raising is injective from weight $-2$, so the projection is the original operator. It commutes with $\tau$ by uniqueness. Now both $A_0$ and $e$ have open orbit in $(\lf_2)^\tau$ under $Z_L(y)^\circ$. Indeed the infinitesimal orbit map is raising from weight zero to two on $\lf^\tau$, surjective for each triple, and $\operatorname{Lie}Z_L(y)=(\lf_0)^\tau$ by the intrinsic weights. These open orbits coincide. Conjugating the graded data by this centralizer, which also commutes with the grading and $\tau$, we can take $A_0=e$.
+
+\emph{Reading the flag.}
+The retained line is an $h$-weight line killed by $e$. Its weight $j$ is nonnegative by elementary $\SL_2$ theory. Its Weil value at $x$ has absolute value $q_x^{j/2}$ since the remaining action is unitary in weight. If $j=0$, it is fixed by the triple, so its stabilizer contains both $\phi$ and $\tau$. This proves the assertion, including the value on the line.
+\end{proof}
+
+For the two stated classical families the spherical character suffices in Lemma~\ref{lem:arithmetic}. Equality of all standard Frobenius multisets identifies the semisimple standard systems \cite[Theorem 4.4.2(b)]{Exc}. Invariant symplectic or orthogonal forms on such a system are equivalent by the isotypic decomposition. In odd dimension multiply an orthogonal conjugator by $-1$ when necessary.
+
+\begin{proof}[Proof of Theorem~\ref{thm:goal} from $\mathsf{Lift}_\chi$]
+Take $u_0=t^{-2}$ in Lemma~\ref{lem:ordinary}. Invertibility of the translation implies that a generalized $X^c$-vector at $t$ is a generalized $X^{-2c}$-vector at $t^{-2}$, by factoring the difference of squares. The required exclusion is Lemma~\ref{lem:arithmetic} since $|u_0|\le1$. In the classical cases the value of $\chi$ is the square of the determinant on the isotropic step. The proof with the full excursion character works in all types. An elliptic pair cannot be contained in any proper parabolic. Its algebraic image is reductive and would lie in a Levi up to conjugation, giving a positive dimensional torus in its centralizer.
+\end{proof}
+
+\section{From elliptic points to discrete forms}\label{sec:lower}
+\begin{proof}[Proof of Theorem~\ref{thm:lower} from the lift for the central rays]
+First, no strictly higher orbit module in $D_O$ has support at the full arithmetic character of $y$. Otherwise, by finiteness and the shifted action in \cite[Theorems 1.2.6 and 1.2.9, Lemma 2.3.3]{GLR}, some Arthur system of that orbit, possibly with non-unitary Weil label, has this specialization. Its raising element satisfies \eqref{eq:raise}. The rank argument of Lemma~\ref{lem:arithmetic}, which did not use a flag for this step, rules this out. For the orbit itself the given pair determines an elliptic point. Its algebraic line occurs by \cite[Corollary 2.5.5]{GLR}. Thus after localization at the full character we have the evaluation of the orbit section at that point, giving a nonzero functional on $D_O$ through its ordinary excursion fiber. Pull it back to $C_G$.
+
+For a compact cuspidal source on any proper Levi, every ray of its closed positive chamber is the central direction of a maximal parabolic containing the inducing parabolic, up to a positive multiple in rational coordinates. Factor $\Theta$ along that maximal parabolic, using the normalized modulus so that the central translation passes through the inner induction. The implication of Lemmas~\ref{lem:ordinary} and \ref{lem:arithmetic} from the lift kills every primary component for which even one ray has modulus at least one. Using a positive multiple does not affect this test. The remaining normalized cuspidal exponents are strictly negative on the closed positive chamber away from zero.
+
+We can now apply \cite[Theorem 1]{chambers}. Specifically the functional is a simultaneous eigenfunctional, hence is killed by the one-place ideal on tests. Its cuspidal constant terms have finite translation spans by the finite packet quotient. The just established inequalities give square integrability by Langlands' criterion \cite[Section I.4.11]{MW}. This uses only compact packets, with no need for the meromorphic continuation of an Eisenstein series attached to an unknown discrete form.
+
+Finally the semisimple excursion character $y$ recovers the elliptic pair up to conjugacy. It determines the grading and $\tau$ in a faithful representation, and the raising element is unique up to the open-orbit conjugacy proved above. Its lowering partner is uniquely determined. Different $y$ thus give independent functionals by separation of distinct maximal ideals in $R$. This independence only uses the action on compact tests. No extension of excursion operators to bounded operators on the Hilbert space is needed.
+\end{proof}
+
+\section{Lifting the Eisenstein functor}\label{sec:lift}
+We explain the geometric input and the proposed compatibility argument in detail. The issue is that an identification of functors after forgetting Frobenius does not, by itself, identify the maps on traces.
+
+\subsection{Normalization and the ordinary trace}
+Write $p_a:\Bun_P\to\Bun_G$ and $q_a:\Bun_P\to\Bun_M$ for the automorphic maps. The underlying functor is
+\[
+         \ef=(p_a)_!\,q_a^*[d],\qquad
+         d=(g_X-1)\dim U-\deg(\det\Lie U).
+\]
+The degree here is that of the bundle from the given Levi bundle. This is the relative dimension of $q_a$ by Riemann--Roch. The functor is the negative Eisenstein functor of \cite[Section 1.4 and Equation (9.7)]{GR}, with positive roots here chosen in our unipotent radical. Changing the based description simultaneously on the two sides just conjugates parabolics. Use the Frobenius structure multiplying the ordinary one by $(-1)^d q^{-d/2}$ on the component in question. This is the half Tate normalization with the sign canceling the trace of the shift. We use the same signed IC convention for geometric Satake. The parity of the dimension shift is additive on the component group for the Satake category since $2\rho$ pairs evenly with coroots. In particular these signs are multiplicative, including for the Cartan summand.
+
+\begin{lem}\label{lem:function}
+The trace map of $\ef$ is $q^{-(g_X-1)\dim U/2}\Theta_P$.
+\end{lem}
+\begin{proof}
+Use \cite[Theorems 5.2.3 and 5.3.5]{AGK3}, with the compact generation input verified in \cite[Theorem 1.1.7]{GR}. For the torus input see also \cite[Section 3.1]{Raskin}. To justify the reduction to schematic direct image, fix the output bundle and an input component. The stalk functor on the composite first pulls back to the scheme of reductions of that bundle of the specified type, then takes compactly supported cohomology. The scheme is of finite type: embed the flag bundle by a relatively ample line and fix the degree of the section. Graphs are an open locus of the corresponding Hilbert scheme. The type fixes the degree, and selecting the indicated locally constant component further restricts that locus. The pullback takes compact sheaves to constructible complexes on this scheme. Its naive local terms are the pulled-back functions by the definition using stalks. For direct image to a point use the cited schematic formula. This proves the sum over rational reductions. The split semisimple adelic description uses the usual triviality of the generic torsor for bundles in this description, as in the unramified comparison. Equivalently rational reductions are flags on the generic fiber which extend uniquely over the curve. One may take the component calculation separately since the input trace is a direct sum over components.
+
+The normalized shift contributes $q^{-d/2}$. Since $|\det(\Ad(m)|_{\Lie U})|_{\A}=q^{\deg(\det\Lie U)}$ this is exactly the indicated constant times the inducing modulus. The assertion concerns the entire categorical trace by the local term theorems. Generation of that vector space by classes of individual equivariant sheaves is unnecessary.
+\end{proof}
+
+\subsection{The underlying flag object}
+We specify precisely the partial enhancement used from the geometric comparison. It is the extension in \cite[Equation (9.2), Remark 9.2.2 and diagram (9.3)]{GR}
+\[
+ \ef^{\rm part}:\QC(\pp)\underset{\QC(\mm)}\otimes
+                  \Shv_\Nil(\Bun_M)\longrightarrow\Shv_\Nil(\Bun_G)
+\]
+linear for $\QC(\xx)$. On the unit of the first factor it gives $\ef$. By the cited partial comparison, in the form of \cite[Sections 12.6.3--12.6.5]{GLC3}, its geometric description on a coefficient $\mathcal V$ pulled from the marked points is
+\begin{equation}\label{eq:partial}
+    (p_s)_*^{\Ind}\bigl(\mathcal V\otimes
+                  q_s^{*,\Ind}\mathcal D'\bigr),\qquad p_s=\pi i .
+\end{equation}
+Here $\mathcal D'$ is the spectral object on $\mm$ corresponding to the input, adjusted for the inverse of the fixed central translation and constant shift of \cite[Theorem 1.4.6]{GR}. These adjustments commute with the pointwise central Hecke functors. We use \eqref{eq:partial} only over the algebraic closure. To read it from the coarse diagram, take a compact input and perfect evaluation coefficients. The coarse comparison identifies both circuits after the forgetful functor to quasi-coherent sheaves. They are eventually coconnective as in \cite[Section 9.1]{GR}: on the spectral side use the quasi-smooth pullback, tensor by a perfect coefficient and proper pushforward. On the geometric side for the powers of lines used below these are ordinary Eisenstein functors after central Hecke translations. Full faithfulness on this range identifies the maps as well. Continuous extension suffices. This use of the partial comparison includes compatibility with morphisms of evaluation coefficients. The ordinary commutative square of Theorem 1.4.6 by itself would give only the unit coefficient.
+
+Over the algebraic closure the candidate on $\zz$ is
+\begin{equation}\label{eq:object}
+                       K(\mathcal D)=i_*^{\Ind} q_s^{*,\Ind}\mathcal D'.
+\end{equation}
+It has the support in Lemma~\ref{lem:sp}. We explain how to recover it using only the highest-line part of \eqref{eq:partial}. At a marked geometric point $a$ let $\mathcal L_a$ be the tautological highest line. For a nonnegative multi-index $\mathbf n$ set
+\[
+   \OO(\mathbf n)=\bigotimes_a\mathcal L_a^{-n_a},\quad
+   V_{\mathbf n}=\boxtimes_a V_{n_a\chi},\quad
+   H_{\mathbf n}^M=\prod_a H^M_{n_a\chi,a}.
+\]
+These last functors are central translations. Use $H^G_{V_{\mathbf n}}$ for the geometric Satake action at the same points. Denote the geometric Langlands functor for $G$ by $\mathbb L_G$. By the projection formula the graded system
+\begin{equation}\label{eq:system}
+    \pi_*^{\Ind}(K(\mathcal D)\otimes\OO(\mathbf n))
+        \simeq \mathbb L_G\bigl(\ef(H^M_{-\mathbf n}\mathcal D)\bigr)
+\end{equation}
+is a module over the relative section algebra of the product of flag varieties. The homogeneous pieces of this algebra are the evaluation bundles for $V_{\mathbf n}^\vee$. Evaluation of sections is dual to the inclusion of the highest line. Thus by adjunction its module maps are exactly the partial enhancement maps
+\begin{equation}\label{eq:plucker}
+              \ef H^M_{\mathbf n}\longrightarrow H^G_{V_{\mathbf n}}\ef ,
+\end{equation}
+including their translates and products. In this display and \eqref{eq:system} the input $\mathcal D$ denotes an automorphic object. In \eqref{eq:object} its primed form denotes the adjusted spectral object.
+
+\begin{lem}[Recovery]\label{lem:rec}
+A Frobenius structure on the graded module \eqref{eq:system}, including its multiplication, induces a Frobenius structure on \eqref{eq:object}. If that on the sections is induced from the displayed automorphic functors, with multiplication \eqref{eq:plucker} intertwining Frobenius, then the identity
+\begin{equation}\label{eq:line}
+    K\left(\prod_a H^M_{\chi,a}\mathcal D\right)
+         \simeq \mathcal L\otimes K(\mathcal D)
+\end{equation}
+is Frobenius compatible.
+\end{lem}
+\begin{proof}
+One may use just the diagonal Veronese, where $\mathcal L^\vee$ is relatively very ample. Over a smooth framed chart the flag bundle is a product with a smooth projective variety $B_0$. The section functor with its multiplication recovers the object by graded sheafification. More explicitly, on a principal open of $B_0$ given by a homogeneous section $s$ of positive degree $b$, take the colimit of the sections in degrees $jb$ with transitions given by $s$. This is the coefficient object on that affine open with its action by the degree-zero localization of the section algebra. For exterior products this follows from the ordinary principal-open formula, since on a smooth factor quasi-coherent and ind-coherent coefficients agree, using the pushforward convention compatible with the ordinary quasi-coherent forgetful functor. It then follows for all objects by continuity and the product formula on the framed chart. Alternatively for a compact input the formula holds on bounded coherent complexes by the affine-open calculation, and one extends by continuity. Restriction to intersections is the same localization. This construction is canonical under changes of frame and commutes with permutation of the marked points. It gives the claimed descent and preserves the pushforward identification at degree zero. A shift down by one in each index gives \eqref{eq:line}, since the central Hecke translations cancel there. Discarding finitely many initial terms on the diagonal does not affect any of the open formulas. The identity is equivariant because its section-level identities are just composition of translations.
+\end{proof}
+
+\subsection{Why the line maps can be tested before forgetting the flags}
+We use here the construction underlying \cite[proof of Proposition 1.4.2 and Section 9.2.1]{GR}. Its pointwise Pl\"ucker maps are made on the Eisenstein kernel with the generic reduction retained. More precisely, over the geometric marked points one uses the space of bundle data
+\[
+    (\mathcal M_0,\mathcal G,\text{a }P\text{-reduction off the marks
+                  with Levi identification with }\mathcal M_0)
+\]
+with the permitted poles of the Pl\"ucker maps at the marks. Here $\mathcal M_0$ is an $M$-bundle and $\mathcal G$ a $G$-bundle. In the presentation allowing poles of \cite[Section 5.2]{FH} these maps are required nondegenerate off the marks. The kernel is extension by zero from honest reductions. The action prior to forgetting the extra data is \cite[Theorem 1.6.5.2, Sections 4.2 and 5.3.4--5.3.6]{FH}. The ordinary Pl\"ucker operations are induced by maps of the form in Section 4.1.5 there. Applying the action of the kernel to the input gives \eqref{eq:plucker}. Indeed for the highest line the inclusion of $P^\vee$-modules is the map from the $M^\vee$-module of radical invariants to the $L$-module. The extension by the algebra of functions on the basic affine space is precisely the use of these operations before localization, as in \cite[Sections 4.2.4--4.2.6]{FH}. The partial enhancement is obtained by applying this construction to the universal eigensheaf, then forgetting the Hecke eigenstructure, as in \cite[Equations (1.3)--(1.5)]{GR}. In particular restriction back to these maps recovers the original operations.
+
+We use the positive-characteristic geometric enhancement as in \cite{GR}. The reference \cite{FH} presents the general construction in D-module notation. We use it to specify which maps underlie the partial enhancement in \cite{GR}. We now give the pointwise Weil calculation directly with constructible sheaves. It is essential to do it before forgetting the generic reduction. After forgetting, other reductions can contribute at the same pair of bundles.
+
+\subsection{The extreme relative position}\label{sec:extreme}
+We give the local geometry for one geometric point, writing $t_0$ for a local parameter. Take $\lambda=n\chi$ with $n\ge0$ in the cocharacter notation, and put
+\[
+         D_\lambda=\langle 2\rho_U,\lambda\rangle,\qquad
+         2\rho_U=\det\Lie U
+\]
+in additive character notation. Let $\delta$ be a dominant weight of the original group with stabilizer of the highest line exactly $P$. Take it sufficiently divisible that the highest-line map embeds $G/P$ in a projective space. It may be obtained from a very ample equivariant line on $G/P$ using the dual of global sections, so this argument also works without simply connectedness. Write $v$ for a highest vector. In $\Gr_{\le\lambda}$ a modification $g$ satisfies
+\[
+    \operatorname{pole}(g^{-1}v)\le\langle\delta,\lambda\rangle .
+\]
+The condition measures the highest line of the given original reduction relative to the new lattice.
+
+\begin{lem}\label{lem:open}
+Equality is an open condition. The corresponding locus in the Schubert variety, on reduced spaces, is
+\[
+               U(\OO_x)t_0^\lambda G(\OO_x)/G(\OO_x).
+\]
+Locally at a geometric point, $\OO_x$ denotes the completed geometric local ring. In the Hecke correspondence with the original reduction retained the equality locus maps isomorphically, for purposes of constructible sheaves, to the reductions whose Levi bundle is obtained from $\mathcal M_0$ by $t_0^\lambda$.
+\end{lem}
+\begin{proof}
+For a smaller dominant relative position $\mu<\lambda$, strict inequality holds. Otherwise $\lambda-\mu$ is a nonzero nonnegative sum of Levi coroots since $\delta$ pairs positively on the omitted simple coroot. This is impossible since $\lambda$ is central for the Levi and $\mu$ is dominant. For instance pair with $\lambda-\mu$ under a positive invariant form. The left norm square would be nonpositive.
+
+On the orbit of $\lambda$ write $g=k t_0^\lambda$ up to a right integral factor. The extreme weight space for $\lambda$ in the representation of $v$ is the highest line: roots of the Levi pair to zero, and the Levi acts on the highest line by the character $\delta$. Thus equality is precisely nonvanishing of the leading coefficient of the highest line in $k^{-1}v$ modulo $t_0$. This is the big cell condition $k^{-1}\bmod t_0\in U^-P$. To see the equivalence, decompose into opposite Bruhat cells. A Weyl element not stabilizing the line has lower weight and the negative radical cannot create its missing top coefficient. Lift the big cell factorization over the local ring, giving $k\in P(\OO_x)U^-(\OO_x)$. The negative factor passes through $t_0^\lambda$ into the right integral subgroup, and the Levi factor commutes with $t_0^\lambda$. This gives exactly the stated locus.
+
+In a trivialization of the old reduction the new lattice is represented by $u t_0^\lambda$ with $u\in U(\OO_x)$. Its induced Levi lattice is $t_0^\lambda$. Conversely, in a trivialization of the new reduction, reverse the modification by $t_0^{-\lambda}$. The old bundle and reduction are well-defined, since
+$t_0^\lambda P(\OO_x)t_0^{-\lambda}\subset P(\OO_x)$. These constructions are inverse by gluing, and work in families on the big cell. In the marked kernel space one can express the openness intrinsically by the maximal pole of the rational highest-line map, defined using $\mathcal M_0$ and $\mathcal G$. The bound is a closed pole bound, so the equality locus is open inside the ambient bounded space containing the entire convolution support.
+\end{proof}
+
+\subsection{Weil structure on the graded system}
+\begin{prop}\label{prop:weil}
+In the pointwise construction of the partial enhancement the graded system \eqref{eq:system} carries the Frobenius structure induced by $\ef$ and the indicated point translations.
+\end{prop}
+\begin{proof}
+First work over one geometric point with a sequence of highest weights $\lambda_i=n_i\chi$ and total $\lambda=\sum_i\lambda_i$. Keep the meromorphic data in the preceding subsection. The source of the iterated version of \eqref{eq:plucker} is extension by zero from the extremal locus in Lemma~\ref{lem:open}. For the target convolution the extreme position forces equality at each step, by additivity of the pole bound relative to the successive saturated reductions. In detail, after any modification the generic reduction extends across the point by properness. Its associated highest-line lattice changes by an integer. These changes telescope and each is bounded above by $\langle\delta,\lambda_i\rangle$. Hence all are maximal. Reversing the modifications one at a time gives a unique chain there. In particular the restriction of the convolution to the extreme locus is just the restriction obtained using the smooth open of each Satake sheaf, with no cohomology of additional choices.
+
+Compare the shifts and Tate factors on that locus. With input $\mathcal M_0$ and initial relative dimension $d$, the translated Levi has relative dimension $d+D_\lambda$ since its determinant degree drops by $D_\lambda$. In the target the open Schubert orbit at step $i$ has dimension $D_{\lambda_i}$, so the normalized factors from the IC complexes change $[d](d/2)$ into $[d+D_\lambda]((d+D_\lambda)/2)$, with identical signed structure. The source has exactly this shift and twist. This computation uses the kernel acting by ordinary pullback from the input and compactly supported direct image. In the dualizing-kernel convention of \cite{FH}, the Levi action carries the extra shift $-D_\lambda$ of Section 4.3.2 there: the dualizing shift changes by $2D_\lambda$ and the extra shift leaves $D_\lambda$, as above.
+
+Consequently, on the meromorphic data, maps from the translated kernel into this convolution are determined by the map on the extremal locus. More explicitly, work in the closed bounded-pole space from Lemma~\ref{lem:open}. Extension by zero from its open of maximal pole, followed by extension from the support of the honest translated reduction, is the source. On that open the target is the same extension, by uniqueness of the reversed chain and proper base change for the Hecke projection (or base change for !-image). The inclusion of the translated stratum is fully faithful on !-extensions. Thus by open adjunction the mapping complex is the ordinary cohomology of the honest translated reduction stack with constant coefficients. In particular it has no negative degrees and its $H^0$ consists of constants on the geometric components. This calculation applies to every tensor product of the powers in the section algebra. Equivalently one can use the Cartan summand, since smaller highest weights miss the extreme locus.
+
+The components are invariant under Frobenius. For $\Bun_P$ these are the components of $\Bun_M$ indexed by $\pi_1(M)$ with trivial Galois action for the split group. One can use the usual component theorem \cite{Heinloth} for the semisimple part and degree on the torus, or the description by modifications. Passing to the radical has connected fibers by successive vector group extensions. In a moving geometric point the same constants are locally constant in that point: the extreme calculation relative to the curve gives the same honest reduction stack after the central translation. In particular the pointwise maps from the global Pl\"ucker construction have the same constants at Frobenius-conjugate points. For disjoint points, use the product of the extreme loci. The operations are the commuting pointwise operations there by factorization. Permuting the factors thus gives the equivariance of their product. Our use of $\chi=2c$ makes all the orbit dimensions $D_{\lambda_i}$ even, so the permutations here contribute no parity sign.
+
+It follows that the maps are Frobenius compatible, independently of their scalar normalization on components. For the higher coherences on the section algebra, the spaces of maps for every string of inputs are discrete by the same vanishing of negative degrees. Indeed the module diagrams, after adjunction, compare a translated kernel with a convolution by the respective factors, or with its Cartan summand. Hence equality on these maps gives coherent compatibility. This argument concerns the maps at the kernel level. We then forget the meromorphic data and apply to the input object. This proves the claimed compatibility, since forgetting and the action of the kernels are defined over the finite field, and the equivalence for $G$ is Frobenius compatible \cite[Section 1.3.4]{gen}.
+\end{proof}
+
+\begin{prop}\label{prop:lift}
+With the geometric inputs just specified, $\mathsf{Lift}_\chi$ holds.
+\end{prop}
+\begin{proof}
+Use \eqref{eq:object} with the structure from Lemma~\ref{lem:rec} and Proposition~\ref{prop:weil}. Its values have the required singular support. For compactness use the coherent generators on finite thickenings in \cite[Section 21.1]{AGK}, with the framed quotient description of the support categories. The pullback along $q_s$ has finite Tor amplitude and is algebraic over a finite thickening. For quasi-compactness over a fixed input one can filter the radical by the central grading and form the lifts successively: at each stage the obstruction is a vector group gerbe class and the choices are a torsor under the stack of vector local-system extensions, given by a perfect cohomology complex on the curve. These are of finite type on the input. Proper pushforward along $i$ therefore gives bounded coherent objects supported on a finite stage. Here one uses that the framed models for the restricted stacks are formal of finite type on each of the components in question. Compactness in the ambient category implies compactness in the full support subcategory since its inclusion preserves colimits. For the automorphic composite use \cite[Section 9.1.3]{GR}. The ordinary trace identity is Lemma~\ref{lem:function}. To see the translation identity, recall the sign directly: modifying the input lattice by $t_0^\chi$ carries the point mass at $a$ to the point mass at $a\chi(\varpi_x)$ after going around the cycle. The function is therefore translated by precomposing with $\chi(\varpi_x^{-1})$, i.e. by $X^{-2c}$ in our convention. This central orbit is a point, so no dimension factor occurs. On the flag side \eqref{eq:line} gives the Frobenius-equivariant tautological line. Taking traces yields the desired intertwining.
+\end{proof}
+
+\section{Comparison and the remaining dependencies}
+\begin{cor}\label{cor:comparison}
+For split $G=\SO_{2n+1}$ or $\Sp_{2n}$ retain the geometric inputs above. Suppose at every rank through $n$ that the spherical discrete multiplicities are at most one for elliptic Arthur specializations and zero at all other characters. Then, using the lift argument above, the natural comparison in \cite[Conjectures 3.3.2, 3.3.3 and 3.3.9]{gen} holds, and the filtration descends as in Conjecture 2.7.3 there when the inputs hold uniformly in the coefficients.
+\end{cor}
+\begin{proof}
+Theorem~\ref{thm:lower} supplies the reverse inequality. In these groups each such character determines the pair by the standard representation, purity and the string decomposition, as in \cite[Lemma 7]{bridge}. The functional of that lemma factors through the target in \eqref{eq:main}. To apply the comparison criterion in \cite[Section 7]{bridge} it suffices to use the squared exception $t^{-2}=\det(y(\Frob_x)|_W)^2$ in Theorem~\ref{thm:goal}. For a nonempty zero-class prefix in the terminology of \cite{bridge}, its determinant class is zero. For a proper prefix of a nonzero block its class is a strict positive fraction of the class of the full determinant. Neither can equal a signed sum of full block classes from the independent parameters, with a nonzero sign required on at least one block. The group of classes has no torsion. This gives the required exclusions, including at the elliptic points. Apply the comparison argument and descent corollary there.
+\end{proof}
+
+The upper bound in Corollary~\ref{cor:comparison} is a separate problem. For the two families an argument is proposed in \cite{discrete}, with the cuspidal input from \cite{formula,strings}. The present lower bound does not on its own exclude additional discrete forms or determine cuspidality. For general split semisimple groups only the lower bound is proposed here.
+
+\subsection*{Review boundaries}
+In addition to the cited geometric comparison, the crucial input to check is the use of the partially enhanced functor on the pointwise coefficient maps. The geometric identification used in \eqref{eq:partial} is the content attributed to \cite[Remark 9.2.2 and Section 9.2.3]{GR}, with the pointwise construction of \cite[Section 12.6]{GLC3}. The application of the construction of \cite{FH} in the constructible setting is the one used in \cite[proof of Proposition 1.4.2 and Remark 9.3.13]{GR}. The argument here for passing to Frobenius uses the open extreme position on the kernel with a retained reduction. This additional step and the use of coefficient actions through the filtered trace are proposed arguments. They are not citations to existing proofs of the comparison assertions. If one keeps $\mathsf{Lift}_\chi$ as a hypothesis, Sections~\ref{sec:trace}--\ref{sec:lower} give the separate reduction.
+
+The formal and finite checks accompanying this article cover parts of the algebra of the argument. They do not verify the category constructions or their relation to geometric Eisenstein series.
+
+\begin{thebibliography}{99}
+\bibitem{AG1} D. Arinkin and D. Gaitsgory, \href{https://arxiv.org/abs/1201.6343}{Singular support of coherent sheaves, and the geometric Langlands conjecture}, Selecta Math. 21 (2015), 1--199.
+\bibitem{AG2} D. Arinkin and D. Gaitsgory, \href{https://arxiv.org/abs/1412.4394}{The category of singularities as a crystal and global Springer fibers}, JAMS 31 (2018), 135--214.
+\bibitem{AGK} D. Arinkin, D. Gaitsgory, D. Kazhdan, S. Raskin, N. Rozenblyum and Y. Varshavsky, \href{https://arxiv.org/abs/2010.01906}{The stack of local systems with restricted variation and geometric Langlands theory with nilpotent singular support}.
+\bibitem{AGK3} The same authors, \href{https://arxiv.org/abs/2102.07906}{Automorphic functions as the trace of Frobenius}.
+\bibitem{GLC3} J. Campbell et al., \href{https://arxiv.org/abs/2409.07051}{Proof of the geometric Langlands conjecture III: compatibility with parabolic induction}, Section 12.6.
+\bibitem{Deligne} P. Deligne, \href{https://www.numdam.org/item/PMIHES_1980__52__137_0/}{La conjecture de Weil. II}, Publ. Math. IH\'ES 52 (1980), 137--252.
+\bibitem{FH} J. F{\ae}rgeman and A. Hayash, \href{https://arxiv.org/abs/2507.13930}{Parabolic geometric Eisenstein series and constant term functors}.
+\bibitem{gen} D. Gaitsgory, V. Lafforgue and S. Raskin, \href{https://arxiv.org/abs/2603.26925}{Tempered vs generic automorphic functions and the canonical filtration on automorphic functions}.
+\bibitem{GLR} D. Gaitsgory, V. Lafforgue and S. Raskin, \href{https://arxiv.org/abs/2612.29494}{The unramified Arthur--Ramanujan conjecture}.
+\bibitem{Exc} D. Gaitsgory, K. Lin and W. Reeves, \href{https://arxiv.org/abs/2602.11343}{On the excursion algebra}.
+\bibitem{GR} D. Gaitsgory and S. Raskin, \href{https://arxiv.org/abs/2508.02237}{Geometric Langlands in positive characteristic from characteristic zero}.
+\bibitem{Heinloth} J. Heinloth, \href{https://arxiv.org/abs/0711.4450}{Uniformization of $\mathcal G$-bundles}.
+\bibitem{LL} L. Lafforgue, \href{https://doi.org/10.1007/s002220100174}{Chtoucas de Drinfeld et correspondance de Langlands}, Invent. Math. 147 (2002), 1--241.
+\bibitem{MW} C. M\oe glin and J.-L. Waldspurger, \href{https://www.cambridge.org/core/books/spectral-decomposition-and-eisenstein-series/C93EDD4830D758305FF2E71E0A8D06CB}{Spectral Decomposition and Eisenstein Series}, Cambridge Tracts in Mathematics 113, 1995.
+\bibitem{full} OpenAI, \href{https://github.com/openai/math/blob/main/preprints/The-Restricted-Geometric-Langlands-Equivalence-in-Positive-Characteristic-September-24-2026/paper.pdf}{The restricted geometric Langlands equivalence in positive characteristic}.
+\bibitem{Raskin} S. Raskin, \href{https://www.samraskin.net/springer.pdf}{An arithmetic application of geometric Langlands}.
+\bibitem{bridge} Companion research draft, \href{https://github.com/arhancanli/langlands-research/blob/9083dda/claims/bridge.pdf}{Spherical spectrum from translations}.
+\bibitem{chambers} Companion research draft, \href{https://github.com/arhancanli/langlands-research/blob/5edf143/claims/chambers.pdf}{Square integrability from cusp packets}.
+\bibitem{discrete} Companion research draft, \href{https://github.com/arhancanli/langlands-research/blob/e1b4ab2/claims/discrete.pdf}{The spherical discrete spectrum in all ranks}.
+\bibitem{formula} Companion research draft, \href{https://github.com/arhancanli/langlands-research/blob/4d402af/claims/formula.pdf}{A local formula for spherical cusp multiplicity}.
+\bibitem{strings} Companion research draft, \href{https://github.com/arhancanli/langlands-research/blob/d6f2e65/claims/strings.pdf}{Consecutive strings and the spherical cusp spectrum}.
+\end{thebibliography}
+\end{document}
