@@ -1,8 +1,10 @@
-# Langlands status, 21 December 2026, 17:24 Dubai
+# Langlands status, 21 December 2026, 17:58 Dubai
 
 These notes distinguish research proposals from formally replayed results. See [the research scope](PROGRAM.md) and the [arithmetic literature updates](GLOBAL.md).
 
 ## New candidates for review
+
+[Square integrability from cusp packets](claims/20261221-chambers.md) proposes a finite quotient at one unramified place for the discrete spectrum at arbitrary fixed level, given the Levi cusp data and rational intertwining matrices. In split odd orthogonal groups with everywhere spherical level, the graph argument gives discrete multiplicity one at elliptic parameters with each label at one length, assuming the proposed cusp rule for the group and its smaller groups. It identifies the unique inducing class. The quotient proof needs analytic review. The general cusp criterion in that application still needs geometric review.
 
 [Consecutive strings](claims/20261221-strings.md) reduces the proposed test for all classical types to central zeros for neighboring labels. For the matrix dual groups it gives a sharp uniform bound on the largest standard Satake absolute value and constructions at every permitted maximum length for every genus at least two. The application to cusp forms uses the general multiplicity draft and its unramified comparison inputs. The geometric argument is still under review.
 

@@ -1,7 +1,7 @@
 Lean (version 4.35.0, arm64-apple-darwin24.6.0, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)
 56a005855ea17e0b0958f73ec801ae140b0a1679
-Compiled 296 source modules, selected 1395 theorems
-Replaying 82683 declarations from an empty kernel at trust level 0
+Compiled 300 source modules, selected 1419 theorems
+Replaying 82757 declarations from an empty kernel at trust level 0
 Axioms [Classical.choice, Quot.sound, propext]
 PASS QV.Angular.ClassData.rapid
 PASS QV.Angular.Classes.abs_conv
@@ -207,6 +207,30 @@ PASS QV.Breaks.upper_endpoint
 PASS QV.Breaks.upper_unique
 PASS QV.Breaks.vec_ne_zero
 PASS QV.Breaks.visible
+PASS QV.Chamber.Labels.height_bounds
+PASS QV.Chamber.Labels.height_eq
+PASS QV.Chamber.Labels.height_passes
+PASS QV.Chamber.Labels.height_small_or_step
+PASS QV.Chamber.Labels.height_strict
+PASS QV.Chamber.Labels.height_valid
+PASS QV.Chamber.Labels.unique_assignment
+PASS QV.Chamber.Labels.valid_eq_height
+PASS QV.Chamber.Labels.witness_below
+PASS QV.Chamber.Orders.Insertion.adjacent
+PASS QV.Chamber.Orders.Insertion.contract_class
+PASS QV.Chamber.Orders.Insertion.deleted
+PASS QV.Chamber.Orders.Insertion.divides
+PASS QV.Chamber.Orders.Insertion.eval_term
+PASS QV.Chamber.Orders.Insertion.image
+PASS QV.Chamber.Orders.Insertion.last
+PASS QV.Chamber.Orders.Insertion.last_word
+PASS QV.Chamber.Orders.Insertion.lift
+PASS QV.Chamber.Orders.Insertion.no_outgoing
+PASS QV.Chamber.Orders.Insertion.term_mem
+PASS QV.Chamber.on_kernel
+PASS QV.Chamber.same_class
+PASS QV.Chamber.specialization_iff
+PASS QV.Chamber.subtract_value
 PASS QV.Cube.abs_card
 PASS QV.Cube.all_contribute
 PASS QV.Cube.average_phase

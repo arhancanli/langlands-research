@@ -12,6 +12,7 @@ For split semisimple groups over function fields, **which parameters give cusp f
 
 | Question | Manuscript | Evidence and open steps |
 |---|---|---|
+| Which square-integrable forms arise from residues of Eisenstein series? | [Discrete multiplicities and inducing data](claims/chambers.pdf) | [Inputs, recursion and checks](claims/20261221-chambers.md) |
 | How large can standard Satake eigenvalues be for the split classical groups? | [Consecutive strings and sharp bounds](claims/strings.pdf) | [Criterion and examples](claims/20261221-strings.md) |
 | Which global parameters actually give everywhere spherical cusp forms? | [Proposed general multiplicity formula](claims/formula.pdf) | [Argument and risks](claims/20261221-formula.md) |
 | When can several length-two Arthur blocks occur together? | [Several blocks and split SO₇](claims/blocks.pdf) | [Review](claims/20261221-blocks.md) |
@@ -46,7 +47,7 @@ lake exe cache get
 python3 -I verify.py -j 2
 ```
 
-The [combined Lean report](lean-report.txt) records 1,395 selected theorems and 82,683 distinct declarations in their dependency closure, replayed together.
+The [combined Lean report](lean-report.txt) records 1,419 selected theorems and 82,757 distinct declarations in their dependency closure, replayed together.
 
 
 The [combined Python output](python-report.txt) records the numerical and exact examples. Run `shasum -a 256 -c SHA256SUMS` from the project root to check the research files against this snapshot.

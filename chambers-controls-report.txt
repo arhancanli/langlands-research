@@ -1,0 +1,8 @@
+Distinct-label configurations: 2103, cuspidal truncations: 7273
+Direct chamber and exact homogeneous ideal comparisons: 3420
+Distinct polynomial problems solved: 484
+R[4]+S[3], central order 0: unique seed (0, 1)
+R[4]+S[3], central order 2: unique seed (2, 1)
+R[4]+S[3], central order 4: unique seed (2, 1)
+R[4]+S[3], central order 6: unique seed (2, 1)
+R[4]+S[3], central order 8: unique seed (2, 1)

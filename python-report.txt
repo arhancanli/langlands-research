@@ -41,6 +41,15 @@ all six tame unit characters, 294 terms per sum, exact equality
 all 36 depth-one unit characters, 2058 terms per sum, exact ratio zeta_7^(j^-1)
 all 2058 norm expansions checked by determinants
 coprime input pairs 5161 valuation candidates 7573570 matching degree/depth endpoints 43738
+## check_chambers.py
+Distinct-label configurations: 2103, cuspidal truncations: 7273
+Direct chamber and exact homogeneous ideal comparisons: 3420
+Distinct polynomial problems solved: 484
+R[4]+S[3], central order 0: unique seed (0, 1)
+R[4]+S[3], central order 2: unique seed (2, 1)
+R[4]+S[3], central order 4: unique seed (2, 1)
+R[4]+S[3], central order 6: unique seed (2, 1)
+R[4]+S[3], central order 8: unique seed (2, 1)
 ## check_cubic.py
 exact local p=5, r=2, f=1, |R|=25, sign=+1, z=20, pairs=8000
 exact local p=7, r=2, f=1, |R|=49, sign=+1, z=42, pairs=74088
