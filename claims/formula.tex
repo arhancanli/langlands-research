@@ -1,0 +1,552 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=29mm,top=27mm,bottom=27mm,headheight=14pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs,xcolor,fancyhdr,microtype,enumitem}
+\definecolor{ink}{HTML}{172940}
+\definecolor{teal}{HTML}{086A68}
+\usepackage[colorlinks=true,linkcolor=teal,urlcolor=teal,citecolor=teal,pdftitle={A local formula for spherical cusp multiplicity},pdfauthor={Research draft}]{hyperref}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\footnotesize\color{teal}\textsc{Langlands research}\enspace / \enspace Global function fields}
+\fancyhead[R]{\footnotesize\color{ink}Review draft \enspace 21 December 2026}
+\fancyfoot[L]{\footnotesize\color{ink}A local formula for spherical cusp multiplicity}
+\fancyfoot[R]{\footnotesize\color{ink}\thepage}
+\renewcommand{\headrulewidth}{0.35pt}
+\setlength{\parskip}{3pt}
+\setlength{\parindent}{1em}
+\setlist{itemsep=3pt,topsep=4pt,leftmargin=1.6em}
+\setlength{\emergencystretch}{1.8em}
+\allowdisplaybreaks[2]
+\newtheorem{thm}{Theorem}
+\newtheorem{lem}[thm]{Lemma}
+\newtheorem{cor}[thm]{Corollary}
+\newtheorem{prop}[thm]{Proposition}
+\newcommand{\A}{\mathbb A}
+\newcommand{\C}{\mathbb C}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\OO}{\mathcal O}
+\newcommand{\GL}{\mathrm{GL}}
+\newcommand{\authnote}[1]{{\small\noindent\color{teal}#1\par}}
+\newcommand{\F}{\mathbb F}
+\newcommand{\SL}{\mathrm{SL}}
+
+\newcommand{\Gm}{\mathbb G_m}
+\newcommand{\Lie}{\operatorname{Lie}}
+\newcommand{\Ad}{\operatorname{Ad}}
+\newcommand{\Sp}{\mathrm{Sp}}
+\newcommand{\SO}{\mathrm{SO}}
+\newcommand{\Sym}{\operatorname{Sym}}
+\newcommand{\Hom}{\operatorname{Hom}}
+\newcommand{\Spec}{\operatorname{Spec}}
+\newcommand{\Exc}{\operatorname{Exc}}
+\newcommand{\bo}{\boxtimes}
+\newcommand{\ls}{\mathcal X}
+\newcommand{\ft}{\mathcal F}
+\newcommand{\WT}{C_{\mathrm W}}
+\newcommand{\barx}{X_{\overline{\F}_q}}
+\newcommand{\mm}{\mathfrak m}
+\newcommand{\lieL}{\mathfrak l}
+\newcommand{\LieN}{\mathfrak n}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\jt}{\mathfrak j}
+\newcommand{\dd}{\mathrm d}
+\newcommand{\DD}{\mathcal D}
+\newcommand{\supp}{\mathsf S}
+\newcommand{\ord}{\operatorname{ord}}
+\newcommand{\uni}{\mathcal N}
+\newcommand{\im}{\operatorname{im}}
+\newcommand{\LieM}{\mathfrak m_L}
+\newcommand{\Ann}{\operatorname{Ann}}
+\newcommand{\coker}{\operatorname{coker}}
+\newcommand{\suppdim}{m_{\rm sp}}
+\newcommand{\mult}{m_{\rm cusp}}
+\begin{document}
+\begin{center}
+{\Large\bfseries\color{ink}A local formula for spherical cusp multiplicity\par}
+\medskip
+{\small\color{teal}Arithmetic parameters for split semisimple groups over global function fields}
+\end{center}
+\authnote{Research draft, 21 December 2026. Proposed proof for independent review. Section~\ref{sec:input} specifies the passage from the spectral assertion to the automorphic statement.}
+
+\begin{abstract}
+Which semisimple parameters over a projective curve occur on the everywhere unramified cusp space? We propose a proof that the only candidates are elliptic Arthur specializations, and a test for occurrence by polynomial divisibility. It compares a character from actual Frobenius fixed vectors with a determinant from the nilpotent orbit. The spectral calculation concerns degree-zero sections of the dualizing complex supported over a semisimple arithmetic parameter. It allows extensions in the arithmetic fiber, nonsemisimple Frobenius on cohomology and arbitrary reductive centralizer. We reduce the calculation to the fixed-point scheme for a graded Lie algebra representation, compute the ideal supported at the identity by two Koszul resolutions, and solve the remaining exterior algebra equations. Under the unramified comparison the resulting generalized excursion multiplicity is zero or one.
+\end{abstract}
+
+\section{The question and the proposed answer}
+Let $X/\F_q$ be a smooth projective geometrically connected curve, and $L$ a connected semisimple group over $k=\overline{\Q}_\ell$, $\ell\nmid q$. Use an identification $k\simeq\C$, the positive square root and $\nu(\operatorname{Frob}_x)=q^{\deg x}$ for geometric Frobenius. We use Weil local systems with no ramification.
+
+Fix an elliptic Arthur parameter $(\tau,\phi)$, with $\tau$ a pure weight-zero semisimple Weil $L$-system and $\phi:\SL_2\to L$ an algebraic homomorphism commuting with it. Elliptic means that $D=Z_L(\tau,\phi)$ is finite. Put
+\[
+ \lambda(z)=\phi(\diag(z,z^{-1})),\quad
+ y=\tau\lambda(\nu^{1/2}),\quad J=Z_L(y),\quad
+ \jt=\Lie J,\quad d=\dim J.
+\]
+Write $\Lie L=\bigoplus_j\lieL_j$ for the $\lambda$-grading. Define
+\begin{align}
+ V&=(\lieL_2)^\tau,\qquad E=(\lieL_{-2})^\tau=V^\vee,\label{eq:V}\\
+ B&=H^1(\barx,(\lieL_{-1})_y)^{F=1},\qquad
+ \delta=\det(B^\vee):J\to\Gm.\label{eq:B}
+\end{align}
+Use the Killing form for the first duality. Superscript $\tau$ means invariants of the full Weil system. The group $J$ preserves these data, and $\delta$ uses the actual kernel of $F-1$.
+
+Let $e\in V$ be the raising element of $\phi$. The orbit $J^\circ e$ is open in $V$ and $\dim V=d$. Use two functions on that orbit, with $h\in J$,
+\begin{equation}\label{eq:two}
+ \Delta(\eta)=\det\big(\jt\longrightarrow V,\ a\longmapsto[a,\eta]\big),
+ \qquad P_\delta(h e)=\delta(h).
+\end{equation}
+Choose volume elements so $\Delta(e)=1$. In Section~\ref{sec:dets} we show well-definedness. In particular $P_\delta$ is a rational function on $V$, regular and invertible on the open orbit. Our test is
+\begin{equation}\label{eq:test}
+ \boxed{\quad P_\delta/\Delta\in k[V].\quad}
+\end{equation}
+Equivalently, along each irreducible factor of $\Delta$, the order of $P_\delta$ must be at least the multiplicity of that factor. Replacing $\Delta$ by its square-free part is not part of the test.
+
+Write $\ls_L$ for the derived arithmetic stack, $\ft_{L,y}$ for the reduced fiber over $y$ of its invariant quotient, and $\DD$ for the underlying quasi-coherent complex of its ind-coherent dualizing object. Define
+\[
+ \suppdim(y)=\dim H^0 R\Gamma_{\ft_{L,y}}(\ls_L,\DD).
+\]
+\begin{thm}[Spectral formula]\label{thm:criterion}
+For any semisimple Weil $L$-system $y$, $\suppdim(y)=0$ unless $y$ is the specialization of an elliptic Arthur parameter. For such a specialization, $\suppdim(y)$ is one if \eqref{eq:test} holds and zero otherwise.
+\end{thm}
+This assertion about arithmetic local systems does not require an automorphic comparison. For the automorphic application take $G$ split connected semisimple with dual $L$ and let $\mult(y)$ denote the dimension of the generalized excursion eigenspace on the everywhere hyperspecial cusp space of $G$.
+
+\begin{cor}[Automorphic application]\label{cor:global}
+Under the comparison and characteristic assumptions of Section~\ref{sec:input}, the parameters on this cusp space are precisely the specializations of elliptic Arthur parameters satisfying \eqref{eq:test}. Each has generalized excursion multiplicity one. In particular the excursion action on this space is semisimple.
+\end{cor}
+This counts by global excursion parameter. For a prescribed collection of spherical eigenvalues the multiplicity is the number of distinct passing excursion parameters with that collection, by the compatible spherical action. We use the action of functions in the comparison, without assuming an independent identification of different constructions of excursion operators. The result is restricted to everywhere unramified forms over function fields. We make no claim here of a ramified correspondence, a formula for the full discrete spectrum or a number-field comparison.
+
+\begin{cor}\label{cor:rank}
+Occurrence requires $\dim B\ge 2\dim J$. In particular no nontrivial even Arthur orbit occurs. If $\dim J=1$, the test is exactly
+\[
+ L(X,(\lieL_{-1})_\tau,1/2)=0 .
+\]
+\end{cor}
+\begin{proof}
+On $V$, $\lambda(z)$ acts by $z^2$. Thus $P_\delta$ is homogeneous of degree $\dim B/2$, while $\Delta$ has degree $d$. If $\phi$ is nontrivial then $\lambda$ gives a positive-dimensional torus in $J$. An even orbit has $\lieL_{-1}=0$. In dimension one $P_\delta$ is a monomial up to a scalar, so the test just asks for positive degree. This is equivalent to the central zero by purity and the cohomological formula for $L$, with inverse local determinant factors.
+\end{proof}
+
+\subsection*{Relation to the unramified Arthur theorem}
+Gaitsgory, Lafforgue and Raskin establish the Arthur containment using a filtration by nilpotent orbits \cite[Sections 1--2]{GLR}. Their Corollary 2.5.5(b) concerns the point contribution to a graded object. A graded line can fail to lift to a locally finite vector in the original module. The question addressed here is exactly which lines lift. We obtain containment again in the calculation below, using the arithmetic stack instead of the nilpotent-orbit filtration. The input on the automorphic side remains the trace comparison used in that work.
+
+\subsection*{Outline}
+The fiber consists of systems with an intrinsic weight filtration. We use the entire unipotent cone of $J$ to describe the graded systems, and positive weights to control all the extensions. Duality then gives a complex with an extra variable $\eta\in V$. Its first differential imposes $g\eta=\eta$ for $g\in J^\circ$. A crucial point is that sections of this incidence scheme supported on unipotent $g$ restrict at $g=1$ to exactly $\Delta k[V]$. The next differential accounts for Frobenius Jordan blocks. Its solutions are determined by a single exterior coefficient, and impose no extra denominators.
+
+\section{Two determinants}\label{sec:dets}
+
+Set $M=Z_L(\lambda)$. Then $J=Z_M(\tau)$. Indeed automorphisms of the semisimple system preserve the weight spaces in a faithful representation, hence commute with $\lambda$. In particular $\lambda$ lies in $J^\circ$ and commutes with the whole group $J$. Let $e,f$ be the images of the usual raising and lowering operators, respectively.
+
+\begin{lem}\label{lem:orbit}
+The map $a\mapsto[a,e]$ is an isomorphism $\jt\to V$. The group $J$ is reductive, $J^\circ e$ is open with complement $V(\Delta)$, the stabilizer in $J$ is $D$, and $J=J^\circ D$.
+\end{lem}
+\begin{proof}
+The algebraic monodromy of $y$ is reductive, so its centralizer is reductive. On $(\Lie L)^\tau$ there are no trivial $\SL_2$ summands by ellipticity. Raising takes weight zero isomorphically to weight two in each nontrivial irreducible, allowing both to be absent. This gives the displayed isomorphism since the degree-zero invariants are $\jt$. An orbit is open exactly when its differential is onto, and two open orbits cannot be disjoint in the irreducible vector space. Hence $Je=J^\circ e$. An element of $J$ fixing $e$ also fixes $f$, since $[e,f]$ is prescribed by $\lambda$ and raising is injective from weight $-2$ to zero. This proves the assertion.
+\end{proof}
+
+In particular
+\begin{equation}\label{eq:deltaweight}
+ \Delta(h\eta)=\det(h|_V)\det(\Ad(h)|_\jt)^{-1}\Delta(\eta).
+\end{equation}
+This formula applies also to disconnected $J$. When $\phi$ is trivial the determinant of a zero-dimensional map is one.
+
+\begin{lem}\label{lem:sign}
+The determinant of $B$ is trivial on $D$. Thus $P_\delta$ of \eqref{eq:two} is well defined and $\delta$-equivariant.
+\end{lem}
+\begin{proof}
+The system $U=(\lieL_{-1})_\tau$ has a nondegenerate alternating pairing
+\[
+ (u,v)\longmapsto \langle e,[u,v]\rangle ,
+\]
+preserved by $D$. Indeed $[e,\cdot]$ is an isomorphism from degree $-1$ to degree $1$ by $\SL_2$ theory. Thus $H^1(\barx,U)\nu^{-1/2}$ has an invariant nondegenerate symmetric pairing by Poincaré duality. For $d\in D$, the eigenspaces of $d$ on this cohomology with eigenvalues $\xi,\xi^{-1}$ are in perfect duality respecting $F$. The dimensions of their $F$-fixed spaces agree, by equality of the nullities of an operator minus identity and its inverse transpose minus identity. It remains to show even dimension on the $-1$ eigenspace.
+
+The $-1$ eigensystem $U'$ of $d$ is symplectic. Its central order is even. Here is the sign input. A semisimple symplectic system decomposes into dual pairs, even multiplicities of orthogonal irreducibles, and symplectic irreducibles. Dual pairs have equal central orders by duality. An irreducible symplectic constituent has trivial determinant and is étale by finite determinant. For this constituent the global functional equation has sign $+1$ by the product formula for epsilon factors \cite[Theorem 3.2.1.1]{Laumon}. In fact every local representation is unramified. With conductor-zero additive character its normalized local epsilon factor is one, and changing the additive character at the center contributes only a determinant value, here one. Equivalently in the unnormalized formula the positive powers of $q$ cancel upon unitary normalization, and the even rank removes the constant sign. Thus every contribution to the order is even. No pole at the center occurs.
+
+The algebraic multiplicity of $1$ on the normalized cohomology therefore is even. Its generalized $1$-space is nondegenerate for the symmetric pairing. The logarithm of $F$ on this space is skew-adjoint and has the same kernel as $F-1$. Its rank is even since the corresponding form is alternating. Thus the dimension of the kernel is even as well. This proves the determinant assertion.
+
+The character therefore descends to an invertible regular function on $J/D=J^\circ e$.
+\end{proof}
+
+The test also has a version independent of the sign calculation. Ask whether there is a nonzero polynomial $P$ with $P(h\eta)=\delta(h)P(\eta)$ divisible by $\Delta$. If so, its value at $e$ is nonzero by density, and normalization there gives $P_\delta$.
+
+
+\subsection{Arbitrary semisimple parameters}
+We now allow $y$ to be \emph{any} semisimple Weil $L$-system. In particular, the rest of the calculation will not need a prior assertion that the cuspidal support consists of Arthur specializations.
+
+Fix the absolute value specified at the start. Every irreducible Weil system is pure of some real weight by Laurent Lafforgue's theorem after constant twist \cite{LL}. Use the real weight filtration of \cite[Section 25.3.1]{AGK}. For a semisimple system this gives a canonical grading, functorial and compatible with tensor products. Applied to all representations of the algebraic monodromy group $K$ of $y$, it is given by a central grading torus $S\subset K^\circ$. Indeed the weights generate a finitely generated subgroup of $\R$ by taking any faithful representation and its dual. The resulting tensor grading on the fiber functor gives a map from the diagonalizable group with that character lattice to $K$. Its image is central by invariance of all the graded pieces under $K$. Take $S$ to be that image. When the grading is trivial put $S=1$.
+
+Write $s\in S$ for the element acting by $q^{a/2}$ in weight $a$ with our fixed identification. Its powers are Zariski dense in $S$ since evaluation on $s$ detects every nonzero character. Thus
+\[
+ y(w)=\tau(w)s^{\deg w},\quad
+ M=Z_L(S),\quad J=Z_L(y)=Z_M(\tau),\quad
+ H=Z_L(\tau)^\circ .
+\]
+Here $\tau$ is semisimple pure of weight zero, by the central untwist. To see reductivity directly, the algebraic monodromy of $\tau$ is normal in $K$ since $K$ is generated densely by $y$ and the untwist is central. It has trivial unipotent radical. We have $S\subset H$, $J^\circ=Z_H(S)^\circ$, and $S$ is central in $J$. The spaces $\lieL_j$ now mean real weight spaces. Continue to use $V,E,B$ from \eqref{eq:V}--\eqref{eq:B}, and put $d_2=\dim V$. When $y$ has an elliptic Arthur presentation, these data agree with the original ones, since the weight of the $\phi$-diagonal is intrinsic.
+
+Choose a cocharacter $\lambda_0$ of $S$ inducing the given ordering on weights of a faithful representation, and preserving the ordering of the weights of $\Lie L$ relative to one another and to $0,\pm1,\pm2$ after the common scaling below. On weights $1$ and $2$ that occur, it can be taken to act with exponents $N_0$ and $2N_0$ respectively, for some positive integer $N_0$, and likewise for their negatives. Indeed before clearing denominators these are rational linear equalities together with finitely many strict inequalities having a real solution. In the case $S=1$ use the trivial cocharacter with $N_0=1$. In the geometric arguments below we use $\lambda_0$ for contraction and divide its exponents by $N_0$ when listing the weights of the algebra generators. In the Arthur case we may use $\lambda_0=\lambda$ and $N_0=1$.
+
+\begin{lem}\label{lem:finite}
+There are finitely many $J^\circ$-orbits on $V$. If some point $\eta\in V$ has stabilizer in $J^\circ$ containing no nontrivial torus, then $y$ is an elliptic Arthur specialization and $\eta$ lies in the open orbit. In particular, if $y$ has no such presentation then every orbit stabilizer contains a positive-dimensional torus.
+\end{lem}
+\begin{proof}
+The space $V$ is the weight-two piece of $\Lie H$. Every point of $V$ is nilpotent by contraction. There are finitely many nilpotent $H$-orbits, by the Dynkin--Kostant classification \cite{CM}. In each such orbit the intersection with $V$ is the fixed locus of $z^{-2N_0}\Ad(\lambda_0(z))$. Scalar multiples preserve a nilpotent orbit by Jacobson--Morozov. The tangent at $\eta$ to this intersection is the weight-two part of $[\Lie H,\eta]$, namely $[\jt,\eta]$. Thus the $J^\circ$-orbits are open in the intersection, since their dimensions equal the tangent dimensions and each orbit is smooth and locally closed. Quasi-compactness gives finiteness.
+
+Now assume the stabilizer has no nontrivial torus. Suppose first that $\eta\ne0$. In the stabilizer of the line $k\eta$ in $H$ take a maximal torus $T'$ containing $S$, which acts on the line by a single character. Since $T'\subset J^\circ$, the kernel of that character on $T'$ cannot contain a nontrivial torus. Thus $T'$ has dimension one. Choose a Jacobson--Morozov homomorphism $\phi:\SL_2\to H$ for $\eta$. Its diagonal cocharacter lies in the line stabilizer. Conjugate it into $T'$ by an element of the identity component of that stabilizer, and rescale the raising vector back to $\eta$ by a diagonal element of $\SL_2$. The new diagonal cocharacter $\lambda$ acts on $\eta$ with exponent two. Now $s$ and $\lambda(\sqrt q)$ in $T'$ have the same action on this line. Their ratio has finite order, and both take positive real values under every character of $T'$. Therefore $s=\lambda(\sqrt q)$. This proves the specialization identity. The centralizer of $(\tau,\phi)$ is reductive and contained in the stabilizer of $\eta$ in $J$, hence finite. Lemma~\ref{lem:orbit} gives openness. At $\eta=0$ the no-torus assumption forces $J$ finite and $S=1$, so one takes the trivial $\phi$.
+\end{proof}
+\section{Reducing to a whole fiber}\label{sec:input}
+
+We use the comparison for $G$ with the excursion action transported through that comparison in \cite[Section 1.1, Remark 1.1.2]{GLR}, using \cite{Gen,GR} and the full support theorem \cite[Theorem 1.4, regime A]{full}. Keep \cite[Section 0.1.9]{GR} and \cite[Hypotheses 1.1--1.2]{full}, including the conditions on the invariant form and its restrictions to Levi Lie centers, Chevalley restriction, semisimple Lie centralizers and parabolics for nilpotents over extensions. We take these external results as inputs. In a componentwise version one must also require that the parameter belong to the components in the comparison.
+
+Write $\ls_H$ for the derived arithmetic stack of $H$-local systems of \cite[Sections 24--25]{AGK}. For reductive $H$ it is a quotient of the derived affine framing chart $Y_H$ by $H$, almost of finite type. Its invariant quotient $\Spec\Exc(X,H)$ has points the semisimple systems, with reduced fibers denoted $\ft_{H,\sigma}$. See \cite[Sections 3.6--3.7]{Exc}. Write $\DD$ for the underlying quasi-coherent complex $\Psi\omega$ of the ind-coherent dualizing object. For the convention on underlying sections see \cite[Equation (2.4)]{Gen}. The comparison identifies
+\[
+ R\Gamma(\ls_L,\DD)\simeq C_c(\operatorname{Bun}_G(\F_q),k)
+\]
+in degree zero. The locally finite vectors for the ring of functions are the cusp space by \cite[Section 0.3.4]{GLR}. Thus
+\begin{equation}\label{eq:measure}
+ \mult(y)=\suppdim(y)=\dim H^0\supp(\ls_L,\ft_{L,y}),\qquad
+ \supp(\mathcal Y,Z)=R\Gamma_Z(\mathcal Y,\DD_{\mathcal Y}).
+\end{equation}
+Indeed support is computed by a finite Čech complex in generators of the maximal ideal. The equality of these dimensions proves Corollary~\ref{cor:global} once Theorem~\ref{thm:criterion} is known. From this point through its proof we work only with the arithmetic stack. No use is made of the automorphic comparison in the following steps.
+
+Let $P=MN$ be the parabolic for increasing weights, $\LieN=\bigoplus_{j<0}\lieL_j$. The map $\ls_P\to\ls_L$ is representable and proper by the closed condition of an invariant flag, including the Weil structure. The framed stack $Y_P$ is derived affine almost of finite type. For the geometric calculation use \cite[Propositions 2.2.2 and 3.3.8]{AGK}, valid for connected linear algebraic groups. The framed geometric map is a closed embedding. Adding the Frobenius isomorphism imposes also that its matrix in the chosen frame belong to $P$, a closed condition after a path identification of the framings. This gives the framed assertion by comparison with $Y_L$ as in \cite[Section 25.1.1]{AGK}.
+
+We recall the tangent convention. For a Weil system $A$ write
+\[
+ \WT(A)=\operatorname{Fib}(F-1:R\Gamma(\barx,A)\longrightarrow R\Gamma(\barx,A)).
+\]
+It has the functorial exact sequences
+\begin{equation}\label{eq:coinv}
+ 0\longrightarrow H^{j-1}(\barx,A)_F\longrightarrow H^j\WT(A)
+ \longrightarrow H^j(\barx,A)^F\longrightarrow0 .
+\end{equation}
+The tangent at $\rho$ for group $H$ is $\WT((\Lie H)_\rho)[1]$. This follows from \cite[Sections 2.2, 2.4 and 24.5.1]{AGK}, with the same formula in families over the dual numbers by the relative cotangent calculation there. For pure weight $a$ only geometric degree $-a$ can contribute by \cite{Deligne}. In particular the tangent complexes are perfect, since the almost perfect cotangent complexes have uniformly bounded Tor amplitude on geometric fibers. See also \cite[Section 3]{blocks} for these facts and the étale comparison for supported sections.
+
+
+Write $\uni\subset J^\circ$ for the reduced unipotent cone, and use $J$-conjugation on the base. Let $g$ vary in $J^\circ$ and define the family of $M$-systems
+\[
+ y_g(w)=g^{\deg w}y(w).
+\]
+Only the Frobenius is changed. A choice of framing gives this family also in $Y_M$.
+
+\begin{prop}\label{prop:reduce}
+Over a conjugation-invariant affine open $U\subset J^\circ$ containing $\uni$ put $\mathcal Y=U\times_{\ls_M}\ls_P$ with projection $\pi$ to $U$. Then
+\begin{equation}\label{eq:reduce}
+ \supp(\ls_L,\ft_{L,y})\simeq
+ \supp\big([\mathcal Y/J],[\pi^{-1}(\uni)/J]\big)
+\end{equation}
+where supports are taken with reduced structure.
+\end{prop}
+\begin{proof}
+Select the reduced part $S$ over $\ft_{M,y}$ in $\ls_P$. It is open and closed over $\ft_{L,y}$, since semisimplifying a parabolic system amounts to semisimplifying its Levi projection and $\Spec\Exc(X,M)\to\Spec\Exc(X,L)$ is finite. For the latter assertion use \cite[Theorem 4.4.2]{Exc} at one closed point and the finite map between Weyl quotients of the common torus.
+
+Every point with semisimplification $y$ has its canonical increasing weight filtration. Its graded $M$-system is $y_u$ with $u$ unipotent in $J$. We give details for real weights, extending the argument of \cite[Lemma 5]{fiber}. Reordering pure factors uses vanishing of extensions of lower weight quotients by higher weight systems, by \eqref{eq:coinv}. The resulting functorial filtration is compatible with tensors, giving the reduction to the weight parabolic as in \cite[Sections 25.4.7--25.4.8]{AGK}. The semisimplification in the Levi is semisimple also in $L$ and conjugate to $y$ by semisimplification in stages. A conjugacy to $y$ respects the grading on the semisimple objects since these gradings are intrinsic. Thus the Levi semisimplification is the specified $M$-class. The Levi system, untwisted by $w\mapsto s^{-\deg w}$, is pure of weight zero. Geometric semisimplicity \cite[Theorem 3.4.1]{Deligne} gives a reductive geometric monodromy group, normal in the Weil monodromy group. The unipotent radical of the latter injects into the commutative quotient by geometric monodromy, so is central. A Levi decomposition splits it off, and its parameter factors through degree. This gives exactly the displayed unipotent twist. The same argument works in $M$ itself, and two such twists are isomorphic precisely by conjugation in $J$, with stabilizers $Z_J(u)$. In particular the description does not presume semisimplicity of individual Frobenius matrices.
+
+The $P$-reduction with that Levi semisimplification is unique, since in a faithful representation the induced filtration has pure layers of the prescribed strictly increasing weights. Its flag stabilizer in $L$ is $P$ by the cocharacter limit criterion. The relative tangent at the split point for $\ls_P\to\ls_L$ is $\WT((\lieL/\Lie P)_y)$, zero by strictly positive weights. At all points of $S$ it is zero as well by filtering the Lie quotient or by contraction and specialization of $u$ to $1$. Thus the map is étale near $S$, and gives an isomorphism of reduced supports by uniqueness and existence.
+
+For the Levi consider $[U/J]\to\ls_M$. It is representable by the inclusion of stabilizers. At $1$ the target tangent has just
+\[
+ H^{-1}=\jt,\qquad H^0=H^0(\barx,(\Lie M)_y)_F=\jt .
+\]
+Indeed $(\Lie M)_y$ has weight zero and Frobenius acts semisimply on its geometric invariants, since these are a semisimple subrepresentation factoring through the cyclic quotient. The tangent of the conjugation quotient at $1$ maps isomorphically onto both groups. On $H^0$ this is the map from invariants to coinvariants since the family changes the Frobenius matrix by $g$. Thus the map is étale near $1$, and near the entire cone by conjugation invariance of the étale locus. Here each unipotent orbit has $1$ in its closure. On $[\uni/J]$ we obtain an isomorphism onto $\ft_{M,y}$ by the above description of points and isomorphisms.
+
+For precision this cone is open and closed in the reduced inverse image of the Levi support. In a faithful representation take a Weil element of degree one. The eigenvalues of $g$ for any point of this inverse image must be among the finitely many ratios of eigenvalues of the given Weil element. Indeed $g$ commutes with its matrix and the product has the same characteristic polynomial as before. Thus within that inverse image the condition that all eigenvalues of $g$ equal one is both open and closed.
+
+Apply \cite[Lemma 4]{blocks} to the first étale comparison and to the base change of the second one to $\ls_P$. To recall the reason, over the derived Koszul thickenings cut out by powers of generators of the relevant maximal ideal, the selected étale neighborhood becomes an isomorphism since it is so on reductions. Étale pullback of $\DD$ agrees with $\DD$. Passing to the stable dual Koszul complex gives \eqref{eq:reduce}. This argument uses the whole reduced support, not just the residual gerbe of its closed point.
+\end{proof}
+
+\section{An affine model over the unipotent cone}\label{sec:model}
+
+Write $R=k[U]$. During the proof we may shrink $U$ to invariant principal opens containing $\uni$. Indeed any invariant closed failure locus in $J^\circ$ missing $1$ misses all of $\uni$, and admits an invariant function vanishing on it and equal to one at $1$, by reductivity. Such a function is one on the whole cone. Excision leaves \eqref{eq:reduce} unchanged.
+\begin{lem}\label{lem:affine}
+The object $\mathcal Y$ is derived affine over such a neighborhood. Its algebra $A$ has a nonnegative integral weight grading for $\lambda_0$, with weight-zero algebra the base and augmentation the split section.
+\end{lem}
+\begin{proof}
+Use the framed family for $y_g$ and put $Y=U\times_{Y_M}Y_P$. This is derived affine, and $\mathcal Y=[Y/N]$ by allowing change of the radical part of the framing. The action of $\lambda_0^{-1}(t)$ contracts $N$ at $t=0$ and extends on $P$ as the Levi retraction. This is algebraic on systems and preserves the specified framing on the Levi, by applying the group homomorphisms in the family. It gives a multiplicative monoid action on $Y$ contracting it to its split section. In particular the functions have nonnegative weights for the usual action on functions by inverse translation, using $\lambda_0$ for the group action on points. The weight-zero subalgebra is the base, since evaluation at zero in the monoid gives the projection onto weight zero.
+
+We exhibit a slice to remove $N$. Identify $N$ with $\LieN$ by logarithm, with positive degrees $j$ under the contracting action on points. On the split section the orbit map from $N$ is injective on tangent spaces, since $H^0\WT((\LieN)_y)=0$. It follows that the classical functions on $Y$ restrict onto the coordinates of the orbit over the base after shrinking. Here are details. At $1$ surjectivity onto linear terms follows by the tangent injection, and we may take homogeneous lifts. After including the finite-dimensional $J$-spans of the lifts, surjectivity of linear terms in each degree persists on an invariant open. Over the affine base the resulting surjection onto linear coordinates admits lifts of the coordinate vectors. Lower degree products in a lift of degree $j$ involve only degrees less than $j$, so they can be subtracted by induction. Thus we have a map of classical schemes $b:Y_{\rm cl}\to\LieN$ restricting on the split orbit to $\log$. We may take it $J$-equivariant by reductivity, lifting the finite-dimensional module of coordinates along the equivariant restriction map. The lift to a derived map to this affine space exists equivariantly as well, by lifting the generating vector space to cocycles.
+
+Consider the map over $Y$
+\begin{equation}\label{eq:slice}
+ N\times Y\longrightarrow\LieN\times Y,\qquad (n,v)\longmapsto (b(nv),v).
+\end{equation}
+On classical truncations the coordinate of degree $j$ is
+\[
+ (\log n)_j+b(v)_j+\text{a polynomial involving only lower degrees}.
+\]
+This follows by homogeneity and restriction to the split orbit. Any coefficient of degree zero comes from the base, where the linear terms are already normalized. Solve in increasing degrees to invert \eqref{eq:slice}. It is a derived isomorphism too. Both sides are products over the identical derived base $Y$ with ordinary affine spaces, so their higher homotopy modules are pulled up from $Y$ and the map on them is obtained by extension along the classical coordinate map.
+
+Let $Z$ be the derived zero fiber of $b$. The inverse image of zero in the first coordinate of \eqref{eq:slice} identifies with $N\times Z$ by $(n,v)\mapsto (n,nv)$. Hence the action map $N\times Z\to Y$ is an isomorphism, using inversion in $N$ if necessary. Taking the quotient gives $\mathcal Y\simeq Z$ as a $J$-scheme. The section and contraction descend. This also verifies affineness without assuming that a free action of a unipotent group generally has affine quotient.
+\end{proof}
+
+\subsection{The four generator spaces}
+
+Write $W$ for the generalized $1$-eigenspace on $H^1(\barx,(\lieL_{-1})_y)$, $m=\dim W$, $F_0=F|_W$. Then
+\[
+ B=\ker(F_0-1),\qquad C=\coker(F_0-1)=H^1(\barx,(\lieL_{-1})_y)_F.
+\]
+We work with commutative differential graded algebras in characteristic zero, with differential of degree $+1$ and exterior powers on odd generators. To distinguish two copies of $W$ we use subscripts $0,1$.
+
+\begin{lem}\label{lem:gens}
+Over $R$ the algebra of $\mathcal Y$ has a homogeneous $J$-equivariant presentation up to quasi-isomorphism. As a graded algebra it is free over $R$ on the following generators, with the listed representations extended from $k$.
+\[
+\begin{array}{cccc}
+\toprule
+ \text{notation} & \text{space} & \text{degree} & \lambda_0\text{-weight}/N_0\\
+\midrule
+ x&W_0^\vee&0&1\\
+ v&W_1^\vee&-1&1\\
+ z&E^\vee&-1&2\\
+ w&E^\vee&-2&2\\
+\bottomrule
+\end{array}
+\]
+Writing generators in coordinates, the differential is
+\begin{equation}\label{eq:diff}
+ \dd x=0,\qquad\dd v=A_1(g)x,\qquad
+ \dd z=Q_g(x),\qquad\dd w=A_2(g)z+L_g(x,v).
+\end{equation}
+Here $Q_g$ is quadratic and $L_g$ bilinear, with coefficients in $R$. On vector coordinates
+\[
+ A_1(g)=g F_0-1: W_0\to W_1,\qquad A_2(g)=g-1:E\to E.
+\]
+\end{lem}
+
+\begin{proof}
+First compute the relative tangent pulled back along the split section. The family version of \cite[Proposition 2.2.2]{AGK} followed by the Weil fixed-point calculation gives
+\[
+ \operatorname{Fib}\big(gF-1:
+ R\otimes R\Gamma(\barx,(\LieN)_y)\longrightarrow
+ R\otimes R\Gamma(\barx,(\LieN)_y)\big)[1].
+\]
+Indeed the geometric system is constant over this base and the extra Weil isomorphism is modified by $g$. The formula is equivariant with the conjugation action on $U$. In the derived category of rational $J$-representations the geometric complex splits as its cohomology by reductivity, and $F$ corresponds to the cohomological operators. On every generalized eigenspace with eigenvalue other than $1$, $gF-1$ is invertible on $\uni$ since $g$ is unipotent and commutes with $F$. We invert the finitely many corresponding invariant determinants on $U$.
+
+By weights, the remaining geometric cohomology comes from degree one of $\lieL_{-1}$ and degree two of $\lieL_{-2}$. The former gives $W$. The latter gives $E$, with $F$ acting trivially. In detail, geometric degree two uses the geometric coinvariants of the untwisted semisimple system, with its trace twist canceling $\nu^{-1}$. Geometric coinvariants identify with invariants, by reductivity of geometric monodromy, and the remaining cyclic quotient acts semisimply on them. Its $1$-space is exactly $E$. Thus we have two relative tangent complexes $W_0\to W_1$ in degrees $0,1$ and $E\to E$ in degrees $1,2$ with the displayed arrows. This gives the linear differential on the cotangent generators, absorbing differential signs in the choices of bases.
+
+Here is why this yields a model on the entire affine. Write $\mathcal A$ for its algebra, with $\mathcal A_j$ its $\lambda_0$-weight $j$ piece. Resolve in increasing positive weights. At weight $j$ let $\mathcal P$ be the free differential graded algebra already constructed on lower weights with a map to $\mathcal A$. The next generator complex is a projective replacement of
+\begin{equation}\label{eq:cone}
+ \operatorname{Cone}(\mathcal P_j\to\mathcal A_j).
+\end{equation}
+Indeed a map from a projective complex to this cone specifies both the images of the generators in $\mathcal A_j$ and their differential into $\mathcal P_j$, with the sign convention for attaching a cone. On adjoining them freely the weight $j$ map becomes a quasi-isomorphism. Start in weight zero with $R$, using the augmentation and grading of Lemma~\ref{lem:affine}.
+
+For precision, the complex \eqref{eq:cone} is the weight $j$ part of the relative cotangent complex of $\mathcal A$ pulled to the section. To see this first continue the construction in all weights using arbitrary bounded above resolutions by sums of $R\otimes_k U'$ for rational $J$-modules $U'$. These are projective for equivariant lifting since $J$ is linearly reductive. With differentials into already attached generators, resolving from the top degree down within each weight, this gives a free resolution of the algebra. In its linearization at the section all attaching terms into lower weights disappear since they are decomposable. Thus the weight $j$ part of the cotangent complex is exactly the corresponding generator complex. This argument applies whatever choices were already made in lower weights.
+
+It follows that we can use the explicit free complexes above for weights $N_0$ and $2N_0$, lifting the derived identifications with \eqref{eq:cone} to chain maps by projectivity. Higher weights require no new generators. Homogeneity and the cohomological degrees leave exactly the nonlinear terms in \eqref{eq:diff}.
+\end{proof}
+
+\begin{lem}\label{lem:cup}
+For the next lemma assume $y$ is an elliptic Arthur specialization. At $g=1$ the bilinear map $L_1:W_0\otimes W_1\to E$ induces on $B\otimes C$ cup product followed by the Lie bracket and trace, up to sign. In particular the induced map composed with $e\in V$ is a perfect pairing.
+\end{lem}
+\begin{proof}
+First, $\dd^2 w=0$ gives
+\begin{equation}\label{eq:syzygy}
+ A_2(g)Q_g(x)+L_g(x,A_1(g)x)=0.
+\end{equation}
+At $g=1$ polarization shows that $L_1(b,A_1(1)x)=0$ for $b\in B$, so the indicated map is well defined.
+We only need a first variation of the tangent complex. Fix $b\in B$ and use the corresponding deformation over $k[\epsilon]/(\epsilon^2)$ with the Levi identification held fixed. In \eqref{eq:diff} this sends $x$ to $\epsilon b$ in evaluation notation. Linearize the relative differential there. The connecting homomorphism from the $C$ part of tangent degree one to the $E$ part of tangent degree two is evaluation of $L_1$ at $b$ modulo the maximal ideal, up to sign. For example the contribution is read off by differentiating $\dd w$ in the $v$ direction, and $\dd z$ gives no term in this component.
+
+Geometrically the relative tangent for this deformation is $\WT((\LieN)_{\rho_\epsilon})[1]$ by the family calculation used above. Its connecting map is the one for the extension of the radical system by itself, obtained by the change in its adjoint action. On the two consecutive graded pieces the extension class is $\operatorname{ad}(b)$. Indeed changing a transition by $1+\epsilon b_{ij}$ changes the adjoint transition by $1+\epsilon\operatorname{ad}(b_{ij})$, and this description also respects the Weil isomorphism. The geometric first cohomology class of the deformation is precisely $b$ by \eqref{eq:coinv}. The extension boundary on geometric cohomology is Yoneda product with this class. Via the coinvariant maps in \eqref{eq:coinv}, the part in question is therefore induced by
+\[
+ H^1(\barx,(\lieL_{-1})_y)
+ \xrightarrow{[b\smile\,\cdot\,]}
+ H^2(\barx,(\lieL_{-2})_y).
+\]
+For clarity, the inclusion of geometric coinvariants into Weil cohomology is induced by the shifted target in the fiber triangle for $F-1$. It commutes with extension boundaries up to sign. This calculation uses both the invariant class of the deformation and the coinvariant class of the tangent direction.
+
+Pairing with $e$ reduces the displayed calculation to Poincaré duality for the nondegenerate alternating form of Lemma~\ref{lem:sign}, with the indicated Tate twist. For a perfect $F$-invariant pairing the annihilator of invariants on the other side is exactly the image of $F-1$, by rank-nullity. Hence the induced pairing between $B$ and $C$ is perfect, without any semisimplicity assertion about $F$ on first cohomology.
+\end{proof}
+
+\section{A determinant on the incidence scheme}\label{sec:incidence}
+
+Consider the closed subscheme
+\[
+ Z=\{(g,\eta)\in U\times V:\ g\eta=\eta\},\qquad
+ Z_1=\{1\}\times V.
+\]
+Let $\mathcal I$ be the ideal of $Z_1$ in $Z$. The next calculation is the reason to keep track of scheme structure even though the choice of support is set-theoretic.
+
+\begin{prop}\label{prop:link}
+With $\Delta=0$ by convention if $y$ is not an elliptic Arthur specialization, the $d_2$ equations $(g^{-1}-1)\eta=0$ are a regular sequence on their zero locus. Restriction to $Z_1$ is injective on sections of $\OO_Z$ supported where $g$ is unipotent, and identifies this module with the principal ideal
+\begin{equation}\label{eq:link}
+ \Gamma_{\uni\times V}(Z,\OO_Z)=\Ann_{k[Z]}(\mathcal I)
+ \ \xrightarrow{\ \sim\ }\ \Delta\, k[V]\subset k[V].
+\end{equation}
+Here $\Gamma$ with support denotes ordinary sections. The isomorphism is equivariant for conjugation on $U$ and the given action on $V$.
+\end{prop}
+
+\begin{proof}
+Over any orbit in $V$ the fibers of $Z\to V$ are open subsets of the stabilizers in $J^\circ$, containing $1$. By Lemma~\ref{lem:finite} there are finitely many orbits. The dimension of each such part of $Z$ is the orbit dimension plus the stabilizer dimension, namely $d$. Thus $Z$ is a complete intersection in the smooth $(d+d_2)$-dimensional ambient scheme, cut out by the $d_2$ components of the displayed vector. In particular all its associated primes are minimal, of dimension $d$. These statements are local along $Z$ and do not require the other components to be reduced.
+
+If $y$ has no elliptic Arthur presentation, every stabilizer contains a positive-dimensional torus by Lemma~\ref{lem:finite}. In each stabilizer the unipotent locus then has strictly smaller dimension, since it lies in the identity component and misses the nonidentity points of that torus. Thus the supported locus has dimension less than $d$. It contains no associated point, so the supported module is zero. Its submodule annihilated by $\mathcal I$ also vanishes.
+
+Assume henceforth in the proof of the proposition that $y$ is an elliptic Arthur specialization, so $d_2=d$. Over an orbit other than the open one, the unipotent elements in the stabilizer have strictly smaller dimension than the stabilizer itself. They lie in the identity component in characteristic zero, and the identity component contains a nontrivial torus by Lemma~\ref{lem:finite}. Over the open orbit the stabilizer is finite, so its only unipotent element is $1$. Consequently $Z_1$ is the only irreducible component supported where $g$ is unipotent. It is generically reduced in $Z$ since the derivative in the $g$ variables at $(1,e)$ is invertible.
+
+A section supported on unipotent elements vanishes at all other generic points. Multiplication by any element of $\mathcal I$ kills it also at the generic point of $Z_1$, hence everywhere since there are no embedded associated primes. Conversely any section annihilated by $\mathcal I$ has the required support. The same generic-point argument proves injectivity of restriction to $Z_1$ on these sections.
+
+For the image we give the local algebra. Write $S'$ for the smooth ambient ring locally at a point of $Z_1$. Take regular parameters $u_1,\ldots,u_d$ from the group at $1$, cutting out $Z_1$. Write $f_i$ for the components of $(g^{-1}-1)\eta$, so $f=Hu$ for a matrix $H$. For $A'=S'/(f)$ and $B'=S'/(u)$ we have
+\[
+ \Hom_{A'}(B',A')\ \simeq\ \operatorname{Ext}^{d}_{S'}(B',S')
+\]
+after orienting the Koszul resolution of $A'$. Indeed the derived Hom from $A'$ to $S'$ is $A'$ in degree $d$ by regularity, and one applies change of rings. Under this isomorphism the inclusion of the annihilator into $A'$ is the pullback on $\operatorname{Ext}^{d}$ induced by $A'\to B'$. The comparison of Koszul complexes on $f$ and $u$ given in degree one by $H$ acts in top degree by $\det H$. Thus the restriction of the annihilator to $B'$ is precisely the ideal generated by $\det H\bmod(u)$. The matrix modulo $(u)$ is the derivative in the group variables at $1$, so this ideal is $(\Delta)$, including multiplicities. This gives the equality of ideal sheaves on $Z_1$. Since the schemes are affine it proves \eqref{eq:link}. Equivariance follows from using the restriction map itself.
+\end{proof}
+
+An example of the need for the last step is the single equation $u x^a=0$. Sections supported at $u=0$ restrict to $(x^a)$ there. The reduced intersection alone would only record $x=0$.
+
+
+\subsection*{An elementary verification of the determinant ideal}
+Here is an independent proof of the local ideal calculation, also used for the formal check. In the regular local ambient ring write $f=Hu$ with the two lists of length $d$ as in the proof. Put $I=(f)$ and $K=(u)$. We claim
+\begin{equation}\label{eq:colon}
+ I:K=I+(\det H).
+\end{equation}
+The inclusion from right to left follows from the adjugate identity. To prove the reverse, choose constant invertible linear combinations of the $u_i$ so that both $f_i$ and $u_i$ are nonzero divisors modulo
+\[
+ (u_1,\ldots,u_{i-1},f_{i+1},\ldots,f_d)
+\quad(1\le i\le d).
+\]
+This modifies $\det H$ only by a unit. Here is justification of the choice. Starting with regular $f$, inductively assume $u_1,\ldots,u_{i-1},f_i,\ldots,f_d$ is regular. These are elements in the maximal ideal of a regular local ring, so any permutation is regular. The ideal omitting $f_i$ has associated primes of height $d-1$ by the complete intersection property. None contains $K$, of height $d$. A constant linear combination of the original $u$ avoiding all those primes exists over the infinite coefficient field. It is independent of the preceding choices and continues the induction.
+
+Now induct on the length, working also modulo the already chosen coordinates. For length zero the determinant is one. At the first step put $p=f_1$, $t=u_1$, $I'=(f_2,\ldots,f_d)$ and let $D'$ be the complementary minor of $H$ at $(1,1)$. Work modulo $I'$ in the next identities. If $aK\subset I$, write $at=bp$. For $x=u_i$ with $i>1$ write $ax=cp$. Then $p(bx-ct)=0$, so $bx=ct$. Modulo $t$ the element $b$ therefore satisfies the shorter colon condition for the remaining list. The shorter matrix is obtained by deleting the first row and column. By induction
+\[
+ b=vD'+wt\pmod{I'} .
+\]
+Cramer's identity gives $D'p=(\det H)t$ modulo $I'$. Consequently $at=(v\det H+wp)t$ there. Cancel $t$ and restore $I'$ to obtain $a\in I+(\det H)$. This proves \eqref{eq:colon}. Restricting modulo $K$ recovers the ideal in \eqref{eq:link}.
+
+\section{Filtering the supported dual}\label{sec:complex}
+
+Use $S=R\otimes\Sym(W_0^\vee)$, of dimension $d+m$. Write $\xi,\zeta,\eta$ for variables in the graded dual to $v,z,w$ respectively. Thus the $\eta$ variables are linear functions on $V$.
+
+\begin{lem}\label{lem:dual}
+Up to taking sections supported on $\uni\subset U$ and $J$-invariants, a complex for \eqref{eq:reduce} is
+\begin{equation}\label{eq:terms}
+ R\otimes\det(W_0^\vee)\otimes\Sym(W_0^\vee)
+  \otimes\bigwedge W_1\otimes\bigwedge E\otimes\Sym E
+\end{equation}
+with the transposed differential of \eqref{eq:diff}. For respective polynomial and exterior degrees $a,b,c,l$ in $x,\xi,\zeta,\eta$, its cohomological degree and $\lambda_0$-weight divided by $N_0$ are
+\begin{equation}\label{eq:degree}
+ b+c+2l-m,\qquad m+a-b-2c-2l .
+\end{equation}
+Thus the $\lambda_0$-invariant part has degree $a-c$ before taking support.
+\end{lem}
+
+\begin{proof}
+The underlying affine dualizing complex pushed to $\Spec S$ is
+\[
+ \operatorname{RHom}_S(A,S)\otimes\det(W_0^\vee)\otimes
+              \det(\jt^\vee)[d+m]
+\]
+where $A$ is the algebra of Lemma~\ref{lem:gens}. The map $S\to A$ surjects on $H^0$. This formula follows by finite-map duality on bounded truncations and the colimit presentation of ind-coherent sheaves in \cite[Proposition 4.3.4]{Ind}, as detailed in \cite[Lemma 3]{fiber}. The omitted tails of the duals start in arbitrarily high degrees. The $J$-equivariant trivialization of the top differential line of $U$ uses left translations and the coadjoint determinant, since the group action here is conjugation. On passing to the quotient, smooth pullback to the atlas contributes the inverse relative canonical line with shift $[-d]$, by \cite[Sections 7 and 11]{Ind}. This cancels $\det(\jt^\vee)[d]$, including its component character.
+
+As an $S$-complex $A$ is bounded above and finite free in each degree. Thus its ordinary graded dual computes the displayed derived Hom. Use the determinant pairing on exterior powers, and pair even monomials with the same multi-index by the product of factorials. This makes transposed differentiation multiplication. We use the ordinary transpose of the differential, absorbing the Hom differential signs by degreewise scalar signs. This proves \eqref{eq:terms} and \eqref{eq:degree}. For support take a finite Čech complex in invariant functions cutting out the unipotent cone, for instance the coefficients of the characteristic polynomial in a faithful representation minus their values at $1$. Finally take exact $J$-invariants. The order of these last operations can be interchanged.
+\end{proof}
+
+We filter by requiring polynomial degree at least $a$ in $x$. Use $\lambda_0$-invariants first. The only differential preserving $x$ degree besides the support complex is the transpose of the linear term of $\dd w$. It contracts the $\zeta$ exterior variables with
+\[
+ A_2(g)^{\mathsf t}\eta=(g^{-1}-1)\eta.
+\]
+Thus at fixed $x$ degree it is precisely the Koszul differential of Proposition~\ref{prop:link}, with the remaining factors as coefficients. The terms of degrees one and two in $x$ come from $A_1,L_g$ and from $Q_g$ respectively. All terms preserve total $\lambda_0$-weight.
+
+\begin{prop}\label{prop:first}
+The degree-zero cohomology on the right of \eqref{eq:reduce} is the $J$-invariant part of the kernel on
+\begin{equation}\label{eq:theta}
+ \det(W_0^\vee)\otimes\Delta k[V]\otimes\bigwedge W_1
+\end{equation}
+of the following equations, written for $s=s(\eta)$ and all $x\in W_0$:
+\begin{equation}\label{eq:cliff}
+  (A_1(1)x)\wedge s(\eta)+
+    \iota_{\langle\eta,L_1(x,\cdot)\rangle}s(\eta)=0 .
+\end{equation}
+Here $\iota$ is exterior contraction. In particular these equations are evaluated at $g=1$ only after calculating the scheme-theoretic supported ideal.
+\end{prop}
+
+\begin{proof}
+In filtration degree $a$ the Koszul calculation gives $\OO_Z$ in cohomological degree $a$, before taking support and retaining the indicated coefficients. Indeed $c$ is the Koszul exterior degree, and the degree in \eqref{eq:degree} is $a-c$ on weight zero. The Koszul sequence is regular, and taking homogeneous weight pieces is exact. Hence after taking support the cohomology of this graded complex starts in degree $a$. Its degree $a$ uses ordinary sections supported on unipotent $g$. By \eqref{eq:link} they inject into restriction at $g=1$ with image $\Delta k[V]$. In particular the only place contributing in degree zero is $a=0$, where this gives the weight-zero part of \eqref{eq:theta}.
+
+The first differential out of this place is induced by the part increasing $x$ degree by one. On Koszul cohomology this part can be read off at $\zeta$ degree zero. It is linear over functions in $g,\eta$, acting by exterior multiplication from $\dd v$, and contraction from the bilinear term of $\dd w$. Taking ordinary supported sections therefore gives precisely \eqref{eq:cliff} after the injective restrictions on both source and target. Higher differentials out of degree zero would have targets in degree one with $a\ge2$, which vanish. There are no incoming differentials.
+
+For convergence, $0\le c\le d_2\le d$ and the Čech degrees are nonnegative. In every total degree the possible $a$ on $\lambda_0$-invariants are thus bounded, and at fixed $a$ the relation in \eqref{eq:degree} bounds all other degrees. This finite filtration in each total degree also justifies working with ordinary polynomial expressions. All operations are equivariant. Taking the remaining invariants gives the proposition because $J$-invariance already includes $\lambda_0$-invariance.
+\end{proof}
+
+\section{The exterior equations}\label{sec:exterior}
+
+Proposition~\ref{prop:first} already proves vanishing if $y$ is not an elliptic Arthur specialization, since then \eqref{eq:theta} is zero. For the rest of the calculation take such a specialization. Put $A_0=A_1(1)$ and $I=\im(A_0)\subset W_1$. The determinant line in \eqref{eq:theta} will be restored at the end of the calculation.
+
+\begin{lem}\label{lem:spin}
+On $k[V]\otimes\bigwedge W_1$, the solutions of \eqref{eq:cliff} lie in $k[V]\otimes\bigwedge I$. Projection to the top $I$-degree identifies the solution module with $k[V]\otimes\det I$, equivariantly under $J$. The same statement holds with the ideal $\Delta k[V]$ in place of $k[V]$.
+\end{lem}
+\begin{proof}
+First let $x\in B=\ker A_0$. By Lemma~\ref{lem:cup} the forms $\langle\eta,L_1(x,\cdot)\rangle$ then annihilate $I$. At $\eta=e$ they span the full annihilator of $I$ as $x$ varies, since $C=W_1/I$. The same is true on a dense open in $V$. On that open the equations for $x\in B$ imply $s(\eta)\in\bigwedge I$, by choosing a basis adapted to $I$ and contracting along the complementary dual basis. Polynomiality extends this inclusion everywhere.
+
+For $i\in I$ choose any $x$ with $A_0x=i$, and put
+\[
+ K_\eta(i,j)=\langle\eta,L_1(x,j)\rangle,\qquad j\in I.
+\]
+It is independent of the lift by the same annihilation, and alternating by \eqref{eq:syzygy} at $1$. It depends linearly on $\eta$. Thus the remaining equations on $\bigwedge I$ are
+\[
+ \big(i\wedge+\iota_{K_\eta(i,\cdot)}\big)s(\eta)=0
+ \qquad(i\in I).
+\]
+Let $\iota_{K_\eta}$ contract by this two-form, using $\iota_{\alpha\wedge\beta}=\iota_\beta\iota_\alpha$. Its commutator with exterior multiplication by $i$ is $\iota_{K_\eta(i,\cdot)}$ as is verified for decomposable forms. The next commutator is zero. Hence the operator in parentheses is
+\[
+ \exp(\iota_{K_\eta})\, (i\wedge)\,\exp(-\iota_{K_\eta}).
+\]
+Both exponentials are finite polynomials. The common kernel of all $i\wedge$ on $\bigwedge I$ is $\det I$, including when $I=0$. It follows that the inverse of top projection is $\omega\mapsto\exp(\iota_{K_\eta})\omega$. This operation introduces no denominators in $\eta$, preserves the ideal in the assertion and is equivariant. The lemma follows.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:criterion}]
+By Propositions~\ref{prop:reduce} and \ref{prop:first} and Lemma~\ref{lem:spin} the space in question is isomorphic to
+\[
+ \big(\det(W_0^\vee)\otimes\det I\otimes\Delta k[V]\big)^J
+   \simeq\big(\det(B^\vee)\otimes\Delta k[V]\big)^J .
+\]
+The identification follows from $0\to B\to W_0\to I\to0$. A vector in the latter invariant space corresponds to a polynomial $P$ divisible by $\Delta$ satisfying $P(h\eta)=\delta(h)P(\eta)$. Indeed $J$ acts on functions by inverse translation. There is at most one such polynomial up to scalar because the orbit of $e$ is dense. A nonzero one exists exactly when $P_\delta/\Delta$ is polynomial. This proves the formula.
+
+If $d=0$ then $\phi$ is trivial, $V=0$, $\Delta=P_\delta=1$, and all the complexes above use the empty Koszul sequence. The case of a nontrivial $\phi$ with $W=0$ gives the opposite outcome, as $\Delta$ then has positive degree and no nonzero constant lies in its ideal.
+\end{proof}
+
+\section{Checks on the criterion}\label{sec:check}
+
+\subsection*{A torus}
+If $J^\circ=T$ is a torus, its weights $\beta_1,\ldots,\beta_d$ on $V$ form a rational basis of the character lattice. Indeed the orbit through $e$ is open and its stabilizer is finite, so each coordinate of $e$ is nonzero and the $d$ weights are rationally independent. Normalize its coordinates to one. The determinant $\Delta$ is the product of the coordinates. The character $\delta|_T$ is trivial on the kernel of the isogeny with components $\beta_i$ by Lemma~\ref{lem:sign}. Thus in additive notation $\delta|_T=\sum_i n_i\beta_i$ for integers $n_i$. The test asks for $n_i\ge1$ for all $i$. The sum $\sum_i n_i=\dim B/2$ alone loses the separate inequalities.
+
+\subsection*{A nontoral centralizer}
+Take $L$ symplectic with standard Arthur module
+\[
+ (R\bo S_2)\oplus(R\bo S_4)\oplus(T\bo S_1),
+ \qquad S_j=\Sym^{j-1}(k^2),
+\]
+with $R$ irreducible orthogonal and $T$ irreducible symplectic. Then $J^\circ=\GL_2\times\Gm$ acts on the multiplicity spaces in weights $1,3$. Since the adjoint module is the symmetric square, $V$ consists of a symmetric $2$ by $2$ matrix $Q$ and a row $v$ of size two, with action
+\[
+ (g,z):(Q,v)\longmapsto (gQg^{\mathsf t},zvg^{-1}).
+\]
+Write $Q=\left(\begin{smallmatrix}a&b\\b&c\end{smallmatrix}\right)$ and $v=(u,w)$. The infinitesimal orbit matrix in these coordinates is
+\[
+ \begin{pmatrix}
+  2a&2b&0&0&0\\ b&c&a&b&0\\ 0&0&2b&2c&0\\
+  -u&0&-w&0&u\\0&-u&0&-w&w
+ \end{pmatrix},
+ \qquad \det=4\det(Q)\,vQv^{\mathsf t}.
+\]
+On the other hand, $B^\vee$ on the connected centralizer consists only of copies of the standard two-dimensional representation of $\GL_2$. Indeed degree $-1$ uses the two copies of $R$ at $-1$ and $T$ at zero. Hence $P_\delta$ is a power of $\det Q$ up to scalar, by the torus of scalar matrices and the dense orbit. No power is divisible by $vQv^{\mathsf t}$, as seen at $Q=\diag(1,-1)$, $v=(1,1)$. This gives zero multiplicity regardless of the central order. The example tests a repeated constituent where a bound on total dimension could lose the obstruction.
+
+\subsection*{Scope of verification}
+The selected formal results accompanying this paper prove the elementary ideal calculation with the indicated cancellation assumptions, the finite filtration lifting and detection statements with graded exactness as input, and the exterior kernel calculation in adapted coordinates. In the latter the change of exterior basis is implemented by a Clifford change of form, which works directly over a polynomial coefficient ring. The formal statements do not establish the geometric reductions, the cohomological input to the pairing or the automorphic comparison.
+
+\begin{thebibliography}{99}
+\bibitem{GLR} D. Gaitsgory, V. Lafforgue and S. Raskin,
+\href{https://arxiv.org/abs/2612.29494}{The unramified Arthur--Ramanujan conjecture}, 2026.
+\bibitem{Gen} D. Gaitsgory, V. Lafforgue and S. Raskin,
+\href{https://arxiv.org/abs/2603.26925}{Tempered vs generic automorphic functions and the canonical filtration on automorphic functions}, 2026.
+\bibitem{Exc} D. Gaitsgory, K. Lin and W. Reeves,
+\href{https://arxiv.org/abs/2602.11343}{On the excursion algebra}, 2026.
+\bibitem{GR} D. Gaitsgory and S. Raskin,
+\href{https://arxiv.org/abs/2508.02237}{Geometric Langlands in positive characteristic from characteristic zero}, Theorem 1.3.9 and Corollary 1.5.6.
+\bibitem{full} OpenAI,
+\href{https://github.com/openai/math/blob/main/preprints/The-Restricted-Geometric-Langlands-Equivalence-in-Positive-Characteristic-September-24-2026/paper.pdf}{The restricted geometric Langlands equivalence in positive characteristic}, 2026.
+\bibitem{LL} L. Lafforgue, \href{https://doi.org/10.1007/s002220100174}{Chtoucas de Drinfeld et correspondance de Langlands}, Invent. Math. 147 (2002), 1--241.
+\bibitem{AGK} D. Arinkin, D. Gaitsgory, D. Kazhdan, S. Raskin, N. Rozenblyum and Y. Varshavsky, \href{https://arxiv.org/abs/2010.01906v2}{The stack of local systems with restricted variation and geometric Langlands theory with nilpotent singular support}, Sections 2--3 and 24--25.
+\bibitem{Ind} D. Gaitsgory, \href{https://arxiv.org/abs/1105.4857}{Ind-coherent sheaves}, Sections 4, 7 and 11.
+\bibitem{Deligne} P. Deligne, \href{https://www.numdam.org/item/PMIHES_1980__52__137_0/}{La conjecture de Weil. II}, Publ. Math. IHÉS 52 (1980), 137--252.
+\bibitem{fiber} Companion research draft, \href{https://github.com/arhancanli/langlands-research/blob/main/claims/fiber.pdf}{A dimension obstruction to cuspidality}, 2026.
+\bibitem{blocks} Companion research draft, \href{https://github.com/arhancanli/langlands-research/blob/main/claims/blocks.pdf}{Several Arthur blocks and cuspidal multiplicities}, 2026, Section 3.
+\bibitem{CM} D. Collingwood and W. McGovern, \emph{Nilpotent Orbits in Semisimple Lie Algebras}, Van Nostrand Reinhold, 1993, Chapter 3.
+\bibitem{Laumon} G. Laumon, \href{https://www.numdam.org/item/PMIHES_1987__65__131_0/}{Transformation de Fourier, constantes d'équations fonctionnelles et conjecture de Weil}, Publ. Math. IHÉS 65 (1987), 131--210.
+\end{thebibliography}
+\end{document}

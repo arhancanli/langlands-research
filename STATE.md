@@ -1,8 +1,10 @@
-# Langlands status, 21 December 2026, 16:28 Dubai
+# Langlands status, 21 December 2026, 17:11 Dubai
 
 These notes distinguish research proposals from formally replayed results. See [the research scope](PROGRAM.md) and the [arithmetic literature updates](GLOBAL.md).
 
 ## New candidates for review
+
+[A local formula for spherical cusp multiplicity](claims/20261221-formula.md) proposes a test for every semisimple parameter, using the whole arithmetic fiber and a polynomial divisibility condition. Theorem 1 concerns local systems alone. Corollary 2 applies the unramified trace comparison to split semisimple groups under its characteristic assumptions. The most important checks are the étale reduction, equivariant free algebra model, identification of the cup-product differential and passage to supported sections. The determinant ideal admits two proofs. The elementary one, a filtration argument and the exterior equations have selected formal checks. The geometric proof needs independent review.
 
 [Several Arthur blocks and cuspidal multiplicities](claims/20261221-blocks.md) proposes an exact test for all strings of length at most two in split odd special orthogonal groups. Each length-two label needs its own central zero against the tempered part. A separate necessary condition on longer strings would make this a full classification for split SO₇. The argument assumes the full comparison and the single-block draft. Check the supported étale maps and central weights in the Levi argument. The example in characteristic 41 gives 99,712 non-tempered SO₇ parameters from quaternion and quadratic labels under these inputs.
 

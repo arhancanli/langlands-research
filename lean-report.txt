@@ -1,7 +1,7 @@
 Lean (version 4.35.0, arm64-apple-darwin24.6.0, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)
 56a005855ea17e0b0958f73ec801ae140b0a1679
-Compiled 286 source modules, selected 1345 theorems
-Replaying 81181 declarations from an empty kernel at trust level 0
+Compiled 292 source modules, selected 1377 theorems
+Replaying 82621 declarations from an empty kernel at trust level 0
 Axioms [Classical.choice, Quot.sound, propext]
 PASS QV.Angular.ClassData.rapid
 PASS QV.Angular.Classes.abs_conv
@@ -582,6 +582,38 @@ PASS QV.Flags.unitriangular_preserves
 PASS QV.Flags.upper_lower
 PASS QV.Flags.weight_ne
 PASS QV.Flags.wrong_character
+PASS QV.Formula.Filter.bounded
+PASS QV.Formula.Filter.degree_bound
+PASS QV.Formula.Filter.detect
+PASS QV.Formula.Filter.lift_iff
+PASS QV.Formula.Filter.tail_exact
+PASS QV.Formula.Link.adj_relation
+PASS QV.Formula.Link.ascend
+PASS QV.Formula.Link.colon_iff
+PASS QV.Formula.Link.colon_upper
+PASS QV.Formula.Link.descend
+PASS QV.Formula.Link.det_corner
+PASS QV.Formula.Link.det_in
+PASS QV.Formula.Link.matrix_into
+PASS QV.Formula.Link.mem_addOne
+PASS QV.Formula.Link.restriction_ideal
+PASS QV.Formula.Link.tail_relation
+PASS QV.Formula.Link.vec_entry
+PASS QV.Formula.Link.vec_mono
+PASS QV.Formula.Link.vec_one
+PASS QV.Formula.Link.vec_succ
+PASS QV.Formula.all_solutions
+PASS QV.Formula.conjugation
+PASS QV.Formula.contract_out
+PASS QV.Formula.contraction_vanishes
+PASS QV.Formula.divisible_solution
+PASS QV.Formula.keep_basis
+PASS QV.Formula.keep_coord
+PASS QV.Formula.keep_of_wedge_zero
+PASS QV.Formula.pure_iff
+PASS QV.Formula.pure_scalar
+PASS QV.Formula.pure_supported
+PASS QV.Formula.wedge_in
 PASS QV.Grid.amp_one
 PASS QV.Grid.box_bound
 PASS QV.Grid.box_offset

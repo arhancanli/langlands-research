@@ -1,0 +1,4 @@
+Infinitesimal orbit determinant = 4 * det(Q) * (v Q v^t)
+All 25 adjugate entries checked. Both separate rank drops detected.
+45 exact exterior kernels and 36 controls with a defective pairing.
+22509 weight-zero degree checks

@@ -4,10 +4,15 @@ Research drafts, Lean 4 proofs and reproducible calculations on local converse t
 
 **Status** — These are AI-assisted working papers for independent review. The Langlands programme remains open. A successful Lean run establishes the statements in the selected declarations under their actual hypotheses. The manuscripts include additional arguments and external inputs. Each review guide identifies steps that still need checking.
 
+## Main result under review
+
+For split semisimple groups over function fields, **which parameters give cusp forms at every place with no ramification?** The [proposed test](claims/formula.pdf) compares a determinant with a polynomial built from Frobenius fixed vectors. It predicts exactly one line for each passing global parameter. The argument on the parameter space is separate from the comparison that transfers the result to automorphic functions. The [review guide](claims/20261221-formula.md) identifies the hypotheses and the steps most likely to change the conclusion.
+
 ## Where to start
 
 | Question | Manuscript | Evidence and open steps |
 |---|---|---|
+| Which global parameters actually give everywhere spherical cusp forms? | [Proposed general multiplicity formula](claims/formula.pdf) | [Argument and risks](claims/20261221-formula.md) |
 | When can several length-two Arthur blocks occur together? | [Several blocks and split SO₇](claims/blocks.pdf) | [Review](claims/20261221-blocks.md) |
 | Which Arthur orbits are excluded from the spherical cusp spectrum? | [Dimension obstruction](claims/fiber.pdf) | [Review](claims/20261221-fiber.md) |
 | How often do quaternion systems have central zeros? | [Four exact genus-two counts](claims/quaternion.pdf) and [a construction in every genus](claims/triples.pdf) | [Two independent counts](claims/20261221-quaternion.md) · [Geometric construction](claims/20261221-triples.md) |
@@ -40,7 +45,7 @@ lake exe cache get
 python3 -I verify.py -j 2
 ```
 
-The [combined Lean report](lean-report.txt) records 1,345 selected theorems and 81,181 distinct declarations in their dependency closure, replayed together.
+The [combined Lean report](lean-report.txt) records 1,377 selected theorems and 82,621 distinct declarations in their dependency closure, replayed together.
 
 
 The [combined Python output](python-report.txt) records the numerical and exact examples. Run `shasum -a 256 -c SHA256SUMS` from the project root to check the research files against this snapshot.

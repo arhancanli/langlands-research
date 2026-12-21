@@ -119,6 +119,11 @@ rank 3, q^d=4, exhaustive integral lower factor 16/16
 rank 4, q^d=3, exhaustive integral lower factor 27/81
 rank 5, q^d=2, exhaustive integral lower factor 32768/65536
 Exact finite matrix checks passed. The analytic converse is not tested here.
+## check_formula.py
+Infinitesimal orbit determinant = 4 * det(Q) * (v Q v^t)
+All 25 adjugate entries checked. Both separate rank drops detected.
+45 exact exterior kernels and 36 controls with a defective pairing.
+22509 weight-zero degree checks
 ## check_frame.py
 Finite lower translations, both signs of the real embeddings, z = (-6.25 + 0.72j)
 p = 3 P = 4 relative errors, short 1.4743e-9 long 2.5514e-15 wrong sign 0.63049
