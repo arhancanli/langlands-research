@@ -1,0 +1,256 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=29mm,top=27mm,bottom=27mm,headheight=14pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs,xcolor,fancyhdr,microtype,enumitem}
+\definecolor{ink}{HTML}{172940}
+\definecolor{teal}{HTML}{086A68}
+\usepackage[colorlinks=true,linkcolor=teal,urlcolor=teal,citecolor=teal,pdftitle={A dimension obstruction to cuspidality},pdfauthor={Research draft}]{hyperref}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\footnotesize\color{teal}\textsc{Langlands research}\enspace / \enspace Global function fields}
+\fancyhead[R]{\footnotesize\color{ink}Review draft \enspace 21 December 2026}
+\fancyfoot[L]{\footnotesize\color{ink}A dimension obstruction to cuspidality}
+\fancyfoot[R]{\footnotesize\color{ink}\thepage}
+\renewcommand{\headrulewidth}{0.35pt}
+\setlength{\parskip}{3pt}
+\setlength{\parindent}{1em}
+\setlist{itemsep=3pt,topsep=4pt,leftmargin=1.6em}
+\setlength{\emergencystretch}{1.8em}
+\allowdisplaybreaks[2]
+\newtheorem{thm}{Theorem}
+\newtheorem{lem}[thm]{Lemma}
+\newtheorem{cor}[thm]{Corollary}
+\newtheorem{prop}[thm]{Proposition}
+\newcommand{\A}{\mathbb A}
+\newcommand{\C}{\mathbb C}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\OO}{\mathcal O}
+\newcommand{\GL}{\mathrm{GL}}
+\newcommand{\authnote}[1]{{\small\noindent\color{teal}#1\par}}
+\newcommand{\F}{\mathbb F}
+\newcommand{\SL}{\mathrm{SL}}
+
+\newcommand{\SO}{\mathrm{SO}}
+\newcommand{\Sp}{\mathrm{Sp}}
+\newcommand{\Ad}{\operatorname{Ad}}
+\newcommand{\Lie}{\operatorname{Lie}}
+\newcommand{\rk}{\operatorname{rk}}
+\newcommand{\Hom}{\operatorname{Hom}}
+\newcommand{\Exc}{\operatorname{Exc}}
+\newcommand{\Spec}{\operatorname{Spec}}
+\newcommand{\IC}{\operatorname{IndCoh}}
+\newcommand{\sh}{\mathcal Y}
+\newcommand{\fib}{\mathcal F}
+\newcommand{\mm}{\mathfrak m}
+\newcommand{\lieL}{\mathfrak l}
+\newcommand{\gr}{\operatorname{gr}}
+\newcommand{\Weil}{\mathrm{W}}
+\newcommand{\barx}{X_{\overline{\F}_q}}
+\newcommand{\ord}{\operatorname{ord}}
+\newcommand{\Aut}{\operatorname{Aut}}
+\newcommand{\D}{\mathcal D}
+\begin{document}
+\begin{center}
+{\Large\bfseries\color{ink}A dimension obstruction to cuspidality\par}
+\medskip
+{\small\color{teal}Even Arthur orbits and central zeros over a projective curve}
+\end{center}
+\authnote{Research draft, 21 December 2026. Proposed deductions from the unramified trace comparison. The supported duality and fiber arguments require independent review.}
+
+\begin{abstract}
+For a split semisimple group over a function field, consider an everywhere unramified cuspidal excursion parameter written as the specialization of a pure Arthur parameter. We propose a lower bound on the dimension of the Frobenius-fixed space on the first cohomology of its degree $-1$ adjoint summand. It is at least the rank of the centralizer of the specialization. In particular no nonzero even nilpotent orbit can occur. The argument uses the stack dimension of the entire arithmetic fiber over the semisimple parameter, including nonsplit extensions and nonsemisimple Frobenius actions. Only the comparison on the automorphic components is needed for this obstruction.
+\end{abstract}
+
+\section{The constraint}
+Let $X/\F_q$ be smooth projective and geometrically connected, $G$ split connected semisimple, and $L=\check G$ the dual group over $k=\overline{\Q}_\ell$, $\ell\nmid q$. Use the everywhere hyperspecial level. We retain the assumptions of \cite[Section 0.1.9]{GR} and \cite[Sections 0.3 and 1.1]{GLR}. In particular this includes the hypotheses on the characteristic in \cite[Sections 14.4.1 and D.1.1]{AGK}. We work with the comparison specified in Section~\ref{sec:comparison}.
+
+Let $y$ be a semisimple Weil $L$-local system on $X$ in the excursion support of the cusp space. By \cite[Sections 1--2]{GLR}, write it as a specialization
+\begin{equation}\label{eq:arthur}
+ y(w)=\tau(w)\phi\begin{pmatrix}\nu^{1/2}(w)&0\\0&\nu^{-1/2}(w)\end{pmatrix},
+ \quad \nu(\operatorname{Frob}_x)=q_x .
+\end{equation}
+Here $\phi:\SL_2\to L$ is algebraic and $\tau$ is a semisimple Weil parameter commuting with $\phi$, pure of weight zero. Fix the square root once. Put $\lambda(z)=\phi(\operatorname{diag}(z,z^{-1}))$ and write
+\[
+ \lieL=\Lie L=\bigoplus_j\lieL_j,\quad
+ \Ad(\lambda(z))\vert_{\lieL_j}=z^j,\qquad
+ J=Z_L(y).
+\]
+A summand $\lieL_j$ equipped with the action through $y$ has weight $j$, in the convention where eigenvalues at $x$ have modulus $q_x^{j/2}$. Write
+\[
+ E=(\lieL_{-1})_\tau,\quad
+ A_{-1}=(\lieL_{-1})_y=E\otimes\nu^{-1/2},\qquad
+ B=H^1(\barx,A_{-1}).
+\]
+The group $J$ is reductive, possibly disconnected. It centralizes $\lambda$ since it preserves the weight spaces of $y$ in any faithful representation. Thus it acts on $B$ commuting with Frobenius $F$. For $u\in J$ unipotent set $b_u=\dim\ker(Fu-1\mid B)$ and $b=b_1$.
+
+\begin{thm}\label{thm:main}
+Under the stated comparison, for some unipotent $u\in J$ one has
+\begin{equation}\label{eq:main}
+ b_u\ \ge\ \dim Z_J(u).
+\end{equation}
+In particular
+\begin{equation}\label{eq:rank}
+ \ord_{s=1/2}L(X,E,s)\ \ge\ b\ \ge\ \rk J .
+\end{equation}
+The rank is that of the identity component. The fixed-space dimension $b$ uses actual eigenvectors, with no semisimplicity assumption on cohomological Frobenius.
+\end{thm}
+
+\begin{cor}\label{cor:even}
+If $\phi$ is nontrivial, then $L(X,E,1/2)=0$. No nonzero even nilpotent orbit can occur on this cusp space. Equivalently, when $\phi(-I)$ is central in $L$ the Arthur factor must be trivial.
+\end{cor}
+Indeed $\lambda$ supplies a positive-dimensional torus in $J$ when $\phi$ is nontrivial. In an even orbit all odd $\lieL_j$ vanish, so $E=0$. The equivalence follows by evaluating $\lambda$ at $-1$. For example this excludes any nontrivial specialization in a symplectic dual group whose standard Arthur strings all have the same parity of length. The scalar $\phi(-I)$ is then the common sign on those strings.
+
+Our argument concerns the difference between a line in the associated graded of the automorphic filtration and an actual cuspidal eigenfunction. In particular purity of the commuting part by itself would allow even orbits. The new input to the deduction is a bound on the cohomological degrees of sections with support.
+
+
+\section{Sections supported over a closed point}\label{sec:comparison}
+
+Let $\sh$ denote the derived stack of arithmetic $L$-local systems of \cite[Section 24.1]{AGK}, or a union of its connected components. It is a quotient $[Y/L]$ of a derived affine scheme almost of finite type, by rigidification at a geometric point. See \cite[Theorem 24.1.4 and Section 25.1]{AGK} and \cite[Sections 3.6--3.7]{Exc}. Its ring of functions $A$ is classical, Noetherian and a product of normal domains. The map to $\Spec A$ is the invariant quotient. Its closed points classify semisimple Weil local systems. For a closed point $y$ let $\mm=\mm_y$ and denote by $\fib_y$ the reduced closed fiber of $\sh\to\Spec A$. Dimensions of stacks are computed with stabilizers subtracted.
+
+The automorphic input is the identification
+\begin{equation}\label{eq:comparison}
+ C=C_c(\operatorname{Bun}_G(\F_q),k)
+ \ \simeq\ \Gamma_{\IC}(\sh,\omega_{\sh})
+\end{equation}
+as a module for functions, with their excursion action, for the union of components in the comparison. This is \cite[Section 1.1, in particular (1.1) and Remark 1.1.2]{GLR} and \cite[Sections 0.1 and 2.4]{Gen} using \cite{GR}. The right side of \eqref{eq:comparison} is concentrated in degree zero. For this paper one may use the primed version throughout. The arithmetic fiber over a point of those components is unchanged by discarding the others. The cusp space consists of the locally finite vectors for $A$ by \cite[Section 0.3.4]{GLR}. We never need generation of $A$ by spherical operators.
+
+\begin{lem}[Supported duality bound]\label{lem:support}
+Suppose $\mathcal X=[Y/H]$ where $Y$ is derived affine almost of finite type over $k$ and $H$ a smooth reductive group of dimension $d$. Let $I$ be a finitely generated ideal in the ring of invariant classical functions (lifted to functions acting on sections). Let $\mathcal Z$ be the reduced zero locus on $\mathcal X$. Then
+\begin{equation}\label{eq:bound}
+ R\Gamma_I\big(\Gamma_{\IC}(\mathcal X,\omega_{\mathcal X})\big)
+ \quad\text{lies in degrees at least}\quad -\dim\mathcal Z .
+\end{equation}
+Here $R\Gamma_I$ denotes derived sections supported on $V(I)$, computed by the stable Koszul complex. We use cohomological degrees, so $k[d]$ has its nonzero cohomology in degree $-d$.
+\end{lem}
+
+\begin{proof}
+Write $\D_{\mathcal X}=\Psi_{\mathcal X}\omega_{\mathcal X}$ for the underlying quasi-coherent complex. The global-section convention is $\Gamma_{\IC}=\Gamma\circ\Psi$ as in \cite[(24.7)]{AGK}, where $\Psi$ is called $\mathrm{un}$-$\mathrm{ren}$. Under a smooth chart $p:Y\to\mathcal X$ the ordinary pullback $p^*\D_{\mathcal X}$ is $\D_Y$ tensored by the inverse relative canonical line and shifted by $[-d]$. Indeed $p^!\omega_{\mathcal X}=\omega_Y$, and smooth $!$-pullback differs from ordinary pullback by the relative dualizing line in shift $[d]$. See \cite[Sections 7.5, 11.5 and 11.7]{Ind}. This shift is crucial even for the classifying stack. Taking global sections means taking $H$-invariants after sections on $Y$, an exact operation in characteristic zero. The same formulas hold with support by applying the finite Čech complex of localizations in generators of $I$. Thus we need the affine bound $-\dim Z$ on $Y$, where $Z$ is the inverse image of $\mathcal Z$ and $\dim Z=d+\dim\mathcal Z$. A line bundle does not affect this bound.
+
+We give details for the affine assertion because the arithmetic stack can have nonzero structure sheaf cohomology in arbitrarily negative degrees. Write $Y=\Spec B$ for $B$ connective, with $H^0 B$ finitely generated and each $H^{-j}B$ finite over $H^0 B$. Choose a polynomial ring $S=k[x_1,\ldots,x_N]$ mapping to $B$ and surjecting on $H^0 B$. As an $S$-complex, up to the constant canonical line, the pushforward of $\D_Y$ is
+\begin{equation}\label{eq:dual}
+ \operatorname{RHom}_S(B,S[N]).
+\end{equation}
+For bounded $B$ this is finite-map duality for the closed embedding in affine space. In general take the bounded truncations $B_m=\tau^{\ge-m}B$ and their closed maps $j_m$ to $Y$. In $\IC(Y)$ the canonical map
+\[
+ \operatorname*{colim}_{m}(j_m)_*(j_m)^!\omega_Y\longrightarrow\omega_Y
+\]
+is an equivalence. This is the colimit and right-adjoint limit description in \cite[Proposition 4.3.4]{Ind}. Applying the continuous forgetful functor and pushing to affine space gives the colimit of the finite-map formulas. This colimit equals \eqref{eq:dual} since maps from the omitted degrees to $S[N]$ start in degrees tending to $+\infty$. This argument also identifies multiplication by functions lifted from $S$.
+
+Choose lifts $f_1,\ldots,f_r\in S$ of generators of the ideal on $Y$. Supported sections are the filtered colimit of
+\[
+ \operatorname{RHom}_S
+ \big(B\otimes_S^{\mathbf L}K_S(f_1^n,\ldots,f_r^n),S[N]\big),
+\]
+where $K_S$ is the ordinary Koszul complex in degrees $[-r,0]$. Indeed its duals compute the stable Koszul complex under filtered colimit. The first argument is connective with finite cohomology in each degree, all supported on $Z$. For a finite $S$-module $M$ supported there, $\operatorname{Ext}^i_S(M,S)=0$ for $i<N-\dim Z$ by the grade formula over the regular polynomial ring. Passing from modules to a connective complex retains the bound, by bounded truncation followed by the same tail argument as for \eqref{eq:dual}. The shift $[N]$ gives $-\dim Z$ as required. After the shift $[-d]$ and invariants the bound is $d-\dim Z=-\dim\mathcal Z$.
+\end{proof}
+
+\begin{cor}\label{cor:nonneg}
+If $y$ occurs in the cuspidal excursion support, then $\dim\fib_y\ge0$.
+\end{cor}
+\begin{proof}
+The nonzero generalized eigenspace consists of vectors killed by a power of $\mm$. Since $C$ is classical, this is precisely $H^0 R\Gamma_{\mm} C$. Apply Lemma~\ref{lem:support}.
+\end{proof}
+
+
+\section{Bounding the reduced fiber from above}
+
+For a Weil system $T$ write
+\[
+ C_{\Weil}(T)=\operatorname{Fib}\big(R\Gamma(\barx,T)
+ \xrightarrow{F-1}R\Gamma(\barx,T)\big).
+\]
+Thus there is a short exact sequence
+\begin{equation}\label{eq:weil}
+ 0\to H^{a-1}(\barx,T)_{F}\to H^a C_{\Weil}(T)
+       \to H^a(\barx,T)^F\to0
+\end{equation}
+with coinvariants on the left. For $T$ pure of weight $j$, every eigenvalue on geometric $H^a$ has weight $a+j$ by \cite{Deligne}. A nonzero weight rules out both fixed vectors and coinvariants.
+
+Let $P\subset L$ be the parabolic preserving the increasing $\lambda$-weight filtration, $M=Z_L(\lambda)$ its Levi subgroup, and $N$ its radical. Thus $\Lie N=\bigoplus_{j<0}\lieL_j$. We use two facts about stacks of reductions and explain their use for counting dimensions.
+\begin{enumerate}
+\item The stack of arithmetic $P$-systems is algebraic, locally almost of finite type, and its map to arithmetic $L$-systems is representable. At the classical level this is the closed condition on a flag in the fiber of a local system that it be preserved by the geometric action and by the Weil structure. One can work with a framing at a geometric point, identifying its Frobenius translate by a path. The geometric closed condition is \cite[Proposition 3.3.8]{AGK}. Preservation by the extra Weil isomorphism is another closed condition. In this argument the derived stack is the Frobenius fixed stack for the restricted mapping prestack with group $P$. The same rigidified closed embedding argument as in \cite[Section 25.1.1]{AGK} applies, placing its framed version over the affine arithmetic stack with framing for $L$. Indeed a reduction is a point of $L/P$ with these closed conditions, and for a specified framing in $P$ the group inclusion is closed. This reasoning applies to any closed subgroup in place of $P$, with a homogeneous space in place of the flag variety. The homogeneous space need not be proper for representability.
+\item At an arithmetic parameter $\rho$ for a group $H$, the tangent complex is $C_{\Weil}((\Lie H)_\rho)[1]$. This is the geometric deformation calculation \cite[Section 2.4]{AGK} followed by taking the fiber of $F-1$ as in \cite[Section 24.5.1]{AGK}. In particular the relative tangent for the projection from $P$ to $M$ is $C_{\Weil}((\Lie N)_\rho)[1]$. On the classical fiber, $H^{-1}$ gives infinitesimal automorphisms and $H^0$ gives tangent vectors with an identification downstairs. These are the usual tangent groups of the classical truncation of the derived fiber.
+\end{enumerate}
+One can check dimension inequalities on the classical stacks of finite type at closed $k$-points. All dimension estimates below are for the underlying reduced substacks. Passing to a reduction cannot increase the tangent dimension of a fiber.
+
+\begin{lem}\label{lem:weight}
+Every system with semisimplification $y$ admits a $P$-reduction whose $M$-projection has semisimplification $y$ as an $M$-system. The latter projections belong to the finite list of isomorphism classes
+\begin{equation}\label{eq:twisted}
+ y_u(w)=u^{\deg(w)}y(w)
+\end{equation}
+for representatives of the unipotent classes in $J$. The automorphism group in $M$ of $y_u$ is $Z_J(u)$.
+\end{lem}
+\begin{proof}
+For each representation of $L$, the Weil system has the pure composition factors of the corresponding specialization. It is mixed, with canonical increasing weight filtration. One can see the filtration by reordering extensions: an extension of a pure lower weight quotient by a pure higher weight subobject splits uniquely by \eqref{eq:weil} applied to the Hom system. The resulting filtration is functorial, exact and compatible with tensor products. By the filtered fiber-functor description in \cite[Sections 25.4.7--25.4.8]{AGK} this is a reduction to the weight parabolic. The graded parameter takes values in its Levi. Its own semisimplification in the Levi is also semisimple in $L$, and is $L$-conjugate to $y$ by semisimplification in stages. In a faithful representation its grading is the intrinsic grading by pure weights of the semisimplification. Hence after conjugating to $y$ the grading cocharacter is exactly $\lambda$. This identifies the parabolic and proves the assertion about $M$-conjugacy.
+
+Twist the graded parameter by the central cocharacter $\lambda(\nu^{-1/2})$ in $M$ to make it pure of weight zero. In a faithful representation the geometric action is then semisimple by geometric semisimplicity of pure sheaves \cite[Theorem 3.4.1]{Deligne}. Untwisting leaves the geometric action unchanged. Write $D$ for the algebraic monodromy of the graded Weil parameter, $D_g$ for that of the geometric group. Then $D_g$ is reductive and normal in $D$, and $D/D_g$ is commutative since it is generated densely by the image of one Weil lift. The unipotent radical $U$ of $D$ meets $D_g$ trivially and maps injectively to this commutative quotient. Hence $U$ is central in $D$. A Levi decomposition in characteristic zero gives a direct product of $U$ and a reductive subgroup; this applies also to a group with finitely many components. The projection of $D_g$ to the vector group $U$ is trivial. Projecting the parameter to the reductive factor gives its semisimplification, while the other projection has the form $w\mapsto u^{\deg(w)}$. This proves \eqref{eq:twisted}. In this description both $u$ and the semisimple image are contained in $D$, so the centralizer is precisely $Z_J(u)$. The argument does not require individual Frobenius matrices of a semisimple Weil system to be semisimple.
+
+Every unipotent element of $J$ lies in $J^\circ$ in characteristic zero. There are only finitely many such conjugacy classes in the connected reductive group $J^\circ$, hence also in $J$.
+\end{proof}
+
+\begin{prop}\label{prop:dim}
+One has
+\begin{equation}\label{eq:dim}
+ \dim\fib_y\ \le\ \max_{u\in J\ {\rm unipotent}}\big(b_u-\dim Z_J(u)\big).
+\end{equation}
+\end{prop}
+\begin{proof}
+Fix a graded system $y_u$ and first include a specified identification with it. For any point $\rho$ of this fiber of $P$-systems, the system $(\Lie N)_\rho$ has a filtration with successive quotients $(\lieL_j)_{y_u}$ for $j<0$. Each quotient is pure of weight $j$. Indeed $u$ commutes with $y$ and is unipotent. Thus $H^0 C_{\Weil}$ of the radical vanishes. In $H^1 C_{\Weil}$ every graded term vanishes except possibly $j=-1$, by \eqref{eq:weil}. That term has dimension exactly $b_u$, since the geometric action is unchanged and the Frobenius action on $B$ is now $Fu$. By the long exact sequences the relative tangent dimension is at most $b_u$.
+
+The automorphisms inducing the identity on the fixed graded system are a subgroup of a unipotent group with zero Lie algebra, hence trivial in characteristic zero. The fiber with identification therefore has dimension at most $b_u$. Removing the identification amounts to quotienting by $Z_J(u)$, so the resulting stack has dimension at most $b_u-\dim Z_J(u)$. It maps representably to $L$-systems, since this is a stack of reductions with the specified Levi isomorphism class. More explicitly, the orbit of $y_u$ in the framed Levi scheme is locally closed, giving the residual gerbe $B Z_J(u)$ in the unframed stack; base change to this gerbe imposes that isomorphism class. A representable image has dimension at most that of the source, by pulling back to a smooth atlas. The finitely many images cover the reduced fiber by Lemma~\ref{lem:weight}. This gives \eqref{eq:dim}.
+\end{proof}
+
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+Corollary~\ref{cor:nonneg} and Proposition~\ref{prop:dim} give \eqref{eq:main}. Each $\dim Z_J(u)$ is at least $\rk J$ by the usual dimension bound for the unipotent cone of a reductive group. To recall the bound, every unipotent belongs to a Borel radical. The incidence variety of such pairs has dimension twice the number of positive roots, or $\dim J-\rk J$. This bounds every unipotent orbit.
+
+To compare $b_u$ with $b$, decompose the rational $J$-representation $B$ as $\bigoplus_\delta R_\delta\otimes M_\delta$ with irreducible $R_\delta$. Frobenius commutes with $J$ so acts on the multiplicity factors. On $R_\delta$ choose a complete flag for the unipotent $u$. The induced filtration on the tensor has $\dim R_\delta$ copies of $M_\delta$ on its graded, with $Fu$ acting by $F$ on each. Left exactness of fixed vectors gives $b_u\le b$. This works for arbitrary Jordan forms. Finally $L(X,E,s)$ has no pole at $1/2$ by purity, and its vanishing order there equals the algebraic multiplicity of $1$ on $B$, which is at least $b$.
+\end{proof}
+
+\section{A criterion in the standard representation}
+For split $\SO_{2n+1}$ the dual group is $\Sp_{2n}$. Write an elliptic Arthur parameter on the standard module as
+\[
+ \bigoplus_i R_i\boxtimes S_{d_i}, \qquad S_d=\operatorname{Sym}^{d-1}(k^2).
+\]
+Here each $R_i$ is irreducible, orthogonal for even $d_i$ and symplectic for odd $d_i$. The pairs $(R_i,d_i)$ are distinct, but the same $R_i$ may occur with different lengths. For each distinct $R$ let $m_R$ count the odd strings with $R_i\simeq R$. Put
+\[
+ b_{ij}=\dim\ker\big(F-\sqrt q\mid H^1(\barx,R_i\otimes R_j)\big).
+\]
+
+\begin{cor}\label{cor:string}
+Occurrence on the everywhere spherical cusp space implies
+\begin{equation}\label{eq:string}
+ \sum_{\substack{i,j\\d_i\ {\rm even},\ d_j\ {\rm odd}}}
+       \min(d_i,d_j)b_{ij}
+ \ \ge\
+ \sum_i\left\lfloor d_i/2\right\rfloor
+       +\sum_R\left\lfloor m_R/2\right\rfloor.
+\end{equation}
+The same necessary inequality holds with the $b_{ij}$ replaced by the central orders of $L(X,R_i\otimes R_j,s)$.
+\end{cor}
+\begin{proof}
+The adjoint module is the symmetric square of the standard module. Degree $-1$ can come only from two different strings of opposite parity. In the two progressions of weights $1-d,3-d,\ldots,d-1$, each weight of the shorter progression has a unique partner of sum $-1$ in the longer one. This gives the left side as $b$. For the centralizer of the specialization, a positive weight constituent and its dual negative weight constituent give one general linear factor on their multiplicities. Its rank counts the occurrences of that positive constituent, including repetitions. Distinct weights do not coincide by purity. Hence their total rank is $\sum_i\lfloor d_i/2\rfloor$. At weight zero we have the symplectic $R$ with orthogonal multiplicity spaces, contributing $\sum_R\lfloor m_R/2\rfloor$. Apply \eqref{eq:rank}.
+\end{proof}
+
+For example, for one $W\boxtimes S_{2d}$ and a tempered elliptic summand $V$, a central zero of $L(X,V\otimes W,s)$ of order at least $d$ is necessary. One needs at least $d$ actual fixed vectors after the indicated twist. The order is at most $(2g-2)\dim V\dim W$ when $V,W$ have no common geometric constituent up to duality, by the Euler characteristic formula. For $d=1$ compare the separate Eisenstein argument of \cite{single}. For $d>1$ the inequality alone is a necessary condition.
+
+\subsection*{Scope}
+The dimension calculation does not identify all possible lifts in the automorphic filtration. In particular, nonnegative dimension of the arithmetic fiber by itself has not been shown to suffice. We use neither a full Hilbert-space decomposition nor a comparison at ramified level. The role of the unramified comparison is to identify the actual compactly supported function space with the complex of sections, including its action by functions on the parameter space.
+
+\begin{thebibliography}{99}
+\bibitem{GLR} D. Gaitsgory, V. Lafforgue and S. Raskin,
+\href{https://arxiv.org/abs/2612.29494}{The unramified Arthur--Ramanujan conjecture}, 2026.
+\bibitem{Gen} D. Gaitsgory, V. Lafforgue and S. Raskin,
+\href{https://arxiv.org/abs/2603.26925}{Tempered vs generic automorphic functions and the canonical filtration on automorphic functions}, 2026.
+\bibitem{GR} D. Gaitsgory and S. Raskin,
+\href{https://arxiv.org/abs/2508.02237}{Geometric Langlands in positive characteristic from characteristic zero}.
+\bibitem{AGK} D. Arinkin, D. Gaitsgory, D. Kazhdan, S. Raskin, N. Rozenblyum and Y. Varshavsky, \href{https://arxiv.org/abs/2010.01906v2}{The stack of local systems with restricted variation and geometric Langlands theory with nilpotent singular support}, Sections 2--3 and 24--25.
+\bibitem{Exc} D. Gaitsgory, K. Lin and W. Reeves,
+\href{https://arxiv.org/abs/2602.11343}{On the excursion algebra}, 2026.
+\bibitem{Ind} D. Gaitsgory, \href{https://arxiv.org/abs/1105.4857}{Ind-coherent sheaves}, Sections 4, 7 and 11.
+\bibitem{Deligne} P. Deligne, \href{https://www.numdam.org/item/PMIHES_1980__52__137_0/}{La conjecture de Weil. II}, Publ. Math. IHÉS 52 (1980), 137--252.
+\bibitem{single} Companion research draft, \href{https://github.com/arhancanli/langlands-research/blob/main/claims/occurs.pdf}{Cuspidal lifts with a single Arthur block}, 2026.
+\end{thebibliography}
+\end{document}

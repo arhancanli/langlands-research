@@ -1,0 +1,3 @@
+867 Jordan tensors over Q, 136 strict drops. Commuting-only control rejected.
+8100 ordered pairs of strings, lengths 1 through 90.
+4095 nonempty systems, 3840 with multiplicities, 126 even orbits including zero.

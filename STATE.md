@@ -1,8 +1,10 @@
-# Langlands status, 21 December 2026, 15:52 Dubai
+# Langlands status, 21 December 2026, 16:14 Dubai
 
 These notes distinguish research proposals from formally replayed results. See [the research scope](PROGRAM.md) and the [arithmetic literature updates](GLOBAL.md).
 
 ## New candidates for review
+
+[A dimension obstruction to cuspidality](claims/20261221-fiber.md) proposes a constraint for every split semisimple group under the unramified comparison on the relevant components. The degree −1 adjoint summand must have at least as many actual fixed vectors on twisted first cohomology as the rank of the specialized centralizer. This would exclude all nonzero even Arthur orbits. The geometric bounds are the main review points. The 14 Lean results check the fixed-space calculation and numerical implications, including the formula for arbitrary string lengths.
 
 [Quaternion systems with four central zeros](claims/20261221-quaternion.md) classifies the 120 systems with geometric quaternion image on the specified genus-two curves. The proposed counts with central zero are 7, 20, 26 and 28 and persist after all further constant extensions. [A family in every genus](claims/20261221-triples.md) constructs systems with distinct projectivizations using a degree-four base change. The later automorphic applications of both drafts use the proposed occurrence criterion.
 

@@ -1,7 +1,7 @@
 Lean (version 4.35.0, arm64-apple-darwin24.6.0, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)
 56a005855ea17e0b0958f73ec801ae140b0a1679
-Compiled 277 source modules, selected 1311 theorems
-Replaying 81080 declarations from an empty kernel at trust level 0
+Compiled 281 source modules, selected 1325 theorems
+Replaying 81123 declarations from an empty kernel at trust level 0
 Axioms [Classical.choice, Quot.sound, propext]
 PASS QV.Angular.ClassData.rapid
 PASS QV.Angular.Classes.abs_conv
@@ -480,6 +480,20 @@ PASS QV.Exchange.quotient_product
 PASS QV.Exchange.recover
 PASS QV.Exchange.replacement
 PASS QV.Exchange.simultaneous
+PASS QV.Fiber.attained
+PASS QV.Fiber.central_order
+PASS QV.Fiber.count_pairs
+PASS QV.Fiber.count_positive
+PASS QV.Fiber.count_short
+PASS QV.Fiber.even_exclusion
+PASS QV.Fiber.fiber_one_type
+PASS QV.Fiber.flag_bound
+PASS QV.Fiber.match_iff
+PASS QV.Fiber.opposite
+PASS QV.Fiber.step_bound
+PASS QV.Fiber.string_inequality
+PASS QV.Fiber.twisted_fixed_bound
+PASS QV.Fiber.unique_partner
 PASS QV.Flags.Family.annihilator
 PASS QV.Flags.Family.dense
 PASS QV.Flags.Family.spans

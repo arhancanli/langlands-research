@@ -4,10 +4,11 @@ These are unrefereed drafts. The Lean links list selected statements. Several ar
 
 ## Global function fields
 
-Which spherical Arthur parameters lift to cusp forms? The single-block criterion and the density bound use the full unramified comparison. The quaternion and triple constructions of central zeros are independent of that comparison. The ramified differential argument needs an additional compatibility theorem.
+Which spherical Arthur parameters lift to cusp forms? The dimension obstruction works on the components in the comparison. The single-block criterion and density bound use full support. The quaternion and triple constructions of central zeros are independent of that comparison. The ramified differential argument needs an additional compatibility theorem.
 
 | Manuscript | Pages | Source | Review | Lean |
 |---|---:|---|---|---|
+| [A dimension obstruction to cuspidality](claims/fiber.pdf) | 7 | [TeX](claims/fiber.tex) | [Guide](claims/20261221-fiber.md) | [Theorems](fiber.roots) |
 | [Cuspidal lifts with a single Arthur block](claims/occurs.pdf) | 9 | [TeX](claims/occurs.tex) | [Guide](claims/20261221-occurs.md) | [Theorems](occurs.roots) |
 | [Quaternion systems with four central zeros](claims/quaternion.pdf) | 6 | [TeX](claims/quaternion.tex) | [Guide](claims/20261221-quaternion.md) | [Theorems](quaternion.roots) |
 | [A family of spherical lifts in every genus](claims/triples.pdf) | 6 | [TeX](claims/triples.tex) | [Guide](claims/20261221-triples.md) | [Theorems](triples.roots) |
