@@ -1,7 +1,7 @@
 Lean (version 4.35.0, arm64-apple-darwin24.6.0, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)
 56a005855ea17e0b0958f73ec801ae140b0a1679
-Compiled 321 source modules, selected 1492 theorems
-Replaying 83291 declarations from an empty kernel at trust level 0
+Compiled 327 source modules, selected 1512 theorems
+Replaying 83320 declarations from an empty kernel at trust level 0
 Axioms [Classical.choice, Quot.sound, propext]
 PASS QV.Angular.ClassData.rapid
 PASS QV.Angular.Classes.abs_conv
@@ -1083,6 +1083,26 @@ PASS QV.PrimeTest.separate_poles
 PASS QV.PrimeTest.space_ratio
 PASS QV.PrimeTest.tame_recovery
 PASS QV.PrimeTest.translate
+PASS QV.Principal.determinant_nonzero
+PASS QV.Principal.even_avoids_resonance
+PASS QV.Principal.filtration_torsion
+PASS QV.Principal.finite_order_criterion
+PASS QV.Principal.high_degree_subring
+PASS QV.Principal.lift_equality
+PASS QV.Principal.no_fixed_subquotient
+PASS QV.Principal.packet_sum
+PASS QV.Principal.packet_term
+PASS QV.Principal.packet_value
+PASS QV.Principal.projection_on_line
+PASS QV.Principal.projection_on_ring
+PASS QV.Principal.quotient_surjects
+PASS QV.Principal.reciprocal_const
+PASS QV.Principal.reciprocal_root
+PASS QV.Principal.recover_first
+PASS QV.Principal.resonance_weight
+PASS QV.Principal.subobject_avoids
+PASS QV.Principal.subquotient_bijective
+PASS QV.Principal.trace_recurrence
 PASS QV.Probe.affine_cancel
 PASS QV.Probe.affine_complex
 PASS QV.Probe.all_zeros

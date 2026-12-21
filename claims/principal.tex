@@ -1,0 +1,404 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=29mm,top=27mm,bottom=27mm,headheight=14pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs,xcolor,fancyhdr,microtype,enumitem}
+\definecolor{ink}{HTML}{172940}
+\definecolor{teal}{HTML}{086A68}
+\usepackage[colorlinks=true,linkcolor=teal,urlcolor=teal,citecolor=teal,pdftitle={The Arthur filtration on the principal spectrum},pdfauthor={Research draft}]{hyperref}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\footnotesize\color{teal}\textsc{Langlands research}\enspace / \enspace Principal spectrum}
+\fancyhead[R]{\footnotesize\color{ink}Review draft \enspace 21 December 2026}
+\fancyfoot[L]{\footnotesize\color{ink}The Arthur filtration on the principal spectrum}
+\fancyfoot[R]{\footnotesize\color{ink}\thepage}
+\renewcommand{\headrulewidth}{0.35pt}
+\setlength{\parskip}{3pt}
+\setlength{\parindent}{1em}
+\setlist{itemsep=3pt,topsep=4pt,leftmargin=1.6em}
+\setlength{\emergencystretch}{1.8em}
+\allowdisplaybreaks[2]
+\newtheorem{thm}{Theorem}
+\newtheorem{lem}[thm]{Lemma}
+\newtheorem{cor}[thm]{Corollary}
+\newtheorem{prop}[thm]{Proposition}
+\newcommand{\A}{\mathbb A}
+\newcommand{\C}{\mathbb C}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\OO}{\mathcal O}
+\newcommand{\GL}{\mathrm{GL}}
+\newcommand{\authnote}[1]{{\small\noindent\color{teal}#1\par}}
+\newcommand{\F}{\mathbb F}
+\newcommand{\SL}{\mathrm{SL}}
+\newcommand{\SO}{\mathrm{SO}}
+\newcommand{\Sp}{\mathrm{Sp}}
+\newcommand{\cusp}{\mathrm{cusp}}
+\newcommand{\disc}{\mathrm{disc}}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\LL}{\mathcal L}
+\newcommand{\bC}{\mathcal C}
+\newcommand{\U}{\mathbb U}
+\newcommand{\Spec}{\operatorname{Spec}}
+\newcommand{\Hom}{\operatorname{Hom}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\rank}{\operatorname{rk}}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\cO}{\mathcal O}
+\newcommand{\inv}{^{-1}}
+\newcommand{\mt}{\mathfrak m}
+\newcommand{\Frob}{\operatorname{Frob}}
+\newcommand{\ch}{\operatorname{ch}}
+\newcommand{\Tr}{\operatorname{tr}}
+\newcommand{\vol}{\operatorname{vol}}
+\newcommand{\wh}{\widehat}
+\newcommand{\Sym}{\mathrm{Sym}}
+\newcommand{\PGL}{\mathrm{PGL}}
+\newcommand{\Bun}{\operatorname{Bun}}
+\newcommand{\im}{\operatorname{im}}
+\newcommand{\Nil}{\mathcal N}
+\newcommand{\Lie}{\operatorname{Lie}}
+\newcommand{\Ad}{\operatorname{Ad}}
+\newcommand{\Hil}{\mathfrak H}
+\newcommand{\LS}{\operatorname{LS}}
+\newcommand{\Ind}{\operatorname{IndCoh}}
+\newcommand{\Pic}{\operatorname{Pic}}
+\newcommand{\Exc}{\operatorname{Exc}}
+\newcommand{\Supp}{\operatorname{Supp}}
+\newcommand{\fg}{\mathfrak l}
+\newcommand{\res}{\operatorname{res}}
+\newcommand{\half}{\frac12}
+\newcommand{\pr}{\mathrm{pr}}
+\newcommand{\ar}{\mathrm{arithm}}
+\newcommand{\fr}{\mathrm{fr}}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\Gm}{\mathbb G_m}
+\newcommand{\End}{\operatorname{End}}
+\begin{document}
+\begin{center}
+{\Large\bfseries\color{ink}The Arthur filtration on the principal spectrum\par}
+\medskip
+{\small\color{teal}A comparison for split semisimple groups over curves}
+\end{center}
+\authnote{Research draft for independent review, 21 December 2026.}
+
+\begin{abstract}
+We give a proposed comparison of the canonical orbit filtration on compact functions with the Hilbert decomposition of the principal unramified spectrum. For the projective line the argument applies to the entire space in every split semisimple type under the geometric hypotheses. For any curve it gives a localized calculation on the component with trivial geometric semisimplification. The polynomial to be inverted is the determinant of one minus Frobenius on first cohomology tensored with the adjoint representation. When this polynomial is generically nonzero on each Arthur family, localization can be removed from the comparison on this component. The condition holds in particular if no normalized Frobenius eigenvalue on first cohomology is a root of unity. The proof uses the arithmetic trace, the orbit quotients of Gaitsgory, Lafforgue and Raskin, and the unramified spectral formula of Kazhdan and Okounkov.
+\end{abstract}
+
+\section{Results}
+Let $X/\F_q$ be a smooth projective geometrically connected curve with function field $F$, and $G$ a split connected semisimple group with dual $L$. Write $B_G=G(F)\backslash G(\A)/G(\OO)$, $C_X=\C_c(B_G)$, and $\Hil_X=L^2(B_G)$ with the automorphic measure. Use the usual identification with functions on $\Bun_G(\F_q)$, in the notation of \cite{gen}. On the geometric side use the characteristic hypotheses of \cite[Section 0.1.9]{GR} and its unramified comparison, with the orbit calculations of \cite{GLR}. Use geometric Frobenius, an identification $k=\overline{\Q}_\ell\simeq\C$ with $\ell\nmid q$, and positive square roots for normalized Satake.
+
+Write $\HH$ for the simultaneous spherical algebra and
+\[
+                     A=\C[L]^L=\C[T]^W
+\]
+for a maximal torus $T$ in $L$ with Weyl group $W$. We use the map $\HH\to A$ which on the place $v$ sends a character $\chi$ under Satake to $t\mapsto\chi(t^{\deg v})$. Let $\mathcal P_X\subset C_X$ be the span of the incomplete Eisenstein series from the split Borel on compactly supported torus functions that depend only on degrees. Put $\Hil_X^\pr=\overline{\mathcal P_X}$. Thus we allow every degree character and use the trivial character on the degree-zero class group. The algebra acts on these tests through $A$. We reserve $C_X^0$ for the summand of the geometric trace with trivial semisimplification of the \emph{geometric} monodromy. We will see that it is a simultaneous Hecke summand and contains $\mathcal P_X$.
+
+Let $O$ be a nilpotent orbit in $\fg=\Lie L$ with triple $\phi:\SL_2\to L$, diagonal cocharacter $h$ and centralizer $H=Z_L(\phi)$. Define
+\[
+    a=h(\sqrt q),\qquad
+    S_O=\im\bigl(H_{\rm cpt}\longrightarrow L/\!/L,\ c\longmapsto[ac]\bigr)
+\]
+using a maximal compact subgroup of $H$, with all its components. The $S_O$ are disjoint compact sets \cite[Lemma 3.1.3]{gen}. By \cite[Theorem 2]{KO} the principal Hilbert space splits as $\bigoplus_O\Hil^\pr_{X,O}$ over these sets. In particular this decomposition is an analytic input. The question here is to find the \emph{actual compact subspaces} that project to the individual collections of summands.
+
+For any lower set $Y$ in the orbit closure order let $F_Y\subset C_X$ be the canonical filtration of \cite{gen,GLR}, and set
+\[
+ F_Y^0=F_Y\cap C_X^0,\qquad
+ M_O^0=F_{\overline O}^0/F_{\overline O\setminus O}^0.
+\]
+Write $\Hil^\pr_{X,Y}=\bigoplus_{O\in Y}\Hil^\pr_{X,O}$. Let $\beta$ range over the eigenvalues with multiplicity of geometric Frobenius on $H^1(X_{\overline{\F}_q},k)$. Put
+\begin{equation}\label{eq:D}
+                D_X(t)=\prod_{\beta}\det_{\fg}(1-\beta\Ad(t)).
+\end{equation}
+This is a class function, hence a member of $A$. The empty product is one. Write $D=D_X$ when no confusion is possible.
+
+\begin{thm}[Proposed comparison]\label{thm:main}
+Assume the geometric inputs above and suppose that, for every $O$, $D(ac)$ is not identically zero on any connected component of $H$. Then
+\begin{equation}\label{eq:main}
+ C_X^0=\mathcal P_X,\qquad
+ F_Y^0=C_X\cap\Hil^\pr_{X,Y},\qquad
+ \overline{F_Y^0}^{\,\Hil_X}=\Hil^\pr_{X,Y}.
+\end{equation}
+The natural projection $M_O^0\to\Hil^\pr_{X,O}$ is injective with dense image, inducing an isomorphism from the locally Hecke-finite subspace onto the discrete part. These filtrations on the principal summand are rational and independent of the coefficient identification.
+\end{thm}
+
+\begin{cor}\label{cor:cases}
+The hypothesis on $D$ holds if no $\beta/\sqrt q$ is a root of unity. For $X=\PP^1$ the conclusions apply to $C_X$ and $\Hil_X$ in their entirety. In particular this gives the comparisons of \cite[Conjectures 3.3.2, 3.3.3 and 3.3.9]{gen} over the rational function field with the geometric assumptions stated above.
+\end{cor}
+\begin{proof}
+Each component of $H$ contains a finite-order element. Indeed the compact subgroup meets each component, and finite-order elements are dense in the closure of the cyclic subgroup generated by any compact element, by the structure of compact abelian Lie groups. For such a $c$, eigenvalues of $\Ad(ac)$ have the form $q^{j/2}\zeta$ with $j$ integral and $\zeta$ a root of unity. By purity \cite{Deligne} $|\beta|=\sqrt q$, so a zero would require $j=-1$ and $\beta/\sqrt q=\zeta^{-1}$. The projective-line assertion about the whole space follows from Proposition~\ref{prop:line} below.
+\end{proof}
+
+We also give a localized calculation without any hypothesis on the eigenvalues. For $O$ write $I_O$ for the ideal of $f\in A$ satisfying $f(ac)=0$ for every $c\in H$.
+\begin{thm}[Proposed localized formula]\label{thm:loc}
+For every $X$ under the same geometric inputs the inclusion of compact tests induces
+\begin{equation}\label{eq:local}
+           \mathcal P_X[D^{-1}]\simeq C_X^0[D^{-1}]\simeq A[D^{-1}].
+\end{equation}
+For any choice of free generator, the submodule $F_Y^0[D^{-1}]$ corresponds to
+\begin{equation}\label{eq:ideals}
+                        \bigcap_{O\notin Y} I_O A[D^{-1}].
+\end{equation}
+For the spectral projection within $\Hil_X^\pr$ to $D\ne0$, the image of $F_Y^0$ after orthogonal projection to this part has closure exactly the corresponding part of $\Hil^\pr_{X,Y}$.
+\end{thm}
+The last assertion allows $F_Y^0$ to have components orthogonal to the principal spectrum before the projection. In \eqref{eq:local} and \eqref{eq:ideals} empty open sets on individual Arthur families contribute nothing.
+\section{The degree spectrum}
+We record the separation from other geometric monodromies. In this argument there need be no rational point on $X$.
+
+\begin{lem}\label{lem:powers}
+The map $\HH\to A$ above is onto.
+\end{lem}
+\begin{proof}
+Every sufficiently large integer is the degree of a closed point. Indeed by the Weil bounds and M\"obius inversion the number of points of exact degree $j$ is asymptotic to $q^j/j$. Fix $N$ such that all degrees at least $N$ occur. For every representation $V$ of $L$ of dimension $d$ one has
+\begin{equation}\label{eq:power}
+ \chi_V(t)=\sum_{i=1}^d(-1)^{i-1}
+       \chi_{\wedge^i V^\vee}(t^N)\chi_V(t^{1+iN}).
+\end{equation}
+Indeed for each eigenvalue $z$ of $V(t)$,
+$\det(1-z^N V(t^N)^{-1})=0$. Expand, multiply by $z$ and sum with multiplicities. This gives \eqref{eq:power}. All terms on the right are in the image, and characters span $A$.
+\end{proof}
+
+Write $\mathcal X_L$ for the arithmetic stack of unramified Weil systems with group $L$, and $R=\Gamma(\mathcal X_L,\OO)$ for its excursion algebra. Let $\mathcal X_L^0$ denote its part over the component of the trivial geometric system. These are the stacks with restricted variation and arithmetic structure of \cite[Sections 24--25]{AGK}. We use the following facts of \cite[Sections 3.6--3.7, Theorem 4.4.2]{Exc}. The ring $R$ is ordinary and finite over the Satake algebra at one place. Its component rings are reduced. The closed points of its spectrum are the semisimple Weil systems. The geometric components are labeled by geometric semisimplification \cite[Proposition 3.7.2]{AGK}. Write $R^0$ for the factor corresponding to $\mathcal X_L^0$.
+
+\begin{lem}\label{lem:component}
+Evaluation on constant geometric systems with Frobenius $t$ identifies $R^0$ with $A$. The idempotent cutting out this factor is the image of a simultaneous spherical operator.
+\end{lem}
+\begin{proof}
+A semisimple Weil system with trivial geometric semisimplification has trivial geometric restriction. Indeed in a faithful representation its geometric image has unipotent Zariski closure, normal in the reductive Weil closure. The closed points of $\Spec R^0$ thus come from $t\in L$ up to semisimple conjugacy. The restriction homomorphism $R^0\to A$ is defined using the algebraic family of constant systems with the indicated Weil identification. It is injective by reducedness and surjective by Lemma~\ref{lem:powers}.
+
+No point of another component has the same Hecke character as any of these points. Compose with a faithful representation into a general linear group. Equality of all the Frobenius multisets gives equality of the semisimple systems there \cite[Theorem 4.4.2(b)]{Exc}, and hence trivial geometric restriction. This uses no general assertion that elementwise conjugacy implies conjugacy of two arbitrary $L$-systems. The simultaneous Hecke image in $R$ is a finite type algebra and the map onto its spectrum from $\Spec R$ is finite, by the finiteness at one place. The two images under this map are therefore disjoint closed sets. The characteristic idempotent of this partition gives the last assertion.
+\end{proof}
+
+The comparison of \cite[Theorem 1.3.9 and Corollary 1.5.6]{GR} uses a Frobenius-stable open and closed union of geometric components. The spherical action on the trace comes from $R$ by \cite[Sections 1.1 and 2.4]{GLR}. In particular on compact tests the operator of Lemma~\ref{lem:component} projects onto $C_X^0$. It preserves the canonical filtration. On the Hilbert space it is an orthogonal projection, since spherical operators are bounded and normal with adjoints in the same commuting algebra and compact tests are dense.
+
+\begin{lem}\label{lem:incl}
+One has $\mathcal P_X\subset C_X^0$. In particular the trivial geometric component belongs to the selected union. The orthogonal projection $\Hil_X\to\Hil_X^\pr$ maps $C_X$ onto $\mathcal P_X$.
+\end{lem}
+\begin{proof}
+On torus degrees the Hecke action is by normalized parabolic Satake. Fourier transform in the degree lattice is Laurent polynomial transform. Hence on the image of these packets the action factors through $\HH\to A$. The preceding idempotent acts as one there. This is a nonzero space, for instance by summing a nonnegative packet of degree zero at the trivial bundle. This proves the first two assertions.
+
+For the last assertion use \cite[Equation (9.3)]{BL}. Compact tests are spanned by pseudo-Eisenstein sums of compact cuspidal tests on the various Levis, including $G$. For the split torus the degree-zero group is finite at this level, and averaging over it splits off the tests depending only on degrees. The remaining tests there and all cuspidal packets on the strictly larger Levis are orthogonal to $\mathcal P_X$. Here are details. Pair a compact packet against the ordinary Eisenstein family from degree characters on the torus. Unfolding against the packet gives the cuspidal component of the constant term on its Levi, using the usual Bruhat formula \cite[Sections 6 and 9]{BL}. On a nontoral Levi every surviving term is properly induced, hence orthogonal to the cuspidal tests by unfolding on that Levi. On the torus all the terms are characters of degrees, so the packet with vanishing degree-wise average gives zero. This holds in a convergence region. Taking Laurent coefficients by integrating over the arguments of the inducing parameters there gives orthogonality to the compact degree packets. Absolute convergence on the finite support of the test suffices. One may take complex conjugates of the compact tests to pass from the bilinear formula to Hilbert orthogonality. This proves the assertion about projection.
+\end{proof}
+
+\subsection{A generator on the projective line}
+\begin{prop}\label{prop:line}
+On $\PP^1$ and for a fixed rational place, the spherical algebra at that place acts freely with one generator on the compact test space, the generator being the point mass at the trivial bundle. In addition $\mathcal P_{\PP^1}=C_{\PP^1}$. These assertions do not use the geometric comparison.
+\end{prop}
+\begin{proof}
+The Grothendieck--Harder classification identifies the bundles with dominant cocharacters $\mu$ of $G$, by forming the bundle from $\OO(1)$ and $\mu$. See \cite[Theorem 3.3, Corollary 3.5]{An}. Over the finite field the constant torsor in that classification is trivial by Lang's theorem. Write $b_0$ for the trivial point mass and $T_\lambda$ for the indicator of the double coset of $\lambda(\varpi)$ at the rational place. With right convolution $T_\lambda b_0$ is supported on bundles obtained from the trivial one by the inverse modification, and the split bundle labeled by $\lambda$ occurs with positive coefficient.
+
+For every dominant weight $\delta$ of $G$, use a highest weight representation with that highest weight. The associated vector bundle for a modification in this support embeds in a sum of copies of $\OO(\langle\delta,\lambda\rangle)$ by the pole bound in that representation. If its type is $\mu$, the top weight gives a line of degree $\langle\delta,\mu\rangle$, so
+\[
+            \langle\delta,\mu\rangle\le\langle\delta,\lambda\rangle.
+\]
+This argument only uses the weights, so Weyl modules suffice in positive characteristic. Take positive multiples of the fundamental weights that belong to the character lattice. They separate the cocharacters and bound a finite lower set among dominant cocharacters, by the nonnegativity of the inverse Cartan matrix in each simple factor. Therefore triangularity gives a basis, proving the first assertion.
+
+Finally the degree-zero Borel packet is a nonzero multiple of $b_0$. The torus bundle is trivial, and so is its lift through a Borel, since the successive root-height quotients of the split radical are vector groups and $H^1(\PP^1,\OO)=0$. The packet is nonzero by evaluation at the trivial bundle. Hecke stability and the first assertion give the last claim.
+\end{proof}
+\section{Removing the dependence on first cohomology on an open set}\label{sec:et}
+In this section the group on the spectral side is $L$. For clarity we write $\mathcal X_L(X)$ with the curve displayed. Restricting the arithmetic stack to $D\ne0$ means taking the inverse image of the principal open in $\Spec A$ on its geometrically trivial component. Use the \emph{same} function $D_X$ on the projective-line side.
+
+\begin{lem}\label{lem:unipotent}
+Every classical point of $\mathcal X_L^0(X)$ over a closed point $[t]$ with $D_X(t)\ne0$ has trivial geometric monodromy. Its Frobenius matrix may still be nonsemisimple.
+\end{lem}
+\begin{proof}
+Choose a geometric base point and an element of degree one of the Weil group. Let $s$ be its image and $U$ the Zariski closure of the geometric monodromy. The latter is unipotent, since every geometric composition factor of a faithful representation is trivial. Its Lie algebra $\mathfrak u$ is stable under $\Ad(s)$. The semisimple conjugacy class of $s$ is $[t]$, by restriction of the Weil semisimplification to the chosen element and the character criterion for semisimple classes.
+
+Here the geometric semisimplification is taken in the sense of components of the restricted geometric stack, so every composition factor in the definition of $U$ is trivial even when the original system is nonsplit. If $U\ne1$, its quotient by the commutator subgroup is a nonzero vector group, with underlying vector space $V=\mathfrak u/[\mathfrak u,\mathfrak u]$. The geometric monodromy followed by this quotient gives a nonzero character with values in $V$ satisfying the Weil covariance relation for $s$. In cohomological terms it is a nonzero invariant in
+\[
+                 H^1(X_{\overline{\F}_q},k)\otimes V .
+\]
+Indeed geometric homomorphisms to an additive group compute degree-one cohomology with constant coefficients, and conjugation by the chosen Weil element gives exactly the invariance. But $V$ is a subquotient of $\fg$ with the $\Ad(s)$ action. The eigenvalues for the tensor product with $\fg$ are unchanged on replacing $s$ by its semisimple part. The asserted invariant is impossible by \eqref{eq:D}.
+\end{proof}
+
+\begin{prop}\label{prop:etale}
+Let $f:X\to\PP^1$ be a nonconstant morphism over $\F_q$. Pullback is an isomorphism of derived stacks
+\begin{equation}\label{eq:et}
+ f^*:\mathcal X_L(\PP^1)|_{D_X\ne0}
+                 \ \xrightarrow{\ \sim\ }\ \mathcal X_L^0(X)|_{D_X\ne0}.
+\end{equation}
+The morphism on the common coarse open set is the identity.
+\end{prop}
+\begin{proof}
+Such a map exists by choosing a nonconstant rational function. Pullback of systems with restricted variation commutes with Frobenius, so it induces the displayed morphism on fixed points. Use frames at a geometric point upstairs and its image downstairs. The framed arithmetic spaces are derived affine and almost of finite type, by \cite[Theorem 24.1.4 and Section 25.1.1]{AGK} and the quotient description of \cite[Sections 3.6--3.7]{Exc}. One can also obtain the framed fixed equations by adding the matrix of the Weil identification to the framed geometric equations.
+
+The geometric fundamental group of $\PP^1$ is trivial. By Lemma~\ref{lem:unipotent} the map on framed classical points over $k$ is therefore a bijection on this open. Indeed constant systems with their Weil identification have one arbitrary matrix $s\in L(k)$ in a frame, on either side. The map sends the matrix to itself. This proves the assertion on the reduced coarse rings as well.
+
+For the infinitesimal comparison, at a system $\sigma$ the tangent complex before framing is
+\begin{equation}\label{eq:tangent}
+       \operatorname{Fib}\bigl(F_{\rm geom}-1:
+       R\Gamma(\overline X,\fg_\sigma)
+          \longrightarrow R\Gamma(\overline X,\fg_\sigma)\bigr)[1].
+\end{equation}
+Here $\overline X=X_{\overline{\F}_q}$ and the operator includes the Weil identification of the coefficient system. This is the fixed-point tangent formula applied to the deformation complex for local systems \cite[Sections 2.2, 2.4 and 24.5]{AGK}. The coefficient system at the given point is constant geometrically. The pullback on geometric $H^0$ is the identity, and on $H^2$ it is multiplication by $\deg f$ after the trace identifications. The latter is invertible in characteristic zero. The cofiber of pullback of the two geometric cochain complexes has only $H^1(\overline X,k)\otimes\fg$, in degree one. On it the operator is Frobenius tensored with $\Ad(s)$, whose difference from one is invertible. Thus the map of \eqref{eq:tangent} is an equivalence. Passing to frames preserves the equivalence by taking fibers over the same tangent complex of $BL$.
+
+For precision, the relative cotangent complex of the framed map is almost perfect, with zero fibers at all closed points by the calculation. It vanishes by derived Nakayama, or by taking the highest nonzero cohomology sheaf on an affine open. Thus the map is formally \'etale by the square-zero lifting criterion for the cotangent complex \cite[Section 3.4, in particular Corollary 3.4.10]{DAG}. Its classical truncation is \'etale since it is of finite presentation. An \'etale morphism of finite type $k$-schemes bijective on closed points here is an isomorphism. Indeed the complement of the diagonal in the fiber product would have a closed $k$-point if nonempty, so it is an open immersion, and its image misses no closed point. Finally the equivalence upgrades through successive square-zero Postnikov extensions of a connective test algebra by formal \'etaleness, and then by nilcompleteness. This gives the derived isomorphism on the framed spaces. The construction is equivariant for change of frame, proving \eqref{eq:et}.
+\end{proof}
+
+\subsection{Consequences for ordinary functions}
+The arithmetic trace in \cite[Equations (1.2), (2.4) and Remark 2.1.3]{gen}, together with \cite[Section 1.5]{GR}, gives an $A$-module identification
+\[
+          C_X^0\simeq R\Gamma(\mathcal X_L^0(X),\Psi\omega_{\mathcal X_L^0(X)}).
+\]
+We use the ordinary quasi-coherent image $\Psi\omega$ of the ind-coherent dualizing object. This is where we use membership of the trivial component in the selected union from Lemma~\ref{lem:incl}. Restriction to a principal open of the affine quotient computes localization of these sections. In the framed presentation this is localization by an invariant function followed by invariants for a reductive group in characteristic zero, which commute with that localization. The dualizing complex and its underlying quasi-coherent object restrict to the corresponding objects on the open.
+
+Consequently Proposition~\ref{prop:etale} identifies $C_X^0[D^{-1}]$ as an $A[D^{-1}]$-module with $C_{\PP^1}[D^{-1}]$. For the projective line the entire geometric component is trivial. By Proposition~\ref{prop:line}, and the action at a rational point there, the resulting module is free of rank one. In particular
+\begin{equation}\label{eq:cyclic}
+             \dim C_X^0/\mt_t C_X^0=1\quad\text{if }D(t)\ne0,
+\end{equation}
+where $\mt_t\subset A$ is the ideal of $[t]$. It is important here that the derived isomorphism was on the whole indicated open. Comparing only tangent complexes at the semisimple matrices without Lemma~\ref{lem:unipotent} would not by itself identify the sections.
+\section{Spectral measure away from the determinant divisor}\label{sec:KO}
+Here we verify the precise contribution of each compact family on the open set. We use \cite[Theorems 2, 3 and 5, Equations (39)--(42), (49)--(50), (153)]{KO}. Our $L$ is the complex group denoted $G$ there. We write $x^\alpha$ for the root characters on $T$. The positive system below can be chosen to match the projector $P_+$ there.
+
+\begin{lem}\label{lem:measure}
+On $S_O\cap\{D\ne0\}$ the spectral measure of $\Hil_X^\pr$ has the measure class of the image of Haar measure on $H_{\rm cpt}$ under $c\mapsto[ac]$, restricted to this open. The multiplicity is one almost everywhere there.
+\end{lem}
+\begin{proof}
+We give an explicit packet for the nonvanishing assertion. Use the Laurent polynomial $\psi$ of the zeta factorization in \cite[Section 1.3.7]{KO}. Its zeros occur among $\beta^{-1}$, by choosing one from each reciprocal pair $\beta,q/\beta$ of Frobenius eigenvalues with multiplicities, as in Equation (41) there. Set $\Psi(x)=\psi(x)/(1-x^{-1})$. On torus Laurent inputs $b$ the projector is
+\[
+     P_+b=\sum_{w\in W} w\left(b
+          \prod_{\alpha>0}\frac{\Psi(x^\alpha)}{\Psi(q^{-1}x^\alpha)}\right).
+\]
+Use the polynomial
+\[
+             b_*=\prod_{\alpha<0}\psi(x^\alpha)
+                          \prod_{\alpha>0}\psi(q^{-1}x^\alpha).
+\]
+It is the degree transform of a compact torus packet. In the rational function field cancellation gives
+\begin{equation}\label{eq:packet}
+ P_+ b_*=\prod_{\alpha}\psi(x^\alpha)
+        \cdot\sum_{w\in W} w\left(
+                \prod_{\alpha>0}\frac{1-qx^{-\alpha}}{1-x^{-\alpha}}\right)
+      =\prod_{\alpha}\psi(x^\alpha)\cdot\sum_{w\in W}q^{\ell(w)} .
+\end{equation}
+For the last identity the middle sum has no poles. At a generic point of a component of $x^\alpha=1$ the terms pair by the corresponding reflection, which acts as the identity there and inverts $x^\alpha$. The opposite simple principal parts cancel. This works for nonprimitive roots as well, since the divisors are reduced in characteristic zero. Distinct nonproportional roots have no common divisor. The sum is therefore Laurent polynomial and bounded at either end along every regular cocharacter. Taking a generic such cocharacter to separate the finitely many exponents shows the sum is constant. Letting positive roots tend to infinity gives the value displayed.
+
+On $D\ne0$ all the factors $\psi(x^\alpha)$ are nonzero. The shifted factors $\psi(q^{-1}x^\alpha)$ are also nonzero. Indeed their vanishing requires $x^\alpha=q/\beta$, and $q/\beta$ is itself a Frobenius eigenvalue, so the inverse root gives a zero in $D$.
+
+Check also the density factor $|\Psi_e|$ of \cite[Theorem 5]{KO}, with $e$ the raising element. In Equation (153) there the constant factor $\Psi(q^{-1})^{-2\operatorname{rk} L}$ is nonzero. The factors of the numerator are $\Psi$ on the weights of the shifted transverse slice, and those of the denominator are $\psi$ on $\Lie H$ and $\Psi$ on the positive part of $\Lie Z_L(e)$. More explicitly decompose
+\[
+             \fg=\bigoplus_{j\ge0} \Sym^j(\C^2)\otimes V_j
+\]
+for the triple with multiplicity spaces carrying $c$. For any eigenvalue $z$ of $c$ on $V_j$ the slice arguments are $q^{-1-j/2}z$ and the centralizer arguments are $q^{j/2}z$. Use the latter in $\psi$ for $j=0$ and in $\Psi$ for $j>0$. At compact $c$ the denominators $1-x^{-1}$ of the indicated $\Psi$ factors are nonzero by the absolute values. All $\psi$ factors are nonzero on the specified open (including weight zero), by the preceding test on adjoint weights and their shifts. Thus the density has finite strictly positive absolute value there.
+
+The norm identity and \eqref{eq:packet} give the full stated measure class, since the one packet is nonzero at every such parameter and the transform intertwines the spherical action. Here one can apply the norm identity also to arbitrary spherical multiples of the packet. The multiplicity assertion follows from the scalar model of \cite[Theorem 2]{KO}. In a convention with inverted Satake parameters replace $t$ by $t^{-1}$. The determinant is unchanged by self-duality of the adjoint representation, and $a^{-1}c^{-1}$ is conjugate to $ac^{-1}$ by the triple.
+\end{proof}
+
+\begin{prop}\label{prop:split}
+The inclusion $\mathcal P_X\to C_X^0$ is split over $A$, and is an isomorphism after inverting $D$.
+\end{prop}
+\begin{proof}
+By Lemma~\ref{lem:incl} the orthogonal projection restricts to a retraction on compact functions. It commutes with the Hecke action since $\mathcal P_X$ is stable under the algebra including its adjoints. Thus it is $A$-linear by Lemma~\ref{lem:powers}. The localization of $\mathcal P_X$ is nonzero. For example the packet \eqref{eq:packet} has nonzero norm on the compact torus for $O=0$, on which $D$ never vanishes by absolute values. No power of $D$ kills this packet. Now \eqref{eq:cyclic} and the free module calculation preceding it give a splitting of a free rank-one module over the domain $A[D^{-1}]$. Such a module has no proper nonzero summand.
+\end{proof}
+
+\begin{lem}\label{lem:evaluate}
+For almost every spectral $[t]$ with $D(t)\ne0$ in the principal Hilbert space, the map taking a compact test in $C_X^0$ to the spectral value of its principal projection has kernel $\mt_t C_X^0$.
+\end{lem}
+\begin{proof}
+In a spectral realization, choose measurable fields for a countable basis of the compact space and extend linearly. Off a common null set evaluation is $A$-linear for the character $[t]$, by using a countable basis of $A$ and the Hecke intertwining property. It is nonzero there since the images span a dense space in the direct integral, or by \eqref{eq:packet}. It therefore factors through the one-dimensional quotient \eqref{eq:cyclic} with the given kernel. We take the measure class of the nonzero fibers throughout.
+\end{proof}
+\section{The algebraic orbit quotients}\label{sec:orbits}
+We detail the use of the geometric inputs. For $O$ represented by $\phi$ and $H=Z_L(\phi)$, let $S_H$ be the arithmetic coarse space for $H$ on the part with trivial geometric semisimplification. Under \cite[Corollary 1.1.7, Theorems 1.2.6, 1.2.9 and Corollary 1.4.8]{GLR}, there is a line bundle $\mathcal L_O$ with
+\begin{equation}\label{eq:line}
+                         M_O^0=\Gamma(S_H,\mathcal L_O).
+\end{equation}
+The scheme $S_H$ is affine and reduced. Its map to $\Spec A$ is finite \cite[Lemma 2.3.3]{GLR}. On points this is the shift
+\begin{equation}\label{eq:shift}
+                           [c]\longmapsto[ac]
+\end{equation}
+from the semisimple classes in $H$, without a compactness restriction. The exact filtration satisfies the intersection and sum identities for any two lower sets.
+
+Indeed these statements are obtained by taking the summand of each trace for the idempotent of Lemma~\ref{lem:component}. The trace on selected components suffices since the trivial geometric component is selected. More explicitly, the support categories on the whole stack split over the chosen component and its complement. This splitting is compatible with Frobenius, the action on the traces being the projections for the corresponding idempotents as in \cite[Section 1.1.4]{GLR}. In the orbit formula the action is the shifted one. Its geometric restriction is just composition with $H\to L$ since the shift factors through degree. A semisimple $H$-system has reductive Zariski closure and its geometric image has reductive closure by normality. Thus trivial geometric semisimplification in $L$ forces trivial geometric restriction in $H$. Conversely a constant geometric $H$-system gives such a system in $L$. The $L$-system after the shift is still semisimple since the additional torus commutes with the image of $H$. These assertions also follow by describing the arithmetic components using \cite[Section 3.7]{Exc}.
+
+There is a morphism $H\to S_H$ given by taking $c$ as Weil identification of a geometrically constant system. It hits every closed point. We use the following consequences:
+\begin{enumerate}
+\item On localizing \eqref{eq:line} by $D$, a nonzero section is detected on a nonempty relatively open subset of compact $c$ with $D(ac)\ne0$ in at least one component. In particular it is detected on a set of positive Haar measure. Indeed the section is nonzero at a closed point by reducedness. Its pullback is nonzero on a nonempty algebraic open of a component of $H$. The maximal compact meets each component in a Zariski dense set, by complexification of its identity component and translation.
+\item Under the extra hypothesis of Theorem~\ref{thm:main}, multiplication by $D$ is injective on each $M_O^0$. A section killed by $D$ vanishes on the dense open in each component of $H$, hence at every closed point. By the finite filtration $D$ is then injective on $C_X^0$ and all the filtered subquotients used below.
+\end{enumerate}
+
+\begin{lem}\label{lem:open}
+For $[t]=[ac]\in S_O$, $c\in H_{\rm cpt}$, the only orbit quotient indexed by $O'\ge O$ whose support contains $[t]$ is $M_O^0$. There is a unique point of $S_H$ above $[t]$.
+\end{lem}
+\begin{proof}
+Write $\fg_j$ for the weight spaces of $h$, pick $t=ac$ and put
+\[
+        J=Z_L(t),\qquad V=\ker(\Ad(t)-q)=\fg_2^c .
+\]
+Then $\Lie J=\fg_0^c$ by absolute values. The raising element $e$ is in $V$. Its $J^\circ$-orbit is open there as in \cite[Lemma 3.1.3]{gen}. Indeed the infinitesimal orbit map is raising, up to sign, from weight zero to two in the triple representation on $\fg^c$. This is surjective. Every alternative presentation $t=a'c'$ from any orbit quotient therefore has its raising element $e'\in V\subset\overline{O}$, proving the exclusion of larger orbits.
+
+For the uniqueness in the same orbit we must still allow a semisimple $c'$ without a compactness condition. Consider the sum of the squares of $2\log_q|\lambda|$ over the eigenvalues of $\Ad(t)$ with multiplicities. For $t=ac$ this is the sum of the squared weights of $h$ on $\fg$. For $t=a'c'$ with $O'=O$, the sum of squared weights is unchanged. Each irreducible string of length $d$ with multiplicity-space eigenvalue $z$ of $c'$ adds
+\[
+                        d(2\log_q|z|)^2
+\]
+since its weights have sum zero. All additions must vanish. Hence all eigenvalues of $\Ad(c')$ have absolute value one. Its grading $h'$ on $\fg$ is therefore recovered from the absolute values for $t$, so is the same as $h$. The cocharacters coincide since $L$ is semisimple with finite center. In particular $a'=a$ and $c'=c$ after placing the two products at the same $t$.
+
+The orbit of $e'$ under $J^\circ$ is again open by the same infinitesimal calculation. The two open orbits in $V$ coincide. A conjugation in $J^\circ$ matching the raising elements preserves the grading and $c$. The lowering operator is determined by the other two operators since raising is injective from weight $-2$ to weight zero. The whole triples thus match, and the original two presentations determine the same $H$-conjugacy class. This also proves that the map from the compact classes for different $O$ has disjoint images.
+\end{proof}
+
+Let $Y^-_O=\{O':O'\not\ge O\}$. On passing to $C_X^0/F_{Y^-_O}^0$ the first quotient is $M_O^0$ with only strictly larger orbits remaining. Localizing at $[t]\in S_O$ therefore gives $M_O^0$ localized there. Evaluation at the point above $[t]$ gives a nonzero map
+\begin{equation}\label{eq:map}
+           \lambda_t:C_X^0\longrightarrow\mathcal L_O|_{[c]} .
+\end{equation}
+Its restriction to $F_{\overline O}^0$ is ordinary evaluation of the orbit section. Surjectivity onto the fiber follows since the base of the line bundle is affine. Whenever $D(t)\ne0$ its kernel is exactly $\mt_t C_X^0$ by \eqref{eq:cyclic}. Thus at almost every such spectral point the natural analytic evaluation of Lemma~\ref{lem:evaluate} has this very kernel.
+\section{Identification of the filtration}
+\begin{proof}[Proof of Theorem~\ref{thm:loc}]
+The free module identification follows from Proposition~\ref{prop:split} and the comparison with the projective line. Choose a generator $b$ of $C_X^0[D^{-1}]$. For each compact parameter $[t]\in S_O$ with $D(t)\ne0$, the extended $\lambda_t$ on $b$ is nonzero. Thus on $f b$ vanishing is equivalent to $f(t)=0$. For $O\notin Y$ the lower set $Y$ is contained in $Y^-_O$, so the vanishing holds for every element of $F_Y^0[D^{-1}]$. On each component of $H$ where the open is nonempty the compact points in the open are Zariski dense. It follows that $f$ is in $I_O A[D^{-1}]$. Explicitly one may write $f=g/D^n$. If $g$ vanishes on all the components meeting the open then $Dg$ vanishes on every component.
+
+Conversely, in the localized filtration let $U$ be the smallest lower set containing a given element $f b$, using the intersection identity. If $U$ is not contained in $Y$, choose a maximal member $O$ of $U$ outside $Y$. The orbit section of $f b$ in $M_O^0[D^{-1}]$ is nonzero, by minimality and
+\[
+      F_U^0=F_{\overline O}^0+F_{U\setminus\{O\}}^0,\qquad
+      F_{\overline O}^0\cap F_{U\setminus\{O\}}^0=F_{\overline O\setminus O}^0 .
+\]
+The second summand maps to zero under $\lambda_t$ for the indicated $t$ of type $O$. Thus the section is evaluated by this map. The first consequence of \eqref{eq:line} gives a compact parameter in the open where it is nonzero. This contradicts membership in the right side of \eqref{eq:ideals}, so the localized formula follows.
+
+For the Hilbert assertion use Lemmas~\ref{lem:measure} and \ref{lem:evaluate}. The image of $F_Y^0$ has zero evaluations almost everywhere in the excluded open spectra. In every included open spectrum the image is nonzero on almost every fiber, by \eqref{eq:map} on $F_{\overline O}^0$. A countable basis suffices to test this. The closure of the image after projection is reducing since Hecke operators and their adjoints preserve the domain and commute with projection. The multiplicity-one spectral model now gives exactly the stated closure.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+Under its hypothesis $D$ acts injectively on $C_X^0$ and its filtered subquotients as shown in Section~\ref{sec:orbits}. By Proposition~\ref{prop:split} the compact complement of $\mathcal P_X$ inside $C_X^0$ is killed elementwise by powers of $D$. It is zero. Also the set $D=0$ is null for Haar measure on each compact family. Indeed a nonzero regular function on an algebraic component restricts to a nonzero real analytic function on its compact component. Its zero set has measure zero. By \cite[Theorem 2]{KO} the same is true for the principal spectral measure. Thus the closure statement of Theorem~\ref{thm:loc} is the asserted one in the full principal space.
+
+If a compact test belongs to $\Hil^\pr_{X,Y}$, it belongs to $\mathcal P_X$ by Lemma~\ref{lem:incl}. If it is outside $F_Y^0$ it is still outside after localization, by injectivity on $C_X^0/F_Y^0$. The nonzero orbit section in the preceding proof is nonzero on a set of positive compact Haar measure with $D\ne0$. By Lemmas~\ref{lem:measure} and \ref{lem:evaluate} the excluded projection would be nonzero. This proves the intersection equality, the reverse inclusion already following from closure. Taking the difference of one closed orbit support and its boundary gives the natural injective map with dense image.
+
+\emph{The discrete summand.}
+In the scalar Hilbert model the locally Hecke-finite subspace is exactly the sum of the atoms, because the algebra $A$ separates the points and acts by normal operators. For fixed $O$, the inverse image in $H_{\rm cpt}$ of a point in $S_O$ is a single compact conjugacy class. This follows from Lemma~\ref{lem:open} and the fact that complex conjugacy of two elements of a maximal compact subgroup implies compact conjugacy. For the latter take the polar decomposition of a conjugator. The positive factor commutes with the first element, as is seen by taking adjoints in a unitary realization. This argument allows disconnected $H$.
+
+Such a class has positive Haar measure exactly when its stabilizer has dimension zero, by the dimension of the compact orbit. This is equivalent to finiteness of $Z_H(c)$ by complexification of the fixed Lie algebra. Equivalently the constant $H$-system for $c$ is elliptic. Conversely any semisimple $c$ with finite centralizer has finite order, since its cyclic subgroup lies in its centralizer. It is conjugate into $H_{\rm cpt}$. These points avoid $D=0$ by the generic nonvanishing hypothesis, since their conjugacy classes are open on the compact group. By \cite[Proposition 2.3.2 and Corollary 2.5.5]{GLR} the algebraic locally finite part has one line per such point. Here the component in question is present by Lemma~\ref{lem:incl}, as used for \eqref{eq:line}. The injection and the separation of the characters now give the claimed isomorphism.
+
+\emph{Descent.}
+The analytic right side of the intersection equality is specified independently of the coefficient identification. The same argument applies to each such identification. Changing the sign of the half Tate normalization causes no change to the sets. On the Satake side the sign is the central element given by $2\rho$ at $-1$, acting to the power $\deg v$ at $v$. On the orbit side changing $\sqrt q$ multiplies $a$ by $h(-1)$. Both factors lie in $H$ and preserve the union of all its compact components. The condition on $D$ is unchanged as well, since the sign from $h(-1)$ permutes the components under consideration and the central sign acts trivially in the adjoint representation. Thus composing a coefficient identification with any automorphism of $\C$ preserves the complex subspace in the rational point-mass basis. Its intersection with each finite coordinate space has reduced row echelon basis over $\Q$ by uniqueness. This gives the rational structure and independence asserted.
+\end{proof}
+\section{An application without the hypothesis on every orbit}
+The comparison at the top of the filtration needs fewer conditions.
+\begin{cor}\label{cor:upper}
+Let $U$ be an upper set of orbits. Assume that the nonvanishing hypothesis of Theorem~\ref{thm:main} holds for each member of $U$ alone. Then orthogonal projection gives an injection with dense image
+\[
+       C_X^0/F^0_{\Nil\setminus U}\longrightarrow
+                     \bigoplus_{O\in U}\Hil^\pr_{X,O},
+\]
+where $\Nil$ denotes the whole nilpotent cone. For the upper set consisting just of the regular orbit this map is an isomorphism in all genera. Its target has dimension $|Z(L)|$.
+\end{cor}
+\begin{proof}
+Multiplication by $D$ is injective on the quotient, since its graded pieces are just the members of $U$. Their principal Hilbert spectra give no mass to $D=0$. Theorem~\ref{thm:loc} gives vanishing of the projection on the indicated denominator. For a nonzero coset repeat the maximal-member argument in the proof of that theorem, using injectivity on the quotient. The resulting member lies in $U$, so its nonzero evaluation occurs on a set of positive spectral measure. Density follows as in the proof of Theorem~\ref{thm:loc}, taking $Y$ to be the full set and then projecting.
+
+For a regular triple the characteristic is $2\rho^\vee$ in $L$, with even root weights. Thus $D$ is nonzero everywhere on its compact family by absolute values. The triple centralizer is $Z(L)$, since centralizing the regular cocharacter requires membership in its maximal torus and the simple root coefficients of the raising element are all nonzero. Each of the resulting $|Z(L)|$ distinct points is an atom of multiplicity one. Density in this finite-dimensional space gives surjectivity.
+\end{proof}
+
+For instance for $G=\PGL_n$ the $n$ regular points correspond to the degree characters of order dividing $n$ on the determinant of a lift. The corresponding functions are well-defined since changing the lift changes the determinant degree by a multiple of $n$. They are spherical and square-integrable because the quotient has finite volume. Their Satake classes are the principal shift multiplied by these characters, as follows by normalized induction from the trivial character adjusted for the modulus. This accounts for all the points in the corollary, including the trivial one.
+
+\subsection*{Scope for verification}
+For curves of positive genus the component singled out in this paper can be a proper part of the full unramified space. The conclusions do not assign the other components to the analytic spectrum. When $D$ vanishes on an entire component of a shifted family, the argument on the open set loses that component. The curve comparison in Proposition~\ref{prop:etale}, the induced coefficient action on dualizing sections, and the use of the scalar projector and measure in Lemma~\ref{lem:measure} are particularly important steps for independent review. The accompanying formal and computational checks concern the algebra used in the proof. They do not verify the geometric and analytic theorems or their application here.
+
+\begin{thebibliography}{99}
+\bibitem{An} J. Ansch\"utz, \href{https://arxiv.org/abs/1703.00702}{A Tannakian classification of torsors on the projective line}, 2017.
+\bibitem{AGK} D. Arinkin, D. Gaitsgory, D. Kazhdan, S. Raskin, N. Rozenblyum and Y. Varshavsky, \href{https://arxiv.org/abs/2010.01906}{The stack of local systems with restricted variation and geometric Langlands theory with nilpotent singular support}.
+\bibitem{BL} J. Bernstein and E. Lapid, \href{https://arxiv.org/abs/1911.02342}{On the meromorphic continuation of Eisenstein series}, Sections 6, 8 and 9.
+\bibitem{Deligne} P. Deligne, \href{https://www.numdam.org/item/PMIHES_1980__52__137_0/}{La conjecture de Weil. II}, Publ. Math. IH\'ES 52 (1980), 137--252.
+\bibitem{Exc} D. Gaitsgory, K. Lin and W. Reeves, \href{https://arxiv.org/abs/2602.11343}{On the excursion algebra}, 2026.
+\bibitem{gen} D. Gaitsgory, V. Lafforgue and S. Raskin, \href{https://arxiv.org/abs/2603.26925}{Tempered vs generic automorphic functions and the canonical filtration on automorphic functions}, 2026.
+\bibitem{GLR} D. Gaitsgory, V. Lafforgue and S. Raskin, \href{https://arxiv.org/abs/2612.29494}{The unramified Arthur--Ramanujan conjecture}, 2026.
+\bibitem{GR} D. Gaitsgory and S. Raskin, \href{https://arxiv.org/abs/2508.02237}{Geometric Langlands in positive characteristic from characteristic zero}, 2026.
+\bibitem{KO} D. Kazhdan and A. Okounkov, \href{https://arxiv.org/abs/2203.03486}{On the unramified Eisenstein spectrum}.
+\bibitem{DAG} J. Lurie, \href{https://people.math.harvard.edu/~lurie/papers/DAG.pdf}{Derived algebraic geometry}, Section 3.4.
+\end{thebibliography}
+\end{document}

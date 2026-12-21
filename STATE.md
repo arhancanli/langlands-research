@@ -1,8 +1,10 @@
-# Langlands status, 21 December 2026, 23:19 Dubai
+# Langlands status, 21 December 2026, 23:40 Dubai
 
 These notes distinguish research proposals from formally replayed results. See [the research scope](PROGRAM.md) and the [arithmetic literature updates](GLOBAL.md).
 
 ## New candidates for review
+
+[The principal component and the rational function field](claims/20261221-principal.md) proposes the comparison of the compact orbit filtration with the Hilbert spectrum in every split semisimple type over the projective line, under the cited geometric hypotheses. In positive genus the argument treats the component with trivial geometric semisimplification. It gives a determinant test, a localized description by vanishing ideals and the regular quotient in every genus.
 
 [Compact Hecke fibers and the Arthur filtration](claims/20261221-cyclic.md) proposes a direct comparison in all ranks for general and projective linear groups. The algebraic test of spectral membership uses ordinary automorphic functions. The application to the canonical filtration uses the geometric comparison and the orbit-trace results with their characteristic hypotheses. No input from the other proposed multiplicity formulas is used.
 

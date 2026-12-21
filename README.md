@@ -14,6 +14,7 @@ For split odd orthogonal and symplectic groups, the [all-ranks draft](claims/dis
 
 | Question | Manuscript | Evidence and open steps |
 |---|---|---|
+| Which compact functions lie in each spectral sum over the rational function field? | [All split semisimple types](claims/principal.pdf) | [Hypotheses and localization](claims/20261221-principal.md) |
 | Which compact functions project to the specified Arthur summands for GLₙ and PGLₙ? | [Compact Hecke fibers and the Arthur filtration](claims/cyclic.pdf) | [Inputs and exact tests](claims/20261221-cyclic.md) |
 | Which induced characters survive the orbit quotient? | [Flags in the trace of Eisenstein series](claims/flagtrace.pdf) | [Geometric inputs and tests](claims/20261221-flagtrace.md) |
 | When do singular support and Hilbert space projections pick out exactly the same compact functions? | [Spherical spectrum from translations](claims/bridge.pdf) | [Analytic argument and remaining test](claims/20261221-bridge.md) |
@@ -53,7 +54,7 @@ lake exe cache get
 python3 -I verify.py -j 2
 ```
 
-The [combined Lean report](lean-report.txt) records 1,492 selected theorems and 83,291 distinct declarations in their dependency closure, replayed together.
+The [combined Lean report](lean-report.txt) records 1,512 selected theorems and 83,320 distinct declarations in their dependency closure, replayed together.
 
 
 The [combined Python output](python-report.txt) records the numerical and exact examples. Run `shasum -a 256 -c SHA256SUMS` from the project root to check the research files against this snapshot.

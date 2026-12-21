@@ -280,6 +280,20 @@ Residue approximation at log phase by a continuous Fourier polynomial
   m 1001  difference 0.000417044
   m 10001  difference 5.14979e-5
 Synthetic finite coefficients. No arithmetic pole or vanishing is inferred.
+## check_principal.py
+A1 roots 2 chambers 2 projector residue 326531990
+A4 roots 20 chambers 120 projector residue 903365882
+B4 roots 32 chambers 384 projector residue 384862357
+C4 roots 32 chambers 384 projector residue 880035602
+D5 roots 40 chambers 1920 projector residue 743505188
+G2 roots 12 chambers 12 projector residue 795046932
+F4 roots 48 chambers 1152 projector residue 215480390
+E6 roots 72 chambers 51840 projector residue 499835544
+Full chamber checks 55814
+E7 roots 126 parabolic cosets 56 outer sum 551172889
+E8 roots 240 parabolic cosets 240 outer sum 238457607
+High powers, including sets with repeated values 2305 2150
+Weight tests, zero factors, zero factors of even weight 5040 12 0
 ## check_probe.py
 Unit orbit with lambda + 1/lambda = 6, v = 0.84, 104 digits
 D*N =         28    abs error 2.8899        scaled 18.67778
