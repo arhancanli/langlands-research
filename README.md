@@ -29,6 +29,9 @@ lake exe cache get
 python3 -I verify.py -j 2
 ```
 
+The [combined Lean report](lean-report.txt) records 1,179 selected theorems and 80,669 distinct declarations in their dependency closure, replayed together.
+
+
 The [combined Python output](python-report.txt) records the numerical and exact examples. Run `shasum -a 256 -c SHA256SUMS` from the project root to check the research files against this snapshot.
 
 
