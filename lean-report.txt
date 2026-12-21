@@ -1,7 +1,7 @@
 Lean (version 4.35.0, arm64-apple-darwin24.6.0, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)
 56a005855ea17e0b0958f73ec801ae140b0a1679
-Compiled 264 source modules, selected 1261 theorems
-Replaying 80903 declarations from an empty kernel at trust level 0
+Compiled 269 source modules, selected 1277 theorems
+Replaying 80982 declarations from an empty kernel at trust level 0
 Axioms [Classical.choice, Quot.sound, propext]
 PASS QV.Angular.ClassData.rapid
 PASS QV.Angular.Classes.abs_conv
@@ -773,6 +773,22 @@ PASS QV.NormSieve.gram_symm
 PASS QV.NormSieve.large_sieve
 PASS QV.NormSieve.row_bound
 PASS QV.NormSieve.select_bad
+PASS QV.Occurs.at_most_one_pair
+PASS QV.Occurs.double_pole_excludes_cusp
+PASS QV.Occurs.free_part_no_socle
+PASS QV.Occurs.improve_order
+PASS QV.Occurs.leading_term_excludes_cusp
+PASS QV.Occurs.leading_term_on_sum
+PASS QV.Occurs.lift_annihilated
+PASS QV.Occurs.lifts_are_unique
+PASS QV.Occurs.no_center_in_pair
+PASS QV.Occurs.no_lift_of_leading_term
+PASS QV.Occurs.regular_value_lifts
+PASS QV.Occurs.scalar_of_cross_products
+PASS QV.Occurs.some_nonzero_trace
+PASS QV.Occurs.string_endpoints
+PASS QV.Occurs.string_length
+PASS QV.Occurs.trace_coefficient
 PASS QV.Orbit.angle_sum
 PASS QV.Orbit.before_estimate
 PASS QV.Orbit.choose_center

@@ -1,8 +1,10 @@
-# Langlands status, 21 December 2026, 15:03 Dubai
+# Langlands status, 21 December 2026, 15:28 Dubai
 
 These notes distinguish research proposals from formally replayed results. See [the research scope](PROGRAM.md) and the [arithmetic literature updates](GLOBAL.md).
 
 ## New candidates for review
+
+[Cuspidal lifts with a single Arthur block](claims/20261221-occurs.md) gives a proposed central-value criterion in split odd orthogonal groups and all spherical cuspidal multiplicities for split SO₅ over function fields, assuming the full unramified comparison. The [nine-page draft](claims/occurs.pdf) uses an extension of spherical Hecke modules and a Whittaker test. The [16 Lean results](occurs-report.txt) cover splitting over a normal domain, the effect of a leading functional, a trace-power test and weight constraints.
 
 * [How often are unramified cusp forms tempered?](claims/20261221-exchange.md) replaces each commuting Arthur factor by a dense rank-two system. It gives a binomial counting inequality for parameters. The proposed application uses the full spectral support assertion in the unramified geometric correspondence. The [26 selected results](exchange-report.txt) include the simultaneous count, joint image alternative and recovery from a marked quotient.
 * [Dense rank-two systems on varying curves](claims/20261221-supply.md) proposes an asymptotic with trivial determinant and joint spherical moment bounds in growing genus. The proof includes the purely inseparable normalization and an exceptional finite image test. The [21 selected results](supply-report.txt) cover lattice classification, tree moments and parts of the polynomial argument.

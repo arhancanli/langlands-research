@@ -1,0 +1,16 @@
+QV.Occurs.scalar_of_cross_products
+QV.Occurs.lift_annihilated
+QV.Occurs.regular_value_lifts
+QV.Occurs.free_part_no_socle
+QV.Occurs.lifts_are_unique
+QV.Occurs.no_lift_of_leading_term
+QV.Occurs.leading_term_excludes_cusp
+QV.Occurs.improve_order
+QV.Occurs.leading_term_on_sum
+QV.Occurs.double_pole_excludes_cusp
+QV.Occurs.some_nonzero_trace
+QV.Occurs.trace_coefficient
+QV.Occurs.string_length
+QV.Occurs.string_endpoints
+QV.Occurs.no_center_in_pair
+QV.Occurs.at_most_one_pair

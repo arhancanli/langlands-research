@@ -1,0 +1,299 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=29mm,top=27mm,bottom=27mm,headheight=14pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs,xcolor,fancyhdr,microtype,enumitem}
+\definecolor{ink}{HTML}{172940}
+\definecolor{teal}{HTML}{086A68}
+\usepackage[colorlinks=true,linkcolor=teal,urlcolor=teal,citecolor=teal,pdftitle={Cuspidal lifts with a single Arthur block},pdfauthor={Research draft}]{hyperref}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\footnotesize\color{teal}\textsc{Langlands research}\enspace / \enspace Global function fields}
+\fancyhead[R]{\footnotesize\color{ink}Review draft \enspace 21 December 2026}
+\fancyfoot[L]{\footnotesize\color{ink}Cuspidal lifts with a single Arthur block}
+\fancyfoot[R]{\footnotesize\color{ink}\thepage}
+\renewcommand{\headrulewidth}{0.35pt}
+\setlength{\parskip}{3pt}
+\setlength{\parindent}{1em}
+\setlist{itemsep=3pt,topsep=4pt,leftmargin=1.6em}
+\setlength{\emergencystretch}{1.8em}
+\allowdisplaybreaks[2]
+\newtheorem{thm}{Theorem}
+\newtheorem{lem}[thm]{Lemma}
+\newtheorem{cor}[thm]{Corollary}
+\newtheorem{prop}[thm]{Proposition}
+\newcommand{\A}{\mathbb A}
+\newcommand{\C}{\mathbb C}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\OO}{\mathcal O}
+\newcommand{\GL}{\mathrm{GL}}
+\newcommand{\authnote}[1]{{\small\noindent\color{teal}#1\par}}
+\newcommand{\F}{\mathbb F}
+\newcommand{\SL}{\mathrm{SL}}
+
+\newcommand{\SO}{\mathrm{SO}}
+\newcommand{\Sp}{\mathrm{Sp}}
+\newcommand{\ord}{\operatorname{ord}}
+\newcommand{\Ad}{\operatorname{Ad}}
+\newcommand{\Hom}{\operatorname{Hom}}
+\newcommand{\Exc}{\operatorname{Exc}}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\Sym}{\operatorname{Sym}}
+\newcommand{\std}{\mathrm{std}}
+\newcommand{\cusp}{\mathrm{cusp}}
+\newcommand{\Spec}{\operatorname{Spec}}
+\newcommand{\mm}{\mathfrak m}
+\newcommand{\Wh}{\operatorname{Wh}}
+\newcommand{\bo}{\boxtimes}
+\begin{document}
+\begin{center}
+{\Large\bfseries\color{ink}Cuspidal lifts with a single Arthur block\par}
+\medskip
+{\small\color{teal}A central-value criterion for split odd orthogonal groups over function fields}
+\end{center}
+\authnote{Research draft, 21 December 2026. Results depend on the full geometric input in Section~\ref{sec:inputs}. The deductions from that input are proposed for review.}
+
+\begin{abstract}
+Consider an everywhere spherical parameter for split $\SO_{2n+1}$ with a tempered elliptic part $V$ and one additional summand $W\bo S_2$, where $W$ is irreducible orthogonal and $S_2$ is the standard representation of Arthur's $\SL_2$. Using the full unramified comparison and the filtration of Gaitsgory, Lafforgue and Raskin, we obtain a cuspidal multiplicity of one when $L(X,V\otimes W,1/2)=0$ and zero otherwise. The proof tests an extension of Hecke modules by a spherical Eisenstein series. A regular Whittaker value forces a splitting over a normal local ring. For split $\SO_5$ we also treat two distinct quadratic blocks and the principal orbit, obtaining a count of all spherical cuspidal multiplicities.
+\end{abstract}
+
+\section{The occurrence question}
+Let $X/\F_q$ be a smooth projective geometrically connected curve, $F=\F_q(X)$ and $p=\operatorname{char} F\ne2$. All levels are hyperspecial everywhere. Let $G_n=\SO_{2n+1}$ be split and $D_n=\Sp_{2n}$ its dual. Set $G_0=D_0=1$. We work under the full comparison hypotheses of Section~\ref{sec:inputs} for the indicated groups. We use coefficients $k=\overline{\Q}_\ell$, $\ell\ne p$, identified with $\C$, with the positive choice of $q^{1/2}$. A parameter is a continuous semisimple Weil local system on $X$ (defined over a finite coefficient extension), taken up to isomorphism with its indicated form. Write $\nu(\operatorname{Frob}_x)=q_x=q^{\deg x}$ and normalize
+\[
+ L(X,U,s)=\prod_{x\in |X|}\det(1-q_x^{-s}\operatorname{Frob}_x\mid U)^{-1}.
+\]
+Here and below an Euler product outside the domain of convergence denotes its rational continuation. Use $L(X,0,s)=1$.
+
+Write $S_d=\Sym^{d-1}(k^2)$. By specialization of $U\bo S_d$ we mean the sum of the twists $U\nu^j$ for $j=(d-1)/2,(d-3)/2,\ldots,-(d-1)/2$. Write $U[d]$ for this sum. For a symplectic parameter $y$ of dimension $2n$ let $m_n(y)$ be the dimension of the space of cusp forms whose normalized spherical conjugacy classes at every $x$ are those of $y(\operatorname{Frob}_x)^{\rm ss}$.
+
+\begin{thm}\label{thm:single}
+Suppose $1\le m\le n$. Let $W$ be an irreducible orthogonal parameter of dimension $m$, and let $V$ be an elliptic parameter into $D_{n-m}$, allowing the empty parameter. Assume the comparison for $G_n$ and $G_{n-m}$. Then
+\[
+ m_n\big(V\oplus W[2]\big)=
+ \begin{cases}
+ 1& L(X,V\otimes W,1/2)=0,\\
+ 0& L(X,V\otimes W,1/2)\ne0.
+ \end{cases}
+\]
+The order of a central zero can exceed one.
+\end{thm}
+Here ellipticity means finite centralizer. For the symplectic group it says that the standard representation is a sum of pairwise inequivalent irreducible symplectic representations, each with multiplicity one.
+
+\newpage
+\begin{thm}\label{thm:five}
+For $G_2$ the complete list of spherical cusp parameters, each with multiplicity one, is as follows.
+\begin{enumerate}
+\item Every elliptic parameter into $\Sp_4$. These are the irreducible symplectic rank-four systems and the sums of two distinct irreducible symplectic rank-two systems.
+\item The sums $V\oplus\chi[2]$ with $V$ irreducible of rank two and determinant one, $\chi^2=1$, and $L(X,V\otimes\chi,1/2)=0$.
+\end{enumerate}
+In particular if $h_2(X)$ counts everywhere unramified quadratic characters including the trivial one, the non-tempered dimension equals
+\begin{equation}\label{eq:count}
+ h_2(X)\ \#\{U:\ \dim U=2,\ \det U=1,\ U\ \text{irreducible},\ L(X,U,1/2)=0\}.
+\end{equation}
+\end{thm}
+In this case we use the comparison for $G_2,G_1$. The central-zero case for $\chi=1$ is related to the Saito--Kurokawa construction. The sufficient condition quoted in \cite[Theorem D.1.2, Remark D.1.3]{GLR} also asks for a nonvanishing quadratic twist. Our argument uses neither that extra hypothesis nor a transfer of a theta-lifting theorem to positive characteristic. The scope here is everywhere unramified, and the full spectral support in the comparison is essential to the existence argument.
+
+
+\section{Spectral inputs and localization}\label{sec:inputs}
+
+We use the full isomorphism \cite[(1.1), Remark 1.1.2]{GLR}, with its spherical and excursion actions, coming from \cite{GR} and the full support statement \cite[Theorem 1.4, Regime A]{full}. We retain \cite[Section 0.1.9]{GR} and \cite[Hypotheses 1.1--1.2]{full} for each group in the statement. In particular one needs the invariant form nondegenerate on Levi Lie centers, Chevalley restriction for all Levis, the Levi condition on semisimple Lie centralizers and the rational parabolic condition on nilpotents. Our appeal to these recent works is as external theorems under their hypotheses. With only the componentwise upper bound in \cite[footnote 9]{GLR} one cannot conclude existence as below.
+
+For example, these characteristic conditions hold if $p>n$ is odd. For the form use the standard matrix trace pairing. It is nondegenerate on skew endomorphisms by the orthogonal decomposition under transpose with respect to the quadratic form. On Levi Lie centers the only directions are scalars on general linear blocks paired with their negative transposes on the duals. The diagonal entries of the restricted pairing are twice the block sizes. Chevalley restriction for these Levis follows by density of regular semisimple matrices and the characteristic polynomial coefficients. On each general linear block these give elementary symmetric functions. On the odd orthogonal block they give elementary symmetric functions of the squares of the torus coordinates up to signs, which generate the signed-permutation invariants in odd characteristic. The semisimple Lie centralizer is the Levi on paired opposite nonzero eigenspaces and the orthogonal zero eigenspace, as a group scheme by the eigenspace projectors. Finally a nilpotent skew endomorphism $N$ over any extension field lies in the Lie algebra of a rational parabolic radical. For $N\ne0$ take $A_0=\operatorname{im}(N^j)$ for the largest $j$ with $N^j\ne0$. This is isotropic by skew symmetry and $2j>j$, and $N$ kills it. Apply induction on $A_0^\perp/A_0$ and lift the resulting flag. The endomorphism vanishes on all its graded pieces, including the dual pieces. The zero case permits the whole group.
+
+Write $C=C_c(G_n(F)\backslash G_n(\A)/G_n(\OO),k)$, with $\OO$ the product of local integer rings. This is the automorphic function space in the comparison. Indeed the possible generic torsors are everywhere locally trivial and the Hasse principle for quadratic forms gives just the split class. Use the bilinear pairing weighted by inverse stabilizer order. Transposition on spherical Hecke operators is trivial, by the Cartan decomposition and $-1$ in the Weyl group. The corresponding real double-coset operators are self-adjoint for the Hermitian pairing.
+
+\begin{lem}\label{lem:hecke}
+The spherical Hecke algebra at all places maps onto $A=\Exc(X,D_n)$. The latter is a finite product of normal finitely generated domains, with closed points the semisimple parameters. It is finite over the spherical algebra at any fixed place.
+\end{lem}
+\begin{proof}
+For the structure and finiteness use \cite[Corollary 3.7.3, Theorem 4.4.2(a)]{Exc}. For surjectivity we include the invariant-theory step, since the general analogue for all groups would fail. By \cite[Sections 4.2--4.3, Corollary 4.3.11]{Exc}, excursion matrix coefficients span $A$. They evaluate regular functions of tuples in $D_n$ invariant under simultaneous conjugation. For the two-sided convention one can first divide the tuple by one of its entries. By \cite[Proposition 1]{LS} for a free group, such functions are polynomials in traces of words, including inverses, in the standard representation. Equivalently, the symplectic invariant theorem on endomorphisms gives traces of words in matrices and symplectic adjoints, which here are inverses. Thus they come from excursions for $\GL_{2n}$ by restriction. Equality can be tested on closed points since $A$ is reduced. For $\GL_{2n}$ the spherical generators suffice by \cite[Theorem 4.4.2(b)]{Exc}. Restriction of their characters is a spherical function on the dual side for $D_n$ by Satake. This proves the assertion.
+\end{proof}
+
+Here is the precise information about $C$ used below.
+\begin{enumerate}
+\item There is a finite filtration by nilpotent orbit closures in $\operatorname{Lie}(D_n)$, refined by any order respecting inclusion. For a homomorphism $\phi:\SL_2\to D_n$ attached to an orbit, put $H=Z_{D_n}(\phi)$. Its graded term is the module of sections of a line bundle on $\Spec\Exc(X,H)$, finite over $\Spec A$ by specialization
+\[
+ i_\phi(\tau)(w)=\tau(w)\phi\big(\operatorname{diag}(\nu^{1/2}(w),\nu^{-1/2}(w))\big).
+\]
+See \cite[Sections 1.1.7--1.1.9, Theorems 1.2.6 and 1.4.6, Corollary 1.4.8, Lemma 2.3.3]{GLR}. In particular $C$ is finite over $A$.
+\item Connected components of each source are integral. A semisimple $\tau$ with finite centralizer in $H$ occupies a component consisting of one reduced point, and these are all such components. These parameters are pure of weight zero. See \cite[Theorem 1.2.9 and Propositions 2.1.6, 2.2.3 and 2.3.2]{GLR}. Hence an eigenvector in a graded term must be supported on such components. A section on any other component is torsion-free over its domain and cannot span a nonzero finite-dimensional module.
+\item The first term $C_0$ of the filtration, for the zero orbit, is $A P\simeq A$, with $P$ the vacuum Poincaré function. This uses the identification of the unit in \cite[Theorem 1.3.10, Section 2.4]{Gen}. Pairing with $P$ is the vacuum Whittaker coefficient by \cite[Section 1.2.3]{Gen}. This assertion extends to arbitrary spherical functions since the integral defining the coefficient is over a compact space.
+\item The locally finite vectors in $C$ are exactly the cusp forms \cite[Section 2.6.1]{Gen}. The cusp space is finite dimensional and the spherical action on it is semisimple by self-adjointness. The assertion about locally finite vectors concerns compactly supported functions. For the use of cuspidality below we also use the standard reduction-theoretic fact that a spherical cuspidal automorphic form for a semisimple group over a function field is compactly supported.
+\end{enumerate}
+
+Let $\mm=\mm_y\subset A$ and $R=A_\mm$. Localization at $y$ discards exactly the graded components whose finite images miss $y$. In particular a unique preimage which is an elliptic point leaves a single copy of $k$. No assertion about the reducedness of a general fiber is required. The subspace of $C_\mm$ killed by $\mm$ is naturally the $y$-eigenspace in $C$. Indeed for a vector killed locally, clear denominators for a finite generating set of $\mm$ and rescale by a scalar unit in the residue field. The converse and injectivity follow because elements off $\mm$ act on the eigenspace by nonzero scalars.
+
+It follows already that every elliptic parameter for $D_n$ occurs once on the cuspidal spectrum. It supplies a line in $C_0$, and its purity excludes any nontrivial $\phi$ in an elliptic source above it. Moreover its spherical cusp form has nonzero vacuum Whittaker coefficient. To see this, take a nonzero eigenvector $f$. Its eigenvalues for the real double-coset operators are real. Its complex conjugate spans the same eigenspace, so the bilinear self-pairing of $f$ is nonzero. Since $f=hP$ for a spherical operator $h$ by Lemma~\ref{lem:hecke}, transposition gives $\langle P,f\rangle\ne0$.
+
+
+\section{A two-step module}
+
+As a representation of $\SL_2$ the standard module of $D_n$ has the form $\bigoplus_d U_d\otimes S_d$. The multiplicity space $U_d$ is orthogonal for even $d$ and symplectic for odd $d$. The full product of the corresponding isometry groups is $H$. This follows by pairing isotypic summands and using the sign $(-1)^{d-1}$ of the invariant form on $S_d$. There is no further determinant condition in $D_n$. For a semisimple Weil representation admitting a prescribed sign of form, all nondegenerate invariant forms of that sign are equivalent. Indeed a pair of non-self-dual summands is paired perfectly on multiplicity spaces, and on a self-dual summand one uses uniqueness of symmetric or alternating forms over $k$. In particular one can check preimages on underlying semisimple representations.
+
+\begin{lem}\label{lem:chain}
+For $y=V\oplus W[2]$ as in Theorem~\ref{thm:single} there is an exact sequence
+\begin{equation}\label{eq:seq}
+ 0\longrightarrow R P\longrightarrow C_\mm\longrightarrow k\longrightarrow0 ,
+\end{equation}
+where $R$ is a Noetherian normal local domain and $\mm R\ne0$.
+\end{lem}
+\begin{proof}
+Look for \emph{all} semisimple preimages of $y$, including nonelliptic ones. A constituent in the multiplicity space for $S_d$ gives a string of $d$ constituents with adjacent twists separated by $\nu$. Each member is a constituent of $y$. Their Frobenius absolute values are therefore powers $q_x^a$, where $a$ lies in $\{-1/2,0,1/2\}$. A string has length at most two. A string of length two must use the two extremes and hence its original constituent must be $W$. This exhausts those weights, since $W$ is irreducible. Thus besides the zero orbit the unique preimage is $(W,V)$ for $\mathrm O_m\times D_{n-m}$, elliptic by Schur's lemma and the assumption on $V$. Localization gives \eqref{eq:seq}. The scalar torus on the two opposite twists centralizes $y$, so $y$ is not elliptic for $D_n$. Consequently its component is not a point. Lemma~\ref{lem:hecke} gives the remaining assertions.
+\end{proof}
+
+\begin{lem}\label{lem:algebra}
+Let $(R,\mathfrak n,k)$ be a Noetherian normal local $k$-domain with residue field $k$ and nonzero maximal ideal, and let $M$ fit in $0\to R P\to M\to k\to0$.
+\begin{enumerate}
+\item If there is an $R$-linear $\lambda:M\to k$ with $\lambda(P)\ne0$, the extension splits.
+\item If a $k$-linear functional vanishes on $RP$ but is nonzero on $M$, it cannot vanish on a nonzero element of $M$ killed by $\mathfrak n$.
+\end{enumerate}
+
+\end{lem}
+\begin{proof}
+Lift $1$ to $u\in M$. For $a\in\mathfrak n$, write $au=b(a)P$. Applying $\lambda$ gives $b(a)\in\mathfrak n$. Commutativity gives $a b(d)=d b(a)$ for all $a,d\in\mathfrak n$. Fixing $d\ne0$, the fraction $c=b(d)/d$ multiplies $\mathfrak n$ into itself. The determinant trick on this finite faithful module gives integrality, hence $c\in R$. Then $u-cP$ is a lift killed by $\mathfrak n$. For (2) a nonzero such vector must project to a generator of $k$, since $RP$ has no nonzero element killed by $\mathfrak n$.
+\end{proof}
+
+More generally the argument in (2) works with any lower submodule having no such element and one-dimensional quotient. The pole of a spherical Eisenstein series will provide the functional in (2). When the pole disappears, a regular value provides the different functional in (1).
+
+
+\section{An Eisenstein test on the extension}\label{sec:eis}
+Use the maximal parabolic $Q$ stabilizing an isotropic $m$-plane. Its Levi is $\GL_m\times G_{n-m}$. On the first factor take the unramified cuspidal representation $\pi_W$ furnished by class field theory or Laurent Lafforgue's theorem \cite{LL}; its determinant has order dividing two. On the second take the tempered spherical cusp eigenline for $V$ constructed in Section~\ref{sec:inputs}. In rank zero use the constant one. Use their spherical vectors and normalized induction with twist $|\det|^s$ on the first factor. Let $E_s$ be the resulting Eisenstein series with the flat section, with no global normalizing $L$-factor. Write
+\[
+ s=1/2+t,\qquad
+ y_t=V\oplus W\nu^s\oplus W\nu^{-s},\qquad
+ \Lambda_t(f)=\langle f,E_s\rangle.
+\]
+The twists in the parameter are used through the Laurent variable $q^s$, and the choice of which dual block carries the positive exponent is immaterial. For large real part we have
+\begin{equation}\label{eq:eigen}
+ \Lambda_t(hf)=h(y_t)\Lambda_t(f),\qquad
+ \Lambda_t(f_{\cusp})=0 .
+\end{equation}
+These follow from the spherical Satake transform and unfolding against a proper constant term, respectively. The character $h\mapsto h(y_t)$ is defined on $A$. One can see this simply by evaluating the Hecke generators on the family of Weil local systems with constant-field twist, or by applying the relations in $A$ to the nonzero Eisenstein functional. It takes values in Laurent polynomials by Lemma~\ref{lem:hecke}.
+
+\subsection{Two scalar calculations}
+Put $U=V\otimes W$ and $B=\Sym^2 W$. For the Whittaker coefficient one has
+\begin{equation}\label{eq:wh}
+ \Lambda_t(P)=
+ \frac{u(s)}{L(X,U,1+s)L(X,B,1+2s)}.
+\end{equation}
+For the nonidentity term of the $Q$-constant term the scalar on the reflected spherical section is
+\begin{equation}\label{eq:gk}
+ v(s)\frac{L(X,U,s)L(X,B,2s)}
+             {L(X,U,1+s)L(X,B,1+2s)} .
+\end{equation}
+Both $u(s)$ and $v(s)$ are nonzero constants times monomials in $q^s$. Their actual values play no role.
+
+We detail the normalizations. The dual positive roots outside the Levi are $e_i\pm e_j$ for $i\le m<j$, and $e_i+e_j$, $2e_i$ for $i<j\le m$ and $i\le m$, respectively. Thus the two actions in the dual nilradical are the tensor product with the standard symplectic representation and the symmetric square. The spherical intertwining integral gives $(1-q_x^{-1}z)/(1-z)$ for each root value $z$, by the rank-one integral and a reduced expression. Multiplying gives \eqref{eq:gk} in the convergence region. In the double-coset unfolding of a proper constant term, cuspidality on the Levi kills all terms except those carrying the inducing Levi into the target Levi. The inducing Levi is maximal. In type $B_n$ its central cocharacter has exactly $m$ nonzero coordinates up to Weyl conjugacy, so only the same standard maximal parabolic occurs. Its relative Weyl group has order two. The first term is the original flat section. The reflected inducing vector is nonzero, since it is the Weyl translate of the nonzero Levi vector.
+
+For \eqref{eq:wh}, both inducing data are globally generic. For $\GL_m$ use its Fourier expansion and Whittaker multiplicity one; for the other factor use the last paragraph of Section~\ref{sec:inputs}. Unfolding the nondegenerate character leaves the open cell and the product of local Jacquet integrals, as in \cite[Section 1.5, (1.3)]{Lom}. The spherical functional on each inducing representation is normalized on the spherical vector for a conductor-zero datum. With this convention the factor is the product of $1-q_x^{-1}z$ over the roots outside the Levi. Indeed the full spherical Whittaker formula divides by its Levi version by transitivity of the Jacquet integral. The Levi factors are nonzero by temperedness. This also follows by first using regular unramified inducing characters and then specializing.
+
+For clarity about places of nonzero conductor, choose a rational differential $\eta$ to write the global additive character. If $\eta$ has order $d_x$, then its residue character has annihilator of $\OO_x$ equal to $\varpi_x^{-d_x}\OO_x$. The torus representative for the vacuum bundle $\rho^\vee(\omega_X)$ in \cite[Section 1.2.2]{Gen} has simple-root coordinates $\varpi_x^{-d_x}$ up to units. Conjugating the integral to this representative gives conductor zero on every simple root. Equivalently one trivializes the lattice of differentials at each $x$ before unfolding. The torus change in the inducing section is a monomial from the twist and modulus, together with the corresponding torus translation in the Levi Whittaker function. The latter has the conductor-zero normalization just used. Indeed the Weyl representative for the open cell takes the relevant simple roots of the Levi to simple roots, with possible unit signs. Local uniqueness expresses the global inducing coefficient as the product of these local functionals times a nonzero constant. Changes of Haar measure and the groupoid volume in the vacuum integral likewise contribute fixed nonzero scalars. Thus no local polynomial with an extra zero at $s=1/2$ is introduced.
+
+\subsection{Continuation and the order of a pole}
+The usual rationality theorem for Eisenstein series over function fields suffices here \cite[Theorem 1.1]{Lom}. We give also a continuation argument using just the filtration. At any one point $x$, use the spherical operator with Satake transform
+\[
+ d_x(g)=\det(q_x I-\Ad(g)\mid\operatorname{Lie} D_n).
+\]
+It vanishes on every nonzero orbit term. Indeed an $\mathfrak{sl}_2$ raising vector has eigenvalue $q_x$ after specialization, and the acting source ring is reduced. Thus $d_x^N C\subset AP$ for $N$ at least the number of positive orbit steps. Yet $d_x(y_t)$ is not identically zero. Constant adjoint eigenvalues along the path have absolute value one and the others have nonzero exponents in $q^t$. For $d_x^N f=hP$ we therefore have the continuation
+\begin{equation}\label{eq:continuation}
+ \Lambda_t(f)=d_x(y_t)^{-N}h(y_t)\Lambda_t(P).
+\end{equation}
+This continues individual values of $E_s$ by point-mass testing. It continues \eqref{eq:eigen} and all unfolded constant terms, since at a fixed argument the unipotent quotient is compact and the level is fixed. Fractions in $C_\mm$ are tested by division by the corresponding eigenvalue of the denominator. That eigenvalue is a holomorphic unit at $t=0$.
+
+By purity both denominators in \eqref{eq:wh} are finite and nonzero at zero. There exists a spherical element $a\in\mm$ with $a(y_t)$ vanishing simply there. At any fixed place take the trace of a positive power $j$ of the standard matrix and subtract its value at $y$. Its derivative is
+\[
+ j\log(q_x)(q_x^{j/2}-q_x^{-j/2})\tr(\operatorname{Frob}_x^j\mid W).
+\]
+Some $1\le j\le m$ works by Newton's identities and invertibility. Since $a C_\mm\subset RP$ by \eqref{eq:seq}, every value of $\Lambda_t$ has at most a simple pole at zero.
+
+
+\begin{proof}[Proof of Theorem~\ref{thm:single}]
+The irreducible orthogonal representation $W$ has precisely one invariant symmetric form up to scalar. Consequently $L(X,B,z)$ has a simple pole at $z=1$. To recall why, use the cohomological formula for $L$ on $X_{\overline{\F}_q}$. For a pure weight-zero semisimple system the zeros from $H^1$ have real part $1/2$, and the poles from $H^0,H^2$ have real parts $0,1$, respectively. The order at $1$ is the multiplicity of the trivial Weil system by duality. A nontrivial constant-field constituent contributes no pole at the actual point $1$. This uses the trace formula and the Riemann hypothesis over finite fields \cite{Deligne}. In particular the value of $L(X,U,s)$ at $1/2$ is finite.
+
+If this value is nonzero, \eqref{eq:gk} has a simple pole with nonzero leading coefficient and the identity term is regular. Hence some value of $E_s$ has a pole. The resulting nonzero residue functional on $C_\mm$ kills $RP$ by \eqref{eq:wh} and kills cusp forms by \eqref{eq:eigen}. Every vector killed by $\mm$ comes from such a cusp form. Lemma~\ref{lem:algebra}(2) excludes it.
+
+If the central value vanishes, all proper constant terms are regular. The possible simple residue of $E_s$ has zero constant terms, so is cuspidal. It pairs to zero against every cusp form by \eqref{eq:eigen}, including its own complex conjugate. Hence it is zero. Evaluation at $t=0$ now gives an $R$-linear functional into $k$ which is nonzero on $P$ by \eqref{eq:wh}. Lemma~\ref{lem:algebra}(1) splits \eqref{eq:seq}. The space killed by $\mm$ has dimension exactly one.
+\end{proof}
+
+The test also distinguishes a regular Eisenstein value from a residue even though both are spherical eigenfunctions at the same formal specialization. A regular value ensures splitting through its pairing with $P$. It need not be the cusp form furnished by the splitting.
+
+\section{Two quadratic blocks for $\SO_5$}\label{sec:two}
+Consider the remaining case
+\[
+ y=\chi_1[2]\oplus\chi_2[2],\qquad \chi_i^2=1,\quad \chi_1\ne\chi_2.
+\]
+Only the partitions $1^4$, $(2,1,1)$ and $(2,2)$ in the dual group can occur over $y$, by the same string argument as in Lemma~\ref{lem:chain}. In the last orbit the sole preimage is the elliptic orthogonal system $\chi_1\oplus\chi_2$. For the middle orbit there are precisely two preimages
+\[
+ (\chi_1,\chi_2[2]),\quad(\chi_2,\chi_1[2])
+ \quad\text{in }\ \mathrm O_1\times\Sp_2 .
+\]
+Both are nonelliptic. They lie on different components since the $\mathrm O_1$ parameter is discrete. Thus for the localized middle term $M$ we have
+\begin{equation}\label{eq:inter}
+ RP\subset M\subset C_\mm,\qquad M/RP=N_1\oplus N_2,\qquad C_\mm/M=k.
+\end{equation}
+Neither $N_i$ has any nonzero element killed by $\mm$. Indeed the component domain is positive dimensional, finite over $A$ and acting torsion-freely, and the same holds after localization. The image of $\mm$ in that domain is nonzero since otherwise the domain would be finite over $k$. Thus $M$ also has no such element.
+
+Induce from the Borel with characters $\chi_i|\cdot|^{s_i}$ and specialize along $s_i=1/2+c_i t$, where $c_1>c_2>0$ are integers. Write $\xi=\chi_1\chi_2$. Use the same notation $\Lambda_t$ as before. The Borel analogues of \eqref{eq:wh} and the long Weyl term of \eqref{eq:gk} have common denominator
+\[
+ D(t)=\prod_{i=1}^2\zeta_X(1+2s_i)
+                  \prod_{\pm} L(X,\xi,1+s_1\pm s_2).
+\]
+Their respective numerators, up to units, are $1$ and
+\begin{equation}\label{eq:double}
+ \prod_{i=1}^2\zeta_X(2s_i)\prod_{\pm} L(X,\xi,s_1\pm s_2).
+\end{equation}
+Indeed the positive dual roots are $2e_i,e_1\pm e_2$. This is the direct Borel unfolding and spherical integral as in Section~\ref{sec:eis}. For continuation \eqref{eq:continuation} applies because the slope vector is regular. The nontrivial character $\xi$ has finite nonzero $L$-values at $0,1,2$, also when it is a nontrivial constant-field character. Hence $D(0)\ne0$ is finite and \eqref{eq:double} has a double pole. Every other Weyl term has order at most two. The leading long term cannot be canceled as a function on the torus. The eight specialized characters are distinct, since the two characters differ and $1/2\ne-1/2$. Distinct characters of a group are linearly independent. Thus the Borel constant term has a double pole somewhere.
+
+We check the order on $M$ separately. Choose $x$ at which $\chi_1(x)\ne\chi_2(x)$, which exists by class field theory. Write $a_i=\chi_i(x)q_x^{1/2}$ and set
+\[
+ h_i(g)=\det(a_i I-g\mid\std).
+\]
+This spherical operator kills $N_i$ since it vanishes on the entire corresponding middle component and that component is reduced. Along the Borel path $h_i(y_t)$ has a simple zero. Just one moving eigenvalue passes through $a_i$, with nonzero derivative, and the other three stay away. For any lift of an element of $N_i$ to $M$, multiplication by $h_i$ therefore puts it in $RP$, on which the test is regular. Such a lift has at most a simple pole under the test. Decomposing modulo $RP$ proves the same bound for all of $M$.
+
+Finally $h_1 C_\mm\subset M$, so all tested values have poles of order at most two. The coefficient of $t^{-2}$ is a nonzero functional by the constant term, vanishes on $M$ and annihilates cusp forms by unfolding. Applying the last observation of Section~3 to \eqref{eq:inter} gives $m_2(y)=0$.
+
+
+\section{Completion of the rank-two classification}
+\begin{proof}[Proof of Theorem~\ref{thm:five}]
+A cusp eigenline appears in some graded term. By Section~\ref{sec:inputs} it must come from an elliptic source. The symplectic partitions of $4$ give the following possibilities.
+\begin{center}
+\begin{tabular}{@{}lll@{}}
+\toprule
+Partition & Centralizer of $\phi$ & Elliptic specialization\\
+\midrule
+$1^4$ & $\Sp_4$ & elliptic $y$\\
+$(2,1,1)$ & $\mathrm O_1\times\Sp_2$ & $\chi[2]\oplus V$\\
+$(2,2)$ & $\mathrm O_2$ & $W[2]$\\
+$(4)$ & $\mathrm O_1$ & $\chi[4]$\\
+\bottomrule
+\end{tabular}
+\end{center}
+Here $W$ in the third row is either irreducible orthogonal or the sum of two distinct quadratic characters. A dual non-self-dual pair has a torus in its centralizer, as does a repeated quadratic character. In the irreducible case use Theorem~\ref{thm:single} with $V=0$, and in the reducible case use Section~\ref{sec:two}. The first two rows have already been treated.
+
+For the last row at every $x$ the Satake class is that of the trivial representation multiplied by the central sign $\chi(x)$. On every double-coset characteristic function this changes the eigenvalue by at most a sign. Indeed the Satake transform has support in one coset of the coroot lattice, and the sign is trivial on that lattice. Consequently each normalized double-coset average has eigenvalue of modulus one. If a cusp vector had these eigenvalues, equality in the norm bound for averaging unitary translates would make its line stable under every local group. More explicitly, the average over the finitely many right cosets is a sum of equal-norm vectors with maximal possible norm, so all of them coincide. Every root subgroup acts trivially on such a line since its conjugation by the split torus gives all nonzero scalings of its additive argument (or just one scaling different from $1$). The vector would thus be invariant under the adelic unipotent radical, contradicting its zero constant term.
+
+Distinct listed parameters yield distinct Hecke characters by Lemma~\ref{lem:hecke}. In the second row, at fixed $\chi$ the map $V\mapsto V\otimes\chi$ permutes the irreducible determinant-one systems. The two extreme weights recover $\chi$ and the middle weight recovers $V$. This proves \eqref{eq:count}.
+\end{proof}
+
+\subsection*{Limits of the argument}
+The description is of the everywhere spherical cusp spectrum. It does not give a classification of ramified packets or an identification of the full Hilbert space of discrete automorphic forms. In higher rank the elementary extension argument proves Theorem~\ref{thm:single}. With several blocks the penultimate piece can already have positive-dimensional support, as Section~\ref{sec:two} illustrates.
+
+\begin{thebibliography}{99}
+\bibitem{GLR} D. Gaitsgory, V. Lafforgue and S. Raskin,
+\href{https://arxiv.org/abs/2612.29494}{The unramified Arthur--Ramanujan conjecture}, 2026.
+\bibitem{Gen} D. Gaitsgory, V. Lafforgue and S. Raskin,
+\href{https://arxiv.org/abs/2603.26925}{Tempered vs generic automorphic functions and the canonical filtration on automorphic functions}, 2026.
+\bibitem{Exc} D. Gaitsgory, K. Lin and W. Reeves,
+\href{https://arxiv.org/abs/2602.11343}{On the excursion algebra}, 2026.
+\bibitem{GR} D. Gaitsgory and S. Raskin,
+\href{https://arxiv.org/abs/2508.02237}{Geometric Langlands in positive characteristic from characteristic zero}, Theorem 1.3.9 and Corollary 1.5.6.
+\bibitem{full} OpenAI,
+\href{https://github.com/openai/math/blob/main/preprints/The-Restricted-Geometric-Langlands-Equivalence-in-Positive-Characteristic-September-24-2026/paper.pdf}{The restricted geometric Langlands equivalence in positive characteristic}, 2026.
+\bibitem{LS} S. Lawton and A. S. Sikora,
+\href{https://arxiv.org/abs/1604.02164}{Varieties of characters}, Proposition 1.
+\bibitem{LL} L. Lafforgue, \href{https://doi.org/10.1007/s002220100174}{Chtoucas de Drinfeld et correspondance de Langlands}, Invent. Math. 147 (2002), 1--241.
+\bibitem{Lom} L. Lomelí, \href{https://arxiv.org/abs/1505.06043}{On the rationality and holomorphy of Langlands--Shahidi $L$-functions over function fields}, Sections 1 and 2.
+\bibitem{Deligne} P. Deligne, \href{https://www.numdam.org/item/PMIHES_1980__52__137_0/}{La conjecture de Weil. II}, Publ. Math. IHÉS 52 (1980), 137--252.
+\end{thebibliography}
+\end{document}

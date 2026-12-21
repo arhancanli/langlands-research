@@ -4,10 +4,11 @@ These are unrefereed drafts. The Lean links list selected statements. Several ar
 
 ## Global function fields
 
-How common are non-tempered unramified cusp forms? The replacement argument uses the full unramified comparison, and its asymptotic uses the rank-two estimate. At ramified level the differential argument is conditional on a compatibility still to be proved.
+Which spherical Arthur parameters lift to cusp forms? The single-block criterion and the density inequality use the full unramified comparison. The density asymptotic uses the rank-two estimate. At ramified level the differential argument still needs a compatibility theorem.
 
 | Manuscript | Pages | Source | Review | Lean |
 |---|---:|---|---|---|
+| [Cuspidal lifts with a single Arthur block](claims/occurs.pdf) | 9 | [TeX](claims/occurs.tex) | [Guide](claims/20261221-occurs.md) | [Theorems](occurs.roots) |
 | [How often are unramified cusp forms tempered?](claims/exchange.pdf) | 5 | [TeX](claims/exchange.tex) | [Guide](claims/20261221-exchange.md) | [Theorems](exchange.roots) |
 | [Dense rank-two systems on varying curves](claims/supply.pdf) | 10 | [TeX](claims/supply.tex) | [Guide](claims/20261221-supply.md) | [Theorems](supply.roots) |
 | [A differential criterion for ellipticity](claims/pure.pdf) | 10 | [TeX](claims/pure.tex) | [Guide](claims/20261221-pure.md) | [Theorems](pure.roots) |

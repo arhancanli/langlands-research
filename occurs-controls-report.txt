@@ -1,0 +1,4 @@
+Trace lists 5004, ordinary trace zero 226, sharp cyclic examples 40
+All 2047 string partitions agree with subset indexing, 0 through 10 labels
+Double-pole tests over the projective line 315 paths, 2520 Weyl terms
+Polynomial extension models 3125, split 625, nonsplit 2500

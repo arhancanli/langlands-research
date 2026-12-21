@@ -158,6 +158,11 @@ PASS l m a x y R 6 10 11/12 6/35 36/7 6/7
 PASS l m a x y R 3 2 3/4 4/15 6/5 13/15
 PASS l m a x y R 4 2 3/4 3/8 5/4 13/16
 PASS 17472 power choices and convex costs, including the strict 7/12 improvement
+## check_occurs.py
+Trace lists 5004, ordinary trace zero 226, sharp cyclic examples 40
+All 2047 string partitions agree with subset indexing, 0 through 10 labels
+Double-pole tests over the projective line 315 paths, 2520 Weyl terms
+Polynomial extension models 3125, split 625, nonsplit 2500
 ## check_orbit.py
 Real quadratic traces in Z[e], e^2 - T e + 1 = 0
 mpmath 1.4.1 digits 160 periods [1, 2, 3, 4, 5, 7, 8, 12, 19, 24, 30, 40, 48, 60, 72]
