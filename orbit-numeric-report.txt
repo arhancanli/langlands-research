@@ -1,0 +1,7 @@
+Real quadratic traces in Z[e], e^2 - T e + 1 = 0
+mpmath 1.4.1 digits 160 periods [1, 2, 3, 4, 5, 7, 8, 12, 19, 24, 30, 40, 48, 60, 72]
+T=3   105 cases   max phase error 1.1576e-146   max error/bound 0.221125   omitting adjacent terms yields 1.389e+29 times bound
+T=4   105 cases   max phase error 1.0043e-146   max error/bound 0.188133   omitting adjacent terms yields 1.429e+40 times bound
+T=5   105 cases   max phase error 5.9014e-148   max error/bound 0.159993   omitting adjacent terms yields 7.861e+47 times bound
+T=7   105 cases   max phase error 4.6257e-149   max error/bound 0.121756   omitting adjacent terms yields 9.361e+58 times bound
+Passed. Numerical diagnostics only. See ClusterLimit.lean for the general inequality.

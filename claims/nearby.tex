@@ -1,0 +1,389 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=29mm,top=27mm,bottom=27mm,headheight=14pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs,xcolor,fancyhdr,microtype,enumitem}
+\definecolor{ink}{HTML}{172940}
+\definecolor{teal}{HTML}{086A68}
+\usepackage[colorlinks=true,linkcolor=teal,urlcolor=teal,citecolor=teal,pdftitle={A single twisting depth for coprime Swan conductor},pdfauthor={Research draft}]{hyperref}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\footnotesize\color{teal}\textsc{Langlands research}\enspace / \enspace Local Langlands}
+\fancyhead[R]{\footnotesize\color{ink}Review draft \enspace 21 December 2026}
+\fancyfoot[L]{\footnotesize\color{ink}A single twisting depth for coprime Swan conductor}
+\fancyfoot[R]{\footnotesize\color{ink}\thepage}
+\renewcommand{\headrulewidth}{0.35pt}
+\setlength{\parskip}{3pt}
+\setlength{\parindent}{1em}
+\setlist{itemsep=3pt,topsep=4pt,leftmargin=1.6em}
+\setlength{\emergencystretch}{1.8em}
+\allowdisplaybreaks[2]
+\newtheorem{thm}{Theorem}
+\newtheorem{lem}[thm]{Lemma}
+\newtheorem{cor}[thm]{Corollary}
+\newtheorem{prop}[thm]{Proposition}
+\newcommand{\A}{\mathbb A}
+\newcommand{\C}{\mathbb C}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\OO}{\mathcal O}
+\newcommand{\GL}{\mathrm{GL}}
+\newcommand{\im}{\mathrm{i}}
+\newcommand{\dmu}{\,d^\times\!}
+\newcommand{\rh}{\operatorname{Re}}
+\newcommand{\inv}{^{-1}}
+\newcommand{\defeq}{\mathrel{\mathop:}=}
+\newcommand{\opp}{\overline n}
+\newcommand{\ad}{\mathfrak a}
+\newcommand{\ve}{\varepsilon}
+\newcommand{\wh}{\widetilde W}
+\newcommand{\mat}[4]{\left(\begin{smallmatrix}#1&#2\\#3&#4\end{smallmatrix}\right)}
+\newcommand{\bigo}{\mathrm{O}}
+\newcommand{\bk}{\mathrm K}
+\newcommand{\authnote}[1]{{\small\noindent\color{teal}#1\par}}
+
+\newcommand{\Sw}{\operatorname{Sw}}
+\newcommand{\WD}{\operatorname{WD}}
+\newcommand{\Gal}{\operatorname{Gal}}
+\newcommand{\Hom}{\operatorname{Hom}}
+\newcommand{\ord}{\operatorname{ord}}
+\newcommand{\Fr}{\operatorname{Fr}}
+\newcommand{\fp}{\mathfrak p}
+\newcommand{\dd}{\mathrm d}
+\newcommand{\I}{\mathcal I}
+
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\Ind}{\operatorname{Ind}}
+\newcommand{\Nm}{\operatorname{N}}
+\newcommand{\F}{\mathbb F}
+\newcommand{\dep}{\operatorname{dep}}
+\newcommand{\eps}{\varepsilon}
+\begin{document}
+\newcommand{\res}{\operatorname{res}}
+\newcommand{\Gr}{\operatorname{gr}}
+\newcommand{\lgp}{\mathcal L}
+\begin{center}
+{\Large\bfseries\color{ink}A single twisting depth for coprime Swan conductor\par}
+\medskip
+{\small\color{teal}A proposed local converse theorem and a finite list of tests}
+\end{center}
+
+\authnote{Research draft, 21 December 2026. The mathematical arguments and their scope require independent review.}
+
+\begin{abstract}
+Suppose the residue characteristic exceeds $n$ and the Swan conductor $b$ of a supercuspidal representation of $\GL_n(F)$ is coprime to $n$. We propose that its central character, two character twists and the gamma factors against supercuspidals of a single degree $m$ and a single depth $t$ determine the representation. One can take either positive neighbor $t=a/m$ with $na-mb=\pm1$ and $m<n$. The smaller denominator gives the half-rank bound. The lower neighbor respects the original depth cutoff. For fixed $F$ we give an explicit list of $O_F(n+b)$ twists. The proof compares one-dimensional local constants. At one range of ramification it extracts the highest power in the variation of a unit, and in the other it interpolates a norm polynomial.
+\end{abstract}
+
+\section{The statement}
+Let $F$ be a nonarchimedean local field with residue field $k$ of cardinality $q=p^f$ and fix a nontrivial additive character $\psi$ of $F$. Use complex smooth representations. Let
+\[
+ 2\le n<p,\qquad b\ge1,\qquad \gcd(n,b)=1,\qquad d=b/n .
+\]
+For supercuspidals of degree $n$, depth $d$ is equivalent to conductor exponent $n+b$ \cite[Ths.~2.7 and 2.9]{ABPS}. Write $\gamma(\pi,\tau)$ for $\gamma(s,\pi\times\tau,\psi)$, with equality as functions of $s$. Let $\kappa$ be a tame character whose restriction to $k^\times$ is faithful.
+
+\begin{thm}\label{thm:main}
+Let $\pi,\pi'$ be supercuspidals of $\GL_n(F)$ of depth $d$ with the same central character. Suppose
+\[
+ \gamma(\pi,1)=\gamma(\pi',1),\qquad
+ \gamma(\pi,\kappa)=\gamma(\pi',\kappa). \tag{1}
+\]
+If $b=1$, then $\pi\simeq\pi'$. If $b\ge2$, fix \emph{one} pair of integers
+\[
+ 1\le m<n,\qquad a\ge1,\qquad na-mb=\pm1,\qquad t=a/m. \tag{2}
+\]
+If $\gamma(\pi,\tau)=\gamma(\pi',\tau)$ for all supercuspidals $\tau$ of $\GL_m(F)$ of depth exactly $t$, then $\pi\simeq\pi'$.
+\end{thm}
+
+For $b\ge2$ the lower and upper fractions in (2) both exist. Their denominators sum to $n$ and their numerators to $b$. Choose the smaller denominator to obtain $m\le\lfloor n/2\rfloor$. For $n=2$ either denominator equals one. Choosing the lower fraction always gives $t<d$, at a possible cost in degree. The upper fraction is $d+1/(nm)$.
+
+\begin{cor}\label{cor:finite}
+In Theorem~\ref{thm:main} a list fixed in advance suffices. Including (1), its size for $b\ge2$ is at most
+\[
+ 2+nf+f(n-1)\left\lfloor\frac{b-1}{n}\right\rfloor
+   +n-1+nf\min\left\{\left\lceil\frac{mD}{2}\right\rceil-1,\,
+                       \left\lfloor\frac{mD}{p}\right\rfloor+1\right\},
+ \qquad D=\max(d,t). \tag{3}
+\]
+The summands $n-1$ and $nf\min\{\cdots\}$ can both be omitted if $b<p$.
+\end{cor}
+
+We will specify the list and prove the two statements together. The bound is linear in $n+b$ times $f$ since $mD\le b+1$ and $n<p$. Finite lists use a fixed choice of $\psi$. By the change-of-character formula and equality of central characters we may use $\psi$ trivial on $\fp_F$ and nontrivial on $\OO_F$.
+
+\paragraph{Relation to the local converse problem.}
+The general local converse theorem \cite{JL} permits all depths through half the rank. Luo and Stevens \cite[Conj.~1.3]{LS} propose to impose $t\le d$ as well. Their results on depth $1/N$ in degree $2N$, and the results in \cite{AHL} for certain $k$-middle supercuspidals, have different ranges of parameters. Our starting point is the norm comparison in \cite[Prop.~2.7]{AS}. It gives a direct calculation for inducing characters which already agree on the upper half of the unit filtration. The point here is to make no such assumption.
+
+The separate draft \cite{Br} gives explicit pairs for which the only possible depths below rank $n$ are the two in (2), with the indicated denominators dividing the twisting degree. For example in degree three the proposed tests at depth $2/3$ use depth $1$ in degree one or depth $1/2$ in degree two. The proofs below do not use the conclusions of \cite{Br}.
+
+\section{Inducing fields and local constants}
+Normalize a valuation $v$ on $\overline F$ by $v(\varpi)=1$ for a uniformizer $\varpi$ of $F$. For any tame extension $K/F$ put $e_K=e(K/F)$ and $\psi_K=\psi\circ\Tr_{K/F}$. Then $\psi_K$ is trivial on $\fp_K$ and nontrivial on $\OO_K$, by the tame different formula. Write $U_K^h=1+\fp_K^h$ for integers $h\ge1$. All depths on $K^\times$ will be normalized over $F$. Thus a character $\xi$ of positive depth $c$ has conductor exponent $1+e_Kc$. We use local class field theory on these characters and local Langlands for $\GL_n$, including compatibility with determinants and local factors of pairs \cite{Harris,Li,ABPS}.
+
+\begin{lem}\label{lem:tame}
+An irreducible Weil representation of degree $l<p$ and positive depth $c$ with denominator $l$ is induced from a character of a totally tamely ramified extension $K/F$ of degree $l$, of normalized depth $c$. Conversely every such character induces irreducibly.
+\end{lem}
+
+\begin{proof}
+Here is a direct argument valid in either characteristic. Compare the admissible-pair theorem of Moy in \cite[Th.~2.2]{AS}. Restriction to wild inertia factors through a finite $p$-group, and its irreducible constituents are one-dimensional since their dimensions are powers of $p$. Choose a character occurring there, let $H$ be its stabilizer and $V$ the corresponding isotypic space. By the direct sum over conjugates, $V$ is irreducible for $H$ and induces to the original representation. On $V$, the group $H\cap I_F$ has finite image which is cyclic modulo scalar wild inertia, because tame inertia is procyclic. Thus the image is abelian.
+
+The quotient $H/(H\cap I_F)$ is infinite cyclic. A lift of its generator permutes the character spaces for $H\cap I_F$ transitively. On one such space choose an eigenline for the power returning to it. Its orbit spans $V$ by irreducibility, so each of these character spaces is one-dimensional. The stabilizer of this line in $H$ contains wild inertia. Its character on the line induces to $V$. By transitivity the original representation is therefore induced from a character of a subgroup of index $l$ containing wild inertia. This is $W_K$ for a tame extension of degree $l$ by the finite-index correspondence for Weil groups (equivalently take the action on the finite coset set).
+
+For a tame induction of positive depth the restriction to wild inertia is the sum of the conjugate characters. By tame change of upper numbering, each has the same normalized break $c$. In particular $e_Kc$ is integral. The denominator hypothesis forces $e_K=l$. Conversely every irreducible constituent of the induction from such a character has break $c$, so by integrality of the Swan conductor its dimension is divisible by $l$. This proves irreducibility.
+\end{proof}
+
+\subsection{A truncated logarithm}
+We will need a character representative valid on a larger subgroup than in ordinary half-depth linearization. Set
+\[
+ \lgp(Y)=\sum_{h=1}^{p-1}\frac{(-1)^{h+1}}{h}Y^h .
+\]
+For every character $\xi$ of $K^\times$ of positive depth $c$ there exists $B\in K$, $v(B)=-c$, with
+\[
+ \xi(1+y)=\psi_K(B\lgp(y))\qquad (v(y)>c/p). \tag{4}
+\]
+Indeed put $u=\lfloor e_Kc/p\rfloor+1$ and $w=e_Kc+1$. The polynomial induces an isomorphism $U_K^u/U_K^w\to\fp_K^u/\fp_K^w$ since $pu\ge w$. The identity with the group law and the inverse truncated exponential hold through degree $p-1$ over $\Z_{(p)}$, and the higher terms vanish. Duality for the additive ideals proves (4), with the valuation forced by the last nontrivial layer.
+
+If $M/K$ is tame, the norm pull has the same representative on $v(y)>c/p$. Indeed $\lgp(\Nm_{M/K}(1+y)-1)-\Tr_{M/K}\lgp(y)$ is a sum of integral monomials of total degree at least $p$ in the conjugates of $y$. Hence its valuation exceeds $c$. Thus products of norm pulls of different depths $d,t$ have a representative equal to the sum of the two, of valuation $-D$ on the range $v(y)>D/p$, where $D=\max(d,t)$. These arguments use no convergence of an infinite logarithm.
+
+\subsection{The stationary integral}
+For a character $\Xi$ of $M^\times$ of positive depth $D$ and representative $B$ as in (4), the local factor is a nonzero common multiple, depending only on the field, additive character, depth, measures and $s$, of
+\[
+  \int_{v(x)=-D}\Xi(x)^{-1}\psi_M(x)\,d^\times x .
+ \tag{5}
+\]
+This is Tate's formula \cite[eq.~(5)]{Sch}. Average after multiplying $x$ by $1+y$, $v(y)>D/2$. Since (4) is linear there, this restricts the integral to $v(x-B)\ge-D/2$. In integer indices the annihilator of $\fp_M^{\lfloor e_MD/2\rfloor+1}$ is $\fp_M^{-\lfloor e_MD/2\rfloor}$. Setting $x=B(1+y)$ gives, up to a common nonzero factor,
+\[
+ \Xi(B)^{-1}\psi_M(B)
+     \int_{v(y)\ge D/2}\psi_M(By^2/2)\,dy . \tag{6}
+\]
+Indeed $\lgp(y)\equiv y-y^2/2$ up to terms of valuation $>D$ here. The residual integral is identical for $B,B'$ with $v(B'/B-1)>0$. A twist by a character $\rho$ of depth $<D/2$ multiplies (5) by $\rho(B)^{-1}$, since it is constant on the surviving set up to that factor. This includes tame and unramified characters.
+
+\section{Aligning the two characters}
+By Lemma~\ref{lem:tame}, write the two parameters as inductions from $\theta$ on $E^\times$ and $\theta'$ on $E'^\times$. Both fields are totally tamely ramified of degree $n$. Choose uniformizers
+\[
+ z^n=u\varpi,\qquad (z')^n=u'\varpi
+\]
+with Teichmüller units $u,u'\in F$. Such uniformizers exist by taking an $n$th root on principal units. Write the respective representatives from (4) as $\beta,\beta'$, with leading terms $l z^{-b},l'(z')^{-b}$ for Teichmüller units $l,l'$.
+
+In the quotient between the two twists in (1), the induction constant for each field cancels. By (5), or (6), this quotient for $\pi$ is $\kappa(\Nm_{E/F}\beta)^{-1}$, and likewise for $\pi'$. The norms have the same valuation $-b$. Faithfulness on the residue field gives
+\[
+ l^n u^{-b}=(l')^n (u')^{-b}.
+\]
+The common sign from the norm of a uniformizer disappears. Since $n,b$ are coprime there exists a Teichmüller unit $v_0$ with $v_0^n=u'/u$ and $v_0^b=l'/l$. In fact if $Rn+Sb=1$, take $(u'/u)^R(l'/l)^S$. Identify the fields by $z'\mapsto v_0 z$. The leading terms now agree, so $\theta,\theta'$ agree on $U_E^b$. Equality of the induced determinants gives
+\[
+          \mu=\theta'/\theta,\qquad \mu|_{F^\times}=1, \tag{7}
+\]
+by the transfer formula for the determinant of an induction.
+
+If $\mu$ is trivial on $U_E^1$, it is unramified by (7), since $E,F$ have the same residue field. Then $\mu(z)^n=1$ and (1) for the trivial twist gives $\mu(\beta)=\mu(z)^{-b}=1$. This implies $\mu=1$. In particular this handles $b=1$.
+
+Otherwise let $j$ be the largest integer with $\mu|_{U_E^j}\ne1$. We have
+\[
+ 1\le j<b,\qquad n\nmid j,\qquad j=nL+r,\quad 1\le r<n,\qquad g=b-j.
+ \tag{8}
+\]
+Indeed if $n\mid j$ the layer $U_E^j/U_E^{j+1}$ is hit by $F^\times$. Choose a representative $\eta$ of $\mu$ by (4), of valuation $-j/n$. We can and do use $\beta'=\beta+\eta$ in (4) for $\theta'$, because both representations are valid on $v(y)>d/p$. We will contradict the twist equalities by detecting this layer.
+
+\subsection{The tests and the two ranges}
+Fix $(m,a)$ in (2). In the lower case $mb-na=1$, and in the upper case $na-mb=1$. For each unit $A\in\OO_F^\times$ take a root $\alpha$ of
+\[
+  \alpha^m=(-1)^{m+1}\varpi^{-a}
+             \begin{cases} A & (t<d),\\ A^{-1} & (t>d).\end{cases} \tag{9}
+\]
+As $\gcd(m,a)=1$, the field $P=F(\alpha)$ is totally tamely ramified of degree $m$. Choose a character $\nu$ on $P^\times$ with representative $\alpha$ as in (4). Such a choice is possible by extension of a character from the finite unit subgroup quotient and a value on a uniformizer. It can be of finite order. Lemma~\ref{lem:tame} gives a supercuspidal test $\tau$ of degree $m$, depth $t$.
+
+Since $n,m$ are coprime, $M=EP$ has degree $nm$ and $E\otimes_F P=M$. Its ramification index is divisible by $n,m$, hence $M/F$ is totally tamely ramified. Mackey's formula gives a single induction from $M$. The characters on $M^\times$ are
+\[
+ \Xi=(\theta\circ\Nm_{M/E})(\nu\circ\Nm_{M/P}),\qquad
+ \Xi'=\Xi(\mu\circ\Nm_{M/E}),
+\]
+with representatives $B=\beta+\alpha,\ B'=B+\eta$ of valuation $-D$. Here and below $D=\max(d,t)$. Induction in degree zero cancels the induction constants in comparisons \cite[Lem.~2.6]{AS}. The characters and their duals are ramified, so there are no extra local $L$-factors. Put
+\[
+ s_0=v(\eta/B)=D-j/n=
+ \begin{cases}g/n &(t<d),\\ (g+1/m)/n &(t>d).\end{cases} \tag{10}
+\]
+We first handle $ps_0>D$. The remaining case $ps_0\le D$ will use shallow variations of $\nu$. This second case requires $b\ge p$, since in the upper case it implies $pg+(p-1)/m\le b$.
+
+\section{Extracting the last layer when $ps_0>D$}
+The value in (10) is positive, so the residual integrals in (6) agree. Since $ps_0>D$, we can use (4) for $\Xi'$ at $1+\eta/B$. Dividing (6) for $\Xi'$ by that for $\Xi$ gives
+\[
+ \frac{\gamma(\pi',\tau)}{\gamma(\pi,\tau)}
+ =\mu(H_A)^{-1}\psi_E(R_A),\qquad H_A=\Nm_{M/E} B,
+ \qquad R_A=\Tr_{M/E}\big(\eta-(B+\eta)\lgp(\eta/B)\big).
+ \tag{11}
+\]
+By (9) we have
+\[
+ \begin{array}{c|c|c}
+   & H_A & Z\\ \hline
+ t<d & \beta^m(1+AZ) &\varpi^{-a}\beta^{-m}\\
+ t>d & A^{-1}\varpi^{-a}(1+AZ) &\varpi^{a}\beta^m .
+ \end{array}\qquad v(Z)=1/n . \tag{12}
+\]
+For comparisons between unit choices the outside factor is either constant or killed by (7).
+
+\begin{lem}\label{lem:remainder}
+There is a convergent expansion $R_A=\sum_{s\ge0} C_s A^s$ with coefficients in $E$ independent of $A$, satisfying
+\[
+                v(C_s)\ge -j/n+g/n+s/n . \tag{13}
+\]
+\end{lem}
+\begin{proof}
+On expanding the polynomial inside the trace, the linear term cancels. Every remaining term is of the form $c_h\eta^h B^{1-h}$ for $2\le h\le p$ with $c_h$ integral. This includes the degree $p$ term arising from multiplication by $\eta$.
+
+For $t<d$ expand $B^{1-h}$ as $\beta^{1-h}(1+\alpha/\beta)^{1-h}$. All binomial coefficients are integral. The trace over $E$ kills the terms with exponent of $\alpha$ not divisible by $m$, because the conjugates run over the $m$ roots in (9). The term of exponent $ms$ gives a constant times $A^s$ with valuation at least
+\[
+  -j/n+(h-1)s_0+ms(d-t)=-j/n+(h-1)s_0+s/n .
+\]
+For $t>d$, expand instead as $\alpha^{1-h}(1+\beta/\alpha)^{1-h}$. At binomial degree $l$, the exponent of $\alpha$ is $-(h-1+l)$. It must be $-ms$ to survive, giving a constant times $A^s$ by the inverse in (9). The valuation is at least
+\[
+ -j/n+(h-1)s_0+l(t-d).
+\]
+In this last estimate $l=ms-(h-1)$, so it gives
+$-j/n+(h-1)g/n+s/n$. Thus the common bound in both cases is
+$-j/n+g/n+s/n$.
+\end{proof}
+
+
+\subsection{The leading coefficient}
+Let $A,A'$ be test units with $v(A'-A)\ge L$ as in (8). Then
+\[
+ v\left(\frac{1+A'Z}{1+AZ}-1\right)\ge L+1/n>j/(np)
+\]
+since $r<n<p$. Formula (4) is therefore valid for $\mu$ on the quotient. Up to terms of valuation strictly greater than $j/n$ one has
+\[
+ \lgp\left(\frac{1+A'Z}{1+AZ}-1\right)
+ \equiv\sum_{s=1}^r\frac{(-1)^{s+1}}{s}
+              \big((A')^s-A^s\big) Z^s . \tag{14}
+\]
+Indeed compare the formal series in $Z$ through degree $r<p$, where the ordinary logarithm identity applies over $\Z_{(p)}$. In the tail of the left side every coefficient is divisible by $A'-A$ over $\OO_F$, by expanding the integral negative powers of $1+AZ$. Hence the discarded terms have valuation at least $L+(r+1)/n$. This reasoning also covers $L=0$.
+
+Under the gamma equalities, (11)--(14) give
+\[
+\begin{gathered}
+ \psi_E\left(\sum_{s=1}^r P_s\big((A')^s-A^s\big)\right)=1,
+ \qquad P_s=\frac{(-1)^{s+1}}s\eta Z^s-C_s,\\
+ v(P_r)=-L,\qquad
+ \varpi^L P_r\equiv\varpi^L\frac{(-1)^{r+1}}r\eta Z^r\bmod\fp_E .
+\end{gathered}\tag{15}
+\]
+Indeed the differences of all powers have valuation at least $L$, and (13) makes every contribution from $C_s$ with $s\ge r$ invisible. In particular the final coefficient in (15) is nonzero on reduction. Crucially, (15) is an identity of additive character values. We have made no assumption that the lower-degree coefficients are integral.
+
+Choose a lift $\xi$ of a generator of $k^\times$, and set
+\[
+             \mathcal B=\{1,\xi,\ldots,\xi^{f-1}\}.
+\]
+For every $1\le r<n$, the residues of the $r$th powers of these elements form an $\F_p$-basis of $k$. Indeed $\bar\xi^r$ has order at least $(q-1)/r>(q-1)/(p-1)\ge p^{f-1}$, so it lies in no proper subfield. Also $\psi_E$ on $\OO_E/\fp_E=k$ is a nontrivial additive character. The following list gives a contradiction to (15).
+\begin{enumerate}
+\item For $L=0$, use $A=x c$ for $c\in\mathcal B$ and $1\le x\le n$. By (15) the additive character of $\sum_{s=1}^r P_s c^s x^s$ is constant in $x$. Take the $r$th forward difference starting at $1$, i.e.\ multiply the character values to the signed binomial powers. This gives $\psi_E(r! P_r c^r)=1$ for every $c\in\mathcal B$. This contradicts the basis property and the nonzero residue of $r!P_r$.
+\item For $L\ge1$, use $A=x,\ A'=x+\varpi^L c$ with $1\le x\le n-1$ and $c\in\mathcal B$. The expression inside the character in (15) is now a polynomial in $x$ of degree at most $r-1$, with coefficient of $x^{r-1}$ equal to $r\varpi^L cP_r$. Take the $(r-1)$st forward difference starting at $1$, with order zero allowed. We obtain $\psi_E(r!\varpi^L P_r c)=1$ for every $c\in\mathcal B$, again impossible.
+\end{enumerate}
+The integers used as units are nonzero in $k$ and distinct there. For $L\ge1$ the base choices $A=x$ already occur in the first list. Taking $1\le L\le\lfloor(b-1)/n\rfloor$ covers every possible $j$ with $ps_0>D$. These two lists account for the second and third terms of (3).
+
+\section{Shallow variations when $ps_0\le D$}
+Assume now $ps_0\le D$, so $b\ge p$. Choose $\alpha_0$ as in (9) for $A=1$ and use the fixed totally ramified field $P=F(\alpha_0)$. For each $x=1,\dots,n$ choose a character $\nu_x$ with representative $x\alpha_0$ and depth $t$, reusing the first choice for $x=1$. This needs at most $n-1$ additional tests. Put
+\[
+ K=\min\left\{\left\lceil mD/2\right\rceil-1,\,
+                \left\lfloor mD/p\right\rfloor+1\right\}.
+\]
+Choose generators for the character group of $U_P^1/U_P^{K+1}$, extending each to a character $\rho$ of $P^\times$. There are at most $fK$ generators since the group has order $p^{fK}$. Take also the twists induced from $\nu_x\rho$ for each $x$ and each generator. They have the same degree $m$ and depth $t$, since
+\[
+ \dep(\rho)\le K/m<D/2<t .
+\]
+The final inequality on the lower side follows from $mb>2$. Irreducibility follows as before from the denominator. This completes the list used in (3).
+
+\subsection{What these variations force}
+Introduce two monic polynomials over $F$,
+\[
+ Q(X)=\prod_{\sigma:E\hookrightarrow\overline F}(X+\sigma\beta),\qquad
+ \widetilde Q(X)=\prod_{\sigma:E\hookrightarrow\overline F}
+                                   (X+\sigma(\beta+\eta)).
+\]
+Changing the inducing character $\nu_x$ to $\nu_x\rho$ multiplies the gamma factor for $\pi$ by $\rho(Q(x\alpha_0))^{-1}$, by (5) and the norm from $M$ to $P$. Indeed the norm pull of $\rho$ has depth strictly below $D/2$. The formula for $\pi'$ uses $\widetilde Q$. Equality for the tests therefore implies
+\[
+ \rho\left(\frac{\widetilde Q(x\alpha_0)}{Q(x\alpha_0)}\right)=1 .
+\]
+The ratio is a principal unit since $v(\eta)>-D$. The generators separate the quotient, whence
+\[
+ v\big(\widetilde Q(x\alpha_0)-Q(x\alpha_0)\big)+nD>K/m
+       \qquad(1\le x\le n). \tag{16}
+\]
+Here $v(Q(x\alpha_0))=-nD$ because $t\ne d$.
+
+Write $\Delta_h$ for the coefficient of $X^{n-h}$ in $\widetilde Q-Q$ for $1\le h\le n$. Its degree is at most $n-1$. The Vandermonde matrix on $1,\ldots,n$ is invertible over $\OO_F$ since $p>n$. Hence (16) implies
+\[
+            v(\Delta_h)-(n-h)t+nD>K/m
+                 \qquad (1\le h\le n). \tag{17}
+\]
+
+\begin{lem}\label{lem:coefficient}
+Take the unique $h\in\{1,\ldots,n\}$ with $hb\equiv g\bmod n$. Then $h\ne1$ and
+\[
+                       v(\Delta_h)=(g-hb)/n . \tag{18}
+\]
+\end{lem}
+\begin{proof}
+The exclusion of $h=1$ follows from $n\nmid j$. In the expansion of $\Delta_h$ every term contains at least one conjugate of $\eta$. Those containing at least two have valuation strictly above $(g-hb)/n$. Work in a splitting field and put $l_0=\overline{\beta z^b},\ e_0=\overline{\eta z^j}$. Both are nonzero. The leading residues of the conjugates after rescaling by $z^b$ or $z^j$ are $l_0\lambda^{-b}, e_0\lambda^{-j}$ as $\lambda$ runs over the $n$th roots of unity. Since $n$ and $b$ are coprime,
+\[
+   \prod_{\lambda^n=1}(1+l_0\lambda^{-b}Y)=1-(-l_0Y)^n.
+\]
+After omitting a specified $\lambda$, the coefficient of $Y^{h-1}$ in the remaining product is $(-l_0\lambda^{-b})^{h-1}$, including $h=n$. Thus the residue of $z^{hb-g}\Delta_h$ is
+\[
+     e_0(-l_0)^{h-1}\sum_{\lambda^n=1}\lambda^{g-hb}
+       =n e_0(-l_0)^{h-1}\ne0 .
+\]
+This proves (18).
+\end{proof}
+
+
+\subsection{The contradiction}
+For the $h$ in Lemma~\ref{lem:coefficient} multiply the left side of (17) by $m$. By (2) and (18) the result is the integer
+\[
+ T=
+ \begin{cases}
+   (mg+n-h)/n & (t<d),\\
+   (mg+h)/n & (t>d).
+ \end{cases} \tag{19}
+\]
+Integrality follows also from $hb\equiv g$ and $mb\equiv\pm1$ modulo $n$. We have $T\le mD/p+1$ by (10) and $ps_0\le D$. We claim $T<mD/2$.
+
+On the lower side $mb\ge pmg$. If $g=1$ then $h=m$ so $m\ge2$, and $T=1<mD/2$ by $p>n$. If $g\ge2$ then $(p-2)mg/2\ge n-1>n-h$, proving $mg+n-h<mb/2$ as needed.
+
+On the upper side $mb+1\ge p(mg+1)$. If $g=1$ then $h=n-m$, so $T=1$ and $p(m+1)>2n$. If $g\ge2$ then $(p-2)mg+p\ge 3n-1>2h$, giving $2(mg+h)<mb+1$. Thus in all cases $T\le K$. This contradicts (17).
+
+We have ruled out every $j$ in (8). It follows that $\theta=\theta'$ after the identification of fields. Their inductions are isomorphic, which completes the proposed proof of Theorem~\ref{thm:main} and Corollary~\ref{cor:finite}. \hfill$\square$
+
+\section{Examples and scope}
+In the table the twist pairs are written as $(m,t)$. Each column can be used separately along with the two character tests and the given central character.
+\begin{center}
+\begin{tabular}{ccccc}
+\toprule
+$n$ & $b$ & $d$ & lower & upper\\
+\midrule
+$3$ & $2$ & $2/3$ & $(2,1/2)$ & $(1,1)$\\
+$3$ & $5$ & $5/3$ & $(2,3/2)$ & $(1,2)$\\
+$5$ & $2$ & $2/5$ & $(3,1/3)$ & $(2,1/2)$\\
+$5$ & $3$ & $3/5$ & $(2,1/2)$ & $(3,2/3)$\\
+$8$ & $5$ & $5/8$ & $(5,3/5)$ & $(3,2/3)$\\
+$n$ & $kn-1$ & $k-1/n$ & $(n-1,k-1/(n-1))$ & $(1,k)$\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+When $b=kn-1\ge2$, the upper tests therefore require only characters of $F^\times$ of depth $k$, beyond (1). This statement is restricted to a specified conductor class. It does not imply a uniform degree-one converse over all conductors.
+
+Coprimality forces the inducing field to be totally ramified and permits degree $m$ with determinant of absolute value one in (2). Without it, the leading norm need not identify the residue data, and equal-depth products can have a smaller break. The argument above does not treat those cases. The role of $p>n$ includes the interpolation steps, the tame inductions, and the length available in (14).
+
+\begingroup
+\small
+\begin{thebibliography}{99}
+\setlength{\itemsep}{1.3pt}
+\bibitem{AHL} M. Adrian, M. Horzepa and D. C. Luo, \href{https://arxiv.org/abs/2610.24918}{Local converse theorems for $k$-middle supercuspidal representations of $p$-adic $\GL(kn)$}.
+\bibitem{AS} M. Adrian and S. Stevens, \href{https://arxiv.org/abs/2509.22390}{On sharpness in local converse theorems for classical groups and $G_2$}, \S2.
+\bibitem{ABPS} A.-M. Aubert, P. Baum, R. Plymen and M. Solleveld, \href{https://www.math.ru.nl/~solleveld/depthLLC.pdf}{Depth and the local Langlands correspondence}.
+\bibitem{Harris} M. Harris, \href{https://webusers.imj-prg.fr/~michael.harris/IHPcourse.pdf}{The local Langlands correspondence}, IHP course notes.
+\bibitem{JL} H. Jacquet and B. Liu, \href{https://arxiv.org/abs/1601.03656}{On the local converse theorem for $p$-adic $\GL_n$}, Theorem 1.3.
+\bibitem{LS} D. C. Luo and S. Stevens, \href{https://arxiv.org/abs/2505.22357}{On the local converse theorem for depth $1/N$ supercuspidal representations of $\GL(2N,F)$}, Conjecture 1.3.
+\bibitem{Sch} R. Schmidt, \href{https://math.unt.edu/~schmidt/papers/gl2.pdf}{Some remarks on local newforms for $\GL(2)$}, \S\S2.4 and 3.2.
+\bibitem{Li} S. D. Li-Huerta, \href{https://math.mit.edu/~sdlh/papers/llc.pdf}{The local Langlands correspondence for $\GL_n$ over function fields}.
+\bibitem{Br} \emph{Depth and the local converse problem}, companion draft, \texttt{breaks.pdf}, 21 December 2026.
+\end{thebibliography}
+\endgroup
+\end{document}

@@ -1,0 +1,4 @@
+PASS four pairs, 1659 subgroups, [('binary needed', 8), ('induction index 1', 174), ('induction index 3', 32), ('induction index 4', 12), ('zero or one generator class', 1433)]
+PASS cubic descent, 112 outer elements, 10 possible spectra checked over a full period
+PASS negative control, identical first and third traces, second traces 7 and 1
+PASS signed quintic, 10 pair weights in two quadratic orbits of five

@@ -1,0 +1,44 @@
+Lean (version 4.35.0, arm64-apple-darwin24.6.0, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)
+56a005855ea17e0b0958f73ec801ae140b0a1679
+Replaying 10466 declarations from an empty kernel at trust level 0
+Axioms [Classical.choice, Quot.sound, propext]
+PASS QV.Cut.OrbitDistance.truncate
+PASS QV.Cut.OrbitDistance.translate_cut
+PASS QV.Cut.OrbitDistance.nearest
+PASS QV.Cut.OrbitDistance.nearest_formula
+PASS QV.Cut.OrbitDistance.cut_strict
+PASS QV.Cut.OrbitDistance.cut_min
+PASS QV.Cut.OrbitDistance.min_center
+PASS QV.Cut.OrbitDistance.total_as_cut
+PASS QV.Cut.OrbitDistance.cut_symm
+PASS QV.Cut.OrbitDistance.two_data
+PASS QV.Cut.OrbitDistance.align
+PASS QV.Cut.fixed_average
+PASS QV.Cut.fixed_coprime
+PASS QV.Cut.OrbitDistance.whole_orbit
+PASS QV.Cut.OrbitDistance.nearest_allowed
+PASS QV.Cut.Steps.bounds_mul
+PASS QV.Cut.Steps.leading_mul
+PASS QV.Cut.Steps.leading_add
+PASS QV.Cut.Steps.preserve
+PASS QV.Cut.Steps.linear_bound
+PASS QV.Cut.Steps.extra_linear
+PASS QV.Cut.Steps.all_factors
+PASS QV.Cut.lower_length
+PASS QV.Cut.no_last_remainder
+PASS QV.Cut.many_nodes
+PASS QV.Cut.many_trace_nodes
+PASS QV.Cut.high_bound
+PASS QV.Cut.high_composite
+PASS QV.Cut.high_collision
+PASS QV.Cut.upper_loss
+PASS QV.Cut.degree_den
+PASS QV.Cut.degree_num
+PASS QV.Cut.pole_den
+PASS QV.Cut.pole_num
+PASS QV.Cut.clear_poles
+PASS QV.Cut.detect_pole
+PASS QV.Cut.trace_degree
+PASS QV.Cut.trace_at_pole
+PASS QV.Cut.trace_clear
+PASS QV.Cut.detect_trace

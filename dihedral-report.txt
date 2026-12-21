@@ -1,0 +1,6 @@
+R=340 cut=52 nonzero ideals=19237 lambda(3+2i)=-1
+vertical max relative 7.76e-15
+Hecke jets max relative 1.29e-14, wrong phase 1.85
+Fricke jets max relative 2.3e-15
+angular Mellin relative 3.02e-12, quadrature estimate 2.6e-13
+lower translates max 6.23e-14, local polynomial 7.57e-16, wrong dual phase 0.222

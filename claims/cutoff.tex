@@ -1,0 +1,675 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=29mm,top=27mm,bottom=27mm,headheight=14pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs,xcolor,fancyhdr,microtype,enumitem}
+\definecolor{ink}{HTML}{172940}
+\definecolor{teal}{HTML}{086A68}
+\usepackage[colorlinks=true,linkcolor=teal,urlcolor=teal,citecolor=teal,pdftitle={The depth cutoff for supercuspidal twists},pdfauthor={Research draft}]{hyperref}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\footnotesize\color{teal}\textsc{Langlands research}\enspace / \enspace Local Langlands}
+\fancyhead[R]{\footnotesize\color{ink}Review draft \enspace 21 December 2026}
+\fancyfoot[L]{\footnotesize\color{ink}The depth cutoff for supercuspidal twists}
+\fancyfoot[R]{\footnotesize\color{ink}\thepage}
+\renewcommand{\headrulewidth}{0.35pt}
+\setlength{\parskip}{3pt}
+\setlength{\parindent}{1em}
+\setlist{itemsep=3pt,topsep=4pt,leftmargin=1.6em}
+\setlength{\emergencystretch}{1.8em}
+\allowdisplaybreaks[2]
+\newtheorem{thm}{Theorem}
+\newtheorem{lem}[thm]{Lemma}
+\newtheorem{cor}[thm]{Corollary}
+\newtheorem{prop}[thm]{Proposition}
+\newcommand{\A}{\mathbb A}
+\newcommand{\C}{\mathbb C}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\OO}{\mathcal O}
+\newcommand{\GL}{\mathrm{GL}}
+\newcommand{\im}{\mathrm{i}}
+\newcommand{\dmu}{\,d^\times\!}
+\newcommand{\rh}{\operatorname{Re}}
+\newcommand{\inv}{^{-1}}
+\newcommand{\defeq}{\mathrel{\mathop:}=}
+\newcommand{\opp}{\overline n}
+\newcommand{\ad}{\mathfrak a}
+\newcommand{\ve}{\varepsilon}
+\newcommand{\wh}{\widetilde W}
+\newcommand{\mat}[4]{\left(\begin{smallmatrix}#1&#2\\#3&#4\end{smallmatrix}\right)}
+\newcommand{\bigo}{\mathrm{O}}
+\newcommand{\bk}{\mathrm K}
+\newcommand{\authnote}[1]{{\small\noindent\color{teal}#1\par}}
+
+\newcommand{\Sw}{\operatorname{Sw}}
+\newcommand{\WD}{\operatorname{WD}}
+\newcommand{\Gal}{\operatorname{Gal}}
+\newcommand{\Hom}{\operatorname{Hom}}
+\newcommand{\ord}{\operatorname{ord}}
+\newcommand{\Fr}{\operatorname{Fr}}
+\newcommand{\fp}{\mathfrak p}
+\newcommand{\dd}{\mathrm d}
+\newcommand{\I}{\mathcal I}
+
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\Ind}{\operatorname{Ind}}
+\newcommand{\Nm}{\operatorname{N}}
+\newcommand{\F}{\mathbb F}
+\newcommand{\dep}{\operatorname{dep}}
+\newcommand{\eps}{\varepsilon}
+\begin{document}
+\newcommand{\TT}{\mathcal T}
+\newcommand{\res}{\operatorname{res}}
+\newcommand{\Lg}{\mathcal L}
+\newcommand{\lead}{\operatorname{in}}
+\newcommand{\un}{\mathrm{ur}}
+\newcommand{\wG}{\mathcal G}
+\begin{center}
+{\Large\bfseries\color{ink}The depth cutoff for supercuspidal twists\par}
+\medskip
+{\small\color{teal}A proposed classification in all ranks below the residue characteristic}
+\end{center}
+\authnote{Research draft, 21 December 2026. Unreviewed. The positive argument is given here. The obstruction is in the companion draft \emph{Depth and the local converse problem}.}
+
+\begin{abstract}
+Fix a nonarchimedean local field $F$ of residue characteristic $p>n$. In the half-rank local converse theorem for supercuspidals of $\GL_n(F)$ of depth $d$ and given central character, we study whether all test depths may be restricted to $d$ as proposed by Luo and Stevens. The answer obtained here is affirmative except when the Swan conductor is invertible modulo $n$ and its inverse lies in the upper half of the residue interval. In the exceptional cases we give a sharp increase of the depth bound. The proof uses the mean distance from a wild inertia orbit to smaller orbits, followed by character calculations in a tame extension. It includes both characteristics of $F$.
+\end{abstract}
+
+\section{The classification}
+Let $n\ge2$, $r=\lfloor n/2\rfloor$, $d\ge0$, $b_0=nd\in\Z$. Write $\TT(n,d,H)$ for the following assertion. If $\pi,\pi'$ are irreducible supercuspidal representations of $\GL_n(F)$ of depth $d$ with the same central character and
+\[
+ \gamma(s,\pi\times\tau,\psi_F)=\gamma(s,\pi'\times\tau,\psi_F)
+ \tag{1}
+\]
+for every supercuspidal $\tau$ of degree at most $r$ and depth at most $H$, then $\pi\simeq\pi'$. All representations are complex and smooth. The equality is of meromorphic functions for one fixed nontrivial additive character. The change-of-character formula makes the choice immaterial.
+
+\begin{thm}\label{thm:main}
+Assume $p>n$.
+\begin{enumerate}
+\item If $\gcd(b_0,n)>1$, then $\TT(n,d,d)$ holds.
+\item Otherwise, take $1\le i<n$ with $ib_0\equiv1\bmod n$. If $i\le r$, then $\TT(n,d,d)$ holds.
+\item If $i>r$, the smallest sufficient depth bound is
+\[
+                       H=d+\frac{1}{n(n-i)} . \tag{2}
+\]
+\end{enumerate}
+In particular $\TT(n,d,\lceil d\rceil)$ holds in every case.
+\end{thm}
+
+This is a proposed answer to \cite[Conj.~1.3]{LS} in the stated range of residue characteristics. For example the cutoff fails for $n=3,\ b_0=2$, but holds at every integral depth and at every depth with denominator properly dividing $n$. For the unrestricted-depth theorem we use \cite{JL}. For earlier work on prime rank, special depths and sharpness see \cite{ALSX,LS,AHL,Adr,AS}. The comparison by norms in \cite[Prop.~2.7]{AS} is particularly relevant. It starts with agreement on specified higher unit groups. We need to recover this agreement, even when a parameter has several distinct ramification breaks among the quotients of its wild characters.
+
+The counterexamples proving necessity in part 3 are those of \cite[Th.~2]{Br}. We recall the obstruction at the end. For sufficiency put $H=d$ in parts 1 and 2 and use (2) in part 3. Henceforth assume (1). The argument will prove that the two parameters can be induced from characters of the same field agreeing on principal units. This will recover all twists above $d$.
+
+\paragraph{Outline.}
+Conductors determine the smallest ball around a wild character that can be reached by an orbit of size at most $r$. The stabilizer gives an intermediate field $B$. There is one matched group of characters over $B$ and the others have strictly greater depth after removing a common character. At the last break of the matched group, all leading terms are distinct. If the residue degree of the remaining inducing field over $B$ exceeds one, a mixed difference of local constants detects any missing layer by simple poles. For a totally ramified field we use one adjacent fraction to the last break. The two main checks there concern interference from the other groups of characters. We give a coefficient calculation for small perturbations of the test and a separate rational function calculation for variation of its leading coefficient.
+
+
+\section{Tame reduction and a metric on wild characters}
+We work with the irreducible representations $D,D'$ of the Weil group $W_F$ given by the local Langlands correspondence. We use its compatibilities with local factors of pairs, determinants, contragredients and depths \cite{Harris,Li,ABPS}. The two determinants agree. Use the additive character of level one, trivial on $\fp_F$ and nontrivial on $\OO_F$. On a tame extension $L/F$ use $\psi_L=\psi_F\circ\Tr_{L/F}$, again of level one by the different formula. The identities of local class field theory identify restriction with norm pullback and transfer with inclusion of multiplicative groups. We use the Mackey formula, multiplicativity and induction of local constants in virtual dimension zero, as in \cite[\S2]{AS}.
+
+\begin{lem}\label{lem:induction}
+Each irreducible Weil representation of degree $l<p$ is induced from a character of a tame extension of degree $l$.
+\end{lem}
+\begin{proof}
+Restriction to wild inertia has finite image a $p$-group, whose irreducible constituents here must be one-dimensional since their dimensions are powers of $p$. The stabilizer $J$ of one such character acts irreducibly on its isotypic space and induces from there, by the direct sum over the orbit. The image of $J\cap I_F$ on this space is abelian. It is finite and cyclic modulo the scalar image of wild inertia, by procyclicity of tame inertia. A lift of a generator of $J/(J\cap I_F)\simeq\Z$ permutes its character spaces transitively. On one space take an eigenline of the power returning to that space. Its orbit spans by irreducibility. Thus the character spaces are lines. The line stabilizer in $J$ contains wild inertia, has index $l$ in $W_F$, and induces from its character on the line. This finite-index open subgroup is the Weil group of a tame extension of degree $l$. Compare Moy in \cite[Th.~2.2]{AS}.
+\end{proof}
+
+Write $D=\Ind_{E/F}\theta$, $D'=\Ind_{E'/F}\theta'$, with $[E:F]=[E':F]=n$. We use the notation $\Ind$ for Weil induction, with a character of the inducing field identified with a character of its Weil group. We may test a finite-order induced representation of degree $\le r$ whose constituents have depth $\le H$ without requiring it to be irreducible, by multiplicativity. In particular a character of a tame field of degree $\le r$ with normalized depth $\le H$ gives an allowed test. Depth over $F$ is the positive unit level divided by the ramification index over $F$, and zero for tame characters. This follows from tame change of upper numbering. In any tensor comparison with an irreducible test of smaller dimension the local $L$-factors of the product and its dual are one. Indeed an inertia invariant would give a Weil intertwiner after an unramified twist, by taking a Frobenius eigenvector.
+
+\subsection{Working in a common tame field}
+Fix the compositum $C$ of the Galois closures of $E,E'$ over $F$. The group $G=\Gal(C/F)$ has order prime to $p$ since it embeds in $S_n\times S_n$. On the smooth characters of $U_C^1=1+\fp_C$ write
+\[
+       \partial(x,y)=\dep_F(x/y).
+\]
+Here a nontrivial character has depth equal to its last nontrivial integral level divided by $e(C/F)$, and the trivial character has depth zero. This is a $G$-invariant ultrametric. We call its points wild characters. Norm pullbacks to principal units of $C$ preserve normalized positive depth. One can see this directly on a last layer. The terms after the trace in the expansion of a norm have strictly larger valuation. Trace on the common layer over the smaller field is the finite-field trace times the relative ramification index, hence surjective. The same argument applies on any further tame extension.
+
+Let $x$ be the norm pullback of $\theta$ on these units. The $n$ conjugates, counted with multiplicity, describe $D$ on wild inertia by local class field theory. The correspondence from characters on principal units to wild inertia characters in this description is injective, since wild inertia maps onto the principal units under reciprocity in the abelianization. Use $x'$ for $D'$.
+
+If a character $z$ is fixed by $\Gal(C/B)$, then it comes by norm from $B$. To see this, restrict $z$ to $U_B^1$ and take its unique $[C:B]$th root in the finite group of characters of $p$-power order generated by the restriction. Pulling back by norm recovers $z$, since the norm is the product over the stabilizer. The character on $U_B^1$ extends to a finite-order character of $B^\times$ by the Teichmüller and uniformizer decomposition.
+
+\subsection{Reading distances from conductors}
+A point $z$ is an allowed center here if its orbit size is $\le r$ and its depth is $\le d$. Let $B_z$ be the field fixed by its stabilizer and choose a character of $B_z^\times$ pulling back to $z$. Test by induction of its inverse. The Swan conductor of the tensor product divided by $n[B_z:F]$ is
+\[
+                  M_x(z)=\frac{1}{|G|}\sum_{\sigma\in G}
+                                      \partial(\sigma x,z). \tag{3}
+\]
+Indeed the two restrictions to wild inertia consist of the indicated orbits, with multiplicity. Swan is the sum of positive breaks with multiplicity, using normalized breaks after tame restriction. Taking both orbits in the mean gives the same value as fixing $z$. Equality of conductors in (1) follows from the exponents in the local constants, since the dimensions agree and there are no local $L$-factors. For the induced tests this follows constituent by constituent. We obtain
+\[
+                         M_x(z)=M_{x'}(z)
+                 \qquad\text{for every allowed center }z . \tag{4}
+\]
+
+
+\section{The common ball}
+Let $t$ be the least radius for which the closed ball through $x$ has orbit size $k\le r$. Such a radius exists and is at most $d$, since all conjugates have depth $\le d$. The possible jumps are distances among conjugates. The stabilizer contains $\Gal(C/E)$, so $k\mid n$. Put $N=n/k\ge2$. The $n$ characters counted with multiplicity give $N$ entries in each ball of this orbit.
+
+\begin{lem}\label{lem:ball}
+There is an allowed center $z_0$ inside this ball with the same stabilizer as the ball. The minimum of $M_x$ on the allowed centers is attained exactly by those in the union of the $k$ balls of radius $t$. The data in (4) force the same radius and the same orbit of balls for $x'$.
+\end{lem}
+\begin{proof}
+Take the product of the $N$ entries in the ball and raise it to the inverse of $N$ on the finite abelian $p$-group they generate. The resulting $z_0$ agrees with $x$ above $t$, since each entry does. It is fixed by the stabilizer of the ball, and anything fixing it fixes its closed $t$-ball. It has depth $\le d$.
+
+No allowed center can have distance $<t$ to any conjugate of $x$. Its stabilizer would fix the ball of that smaller radius, contradicting minimality. The ultrametric inequality therefore gives
+\[
+ \partial(\sigma x,z)=\max(t,\partial(\sigma z_0,z))
+                \quad\text{for every allowed }z. \tag{5}
+\]
+For two points $c,z$ let $A_u(c,z)$ denote the average of $\max(u,\partial(\sigma c,z))$ over $G$. It is symmetric, by replacing $\sigma$ by its inverse. Pick a closest translate $a c$ to $z$ and let $L=\partial(a c,z)$. By minimality and the ultrametric inequality,
+\[
+        \partial(\sigma c,z)=\max(L,\partial(\sigma c,a c)),\qquad
+        A_u(c,z)=A_{\max(u,L)}(c,c).
+\]
+The last equality uses translation of the summation variable. The self-average $A_u(c,c)$ is strictly increasing in $u$ because of the identity term. This proves the minimum assertion by (5).
+
+In fact we need (4) only at the two proposed centers $c=z_0$ and $z=z_0'$ with radii $t,t'$. By symmetry and the minimum property,
+\[
+ A_t(c,c)=A_{t'}(c,z)\ge A_{t'}(z,z)=A_t(c,z)\ge A_t(c,c).
+\]
+All are equal. Thus $L\le\min(t,t')$, so $A_t(c,z)=A_{t'}(c,z)$ forces $t=t'$ by the strict increase of the self-average above. The balls agree after conjugation.
+\end{proof}
+
+Conjugate so that $x,x'$ belong to the same ball. Let $B$ be the fixed field of its stabilizer. Then $B\subset E,E'$, $[B:F]=k$, and we can choose a common character $\alpha$ of $B^\times$ of finite order pulling back to the center $z_0$. The matched representations over $B$ will be
+\[
+ \Ind_{E/B}\xi,\qquad \Ind_{E'/B}\xi',\qquad
+ \xi=\theta/(\alpha\circ\Nm_{E/B}),\quad
+ \xi'=\theta'/(\alpha\circ\Nm_{E'/B}).                       \tag{6}
+\]
+They are irreducible since induction to $F$ before twisting is irreducible.
+
+\begin{lem}\label{lem:finish}
+If the inducing fields for $D,D'$ can be identified over $F$ so that the characters agree on principal units, then the desired isomorphism follows from (1) for $H\ge d$.
+\end{lem}
+\begin{proof}
+Write $\theta'=\theta\mu$ on the common field $E$, with $\mu$ tame. Equality of determinants says $\mu|_{F^\times}=1$ since the permutation determinant is the same. Take a supercuspidal test of degree $\le r$ and depth $u>d$, induced from a character of $P^\times$ by Lemma~\ref{lem:induction}. Choose its representative $A$ of valuation $-u$ over $F$, meaning the character is given by $\psi_P(Ay)$ on $1+y$ for $v_F(y)>u/2$. In each field of $E\otimes_F P$ the tensor character has depth $u$, with leading representative the corresponding conjugate of $A$. The ratio of local factors is the inverse of the tame quotient character evaluated there, by the one-dimensional calculation below. Multiplying the norms to $E$ over the fields gives $\Nm_{P/F}A$, by the product over all embeddings of $P$. Thus the ratio is $\mu(\Nm_{P/F} A)^{-1}=1$. This establishes (1) for every remaining depth. The unrestricted half-rank local converse \cite{JL}, with multiplicativity to pass from supercuspidal to generic twists, proves the assertion.
+\end{proof}
+
+If $t=0$, the characters in (6) are tame. Both representations there are irreducible tame representations of degree $N$. Each is induced from a tame character of the unramified extension of $B$ of degree $N$. Indeed tame inertia is procyclic and a Frobenius lift permutes the character lines transitively, by the argument of Lemma~\ref{lem:induction}. Inducing back with the same $\alpha$ now gives the common field and principal-unit agreement required by Lemma~\ref{lem:finish}.
+
+Suppose henceforth $t>0$. At any radius $<t$ the orbit of balls has size $>r$ and divides $n$. It therefore has size $n$. In particular all $N$ entries in our ball are distinct at the last layer of depth $t$ after division by $z_0$. They are nontrivial there since no allowed center lies closer. This holds for $x'$ too.
+
+
+\section{Leading terms above $B$}
+From now on $v$ is normalized over $B$, with $v(\varpi)=1$ for a uniformizer of $B$. Write $\kappa$ for its residue field, $q=|\kappa|$ and $e_B=e(B/F)$. Put
+\[
+                   s=e_Bt=b/R,\qquad (b,R)=1,\quad b,R>0.
+\]
+Here $s$ denotes a break, with the complex variable in local factors suppressed. Over a tame extension $L/B$, a representative $A$ for a character of positive depth $D$ over $B$ satisfies
+\[
+             v(A)=-D,\qquad
+        \chi(1+y)=\psi_L(Ay)\quad(v(y)>D/2).
+\]
+It exists by additive duality and is preserved on norm pullback. The leading term, the class modulo elements of strictly higher valuation, determines and is determined by the character on the last layer. Indeed $\psi_L$ has level one. This identifies equalities on the last layer even after passing to a common tame extension.
+
+\begin{lem}\label{lem:leading}
+The field $E/B$ has ramification index $R$ and residue degree $f=N/R$. If $\beta$ represents $\xi$, then
+\[
+                  c=\res(\varpi^b\beta^R)
+\]
+has degree $f$ over $\kappa$. The same assertions hold for $E'/B$ and $\xi'$.
+\end{lem}
+\begin{proof}
+Write $e=e(E/B)$ and $E_0$ for its maximal unramified subextension. Then $R\mid e$. Choose $z$ with $z^e=u\varpi$ for a Teichmüller unit $u$ in $E_0$ by taking an $e$th root in principal units. Write the leading term as $l z^{-es}$, $l$ a Teichmüller unit. Over a fixed embedding of $E_0$ this has $R$ distinct conjugate leading terms because $s$ has denominator $R$. All $N$ leading terms are distinct by the end of Section 3. Thus $e=R$. Taking $R$th powers identifies exactly those terms differing by an $R$th root of unity, giving precisely $f$ distinct normalized conjugate powers. They are the residue conjugates of $c$.
+\end{proof}
+
+\subsection{The other components}
+Consider the products of local factors over $B$ for
+\[
+       V=(D|_{W_B})\otimes\alpha^{-1},\qquad
+       V'=(D'|_{W_B})\otimes\alpha^{-1}.
+\]
+The matched summands are (6). The other summands come from embeddings $\sigma:B\hookrightarrow \overline F$ distinct from the identity, with $W_B$ acting on these embeddings. The compositum $B\sigma B$ is unramified over each field. Indeed the ramification index of a compositum of tame extensions is the least common multiple of their indices, as follows by adjoining roots of a uniformizer over the maximal unramified extension. Thus the quotient of the norm pulls of $\sigma\alpha$ and $\alpha$ to $B\sigma B$ has \emph{integral} depth $D_\sigma$ over $B$. Since the corresponding balls are distinct, this depth is strictly greater than $s$. Also $D_\sigma\le e_Bd$.
+
+More explicitly the Mackey decomposition is indexed by $W_B$-orbits of embeddings of $E$. For an embedding $\tau$ above $\sigma$ the field is $B\tau E$. Its inducing character is the product of the norm pull of $\tau\xi$ and that of the preceding quotient of center characters. Consequently its depth is $D_\sigma$, and its leading term depends only on the centers. In the multiset indexed by embeddings each $\sigma$ occurs $N$ times on either side. This last assertion does not require the same orbit lengths on both sides.
+
+\subsection{Allowed tests over $B$}
+For every finite-order test $T$ over $B$ of degree $m\le N/2$ and depth at most $e_BH$, including inductions all of whose constituents satisfy the depth bound, we have
+\[
+                         \gamma_B(V,T)=\gamma_B(V',T). \tag{7}
+\]
+Here and below we use $\psi_B$. Indeed $\alpha^{-1}\otimes T$ has the same upper bound on depth since $\dep_B\alpha\le e_Bd$. Its induction to $F$ has degree $km\le r$ and all breaks at most $H$, by tame change of upper numbering. Now apply (1), the tensor identity for induction and induction of local factors in virtual dimension zero. If $k>1$ the other components show that
+\[
+                              \lceil s\rceil\le e_Bd . \tag{8}
+\]
+If $k=1$ there are no other components. In that case either $s=d$ or $s<d$ and $d$ is the integer depth of the character $\alpha$ of $F^\times$.
+
+
+\section{Character comparisons and alignment}
+Here are the one-dimensional identities we need. All valuations and character depths in this section are over $B$. Use $\wG(\Lambda)$ for the local gamma factor of a ramified character with the relevant additive character.
+
+\begin{lem}\label{lem:stationary}
+Let $\Lambda$ be a character of $L^\times$ of depth $D>0$, $L/B$ tame, and let $A$ represent it.
+\begin{enumerate}
+\item A character $\rho$ of depth $<D/2$ gives
+\[
+                \wG(\Lambda\rho)/\wG(\Lambda)=\rho(A)^{-1}.
+\]
+\item If $\mu,\rho$ have positive depths $j_1,j_2$ with $j_1+j_2\le D$ and representatives $\eta,\delta$, respectively, then
+\[
+ \frac{\wG(\Lambda\mu\rho)\wG(\Lambda)}
+      {\wG(\Lambda\mu)\wG(\Lambda\rho)}
+                     =\psi_L(-\eta\delta/A). \tag{9}
+\]
+In particular it is one in the strict case.
+\end{enumerate}
+\end{lem}
+\begin{proof}
+By Tate's formula \cite[eq.~(5)]{Sch} the common shell is $v(x)=-D$, and the integrand for $\Lambda$ is $\Lambda(x)^{-1}\psi_L(x)$ in multiplicative measure, up to common factors. Averaging after multiplying $x$ by $1+y$, $v(y)>D/2$, restricts to $x=A(1+y)$ with $v(y)\ge D/2$. Indeed the annihilator of $\fp_L^{\lfloor e(L/B)D/2\rfloor+1}$ is $\fp_L^{-\lfloor e(L/B)D/2\rfloor}$. This proves the first assertion. When $j_1<D/2$, apply it with $\mu$ at $A$ and at $A+\delta$ for $\Lambda\rho$. The result is $\mu(1+\delta/A)^{-1}=\psi_L(-\eta\delta/A)$. The two roles can be interchanged.
+
+If $j_1=j_2=D/2$, put $W(y)=\Lambda(1+y)^{-1}\psi_L(Ay)$ on $v(y)\ge D/2$. There
+\[
+                         W(y+z)=W(y)W(z)\psi_L(Ayz),
+\]
+by expanding $(1+y)(1+z)/(1+y+z)$. After removing the outside values at $A$, which cancel in the quotient, the four integrals are the additive integrals of $W(y)\psi_L(-u y)$ for $u=0,\eta,\delta,\eta+\delta$. By translation each is the integral for $u=0$ divided by $W(-u/A)$. The displayed product law proves (9) also at the endpoint.
+\end{proof}
+
+\subsection{Matching the leading powers}
+Use tests induced from a character $\nu$ of $P^\times$ for a tame extension $P/B$. In a component induced from $L/B$ the tensor product splits over the fields of $L\otimes_B P$. In each field the character is the product of the two norm pulls. We will only use this description when the products have positive depth. For a tame variation of $\nu$, Lemma~\ref{lem:stationary} reads the norm to $P$ of the product representative. Multiplying these norms means taking the product over all $B$-embeddings of $L$, with $P$ fixed. This observation applies even when $L$ and $P$ meet.
+
+First let $f=1$. Compare the trivial test over $B$ with its tame twists in (7). The other components have the same leading terms and multiplicities, so their norm residues cancel. For the matched component $E/B$ the leading norm is $(-1)^{(R+1)b} c\varpi^{-b}$ up to a principal unit. This follows from $z^R=u\varpi$, since $c=\bar l^R\bar u^{-b}$. Faithfulness of a suitable character on $\kappa^\times$ gives $c=c'$.
+
+If $f>1$, take $P=B(A)$ with $A^R=Y\varpi^{-b}$ for any unit $Y$ of $B$. It is totally ramified of degree $R$ by the valuation since $(R,b)=1$. Choose $\nu$ of depth $s$ represented by $A$, by extension from the strictly deeper half of the unit group. This is an allowed test because $R\le N/2$. There is no leading cancellation in the matched part since $c$ has degree $f>1$. The other components are deeper and again have identical leading terms. Compare with a tame variation of $\nu$ faithful on the residue field of $P$. The matched leading norm product, after multiplication by $\varpi^{bf}$, has residue
+\[
+                     \prod_{\iota}\big(\bar Y-(-1)^R\iota c\big), \tag{10}
+\]
+where $\iota$ runs over embeddings of the degree-$f$ residue extension over $\kappa$. Indeed each set of $R$ roots gives the factor shown. The two monic polynomials in (10) agree for $q-1\ge f$ nonzero values. They are identical, so we can align $c,c'$ by an isomorphism of the maximal unramified subfields.
+
+Identify these subfields and write $z^R=u\varpi,\ (z')^R=u'\varpi$, with leading terms $l z^{-b}$ and $l'(z')^{-b}$. The Teichmüller units satisfy $(l'/l)^R=(u'/u)^b$. Choose integers $a_1,a_2$ with $a_1R+a_2 b=1$. Then
+\[
+         v_0=(u'/u)^{a_1}(l'/l)^{a_2},\qquad
+         v_0^R=u'/u,\qquad v_0^b=l'/l .
+\]
+The identification $z'\mapsto v_0z$ identifies $E'$ with $E$ over $B$ and makes the leading terms agree.
+
+
+\subsection{The last possible difference}
+If $\mu=\xi'/\xi=\theta'/\theta$ is tame, Lemma~\ref{lem:finish} finishes. Otherwise put
+\[
+           \dep_B\mu=j/R,\qquad 1\le j<b,\qquad g=b-j .
+\]
+Write $\eta$ for its representative. If $k=1$, then $B=F$ and $\mu|_{B^\times}=1$ by the determinant. In particular when $k=1=f$ we have $R\nmid j$, since the corresponding layer with $R\mid j$ would be hit by $B^\times$.
+
+\begin{prop}\label{prop:residual}
+If $f>1$, or if $f=1$ and $R\mid g$, the difference just described is impossible.
+\end{prop}
+\begin{proof}
+Suppose $f>1$. Take the same tests $P,A,\nu$ as for (10). Vary $\nu$ by a character of depth $g/R$ represented by $\delta\in P$, with arbitrary nonzero leading residue in that layer. Divide (7) for the two tests. In the comparison of $V'$ with $V$, the quotient characters on all the component fields are norm pulls of the respective conjugates of $\mu$. By (9) all contributions from the other components disappear, since $(g+j)/R=s<D_\sigma$. The matched contribution gives
+\[
+      \psi_P\left(-\delta \sum_{\tau:E\hookrightarrow\overline B}
+                           \frac{\tau\eta}{\tau\beta+A}\right)=1 . \tag{11}
+\]
+This is the sum of traces from the fields of $E\otimes_B P$ to $P$. The argument of $\psi_P$ is integral and $\psi_P$ is nontrivial on residues.
+
+Fix $\omega^R=\varpi$ in $\overline B$ and write
+\[
+       a_\tau=\res(\omega^b\tau\beta),\qquad
+       e_\tau=\res(\omega^j\tau\eta),\qquad X_0=\res(\omega^b A).
+\]
+Multiplying $\delta$ by arbitrary base-field units in (11) forces the residue of the argument to vanish. Cancelling the common nonzero factor $\res(\omega^g\delta)$ gives
+\[
+                   \sum_\tau\frac{e_\tau}{a_\tau+X_0}=0 . \tag{12}
+\]
+The $N$ poles are distinct and each numerator is nonzero. There are at least $q-1\ge N$ distinct sample points since $X_0^R=\bar Y$ ranges over $\kappa^\times$. None is a pole. Clearing denominators gives a polynomial of degree at most $N-1$ which vanishes at every sample but is nonzero at each pole. This is impossible.
+
+When $f=1$ and $R\mid g$, start instead with the trivial test over $B$ and vary by a character of depth $g/R$ on $B$. The same calculation gives (12) at $X_0=0$. Now $E/B$ is totally ramified and the leading terms of $\eta/\beta$ of valuation $g/R$ are identical under all embeddings since $R\mid g$. Thus the sum is $R$ times a nonzero residue, also impossible.
+\end{proof}
+
+\section{One neighboring depth}
+We are left with $R=N\ge2$, $s=b/N$, $(N,b)=1$, $1\le j<b$, $N\nmid g$. In particular $b\ge2$. Choose
+\[
+          1\le m\le\lfloor N/2\rfloor,\qquad
+          a\ge1,\qquad |Na-mb|=1,\qquad u=a/m,\quad D=\max(s,u).
+          \tag{13}
+\]
+If the inverse of $b$ modulo $N$ is in the lower half, use it as $m$ and choose $u<s$. Otherwise take the complementary denominator and $u>s$. The neighbors are positive because $b\ge2$. The choice is allowed. For $k>1$ this follows from (8). For $k=1$ and $s<d$ both neighbors are at most $d$ since $d$ is integral. For $k=1$ and $s=d$ we have $b=b_0,N=n$, so the upper choice, when needed, is precisely (2). This is the only point where the depth bound in Theorem~\ref{thm:main} can exceed $d$.
+
+
+\subsection{The fields in (7)}
+For the matched component use $E_0^*=E$, $B_0=B$, $\beta_0=\beta$, $\eta_0=\eta$ and $s_0=s$. Here the subscript $0$ labels the matched component. For the others let $i$ index representatives $\sigma_i$ of the nonidentity $W_B$-orbits on embeddings of $B$, extended to $E$. Put
+\[
+       B_i=B\sigma_i B,\qquad E_i^*=B\sigma_i E,\qquad
+       s_i=D_{\sigma_i},\qquad \eta_i=\sigma_i\eta .
+\]
+Because $\sigma_i E/\sigma_i B$ is totally ramified and $B_i/\sigma_i B$ unramified, there is one Mackey component above each such orbit. In particular $E_i^*/B_i$ is totally ramified of degree $N$ and $\sum_i[B_i:B]=k$. Write $\Gamma_i\in B_i$ for a representative of the quotient of center characters, with $\Gamma_0=0$. Choose representatives of the two characters on $E_i^*$ of the form
+\[
+         \beta_i=\Gamma_i+\sigma_i\beta,\qquad
+         \beta_i'=\beta_i+\eta_i                                  \tag{14}
+\]
+with $\sigma_0=1$. We will specify a slightly stronger representative convention below. The fields $B_i/B$ are unramified. For $i\ne0$ we have $s_i\ge\lceil s\rceil\ge u$ and $v(\Gamma_i)=-s_i$.
+
+Let $P/B$ be totally ramified of degree $m$. The tensor $E_i^*\otimes_B P$ is the field $M_i=E_i^*P$, since $m$ is coprime to $N$, and the unramified part is disjoint from $P$. Indeed the ramification index is a multiple of $Nm$ and the residue degree at least $[B_i:B]$. If a test on $P^\times$ has representative $A$ of valuation $-u$, write
+\[
+       U_i=\beta_i+A,\qquad D_i=\max(s_i,u),\qquad
+       v(\eta_i)=-j/N .
+\]
+The two products of norm pulls have representatives $U_i,U_i+\eta_i$ and depth $D_i$ when there is no leading cancellation. A possible collision has $s_i=u$ for $i\ne0$. This requires $m=1$, $u>s$, $b=Nu-1$. In such a collision $\Gamma_i+A$ has valuation at least $-u+1$ and the term $\sigma_i\beta$ gives valuation $-s$.
+
+\subsection{Choice of representatives}
+For $p>n$ the polynomial
+\[
+                 \Lg(Y)=\sum_{h=1}^{p-1}(-1)^{h+1}Y^h/h
+\]
+allows a character of positive depth $c$ on a tame field $K/B$ to be written
+\[
+             \Lambda(1+y)=\psi_K(C\Lg(y))\quad(v(y)>c/p),\qquad v(C)=-c .
+             \tag{15}
+\]
+In fact for $e=e(K/B)$, set $a_0=\lfloor ec/p\rfloor+1$, $b_1=ec+1$. Then $p a_0\ge b_1$. On $(1+\fp_K^{a_0})/(1+\fp_K^{b_1})$ this polynomial gives an isomorphism to $\fp_K^{a_0}/\fp_K^{b_1}$, by the logarithm and inverse exponential identities through degree $p-1$ over $\Z_{(p)}$. The higher-degree terms vanish. Additive duality proves (15). Conversely one may prescribe $C$ of the specified valuation and extend the resulting character to one of finite order. To verify the same representative on norm pullback, expand the norm as a product. The difference between $\Lg$ applied to the product minus one and the sum of the individual logarithms has total degree at least $p$ in the increments. This uses no infinite logarithm.
+
+Take (14) and $A$ in convention (15), choosing the representatives of the individual factors before adding. These choices give (15) on $v(y)>D_i/p$ in $M_i$ for each product. In a collision, $u/p<s/2$ in the range where we will allow it, so they will still give the ordinary half-depth representatives at the reduced depth $s$.
+
+We separate two ranges with
+\[
+             \lambda=D-j/N>0 .
+\]
+In the first, $p\lambda\le D$, we use perturbations by shallow characters. In the second, $p\lambda>D$, we use the value in (15) at $\eta_i/U_i$. These ranges exhaust all $j$ without a lower bound on $p$ depending on $b$.
+
+
+\section{When $p\lambda\le D$}
+This assumption implies $b\ge pg$. Indeed in the upper case $p(mg+1)\le mb+1$ and in the lower $pg\le b$. Use the index
+\[
+          1\le h\le N,\qquad hb\equiv g\bmod N .
+\]
+Define the integer
+\[
+  T=\begin{cases}
+       (mg+N-h)/N & (u<s),\\
+       (mg+h)/N & (u>s).
+     \end{cases}                                                  \tag{16}
+\]
+Integrality follows from $mb\equiv1$ on the lower side and $mb\equiv-1$ on the upper. We need a test perturbation of depth $T/m$.
+
+\begin{lem}\label{lem:range}
+One has $T/m<D/2$. In the case $k>1$ one even has $T/m<s/2$.
+\end{lem}
+\begin{proof}
+For $k>1$, $p>kN\ge2N$ implies $s/2>g$. The integer $T$ satisfies $T\le mg/N+1<mg+1$, so $T\le mg$.
+
+For $k=1$, $h\ne1$ since $N\nmid j$. If $g=1$ then $h=m$ on the lower side and $h=N-m$ on the upper, so $T=1$. In the first case $m\ge2$ and $mb\ge mp>2N$. In the second $mb+1\ge p(m+1)>2N$. If $g\ge2$, on the lower side
+\[
+      (p-2)mg/2\ge N-1>N-h,\qquad 2(mg+N-h)<mb .
+\]
+On the upper side
+\[
+      (p-2)mg+p\ge3N-1>2h,\qquad 2(mg+h)<mb+1 .
+\]
+These are precisely the required strict inequalities.
+\end{proof}
+
+\subsection{Interpolating the entire norm}
+Fix $P/B$ of degree $m$ as above, choose $A_0\in P$ of valuation $-u$ and let $A=x A_0$ for $x=1,\ldots,n$. These are units $x$ of $B$ with distinct residues. Choose the test on $P$ by (15). In a collision the actual depth of that factor is $s$, as seen from (14) and (15), since $k>1$ and $u/p<s/2$ here. For clarity, $b\ge p>2N$, $u=s+1/N$, so the latter inequality follows already from $2(b+1)<pb$. We do not discard any of the $n$ nodes.
+
+Put
+\[
+ \begin{split}
+   Q(X)&=\prod_i\prod_{\tau:E_i^*\hookrightarrow\overline B}
+                                    (X A_0+\tau\beta_i),\\
+   Q'(X)&=\prod_i\prod_{\tau:E_i^*\hookrightarrow\overline B}
+                                    (X A_0+\tau(\beta_i+\eta_i)),\\
+   C_*&=\sum_i [E_i^*:B]D_i .
+ \end{split}                                                      \tag{17}
+\]
+All embeddings here fix $B$, and these polynomials are over $P$. Apply (7) before and after multiplying the character of $P^\times$ by an arbitrary finite-order character $\rho$ of depth at most $T/m$. All the tests remain within the permitted depth. By Lemmas~\ref{lem:stationary} and \ref{lem:range} and the norms to $P$, we have
+\[
+                     \rho\big(Q'(x)/Q(x)\big)=1 .
+\]
+This argument still applies at a collision because $T/m<s/2$. The ratio is a principal unit, since even there the representative changes by strictly higher valuation. Characters of $U_P^1/U_P^{T+1}$ separate points and can be extended with finite order. Thus
+\[
+  v(Q'(x)-Q(x))+C_*>T/m\qquad(x=1,\ldots,n),                       \tag{18}
+\]
+using $v(Q(x))\ge-C_*$. The leading coefficients cancel, so $Q'-Q$ has degree at most $n-1$. Inverting the Vandermonde matrix over $\OO_B$ gives (18) for every coefficient.
+
+\subsection{The coefficient that contradicts (18)}
+Let $Q_0,Q'_0$ denote the matched factors of degree $N$. For every $0\le l\le N$ one has
+\[
+ \begin{split}
+ v([X^l]Q_0)+ND &\ge w(l),\\
+ v([X^l](Q'_0-Q_0))+ND&\ge w(l)+g/N,\\
+ w(l)&=N(D-s)+l(s-u).
+ \end{split}                                                      \tag{19}
+\]
+The first bound applies also to $Q'_0$. The estimates hold termwise because each replacement of a $\beta$ by an $\eta$ costs $g/N$. We claim equality in the second bound at $l=N-h$.
+
+Use $z^N=u_0\varpi$ in $E$ and set $l_0=\res(z^b\beta)$ and $e_0=\res(z^j\eta)$. After removing $A_0^{N-h}$ and scaling the difference of coefficients by $z^{hb-g}$, only terms with exactly one replacement contribute on reduction. With $\zeta$ running over the $N$th roots of unity, the leading pairs are $(l_0\zeta^{-b}, e_0\zeta^{-j})$. Since
+\[
+          \prod_{\zeta^N=1}(1+l_0\zeta^{-b}Y)=1-(-l_0Y)^N ,
+\]
+the coefficient of $Y^{h-1}$ in the product omitting a given $\zeta$ is $(-l_0\zeta^{-b})^{h-1}$. Hence the leading residue of the difference is
+\[
+       e_0(-l_0)^{h-1}\sum_{\zeta^N=1}\zeta^{g-hb}
+                        =N e_0(-l_0)^{h-1}\ne0 .                  \tag{20}
+\]
+This works also at $h=N$.
+
+
+It remains to see that the other factors cannot cancel (20). For $i\ne0$, after adding $[E_i^*:B]D_i$ to valuations, the degree-$l$ coefficient costs at least $l(s_i-u)$ with equality at $l=0$, and a difference there costs at least a further $s_i-j/N>g/N$. For a term of total degree $N-h$, moving $l>0$ degrees from the matched block into block $i$ adds at least
+\[
+                     l(s_i-u)-l(s-u)=l(s_i-s)>0
+\]
+to the combined lower bound. This remains strict when $s_i=u$. Expand the product difference as the matched difference times the unchanged other factors plus $Q'_0$ times the difference of the other products. The unique contribution at the smallest valuation is (20) times the unchanged constant terms. Therefore
+\[
+ v([X^{N-h}](Q'-Q))+C_*=w(N-h)+g/N=T/m .
+\]
+The last equality is (13) and (16). This contradicts (18).
+
+\section{When $p\lambda>D$}
+We use an explicit ratio from (15). For a unit $X$ of $B$ take
+\[
+             A^m=(-1)^{m+1} X\varpi^{-a},\qquad P=B(A). \tag{21}
+\]
+Its degree is $m$ by the valuation. In this section we exclude collisions. This removes a few residue values specified below. Use the representative $A$ in (15) for the test character. Comparing the Tate integrals of the two products on $M_i$ gives
+\[
+  \prod_i \mu_i(H_i(X))^{-1}\psi_{E_i^*}(J_i(X))=1,\qquad
+  \begin{cases}
+   H_i(X)=\beta_i^m+X\varpi^{-a},\\
+   J_i(X)=\Tr_{M_i/E_i^*}\big(\eta_i-(U_i+\eta_i)\Lg(\eta_i/U_i)\big).
+  \end{cases}                                                       \tag{22}
+\]
+Here $\mu_i$ is the pullback of $\sigma_i\mu$ to $E_i^*$, with representative $\eta_i$. Recall $U_i=\beta_i+A$. For a proof, restrict the shell to $U_i(1+y)$ with $v(y)\ge D_i/2$ as in Lemma~\ref{lem:stationary}. For the product character $\Lambda$ the integral up to common factors is
+\[
+       \Lambda(U_i)^{-1}\psi_{M_i}(U_i)
+                     \int_{v(y)\ge D_i/2}\psi_{M_i}(U_i y^2/2)\,dy .
+\]
+Indeed $\Lg(y)$ agrees with $y-y^2/2$ to the required accuracy. The corresponding integral for $U_i+\eta_i$ has the same quadratic part since $v(\eta_i)>-D_i$. To divide the outside factors apply (15) at $\eta_i/U_i$, permitted since
+\[
+            p(D_i-j/N)\ge p(D-j/N)+D_i-D>D_i .
+\]
+The character quotient evaluated at $U_i$ contributes the inverse value at its norm $H_i(X)$, giving (22) by (7).
+
+There are three types of factors in (22).
+\begin{enumerate}
+\item[{\rm (L)}] If $s_i>u$, then
+\[
+       H_i(X)=\beta_i^m(1+XZ_i),\qquad
+       Z_i=\varpi^{-a}\beta_i^{-m},\qquad v(Z_i)=m(s_i-u).
+\]
+This valuation equals $1/N$ for the matched lower test, and is at least one for every other such factor, since $s_i$ is then integral.
+\item[{\rm (U)}] If $s_i<u$, this is the matched upper test. Then
+\[
+        H_0(X)=\varpi^{-a}(X+W_0),\qquad
+          W_0=\varpi^a\beta^m,\qquad v(W_0)=1/N .
+\]
+\item[{\rm (E)}] If $s_i=u$, then $m=1$, $b=Nu-1$ and the test is upper. Choose $c_i$ the Teichmüller lift of $\res(\varpi^u\Gamma_i)\ne0$ in $B_i$, and put $W_i=\varpi^u\beta_i-c_i$. Thus
+\[
+              H_i(X)=\varpi^{-a}(X+c_i+W_i),\qquad v(W_i)=1/N .
+\]
+The valuation holds since $\varpi^u\Gamma_i-c_i$ has valuation at least one. Take $c_0=0$ in case (U).
+\end{enumerate}
+For an upper test exclude the residues $-\bar c_i$ and their conjugates in types (U) and (E), including zero. The number of distinct excluded points even over an algebraic closure is $M\le\sum_i[B_i:B]=k$. All other nonzero residue choices are permitted. For a lower test all units are permitted.
+
+
+\subsection{Size and order of the correction terms}
+The following estimates concern expansions on the permitted units. Coefficients in each field are independent of the choice of the root $A$ and of $X$. All expansions converge there.
+
+\begin{lem}\label{lem:coeff}
+In type (L), $J_i$ is a series in $X$ whose degree-$l$ coefficient has valuation at least
+\[
+              -j/N+(s_i-j/N)+l\,m(s_i-u).                          \tag{23}
+\]
+In type (U) it is a series in $X^{-1}$ with coefficient of $X^{-l}$ of valuation at least $-j/N+g/N+l/N$. In type (E) it is a series in $(X+c_i)^{-1}$ with the same bound at order $l$.
+\end{lem}
+\begin{proof}
+After cancellation of the linear term, the polynomial inside the trace is a sum of $d_h\eta_i^h U_i^{1-h}$ for $2\le h\le p$, $d_h$ integral. The degree $p$ term comes from the outside multiplication by $\eta_i$. In (L), expand in $A/\beta_i$ by the negative binomial series, with integral coefficients. Taking the trace kills powers of $A$ whose exponent is not a multiple of $m$. The power $ml$ gives $X^l$ times a coefficient of valuation at least
+\[
+             -j/N+(h-1)(s_i-j/N)+ml(s_i-u).
+\]
+This proves (23). In (U), expand in $\beta/A$ instead. At binomial degree $v_1$ the surviving powers have $h-1+v_1=ml$. The valuation is at least
+\[
+ -j/N+(h-1)(u-j/N)+v_1(u-s)
+             =-j/N+(h-1)g/N+l/N .
+\]
+In (E) the expression is expanded in $W_i/(X+c_i)$. At order $l=h-1+v_1$ the bound is
+\[
+ -j/N+(h-1)(u-j/N)+v_1/N
+             =-j/N+(h-1)g/N+l/N ,
+\]
+using $Nu=b+1$. This proves all three estimates.
+\end{proof}
+
+\subsection{Lower tests}
+Here every factor has type (L). Write $j=NL+v_0$ with $1\le v_0\le N$, $L\ge0$. Since $k=1$ implies $N\nmid j$, we have
+\[
+                   v_0<p,\qquad v_0+1\le q-1.                      \tag{24}
+\]
+In fact for $k=1$, $v_0\le n-1$, and for $k>1$, $v_0\le N\le n/2$.
+
+Compare (22) at $X,X'$ with $v(X'-X)\ge L$. The ratio of the normalized units is in the range of (15) for $\mu_i$ since $L+1/N>j/(Np)$. We may use the congruence
+\[
+ \Lg\left(\frac{1+X' Z_i}{1+X Z_i}-1\right)
+   \equiv \sum_{l=1}^{v_0}\frac{(-1)^{l+1}}l
+                   \big((X')^l-X^l\big)Z_i^l
+                   \pmod{\{y:v(y)>j/N\}} .                        \tag{25}
+\]
+Indeed the formal identity holds through degree $v_0<p$. The coefficients in the remaining series on the left are divisible by $X'-X$ over the valuation ring. This gives valuation at least $L+(v_0+1)/N>j/N$.
+
+Taking all traces to $B$, (22) becomes
+\[
+         \psi_B\left(\sum_{l=1}^{v_0} P_l((X')^l-X^l)\right)=1 .
+                                                                    \tag{26}
+\]
+Here $P_l$ is the sum over $i$ of the trace to $B$ of
+$(-1)^{l+1}\eta_i Z_i^l/l$ minus the corresponding coefficient of $J_i$. All higher terms disappear by (23) and (25). Crucially,
+\[
+                            v(P_{v_0})=-L .                        \tag{27}
+\]
+Indeed after multiplying by $\varpi^L$ only the matched main term remains on reduction. For any other main term the valuation gain is at least $v_0(1-1/N)>0$. This argument permits a lower-degree term from such a component even if $v_0=N$. The matched leading residue is nonzero and the trace on residues from the totally ramified degree $N$ field multiplies by $N$, a unit. For the corrections use $s_i-j/N\ge g/N>0$ in (23).
+
+
+If $L\ge1$, take $X=x$ for $1\le x\le v_0$ and $X'=x+\varpi^L y$ for any unit $y$ of $B$. The phase in (26) is a polynomial in $x$ of degree at most $v_0-1$ with top coefficient $v_0\varpi^L yP_{v_0}$. Taking its $(v_0-1)$st forward difference at one, by multiplying the character values to signed binomial powers, gives
+\[
+                        \psi_B(v_0!\varpi^L y P_{v_0})=1 .
+\]
+This contradicts (27) by varying the residue of $y$. The zero-order difference is allowed. For $L=0$ use instead $X=xy$ for $1\le x\le v_0+1$ with arbitrary unit $y$. The character of $\sum_l P_l(xy)^l$ is constant in $x$. Its $v_0$th forward difference gives $\psi_B(v_0!P_{v_0} y^{v_0})=1$. Taking the $v_0$th difference of $x^{v_0}$ in steps $w,1,\ldots,1$ gives $v_0! w$, so $v_0$th powers span the residue field over $\F_p$. Again this contradicts (27). Here (24) holds even with $q$ replaced by $p$, so every integer used as a unit is nonzero on reduction. The argument does not treat the kernel of an additive character as an ideal.
+
+\subsection{Upper tests with $j\ge N$}
+Write $j=NL+v_0$, $0\le v_0<N$, now with $L\ge1$. Take $X'=X+\varpi^L y$ with any $y\in\OO_B$ and $X$ any permitted unit. A type (L) factor has $v(Z_i)\ge1$. Its main term is invisible since $L+1>j/N$, and (23) removes its correction, including the cancellation of the constant term.
+
+For (U) and (E),
+\[
+     \frac{H_i(X')}{H_i(X)}=1+\frac{\varpi^L y}{X+c_i+W_i}.
+\]
+Since $2L>j/N$, (15) uses just the linear term for $\mu_i$. Its contribution, with the main term taken positively as in (26), comes from
+\[
+           y\sum_{l=0}^{v_0}
+            \frac{\varpi^L\eta_i(-W_i)^l}{(X+c_i)^{l+1}}.           \tag{28}
+\]
+All omitted terms have positive valuation. For $J_i$, any order $l\ge v_0$ in the inverse-power series gives a difference of positive valuation by Lemma~\ref{lem:coeff}. At order $1\le l<v_0$ use
+\[
+ (X'+c_i)^{-l}-(X+c_i)^{-l}
+             \equiv -l\varpi^L y (X+c_i)^{-l-1}
+                    \pmod{\fp_{B_i}^{2L}} .
+\]
+The error stays invisible after multiplying by the coefficient since $2L>j/N$. Thus the correction contributes only poles of order at most $v_0$.
+
+For each term first take the trace to $B_i$. All the coefficients after the perturbation, before this trace, have valuation at least $-v_0/N>-1$, hence their traces are integral by discreteness in $B_i$. Reduction is now legitimate. Taking the remaining unramified traces amounts to summing the residue conjugates of the resulting rational functions. Thus there is a rational function $\mathcal R\in\kappa(X)$, with poles among the $M$ points specified above, of order at most $v_0+1$ at each, such that
+\[
+                   \bar\psi_B(\bar y\,\mathcal R(\bar X))=1
+                   \quad\text{for all }y\in\OO_B .
+\]
+It has a pole of exact order $v_0+1$ at zero. No other block has a pole there. The top coefficient from (28) is the residue of
+\[
+                   \Tr_{E/B}\big(\varpi^L\eta(-W_0)^{v_0}\big),
+\]
+which is nonzero since the argument of the trace is a unit and $p\nmid N$.
+
+It follows that $\mathcal R$ vanishes at at least $q-M$ points. Its numerator upon clearing denominators has degree at most $M(v_0+1)-1$, since all fractions are proper. With no type (E) component we have $M=1$ and $q-1\ge N$. If there is such a component, then $b=Nu-1$ and $v_0=N-1$ would give $N\mid g$, already excluded by Proposition~\ref{prop:residual}. Thus $v_0\le N-2$, giving
+\[
+              q-M\ge q-k>k(N-1)\ge M(v_0+1).
+\]
+In both cases the number of zeros is impossible.
+
+
+\subsection{Upper tests with $j<N$}
+Now $1\le j<N$. Compare (22) for two arbitrary permitted units. Type (L) factors disappear for the same reason as above since $1>j/N$. For (U) and (E), separate
+\[
+               H_i(X)=\varpi^{-a}(X+c_i)
+                         \left(1+\frac{W_i}{X+c_i}\right).
+\]
+The constant cancels. The restriction of $\mu_i$ to $B_i^\times$ is tame since the positive depth $j/N$ is less than one and $B_i/B$ is unramified. Hence its value on the quotient of the two $X+c_i$ units has order prime to $p$. All the remaining factors in the comparison have $p$-power order, so their product must itself be one.
+
+Since $p>j$, (15) applies on $1+W_i/(X+c_i)$. The phase from the main character before taking the difference is
+\[
+               \sum_{l=1}^j \frac{(-1)^{l+1}}{l}
+                            \frac{\eta_i W_i^l}{(X+c_i)^l}
+\]
+up to invisible terms. By Lemma~\ref{lem:coeff} corrections are visible only at orders $<j$. Taking traces first to $B_i$ gives integral coefficients, exactly as for (28), because $-j/N>-1$. After taking the unramified traces and reducing, we obtain a rational function $\mathcal S\in\kappa(X)$ with poles of orders at most $j$ at the $M$ points. The pole at zero has order exactly $j$ by the unit trace in the matched block. The character $\bar\psi_B(\mathcal S(x))$ is constant on the permitted residues.
+
+Write $q=p^\ell$, and choose $a_0\in\kappa^\times$ such that $\bar\psi_B(y)=\exp(2\pi\im\Tr_{\kappa/\F_p}(a_0 y)/p)$. The rational function
+\[
+             \sum_{\nu=0}^{\ell-1}(a_0\mathcal S(X))^{p^\nu}
+\]
+has pole of order exactly $jp^{\ell-1}$ at zero because only the final power reaches that order. After subtracting its common value on the permitted residues its numerator has degree at most $Mj q/p$. But
+\[
+        q-M-Mj q/p\ \ge\ (q/p)\big(p-M(1+j)\big)>0
+\]
+since $M\le k,\ j<N,\ p>kN$. There are too many zeros, the final contradiction.
+
+\section{Conclusion and sharpness}
+Every positive last difference has been excluded. The matched characters agree on principal units, and multiplying back by the same character $\alpha$ preserves this agreement. Lemma~\ref{lem:finish} proves the positive assertions of Theorem~\ref{thm:main}. For the upper choice in (2) the fraction equals $\lceil(n-i)d\rceil/(n-i)$ and is at most $\lceil d\rceil$.
+
+We recall the necessity argument for completeness. Suppose $i>r$, $\gcd(n,b_0)=1$ and $ib_0\equiv1\bmod n$. In particular $n\ge3$ and $b_0\ge2$. Use $E=F(z)$, $z^n=\varpi_F$, $\beta=z^{-b_0}$. For $b_0\ge3$ take two characters of $E^\times$ represented by $\beta$ on the strictly deeper half of the filtration, differing by a nontrivial character of $U_E^1/U_E^2$ trivial on $z$ and Teichmüller units. They can be chosen of finite order with value one at $z$. For $b_0=2$ take instead the pair
+\[
+    \theta_\pm(1+xz+yz^2)=\lambda(y-x^2/2\pm x)
+                      \pmod{U_E^3}
+\]
+in residue coordinates, trivial on $z$ and Teichmüller units, with $\lambda$ induced by $\psi_E$ on residues. The displayed prescription means the characters factor through the indicated quotient. Their determinants after induction agree. In each case the leading break has denominator $n$ and the inductions are irreducible. Indeed every irreducible constituent has that break, so its rank is divisible by $n$ by integrality of Swan. The characters are inequivalent under induction since the leading terms distinguish all embeddings, and the remaining first-layer difference is nontrivial.
+
+Let a test of degree $l\le r$ be induced from $P/F$, with depth $u$ and representative $A$ (zero for a tame test). Then $lu$ is integral, so $u\ne d$. Write $\mu$ for the quotient of the inducing characters. When $\max(u,d)/2>1/n$, Lemma~\ref{lem:stationary} and Mackey show that distinction requires
+\[
+           \mu\left(\prod_{\sigma:P\hookrightarrow\overline F}
+                               (\beta+\sigma A)\right)\ne1 .        \tag{29}
+\]
+For $b_0=2$ and $u<d$, the only possibility is $u=0$. The tame test is induced from the unramified degree-$l$ extension. In the compositum with $E$, pull the two characters through the unramified norm. Their formula on the last two layers is unchanged with $\lambda$ composed with the residue trace, by additivity of the coordinates $(x,y-x^2/2)$. In the shell $z^{-2}$ the sum over $y$ fixes the leading unit residue at one. Changing $x$ to $-x$ makes the two remaining sums equal, as in \cite[\S2]{Br}. Thus this endpoint does not distinguish.
+
+
+For $u<d$ divide the product in (29) by $\beta^l$ and for $u>d$ by $\Nm_{P/F}A$. Both are killed by $\mu$. A contribution of $z$-valuation one is required. In the lower case the term of index $h$ is $e_h(A)\beta^{-h}$ for the elementary symmetric function in the conjugates. Its $z$-valuation, when finite, is congruent to $hb_0\bmod n$ since $e_h(A)\in F$. This would require $h=i>l$. In the upper case the term is $e_h(A^{-1})\beta^h$, of valuation congruent to $-hb_0\bmod n$ and at least $h(nu-b_0)$. Thus $h=n-i$ and
+\[
+                  d<u\le d+1/(nh).
+\]
+Put $a=(hb_0+1)/n$. No fraction $u=v/l$ with $l<n$ lies strictly between $b_0/n$ and $a/h$, since strict inequalities would imply
+\[
+                    l=h(nv-lb_0)+n(al-hv)\ge h+n .
+\]
+Consequently no smaller depth bound than (2) suffices. This finishes the proposed classification. \hfill$\square$
+
+\paragraph{Scope.}
+The theorem concerns a uniform cutoff among pairs of fixed depth and fixed common central character in the sense of (1). It does not compute the smallest sufficient depth in the affirmative cases. The restriction $p>n$ enters the tame reductions, interpolation length and pole counts. No claim for small residue characteristics or general generic representations is made here.
+
+\begingroup
+\small
+\begin{thebibliography}{99}
+\setlength{\itemsep}{1.5pt}
+\bibitem{ALSX} M. Adrian, B. Liu, S. Stevens and P. Xu, \href{https://arxiv.org/abs/1409.4790}{On the Jacquet conjecture on the local converse problem for $p$-adic $\GL_N$}.
+\bibitem{AHL} M. Adrian, M. Horzepa and D. C. Luo, \href{https://arxiv.org/abs/2610.24918}{Local converse theorems for $k$-middle supercuspidal representations of $p$-adic $\GL(kn)$}.
+\bibitem{AS} M. Adrian and S. Stevens, \href{https://arxiv.org/abs/2509.22390}{On sharpness in local converse theorems for classical groups and $G_2$}, \S2.
+\bibitem{ABPS} A.-M. Aubert, P. Baum, R. Plymen and M. Solleveld, \href{https://www.math.ru.nl/~solleveld/depthLLC.pdf}{Depth and the local Langlands correspondence}.
+\bibitem{Harris} M. Harris, \href{https://webusers.imj-prg.fr/~michael.harris/IHPcourse.pdf}{The local Langlands correspondence}, IHP course notes.
+\bibitem{JL} H. Jacquet and B. Liu, \href{https://arxiv.org/abs/1601.03656}{On the local converse theorem for $p$-adic $\GL_n$}, Theorem 1.3.
+\bibitem{LS} D. C. Luo and S. Stevens, \href{https://arxiv.org/abs/2505.22357}{On the local converse theorem for depth $1/N$ supercuspidal representations of $\GL(2N,F)$}, Conjecture 1.3.
+\bibitem{Sch} R. Schmidt, \href{https://math.unt.edu/~schmidt/papers/gl2.pdf}{Some remarks on local newforms for $\GL(2)$}, \S\S2.4 and 3.2.
+\bibitem{Li} S. D. Li-Huerta, \href{https://math.mit.edu/~sdlh/papers/llc.pdf}{The local Langlands correspondence for $\GL_n$ over function fields}.
+\bibitem{Br} \emph{Depth and the local converse problem}, companion draft, \texttt{breaks.pdf}, 21 December 2026.
+\bibitem{Adr} M. Adrian, \href{https://arxiv.org/abs/2303.08656}{On the sharpness of the bound for the local converse theorem of $p$-adic $\GL_N$, general $N$}.
+\end{thebibliography}
+\endgroup
+\end{document}

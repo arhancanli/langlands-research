@@ -1,0 +1,447 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=29mm,top=27mm,bottom=27mm,headheight=14pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs,xcolor,fancyhdr,microtype,enumitem}
+\definecolor{ink}{HTML}{172940}
+\definecolor{teal}{HTML}{086A68}
+\usepackage[colorlinks=true,linkcolor=teal,urlcolor=teal,citecolor=teal,pdftitle={Norms and icosahedral twists},pdfauthor={Research draft}]{hyperref}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\footnotesize\color{teal}\textsc{Langlands research}\enspace / \enspace Global reciprocity}
+\fancyhead[R]{\footnotesize\color{ink}Review draft \enspace 21 December 2026}
+\fancyfoot[L]{\footnotesize\color{ink}Norms and icosahedral twists}
+\fancyfoot[R]{\footnotesize\color{ink}\thepage}
+\renewcommand{\headrulewidth}{0.35pt}
+\setlength{\parskip}{3pt}
+\setlength{\parindent}{1em}
+\setlist{itemsep=3pt,topsep=4pt,leftmargin=1.6em}
+\setlength{\emergencystretch}{1.8em}
+\allowdisplaybreaks[2]
+\newtheorem{thm}{Theorem}
+\newtheorem{lem}[thm]{Lemma}
+\newtheorem{cor}[thm]{Corollary}
+\newtheorem{prop}[thm]{Proposition}
+\newcommand{\A}{\mathbb A}
+\newcommand{\C}{\mathbb C}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\OO}{\mathcal O}
+\newcommand{\GL}{\mathrm{GL}}
+\newcommand{\im}{\mathrm{i}}
+\newcommand{\dmu}{\,d^\times\!}
+\newcommand{\rh}{\operatorname{Re}}
+\newcommand{\inv}{^{-1}}
+\newcommand{\defeq}{\mathrel{\mathop:}=}
+\newcommand{\opp}{\overline n}
+\newcommand{\ad}{\mathfrak a}
+\newcommand{\ve}{\varepsilon}
+\newcommand{\wh}{\widetilde W}
+\newcommand{\mat}[4]{\left(\begin{smallmatrix}#1&#2\\#3&#4\end{smallmatrix}\right)}
+\newcommand{\bigo}{\mathrm{O}}
+\newcommand{\bk}{\mathrm K}
+\newcommand{\authnote}[1]{{\small\noindent\color{teal}#1\par}}
+
+
+\newcommand{\F}{\mathbb F}
+\newcommand{\Lw}{L^S}
+\newcommand{\Gal}{\operatorname{Gal}}
+\newcommand{\Ind}{\operatorname{Ind}}
+\newcommand{\ord}{\operatorname{ord}}
+\newcommand{\Nm}{\mathrm N}
+\newcommand{\bq}{\mathfrak q}
+\newcommand{\bp}{\mathfrak p}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\eexp}{\mathrm e}
+\newcommand{\ol}{\overline}
+\newcommand{\Bcost}{\mathcal B}
+\newcommand{\ch}{\chi}
+\begin{document}
+{\noindent\Large\bfseries\color{ink}Hecke twists through a relative norm\par}
+{\noindent\large\color{ink}Zero density and the pole problem for icosahedral Weil functions\par}
+\smallskip
+\authnote{Research draft. The finite inequalities have separate Lean proofs. The number field arguments here are proposals for checking.}
+
+\begin{abstract}
+Let \(E/K\) have degree \(m\). We count zeros of a fixed unitary Hecke character of \(E\) twisted by characters coming from \(K\). Grouping coefficients by the relative norm permits a large sieve over \(K\) on both sides of a zero detector. For primitive residue characters of all exterior moduli of norm about \(U\), we get a power saving over \(U^2\) for real parts greater than \(\max(1/2,1-2/m)\). We allow the worst bounded archimedean lift separately for each residue character. For quadratic twists and for higher power residue symbols we give corresponding estimates using the large sieves of Goldmakher--Louvel and de Faveri. Integer powers of the short sums give exponent \(m(1-a)\) up to an arbitrarily small loss for \(m\ge8\) in all three families. We then bound the possible pole divisors of twists of individual icosahedral constituents, including scalar extensions of the binary group. No finite-image holomorphy or Riemann hypothesis is required.
+\end{abstract}
+
+\section{A count on the base field}
+Fix a number field \(K\), an extension \(E/K\) of degree \(m\), and a unitary Hecke character \(\psi\) of \(E\). Fix a nonempty finite set \(S\) of finite primes of \(K\) containing all ramification of the extension and of \(\psi\). Enlarge it as needed below. Use \(S\) upstairs as well for its inverse image. A superscript \(S\) on an Euler product means that these primes are omitted. Exterior ideals are integral and coprime to \(S\). Write \(q_\ad\) for absolute ideal norm and \(\Nm\) for the relative norm. For \(U\ge2,\ H,T\ge1\), consider
+\begin{equation}\label{target}
+        L_\ch(s)=L_E^S(s,\psi\cdot(\ch\circ\Nm)),\qquad
+        a\le\rh s\le 1,\quad |\operatorname{Im}s|\le T,\quad 1/2<a<1 .
+\end{equation}
+At a real place measure a unitary character by the absolute value of its imaginary exponent and at a complex place also by the absolute angular weight. Use normalized local norms. A lift of size \(H\) has all these numbers at most \(H\).
+
+\paragraph{All orders.}
+A row is a primitive character of \((\OO_K/\bq)^\times\), with \(\bq\) exterior and \(U\le q_\bq<2U\). Prescribe this character on the finite units outside \(S\), using the same local convention throughout. Allow \(\ch\) to be any unitary Hecke character lifting it, unramified at \(S\), of size \(H\). The rows with \(\bq\) prime are allowed on their own.
+
+\paragraph{Fixed order dividing \(\ell\).}
+Take \(\ell\ge2\), \(K\supset\mu_\ell\), all primes dividing \(\ell\) in \(S\), and \(\OO_{K,S}\) principal. A row is an exterior \(\ell\)-th power free ideal \(\mathfrak u\) with \(U\le q_{\mathfrak u}<2U\). Choose any generator \(u\) of \(\mathfrak u\OO_{K,S}\). Use the Kummer character \(\ch_u=(u/\cdot)_\ell\), with zero on exterior ideals sharing a prime with \(\mathfrak u\). We may vary the generator or simultaneously invert the symbol. We may further multiply by any unitary character unramified outside \(S\) with conductor there dividing a fixed modulus, subject to the size bound. Thus the fixed order describes the residue family before this last twist. The ordering here is by the displayed ideal norm, which can exceed the conductor norm.
+
+Let \(Z(a,T)\) denote the sum over rows of the \emph{maximum} number of zeros of \eqref{target}, counted with multiplicity, over allowed choices in that row. Use zero for an empty row. Equivalently we give a uniform bound for every selection of one lift per row. Both counts also control the number of rows admitting any bad choice. Define
+\[
+ h=m/2,\qquad d=2a-1,\qquad
+ P_b(h,d)=\frac{(b+\max(b,h))(1-d)}{2-d}.
+\]
+Here and below the constants and the exponent \(A\) can depend on fixed fields, character, sets, \(\ell\) when present, \(a\), the chosen lengths, and \(\epsilon>0\).
+
+\begin{thm}\label{count}
+In the all-orders case put \(b=2\), and in the quadratic case put \(b=1\). Then
+\begin{equation}\label{main}
+             Z(a,T)\ll_\epsilon U^{P_b(h,d)+\epsilon}(2+H+T)^A .
+\end{equation}
+The exponent \(P_b\) is below \(b\) exactly when \(a>\max(1/2,1-b/m)\) in the stated range. In particular one can let both \(H\) and \(T\) grow as a sufficiently small power of \(U\) at each such fixed \(a\).
+\end{thm}
+The prime-ideal theorem gives \(\asymp U^2/\log U\) rows already on primes in the first family, and \(\asymp U/\log U\) on primes in the second. The full upper bounds \(O(U^2)\) and \(O(U)\) follow from counting ideals. In the first case all rows have lifts of bounded size depending only on \(K\), as shown below.
+
+For \(\ell\ge3\) write
+\begin{align}
+ B_\ell(r)&=\max\{1,r,\,1+(2r-1)/\ell,\,r+(2-r)/\ell\},\label{Bl}\\
+ D(B;x,y)&=\max\left\{ B(x)-dx,\ B(y)-dy,\
+               \frac{B(x)+B(h)-dy}{2}\right\}.\label{DB}
+\end{align}
+
+\begin{thm}\label{higher}
+In the fixed-order family for \(\ell\ge3\), given the large sieve of \cite[Theorem 1.1]{df}, one has
+\begin{equation}\label{main2}
+ Z(a,T)\ll_\epsilon U^{D(B_\ell;x,y)+\epsilon}(2+H+T)^A
+                   \qquad(0\le x\le y).
+\end{equation}
+In particular one gets a power saving over \(U\) for
+\begin{equation}\label{slow}
+                  d>\frac{B_\ell(h)-1}{h}.
+\end{equation}
+One may minimize \eqref{DB} in two variables. This is a linear program by introducing an upper bound for all the affine expressions. It has a minimizer since \(B_\ell(y)-dy\ge (1-d)y\).
+\end{thm}
+
+The following are admissible choices for \(\ell=6,\ m=2\). For these data \eqref{slow} means \(a>7/12\). The last column suppresses the arbitrarily small loss in the exponent.
+\begin{center}
+\begin{tabular}{cccc}
+\toprule \(a\)& \(x\)& \(y\)& \(D(B_6;x,y)\)\\
+\midrule
+\(3/5\)& \(25/264\)& \(45/44\)& \(259/264\)\\
+\(2/3\)& \(5/16\)& \(9/8\)& \(43/48\)\\
+\(3/4\)& \(10/21\)& \(9/7\)& \(16/21\)\\
+\(4/5\)& \(100/163\)& \(235/163\)& \(655/978\)\\
+\(5/6\)& \(5/7\)& \(11/7\)& \(25/42\)\\
+\(9/10\)& \(175/187\)& \(355/187\)& \(445/1122\)\\
+\bottomrule
+\end{tabular}
+\end{center}
+Zero density for the original higher-order characters is studied in \cite[Corollary 1.5]{df}. For background on large sieves and density with archimedean parameters see \cite[\S2]{thorner}. Here we need the family after pullback to a fixed extension, with the averaging still on the smaller field. We do not aim at sharp exponents of the height.
+
+\section{Characters and the three sieve bounds}
+\subsection{Lifts, ramification and finite conductors}
+For any prescribed finite unit character in the all-orders family, cancel its restriction to roots of unity by a bounded angular weight at one complex embedding, or by a sign at a real embedding if \(K\) is totally real. This works since an embedding is injective on roots of unity. Take arguments in \([-\pi,\pi]\) for the remaining required values on fundamental units. The logarithms of these units are independent, by Dirichlet's unit theorem. A fixed real linear right inverse therefore supplies radial exponents of bounded size so that the product of the local characters is trivial on global units.
+
+On the subgroup generated by \(K^\times\), all finite local units and all infinite components, take the resulting character, trivial on \(K^\times\). The preceding unit condition gives well-definedness. The quotient of the ideles by this open subgroup is the finite ideal class group. Extend the character by taking roots in the unit circle one cyclic step at a time. This proves the asserted existence and uniform size bound.
+
+Two lifts with the same finite unit restriction differ by an everywhere finite-unramified character. More generally, among characters with finite conductor dividing a fixed modulus and size \(O(1+H)\), there are only \(O((2+H)^C)\) possibilities modulo norm powers \(|\cdot|^{i\tau}\), with representatives of size \(O(1+H)\) and shifts \(|\tau|\ll1+H\). Indeed finite restrictions, signs and angular weights have this bound. For each choice the logarithmic equations on the units, reduced modulo \(2\pi\), have only polynomially many choices of integral lifts. Each system determines the radial parameters up to the common norm direction. Take the orthogonal representative, then account for the finite class group.
+
+In the fixed-order family the local Kummer symbol is ramified at every prime in the support of \(\mathfrak u\). In fact, at residual characteristic prime to \(\ell\), its inertia order is \(\ell/\gcd(\ell,v(u))\), by the tame symbol. Elsewhere outside \(S\) it is unramified. At \(S\) the conductor is bounded by local finiteness of the groups of classes modulo \(\ell\)-th powers. For either family the conductor norm of \(\ch\) is \(O(U)\). At any exterior prime, the unramified field extensions upstairs have surjective norms on units and on every positive unit filtration group. For the latter use surjectivity of residue trace on successive quotients and completeness. Thus the exterior conductor exponent is preserved at every prime above it. The fixed character \(\psi\) does not change this. In particular the upstairs character is never a norm power, and its conductor norm is \(O(U^m)\). All archimedean parameters are \(O(1+H)\) for these fixed fields and \(\psi\).
+
+
+\subsection{The all-orders estimate}
+For each row choose one lift as above. Write \(\ch(\ad)=0\) if \(\ad\) meets its conductor, and use the usual ideal value otherwise. For any coefficients on integral ideals with \(N\le q_\ad<2N,\ N\ge1\), we have
+\begin{equation}\label{all}
+ \sum_{\ch}\left|\sum_\ad b_\ad\ch(\ad)\right|^2
+ \ll_\epsilon (N+U^2)U^\epsilon(2+H)^A\sum_\ad |b_\ad|^2 .
+\end{equation}
+We give the details to keep the independent choices explicit. Let \(n=[K:\Q]\). Use a fixed prime in \(S\) and multiply all indices by the same power of it so that the resulting annulus has lower end \(Y\) comparable to, and at least,
+\[
+          \max\{N,U^{2+\epsilon}(2+H)^{2n+2}\}.
+\]
+This operation is injective and multiplies each row sum by a scalar of modulus one. Fix a nonnegative smooth compactly supported \(W\) on \((0,\infty)\), equal to one on \([1,2]\). Take all integral ideals as columns, with entries \(W(q_\ad/Y)^{1/2}\ch(\ad)\), keeping only the finite support. Each diagonal Gram entry is \(O(Y)\).
+
+For distinct rows use the primitive ratio character \(\eta=\ch\ol{\ch'}\). Its restriction to finite units is nontrivial, so its Hecke function is entire. In the Dirichlet series for the column products one must also remove primes in the union of the two conductors at which \(\eta\) is unramified. Denote their squarefree product by \(\mathfrak r\). Locally the ratio exponent is at most the larger original exponent. Hence
+\[
+                  q_{\mathfrak f_\eta}\,q_{\mathfrak r}
+                    \le q_\bq q_{\bq'} <4U^2.
+\]
+For a removed prime the ratio exponent vanishes and the sum of the two original exponents is at least two. This includes the case of complete cancellation at a prime of high conductor.
+
+Mellin-invert \(W\) and shift to \(\rh s=-J\) for an integer \(J>1\). The functional equation and absolute convergence at \(1+J\) give the off-diagonal bound
+\begin{align*}
+ &\ll_J Y^{-J}(2+H)^{n(J+1/2)}
+   q_{\mathfrak f_\eta}^{J+1/2}
+          \prod_{\bp\mid\mathfrak r}(1+q_\bp^J)\\
+ &\ll_{J,\epsilon}Y^{-J}(2+H)^{n(J+1/2)}U^{2J+1+\epsilon}.
+\end{align*}
+Here one may use the usual Hecke functional equation as in \cite[\S3.6]{horawa}. The gamma ratio costs at most \(O_J((2+H+|\operatorname{Im}s|)^{n(J+1/2)})\) by uniform Stirling, including the nonnegative angular shifts. Reciprocal gamma zeros cause no loss. The rapid decay of the Mellin transform absorbs vertical powers, and the divisor bound absorbs the product of the factors two. Taking \(J\) large in terms of \(\epsilon\) gives \(O_\epsilon(U^{-4})\).
+
+There are \(O(U^2)\) rows. Thus the absolute Gram row sums are \(O(Y)\), which proves \eqref{all} by duality. Explicitly, bound the off-diagonal products of two dual coefficients by half the sum of their squares. Hermitian symmetry then bounds the quadratic form by the largest absolute row sum times the squared dual norm. Apply Cauchy--Schwarz to the pairing to recover the original matrix bound.
+
+
+\subsection{The residue symbol families}
+For quadratic rows take the squarefree family in \cite[Theorem 1.1 and \S2]{gl}. The matrix there can be transposed by duality and conjugation, and the larger set of moduli divisible by the fixed primes can simply be excluded. For \(\ell\ge3\) take the family of \cite[\S2.3]{df}. On exterior power free columns of norm at most \(2N\), the squared norm bound for canonical rows is
+\begin{equation}\label{pf}
+       \ll_\epsilon(UN)^\epsilon
+       \begin{cases}
+       U+N,&\ell=2,\\
+       U+N+U^{1-1/\ell}N^{2/\ell}+U^{2/\ell}N^{1-1/\ell},&\ell\ge3 .
+       \end{cases}
+\end{equation}
+The second line is \cite[Theorem 1.1]{df}, including power free indices on both sides. The estimates persist for any subset of rows.
+
+Here is the compatibility with our choices. In the ray class construction write \(\mathfrak u=(z)D\mathfrak g^\ell\) with \(D\OO_{K,S}=m_D\OO_{K,S}\), using its prescribed representatives. At every prime outside a finite set the canonical character is the symbol for \(z m_D\), by using this one decomposition. Thus it has the primitive character of that Kummer class, by uniqueness from almost all primes. In the quadratic construction use the positive representative at real places. Since \(\mathfrak g\OO_{K,S}\) is principal, \(u/(z m_D)\) is an \(\ell\)-th power times an \(S\)-unit. The change gives a character from a fixed finite set, since \(S\)-units modulo \(\ell\)-th powers are finite. The exterior zero convention is unchanged. This argument avoids any need to fix a decomposition coprime to every column simultaneously.
+
+The additional bounded-conductor twists, modulo a norm shift, can be treated by splitting into polynomially many subsets as above. In each, absorb the common representative into the coefficients. If each row has a different norm shift, use the elementary one-dimensional estimate
+\begin{equation}\label{sob}
+ \sup_{t\in I}|f(t)|^2\ll \int_I (|f(t)|^2+|f'(t)|^2)\,dt
+\end{equation}
+on unit intervals, covering the allowed range. It follows by integrating the fundamental theorem of calculus from an averaging point. The derivative costs at most a logarithm in the coefficient bound. Thus these changes cost a polynomial in \(2+H\) and arbitrarily small powers of \(UN\). Inverting all symbols just conjugates the matrix.
+
+\subsection{Removing powers and passing through the norm}
+Define the cost \(B(r)\) for \(r\ge0\) to be \(\max(b,r)\) in Theorem~\ref{count} and \(B_\ell(r)\) in Theorem~\ref{higher}. For \(N=U^r\) the bounds above are expressed in terms of \(U^{B(r)}\). They are continuous in \(r\), nondecreasing, with slopes in \([0,1]\). Throughout the proof \(\epsilon\) in estimates can be taken arbitrarily small, and a finite number of such losses will be absorbed by reducing the preliminary \(\epsilon\).
+
+Let \(\mathfrak b\) range over exterior ideals of \(E\) of norm in \([N,2N)\). Assume a common coefficient sequence with \(|c_\mathfrak b|\ll_\epsilon q_{\mathfrak b}^\epsilon\) for every \(\epsilon>0\). In particular it may include the values of \(\psi\) and fixed divisor powers. Then
+\begin{equation}\label{blocks}
+ \sum_\ch\left|\sum_{\mathfrak b}
+       \frac{c_\mathfrak b}{\sqrt{q_\mathfrak b}}\ch(\Nm\mathfrak b)\right|^2
+      \ll_\epsilon (2+H)^A (UN)^\epsilon U^{B(r)} .
+\end{equation}
+Indeed collect terms with \(\Nm\mathfrak b=\ad\), which preserves absolute norm. Over a factor \(\bp^v\Vert\ad\) there are at most \((v+1)^m\) choices since the exponents upstairs have residue-degree weighted sum \(v\). The divisor bound over the fixed field gives \(O_\epsilon(q_\ad^\epsilon)\) possibilities in total. Thus the normalized coefficients downstairs are \(O_\epsilon(N^{-1/2+\epsilon})\). This proves \eqref{blocks} in the all-orders case by \eqref{all}.
+
+For the other cases write \(\ad=\mathfrak c\mathfrak g^\ell\) with \(\mathfrak c\) power free. At fixed \(\mathfrak g\) the removed factor multiplies each row by a number of modulus at most one. The squared coefficient norm is \(O_\epsilon(N^\epsilon q_\mathfrak g^{-\ell})\) by counting possible \(\mathfrak c\). Apply \eqref{pf} with columns of norm at most \(2N\), take square roots and sum in \(\mathfrak g\) by the triangle inequality. The cost \(\sum_{q_\mathfrak g\le(2N)^{1/\ell}}q_\mathfrak g^{-\ell/2}\) is bounded for \(\ell\ge3\) and logarithmic for \(\ell=2\). Squaring proves the claim. The same proof works for conjugate characters.
+
+
+\section{Critical-line mean square}
+We need the following bound uniform in the finite conductor variations and the choices at infinity.
+\begin{lem}\label{mean}
+For \(t\in\R\),
+\begin{equation}\label{crit}
+       \sum_\ch |L_\ch(1/2+it)|^2
+        \ll_\epsilon U^{B(h)+\epsilon}(2+H+|t|)^A .
+\end{equation}
+\end{lem}
+\begin{proof}
+First restore the \(S\)-factors, writing \(L(s)\) for the full primitive function in each row and \(\ol L(s)=\ol{L(\ol s)}\). The partial function on the critical line is at most a constant times its full counterpart. Write the archimedean factor as \(G(s)\), the conductor times absolute discriminant as \(Q\ll U^{2h}\), and put \(s=1/2+it,\ V_0=U^h\). Use the equation
+\[
+        L(w)=\omega Q^{1/2-w}
+        \frac{\ol G(1-w)}{G(w)}\,\ol L(1-w),\qquad |\omega|=1 .
+\]
+Here the bar on \(G\) has the same meaning as for \(L\). Shift the integral of \(e^{v^2}V_0^vL(s+v)/v\) from \(\rh v=2\) to \(-2\), with measure \(dv/(2\pi i)\). Only \(v=0\) contributes a residue. After the functional equation and \(v\mapsto-v\) in the shifted integral we obtain
+\begin{align}
+ L(s)&=\int_{(2)}e^{v^2}V_0^v L(s+v)\frac{dv}{2\pi i v}\notag\\
+ &\quad+\omega Q^{-it}\int_{(2)}e^{v^2}(Q/V_0)^v
+       \frac{\ol G(1-s+v)}{G(s-v)}\ol L(1-s+v)
+       \frac{dv}{2\pi i v} .\label{afe}
+\end{align}
+In particular the length parameter in either integral is at most a constant times \(U^h\). On each line \(\rh v=c>0\) the gamma quotient is holomorphic and
+\[
+ \left|\frac{\ol G(1-s+v)}{G(s-v)}\right|
+ \ll_c (2+H+|t|+|\operatorname{Im}v|)^{[E:\Q]c}.
+\]
+In each local ratio the imaginary parts are opposite and the real parts differ by the fixed shift dictated by \(c\). Use uniform Stirling when either the angular weight or the imaginary part is large, and compactness otherwise.
+
+Expand both series on the initial lines. Separate the \(S\)-part \(\mathfrak g\) of an ideal, leaving an exterior block \([N,2N)\) with \(N\) a power of two. For each such piece we may move the line to any \(c>0\) since the remaining polynomial is finite. The \(S\)-part is a row multiplier bounded by \(q_\mathfrak g^{-1/2-c}\), summable over these \(\mathfrak g\). All other row-dependent weights in \eqref{afe} are outside the polynomial. On taking the Euclidean norm in the rows, bringing the integral outside by the triangle inequality and applying \eqref{blocks}, we get per exterior block the bound
+\[
+  \ll_{\epsilon,c}(2+H+|t|)^{A_c}
+          (UN)^\epsilon U^{B(r)/2} (U^h/N)^c,\qquad N=U^r .
+\]
+Indeed the remaining coefficient factors \((q_\mathfrak b/N)^{-c}\) and the common imaginary powers have modulus at most one. The Gaussian absorbs every fixed vertical power.
+
+Take \(c\) sufficiently small in terms of the final loss for \(N\le U^h\), and \(c=2\) beyond. For \(N>U^h\), \(U^{B(r)}\le U^{B(h)}N/U^h\), so this tail is summable. The first range has logarithmically many blocks. Summing and squaring proves \eqref{crit}.
+\end{proof}
+
+
+\section{Detection and the exponents}
+First, the number of zeros in \eqref{target} for a single row is \(O((1+T)\log(U(2+T+H)))\). Cover the rectangle by discs about \(2+ij\) for integers \(j\) with \(|j|\le T+1\), taking inner radius \(7/4\) and outer radius 3. Absolute convergence bounds the value at the center from below uniformly. On the larger disc the function has polynomial growth in \(U(2+H+T)\) by the same functional equation, absolute convergence on the right and the Phragmén--Lindelöf principle in fixed strips. The omitted local polynomials are uniformly bounded there. Jensen's formula proves the assertion. It suffices therefore to count the rows having at least one zero, after making any choice of one lift per row. We can always take a maximizing choice by the uniform integer bound.
+
+Set \(X=U^x,\ Y=U^y,\ 0\le x\le y\), and let
+\[
+ M_\ch(w)=\sum_{\substack{q_\mathfrak b\le X\\\mathfrak b\ {\rm exterior}}}
+       \mu_E(\mathfrak b)\psi(\mathfrak b)\ch(\Nm\mathfrak b)q_\mathfrak b^{-w}.
+\]
+Fix a smooth \(V\) on the positive half-line equal to one through 1 and zero from 2 onwards. Its Mellin transform \(\widehat V\) has just the simple pole at zero of residue one, and decreases rapidly in fixed strips away from that pole, by integration by parts. For a chosen zero \(\rho=\sigma+i\gamma\) consider
+\begin{equation}\label{I}
+ I_\ch=\int_{(2)} \widehat V(v)Y^v L_\ch(\rho+v)M_\ch(\rho+v)
+                  \frac{dv}{2\pi i}.
+\end{equation}
+On the original line this equals
+\[
+ 1+\sum_{X<q_\mathfrak b\le2Y}
+       c_\mathfrak b\,\ch(\Nm\mathfrak b)q_\mathfrak b^{-\rho},
+ \qquad c_\mathfrak b=\psi(\mathfrak b)V(q_\mathfrak b/Y)
+      \sum_{\substack{\mathfrak c\mid\mathfrak b\\q_\mathfrak c\le X}}\mu_E(\mathfrak c)
+\]
+on exterior ideals. Indeed the coefficients through \(X\) cancel except for the unit ideal, also in the presence of ramification. Shift \eqref{I} to \(\rh v=1/2-\sigma\). The zero cancels the pole of \(\widehat V\), so no residue occurs.
+
+\paragraph{The polynomial contribution.}
+If \(|I_\ch|<1/2\), one of \(O(1+\log U)\) blocks of the sum must have absolute value \(\gg(1+\log U)^{-1}\). Use successive lower ends \(N=2^jX\le Y\), allowing a last block of ratio at most four and splitting it once for the estimates. Write \(N=U^r\), so \(x\le r\le y\). After multiplication by \(N^{\sigma-1/2+i\gamma}\) this gives
+\[
+ \sup_{\substack{a\le u\le1\\|t|\le T}}
+ \left|\sum_{\mathfrak b\ {\rm in\ block}}
+     \frac{c_\mathfrak b\ch(\Nm\mathfrak b)}{\sqrt{q_\mathfrak b}}
+     (q_\mathfrak b/N)^{1/2-u-it}\right|
+     \gg \frac{N^{d/2}}{1+\log U}.
+\]
+Apply \eqref{sob} successively in \(u,t\) on unit boxes, enlarging the fixed real interval if needed. All differentiations have bounded logarithmic factors. Thus the sum of the squared suprema for this block is
+\(\ll_\epsilon(2+T+H)^A U^{B(r)+\epsilon}\) by \eqref{blocks}. The resulting exponent for the count, up to \(\epsilon\), is at most
+\[
+  \max_{x\le r\le y} (B(r)-dr)=\max\{B(x)-dx,B(y)-dy\}
+\]
+by convexity.
+
+\paragraph{The integral contribution.}
+If \(|I_\ch|\ge1/2\), the shifted integral implies, for arbitrarily large fixed \(J\),
+\[
+  Y^{d/2}\ll_{a,J} (2+T)^J
+    \int_{\R} \frac{|L_\ch(1/2+it)M_\ch(1/2+it)|}{(2+|t|)^J}\,dt .
+\]
+Here we used \(t=\gamma+\operatorname{Im}v\) and \(|\gamma|\le T\). Sum first over these rows, then use Cauchy--Schwarz over the full family for each \(t\). For \(M_\ch\) the second moment is
+\(\ll_\epsilon U^{B(x)+\epsilon}(2+H)^A\), by dyadic subdivision in \eqref{blocks} and monotonicity. For the other factor use Lemma~\ref{mean}, choosing \(J\) after the polynomial growth degree there has been fixed. We obtain the count exponent \((B(x)+B(h)-dy)/2\). This proves the bound with \eqref{DB} in all three cases.
+
+\paragraph{Lengths.}
+For \(B(r)=\max(b,r)\) choose
+\[
+            x=b,\qquad y=\frac{b+\max(b,h)}{2-d}.
+\]
+Then \(y\ge b\) and both contributions have exponent \(y(1-d)=P_b(h,d)\). The saving condition is \(\max(b,h)(1-d)<b\), as claimed. For \(\ell\ge3\), take \(x=1/2,\ y=h\). Since \(B_\ell(1/2)=1\), when \eqref{slow} holds the exponent is
+\[
+ \max\left\{1-\frac d2,\,\frac{1+B_\ell(h)-dh}{2}\right\}<1 .
+\]
+Other lengths can improve the numerical rate. This completes the proofs of Theorems~\ref{count} and~\ref{higher}.
+
+
+\subsection{Limits of these length choices}
+For \(B(r)=\max(b,r)\), \eqref{DB} dominates
+\[
+      \max\{(1-d)y,\ (b+B(h)-dy)/2\}.
+\]
+The two lines intersect at our chosen \(y\), which proves optimality for this expression. For \(\ell\ge3\) the condition \eqref{slow} is necessary as well as sufficient for some \(x,y\) to give \(D<1\). Indeed if \(y\le h\) then \(1+B_\ell(h)-dh<2\) by the integral term. If \(y\ge h\), the function \(B_\ell(r)-dr\) is convex, equals one at zero, and is below one at \(y\). It must be below one at \(h>0\).
+
+For \(\ell=6,\ m=2,\ a=5/6\), each of the three entries in \eqref{DB} dominates the corresponding entry in
+\[
+             \left(\frac56-\frac x3,\quad \frac13+\frac y6,\quad
+                    1+\frac{x}{6}-\frac y3\right).
+\]
+Their weighted average with weights \((1,4,2)/7\) is \(25/42\), proving exact optimality of the table entry for this bound. These obstructions concern this particular upper bound and give no lower bounds for zero counts.
+
+\section{A different estimate from powers of a short block}\label{power}
+The numerical limitations just proved suggest changing the moment used in the polynomial contribution. Keep the inverse length a small fixed power of \(U\), use its trivial pointwise bound on the shifted line, and take a suitable integer power of each short polynomial before applying \eqref{blocks}.
+
+\begin{thm}\label{powered}
+In any of the three families, with the same inputs as before, choose \(\lambda>0\) and put
+\[
+ Y_*=\max(2\lambda,h), \qquad
+ R_*=\max\{ B(\lambda)-d\lambda,\ B(Y_*)-dY_*\}.
+\]
+Then \(Z(a,T)\ll_\epsilon U^{R_*+\epsilon}(2+H+T)^A\). In particular
+\begin{enumerate}
+\item For all orders or quadratic rows, one can replace \(P_b(h,d)\) by
+\begin{equation}\label{plateau}
+         \max\{2b/(2-d),h\}(1-d).
+\end{equation}
+This improves \eqref{main} strictly when \(h>b\) and \(h(1-d)<b\).
+\item In all three families for \(m\ge8\) one may take
+\begin{equation}\label{high}
+                          R_*=m(1-a).
+\end{equation}
+\item For sextic rows with \(m=2,\ a=5/6\) one may take \(R_*=7/12\), strictly smaller than \(25/42\).
+\end{enumerate}
+\end{thm}
+
+\begin{proof}
+In \eqref{I} take \(Y=U^{Y_*}\) and \(X=U^\xi\) with \(0<\xi<\min(\lambda,\epsilon/4)\). Keep \(\xi\) fixed through the proof. On the shifted line the inverse polynomial has absolute value \(O(X^{1/2})\) by summing over ideals. Thus when \(|I_\ch|\ge1/2\), Cauchy--Schwarz against the integrable weight gives
+\[
+  Y^d \ll_{a,J} X(2+T)^{2J}
+     \int_{\R}\frac{|L_\ch(1/2+it)|^2}{(2+|t|)^J}\,dt .
+\]
+Summing and using Lemma~\ref{mean} gives exponent \(B(h)+\xi-dY_*\), up to an arbitrarily small loss. Monotonicity makes this at most \(R_*+\xi\).
+
+For each block on the original line, \(\xi\le r\le Y_*\), take
+\[
+         k=\lceil\lambda/r\rceil,\qquad
+         1\le k\le\lceil\lambda/\xi\rceil,\qquad
+         \lambda\le kr\le Y_* .
+\]
+Indeed for \(r\ge\lambda\) this uses \(k=1\), and otherwise \(kr<\lambda+r\le2\lambda\). Raise the normalized block in the polynomial contribution to its \(k\)-th power. Its supremum for a detected row is now at least a constant times \(N^{kd/2}(1+\log U)^{-k}\). Its expansion is a polynomial on products of \(k\) exterior ideals, with the same twisted character evaluated at the relative norm of the product. The support is in \([N^k,4^k N^k]\). Each normalized coefficient after removing \(q^{-1/2}\) is bounded by arbitrarily small powers of its norm \(q\), by the ideal divisor bound for ordered \(k\)-tuples. The same is true after both differentiations for \eqref{sob}, since \(\log(q/N^k)\) is bounded in terms of \(k\).
+
+Apply \eqref{blocks} on the bounded number of dyadic subintervals and argue as in the polynomial contribution. The resulting exponent up to arbitrarily small loss is \(B(kr)-dkr\le R_*\) by convexity. All preliminary losses can be chosen after the bound on \(k\) is fixed, and powers of the logarithm are harmless. This proves the counting assertion.
+
+For \eqref{plateau} take \(\lambda=b/(2-d)\). Then \(\lambda\le b\le2\lambda\) and \(b-d\lambda=2\lambda(1-d)\). The strict improvement follows from \(2b<b+h\) and \(h(2-d)<b+h\) in the indicated range. For \eqref{high} take \(\lambda=2\), using \(B(r)=r\) for \(r\ge2\) in each family. Finally \(B_6(3/4)=13/12\) and \(B_6(3/2)=19/12\), so \(\lambda=3/4\) gives \(7/12\) in the last assertion.
+\end{proof}
+
+This argument can improve the rate even when the range of \(a\) is unchanged. In the higher-order case a saving from \(R_*\) still requires \eqref{slow}. Indeed if \(B_\ell(Y_*)-dY_*<1\), use \(0<h\le Y_*\) and convexity as before. The best available rate at a given point can use either theorem.
+
+\section{Application to possible poles}
+Fix a finite Galois extension of \(K\). Enlarge \(S\) to contain its ramification and the conductors of the fixed twisting characters. For a virtual representation expressed as a sum of signed inductions from linear characters, twist by a fixed unitary Hecke character \(\tau\) of \(K\) and then by \(\ch\). Artin formalism writes the partial function as a product of factors \eqref{target} to signed integral powers. Indeed on the inducing field one multiplies the fixed linear character by the pullback of \(\tau\). This identity holds first in absolute convergence and hence for the meromorphic continuations. A pole of the product has order bounded by the sum of the zero orders of the negative terms weighted by their absolute multiplicities. All the factors are entire by exterior ramification. Thus one can add the preceding bounds with \(m\) the individual indices of the \emph{negative} terms. Positive induction terms cost nothing. Since the data are unitary with finite-image part, the omitted Euler factors are regular and nonzero for \(\rh s>0\).
+
+We spell out a variant using simultaneous order inequalities. Take first \(A_5\) and then the binary group \(G=2.A_5\simeq\mathrm{SL}_2(\F_5)\). Use the following notation for representations and for the signed orders of their twisted functions at a point of \eqref{target}. A positive order indicates a zero.
+\begin{center}
+\begin{tabular}{lccccc}
+\toprule
+ordinary & \(t\)& \(b\)& \(c\)& \(D\)& \(e\)\\
+dimension & 1 & 3 & 3 & 4 & 5\\
+\midrule
+spin & \(X_1\)& \(X_2\)& \(Z\)& \(W\)&\\
+dimension & 2 & 2 & 4 & 6 &\\
+\bottomrule
+\end{tabular}
+\end{center}
+The two planes are the faithful conjugates, \(b,c\) their symmetric squares, \(D\) their tensor product, and \(Z,e,W\) the third, fourth and fifth symmetric powers of either plane. Put \(p(v)=\max(0,-v)\). All comparisons within a block use the same twist.
+
+\begin{prop}\label{ineq}
+Pointwise, for \(A=t+D\) and \(C=Z+W\), one has
+\begin{align}
+ p(D)&\le t, & p(b)+p(c)&\le A+e,\label{ordinary}\\
+ p(Z)&\le W, & p(X_i)&\le C,\quad i=1,2,\label{spin}\\
+ p(X_1)+p(X_2)+p(Z)&\le C+W.&&\label{spinsum}
+\end{align}
+For \eqref{spinsum} we also use the tetrahedral theorem. Here \(t,A,e,W,C\) are single induced rows of degrees \(1,5,5,6,10\), respectively.
+\end{prop}
+
+\begin{proof}
+We recall the induced rows of \cite[(2.10)]{booker}, specifying those used in the bounds. In \(A_5\), induction of the trivial and a nontrivial linear character of \(A_4\) gives respectively \(A\) and \(e\). The sign of the normalizer of a Sylow five subgroup gives \(b+c\). Two primitive characters of the order-five subgroup, one in each inverse pair, induce \(b+D+e\) and \(c+D+e\). For instance the two three-dimensional constituents restrict on a generator with spectra \(\{1,\zeta^{\pm1}\}\) and \(\{1,\zeta^{\pm2}\}\) for \(\zeta\) a primitive fifth root. The four contains all four nontrivial characters there, and the five is regular. On \(A_4\) the four is \(1+3\) and the five is \(3\) plus the two nontrivial lines. The sign assertion follows by averaging on the rotations and subtracting the contribution of the five involutions. These nonnegative rows imply \eqref{ordinary}, since at most one of \(b,c\) is negative and \(D+e\le A+e\).
+
+For \(j=3,5\), lift the order-\(2j\) dihedral group to the subgroup of order \(4j\) in \(G\). Take an order-\(j\) rotation \(r\) and a lift \(s\) of a reflection, with \(s^2=-1\). The line sending \(r\) to 1 and \(s\) to \(i\) induces \(W\) for \(j=5\) and \(C\) for \(j=3\). Indeed among spin constituents the \(r\)-invariants are two-dimensional just for \(W\) in the first case, and just for \(Z,W\) in the second. Each pair of opposite weights is interchanged by \(s\), giving one eigenvalue of each sign of \(i\). These assertions follow from the weights \(\pm1\), \(\pm1,\pm3\), and \(\pm1,\pm3,\pm5\) in the odd symmetric powers. For the subgroup generated by \(r,-1\) with \(j=5\), take the line with central value \(-1\) and rotation value one of the eigenvalues of \(X_i(r)\). It induces \(X_i+Z+W\), by the same weights. This gives \eqref{spin}.
+
+
+For the last bound, tensor \(X_1\) with the permutation representation \(t+D\) of index five. This gives \(X_1+X_2+W\) since \(X_1\otimes D=X_2+W\) by the character table. It is also the induction of \(X_1\) restricted to the inverse image of \(A_4\). This restriction, even after the Hecke twist, is a two-dimensional Weil representation of tetrahedral type. By \cite[Theorem 3.3]{lang} its function is entire. Thus \(X_1+X_2+W\ge0\). If both plane orders are negative their combined pole order is at most \(W\), and \(p(Z)\le W\). More precisely, if \(Z<0\), each plane pole is at most \(C\), so the sum of all three is at most \(2C-Z=C+W\). If \(Z\ge0\), the two negative orders cost at most \(W\), and a single negative order costs at most \(C\). This proves \eqref{spinsum}.
+\end{proof}
+
+The conclusions also hold on adjoining finite scalar matrices. Indeed a finite subgroup of \(\C^\times G\) projecting onto \(A_5\) has commutator subgroup inside \(G\) surjecting onto \(A_5\). Such a subgroup is \(G\), since the alternative gives an index-two subgroup of the perfect group \(G\). Hence the finite group is \(Z_0G\) with \(Z_0\) its scalar subgroup. For each row use a fixed character of \(Z_0\) agreeing at \(-1\) with the block's central action. Extend each inducing representation on its subgroup \(J\) by this same character on \(Z_0J\). This is well defined since the subgroups used in \(G\) contain \(-1\), taking full inverse images in the ordinary block. The coset spaces are unchanged and restriction gives exactly the previous induction, now with the stated scalar action. The tetrahedral projective image also persists. This treats every irreducible of such a group since the scalars act by a character and restriction to \(G\) stays irreducible.
+
+\begin{cor}\label{poles}
+For each of the following constituents sum over rows the maximum pole order \emph{summed over the rectangle} \eqref{target} for any one allowed lift, twisting also by a fixed unitary \(\tau\). In the all-orders and quadratic families \eqref{main} applies with \(m\) as below. The last two columns give strict lower cutoffs on \(a\) for a power saving. For higher residue symbols use \eqref{main2}, adding the bounds for the individual rows indicated.
+\begin{center}
+\begin{tabular}{lcccc}
+\toprule
+constituents & controlling zeros & \(m\) & all orders & quadratic\\
+\midrule
+ordinary four & \(t\) & 1 & \(1/2\) & \(1/2\)\\
+ordinary threes & \(A,e\) & 5 & \(3/5\) & \(4/5\)\\
+spin four & \(W\) & 6 & \(2/3\) & \(5/6\)\\
+spin planes & \(C\) & 10 & \(4/5\) & \(9/10\)\\
+\bottomrule
+\end{tabular}
+\end{center}
+The same last-line exponents hold for the combined spin count by \eqref{spinsum}, with the degree-six term added. The other irreducibles are already induced from lines.
+\end{cor}
+
+The count follows directly by summing Proposition~\ref{ineq}. For the higher-order family the displayed \(D\) for common \(x,y\) is nondecreasing in \(h\), as is \(P_b\), so one can bound all terms using the largest indicated degree. For example \(B_6(5/2)=5/2\), and at \(a=5/6\) the choice \((x,y)=(3/16,21/8)\) gives \(7/8\) for the ordinary threes. The plane case with \(a=11/12\), \((x,y)=(6/35,36/7)\), gives \(6/7\) in this family.
+
+Theorem~\ref{powered} applies to each controlling row as well. In the preceding two sextic examples take respectively \(\lambda=5/4\) and \(\lambda=2\), giving \(5/6\) in both cases. In particular the all-orders estimate for each spin plane above the cutoff has exponent \(10(1-a)\), up to the small loss.
+
+The orders alone do not force holomorphy. For example,
+\((X_1,X_2,Z,W)=(-k,k,k,0)\) for positive integral \(k\) satisfies all the indicated nonnegativity conditions with \(C=k\). It describes a possible order vector under the inequalities alone. We have no example of a pole. A power-saving estimate in these families neither rules out an exceptional prescribed twist nor treats the entire critical strip. In particular it gives no automorphic lift for the planes.
+
+\clearpage
+\begin{thebibliography}{9}\small
+\bibitem{booker} A.~R.~Booker,
+\href{https://arxiv.org/pdf/math/0507502\#page=10}{Artin's conjecture, Turing's method and the Riemann hypothesis}, equation (2.10).
+\bibitem{df} A.~de Faveri,
+\href{https://arxiv.org/abs/2610.04045}{Optimal large sieve for fixed order characters}, preprint (2026).
+\bibitem{gl} L.~Goldmakher and B.~Louvel,
+\href{https://arxiv.org/abs/1112.1642}{A quadratic large sieve inequality over number fields}, Theorem 1.1.
+\bibitem{horawa} A.~Horawa,
+\href{https://people.maths.ox.ac.uk/horawa/L-functions.pdf}{\(L\)-functions}, notes, \S\S2--3.
+\bibitem{lang} R.~P.~Langlands,
+\href{https://publications.ias.edu/sites/default/files/base-change-for-gl2_rpl_2.pdf\#page=24}{Base change for \(\mathrm{GL}(2)\)}, Annals of Mathematics Studies 96 (1980).
+\bibitem{thorner} J.~Thorner,
+\href{https://arxiv.org/abs/1509.04378}{Bounded gaps between primes in multidimensional Hecke equidistribution problems}, \S2.
+\end{thebibliography}
+\end{document}

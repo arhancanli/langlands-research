@@ -1,0 +1,15 @@
+Q(sqrt(2)), p=7, exponent 80514720, 12 prime generators
+p=7, H=2, r=1, independent coordinates=2058
+Q(sqrt(2)), p=17, exponent 3927001414671458323200, 32 prime generators
+p=17, H=1, r=1, independent coordinates=272
+Q(sqrt(2)), p=23, exponent 2244682601622576224041270136198400, 44 prime generators
+p=23, H=1, r=1, independent coordinates=506
+p=3, H=1, r=1, independent coordinates=6
+p=3, H=2, r=2, independent coordinates=54
+p=3, H=3, r=1, independent coordinates=486
+p=3, H=3, r=2, independent coordinates=486
+p=3, H=4, r=1, independent coordinates=4374
+p=5, H=2, r=1, independent coordinates=500
+p=5, H=3, r=2, independent coordinates=12500
+{'cosets': 298, 'imprimitive': 298, 'coeffs': 21242, 'sign': 10, 'covariance': 6, 'numerators': 176, 'Euler': 180}
+Exact finite controls passed

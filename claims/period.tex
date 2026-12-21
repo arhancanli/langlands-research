@@ -1,0 +1,454 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=29mm,top=27mm,bottom=27mm,headheight=14pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs,xcolor,fancyhdr,microtype,enumitem}
+\definecolor{ink}{HTML}{172940}
+\definecolor{teal}{HTML}{086A68}
+\usepackage[colorlinks=true,linkcolor=teal,urlcolor=teal,citecolor=teal,pdftitle={Real quadratic orbit identities},pdfauthor={Research draft}]{hyperref}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\footnotesize\color{teal}\textsc{Langlands research}\enspace / \enspace Global reciprocity}
+\fancyhead[R]{\footnotesize\color{ink}Review draft \enspace 21 December 2026}
+\fancyfoot[L]{\footnotesize\color{ink}Real quadratic unit orbits}
+\fancyfoot[R]{\footnotesize\color{ink}\thepage}
+\renewcommand{\headrulewidth}{0.35pt}
+\setlength{\parskip}{3pt}
+\setlength{\parindent}{1em}
+\setlist{itemsep=3pt,topsep=4pt,leftmargin=1.6em}
+\setlength{\emergencystretch}{1.8em}
+\allowdisplaybreaks[2]
+\newtheorem{thm}{Theorem}
+\newtheorem{lem}[thm]{Lemma}
+\newtheorem{cor}[thm]{Corollary}
+\newtheorem{prop}[thm]{Proposition}
+\newcommand{\A}{\mathbb A}
+\newcommand{\C}{\mathbb C}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\OO}{\mathcal O}
+\newcommand{\GL}{\mathrm{GL}}
+\newcommand{\im}{\mathrm{i}}
+\newcommand{\dmu}{\,d^\times\!}
+\newcommand{\rh}{\operatorname{Re}}
+\newcommand{\inv}{^{-1}}
+\newcommand{\defeq}{\mathrel{\mathop:}=}
+\newcommand{\opp}{\overline n}
+\newcommand{\ad}{\mathfrak a}
+\newcommand{\ve}{\varepsilon}
+\newcommand{\wh}{\widetilde W}
+\newcommand{\mat}[4]{\left(\begin{smallmatrix}#1&#2\\#3&#4\end{smallmatrix}\right)}
+\newcommand{\bigo}{\mathrm{O}}
+\newcommand{\bk}{\mathrm K}
+\newcommand{\authnote}[1]{{\small\noindent\color{teal}#1\par}}
+
+\newcommand{\D}{\mathcal D}
+\newcommand{\dd}{\partial}
+\newcommand{\db}{\bar\partial}
+\newcommand{\Lin}{\mathcal L}
+\newcommand{\Fin}{K_\infty}
+\newcommand{\mS}{\mathcal S}
+\newcommand{\vol}{\operatorname{vol}}
+\begin{document}
+
+\newcommand{\ee}{\mathrm e}
+\newcommand{\sgn}{\operatorname{sgn}}
+\newcommand{\Res}{\operatorname{Res}}
+\newcommand{\N}{\mathcal N}
+\newcommand{\MC}{\mathcal C}
+\newcommand{\MF}{\mathcal F}
+\newcommand{\ME}{\mathcal E}
+\newcommand{\MH}{\mathcal H}
+\newcommand{\tr}{\operatorname{Tr}}
+\newcommand{\ds}{\displaystyle}
+{\noindent\Large\bfseries\color{ink}Real quadratic orbits and the missing twists\par}
+{\noindent\large\color{ink}A continuation for a joint transform and an inversion of its frequency sums\par}
+\smallskip
+\authnote{Working manuscript, 21 December 2026. This is a reduction with an open step. No claim of automorphy over real quadratic fields.}
+
+\begin{abstract}
+For spherical finite-image data at two real places we pass from the finite-order functional equations to a two-sided series involving the adjacent correlations of a unit orbit. A mixed difference gives holomorphy in \(\rh w>0\) for a combination of the original and reflected series. In the domain of absolute convergence the original series has a second transform with overlapping gamma poles. We show how increasing the order of the pole location, taking even and odd subsequences, and using two numerators separates every off-diagonal frequency. The open step is to obtain continuation estimates on the residues of the original series from the joint identity.
+\end{abstract}
+
+\section{Setup}
+Let \(K\) be real quadratic with ordered embeddings \(x\mapsto x_1,x_2\). Put
+\(\N(x)=|x_1x_2|\) and \(\ee(z)=\exp(2\pi\im z)\). We use the trace character with positive sign at infinity. Let
+\[
+ a(t)=\mat t001,\qquad n(x)=\mat1x01,\qquad
+ \opp(c)=\mat10c1,\qquad w_0=\mat01{-1}0.
+\]
+Consider the finite Whittaker model of a generic \(\GL_2\) parameter with automorphic central character, spherical principal series induced from \((1,1)\) at both real places. Take
+\[
+ W_\infty(a(t))=\prod_{j=1}^2 |t_j|^{1/2}\bk_0(2\pi |t_j|).
+\]
+It is right invariant under both orthogonal groups, and the archimedean central character is trivial. A finite vector \(V\) defines
+\[
+ \mathcal U_V(g)=\sum_{\alpha\in K^\times}(W_\infty V)(a(\alpha)g),\qquad
+ F_V(x;y)=\mathcal U_V(n(x)a(y),1),
+\]
+where \(y=(y_1,y_2)\) has positive entries. As usual \(\mathcal U_V\) is left \(B(K)\)-invariant. Write \(bV\) for finite right translation. Take \(M\ge1\) with \(V\) fixed by the principal congruence group of level \(M\OO\), using \(\OO=\OO_K\). The coefficients
+\[
+ b_\alpha=\N(\alpha)^{1/2} V(a(\alpha))
+\]
+are supported in the trace dual of \(M\OO\) by upper translation invariance. We assume
+\begin{equation}\label{eq:coeff}
+ |b_\alpha|\ll_{\epsilon,V}\N(\alpha)^\epsilon\qquad(\epsilon>0)
+\end{equation}
+on the support, also for other fixed finite vectors in use. This holds for finite-image parameters, by the unramified formula with roots of modulus one, local diagonal shell bounds at the finitely many exceptional places, and the divisor bound. At exceptional places, Fourier inversion on a fixed unit quotient and the Laurent polynomial multiples of local factors give the bound \(O((1+|j|)Q^{-j/2})\) at valuation \(j\) above a fixed lower cutoff, for residue size \(Q\).
+
+\subsection*{Averaged input}
+The input used below is the following averaged Weyl identity. For every finite vector \(B\), and each totally positive norm-one unit \(\gamma\) with \(\gamma_1>1\) and \(a(\gamma)B=B\), put \(h(u)=(e^u,e^{-u})\). Require
+\begin{equation}\label{eq:axis}
+ \int_0^{\log\gamma_1} F_B(0;yh(u))\,du
+   =\int_0^{\log\gamma_1} F_{w_0B}(0;y^{-1}h(u))\,du.
+\end{equation}
+All archimedean products and reciprocals of tuples are componentwise. Both integrands are periodic with this period by rational diagonal invariance. On the right use
+\(w_0a(\gamma)=(\gamma I_2)a(\gamma^{-1})w_0\) and the product formula for the central character.
+
+This is the projection of the usual Mellin argument onto the positive norm-one subgroup at infinity. Here are the hypotheses for that interpretation. Assume the entire, bounded-in-vertical-strips completed functional equations with the prescribed local factors for all finite-order character twists and their duals, and absolute convergence in a right half-plane. In the idele class group let \(H\) be the closure of the image of \(u\mapsto(h(u),1_f)\), a subgroup of the compact norm-one idele class group. Characters trivial on \(H\) have equal imaginary exponents at the two real places, and after a norm power they factor through a finite ray class group. Thus the Mellin transforms of the \(H\)-averages of the two Whittaker sums, in the respective convergence half-planes, continue to the same entire function. This uses the local functional equations as in \cite[(2.5)]{ak}, the inversion \(t\mapsto t^{-1}\) in the dual integral, and the fact that the other character transforms vanish by averaging. For these spherical tests the archimedean integrals are gamma products or zero. Mellin uniqueness after a contour shift gives equality of the two averages. At the diagonal arguments in \eqref{eq:axis} the functions on the dense one-parameter subgroup are periodic, so the Haar average on \(H\) is exactly the normalized period integral. The inversion changes \(u\) to \(-u\), which leaves the average unchanged. No pointwise identity at the separate real heights is used.
+
+
+\section{A pair of exact orbit sums}\label{sec:orbit}
+Fix \(d\in M\OO\setminus\{0\}\), write \(D=\N(d)\), and choose a totally positive unit
+\[
+ \varepsilon=(\lambda,\lambda^{-1}),\qquad
+ \lambda>1,\qquad \varepsilon\equiv1\bmod Md\OO.
+\]
+Write \(\ell=\log\lambda,\ \Omega=2\pi/\ell,\ t_n=\lambda^{-n}\). The same unit can be chosen for any finite list of numerators. The coefficients are invariant under \(\alpha\mapsto\varepsilon\alpha\). In every sum over \([\alpha]\) choose one representative of each such orbit in the support. Their number up to norm \(X\) is \(O_V(1+X)\) with dependence on the chosen unit understood. Indeed we can take representatives with \(\lambda^{-1}\le|\alpha_1/\alpha_2|\le\lambda\) and count them in a fixed lattice. Define
+\[
+ \Phi(X)=\int_0^\infty \bk_0(2\pi r)\bk_0(2\pi X/r)\,\frac{dr}{r},\qquad
+ \widehat\Phi(s)=\int_0^\infty \Phi(X)X^s\,\frac{dX}{X}
+                =\frac{\Gamma(s/2)^4}{16\pi^{2s}}\quad(\rh s>0).
+\]
+The Mellin formula follows by multiplicative convolution. The function and every fixed number of Euler derivatives are rapidly decreasing at infinity and \(O_\epsilon(X^{-\epsilon})\) at zero. This follows from the estimates for \(\bk_0\) or by Mellin inversion on positive vertical lines.
+
+For \(n\ge1\), \(\eta\in\{1,-1\}\), \(a=\alpha d\) and \(Y>0\), put
+\begin{align*}
+ A^\eta_n(a)&=\sum_{j=0}^{n-1}
+      \ee\!\left(\eta\tr_{K/\Q}\frac{a\varepsilon^j}{\varepsilon^n-1}\right),\\
+ P^\eta_n(Y)&=\sqrt Y\sum_{[\alpha]} b_\alpha A^\eta_n(\alpha d)\Phi(Y\N(\alpha)).
+\end{align*}
+The phases are \(n\)-periodic since \(\tr(a\varepsilon^j)\in\Z\). All sums at positive \(Y\) converge absolutely.
+
+\begin{lem}\label{lem:pair}
+For every \(n\ge1\),
+\begin{equation}\label{eq:pair}
+ P^-_n(Y)=P^+_n\left(\frac{t_n^2 D^2}{(1-t_n)^4Y}\right).
+\end{equation}
+In addition \(P_0(Y)=\sqrt{Y}\sum_{[\alpha]}b_\alpha\Phi(Y\N(\alpha))\) is rapidly decreasing at zero and infinity, also with Euler derivatives.
+\end{lem}
+\begin{proof}
+Take \(c=(\varepsilon^n-1)/d\in M\OO\), so \(\opp(c)\) fixes \(V\). The vector \(B=n(1/c)V\) is fixed by \(a(\varepsilon^n)\), since \((\varepsilon^n-1)/c=d\) and \(n(d)\) fixes \(V\). By rational upper invariance the first integral of \eqref{eq:axis} uses \(F_V(-1/c;y h(u))\) over \(0\le u\le n\ell\). The second uses \(F_V(1/c;|c|^{-2}y^{-1}h(u))\), with \(|c|=(|c_1|,|c_2|)\). Indeed the rational factorization
+\[
+ \opp(c)=\mat{-1/c}{-1}0{-c}\,w_0\,n(1/c)
+\]
+has upper triangular first factor. At infinity we have
+\[
+ \opp(c)n(-1/c)a(r)=(-cr I_2)n(1/c)a(1/(c^2r))w_0 .
+\]
+The finite component \(\opp(c)\) is absorbed in \(V\). The sign of the log parameter reverses under inversion and the period integral is unchanged.
+
+On the first side expand the sum in \(\alpha\), decompose each orbit into the \(n\) residue classes of the unit exponent and unfold each class across the interval. The change of variables \(r=|\alpha_1|y_1 e^u\) with the relevant unit translate gives \(\Phi(Y\N(\alpha))\) for \(Y=y_1y_2\). The same argument on the other side uses \(\N(c)=(1-t_n)^2/(t_nD)\), giving \eqref{eq:pair}. Finally \(P_0\) is the one-period integral without phase. Equation~\eqref{eq:axis} with \(B=V,\gamma=\varepsilon\) identifies its small-height values with a rapidly decreasing sum at reciprocal height for \(w_0V\). The same applies after differentiation.
+\end{proof}
+
+\section{Adjacent correlations}
+For \(\eta=\pm1\) define
+\[
+ b_j^\eta(a)=\ee(\eta a_1\lambda^j)-1
+            =\ee(-\eta a_2\lambda^{-j})-1,\qquad
+ B^\eta(a)=\sum_{j\in\Z}b_j^\eta(a),\quad
+ C_n^\eta(a)=\sum_{j\in\Z}b_j^\eta(a)b_{j+n}^\eta(a).
+\]
+Both descriptions of \(b_j^\eta\) agree by the trace condition. In particular the sequences are absolutely summable, and \(C_{-n}^\eta=C_n^\eta\). This subscripted notation is separate from the Fourier coefficient \(b_\alpha\).
+
+\begin{lem}\label{lem:cluster}
+For \(n\ge1\),
+\[
+ A^\eta_n(a)=n+B^\eta(a)+C_n^\eta(a)
+                  +O_\lambda((1+n)\N(a)t_n^2).
+\]
+Moreover \(B^\eta(a), C_n^\eta(a)\ll_\lambda 1+\log(2+\N(a))\) uniformly in \(n\in\Z\).
+\end{lem}
+\begin{proof}
+Choose \(j_0\) nearest to \(\log|a_2/a_1|/(2\ell)\). Then
+\[
+ |b_j^\eta(a)|\leq
+   \min\{2,\,2\pi\sqrt{\lambda\N(a)}\,\lambda^{-|j-j_0|}\}.
+\]
+Summing this minimum gives the logarithmic bounds. On each progression \(j+kn\), the product of \(1+b^\eta_{j+kn}(a)\) over all \(k\in\Z\) equals the corresponding phase in \(A_n^\eta(a)\). Use the first coordinate for \(k<0\) and the second for \(k\ge0\), summing geometric series. Expanding by the first and last selected indices gives the constant, the singletons, and the pairs of adjacent indices. A pair of endpoints at distance \(hn\), \(h\ge2\), is multiplied by the product of \(1+b^\eta\) at all interior indices on that progression. This has modulus one. Thus the remaining absolute error is at most
+\[
+ (2\pi)^2\lambda\N(a)
+ \sum_{h\ge2} t_n^h\left(hn+1+\frac{2}{\lambda^2-1}\right),
+\]
+by the geometric bound and the sum over the interval between the two centers and its tails. This is the asserted error.
+\end{proof}
+
+
+\section{A joint holomorphic transform}\label{sec:joint}
+Put
+\begin{align*}
+ B^\eta_V(Y)&=\sqrt{Y}\sum_{[\alpha]}b_\alpha B^\eta(\alpha d)\Phi(Y\N(\alpha)),\\
+ E^\eta_n(v)&=\sqrt{t_nDv}\sum_{[\alpha]}b_\alpha C^\eta_n(\alpha d)
+                           \Phi(t_nDv\N(\alpha)),\qquad n\in\Z ,\\
+ Z^\eta_n(v)&=E^\eta_n(v)-E^{-\eta}_n(1/v).
+\end{align*}
+On sequences of functions of \(v>0\), take commuting shifts
+\[
+ (R f)_n(v)=f_{n+1}(\lambda v),\qquad
+ (S f)_n(v)=f_{n+1}(v/\lambda),\qquad \Delta=(1-R)(1-S).
+\]
+The first shift preserves \(t_n v\), the second \(t_n/v\).
+
+\begin{prop}\label{prop:extension}
+The bilateral series
+\begin{equation}\label{eq:H}
+ \MH^\eta(w,v)=\sum_{n\in\Z}t_n^{w-1/2}(\Delta Z^\eta)_n(v)
+\end{equation}
+converges locally normally in \(\rh w>0,\ v>0\), including after any fixed number of Euler derivatives in \(v\). In \(\rh w>1\), write
+\[
+ \ME^\eta(w,v)=\sum_{n\in\Z} t_n^{w-1/2} E^\eta_n(v).
+\]
+Then
+\begin{equation}\label{eq:joint}
+ \MH^\eta(w,v)=
+  (1-\lambda^{w-1/2}T)(1-\lambda^{w-1/2}T^{-1})
+  \left[\ME^\eta(w,v)-\ME^{-\eta}(w,1/v)\right],
+       \qquad Tf(v)=f(\lambda v).
+\end{equation}
+\end{prop}
+\begin{proof}
+Throughout, \(v\) is in a fixed compact subinterval of \((0,\infty)\) and the same estimates hold for any fixed Euler derivatives. With \(Y\asymp t_n\) and \(n\to+\infty\), the sum of errors in Lemma~\ref{lem:cluster} is
+\[
+ \ll_\epsilon (1+n)t_n^{5/2}
+  \sum_{[\alpha]}\N(\alpha)^{1+\epsilon}|\Phi(Y\N(\alpha))|
+ \ll_\epsilon (1+n)t_n^{1/2-\epsilon}
+\]
+by counting and dyadic summation. In the reflected term of \eqref{eq:pair}, replacing \(t_nD/(v(1-t_n)^4)\) by \(t_nD/v\) costs the same order. Indeed the log-height change is \(O(t_n)\), while the original orbit sum and its Euler derivatives are \(O_\epsilon(n t_n^{-1/2-\epsilon})\) by \(|A_n^\eta|\le n\). Lemma~\ref{lem:pair}, also with the roles reversed, now gives
+\[
+ Z^\eta_n(v)=B^{-\eta}_V(t_nD/v)-B^\eta_V(t_nDv)
+            +O_\epsilon((1+n)t_n^{1/2-\epsilon})
+\]
+since \(nP_0\) is negligible. Both displayed endpoint terms are killed by \(\Delta\). For the finite set of shifted test points the estimate remains valid on a slightly larger compact interval. It follows that the positive tail of \eqref{eq:H} converges locally normally for \(\rh w>0\). The negative tail has rapid decay by \(\Phi\), the logarithmic bounds in Lemma~\ref{lem:cluster}, and the positive lower bound for norms in the support.
+
+The individual terms \(E_n^\eta(v)\) are \(O_\epsilon(t_n^{-1/2-\epsilon})\) as \(n\to+\infty\), again by counting and the logarithmic bounds. Thus the separate series converge locally normally in \(\rh w>1\). Reindexing their bilateral sums gives \eqref{eq:joint}.
+\end{proof}
+
+\section{Mellin periodization of one side}
+For \(\sigma,\tau\in\{1,-1\},\ k,l\in\Z\), set, for \(\rh w>1\),
+\begin{equation}\label{eq:coeffs}
+ L^{d,\sigma,\tau}_{k,l}(w)=
+ \sum_{\substack{[\alpha]\\
+  (\sgn a_1,\sgn a_2)=(\sigma,\tau)}} b_\alpha\N(\alpha)^{-w}
+             |a_1|^{-\im k\Omega}|a_2|^{-\im l\Omega},\qquad a=\alpha d.
+\end{equation}
+The coefficients are independent of the representatives and bounded uniformly in \(k,l\) on compact subsets of the stated half-plane. They are partial Dirichlet series in the unit directions. Differences \(k-l\ne0\) are the missing relative frequencies. These sums depend on the finite test \(V\), with no assertion here that an arbitrary one of them is an Euler product.
+
+Use the meromorphic factors
+\[
+ G_\sigma(z)=(2\pi)^{-z}\Gamma(z)e^{\im\sigma\pi z/2}.
+\]
+On \(-1<\rh z<0\) this is the absolutely convergent Mellin transform of \(\ee(\sigma u)-1\) on \(u>0\). One may integrate by parts and insert a positive exponential damping in the resulting oscillatory integral. Write
+\begin{equation}\label{eq:kernel}
+ \MC_d^\eta(w,z)=
+ \sum_{\sigma,\tau}\sum_{k,l\in\Z}
+ L^{d,\sigma,\tau}_{k,l}(w)
+      G_{\eta\sigma}(z+\im k\Omega)\,G_{-\eta\tau}(z+\im l\Omega).
+\end{equation}
+
+\begin{prop}\label{prop:poisson}
+For \(\rh w>1,\ 1/2<\rh(s-w)<1\), one has
+\begin{equation}\label{eq:poisson}
+ \int_0^\infty\ME^\eta(w,v)\,v^{s-1/2}\frac{dv}{v}
+    =D^{1/2-w}\,\ell^{-2}\widehat\Phi(s)\,\MC_d^\eta(w,w-s).
+\end{equation}
+For such \(w\), the right-hand kernel \(\MC_d^\eta(w,z)\) is meromorphic on \(\rh z<-1/2\), with poles of order at most two at \(-m-\im k\Omega\), \(m\ge1,\ k\in\Z\).
+\end{prop}
+\begin{proof}
+With \(\rho=\rh s,\ u=\rh w\), absolute convergence after integration follows from
+\[
+ \sum_{[\alpha]} |b_\alpha|\N(\alpha)^{-\rho}
+     \sum_{n\in\Z}t_n^{u-\rho}\sum_j |b_j^\eta(a)b_{j+n}^\eta(a)| <\infty.
+\]
+Indeed put \(h=-j-n\) and use the first coordinate for \(j\) and the second for \(j+n\). The two resulting absolute sums are of the form
+\[
+ \sum_{j\in\Z} \lambda^{j(u-\rho)}
+          \min(2,2\pi |a_i|\lambda^j)\ll |a_i|^{\rho-u}.
+\]
+The product changes \(\N(\alpha)^{-\rho}\) to a constant times \(\N(\alpha)^{-u}\). Thus integrals and sums can be interchanged.
+
+For \(z=w-s\), the \(n,j\) sum after integration is a product of two sums of the form
+\[
+ \sum_{j\in\Z} \lambda^{jz}\big(\ee(\xi A\lambda^j)-1\big)
+ =\ell^{-1} A^{-z}
+    \sum_{k\in\Z}G_\xi(z+\im k\Omega)\,A^{-\im k\Omega},
+       \qquad A>0,\quad \xi=\pm1.
+\]
+To justify the Fourier expansion, periodize \(u^z(\ee(\xi u)-1)\) in \(\log u\). The sum is locally uniformly convergent. Its Fourier coefficients are the indicated Mellin integrals, and are absolutely summable by Stirling's formula when \(\rh z<-1/2\). The signs here are \(\xi=\eta\sigma,-\eta\tau\) and \(A=|a_1|,|a_2|\), respectively. The Mellin integral in \(v\) contributes \(D^{1/2-s}\N(\alpha)^{-s}\widehat\Phi(s)\) apart from the \(t_n\)-power. This proves \eqref{eq:poisson}. On compact sets away from the indicated poles, Stirling's estimate gives locally normal convergence of the double series throughout \(\rh z<-1/2\). Near a pole, removing the one singular index in each coordinate leaves a normally convergent series. This proves the order assertion.
+\end{proof}
+
+
+\section{Separating a row of overlapping poles}\label{sec:row}
+We work first at \(\rh w>1\). Fix \(k\) and let \(\MC_{d,k}^{\eta,\circ}\) denote \eqref{eq:kernel} with the \((k,k)\) term deleted for all signs. This removes the double pole at each of the row locations. For \(m\ge1\) use the normalized simple residue
+\begin{equation}\label{eq:res}
+ R_{m,k}^{d,\eta}(w)=
+ \frac{(m!)^2}{(2\pi)^{2m}}
+ \Res_{z=-m-\im k\Omega}\MC_{d,k}^{\eta,\circ}(w,z).
+\end{equation}
+The omitted terms involve only diagonal frequencies, which are imaginary norm shifts of sign-restricted sums. There is no use of a conjectural continuation in this deletion. For brevity put
+\[
+ y_r=r\Omega,\qquad
+ P_m(y)=\prod_{j=1}^m\frac{j}{j-\im y},\qquad
+ X_{\sigma,\tau}(r)=L_{k,k+r}^{d,\sigma,\tau}(w)
+                 +L_{k+r,k}^{d,-\tau,-\sigma}(w).
+\]
+The sign exchange in \(X\) is important.
+
+\begin{lem}\label{lem:residue}
+For \(m\equiv p\bmod 2\) we have
+\begin{equation}\label{eq:row}
+ R_{m,k}^{d,\eta}(w)=
+ \sum_{r\ne0}P_m(y_r)\sum_{\sigma,\tau}
+       (\sigma\tau)^p G_{-\eta\tau}(\im y_r) X_{\sigma,\tau}(r).
+\end{equation}
+The series converges absolutely and is bounded uniformly in \(m\) on compact subsets of \(\rh w>1\).
+\end{lem}
+\begin{proof}
+The two identities used at a pole and at a translated regular argument are
+\[
+ \Res_{z=-m}G_\xi(z)=\frac{(2\pi\im\xi)^m}{m!},
+ \qquad
+ G_\xi(-m+\im y)=
+      \frac{(2\pi\im\xi)^m}{m!}G_\xi(\im y)P_m(y)
+       \quad(y\ne0).
+\]
+These follow from the gamma recurrence. In a pair the normalized product of the two prefactors is \((\sigma\tau)^m\). The two ways of placing the singular index \(k\) give the row and column, with the column reindexed by \((\sigma,\tau)\mapsto(-\tau,-\sigma)\). This gives \eqref{eq:row}. For \(|r|\ge1\) the gamma factor is \(O_\ell((1+|r|)^{-1/2})\), whereas \(|P_m(y_r)|\leq (1+y_r^2)^{-1/2}\). The bound on \eqref{eq:coeffs} proves the assertion.
+\end{proof}
+
+\begin{lem}\label{lem:density}
+For every fixed \(J\ge1\) there are polynomials \(Q_j\), \(0\le j<J\), with \(Q_0=1\), such that uniformly in real \(y\),
+\[
+ P_m(y)=m^{\im y}\left(\sum_{j=0}^{J-1}m^{-j}
+  \int_0^\infty e^{-u}Q_j(u)u^{-\im y}\,du+O_J(m^{-J})\right).
+\]
+\end{lem}
+\begin{proof}
+The beta integral gives
+\[
+ P_m(y)=m\int_0^1 x^{m-1}(1-x)^{-\im y}\,dx
+       =m^{\im y}\int_0^m (1-u/m)^{m-1}u^{-\im y}\,du .
+\]
+It suffices to expand the density in \(L^1(0,\infty)\), extending by zero. On \(0\le u\le m^{1/4}\), expand
+\[
+ (m-1)\log(1-u/m)+u
+  =\sum_{j=1}^{J-1}m^{-j}
+       \left(\frac{u^j}{j}-\frac{u^{j+1}}{j+1}\right)
+           +O_J(m^{-J}(1+u)^{J+1}).
+\]
+Here the exponent on the left and the finite sum are \(O_J((u+u^2)/m)\). Exponentiating and retaining degrees below \(J\) in \(1/m\) costs at most \(O_J(m^{-J}(1+u)^{2J+2})\) before multiplying by \(e^{-u}\). For \(u>m^{1/4}\) use \((1-u/m)^{m-1}\le e^{-u/2}\) on its support when \(m\ge2\). All tail integrals are negligible to every power of \(m^{-1}\). Taking absolute values of \(u^{-\im y}\) now proves uniformity.
+\end{proof}
+
+\begin{prop}\label{prop:asym}
+Let \(R_m=R_{m,k}^{d,\eta}(w)\). For each parity \(p\) there are smooth \(\ell\)-periodic functions \(F_{j,p}(w,x)\), holomorphic in \(\rh w>1\), such that for every \(J\ge1\)
+\begin{equation}\label{eq:asym}
+ R_m=\sum_{j=0}^{J-1}m^{-j}F_{j,p}(w,\log m)+O_J(m^{-J})
+       \qquad(m\equiv p\bmod 2)
+\end{equation}
+locally uniformly in \(w\). For \(r\ne0\) the coefficient of \(e^{\im y_rx}\) in \(F_{0,p}\) is
+\begin{equation}\label{eq:lead}
+ Y_{p,\eta}(r)=\Gamma(1-\im y_r)
+   \sum_{\sigma,\tau}(\sigma\tau)^p
+                  G_{-\eta\tau}(\im y_r)\, X_{\sigma,\tau}(r).
+\end{equation}
+\end{prop}
+\begin{proof}
+For \(|r|\le m\) use Lemma~\ref{lem:density} to order \(J+1\) in \eqref{eq:row}. The accumulated error is \(O_J(m^{-J-1/2})\) by the gamma bound in Lemma~\ref{lem:residue}. The explicit integrals are finite linear combinations of \(\Gamma(b-\im y_r)\) with positive integral \(b\), hence decay exponentially with \(|r|\) up to fixed polynomials. Their Fourier series can be extended to all nonzero \(r\), differentiated arbitrarily in \(x\), and the extra term of order \(m^{-J}\) absorbed in the error. For the original tail \(|r|>m\), use
+\(
+ |P_m(y)|\le A!|y|^{-A}
+\)
+for every integer \(1\le A\le m\) and \(y\ne0\), keeping just the first \(A\) factors. Taking \(A=J+2\) for large \(m\) suffices. The leading coefficient is \eqref{eq:lead}.
+\end{proof}
+
+\subsection*{Removing the two symmetries}
+For each sign product \(\delta=\pm1\) form \((Y_{0,\eta}+\delta Y_{1,\eta})/(2\Gamma(1-\im y_r))\). The two resulting equations as \(\eta\) varies have unknowns \(X_{\delta,1}\) and \(X_{-\delta,-1}\), and coefficient matrix
+\[
+ \begin{pmatrix}G_-(\im y_r)&G_+(\im y_r)\\
+                 G_+(\im y_r)&G_-(\im y_r)\end{pmatrix}.
+\]
+Its determinant is \((2\pi)^{-2\im y_r}\Gamma(\im y_r)^2
+(e^{\pi y_r}-e^{-\pi y_r})\ne0\). This determines every \(X\).
+
+Now choose two totally positive numerators \(d^{(1)},d^{(2)}\), with \(d^{(1)}\) a positive integer multiple of \(M\) and \(d^{(2)}=d^{(1)} b\), where \(b\) is a totally positive generator of a positive power of a prime ideal above a split rational prime, supported only on that prime ideal. Such a generator exists by finiteness of the narrow class group. Choose the common unit as before. In the two summands of \(X\) the changes from \(d^{(1)}\) to \(d^{(2)}\) are multiplication by
+\[
+ B_1=|b_1|^{-\im k\Omega}|b_2|^{-\im(k+r)\Omega},\qquad
+ B_2=|b_1|^{-\im(k+r)\Omega}|b_2|^{-\im k\Omega}.
+\]
+These are distinct. Otherwise \((b_1/b_2)^r=\lambda^j\) for an integer \(j\), contrary to the valuations of \((b/\bar b)^r\) at the split primes, with \(\bar b\) the other field conjugate. Thus the two equations \(X^{d^{(1)}}=A+B,\ X^{d^{(2)}}=B_1 A+B_2 B\) separate the individual entries of \eqref{eq:coeffs} for \(d^{(1)}\). Removing the explicit scalar of \(d^{(1)}\) gives the coefficients for \(d=1\), whether or not \(1\in M\OO\).
+
+
+\section{A sufficient bound on the residues}
+We give the analytic transfer precisely. This step requires only polynomial growth in the positive integer \(m\), with no uniform estimates in the angular labels of the recovered twists.
+
+\begin{thm}[Conditional extraction]\label{thm:extraction}
+Let \(\mathfrak D\) be a connected open domain containing \(\rh w>1\). Fix \(k\), the vector \(V\), the two numerators and their common unit as above. Suppose that for both signs and both numerators the functions \(R_{m,k}^{d,\eta}(w)\) of \eqref{eq:res} continue holomorphically to \(\mathfrak D\) and for each compact \(K_0\subset\mathfrak D\)
+\begin{equation}\label{eq:needed}
+ \sup_{w\in K_0}|R_{m,k}^{d,\eta}(w)|\ \le\ C_{K_0}(1+m)^{A_{K_0}}\quad(m\ge1)
+\end{equation}
+with finite constants. Then each \(L^{1,\sigma,\tau}_{k,k+r}(w)\), \(r\ne0\), continues holomorphically to \(\mathfrak D\).
+\end{thm}
+
+\begin{proof}
+Fix a parity \(p\) and \(r\ne0\). Choose a smooth compactly supported function \(\theta\) on \(\R\) with \(\sum_{j\in\Z}\theta(x+j\ell)=1\). For instance divide a nonnegative bump positive on \([0,\ell]\) by its periodization. For positive integers \(n\), let \(N=\lambda^n\) and form the finite sum
+\[
+ S_n(w)=\frac2\ell
+ \sum_{\substack{m\ge1\\m\equiv p\bmod 2}}
+  \frac1m\,\theta(\log(m/N))\,m^{-\im y_r} R_{m,k}^{d,\eta}(w).
+\]
+By hypothesis \(S_n\) is holomorphic on \(\mathfrak D\) with bound \(O_{K_0}(\lambda^{A_{K_0}n})\) on each compact set, enlarging \(A_{K_0}\) to be nonnegative.
+
+On \(\rh w>1\) insert \eqref{eq:asym}. For \(m=Nx\), periodicity removes \(n\ell\) in \(F_{j,p}\) and \(N^{-\im y_r}=1\). Each term becomes a Riemann sum with mesh \(2/N\) and possibly a half-step offset, against a smooth function compactly supported inside \((0,\infty)\). By Poisson summation or repeated Euler--Maclaurin the error is \(O_J(N^{-J})\) to any fixed order, uniformly on compact subsets. Thus
+\[
+ S_n(w)=Y_{p,\eta}(r)+\sum_{j=1}^{J-1}c_j(w)\lambda^{-nj}
+                      +O_J(\lambda^{-nJ}).
+\]
+Indeed the leading integral is
+\(\ell^{-1}\int_\R\theta(u)e^{-\im y_r u}F_{0,p}(w,u)\,du\),
+which gives the desired Fourier coefficient by periodization.
+
+Let \(E S_n=S_{n+1}\). Apply the polynomial
+\[
+ S^{[J]}_n=\left(\prod_{j=1}^{J-1}\frac{E-\lambda^{-j}}{1-\lambda^{-j}}\right)S_n .
+\]
+This retains the constant and removes all the displayed powers. On \(\rh w>1\) the differences \(S^{[J]}_{n+1}-S^{[J]}_n\) are \(O_J(\lambda^{-nJ})\) locally uniformly. On a general compact \(K_0\subset\mathfrak D\) they are \(O_{K_0,J}(\lambda^{A_{K_0}n})\), with exponent independent of \(J\).
+
+There is also a single sequence that works throughout the domain. Put \(T_n=S_n^{[n+1]}\). Take \(q=\lambda^{-1}<1\). For every fixed compact set, a bound on an input sequence of the form \(C e^{An}\) is carried by one step \((E-q^j)/(1-q^j)\) into
+\[
+              C e^{An}\,\frac{e^A+1}{1-q}.
+\]
+The \(n\) steps still give at most exponential growth. In the starting half-plane fix \(J\) and apply the same \(n\) steps for \(n\ge J\) directly to the expansion through \(j=J-1\). The constant survives and every displayed power is killed. On the remainder the cost is at most \((2/(1-q))^n\), independently of \(J\). Thus \(T_n-Y_{p,\eta}(r)\), and hence \(T_{n+1}-T_n\), decay faster than every geometric sequence on compact subsets of \(\rh w>1\).
+
+Let \(U\) consist of the points of \(\mathfrak D\) with a closed disc neighborhood in \(\mathfrak D\) on which these successive differences decay uniformly faster than every geometric sequence. This is an open nonempty set. To see that it is relatively closed, take a limit point \(z\) with a closed disc of radius \(4a>0\) in the domain. Take \(z'\in U\) at distance \(<a\) from \(z\). The differences have some exponential growth bound on the closed disc about \(z'\) of radius \(3a\), and arbitrarily rapid geometric decay on a concentric closed disc of some radius \(\le a\). Hadamard's three-circles theorem gives arbitrarily rapid geometric decay on the intermediate disc of radius \(2a\), since the inner exponent enters with strictly positive weight. This includes the closed disc of radius \(a\) at \(z\). Connectedness gives \(U=\mathfrak D\). The sequence \(T_n\) now converges locally uniformly to a holomorphic function. This proves the continuation of \eqref{eq:lead}. The two invertible systems of Section~\ref{sec:row} now give the result.
+\end{proof}
+
+\subsection*{Why \(k=0\) would suffice}
+A unitary idele class character at the real places is a product of signs and powers \(|t_i|^{\im\mu_i}\). On taking a sufficiently small finite level and a common positive unit as above, \((\mu_1-\mu_2)\ell\in2\pi\Z\). A common imaginary norm shift sets \(\mu_1=0\), so only the row \(k=0\) is needed. The two possible sign weights at each place are obtained by linear combinations of the sign-restricted sums. This statement concerns the possible frequencies. The finite components are handled by varying \(V\).
+
+More explicitly, in the global Whittaker integral for the twist, decompose the idele classes using finitely many finite idele representatives, the archimedean signs, and an open subgroup of finite units fixing the vector and the character. At each representative absorb its diagonal action in \(V\). The positive archimedean coordinates modulo the level units can be integrated over a fundamental set for \(\langle\varepsilon\rangle\), dividing by the finite index if needed. Expanding the Whittaker sum and unfolding the \(\varepsilon\)-orbits leaves the integrals of the archimedean test against the two powers on each sign quadrant, multiplied by \eqref{eq:coeffs} for \(d=1\) and the finite character values. This holds on the right of absolute convergence. In particular, compactly supported smooth Kirillov tests at infinity give entire archimedean multipliers. At any proposed pole one can choose such tests with nonzero local integrals, and finite tests realizing the twisted local factors up to monomials. Thus the bound in Theorem~\ref{thm:extraction} for this row and all finite tests on \(\rh w>0\) would suffice for holomorphy of the finite Euler products throughout the open critical strip. The omitted relative frequency zero is covered by the original finite-order hypothesis. The archimedean factors for the stated tempered parameters have no poles in that open strip.
+
+\section{The open analytic step}
+Proposition~\ref{prop:extension} continues a \emph{joint} function of \(w\) with values in smooth functions of \(v>0\). Theorem~\ref{thm:extraction} requires estimates on the residues for \emph{one} side. We do not have this implication. In particular, the direct Mellin calculation in Proposition~\ref{prop:poisson} works in
+\[
+ \tfrac12<\rh(s-w)<1 .
+\]
+The corresponding calculation on the reflected function requires
+\(\tfrac12<\rh(1-s-w)<1\). These two ranges are disjoint when \(\rh w>1\). There is no justification for subtracting the two formulas on a common vertical line. Nor is there a justification for shifting through infinitely many possible pole sets of the individual meromorphic twists. The extraction argument avoids such a shift by working first in the absolutely convergent region and using the explicit extra hypothesis \eqref{eq:needed}. Establishing that hypothesis or replacing it by a weaker sufficient estimate remains necessary.
+
+\subsection*{Verification boundary}
+The accompanying Lean files prove the extrapolation and holomorphic extension given the window bounds, starting expansion and residue hypotheses. A separate calculation compares regular parts obtained from the orbit samples with truncated gamma expansions and tests the separation of a finite set of frequencies. Neither check supplies \eqref{eq:needed} for an individual side.
+
+\begin{thebibliography}{9}
+\small
+\bibitem{ak} S.~Agarwal and M.~Krishnamurthy,
+\href{https://arxiv.org/abs/2611.02217}{\emph{A converse theorem for \(\GL(2)\) over global fields without root numbers}}, preprint, 2026.
+\bibitem{orb} \emph{A two-term formula on a quadratic unit orbit}, note \texttt{20261221-orbit.md}, 21 December 2026. The earlier formal checks cover the adjacent-correlation estimate.
+\end{thebibliography}
+\end{document}

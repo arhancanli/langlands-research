@@ -1,0 +1,253 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=29mm,top=27mm,bottom=27mm,headheight=14pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs,xcolor,fancyhdr,microtype,enumitem}
+\definecolor{ink}{HTML}{172940}
+\definecolor{teal}{HTML}{086A68}
+\usepackage[colorlinks=true,linkcolor=teal,urlcolor=teal,citecolor=teal,pdftitle={The depth cutoff in prime rank},pdfauthor={Research draft}]{hyperref}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\footnotesize\color{teal}\textsc{Langlands research}\enspace / \enspace Local Langlands}
+\fancyhead[R]{\footnotesize\color{ink}Review draft \enspace 21 December 2026}
+\fancyfoot[L]{\footnotesize\color{ink}The depth cutoff in prime rank}
+\fancyfoot[R]{\footnotesize\color{ink}\thepage}
+\renewcommand{\headrulewidth}{0.35pt}
+\setlength{\parskip}{3pt}
+\setlength{\parindent}{1em}
+\setlist{itemsep=3pt,topsep=4pt,leftmargin=1.6em}
+\setlength{\emergencystretch}{1.8em}
+\allowdisplaybreaks[2]
+\newtheorem{thm}{Theorem}
+\newtheorem{lem}[thm]{Lemma}
+\newtheorem{cor}[thm]{Corollary}
+\newtheorem{prop}[thm]{Proposition}
+\newcommand{\A}{\mathbb A}
+\newcommand{\C}{\mathbb C}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\OO}{\mathcal O}
+\newcommand{\GL}{\mathrm{GL}}
+\newcommand{\im}{\mathrm{i}}
+\newcommand{\dmu}{\,d^\times\!}
+\newcommand{\rh}{\operatorname{Re}}
+\newcommand{\inv}{^{-1}}
+\newcommand{\defeq}{\mathrel{\mathop:}=}
+\newcommand{\opp}{\overline n}
+\newcommand{\ad}{\mathfrak a}
+\newcommand{\ve}{\varepsilon}
+\newcommand{\wh}{\widetilde W}
+\newcommand{\mat}[4]{\left(\begin{smallmatrix}#1&#2\\#3&#4\end{smallmatrix}\right)}
+\newcommand{\bigo}{\mathrm{O}}
+\newcommand{\bk}{\mathrm K}
+\newcommand{\authnote}[1]{{\small\noindent\color{teal}#1\par}}
+
+\newcommand{\Sw}{\operatorname{Sw}}
+\newcommand{\WD}{\operatorname{WD}}
+\newcommand{\Gal}{\operatorname{Gal}}
+\newcommand{\Hom}{\operatorname{Hom}}
+\newcommand{\ord}{\operatorname{ord}}
+\newcommand{\Fr}{\operatorname{Fr}}
+\newcommand{\fp}{\mathfrak p}
+\newcommand{\dd}{\mathrm d}
+\newcommand{\I}{\mathcal I}
+
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\Ind}{\operatorname{Ind}}
+\newcommand{\Nm}{\operatorname{N}}
+\newcommand{\F}{\mathbb F}
+\newcommand{\dep}{\operatorname{dep}}
+\newcommand{\eps}{\varepsilon}
+\begin{document}
+\newcommand{\Test}{\mathcal T}
+\newcommand{\GGlocal}{\mathcal G}
+\begin{center}
+{\Large\bfseries\color{ink}The depth cutoff in prime rank\par}
+\medskip
+{\small\color{teal}A proposed classification and an integral-depth argument in arbitrary rank}
+\end{center}
+\authnote{Research draft, 21 December 2026. The classification uses two companion drafts. The integral-depth calculation in Sections 2 and 3 is independent of them.}
+
+\begin{abstract}
+Let $F$ be a nonarchimedean local field of residue characteristic $p$ and let $n<p$ be prime. We give a proposed classification, by Swan conductor, of when twists through half the rank and no deeper than the original representation suffice for the supercuspidal local converse theorem. At integral depth the answer is always positive. At nonintegral depth it depends on the inverse of the Swan conductor modulo $n$. The integral-depth calculation uses a mixed difference of four local constants and a dimension argument over a finite field.
+\end{abstract}
+
+\section{Statement}
+Let $k$ be the residue field of $F$, of order $q$. Work with complex smooth representations and write $r=\lfloor n/2\rfloor$. Write $\gamma(\pi,\tau)$ for the Rankin--Selberg factor $\gamma(s,\pi\times\tau,\psi)$ with a fixed nontrivial additive character. Say that $\Test(n,d,H)$ holds if any two supercuspidals $\pi,\pi'$ of $\GL_n(F)$ with depth $d$ and the same central character are isomorphic whenever
+\[
+  \gamma(\pi,\tau)=\gamma(\pi',\tau)
+  \quad\text{for all supercuspidals $\tau$ of degree $\le r$ and depth $\le H$}.
+  \tag{1}
+\]
+Thus $\Test(n,d,d)$ is the assertion asked for in \cite[Conj.~1.3]{LS} at that depth. The conductor exponent is $n+b$ where $b=nd$ is the Swan conductor, a nonnegative integer \cite[Ths.~2.7, 2.9]{ABPS}.
+
+\begin{thm}\label{thm:prime}
+Let $n$ be prime, $p>n$. Then $\Test(n,d,d)$ holds for every integral $d\ge0$. At $d=b/n$ with $n\nmid b$, let $1\le i<n$ be given by
+\[
+                              ib\equiv1\bmod n .
+\]
+Then $\Test(n,d,d)$ holds if and only if $i\le r$. In all cases $\Test(n,d,\lceil d\rceil)$ holds. More precisely, when $i>r$ the smallest sufficient depth bound $H$ is
+\[
+                       H=d+\frac1{n(n-i)} . \tag{2}
+\]
+\end{thm}
+
+For example in rank three the proposed cutoff fails precisely for $b\equiv2\bmod 3$, and the first sufficient depth is then the next integer. In rank five the failing classes are $b\equiv2,4\bmod5$. In rank two there is no failing class. The fixed-depth restriction matters here. The usual converse theorem \cite{JL} places no upper bound on depths. For earlier work on the prime-degree converse and on depth constraints see \cite{ALSX,LS,AHL}.
+
+The nonintegral cases use the proposed positive comparison of \cite{Near} and the obstruction of \cite{Br}. We prove the new integral case below, making explicit where the nonintegral positive result is still needed after a common character twist.
+
+\section{A mixed difference for characters}
+Use $v(\varpi)=1$ for a uniformizer of $F$ and $\psi$ trivial on $\fp_F$ but nontrivial on $\OO_F$. Equality of central characters permits this normalization. Over an unramified extension $E/F$ use the same uniformizer, $\psi_E=\psi\circ\Tr_{E/F}$, and $U_E^j=1+\fp_E^j$ for $j\ge1$. For a character $\Lambda$ of $E^\times$ of positive integral depth $d$, choose a representative $B$ of valuation $-d$ with
+\[
+           \Lambda(1+y)=\psi_E(By)\qquad(v(y)>d/2).
+\]
+This exists by additive duality, since cross products above the half-depth are invisible. The leading residue is $\overline{\varpi^d B}$. Write $\GGlocal(\Lambda)=\gamma(s,\Lambda,\psi_E)$.
+
+\begin{lem}\label{lem:cross}
+Let $\mu,\rho$ have positive depths $j,g$ with $j+g=d$, and representatives $\eta,\delta$ as above. Then
+\[
+ \frac{\GGlocal(\Lambda\mu\rho)\GGlocal(\Lambda)}
+      {\GGlocal(\Lambda\mu)\GGlocal(\Lambda\rho)}
+             =\psi_E(-\eta\delta/B). \tag{3}
+\]
+If instead $j+g<d$ the quotient is one. The same conclusion holds if one character is tame and the other has depth $<d$.
+\end{lem}
+
+\begin{proof}
+By the one-dimensional formula \cite[eq.~(5)]{Sch}, all four factors are given up to a common multiplier by
+\[
+                 \int_{v(x)=-d} \Lambda_*(x)^{-1}\psi_E(x)\,d^\times x ,
+\]
+with $\Lambda_*$ the corresponding character. Averaging after $x\mapsto x(1+y)$ for $v(y)>d/2$ restricts the integral for $\Lambda$ to $x=B(1+y)$ with $v(y)\ge d/2$. Indeed $\fp_E^{\lfloor d/2\rfloor+1}$ has annihilator $\fp_E^{-\lfloor d/2\rfloor}$. A character of depth $<d/2$ therefore multiplies the local constant by its inverse value at $B$.
+
+Suppose first $j<d/2$, after interchanging $\mu,\rho$ if necessary. Apply the last observation twice with $\mu$, using $B+\delta$ as a representative for $\Lambda\rho$. The quotient is $\mu(1+\delta/B)^{-1}$. This is one if $d-g>j$, and equals the right side of (3) if $d-g=j$. The tame case follows the same way, taking $\delta=0$ if both are tame.
+
+It remains to justify the endpoint $j=g=d/2$. All four integrals can be restricted to $x=B(1+y)$ with $y\in\fp_E^j$. After removing the outside values at $B$, put
+\[
+       W(y)=\Lambda(1+y)^{-1}\psi_E(By),\qquad
+       I(u)=\int_{\fp_E^j} W(y)\psi_E(-uy)\,dy .
+\]
+The group law gives
+\[
+             W(y+z)=W(y)W(z)\psi_E(Byz).
+\]
+Indeed $(1+y)(1+z)/(1+y+z)=1+yz/(1+y+z)$ and $B yz/(1+y+z)\equiv Byz\bmod\fp_E$. Translation by $z=-u/B$ gives $I(u)=I(0)/W(-u/B)$ for $v(u)\ge-j$. The outside factors cancel, and
+\[
+       \frac{I(\eta+\delta) I(0)}{I(\eta) I(\delta)}
+       =\frac{W(-\eta/B)W(-\delta/B)}{W(-(\eta+\delta)/B)}
+       =\psi_E(-\eta\delta/B).
+\]
+All local constants are nonzero. This argument at the endpoint avoids division by two.
+\end{proof}
+
+\section{A full leading orbit over an unramified extension}
+Write $k_l$ for the degree $l$ extension of $k$ in a fixed algebraic closure. Use the local correspondence, including preservation of irreducibles, determinants and factors of pairs \cite{Harris,Li}. We call the leading residue of a character on the unramified degree-$n$ field \emph{regular} when its degree over $k$ is $n$.
+
+\begin{thm}\label{thm:regular}
+Let $n\ge2$, $q\ge n$ and let $d$ be a positive integer. Suppose both parameters are induced from characters $\theta,\theta'$ of the unramified extension $E/F$ of degree $n$, of depth $d$ and with regular leading residues. Then (1) with $H=d$ and equality of central characters imply $\pi\simeq\pi'$. When $q>n$, in addition to tame character tests, it suffices here to use twists of depth exactly $d$ induced from unramified extensions of degrees through $r$.
+\end{thm}
+
+
+\begin{proof}
+Write $c,c'\in k_n$ for the leading residues of representatives $\beta,\beta'$ of $\theta,\theta'$. For $x\in k^\times$ choose a base-field character $\chi_x$ represented by $\varpi^{-d}\widetilde x$ at depth $d$ with $\widetilde x$ a lift. Such a character is prescribed on units strictly above the half-depth and extended to $F^\times$. Take $\chi_0=1$. The norm pull to $E$ has the same representative, by expanding the norm to its linear term. The two resulting characters on $E$ have depth $d$ since $c,c'\notin k$.
+
+\paragraph{Matching the leading terms.}
+Compare the twists by $\chi_x$ and by $\kappa\chi_x$ with $\kappa$ faithful on $k^\times$ and tame. In the quotient for each parameter the induction constant cancels and the tame character is evaluated at the norm of the representative, with exponent $-1$, by the calculation preceding (3). Thus for every $x\in k$,
+\[
+                         \Nm_{k_n/k}(c+x)=\Nm_{k_n/k}(c'+x).
+\]
+The two polynomials are monic of degree $n$, so equality at $q\ge n$ points is enough. After a Frobenius conjugation $c=c'$. Put $\mu=\theta'/\theta$. By the determinant formula for induction $\mu|_{F^\times}=1$.
+
+\paragraph{Detecting any remaining positive layer.}
+If $\mu$ has positive depth $j$ then $j<d$. Set $g=d-j$. Choose a character $\rho_y$ of $F^\times$ of depth $g$ with leading residue $y\in k^\times$. Compare (1) for $\chi_x$ and $\chi_x\rho_y$. We use all $x\in k$ when $q=n$ and just the nonzero $x$ when $q>n$. The quotient over $E$ is (3), with $\Lambda=\theta(\chi_x\circ\Nm_{E/F})$ and $\rho=\rho_y\circ\Nm_{E/F}$. Write $e\ne0$ for the leading residue of $\mu$. Equality gives
+\[
+        \overline\psi\left(-y\Tr_{k_n/k}\frac{e}{c+x}\right)=1
+                \qquad(y\in k^\times)
+\]
+with $\overline\psi$ the nontrivial character of $k$ induced by $\psi$. Hence the trace vanishes. After multiplication by the norm polynomial we have the polynomial of degree at most $n-1$
+\[
+        \sum_{i=0}^{n-1} e^{q^i}\!\!\prod_{\substack{0\le l<n\\l\ne i}}
+                                  (X+c^{q^l}). \tag{4}
+\]
+It vanishes at at least $n$ points, yet its value at $-c$ is nonzero by regularity. Thus $\mu$ is tame.
+
+\paragraph{Recovering the tame character.}
+Since $\mu(\varpi)=1$, the remaining datum is a character $\bar\mu$ of $k_n^\times$, trivial on $k^\times$. Let $P\in k[X]$ be any monic irreducible polynomial of degree $m\le r$. Choose $\lambda\in k_m$ with $P(-\lambda)=0$. For $\lambda\ne0$, take a character $\nu$ of the unramified extension $L/F$ of degree $m$, of depth $d$ with leading residue $\lambda$. The induced parameter is irreducible by its distinct conjugates on the last unit layer. For $\lambda=0$ use the trivial character in degree one.
+
+Over $E$ use one Mackey summand for each $W_E$-orbit of embeddings of $L$. The leading residues of the character products are $c+\sigma\lambda$, all nonzero since $m<n$. The ratio of factors is the inverse of $\bar\mu$ evaluated on the product of their norms to $k_n$. Every embedding occurs once because each orbit contributes one norm. Consequently
+\[
+      \bar\mu(P(c))=\bar\mu\left(\prod_{\sigma:k_m\hookrightarrow\overline k}
+                                            (c+\sigma\lambda)\right)=1 . \tag{5}
+\]
+This argument does not require $\gcd(n,m)=1$. It uses the same Mackey and induction identities as \cite[Lem.~2.6]{AS}.
+
+By factorization and the trivial restriction to $k^\times$, (5) holds for any nonzero polynomial of degree $\le r$. Put $V=\langle 1,c,\ldots,c^r\rangle_k$. For every $z\in k_n^\times$ one has
+\[
+        \dim(V\cap zV)\ge2(r+1)-n>0 .
+\]
+A nonzero element in the intersection expresses $z$ as a quotient of two nonzero values from $V$. Hence $\bar\mu(z)=1$, proving the theorem.
+\end{proof}
+
+\begin{cor}\label{cor:sparse}
+In the last paragraph of the proof, at most $\lceil\log_2((q^n-1)/(q-1))\rceil$ irreducible polynomials need be used after $c$ is identified.
+\end{cor}
+\begin{proof}
+Their values generate $k_n^\times/k^\times$ by the dimension argument. Start with the trivial subgroup. As long as it is proper choose a value outside it. Each choice at least doubles the subgroup order.
+\end{proof}
+
+
+\begin{cor}\label{cor:one}
+Suppose $p>n$, $d$ is a positive integer and only $\pi$ is known to have the description in Theorem~\ref{thm:regular}. Then $\pi'$ of the same depth and central character satisfying (1) at $H=d$ also has that description, so is isomorphic to $\pi$.
+\end{cor}
+\begin{proof}
+By the tame induction argument in \cite[\S2, proof of Lemma~3]{Near} up to the denominator calculation, the parameter of $\pi'$ is induced from some tame extension $E'/F$ of degree $n$. The leading residue $c'$ at integer depth belongs to the residue field $k'$ of $E'$. If $c'=-x\in k$, twisting by $\chi_x$ lowers the break of this induction and leaves that of $\pi$ unchanged. This contradicts equality of conductors read from the gamma factors. Indeed twists of supercuspidals of degree $n>1$ by characters still have trivial local $L$-factors, including for their duals.
+
+Now the same tame comparisons give the polynomial identity
+\[
+        \Nm_{k_n/k}(c+X)=\Nm_{k'/k}(c'+X)^{e(E'/F)},
+\]
+since taking the norm of a unit reduces to the residue norm raised to the ramification index, and $\varpi^{-d}$ is a base-field scalar. The left side is irreducible. Thus $e(E'/F)=1$ and $c'$ has degree $n$. Apply Theorem~\ref{thm:regular}.
+\end{proof}
+
+\section{Reduction in prime degree}
+\begin{proof}[Proof of Theorem~\ref{thm:prime}]
+We give the argument in three parts. A nontrivial additive character may be changed throughout since the central characters agree.
+
+\paragraph{Nonintegral depth.}
+Here $\gcd(b,n)=1$. For $b=1$ the two tame tests suffice by \cite[Th.~1]{Near}. For $b\ge2$ the lower and upper ranks and depths are
+\[
+ (i,d-1/(ni)),\qquad (n-i,d+1/(n(n-i))).
+\]
+Either pair together with the two tame tests gives a converse by \cite[Th.~1]{Near}. When $i\le r$ use the lower pair. When $i>r$, use the upper pair. Its depth is at most $\lceil d\rceil$. For sharpness in this case the examples of \cite[Th.~2]{Br} force the higher depth through rank $r$. This proves (2).
+
+Here is why the obstruction applies also in positive characteristic. The pair in \cite[\S2]{Br} uses $z^n=\varpi$, a leading representative $z^{-b}$, and a difference supported on $U_E^1/U_E^2$, with the symmetric prescription at $b=2$. The characters are defined by finite quotients and induce irreducibly by the denominator argument. Inequivalence also follows from the distinguishing twist at the upper neighbor. The supporting Mackey calculation, linearization and unit valuation argument use only tame extensions and the level-one additive character. For the test representations of rank $<p$, one may use the elementary monomial argument in \cite[\S2]{Near} in place of Moy. The upper witness has coprime numerator and denominator, so again induces irreducibly. At $b=2$ the allowed lower tests through $r$ are tame, and the residue calculation in \cite[\S2.2]{Br} applies unchanged. These observations use no characteristic-zero admissible-pair theorem.
+
+\paragraph{Depth zero.}
+The usual half-rank converse \cite{JL} gives this case. Indeed positive-depth twists of two tame parameters with the same determinant have equal gamma factors by stability \cite[Th.~4.6]{DH}. In our range one can also see the assertion by tame induction. For a positive-depth test induced from a character of $P^\times$, restrict each tame parameter to $W_P$. Its inertia characters are tame and it decomposes into inductions from unramified extensions. Each tame inducing character changes the local factor by its inverse value at the same test representative, by the computation preceding (3). Upon multiplying, the quotient only involves the ratio of the two determinants evaluated on this representative. To check the permutation sign, let $U/P$ be one such unramified extension and replace the tame inducing character by one. The resulting induction is a sum of the unramified characters of $\Gal(U/P)$. Each changes the test factor by the same inverse-evaluation rule. Their product supplies precisely the inverse evaluation of the permutation determinant. The induction constant cancels in comparing the tame character with one, leaving the inverse character evaluation on the element of $P^\times$ viewed in $U^\times$. This is the other factor in the determinant formula by transfer.
+
+\paragraph{Integral positive depth.}
+Let $\omega$ be the common determinant on $F^\times$. Its restriction to principal units has depth at most $d$ by the transfer formula in tame induction, since the permutation sign is tame. Take a character $\chi$ of depth at most $d$ with $\chi^n=\omega$ on principal units. This is possible on the finite $p$-group quotient since $p\nmid n$. Twist both parameters by $\chi^{-1}$. The resulting representations still have the same central character, now tame, and satisfy (1) for all the original tests since twisting any test by $\chi^{-1}$ preserves the degree and the depth bound. Their common new depth $d_0\le d$ follows by comparing their standard gamma factors.
+
+If $d_0=0$ the preceding paragraph applies. If $d_0$ is nonintegral, the first paragraph gives a converse since $\lceil d_0\rceil\le d$. Otherwise $d_0$ is a positive integer. Either inducing field has degree $n$ and is tame. A leading residue in $k$ is impossible. Indeed evaluation on $1+\varpi^{d_0}y$ for $y\in\OO_F$ would give the determinant value
+\[
+                        \overline\psi(n c\bar y)
+\]
+for a nonzero $c\in k$, contradicting tameness since $p>n$. Thus the residue degree exceeds one. Primality forces the extension to be unramified of degree $n$ and the leading residue to have degree $n$. Theorem~\ref{thm:regular} applies to the twisted pair. Undo the common twist.
+\end{proof}
+
+
+\begin{thebibliography}{99}
+\bibitem{ALSX} M. Adrian, B. Liu, S. Stevens and P. Xu, \href{https://arxiv.org/abs/1409.4790}{On the Jacquet conjecture on the local converse problem for $p$-adic $\GL_N$}.
+\bibitem{AHL} M. Adrian, M. Horzepa and D. C. Luo, \href{https://arxiv.org/abs/2610.24918}{Local converse theorems for $k$-middle supercuspidal representations of $p$-adic $\GL(kn)$}.
+\bibitem{AS} M. Adrian and S. Stevens, \href{https://arxiv.org/abs/2509.22390}{On sharpness in local converse theorems for classical groups and $G_2$}, \S2.
+\bibitem{ABPS} A.-M. Aubert, P. Baum, R. Plymen and M. Solleveld, \href{https://www.math.ru.nl/~solleveld/depthLLC.pdf}{Depth and the local Langlands correspondence}.
+\bibitem{Harris} M. Harris, \href{https://webusers.imj-prg.fr/~michael.harris/IHPcourse.pdf}{The local Langlands correspondence}, IHP course notes.
+\bibitem{JL} H. Jacquet and B. Liu, \href{https://arxiv.org/abs/1601.03656}{On the local converse theorem for $p$-adic $\GL_n$}, Theorem 1.3.
+\bibitem{LS} D. C. Luo and S. Stevens, \href{https://arxiv.org/abs/2505.22357}{On the local converse theorem for depth $1/N$ supercuspidal representations of $\GL(2N,F)$}, Conjecture 1.3.
+\bibitem{Sch} R. Schmidt, \href{https://math.unt.edu/~schmidt/papers/gl2.pdf}{Some remarks on local newforms for $\GL(2)$}, \S\S2.4 and 3.2.
+\bibitem{Li} S. D. Li-Huerta, \href{https://math.mit.edu/~sdlh/papers/llc.pdf}{The local Langlands correspondence for $\GL_n$ over function fields}.
+\bibitem{Br} \emph{Depth and the local converse problem}, companion draft, \texttt{breaks.pdf}, 21 December 2026.
+\bibitem{DH} P. Deligne and G. Henniart, \href{https://publications.ias.edu/sites/default/files/Number43.pdf\#page=22}{Sur la variation, par torsion, des constantes locales d'équations fonctionnelles de fonctions $L$}, Invent. Math. \textbf{64} (1981), 89--118.
+\bibitem{Near} \emph{A single twisting depth for coprime Swan conductor}, companion draft, \texttt{nearby.pdf}, 21 December 2026.
+\end{thebibliography}
+\end{document}

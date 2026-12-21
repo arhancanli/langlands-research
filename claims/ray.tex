@@ -1,0 +1,417 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=29mm,top=27mm,bottom=27mm,headheight=14pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs,xcolor,fancyhdr,microtype,enumitem}
+\definecolor{ink}{HTML}{172940}
+\definecolor{teal}{HTML}{086A68}
+\usepackage[colorlinks=true,linkcolor=teal,urlcolor=teal,citecolor=teal,pdftitle={Ray class nonvanishing},pdfauthor={Research draft}]{hyperref}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\footnotesize\color{teal}\textsc{Langlands research}\enspace / \enspace Global reciprocity}
+\fancyhead[R]{\footnotesize\color{ink}Review draft \enspace 21 December 2026}
+\fancyfoot[L]{\footnotesize\color{ink}Ray class nonvanishing}
+\fancyfoot[R]{\footnotesize\color{ink}\thepage}
+\renewcommand{\headrulewidth}{0.35pt}
+\setlength{\parskip}{3pt}
+\setlength{\parindent}{1em}
+\setlist{itemsep=3pt,topsep=4pt,leftmargin=1.6em}
+\setlength{\emergencystretch}{1.8em}
+\allowdisplaybreaks[2]
+\newtheorem{thm}{Theorem}
+\newtheorem{lem}[thm]{Lemma}
+\newtheorem{cor}[thm]{Corollary}
+\newtheorem{prop}[thm]{Proposition}
+\newcommand{\A}{\mathbb A}
+\newcommand{\C}{\mathbb C}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\OO}{\mathcal O}
+\newcommand{\GL}{\mathrm{GL}}
+\newcommand{\im}{\mathrm{i}}
+\newcommand{\dmu}{\,d^\times\!}
+\newcommand{\rh}{\operatorname{Re}}
+\newcommand{\inv}{^{-1}}
+\newcommand{\defeq}{\mathrel{\mathop:}=}
+\newcommand{\opp}{\overline n}
+\newcommand{\ad}{\mathfrak a}
+\newcommand{\ve}{\varepsilon}
+\newcommand{\wh}{\widetilde W}
+\newcommand{\mat}[4]{\left(\begin{smallmatrix}#1&#2\\#3&#4\end{smallmatrix}\right)}
+\newcommand{\bigo}{\mathrm{O}}
+\newcommand{\bk}{\mathrm K}
+\newcommand{\authnote}[1]{{\small\noindent\color{teal}#1\par}}
+
+
+\newcommand{\F}{\mathbb F}
+\newcommand{\Lw}{L^S}
+\newcommand{\Gal}{\operatorname{Gal}}
+\newcommand{\Ind}{\operatorname{Ind}}
+\newcommand{\ord}{\operatorname{ord}}
+\newcommand{\Nm}{\mathrm N}
+\newcommand{\bq}{\mathfrak q}
+\newcommand{\bp}{\mathfrak p}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\eexp}{\mathrm e}
+\newcommand{\ol}{\overline}
+\newcommand{\Bcost}{\mathcal B}
+\newcommand{\ch}{\chi}
+
+\newcommand{\ff}{\mathfrak f}
+\newcommand{\ttt}{\mathfrak t}
+\newcommand{\mm}{\mathfrak m}
+\newcommand{\cc}{\mathfrak c}
+\newcommand{\Tt}{\mathcal T}
+\newcommand{\Rr}{\mathcal R}
+\newcommand{\Hh}{\mathcal H}
+\newcommand{\PP}{\mathcal P}
+\newcommand{\abs}[1]{\left|#1\right|}
+\newcommand{\qof}[1]{\mathrm N(#1)}
+\newcommand{\Mell}{\mathcal H_P}
+\newcommand{\ii}{\mathrm i}
+\newcommand{\dd}{\,\mathrm d}
+\begin{document}
+{\noindent\Large\bfseries\color{ink}Ray class nonvanishing in positive unit rank\par}
+{\noindent\large\color{ink}A family of conductors over every number field\par}
+\smallskip
+\authnote{Research draft for checking. No independent review or priority claim.}
+\begin{abstract}
+We propose a one-third lower bound for the proportion of nonzero central values in each of many primitive ray class families over a fixed number field. The unit rank is unrestricted. The finite conductor is selected, and the same construction works after translation by a fixed unitary Hecke character. We also give a hybrid bound. The argument counts reduced fractional ideals. Rational prime blocks force the shortest exceptional ratios to have equal norms on the two sides. Taking products and separating numerator from denominator then gives a power saving in their count. The second moment needs a signed estimate on each such ratio. Counting divisors before using the mollifier there would lose the saving.
+\end{abstract}
+
+\section{Statement and scope}
+Let \(K\) be a fixed number field of degree \(d\). Use the ordinary ray group, with no infinite primes in the modulus. Its characters have trivial archimedean components. Write \(h(\ff)\) for the size of the group, \(h^*(\ff)\) for the number of characters of exact conductor \(\ff\), and \(\sum^*_\chi\) for their sum. All ideal norms are absolute and all unspecified integral ideals are nonzero. Write \(Q=\Nm\ff\). For a unitary Hecke character \(\psi\), write its gamma product using \(d\) real factors
+\[
+  G_\psi(s)=\prod_{j=1}^d \Gamma_\R(s+\nu_j),\qquad
+  \Gamma_\R(s)=\pi^{-s/2}\Gamma(s/2),\qquad
+  A_\psi=\prod_{j=1}^d(1+|\nu_j|).
+\]
+Here \(\rh\nu_j\ge0\), and a complex factor has been split by duplication. Vertical shifts are allowed through \(\psi\).
+
+\begin{thm}\label{thmmain}
+For some \(\eta_K>0\) and every sufficiently large \(R\), one can choose at least \(R^{\eta_K}\) different ideals \(\ff\) with \(Q=R^{1+o(1)}\), \(h^*(\ff)=Q^{1-o(1)}\), such that
+\begin{equation}\label{nonv}
+   \frac{\#\{\chi\text{ primitive mod }\ff:\ L(1/2,\psi\chi)\ne0\}}{h^*(\ff)}
+       \ \ge\ \frac{1-\delta}{3+\delta}-o(1)
+\end{equation}
+for any fixed \(0\le\delta<1\), uniformly for \(A_\psi\le Q^\delta\) and finite conductor \(\ff_\psi\mid\ff/\operatorname{rad}\ff\). Fixed powers of any prescribed finite set of primes may be included in \(\ff/\operatorname{rad}\ff\). Thus for any fixed unitary \(\psi\) the lower limit is at least \(1/3\) on a suitable family, and the same is true uniformly for \(A_\psi=Q^{o(1)}\) under the finite conductor condition.
+\end{thm}
+The assertion for bounded \(A_\psi\) follows by letting positive \(\delta\) tend to zero. For \(\delta=0\) the displayed range literally uses \(A_\psi\le1\). The finite conductor restriction makes \(\psi\chi\) primitive of conductor \(\ff\) for every primitive \(\chi\).
+
+Ye and Zhuang \cite[Introduction]{yz} prove the one-third result for imaginary quadratic fields at general moduli and ask for a positive proportion with infinite units under suitable restrictions. We follow the one-piece mollifier method of Iwaniec and Sarnak as used there. Our selection of conductors uses the smooth shifted primes in Ambrose's work on Rohrlich's counting problem \cite[Chapter 7]{amb}. The contribution proposed here is a way to retain the mollified moments in spite of the units. We make no assertion for arbitrary moduli or for simultaneous nonvanishing at all shifts. A positive proportion in these translated degree-one families does not imply holomorphy or a functional equation for an individual higher-dimensional Weil function.
+
+\paragraph{More precise size.}
+Suppose that, for some \(0<\beta<1\) and \(B>0\), at least \(\gg Y/(\log Y)^B\) degree-one prime ideals of norm \(p\le Y\) have \(P^+(p-1)\le Y^\beta\) for all sufficiently large \(Y\). Here \(P^+\) denotes the largest prime factor, with \(P^+(1)=1\). Then one may take \emph{any} \(\eta_K<1-\beta\). The prime-power restriction imposed below costs nothing. In particular, the abelian case of \cite[Theorem 7.2]{amb} permits any \(\eta_K<1-1/(2\sqrt{\eexp})\) when \(K/\Q\) is abelian. We give an elementary argument for the existence of some \(\beta<1\) for all \(K\). Only the prime ideal theorem and a standard upper-bound sieve are needed for this last assertion.
+
+\section{The conductor and the available characters}
+Fix once and for all
+\[
+ 0<\beta<b<a<c<\kappa<1,\qquad
+ z=Y^c,\qquad k=\lfloor Y^\kappa\rfloor,\qquad X=k\log Y .
+\]
+All estimates refer to \(Y\) tending to infinity. We may increase \(B\) and discard primes \(p\le Y/(\log Y)^{B+2}\), ramified primes and repetitions of a rational prime. For each remaining \(p\) choose one degree-one \(\bp(p)\).
+
+\begin{lem}\label{smooth}
+For some \(\beta<1\) there are \(\gg_K Y/\log Y\) admissible \(p\). In the more precise size assertion, as well as here, we may require \emph{every prime power} dividing \(p-1\) to be at most \(Y^\beta\).
+\end{lem}
+\begin{proof}
+The prime ideal theorem gives \(\gg_K Y/\log Y\) different degree-one norms in \([Y/2,Y]\). For \(0<\lambda<1/4\), a prime with \(P^+(p-1)>Y^{1-\lambda}\) has the form \(p=1+n\ell\), with \(n\le Y^\lambda\) even and \(\ell\) prime. The classical Selberg upper-bound sieve for the pair \(u,nu+1\) bounds their number by
+\[
+ \ll \sum_{2\le n\le Y^\lambda}
+      \frac{Y}{n\log^2(Y/n)}\frac{n}{\varphi(n)}
+ \ll \frac{Y}{\log^2 Y}(1+\lambda\log Y).
+\]
+Indeed the number of excluded classes is two away from divisors of \(n\), and one at divisors. One can sieve to \((Y/n)^{1/10}\) with level \((Y/n)^{1/2}\), using remainder \(O(2^{\omega(q)})\) at squarefree \(q\). The sum of \(1/\varphi(n)\) up to \(x\) is \(O(\log(2x))\) by expanding \(n/\varphi(n)\). Take \(\lambda\) sufficiently small depending on \(K\). Finally, the number of \(n\le Y\) divisible by a prime power \(l^j>Y^\beta,\ j\ge2\), is \(O(Y^{1-\beta/2}\log Y)\), by summing \(Y/l^j\) over \(j\le\log_2 Y\) and \(l>Y^{\beta/j}\). This proves both statements.
+\end{proof}
+
+
+Let \(U=\OO_K^\times\). Its image in the product of the residue groups at \emph{all} chosen \(\bp(p)\) has size
+\begin{equation}\label{unit}
+ H\le \exp(O_K(Y^\beta)).
+\end{equation}
+Indeed the exponent divides \(\operatorname{lcm}(1,\ldots,\lfloor Y^\beta\rfloor)\), and \(U\) is finitely generated. Use the Chebyshev bound for the logarithm of this least common multiple. Select a subset \(D\) of at most \(\log_2 H\) rational primes from the list on whose chosen coordinates the projection of that image is injective. While its kernel is nontrivial a further coordinate reduces the kernel by at least a factor of two.
+
+Form a fixed part \(\cc\) using the full rational blocks \(p\OO_K\) at every \(p\in D\) and every \(p\le z\). At finitely many rational primes replace these blocks by fixed ideals on the same support as specified below. For any \(k\) of the remaining chosen ideals form their product \(\Tt\) and set
+\[
+ \ff=\cc\Tt,\qquad
+ \log\Nm\cc=O(Y^c+Y^\beta\log Y),\quad
+ \log\Nm\Tt=(1+o(1))X,\quad \log Q=(1+o(1))X.
+\]
+There are \(\exp((1-\kappa+o(1))X)\) choices by the binomial estimate. For arbitrary large \(R\) choose \(Y\) by \(Y^\kappa\log Y=\log R\), and choose \(\kappa<1-\eta_K\). The ray exact sequence gives \(h(\ff)=h_K\varphi_K(\ff)/|\operatorname{im}_\ff U|=Q^{1-o(1)}\), since \(|\operatorname{im}_\ff U|\le H\Nm\cc\). Here \(\varphi_K\) denotes the ideal totient and \(h_K\) the ordinary class number.
+
+For a divisor \(\ttt\mid\ff\) write \(\ttt_0=(\ttt,\Tt)\) and let \(L_\ttt\) be the product of rational primes \(p\le z\) outside a fixed exceptional set at which the whole block \(p\OO_K\) divides \(\ttt\). The exceptional set includes ramified primes, \(p\le4d+3\), and all prescribed primes for fixed powers. Call \(\ttt\) good if
+\[
+  \log\Nm\ttt_0\ge X/2,\qquad \log L_\ttt\ge z/2 .
+\]
+\begin{lem}\label{mass}
+With suitable fixed exponents at the exceptional primes, there is a constant \(C\) such that
+\begin{align}
+ h^*(\ff)&\gg h(\ff)(\log Y)^{-C},&
+ \sum_{\ttt\mid\ff}\frac{h(\ttt)}{h^*(\ff)}&\ll(\log Y)^C,\label{mass1}\\
+ \sum_{\ttt\ \mathrm{bad}}\frac{h(\ttt)}{h^*(\ff)}
+ &\ll\exp(-c_0Y^c),&
+ \sum_{\ttt\mid\ff}\frac{h(\ttt)}{h^*(\ff)\Nm\ttt_0}
+ &\le Q^{-1+o(1)} \label{mass2}
+\end{align}
+for some \(c_0>0\).
+\end{lem}
+\begin{proof}
+Choose a uniformly random ordinary ray character modulo \(\ff\). The probability it factors modulo \(\ttt\) is \(h(\ttt)/h(\ff)\). Its restrictions to the local unit groups at \(\Tt\) are independent and uniform. In fact any tuple defines a character on the image of \(U\) there. Its inverse factors through the chosen coordinates of \(D\), where it extends to the whole product by finite abelian duality. The combined character is trivial on \(U\), hence extends to the ray group. This construction also leaves all the small blocks trivial.
+
+On a full nonexceptional block multiply independently by an even Dirichlet character modulo \(p\) pulled back by the norm. At any one prime over \(p\), the induced map from this group of characters is injective, by surjectivity of the finite field norm. Thus the probability that a prescribed nonempty subset of its coordinates is trivial is at most \(2/(p-1)\), even with the tuple at \(\Tt\) fixed. The product of these bounds holds for several blocks by averaging over their independent twists. The probability all coordinates in a block are nontrivial is at least \(1-2d/(p-1)\).
+
+
+For each exceptional \(p\), choose one even Dirichlet character of sufficiently high \(p\)-power conductor, and take its \emph{actual} conductor block after norm pullback. Every local exponent can be made larger than any fixed requirement. Indeed \(1+p^m\Z_p\) embedded in the local field maps by the norm to its \([K_\bp:\Q_p]\)-th powers, an open subgroup, for each fixed \(m\ge 2\). A character trivial on that subgroup has bounded conductor. Conditional on any tuple at \(\Tt\), the probability of hitting exactly these local unit characters at all exceptional primes is bounded below by a positive constant. The tuple is attainable by the preceding extension and the fixed norm twists, and the target groups are fixed.
+
+The probability that every coordinate of \(\Tt\) is nontrivial is \(1-o(1)\) since \(k(\log Y)^{B+2}/Y=o(1)\). Multiplication by the other full-block twists preserves this condition and the exceptional tuple. The product lower bound and Mertens' estimate prove the first assertion. For the second sum the contribution per nonexceptional block is at most \(1+2(2^d-1)/(p-1)\). At \(\Tt\) it is \(1+1/(p-1)\) per factor, and exceptional blocks cost a fixed constant. This also proves the last assertion upon inserting \(1/\Nm\ttt_0\), which changes the factor at \(\Tt\) to \(1/p+1/(p-1)\).
+
+If \(\log\Nm\ttt_0<X/2\), the last bound gives a total \(\le\exp(-X/2+o(X))\). For the other failure, the missing small nonexceptional blocks have product \(\ge\exp(z/3)\) by the prime number theorem. Weight each such missing block by \(p^{1/2}\). The enlarged product of local bounds is \(\exp(O(\sqrt z+\log\log Y))\). Removing the weights gives the first bound in \eqref{mass2}.
+\end{proof}
+
+\section{Counting reduced ratios}
+For a modulus \(\ttt\), write \(P(\ttt)\) for the principal fractional ideals with a generator congruent to \(1\bmod\ttt\), with no sign restriction. A reduced ratio is \(A/B\) for relatively prime integral ideals, both prime to \(\ff\). Its numerator and denominator are determined by the fractional ideal. Write \(\tau\) for the ideal divisor function.
+
+\begin{lem}[Packing]\label{pack}
+For \(U_1,U_2\ge1\), the number of reduced ratios in \(P(\ttt)\) with \(U_1\le\Nm A<2U_1,\ U_2\le\Nm B<2U_2\) is
+\begin{equation}\label{box}
+       \ll_K H\left(1+\frac{U_1U_2}{\Nm\ttt_0}\right).
+\end{equation}
+\end{lem}
+\begin{proof}
+Balance a generator \(\alpha\) of each ratio by units so that every archimedean absolute value in the usual real or complex metric is \(O_K((U_1/U_2)^{1/d})\). This uses a bounded fundamental region in Dirichlet's unit theorem. Its residue at \(\ttt_0\) is one of at most \(H\) unit residues by \eqref{unit}. Two distinct ratios with the same residue give a nonzero difference in \(\ttt_0(BB')^{-1}\), of absolute norm at least \(\Nm\ttt_0/(4U_2^2)\). Hence their distance in the supremum metric of the Minkowski space is at least the \(d\)-th root of this last bound. Pack disjoint balls of half that radius in the enlarged box, of real dimension \(d\).
+\end{proof}
+
+The term \(H\) in \eqref{box} by itself is far too large at small heights. The next bound replaces it there.
+\begin{lem}[Short ratios]\label{short}
+For every good \(\ttt\), a reduced ratio \(A/B\in P(\ttt)\) with \(\Nm A,\Nm B\le \exp(Y^b)\) satisfies \(\Nm A=\Nm B\). For \(z\le Z\le\exp(Y^b)\), the number \(N_\ttt(Z)\) of such ratios with both norms \(\le Z\) satisfies
+\begin{equation}\label{power}
+             N_\ttt(Z)\le Z^{a/c+o(1)}
+\end{equation}
+uniformly. The only ratio with both norms \(\le z\) is the identity.
+\end{lem}
+\begin{proof}
+A generator congruent to one at \(\ttt\) has field norm congruent to \(1\) at every whole rational block in \(L_\ttt\). Thus \(L_\ttt\) divides \(\Nm A\pm\Nm B\) with a single sign determined by the field norm. Since \(L_\ttt>2\exp(Y^b)\), the norms coincide. All primes in \(AB\) have norm \(>z\) since every \(p\le z\) is in the support of \(\cc\).
+
+Write \(s=\log Z/\log z\). Randomly color all relevant prime ideals with two colors. Each ratio has probability at least \(2^{-2s}\) that all numerator primes receive the first color and all denominator primes the second. Fix a coloring retaining at least this fraction of the ratios. Form all ordered products, with repetition, of
+\[
+                 j=\lfloor Y^a/\log Z\rfloor
+\]
+of the retained ratios. There is no cancellation between numerator and denominator. Every product is in \(P(\ttt)\), has numerator and denominator norm \(\le Z^j\), and has a balanced generator bounded at infinity by a constant. Its possible residue classes at \(\ttt_0\) number at most \(H\). In a single residue class two distinct products would force
+\[
+                 1\gg_K\Nm\ttt_0/Z^{2j}\ge\exp(X/2-2Y^a),
+\]
+as in Lemma~\ref{pack}. There are therefore at most \(H\) distinct products.
+
+A fixed product numerator has at most \(js\) prime factors with multiplicity. Assigning these to the \(j\) ordered numerators gives at most \(j^{js}\) choices. For each numerator the common integer norm determines the denominator norm, and there are at most \(d^s\) ideals of that norm. Indeed its rational primes are \(>z\), and one can allocate each rational prime occurrence to one of at most \(d\) primes above it, using repeated identical labels for higher residue degrees. This overcounts, which suffices. We obtain
+\begin{equation}\label{tuple}
+       (2^{-2s}N_\ttt(Z))^j\le H(jd)^{js},
+       \qquad N_\ttt(Z)\le H^{1/j}(4jd)^s .
+\end{equation}
+Now \((\log H)/j\ll Y^{\beta-a}\log Z\), and \(\log(4jd)\le a\log Y+O_K(1)\). These prove \eqref{power}.
+\end{proof}
+
+
+For every fixed \(D_0\ge1\), partial summation gives, uniformly on good \(\ttt\),
+\begin{equation}\label{shortsum}
+ \sum_{\substack{A/B\in P(\ttt)\ \mathrm{reduced}\\1<\Nm A=\Nm B\le\exp(Y^b)}}
+       \frac{D_0^{\omega(AB)}}{\Nm A} \ \le\ Y^{-(c-a)+o(1)} .
+\end{equation}
+Here \(D_0^{\omega(AB)}\le(\Nm A)^{2\log D_0/\log z}\). In particular this pays any fixed power of \(\log Y\), but need not pay a power of \(\log Q\).
+
+\section{The root numbers and the weights}
+We recall the analytic normalizations used below. Put \(C=Q A_\psi,\ D_K=|\operatorname{disc}K|\), and \(\xi=\psi\chi\). Write \(w(\xi)\) for the phase at the center, including the ratio \(G_{\ol\psi}(1/2)/G_\psi(1/2)\) when dividing out the completion. Then uniformly for an ideal ratio \(J\) prime to \(\ff\),
+\begin{equation}\label{gauss}
+                 \abs{\sum_\chi^* w(\xi)\chi(J)}\ll_K Q^{1/2+o(1)} .
+\end{equation}
+To see this, use the local Gauss sum formula in the Hecke functional equation \cite{tate}. Up to a fixed unit phase, the phase for primitive \(\xi\) is \(Q^{-1/2}\) times a fixed idelic evaluation of \(\chi\) times a sum over \(x\in(\OO_K/\ff)^\times\). The summand is a fixed unit phase depending on \(x\) times \(\chi\) on the finite unit idele \(x\) or its inverse. The different and the uniformizers in the local formulas give fixed ideles. The primes outside \(\ff\) contribute only these fixed evaluations. The signs and gamma ratios at infinity are common. To sum this expression one can extend the expression itself to imprimitive characters, then apply M\"obius inversion. At \(\ttt\mid\ff\), orthogonality contributes \(h(\ttt)\) on a single fiber of the map of residue units to the ray group of \(\ttt\), or on the empty set. The image has size \(h(\ttt)/h_K\). Thus the contribution before division by \(Q^{1/2}\) is bounded by \(h_K\varphi_K(\ff)\) per divisor. This proves \eqref{gauss}. In particular no factor equal to the full number of units is used.
+
+
+Define \(g_\psi(u)=G_\psi(1/2+u)/G_\psi(1/2)\) and
+\[
+ V_\psi(x)=\frac1{2\pi\ii}\int_{(2)}
+       e^{u^2}D_K^{u/2}g_\psi(u)A_\psi^{-u/2} x^{-u}\frac{\dd u}{u}.
+\]
+Also set
+\[
+ W(x)=\frac1{2\pi\ii}\int_{(2)} F(u)x^{-u}\frac{\dd u}{u},\qquad
+ F(u)=e^{u^2}D_K^u g_\psi(u)g_{\ol\psi}(u)A_\psi^{-u}.
+\]
+The standard contour argument for the Hecke functional equation gives
+\begin{align}
+ L(1/2,\xi)
+   &=\sum_{\ad}\frac{\xi(\ad)}{\sqrt{\Nm\ad}}
+           V_\psi\left(\frac{\Nm\ad}{\sqrt C}\right)
+     +w(\xi)\sum_{\ad}\frac{\ol\xi(\ad)}{\sqrt{\Nm\ad}}
+           V_{\ol\psi}\left(\frac{\Nm\ad}{\sqrt C}\right),\label{afe1}\\
+ |L(1/2,\xi)|^2
+   &=2\sum_{\ad_1,\ad_2}
+       \frac{\xi(\ad_1)\ol\xi(\ad_2)}{\sqrt{\Nm(\ad_1\ad_2)}}
+          W\left(\frac{\Nm(\ad_1\ad_2)}{C}\right).\label{afe2}
+\end{align}
+All sums omit the primes of \(\ff\). Indeed the completed functions are entire as the finite conductor is nontrivial. Move the initial line to \(-2\), reflect the completed function or product, and take the residue at zero. On \(-1/4\le\rh u\le B_1\), the normalized gamma products without \(e^{u^2}\) are \(O_{B_1,K}(\exp(O_{B_1,K}(1+|\operatorname{Im}u|)))\). This follows by Stirling for the shift in real part and integrating the bounded imaginary part of the digamma function for the vertical shift in \(\rh s\ge1/8\) in each Euler gamma. Also \(F(0)=1,\ F'(0)=O_K(1)\) by the paired digamma estimate. Hence both weights are uniformly \(1+O(x^{1/4})\) near zero and \(O_{B_1}(x^{-B_1})\) at infinity for arbitrary fixed \(B_1>0\).
+
+Choose \(0<\theta<(1-\delta)/2\), \(M=Q^\theta,\ T=\log M\). Fix a real polynomial \(P\) with \(P(0)=P'(0)=0,\ P(1)=1\), and use
+\[
+ v(\mm)=\mu(\mm)P\left(\frac{\log(M/\Nm\mm)}{T}\right)
+           {\bf1}_{\Nm\mm\le M},\qquad
+ \mathcal M(\xi)=\sum_{(\mm,\ff)=1}\frac{v(\mm)\xi(\mm)}{\sqrt{\Nm\mm}}.
+\]
+We will prove the two estimates
+\begin{align}
+ \frac{1}{h^*(\ff)}\sum_\chi^*\mathcal M(\xi)L(1/2,\xi)&=1+o(1),\label{mom1}\\
+ \frac{1}{h^*(\ff)}\sum_\chi^*|\mathcal M(\xi)L(1/2,\xi)|^2
+       &=1+\frac{\log C}{T}\int_0^1 P'(t)^2\dd t+o(1).\label{mom2}
+\end{align}
+
+\section{Long ratios and the first moment}
+Orthogonality gives
+\[
+ \sum_\chi^*\chi(J)=
+   \sum_{\substack{\ttt\mid\ff\\J\in P(\ttt)}}\mu(\ff/\ttt)h(\ttt)
+\]
+for fractional ideals prime to \(\ff\). In the direct half of \eqref{afe1} let \(J=\ad\mm\). Its absolute coefficient is
+\(\ll\tau(J)(\Nm J)^{-1/2}\), with rapid decay past \(M\sqrt C\).
+In \eqref{afe2} write \(J_i=\ad_i\mm_i\), so that \(J_1/J_2=A/B\) in lowest terms and \(J_1=A\mathfrak l,\ J_2=B\mathfrak l\). Given any fixed \(\epsilon>0\), truncate at
+\[
+    \Nm J\le M\sqrt C\,Q^\epsilon,\qquad
+    \Nm(J_1J_2)\le M^2 C Q^\epsilon
+\]
+respectively, at a cost \(O(Q^{-10})\) in the two normalized sums by rapid decay, the divisor bound and Lemma~\ref{mass}. The same absolute tail estimate applies to any subset of ratios. Choose \(\epsilon\) small enough that \(M\sqrt C\,Q^\epsilon<Q^{1-\epsilon}\). After summing over \(\mathfrak l\), either truncated coefficient at \(A/B\) is bounded by
+\begin{equation}\label{crude}
+ \ll \frac{\tau(A)\tau(B)}{\sqrt{\Nm(AB)}}(\log Q)^4.
+\end{equation}
+In the first case take \(B=\OO_K\). In the second, use \(\tau(A\mathfrak l)\le\tau(A)\tau(\mathfrak l)\) and \(\sum_{\Nm\mathfrak l\le Q^2}\tau(\mathfrak l)^2/\Nm\mathfrak l\ll(\log Q)^4\), by comparison with the fourfold divisor sum.
+
+In dyadic blocks use \eqref{box}. The part of the bound with \(U_1U_2/\Nm\ttt_0\), summed with weights \(h(\ttt)/h^*(\ff)\), costs at most
+\[
+    Q^{o(1)}\sqrt{U_1U_2}\,Q^{-1+o(1)}\ll Q^{-\epsilon+o(1)}
+\]
+per block by \eqref{mass2}, even using \(H=Q^{o(1)}\). For the part with \(1\), retain the divisor bound in the \emph{ratio} variable, for instance \(\tau(A)\tau(B)\ll(\Nm(AB))^{1/4}\). If \(\max(\Nm A,\Nm B)>\exp(Y^b)\) this contribution is
+\[
+       \ll (\log Q)^4(\log Y)^{O(1)}H\exp(-Y^b/4)
+\]
+per block up to constants. For bad \(\ttt\) the constant term contribution even at the shortest lengths is \(O((\log Q)^4H\exp(-c_0Y^c))\). All these estimates absorb the \(O((\log Q)^2)\) blocks since \(b>\beta\). The identity ratio can always be treated separately.
+
+It remains to handle the identity, and short nonidentity ratios for good \(\ttt\). In the first moment the latter are impossible by Lemma~\ref{short}, since \(B=\OO_K\). The identity contributes \(V_\psi(1/\sqrt C)=1+o(1)\). The dual term contributes, by \eqref{gauss} and absolute summation,
+\[
+             \ll Q^{-1/2+o(1)}M^{1/2} C^{1/4}=o(1).
+\]
+This proves \eqref{mom1}. In the second moment we now use \emph{untruncated} weights for the remaining ratios.
+
+
+\section{A signed estimate on a prescribed ratio}
+Fix coprime \(A,B\) prime to \(\ff\) with both norms at most \(\exp(Y^b)\). After removing the phase \(\psi(A/B)\) and the character sum, the coefficient in the second moment is \(S(A,B)/\sqrt{\Nm(AB)}\), where
+\begin{equation}\label{ratio}
+ S(A,B)=2\sum_{(\mathfrak l,\ff)=1}\frac{1}{\Nm\mathfrak l}
+   \sum_{\substack{\mm_1\mid A\mathfrak l\\ \mm_2\mid B\mathfrak l}}
+       v(\mm_1)v(\mm_2)
+       W\left(\frac{\Nm(AB)(\Nm\mathfrak l)^2}
+                   {C\Nm(\mm_1\mm_2)}\right).
+\end{equation}
+Write \(\zeta_\ff(s)=\zeta_K(s)\prod_{\bp\mid\ff}(1-(\Nm\bp)^{-s})\) and
+\(\zeta_\ff(1+u)=B_\ff/u+B_\ff b_\ff+O_\ff(u)\). Here \(0<B_\ff\ll_K1\) and \(b_\ff\ll_K\log Y\) by Mertens' bound, since the norms of primes of \(\ff\) are \(\le Y^d\).
+
+\begin{lem}\label{signed}
+For some fixed \(D_0,C_1>1\) one has
+\[
+     |S(A,B)|\ll D_0^{\omega(AB)}(\log Y)^{C_1},\qquad
+     S(\OO_K,\OO_K)=1+\frac{\log C}{T}\int_0^1 P'(t)^2\dd t+o(1).
+\]
+\end{lem}
+\begin{proof}
+For given \(\mm_1,\mm_2\), let \(l\) denote the ideal least common multiple of \(\mm_1/(\mm_1,A)\) and \(\mm_2/(\mm_2,B)\). The condition on \(\mathfrak l\) is \(l\mid\mathfrak l\). The Mellin integral in \eqref{ratio} has the factor \(\zeta_\ff(1+2u)D(u)\), where
+\[
+ D(u)=\sum_{\substack{\mm_1,\mm_2\\(\mm_1\mm_2,\ff)=1}}
+      v(\mm_1)v(\mm_2)
+       \frac{\Nm(\mm_1\mm_2)^u}{(\Nm l)^{1+2u}} .
+\]
+This is a finite sum. Shift to \(\rh u=-1/4\). On that line
+\[
+ |D(u)|\ll M^{1/2}\sum_{\mm_1,\mm_2}\frac{
+      {\bf1}_{\Nm\mm_i\le M}}{\Nm l}
+ \ll M^{1/2}\tau(A)\tau(B)(\log M)^3.
+\]
+Indeed \((\Nm l)^2/\Nm(\mm_1\mm_2)\le M^2\). Remove the two gcds, at cost \(\tau(A)\tau(B)\), then use that a squarefree least common multiple has at most \(3^{\omega(l)}\) decompositions into an ordered squarefree pair. Its norm is \(\le M^2\). The missing Euler factors in \(\zeta_\ff\) cost at most \(2^{\omega(\ff)}=Q^{o(1)}\), and \(\Nm(AB)=Q^{o(1)}\). Thus the shifted integral is
+\(O(Q^{o(1)}C^{-1/4}M^{1/2})=O(Q^{-\epsilon_1})\) for some \(\epsilon_1>0\). The residue gives
+\begin{equation}\label{res}
+ S(A,B)= B_\ff\left[
+  \left(\log\frac C{\Nm(AB)}+F'(0)+2b_\ff\right)D(0)
+       +D'(0)\right]+O(Q^{-\epsilon_1}).
+\end{equation}
+
+
+For \(P(t)=\sum_{j\ge2}p_j t^j\) set
+\(\Mell(Z)=\sum_{j\ge2}p_j j! Z^{-j-1}\). Write \(z_1=Z_1/T,\ z_2=Z_2/T\), with \(\rh Z_i=1\). Mellin inversion for the truncated polynomial gives
+\begin{equation}\label{double}
+ D(u)=\frac1{(2\pi\ii)^2}\iint_{(1),(1)}
+    e^{Z_1+Z_2}\Mell(Z_1)\Mell(Z_2)
+              E_{A,B}(u;z_1,z_2)\dd Z_1\dd Z_2
+\end{equation}
+near \(u=0\), also after one derivative. For each fixed \(T\) this follows by absolute convergence for \(|u|<1/(2T)\), taking \(T\) large. To see the Euler factors put \(q=\Nm\bp\). Omit \(\bp\mid\ff\). For \(\bp\nmid AB\) the factor is
+\[
+        1-q^{-1-u-z_1}-q^{-1-u-z_2}+q^{-1-z_1-z_2}.
+\]
+For \(\bp\mid A\) replace this by
+\((1-q^{u-z_1})(1-q^{-1-u-z_2})\), and for \(\bp\mid B\) interchange \(1,2\) as subscripts. These follow by taking the four squarefree choices at \(\bp\) in \(l\). For the identity ratio we have
+\begin{equation}\label{regular}
+ E_{1,1}(u;z_1,z_2)=
+    \frac{\zeta_\ff(1+z_1+z_2)}
+         {\zeta_\ff(1+u+z_1)\zeta_\ff(1+u+z_2)}\,R_\ff(u;z_1,z_2).
+\end{equation}
+The factors of \(R_\ff\) differ from \(1\) by \(O(q^{-3/2})\) for absolute real parts of \(u,z_i\) at most \(1/8\), by cancelling the linear terms. The product and its first derivatives are uniformly bounded on the lines used at zero. Each factor equals \(1\) at the origin, so \(R_\ff=1+O(|u|+|z_1|+|z_2|)\) there uniformly. The correction from \(\bp\mid AB\) is the quotient of the new factor by the old one. Its denominator at \(u=0\) has modulus \(\ge1-3/q\) and \(q>Y^c\), so the product of corrections and its derivative are respectively bounded by
+\[
+        D_0^{\omega(AB)},\qquad
+        D_0^{\omega(AB)}\log\Nm(AB).
+\]
+
+We give details of uniformity in the double integral. The usual zero-free region for the fixed Dedekind zeta function gives, in \(1\le\rh s\le2\), a bound by a fixed power of \(\log(3+|\operatorname{Im}s|)\) for \(1/\zeta_K(s)\) and its first derivative. This also follows by integrating the classical logarithmic derivative bound a distance \(O(1/\log^2(3+|\operatorname{Im}s|))\) from the right, where the Euler product suffices, and using the simple pole locally. For bounded heights use nonvanishing on the line. Removing the factors of \(\ff\) costs at most \((\log Y)^{O(1)}\) by Mertens, also after differentiation. Consequently, for \(\rh Z=1\),
+\begin{align*}
+ \abs{1/\zeta_\ff(1+Z/T)}&\ll(\log Y)^{O(1)}|Z|/T,\\
+ \abs{(1/\zeta_\ff)'(1+Z/T)}&\ll(\log Y)^{O(1)}|Z|,\qquad
+ |\zeta_\ff(1+z_1+z_2)|\ll T .
+\end{align*}
+For the first estimate use the simple zero when \(|Z|/T\) is small and absorb the logarithmic growth into \(|Z|/T\) otherwise. It follows that
+\begin{equation}\label{domin}
+ T|E_{A,B}(0;z_1,z_2)|+|\partial_u E_{A,B}(0;z_1,z_2)|
+ \ll D_0^{\omega(AB)}(\log Y)^{O(1)}|Z_1Z_2|.
+\end{equation}
+Here \(\log\Nm(AB)=o(T)\). Since \(\Mell(Z)\ll |Z|^{-3}\), equations \eqref{res} and \eqref{double} prove the first bound in the lemma.
+
+For the identity, truncate both lines to \(|Z_i|\le(\log Y)^J\) with fixed \(J\) large enough for \eqref{domin} to give \(o(1)\) in \eqref{res} outside this box. Near the origin the function \(s\zeta_\ff(1+s)/B_\ff\) equals \(1+O(|s|\log Y)\) with derivative \(O(\log Y)\) for \(|s|\le1/(10d\log Y)\). This follows by logarithmic differentiation of the omitted finite factors and the fixed Laurent series. Substitute into \eqref{regular}. On the box, with an error \(O((\log Y)^{O_J(1)}/T)\) in each display, we get
+\[
+ B_\ff T E_{1,1}(0;z_1,z_2)=\frac{Z_1Z_2}{Z_1+Z_2}+o(1),\qquad
+ B_\ff\partial_u E_{1,1}(0;z_1,z_2)=1+o(1).
+\]
+Indeed the derivative of \((u+z_1)(u+z_2)/(z_1+z_2)\) at zero is one. The \(F'(0)+2b_\ff\) part of \eqref{res} tends to zero. Extending the limiting integrals to the lines again, the constant term gives \(P(1)^2=1\). The other term uses
+\[
+ \frac{1}{Z_1+Z_2}=\int_0^\infty e^{-t(Z_1+Z_2)}\dd t,\qquad
+ \frac1{2\pi\ii}\int_{(1)} e^{(1-t)Z}Z\Mell(Z)\dd Z
+       ={\bf1}_{t\le1}P'(1-t).
+\]
+All interchanges here are absolutely convergent. This gives the asserted integral of \(P'^2\).
+\end{proof}
+
+For the short nonidentity ratios, Lemma~\ref{signed} and \eqref{shortsum} together give a normalized contribution
+\(\ll(\log Y)^{O(1)}Y^{-(c-a)+o(1)}=o(1)\) by \eqref{mass1}. For the identity ratio the character sum is exactly \(h^*(\ff)\). This finishes \eqref{mom2}.
+
+\section{Conclusion}
+Cauchy--Schwarz in \eqref{mom1}--\eqref{mom2} gives the following lower bound for the limit inferior of the nonvanishing proportion.
+\[
+ \left(1+\frac{1+\delta}{\theta}\int_0^1 P'(t)^2\dd t\right)^{-1}.
+\]
+For each fixed integer \(m\ge2\) take
+\[
+       P_m(t)=\frac{t-(1-(1-t)^m)/m}{1-1/m}.
+\]
+These polynomials satisfy all three endpoint conditions and \(\int_0^1 P_m'(t)^2\dd t=2m/(2m-1)\to1\). First take the limit inferior in the conductor for fixed parameters. Now let \(m\) increase and \(\theta\) approach \((1-\delta)/2\) from below. This proves \eqref{nonv} and Theorem~\ref{thmmain}.
+
+\paragraph{What the construction uses.}
+The full rational blocks at a small set of large primes make the other degree-one local characters independent. Those at all small primes do two different jobs. They force equality of norms for very short ratios and exclude every small rational prime from both sides of a reduced ratio. The first job alone would allow too many factorizations in \eqref{tuple}. The second alone would leave the denominator norm uncontrolled. The moment calculation must keep its signs until \eqref{res} on this range.
+
+\begin{thebibliography}{9}
+\bibitem{amb} C. D. Ambrose,
+\href{https://ediss.uni-goettingen.de/bitstream/11858/00-1735-0000-0022-5F1A-F/1/diss_christopher_ambrose.pdf\#page=105}{\emph{On Artin's Primitive Root Conjecture}}, G\"ottingen thesis (2014), Chapter 7. See especially Theorems 7.1 and 7.2.
+\bibitem{tate} B. Poonen, \href{https://math.mit.edu/~poonen/786/notes.pdf}{\emph{Tate's thesis}}, notes on local epsilon factors and the global functional equation.
+\bibitem{yz} T. Ye and X. Zhuang, \href{https://arxiv.org/abs/2609.18220}{\emph{Nonvanishing of ray class \(L\)-functions}}, arXiv:2609.18220v2. See the introduction, Sections 3.4 and 4, and the mollified second moment in Sections 6 and 7.
+\end{thebibliography}
+\end{document}

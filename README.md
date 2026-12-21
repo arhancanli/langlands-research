@@ -1,0 +1,58 @@
+# Langlands research
+
+Research drafts, Lean 4 proofs and reproducible calculations on local converse theorems, global reciprocity and automorphic $L$-functions.
+
+**Status** — These are AI-assisted working papers for independent review. The Langlands programme remains open. A successful Lean run establishes the statements in the selected declarations under their actual hypotheses. The manuscripts include additional arguments and external inputs. Each review guide identifies steps that still need checking.
+
+## Where to start
+
+| Question | Manuscript | Evidence and open steps |
+|---|---|---|
+| How deep must the twists be in the local converse theorem? | [An explicit rank-three obstruction](claims/breaks.pdf) and [the proposed classification for $p>n$](claims/cutoff.pdf) | [Example](claims/20261221-breaks.md) · [Classification](claims/20261221-cutoff.md) |
+| Can one use a single depth when rank and Swan conductor are coprime? | [Single-depth twists](claims/nearby.pdf) | [Review guide](claims/20261221-nearby.md) |
+| Can a global converse theorem prescribe where twists are spherical? | [Half-rank twists](claims/flags.pdf) | [Restricted projections and remaining input](claims/20261221-flags.md) |
+| Can one recover coefficients from central values at one conductor? | [Twists of degree three](claims/cubic.pdf) | [Hypotheses, bounds and checks](claims/20261221-cubic.md) |
+| What is missing over real quadratic fields? | [Unit frequencies](claims/period.pdf) and [vertical accumulation](claims/mesh.pdf) | [Remaining analytic obstruction](claims/20261221-mesh.md) |
+| Can a short interval of noisy traces detect a fixed vector? | [Power-sum criterion](ARTHUR.md) | [Conditional theorem](ArthurCounts.lean) · [Replay](arthur-report.txt) |
+| What does the formalized spherical calculation say? | [The projective tree and Satake transform](LOCAL.md) | [Lean declarations](matrix.roots) · [Replay](matrix-report.txt) |
+
+The proposed local classification gives a concrete test case. For two supercuspidals of $\mathrm{GL}_n$ of the same depth $d$ and central character, take $p>n$ and twists through rank $\lfloor n/2\rfloor$. Put $b=nd$. The paper predicts that depth at most $d$ suffices unless $b$ is invertible modulo $n$ and its least positive inverse $i$ exceeds $n/2$. In that case it proposes the sharp cutoff $d+1/(n(n-i))$. For $n=3$ and $d=2/3$ the two cutoffs are $2/3$ and $1$. The [rank-three review guide](claims/20261221-breaks.md) starts with the comparison of epsilon factors.
+
+[All manuscripts](PAPERS.md) · [Detailed results](STATE.md) · [Scope](PROGRAM.md) · [Literature updates](GLOBAL.md) · [Research notes](NOTES.md)
+
+## Reproduce the proofs
+
+Install Lean with elan. The [toolchain](lean-toolchain) selects Lean 4.35.0 and the [Lake manifest](lake-manifest.json) pins Mathlib and its dependencies. From the repository root on a Unix system with Git and Python 3.10 or later, run
+
+```sh
+lake exe cache get
+python3 -I verify.py -j 2
+```
+
+The [combined Python output](python-report.txt) records the numerical and exact examples. Run `shasum -a 256 -c SHA256SUMS` from the project root to check the research files against this snapshot.
+
+
+The [verifier](verify.py) compiles project sources in an empty temporary directory, reads the theorem names from the `*.roots` files, and calls [Replay.lean](Replay.lean). Replay traces dependencies and builds a fresh kernel environment at trust level zero. It rejects unsafe and partial declarations and checks every axiom against an isolated import of `Init`. Only `propext`, `Quot.sound` and `Classical.choice` are permitted. The `-j` option limits simultaneous compiler processes.
+
+For a smaller first run, try `./check_cutoff.sh` and compare its output with [the selected results](cutoff-report.txt). The individual shell scripts write build products locally. They use this checkout by default and accept `QV_MATHLIB_ENV` for an alternative matching Lake project.
+
+## Reproduce the calculations
+
+For the local example, run `python3 -I check_breaks.py`. The full collection includes exact algebra, floating-point comparisons, high-precision numerical experiments and deliberate failures of modified formulas. A finite experiment cannot establish a universal result. The versions used in the combined run are pinned in [requirements.txt](requirements.txt) for Python 3.13.
+
+```sh
+python3.13 -m venv .venv
+. .venv/bin/activate
+python -m pip install -r requirements.txt
+export OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1
+for test in check_*.py
+do
+    python -I "$test" || exit 1
+done
+```
+
+To rebuild one paper with Tectonic, run `cd claims` and `tectonic cutoff.tex`. The source and PDF of each paper share the same base name.
+
+## Review
+
+The most useful corrections identify a specific equation, a missing hypothesis, a reproducible counterexample or a difference between a Lean theorem and its proposed application. Please include the commit and manuscript name. Recent preprints are credited where used. No priority claim is intended.

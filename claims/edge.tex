@@ -1,0 +1,419 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=29mm,top=27mm,bottom=27mm,headheight=14pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs,xcolor,fancyhdr,microtype,enumitem}
+\definecolor{ink}{HTML}{172940}
+\definecolor{teal}{HTML}{086A68}
+\usepackage[colorlinks=true,linkcolor=teal,urlcolor=teal,citecolor=teal,pdftitle={Poles at the edge of the regular region},pdfauthor={Research draft}]{hyperref}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\footnotesize\color{teal}\textsc{Langlands research}\enspace / \enspace Global reciprocity}
+\fancyhead[R]{\footnotesize\color{ink}Review draft \enspace 21 December 2026}
+\fancyfoot[L]{\footnotesize\color{ink}Poles at the edge of the regular region}
+\fancyfoot[R]{\footnotesize\color{ink}\thepage}
+\renewcommand{\headrulewidth}{0.35pt}
+\setlength{\parskip}{3pt}
+\setlength{\parindent}{1em}
+\setlist{itemsep=3pt,topsep=4pt,leftmargin=1.6em}
+\setlength{\emergencystretch}{1.8em}
+\allowdisplaybreaks[2]
+\newtheorem{thm}{Theorem}
+\newtheorem{lem}[thm]{Lemma}
+\newtheorem{cor}[thm]{Corollary}
+\newtheorem{prop}[thm]{Proposition}
+\newcommand{\A}{\mathbb A}
+\newcommand{\C}{\mathbb C}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\OO}{\mathcal O}
+\newcommand{\GL}{\mathrm{GL}}
+\newcommand{\im}{\mathrm{i}}
+\newcommand{\dmu}{\,d^\times\!}
+\newcommand{\rh}{\operatorname{Re}}
+\newcommand{\inv}{^{-1}}
+\newcommand{\defeq}{\mathrel{\mathop:}=}
+\newcommand{\opp}{\overline n}
+\newcommand{\ad}{\mathfrak a}
+\newcommand{\ve}{\varepsilon}
+\newcommand{\wh}{\widetilde W}
+\newcommand{\mat}[4]{\left(\begin{smallmatrix}#1&#2\\#3&#4\end{smallmatrix}\right)}
+\newcommand{\bigo}{\mathrm{O}}
+\newcommand{\bk}{\mathrm K}
+\newcommand{\authnote}[1]{{\small\noindent\color{teal}#1\par}}
+
+\newcommand{\D}{\mathcal D}
+\newcommand{\dd}{\partial}
+\newcommand{\db}{\bar\partial}
+\newcommand{\Lin}{\mathcal L}
+\newcommand{\Fin}{K_\infty}
+\newcommand{\mS}{\mathcal S}
+\newcommand{\vol}{\operatorname{vol}}
+\begin{document}
+
+\newcommand{\ee}{\mathrm e}
+\newcommand{\sgn}{\operatorname{sgn}}
+\newcommand{\Res}{\operatorname{Res}}
+\newcommand{\N}{\mathcal N}
+\newcommand{\MC}{\mathcal C}
+\newcommand{\MF}{\mathcal F}
+\newcommand{\ME}{\mathcal E}
+\newcommand{\MH}{\mathcal H}
+\newcommand{\tr}{\operatorname{Tr}}
+\newcommand{\ds}{\displaystyle}
+
+\newcommand{\Op}{\mathcal P}
+\newcommand{\hh}{\mathbb H}
+
+\newcommand{\bp}{\mathfrak p}
+\newcommand{\vp}{v_{\bp}}
+\newcommand{\np}{\overline n}
+\newcommand{\rad}{\varpi}
+\newcommand{\rr}{\mathfrak r}
+\newcommand{\U}{\mathcal U}
+\newcommand{\W}{\mathcal W}
+\newcommand{\ZC}{\mathcal Z}
+\newcommand{\ff}{\mathbb F}
+\newcommand{\Lc}{\mathcal L}
+
+\newcommand{\HT}{\mathcal H}
+\newcommand{\ord}{\operatorname{ord}}
+\newcommand{\card}{\operatorname{card}}
+\newcommand{\occ}{\operatorname{mult}}
+{\noindent\Large\bfseries\color{ink}Poles at the edge of the regular region\par}
+{\noindent\large\color{ink}Quantitative comparison across a split prime\par}
+\smallskip
+\authnote{Research draft, 21 December 2026. Conditional on the real quadratic functional identities below. No independent review or priority claim.}
+\begin{abstract}
+Consider the archimedean twists in a spherical real quadratic converse problem. Suppose some twist has a pole on a circle approached through a common region of regularity. We compare this pole with the twists by every nontrivial residue character at a split prime. The same order must occur there or nearby poles must supply a prescribed logarithmic sum at every sufficiently large scale. The old argument needed a contour in the common regular component surrounding the whole region under study. Here that component need only contain the open disc tangent at the point in question. The proof uses a finite interval of log heights, a growing degree of the shift polynomial and a shrinking inner circle.
+\end{abstract}
+
+\section{The comparison}\label{start}
+We retain the spherical real quadratic data and hypotheses of \cite[\S1]{tr}. We spell out the analytic input in Section~\ref{data}. The two families to compare are the unramified finite vector \(V\) and a vector \(Y_\rho\) for a nontrivial multiplicative character \(\rho\) of the residue field at a particular split prime. Each family contains the four possible real sign pairs, all relative unit frequencies, and the common vertical translates on a fixed grid. Write its entries as \(\Lc_{kl}^{\sigma,\tau}(X;w)\). Put \(\hh=\{\rh w>0\}\). For every fixed compact \(K_0\subset\hh\) we assume the bounds
+\begin{equation}\label{growth}
+ \int_{K_0}\log^+|\Lc_{kl}^{\sigma,\tau}(X;w)|\,dA(w)
+ + \#\{\text{poles in }K_0\text{ with multiplicity}\}
+ \ll_{K_0,X}\log(2+|k|+|l|).
+\end{equation}
+All entries are meromorphic on \(\hh\), holomorphic for \(\rh w\ge1\), and the diagonal \(k=l\) is holomorphic in \(\hh\). Use the same hypotheses for the finitely many vectors of Section~\ref{data}. We explain the additional pole count after the theorem.
+
+Let \(U\) be the component containing \(\rh w>1\) in the complement of the relative closure of the union of the poles for \(V\) and all the vectors \(Y_z\) below. Let \(w_*\) be in \(0<\rh w<1\), and suppose
+\begin{equation}\label{tangent}
+    B(w_*+r_0 \vartheta,r_0)\subset U,\qquad |\vartheta|=1,\quad r_0>0 .
+\end{equation}
+Here \(B\) is an open disc. No assertion about the other side of the circle is assumed.
+
+For a family \(X\), a point \(b\), and \(T\ge1\), put
+\[
+ n_X(b,T)=\max_{\substack{|k|+|l|\le T\\ \sigma,\tau=\pm1}}
+         \max\{0,-\ord_b \Lc_{kl}^{\sigma,\tau}(X;w)\}.
+\]
+Use zero for the pole order of an identically zero entry. For \(R>0\) sufficiently small, define the finite nonnegative sum
+\begin{equation}\label{potential}
+ \mathcal P_X(R,T)=
+ \sum_{0<|b-w_*|\le5R}
+   n_X(b,T)\log\frac{10R}{|b-w_*|}.
+\end{equation}
+In particular distinct labels with a common pole of the same order contribute just once.
+
+\begin{thm}\label{main}
+Use \eqref{growth}, \eqref{tangent} and the inputs of Section~\ref{data}. For any nontrivial residue character \(\rho\), order the pair \(V,Y_\rho\) either way, calling the first \(Y\) and the second \(X\). Suppose one fixed entry of \(Y\) has a pole of order at least \(h\ge1\) at \(w_*\). At least one of the following statements holds.
+\begin{enumerate}[label=\textup{(\roman*)}]
+ \item Some entry of \(X\) has pole order at least \(h\) at \(w_*\).
+ \item There are positive constants \(\kappa,A,c\) such that for all sufficiently large integers \(N\),
+ \begin{equation}\label{concl}
+    R_N=\exp(-\kappa N/\log N),\qquad T_N=\exp(A N),\qquad
+    \mathcal P_X(R_N,T_N)\ge cN.
+ \end{equation}
+\end{enumerate}
+\end{thm}
+
+For example, suppose \(w_*\) is an actual pole of \(V\) of largest real part among the families. Then \eqref{tangent} holds with \(\vartheta=1\) and a sufficiently small radius. If one residue character has a neighborhood free of poles at every label, this is impossible. Even if its poles accumulate, option (ii) forces one within \(5R_N\) using labels at most \(T_N\) for each large \(N\). With total order at most \(B>0\) in that punctured disc at that cutoff, some such pole is within \(10R_N\exp(-cN/B)\). The same statements hold for the order of a specified pole, with (i) allowed.
+
+The conclusion does not settle nonattainment of the rightmost real part, nor simultaneous clusters for all the families. In particular, the theorem alone does not give an unrestricted converse theorem.
+
+\subsection*{The logarithmic bound}
+For the intended finite-image data use the fixed finite character expansion and Brauer induction of \cite[\S1]{tr} and \cite[\S4]{mo}. The new part of \eqref{growth} is a bound for the number of zeros of a fixed number of Hecke denominators. Use a disc centered at a fixed real point of absolute convergence containing the compact set, and a strictly larger concentric disc. At the center the Euler products are uniformly bounded below. On the larger disc the standard functional equation and the vertical strip bound give polynomial growth in \(2+|k|+|l|\). Nonzero relative frequency excludes a norm character also after restriction through the fixed field norms. The diagonal is already holomorphic by hypothesis. Jensen's formula on the larger disc gives the pole count, taking account of fixed multiplicities and finitely many sums. Fixed local rational factors have boundedly many poles on these compact sets. The area bound uses the positive logarithm of the numerator and the negative logarithms of the denominators, with the latter controlled by the area mean at the same center. We use \eqref{growth} explicitly as an input.
+
+\section{Data from the real quadratic problem}\label{data}
+We summarize precisely the two inputs from \cite{tr}. Readers using only the analytic argument may take the operator identities and the filtered identity with its bounds as assumptions.
+
+\subsection{The vectors and the local calculation}
+Let \(K\) have real embeddings \(x_1,x_2\), ring of integers \(\OO\), and \(\N x=|x_1x_2|\). At both real places use the principal series induced from the trivial pair. Let \(V\) be a smooth factorizable finite Whittaker vector fixed at principal level \(M\OO\). Choose \(b\gg0\) generating a positive power of one prime above a split prime, and another degree-one prime \(\bp=(\rad)\) over an odd prime \(p\), away from \(Mb\) and the exceptional local data, with \(\rad\gg0\) and \(\rad\equiv1\bmod M\OO\). The local vector at \(\bp\) is spherical with unitary roots \(\xi_1,\xi_2\) and \(\omega=\xi_1\xi_2\). Let
+\[
+ \varepsilon=(\lambda,\lambda^{-1})\gg0,\qquad
+ \lambda>1,\qquad\varepsilon\equiv1\bmod M^2b\bp,\qquad
+ r=\vp(\varepsilon-1).
+\]
+Set \(L=p\log\lambda,\ q=e^L,\ y_k=2\pi k/L,\ \ee(x)=\exp(2\pi\im x)\). For all vectors used below take
+\[
+ \Lc^{\sigma,\tau}_{kl}(X;w)=
+    \sum_{\substack{[\alpha]\bmod\varepsilon\\
+       (\sgn\alpha_1,\sgn\alpha_2)=(\sigma,\tau)}}
+   b_\alpha(X)\N(\alpha)^{-w}|\alpha_1|^{-\im y_k}|\alpha_2|^{-\im y_l},
+ \qquad k\equiv l\bmod p
+\]
+initially for \(\rh w>1\). Here \(b_\alpha(X)=\N(\alpha)^{1/2} X(\mathrm{diag}(\alpha,1))\) with \(\alpha\in K^\times\) modulo powers of \(\varepsilon\).
+
+Write \(a(t)=\mathrm{diag}(t,1)\), and \(n(x),\np(x)\) for the upper and lower elementary matrices. Using right translates at \(\bp\) of its spherical vector \(S\), set
+\[
+ B_0=\omega a(\rad^{-2})S,\qquad
+ B_z=n(x/\rad)S\quad (x\equiv z^{-1}\bmod\bp,\ z\in\ff_p^\times).
+\]
+Let \(Y_z\) replace \(S\) by \(a(\rad^{1-r})B_z\) in \(V\), and put
+\(Y_\rho=\sum_{z\ne0}\rho(z)Y_z\). On their span \(\W\) the translations by \(\np(\rad^r u)\) for \(u\bmod\bp\) act by \(T_u Y_z=Y_{z+u}\). Put \(H_0=(p-1)^{-1}\sum_{z\ne0}Y_z\). We use the identities of \cite[\S2]{tr}
+\begin{align}
+ \sum_{u\ne0}\rho(-u)^{-1}T_uY_\rho&=(p-1)(Y_0-H_0),\label{comb}\\
+ \Lc(Y_0)&=p^{(r-1)/2}Z^{r-1}\omega p Z^2\Lc(V),\label{plain}\\
+ \Lc(Y_0-H_0)&=p^{(r-1)/2}Z^{r-1}
+   \frac{(1-\xi_1pZ)(1-\xi_2pZ)}{p-1}\Lc(V),\label{diff}\\
+ Z&=p^{-w}\rad_1^{-\im y_k}\rad_2^{-\im y_l}.\nonumber
+\end{align}
+Indices and signs on both sides are the same. The multipliers in \eqref{plain} and \eqref{diff} have no zero or pole in \(0<\rh w<1\).
+
+\subsection{The analytic identity}
+For \(X\in\W\) and \(Y=T_uX\), take \(d=M,Mb,\ \eta=\pm1\) and
+\(a\equiv u\eta d/((\varepsilon-1)/\rad^r)\bmod\bp\). This residue is an integer modulo \(p\). Changing \(d\) or \(\eta\) changes the progression used to keep \(Y\) fixed. Define
+\begin{align*}
+ G_\xi(z)&=(2\pi)^{-z}\Gamma(z)e^{\im\xi\pi z/2},\qquad
+ \widehat\Phi(s)=\Gamma(s/2)^4/(16\pi^{2s}),\\
+ C^\nu(B;w,z)&=
+  \sum_{\sigma,\tau}\sum_{\substack{k\equiv l\ (p)\\k\ne l}}
+   \ee(ka/p)d_1^{-\im y_k}d_2^{-\im y_l}
+    \Lc^{\sigma,\tau}_{kl}(B;w)
+     G_{\nu\sigma}(z+\im y_k)G_{-\nu\tau}(z+\im y_l),\\
+ Q_J(w,t)&=\prod_{j=0}^J (1-q^{-t+j})^2(1-q^{2w+t-1+j})^2,\\
+ I_J^\nu(B;w,v)&=\int_{\rh t=J+3/4} Q_J(w,t)
+   \widehat\Phi(w+t) C^\nu(B;w,-t)v^{1/2-w-t}\frac{dt}{2\pi\im}.
+\end{align*}
+We have removed the diagonal. The input for all sufficiently large \(J\) on each relatively compact connected domain of use meeting \(\rh w>1\) is a holomorphic continuation of
+\begin{equation}\label{joint}
+ H_J(w,v)=I_J^\eta(Y;w,v)-I_J^{-\eta}(X;w,1/v).
+\end{equation}
+For each fixed \(D>0\), on compact subsets and \(|\log v|\le D J\), we use
+\begin{equation}\label{height}
+                   |H_J(w,v)|\le\exp(O_D(J^2)).
+\end{equation}
+Continuity in the positive variable \(v\) is understood.
+
+To see the bound in the setting of \cite{tr}, first include the diagonal. The basic mixed difference of its Section 4 has growth \(\exp(O(1+|\log v|))\) on compact \(w\)-sets. This follows by the three ranges in the height estimate of \cite[\S6]{mov}. Restricting the index to the progression and shifting by \(p\) leaves that estimate unchanged. The remaining factors of \(Q_J\) act by at most \(4J+2\) height shifts by \(q^{\pm1}\) in each term. Their total absolute coefficient sum is at most \(\prod_{j=0}^J(1+C q^j)^4=\exp(O(J^2))\). The fixed normalization in \(d\) is bounded on compact sets. To remove the diagonal use \eqref{growth} and its holomorphy to bound diagonal entries polynomially by the area mean. The vertical estimates below give \eqref{height} for the diagonal integrals as well. This explains why the growing value of \(J\) is allowed.
+
+\section{Shrinking discs and growing labels}\label{discs}
+We first prove the assertion for \(X,Y=T_uX\). Suppose \(Y\) has a specified pole at \(w_*\) and that no entry of \(X\) has order at least \(h\) there. Multiply all functions and \eqref{joint} by \((w-w_*)^{h-1}\). We keep the same notation. This leaves a pole in the specified entry of \(Y\) and makes every entry of \(X\) regular at \(w_*\). It does not change the orders in the punctured disc. All constants below may depend on the fixed data and on the specified entry. They do not depend on \(N\).
+
+Take \(0<\kappa\le1\), to be decreased below, \(R=R_N\) as in \eqref{concl}, \(z_N=w_*+R\vartheta\) and
+\[
+ r_N=Re^{-1/N^2},\qquad
+ D_-=\overline B(z_N,r_N),\qquad
+ D_+=\overline B(z_N,e^1 r_N).
+\]
+In the radius \(e^1\) denotes \(\exp(1)\). The inner disc lies in the tangent disc at distance at least \(R-r_N\ge R/(2N^2)\) from its boundary. The outer one lies within \(4R\) of \(w_*\). Put \(T=T_N\) and form the polynomial
+\begin{equation}\label{pol}
+ B_N(w)=\prod_{0<|b-w_*|\le5R}
+     \left(\frac{w-b}{10R}\right)^{n_X(b,T)}.
+\end{equation}
+It satisfies
+\[
+ |B_N|\le1\text{ on }D_+,\qquad |B_N(w_*)|=\exp(-\mathcal P_X(R,T)).
+\]
+It makes all entries of \(X\) up to the cutoff holomorphic on a neighborhood of \(D_+\). No upper bound on the degree of this polynomial will be required.
+
+\begin{lem}\label{logs}
+There is a fixed constant \(C_0\) for which, with
+\[
+  B=C_0(1+\log(2N^2/R)),\qquad H_{kl}=2+|k|+|l|,
+\]
+the following bounds hold for large \(N\).
+\begin{enumerate}[label=\textup{(\alph*)}]
+\item On \(D_-\) each entry of \(X,Y\) is bounded by \(H_{kl}^{B}\).
+\item On \(D_+\), \(|B_N\Lc_{kl}^{\sigma,\tau}(X;w)|\le H_{kl}^{B}\) for \(|k|+|l|\le T\).
+\end{enumerate}
+In particular \(B=O(\log N+\kappa N/\log N)=o(N)\), uniformly in the cutoff.
+\end{lem}
+\begin{proof}
+Choose a fixed small disc centered at \(w_*\) with closure in \(\hh\). For a single entry multiply by one normalized linear factor per pole in this fixed disc, counted with its order. Normalize by twice the radius. The factors have modulus at most one there. The positive logarithm of the resulting holomorphic function is subharmonic and its area integral is bounded by \eqref{growth}. Hence on a concentric half-disc the function is bounded by a fixed power of \(H_{kl}\). In (a) restoring each factor costs at most \(C N^2/R\) by \eqref{tangent}. There are \(O(\log H_{kl})\) factors. In (b) every pole of the entry within \(5R\) is already cancelled. Comparing the two normalizations costs \(O(1/R)\) per cancelled factor, and each remaining pole in the fixed disc is at distance at least \(R\). Surplus factors of \eqref{pol} have modulus at most one. This proves both bounds.
+\end{proof}
+
+There is a fixed path from a point of absolute convergence to the center of the tangent disc through \(U\). On a compact neighborhood of this path in \(U\), \eqref{growth} gives polynomial bounds by the area mean. Continue down the radius to \(D_-\). The union of inner discs centered on that radius, of radius at most the distance to the tangent boundary minus \(R/(4N^2)\), allows the same bounds as (a), with a larger fixed constant. Equivalently one may just use the concentric original tangent disc shrunk by \(R/(4N^2)\) and a fixed compact neighborhood of the path. The proof of the lemma works on this compact set by a finite cover. Thus all identities of convergent series used on \(D_-\) are obtained from the starting domain by ordinary continuation with the current finite \(N\).
+
+\section{Finite reconstruction of a moment}\label{cut}
+Fix a row \(k\), signs \(\eta\), and \(d\) as above. Fix \(0<\delta<1\). We take
+\[
+       J=2N,\quad \delta N\le m\le N,\quad
+       t_m=m+\im y_k,\qquad
+       |t-t_m|=\theta,\qquad
+       0<\theta<\min(1/8,\pi/(2L)).
+\]
+The off-diagonal sum \(C^\eta(Y;w,-t)\) is meromorphic as a function of \(t\) in this circle for \(w\in D_-\), with at most a simple pole at the center. We want its residue. In this section every assertion of local normal convergence at a pole refers to the series after removal of the displayed pole factor.
+
+\subsection{Vertical estimates}
+For \(x=\rh t\) between \(\delta N/3\) and \(2N+1\) at distance at least \(1/8\) from an integer, write \(t=x+\im u\). The same bounds below hold on the small circle with a constant depending on \(\theta\), since \(-t+\im y_j\) stays away from every gamma pole there. The needed estimates on a fixed compact \(w\)-set are
+\begin{align}
+ |Q_J(w,t)|&\le e^{C N^2},\label{Qvert}\\
+ |G_\xi(-t+\im y_j)|&\le
+    e^{C N\log(2N)}(1+|u|)^{x+1}(1+|j|)^{-x-1/2},\label{Gvert}\\
+ |\widehat\Phi(w+t)|&\le e^{C N\log(2N)}
+       (1+|u|)^{C N}e^{-\pi |u|} .\label{Pvert}
+\end{align}
+For \eqref{Gvert} use the recurrence up to a fixed positive real strip. Each linear denominator has modulus at least \(c_\theta(1+|u-y_j|)\), and Stirling on the fixed strip cancels the exponential from the phase at worst. Now \(1+|j|\ll(1+|u|)(1+|u-y_j|)\). For \eqref{Pvert} shift by recurrence in the other direction and use the four gamma factors at half the argument. The argument of the gamma function before the recurrence has real part comparable to \(N\). The polynomial bound in \(|u|\) times the exponential in \eqref{Pvert} integrates to at most \(\exp(O(N\log(2N)))\), also after the powers in \eqref{Gvert}. Finally the bound for \(Q_J\) follows immediately by the triangle inequality.
+
+Consequently on the indicated vertical lines the absolute integral for \(I_J\), after removing the height power, is at most \(\exp(C_1N^2)\) under either bound of Lemma~\ref{logs}. This is true for any subsum. If only labels with \(|k'|+|l'|>T\) are used in (a), it is at most
+\begin{equation}\label{tail}
+      \exp(C_1N^2)T^{-\delta N/12}
+\end{equation}
+for large \(N\). Indeed one index exceeds \(T/2\). Reserve \(\delta N/12\) powers of that index and absorb the \(B=o(N)\) loss on each index. The two remaining sums are bounded by absolutely convergent square sums. All constants are independent of \(T\). On the small circle,
+\begin{equation}\label{inverse}
+       |Q_J(w,t)\widehat\Phi(w+t)|^{-1}\le e^{C_2 N^2}.
+\end{equation}
+In the first set of factors of \(Q_J\) the factor at \(j=m\) stays away from zero by the circle choice, and the others have real exponents separated from zero. The second set has large positive real exponents. The gamma function is zero-free, with \(|\im(w+t)|\) bounded on the circle, so the same estimate for its inverse follows by recurrence.
+
+\subsection{Height truncation}
+Use the notation \(I_{J,\le T}\) when the sum in its integrand is restricted to \(|k'|+|l'|\le T\). Form
+\begin{equation}\label{trunc}
+   F_N(w,v)=B_N(w)
+       \left[H_J(w,v)+I_{J,\le T}^{-\eta}(X;w,1/v)\right].
+\end{equation}
+This is holomorphic in \(w\) near \(D_+\), by the finite cancellation and \eqref{joint}. On \(D_-\) it is \(B_N(w) I_J^\eta(Y;w,v)\) minus the reflected high-frequency tail times \(B_N\).
+
+\begin{prop}\label{approx}
+For a sufficiently large fixed \(D>0\) and then a sufficiently large fixed \(A\) in \(T=\exp(A N)\), the function
+\begin{equation}\label{approxdef}
+    \mathcal A_N(w,t)=
+    \frac{\displaystyle\int_{-DN}^{DN} F_N(w,e^x)
+                         e^{(w+t-1/2)x}\,dx}
+         {Q_J(w,t)\widehat\Phi(w+t)}
+\end{equation}
+on each of the small circles is holomorphic in \(w\) near \(D_+\). It is bounded there on \(D_+\) by \(\exp(C_3N^2)\). On \(D_-\) it differs from
+\(B_N(w)C^\eta(Y;w,-t)\) by at most \(\exp(-N^2)\).
+\end{prop}
+\begin{proof}
+The outer assertions follow from \eqref{height}, \eqref{inverse}, the vertical estimates applied after clearing the poles of \(X\), and the finite log-height interval. For the inner assertion first use the full \(I_J^\eta(Y;w,e^x)\). Its Mellin transform at \(w+t\), including the half-power, is precisely \(Q_J(w,t)\widehat\Phi(w+t)C^\eta(Y;w,-t)\). We justify the inversion and truncation together.
+
+For \(x>0\) use the original line \(2N+3/4\). For \(x<0\) shift to a half-integer between \(\delta N/3\) and \(\delta N/2\). Every pole crossed is removed by \(Q_J\). Indeed each position \(j+\im y_i\) has order at most two and \(q^{\im y_i}=1\). We can shift one pair at a time by the fixed-pair Stirling estimate and then sum absolutely on the final lines. Both tails of the integral after multiplication by \(e^{(w+t-1/2)x}\) are therefore dominated by
+\[
+          \exp(C_1 N^2)\exp(-\delta N|x|/4).
+\]
+These estimates justify the inversion, first on an intermediate line by Fourier inversion in \(x\), then throughout the intervening strip by holomorphy. They also bound the truncation error after division by \eqref{inverse} by
+\(\exp((C_1+C_2-\delta D/4)N^2+O(1))\).
+Choose \(D\) so the exponent coefficient is below \(-3\).
+
+For the omitted reflected tail use the original line in \eqref{tail}. The powers of height on \(|x|\le DN\) cost at most \(\exp(C_4 D N^2)\), for a fixed \(C_4\). With the division and length of interval included, the error is at most
+\[
+ \exp\left((C_1+C_2+C_4D-\delta A/12)N^2+O(\log N)\right).
+\]
+Now choose \(A\) so this coefficient also lies below \(-3\). The estimates for \(B_N\) on the inner disc require only \(|B_N|\le1\). This proves the claim.
+\end{proof}
+
+\subsection{Which moments are obtained}
+Define the approximation to the normalized residue by
+\begin{equation}\label{res}
+ \widetilde R_{m,N}(w)=
+ -\frac{(m!)^2}{(2\pi)^{2m}}\ee(-ka/p)
+    \frac1{2\pi\im}\oint_{|t-t_m|=\theta}\mathcal A_N(w,t)\,dt .
+\end{equation}
+It is holomorphic near \(D_+\) with bound \(\exp(O(N^2))\). The normalization costs only \(\exp(O(N\log N))\). For \(j\in p\Z\setminus\{0\}\) put
+\begin{align*}
+ D_{kl}(d)&=d_1^{-\im y_k}d_2^{-\im y_l},\\
+ X^d_{\sigma,\tau}(j;w)&=
+  D_{k,k+j}(d)\Lc_{k,k+j}^{\sigma,\tau}(Y;w)
+  +D_{k+j,k}(d)\Lc_{k+j,k}^{-\tau,-\sigma}(Y;w),\\
+ c_j(w)&=\sum_{\sigma,\tau}(\sigma\tau)^{h_0}
+      G_{-\eta\tau}(\im y_j)X^d_{\sigma,\tau}(j;w),\qquad h_0\in\{0,1\}.
+\end{align*}
+Set the other \(c_j\)'s to zero. For \(m\equiv h_0\bmod2\), on \(D_-\) Proposition~\ref{approx} gives
+\begin{equation}\label{rows}
+ \widetilde R_{m,N}
+  =B_N\sum_{j\in\Z}P_m(y_j)c_j + O(\exp(-N^2/2)),
+ \qquad P_m(y)=\prod_{b'=1}^m \frac{b'}{b'-\im y}.
+\end{equation}
+Indeed \(G_\xi\) has residue \((2\pi\im\xi)^m/m!\) at \(-m\) and value \((2\pi\im\xi)^m G_\xi(\im y)P_m(y)/m!\) at \(-m+\im y\) for real \(y\ne0\). The sign in \eqref{res} comes from the argument \(-t\). A row and a column meet at this pole, with identical progression phase because \(p\mid j\). Interchange the signs \((\sigma,\tau)\mapsto(-\tau,-\sigma)\) in the column. The resulting factor is \((\sigma\tau)^m\). This proves \eqref{rows} by normal convergence on the circle, without crossing a pole in \(w\).
+
+\section{Projection at the shrinking scale}\label{project}
+We record the change in the binomial argument of \cite[\S2]{mo}. The exponent in Lemma~\ref{logs} grows with \(N\), so an estimate with a separate unspecified constant for each fixed exponent would be insufficient.
+
+Take \(a_0=2/(2q+1)\), \(a_1=q a_0\), and henceforth \(\delta=a_0/2\). For a fixed nonzero label \(j_0\) divisible by \(p\), define
+\[
+ V_{N,m}=\frac2L\int_{a_0}^{a_1}{N\choose m}
+       a^m(1-a)^{N-m} a^{-\im y_{j_0}}\frac{da}{a},
+ \qquad \mathcal I_N=\{m:\delta N\le m\le N,\ m\equiv h_0\bmod 2\}.
+\]
+Then \(\sum_{m\in\mathcal I_N}|V_{N,m}|\le2\). For every \(j\) there is a uniform estimate
+\begin{equation}\label{proj}
+ \left|\sum_{m\in\mathcal I_N}V_{N,m}P_m(y_j)
+       -1_{j=j_0}P_N(y_j)\right|\le C e^{-c_0N}
+\end{equation}
+for a fixed \(c_0>0\). To recall the proof, use
+\(P_m(y)=m\int_0^1 x^{m-1}(1-x)^{-\im y}\,dx\). Summing all \(m\ge1\) in the binomial distribution gives
+\[
+ N a^{\im y}\int_{1-a}^1 t^{N-1}(1-t)^{-\im y}\,dt
+       =a^{\im y}P_N(y)+O((1-a)^N).
+\]
+The alternating sum is at most \(N\max(1-a,2a-1)^{N-1}\) in modulus by differentiating \((1-a-ax)^N\). The two signs of the alternating projection give the two parities. The integral in \(da/a\) spans a full logarithmic period, so only \(j_0\) survives in the main term. Omitting \(m<\delta N\) costs \(O(2^{\delta N}(1-a_0/2)^N)\) since \(|P_m|\le1\). This proves \eqref{proj}.
+
+\begin{lem}\label{projection}
+For sufficiently small fixed \(\kappa>0\), there exist \(c_1,C_5>0\) and functions holomorphic on a neighborhood of \(D_+\) with bound \(\exp(C_5 N^2)\) there on the closed disc, approximating
+\[
+                 B_N(w)\Lc^{\sigma,\tau}_{k,k+j_0}(Y;w)
+\]
+on \(D_-\) to error at most \(\exp(-c_1 N)\). This holds for each fixed off-diagonal entry.
+\end{lem}
+\begin{proof}
+For each parity, sign and numerator first approximate \(B_N c_{j_0}\) by
+\[
+ \frac1{P_N(y_{j_0})}
+      \sum_{m\in\mathcal I_N} V_{N,m}\widetilde R_{m,N}.
+\]
+For a fixed label \(|P_N(y_{j_0})|\) has a positive uniform lower bound by the convergence of \(\prod_{j=1}^\infty(1+y_{j_0}^2/j^2)\). The outer bound follows from \eqref{res}.
+
+On \(D_-\), for \(|j|\le N^3\), the coefficients satisfy
+\[
+ |c_j|\le\exp\!\left(C_6(\log^2 N+\kappa N)\right).
+\]
+This follows from Lemma~\ref{logs} since \(\log(2+|k|+|k+j|)\le 4\log N\) for large \(N\). The gamma factor stays bounded for \(j\ne0\) by Stirling and fixed spacing. Choose \(\kappa\) with \(C_6\kappa<c_0/4\). The product of this bound with \eqref{proj} remains exponentially small after summing these indices.
+
+For \(|j|>N^3\) use \(|P_m(y_j)|\le(CN/|j|)^m\) from the product formula. Here \(C\) is fixed. The coefficients are at most \(|j|^{2B+C}\) by the same lemma. Since \(B=o(N)\), for large \(N\) and all \(m\ge\delta N\),
+\[
+       |P_m(y_j)c_j|\le |j|^{-m/3-2}.
+\]
+Indeed \(\log(CN)/\log |j|\le 1/3+o(1)\). Sum the tail using the bound of two for the total weight. This and \eqref{rows} prove the estimate for \(B_N c_{j_0}\).
+
+For clarity we explain the last finite inversions. Adding and subtracting the two parities separates \(\sigma\tau=\pm1\). For each product of signs the two choices of \(\eta\) give a two-by-two system with determinant up to sign
+\[
+ (2\pi)^{-2\im y_{j_0}}\Gamma(\im y_{j_0})^2
+               (e^{\pi y_{j_0}}-e^{-\pi y_{j_0}})\ne0 .
+\]
+The two numerators then separate the row from the exchanged column. Otherwise
+\((b_1/b_2)^{j_0}=\lambda^{p n}\) for some integer \(n\), impossible by taking the valuations above the prime generating the ideal of \(b\). All these systems are fixed independently of \(N\), and the same \(B_N\) works for each one. Their inverses preserve both required estimates after changing the constants.
+\end{proof}
+
+\section{A circle calculation and the conclusion}
+Let \(f\) be the fixed entry of \(Y\) which retains a pole, of actual order \(h'\ge1\) after the initial multiplication. Write \(g(w)=(w-w_*)^{h'}f(w)\). Then \(g\) is holomorphic on a neighborhood of \(w_*\) with \(g(w_*)\ne0\). In particular \(D_+\) eventually lies in this neighborhood. We need no common such neighborhood for any other label. Let \(F_N^*\) be the approximant of Lemma~\ref{projection}. The function
+\[
+      E_N(w)=g(w)B_N(w)-(w-w_*)^{h'}F_N^*(w)
+\]
+is holomorphic near \(D_+\) and, with fixed positive constants \(c_2,C_7\), satisfies
+\[
+ \sup_{D_-}|E_N|\le e^{-c_2N},\qquad
+ \sup_{D_+}|E_N|\le e^{C_7 N^2}.
+\]
+The intermediate radius \(R\) passes through \(w_*\). Its logarithmic interpolation parameter between \(r_N\) and \(\exp(1)r_N\) is exactly \(1/N^2\). Hence Hadamard's three-circles theorem gives
+\[
+ |g(w_*)|\,e^{-\mathcal P_X(R,T)}
+      = |E_N(w_*)|
+      \le \exp(-c_2N+c_2/N+C_7).
+\]
+It follows that \(\mathcal P_X(R,T)\ge c_2N-c_2/N-C_7+\log |g(w_*)|\), proving the claimed direct comparison.
+
+If the target is \(V\) and the source \(Y_\rho\), \eqref{diff} and \eqref{comb} show that the same label of some \(T_uY_\rho\) has order at least the prescribed order at \(w_*\). Use the direct comparison with that \(u\). If the target is \(Y_\rho\), some \(Y_z=T_zY_0\) retains this order. Apply the direct comparison to \(Y_0\), whose pole orders coincide with those of \(V\) throughout the small discs by \eqref{plain}. This proves Theorem~\ref{main}. The constants may be chosen in common for the finitely many residue characters for a fixed pole and a fixed prime, by making \(\kappa,c\) smaller and \(A\) larger in the proof.
+
+\subsection*{Scope}
+The crucial estimates concern finite intervals in the log height and finite cutoffs on the reflected side. No pointwise convergence of a continued double series in a region of accumulating poles was used. The proof detects an attained boundary pole. A sequence of poles approaching a boundary at which every individual entry is regular would require another argument. Also \eqref{concl} is a necessary condition, with no estimate here in the opposite direction.
+
+The Lean files \texttt{EdgeDisc}, \texttt{EdgeBudget} and \texttt{EdgeCut} address the shrinking-circle calculation, its finite product weights, and parts of the projection estimates with growing polynomial exponents. The earlier formal files for the local action and the beta integrals are described in \cite{tr,mo}. The proof of the analytic approximation and its application to the family of twists are outside these formal checks.
+
+\begin{thebibliography}{9}\small
+\bibitem{tr} \emph{Regularity across a split prime}, companion draft, \texttt{transfer.pdf}.
+\bibitem{mov} \emph{Finite translations on a real quadratic unit orbit}, companion draft, \texttt{moving.pdf}.
+\bibitem{mo} \emph{Exponential bounds suffice for the residue argument}, companion draft, \texttt{moments.pdf}.
+\end{thebibliography}
+\end{document}

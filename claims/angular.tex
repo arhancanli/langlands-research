@@ -1,0 +1,387 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=29mm,top=27mm,bottom=27mm,headheight=14pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs,xcolor,fancyhdr,microtype,enumitem}
+\definecolor{ink}{HTML}{172940}
+\definecolor{teal}{HTML}{086A68}
+\usepackage[colorlinks=true,linkcolor=teal,urlcolor=teal,citecolor=teal,pdftitle={Finite-order tests and angular twists on GL(2)},pdfauthor={Research draft}]{hyperref}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\footnotesize\color{teal}\textsc{Langlands research}\enspace / \enspace Global reciprocity}
+\fancyhead[R]{\footnotesize\color{ink}Review draft \enspace 20 December 2026}
+\fancyfoot[L]{\footnotesize\color{ink}Finite-order tests and angular twists}
+\fancyfoot[R]{\footnotesize\color{ink}\thepage}
+\renewcommand{\headrulewidth}{0.35pt}
+\setlength{\parskip}{3pt}
+\setlength{\parindent}{1em}
+\setlist{itemsep=3pt,topsep=4pt,leftmargin=1.6em}
+\setlength{\emergencystretch}{1.8em}
+\allowdisplaybreaks[2]
+\newtheorem{thm}{Theorem}
+\newtheorem{lem}[thm]{Lemma}
+\newtheorem{cor}[thm]{Corollary}
+\newtheorem{prop}[thm]{Proposition}
+\newcommand{\A}{\mathbb A}
+\newcommand{\C}{\mathbb C}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\OO}{\mathcal O}
+\newcommand{\GL}{\mathrm{GL}}
+\newcommand{\im}{\mathrm{i}}
+\newcommand{\dmu}{\,d^\times\!}
+\newcommand{\rh}{\operatorname{Re}}
+\newcommand{\inv}{^{-1}}
+\newcommand{\defeq}{\mathrel{\mathop:}=}
+\newcommand{\opp}{\overline n}
+\newcommand{\ad}{\mathfrak a}
+\newcommand{\ve}{\varepsilon}
+\newcommand{\wh}{\widetilde W}
+\newcommand{\mat}[4]{\left(\begin{smallmatrix}#1&#2\\#3&#4\end{smallmatrix}\right)}
+\newcommand{\bigo}{\mathrm{O}}
+\newcommand{\bk}{\mathrm K}
+\newcommand{\authnote}[1]{{\small\noindent\color{teal}#1\par}}
+\begin{document}
+{\noindent\Large\bfseries\color{ink}Finite-order tests and angular twists on \(\GL_2\)\par}
+{\noindent\large\color{ink}A proposed converse argument over an imaginary quadratic field\par}
+\smallskip
+\authnote{Research draft for independent review. The arithmetic application is conditional. Section~\ref{sec:formal} states the scope of the machine checks.}
+
+\begin{abstract}
+Suppose the finite-order twists of a two-dimensional Artin parameter have entire completed functions. We give a proposed deduction of the same property for arbitrary Hecke characters over an imaginary quadratic field. On a vertical line, finite-order functional equations compare a Whittaker sum with its Weyl transform. Interpolating this identity along arithmetic progressions of rational matrices gives rapid decay of every horizontal derivative of an opposite-unipotent difference. A local test vector then leaves at most the poles of one reflected Euler factor. Duality removes them. A second calculation uses spherical Hecke convolution in place of the local test.
+\end{abstract}
+
+\section{The precise reduction}
+Let \(K\) be imaginary quadratic, with ring of integers \(\OO\). Fix an embedding into \(\C\), and use \(|z|\) for the ordinary modulus. The local norm is \(|z|_\C=|z|^2\). Let \(\rho\colon G_K\to\GL_2(\C)\) be continuous, irreducible and of finite image. Write \(\Pi=\bigotimes'_v\Pi_v\) for the restricted product of the generic representations attached by local Langlands. Its central character \(\omega\) corresponds to \(\det\rho\). Its component at infinity is normalized induction of \((1,1)\). For a unitary Hecke character \(\chi\) put
+\[
+ \Lambda(s,\Pi\otimes\chi)=\prod_v L_v(s,\Pi_v\otimes\chi_v).
+\]
+Use conductor factors in the epsilon function.
+\begin{thm}[Proposed reduction]\label{thm:main}
+Assume \(\Lambda(s,\Pi\otimes\nu)\) is entire for every finite-order Hecke character \(\nu\) of \(K\). Then \(\Lambda(s,\Pi\otimes\chi)\) is entire and bounded on closed vertical strips for every unitary Hecke character \(\chi\). Consequently \(\rho\) has a cuspidal automorphic match on \(\GL_2(\A_K)\) with the prescribed local parameters.
+\end{thm}
+The assumption also covers \(\rho^\vee\), since \(\rho^\vee\simeq\rho\otimes\det(\rho)^{-1}\). The statement about all finite-image Artin functions reported in \cite[Thm.~1.1]{liu} would supply the hypothesis. Its proof is external to this note. No statement here depends on its zero-location assertion. Over \(K\) the restriction of a character to the archimedean circle can have nonzero integral weight. Finite-order characters alone miss all those weights.
+
+
+\subsection*{Analytic inputs}
+We use the local Whittaker theory of \cite{jl,popa}, in the conventions of \cite[\S2]{ak}. For a general \(\chi\), Brauer induction expresses the completed function as a quotient of products of completed Hecke functions. More precisely, after expressing \(\rho\) as an integral linear combination of inductions of finite-order characters of subfields \(E/K\), multiply each inducing character by \(\chi\circ N_{E/K}\). Compatibility of local factors with induction, local reciprocity and twisting gives the Euler products, including at ramified and infinite places. The induction constants for the epsilon factors cancel globally. Thus one has meromorphic continuation of finite order and
+\begin{equation}\label{eq:fe}
+ \Lambda(s,\Pi\otimes\chi)
+  =\ve(s,\Pi\otimes\chi)\Lambda(1-s,\Pi^\vee\otimes\chi^{-1}).
+\end{equation}
+Here \(\ve\) is the product of the local epsilon factors with the global trace character. It is a nonvanishing exponential. This argument gives a meromorphic identity before any angular holomorphy is established.
+
+Once a completed twist is entire, it has finite order by the characteristic inequality for a quotient of finite-order functions. To bound it in a prescribed vertical strip, take a larger strip whose right edge is in the region of absolute convergence. Stirling's formula gives exponential decay on that edge, and \eqref{eq:fe} gives the same on the other edge. Apply Phragm\'en--Lindel\"of after multiplying by each power of \(s\). This gives rapid vertical decay, separately for each fixed character. For finite-order twists these deductions already apply.
+
+\section{The diagonal identity}
+Set
+\[
+ a(t)=\mat t001,\quad n(x)=\mat 1x01,\quad
+ \opp(c)=\mat 10c1,\quad w=\mat 01{-1}0.
+\]
+The global additive character \(\psi\) is trivial on \(K\), with
+\(\psi_\infty(x)=\exp(2\pi\im(x+\bar x))\). For a smooth finite Whittaker vector \(V\) use the product \(W=W_\infty V\), with \(W_\infty\) spherical. Up to a nonzero constant its diagonal value is
+\[
+  W_\infty(a(z))=|z|\,\bk_0(4\pi |z|).
+\]
+This follows from the complex calculation in \cite[(21)--(23) and Appendix]{popa}. Define
+\begin{align*}
+ U_W(g)&=\sum_{\alpha\in K^\times} W(a(\alpha)g),\\
+ F_V(x,y)&=U_W\big((n(x)a(y))_\infty,1_f\big)
+           \qquad(x\in\C,\ y>0).
+\end{align*}
+The sum is invariant on the left by \(B(K)\), the rational upper triangular group. Indeed rational diagonal dilations reindex the sum, the additive character is trivial on \(K\), and the central character is automorphic. Right translation by \(h\) is denoted by \(R(h)\), so \(R(h)W(g)=W(gh)\).
+
+\begin{lem}\label{lem:axis}
+For every such finite vector \(V\) and every idele \(t\) one has
+\(U_W(a(t))=U_W(w a(t))\).
+\end{lem}
+\begin{proof}
+Use \(Z(s,W,\nu)=\int_{\A_K^\times} W(a(t))\nu(t)|t|_{\A}^{s-1/2}\dmu t\).
+On a right half-plane it unfolds the transform of \(U_W(a(t))\) on the idele class group. Put \(\wh(g)=W(w\,{}^tg^{-1})\). By the local equations for the integrals normalized by their \(L\)-factors \cite[(2.5)]{ak} and \eqref{eq:fe},
+\[
+ Z(s,W,\nu)=Z(1-s,\wh,\nu^{-1}).
+\]
+Inverting \(t\) and reindexing the sum expresses the right side on a left half-plane as the transform of \(U_W(w a(t))\). For a finite-order \(\nu\) both transforms extend to the same entire function, bounded in vertical strips. The finite normalized multipliers are Laurent polynomials and equal one almost everywhere. At infinity the spherical integral is a constant multiple of the untwisted local factor.
+
+Both functions are invariant by the archimedean circle on the right. Thus their transforms against any character nontrivial on this circle vanish in their respective convergence half-planes. Every remaining unitary character is a finite-order character times a norm power. Indeed remove its positive real power of the form \(|\cdot|_{\A}^{\im\tau}\) to make it trivial on \(\C^\times\). Its restriction to finite units has open kernel, leaving a finite ray class quotient. Norm powers only shift \(s\). Mellin uniqueness with a contour shift, as in \cite[Lemma~3.1]{ak}, proves the assertion. Absolute convergence and continuity follow from the Fourier bounds below, also for the dual sum. Replacing \(V\) by any finite translate leaves the argument unchanged.
+\end{proof}
+
+\begin{lem}\label{lem:lower}
+For all \(c\in K^\times\) and \(r>0\),
+\begin{equation}\label{eq:lower}
+ F_{R(\opp(-c))V}(-1/c,r)=F_V(1/c,1/(|c|^2 r)).
+\end{equation}
+The right translation on the left is only at the finite places.
+\end{lem}
+\begin{proof}
+Evaluate \(U_W\) at the point with infinite component \(n(-1/c)a(r)\) and finite component \(\opp(-c)\). Its value is unchanged on multiplying on the left by the rational matrix
+\[
+ \opp(c)=\mat{-1/c}{-1}0{-c}\,w\, n(1/c).
+\]
+Indeed the last translation places the infinite component on the diagonal. Absorb the resulting finite component in \(V\) and use Lemma~\ref{lem:axis}, then left \(B(K)\)-invariance. The finite component is now the identity. At infinity
+\[
+ \opp(c)n(-1/c)a(r)=(-cr)I_2\, n(1/c)a(1/(c^2r))w.
+\]
+Right spherical invariance and the trivial infinite central character give \eqref{eq:lower}.
+\end{proof}
+
+
+\section{Two progressions and all angular derivatives}
+
+\begin{lem}\label{lem:growth}
+For each fixed \(V\) there is a \(B\geq 0\) such that every real horizontal derivative of order \(j\), followed by any \(h\) Euler derivatives in height, satisfies
+\[
+  |\partial_{\rm hor}^{j}(y\partial_y)^h F_V(x,y)|
+   \ll_{V,j,h} y^{-B-j}\qquad (0<y\leq1).
+\]
+All these functions decrease faster than any power as \(y\to\infty\), uniformly in \(x\).
+\end{lem}
+\begin{proof}
+Up to a fixed factor the expansion is
+\[
+ F_V(x,y)=\sum_{\alpha\in\ad\setminus\{0\}}
+ A(\alpha)e^{2\pi\im(\alpha x+\bar\alpha\bar x)}
+ |\alpha|y\,\bk_0(4\pi|\alpha|y),
+\]
+where \(\ad\) is a fractional ideal and \(A(\alpha)=V(a(\alpha))\) on \(K^\times\). To justify the bounds on the coefficients, fix a finite place. The diagonal values are invariant by a fixed open subgroup of units. Fourier inversion on the quotient reduces them to finitely many shell averages against unit characters, extended to be one on a uniformizer. At valuation \(m\) the average times \(q_v^{m/2}\) is the coefficient of \(q_v^{-ms}\) in the local zeta integral. This is a Laurent polynomial times the local Euler factor, whose reciprocal roots have modulus one. The averages vanish below a fixed lower valuation and are \(\bigo_V((1+m)q_v^{-m/2})\) for \(m\geq0\). At almost every place the lower cutoff is zero and the spherical bound has constant one. This proves the support assertion. After a fixed denominator is cleared, the product of the divisor bounds grows at most polynomially in \(|\alpha|\).
+
+The Euler derivatives of \(v\bk_0(4\pi v)\) are bounded as \(v\downarrow0\) and decrease exponentially at infinity. This follows also by differentiating the integral
+\(\bk_0(z)=\int_0^\infty e^{-z\cosh u}\,du\) on the right half-plane. Each horizontal derivative costs \(\bigo(|\alpha|)\). Factor out \(y^{-j}\) and absorb the remaining powers of \(|\alpha|y\) in the exponential at infinity. Counting lattice points in disks proves the assertion with \(B\) independent of both derivative orders and justifies termwise differentiation.
+\end{proof}
+
+Call a function of \(r>0\) \emph{flat at zero} if it is \(\bigo_A(r^A)\) for every \(A>0\). Write \(D_{k,l}=\partial_x^k\partial_{\bar x}^{\,l}\) for the Wirtinger derivatives.
+\begin{prop}\label{prop:flat}
+For \(u\in\A_{K,f}\), every smooth finite vector \(V\) and \(k,l\geq0\), the function
+\[
+ D_{k,l}\big(F_{R(\opp(u))V}-F_V\big)(0,r)
+\]
+is flat at zero.
+\end{prop}
+\begin{proof}
+Choose an integral ideal \(I\ne0\) with \(\opp(\widehat I)\) fixing \(V\). By additive approximation choose \(c_0\in K^\times\) with \(c_0+u\in\widehat I\). Choose an integer \(Q\geq1\) with \(Qc_0\in I\), and a nonreal \(\theta\in\OO\). Set
+\[
+ c_j=c_0(1+Qj\theta),\qquad v_j=-1/c_j,\qquad j=0,1,\ldots .
+\]
+We have \(c_j-c_0\in I\) and \(Qc_j\in I\). The \(v_j\) lie on distinct real lines through zero, since the ratio of two distinct \(1+Qj\theta\) is nonreal. Fix \(j\). Denote \(F_V\) by \(U\), and \(F_{R(\opp(u))V}\) by \(V_1\). For real \(n>0\) put
+\[
+ H_r(n)=F_V\left(-v_j/n,\frac{|v_j|^2}{rn^2}\right).
+\]
+Equation~\eqref{eq:lower} applied with \(c=nc_j\) yields two exact identities,
+\begin{align}
+ H_r(n)&=U(v_j/n,r) && (n\in Q\Z,\ n>0),\label{eq:g0}\\
+ H_r(n)&=V_1(v_j/n,r) && (n\in 1+Q\Z,\ n>0).\label{eq:g1}
+\end{align}
+The finite congruences are the only reason for the two progressions. The same left side occurs in both.
+
+\smallskip
+\noindent\emph{Interpolation at a positive real point.}
+Fix \(h>0\), set \(n_*=(hr^2)^{-1}\), and work on \(n\asymp n_*\) as \(r\downarrow0\). Take \(B\) adequate for both vectors. For \(d\geq1\), the \(d\)-th derivative of the horizontal argument costs \(\bigo_d(r^{2+2d})\), and the \(d\)-th derivative of the log height costs \(\bigo_d(r^{2d})\). In \(H_r\) the height is comparable to \(r^3\). In a term in the chain rule of order \(p\), with \(b\) horizontal derivatives on \(F_V\), the bound is
+\[
+ r^{-3B-3b} r^{2b+2p}=r^{-3B+2p-b}\leq r^{-3B+p}
+ \quad(0<r\leq1).
+\]
+Here \(b\leq p\). The two right sides have fixed height \(r\) and give \(\bigo_p(r^{-B+3p})\). Thus the differences in \eqref{eq:g0} and \eqref{eq:g1} have \(p\)-th derivative \(\bigo_p(r^{p-3B})\).
+
+For either progression take the largest node \(n_0\leq n_*\), then the nodes \(n_0+Qb\) for \(0\leq b<p\). These and \(n_*\) lie in a fixed-length interval in the stated range for small \(r\). Taylor expand the difference to order \(p-1\) at \(n_0\). Its remainder is \(\bigo_p(r^{p-3B})\) there. Its polynomial part has that same bound at the nodes because the difference vanishes there. Inverting the fixed Vandermonde matrix on \(0,Q,\ldots,(p-1)Q\) bounds all coefficients in \(n-n_0\), hence the value at \(n_*\), by the same order. Take \(p\) arbitrarily large and subtract the two comparisons. With \(\Delta=V_1-U\) we obtain
+\begin{equation}\label{eq:ray}
+ \Delta(r^2 h v_j,r)=\bigo_{A,j,h}(r^A)\qquad(A>0).
+\end{equation}
+
+\smallskip
+\noindent\emph{Extracting a single derivative.}
+For a fixed \(N\) Taylor's formula on this horizontal ray gives
+\[
+ \Delta(r^2hv_j,r)=
+ \sum_{m=0}^{N} h^m r^{2m}
+ \sum_{k=0}^m v_j^k \bar v_j^{\,m-k}
+ \frac{D_{k,m-k}\Delta(0,r)}{k!(m-k)!}
+ +\bigo_{N,j,h}(r^{N+1-B}).
+\]
+The remainder follows from Lemma~\ref{lem:growth}, since \(N+1\) horizontal differentiations cost \(r^{-N-1}\) and the step has size \(\bigo(r^2)\). Evaluate at \(N+1\) fixed distinct positive \(h\)'s. By \eqref{eq:ray} and another Vandermonde inversion the inner sum for degree \(m\) is \(\bigo(r^{N+1-B-2m})\). For fixed \(m\), let \(N\) be as large as needed. Divide by \(\bar v_j^m\) and use \(m+1\) distinct \(v_j/\bar v_j\). A final inversion shows that every individual derivative is flat. Only finitely many rays and orders are needed for each requested estimate.
+\end{proof}
+
+
+\section{From differences to a single Euler factor}
+
+Remove an imaginary norm power from \(\chi\), so that
+\(\chi_\infty(z)=(z/|z|)^{l-k}\) for \(k,l\geq0\) with \(kl=0\). Put \(m=k+l\). Apply \(\partial_h^k\partial_{\bar h}^l\) to the right translate of \(W_\infty\) by \(n(h)\) at zero, and write \(W'_\infty\) for the resulting vector. Then
+\begin{align*}
+ W'_\infty(a(z))&=(2\pi\im)^m z^k\bar z^{\,l} W_\infty(a(z)),\\
+ Z_\infty(s,W'_\infty,\chi_\infty)
+   &=C_{k,l}\Gamma_{\C}(s+m/2)^2
+     =C_{k,l}L_\infty(s,\Pi_\infty\otimes\chi_\infty)
+\end{align*}
+for a nonzero constant \(C_{k,l}\), where \(\Gamma_{\C}(s)=2(2\pi)^{-s}\Gamma(s)\). Indeed after angular cancellation the radial integral is a constant times
+\(\int_0^\infty \bk_0(4\pi y)y^{2s+m}\dmu y\).
+The condition \(kl=0\) ensures \(m=|l-k|\).
+
+\begin{lem}\label{lem:global}
+For every finite vector \(V\) and \(u\in\A_{K,f}\), the integral
+\[
+ Z\big(s,W'_\infty (R(\opp(u))-1)V,\chi\big)
+\]
+extends to an entire function bounded in finite vertical strips.
+\end{lem}
+\begin{proof}
+On a right half-plane unfold onto the idele class group. Choose a compact open group \(J\) of finite units whose diagonal fixes the finite difference and on which \(\chi_f\) is trivial. There are finitely many representatives \(t_j\) of \(K^\times\backslash\A_{K,f}^\times/J\). For each such representative the remaining archimedean variable \(z\) is taken modulo a finite subgroup of units. We may integrate over all \(\C^\times\) with a fixed multiplicity factor. In the summand belonging to \(t_j\), the finite vector becomes
+\[
+ R(a(t_j))(R(\opp(u))-1)V
+   =(R(\opp(u/t_j))-1)R(a(t_j))V \defeq V_j.
+\]
+Since \(a(z)n(h)=n(zh)a(z)\), the archimedean derivative of the sum at that point is \(z^k\bar z^{\,l}D_{k,l}F_{V_j}(0,|z|)\). The angular character cancels this phase, leaving a finite linear combination of the integrals
+\begin{equation}\label{eq:moment}
+ \int_0^\infty D_{k,l} F_{V_j}(0,r)\, r^{2s+m-1}\dmu r
+\end{equation}
+with weights constant times \(\chi_f(t_j)|t_j|_f^{s-1/2}\). Proposition~\ref{prop:flat} controls the origin and Lemma~\ref{lem:growth} controls infinity. These bounds also allow every fixed power of \(\log r\). This proves the continuation, with absolute bounds uniform on each closed vertical strip.
+\end{proof}
+
+\begin{prop}\label{prop:place}
+For each finite place \(v\), the function
+\begin{equation}\label{eq:local}
+ \frac{\Lambda(s,\Pi\otimes\chi)}
+ {L_v(1-s,\Pi_v^\vee\otimes\chi_v^{-1})}
+\end{equation}
+is entire.
+\end{prop}
+\begin{proof}
+Use \(u\) supported at \(v\), with \(\psi_v(-u_v)\ne1\). Put \(D_u=R(\opp(u_v))-1\) at this place. The dual map intertwines a right translate by \(g\) with one by \({}^tg^{-1}\). In particular
+\[
+ \widetilde{D_u W_v}(a(t))=(\psi_v(-tu_v)-1)\wh_v(a(t)).
+\]
+Take a sufficiently small compact open subgroup \(S\) of local units that makes the multiplier a nonzero constant on \(S\). In the dual Kirillov model take the diagonal function \({\bf1}_{S}(t)\chi_v(t)\). This is possible because the model contains all locally constant compactly supported functions on \(K_v^\times\), and the dual map is bijective. Thus
+\[
+ Z_v(1-s,\widetilde{D_u W_v},\chi_v^{-1})
+   =(\psi_v(-u_v)-1)\operatorname{vol}(S)\ne0.
+\]
+Apply the local functional equation in the normalized form
+\[
+ \frac{Z_v(1-s,\widetilde{D_u W_v},\chi_v^{-1})}
+      {L_v(1-s,\Pi_v^\vee\otimes\chi_v^{-1})}
+ =\ve_v(s,\Pi_v\otimes\chi_v,\psi_v)
+ \frac{Z_v(s,D_u W_v,\chi_v)}{L_v(s,\Pi_v\otimes\chi_v)}.
+\]
+At \(w\ne v\) finite, take an essential vector \(B_w\) of \(\Pi_w\otimes\chi_w\), with its local additive character. Take \(W_w(g)=\chi_w(\det g)^{-1}B_w(g)\) in the original model. The trivial twist calculation \cite[(2.1)]{ak} on the twisted representation gives its zeta integral as the required twisted local factor times a nonvanishing exponential. With \(d_w\) a generator of the local different the extra factor in those conventions is \(|d_w|_w^{1/2-s}\). This choice covers simultaneous ramification. All but finitely many vectors are the normalized spherical ones.
+
+Multiplying, the integral in Lemma~\ref{lem:global} is \eqref{eq:local} times a nonvanishing exponential and a nonzero constant, first on a right half-plane. The lemma and uniqueness of meromorphic continuation prove the claim.
+\end{proof}
+
+\begin{proof}[Conclusion of Theorem~\ref{thm:main}]
+Choose a place \(v\) unramified for both factors. The reciprocal of the denominator in \eqref{eq:local} is
+\((1-\alpha q_v^{s-1})(1-\beta q_v^{s-1})\)
+with \(|\alpha|=|\beta|=1\). Thus any pole of the completion is on \(\rh s=1\). Applying the same argument to the dual and using \eqref{eq:fe} puts any pole on \(\rh s=0\) as well. The lines are disjoint. The strip estimates follow as in Section~1. Shifting \(s\) allows arbitrary quasicharacters. Apply the two-dimensional Weil representation converse theorem of \cite[Thm.~12.2]{jl}, as stated in \cite[Thm.~1.4]{mr}. The all-places compatibility follows from \cite[Prop.~1.5]{mr}. Irreducibility gives cuspidality. Equivalently the Rankin--Selberg product with the dual has a simple pole at one, by comparison outside finitely many places with the Artin function of \(\operatorname{End}\rho\) and Schur's lemma.
+\end{proof}
+
+
+\section{A second calculation by spherical convolution}\label{sec:hecke}
+We record a second way to pass from interpolation to the pole line. Its distinct local input provides a check on the powers of the norm. Continue with the Artin parameters of Theorem~\ref{thm:main}. Choose a nonzero ideal \(M\) deep enough that all the finite vectors used in the finitely many components of an unfolded integral are invariant by the principal subgroup of level \(M\) and spherical away from \(M\). Include the conductor of \(\omega\). Take a prime ideal with a generator \(\varpi\equiv1\bmod M\) outside the bad places, by the prime theorem for ray classes. Write \(P=|\varpi|\) and \(q=P^2\). The local central character at this uniformizer is one, by the product formula for \(\omega\). Write \(\lambda=\alpha+\beta\) with \(\alpha\beta=1\) and both roots of modulus one.
+
+For one such vector write \(F=F_V\). If
+\(\gamma=\mat abcd\in\mathrm{SL}_2(\OO)\) is congruent to the identity modulo \(M\), with \(c\ne0\), then
+\[
+ F(a/c,1/(|c|^2y))=F(-d/c,y).
+\]
+Indeed use \(\gamma=\mat{-1/c}{-a}0{-c}w n(d/c)\) as in Lemma~\ref{lem:lower}. Choose a representative \(b\in M\) of a nonzero residue modulo \(\varpi\), and \(c_0\in M\) with \(bc_0\equiv-1\bmod\varpi\). For \(c=nc_0\), \(n\in1+q\Z\), take \(a=\varpi\), \(d=(1+bc)/\varpi\), and \(y=r/P^2\). For \(n\in q\Z\) use instead the lower unipotent matrix with entry \(c/\varpi\in M\), and height \(r\). The common left side is
+\[
+ F\big(\varpi/c,|\varpi/c|^2/r\big).
+\]
+The two right sides are \(F(-b/\varpi+z/\varpi^2,r/P^2)\) and \(F(z,r)\), with \(z=-\varpi/c\). Use the directions obtained from \(c_j=c_0(1+qj\theta)\) for \(\theta\in\OO\) nonreal, and apply the interpolation and derivative extraction of Proposition~\ref{prop:flat}. With \(\delta=\varpi^k\bar\varpi^{\,l}\), \(D=D_{k,l}\), this gives
+\begin{equation}\label{eq:jet}
+ DF(-b/\varpi,r/P^2)=\delta^2 DF(0,r)+\bigo_A(r^A)
+ \quad\text{for every } A>0.
+\end{equation}
+
+Normalized spherical convolution gives
+\[
+ P\lambda F(x,y)
+ =F(\varpi x,Py)+\sum_{b\bmod\varpi} F((x-b)/\varpi,y/P).
+\]
+Here the zero representative is zero and the others lie in \(M\). The rational matrices are \(a(\varpi)\) and \(\mat 1{-b}0\varpi\). By upper triangular invariance their archimedean action can be replaced by their inverses at the finite places. Away from the selected prime these fix the vector. At the prime their inverses are \(\varpi^{-1}\) times \(\mat 100\varpi\) and \(\mat\varpi b01\), respectively, the spherical right cosets. The scalar acts trivially.
+
+Differentiate at zero and use \eqref{eq:jet} with \(r=Py\) for the \(q-1\) nonzero residues. The zero residue remains separate. Writing \(H(y)=DF(0,y)\), we obtain
+\[
+ P\lambda H(y)-q\delta H(Py)-\delta^{-1}H(y/P)=\bigo_A(y^A).
+\]
+Put \(f(y)=y^{m+1}H(y)\), \(\eta=\delta/P^m\). The function
+\(\lambda f(y)-\eta f(Py)-\eta^{-1}f(y/P)\)
+decreases rapidly at both ends. Its Mellin transform at \(2s-2\) is entire and on a right half-plane equals
+\[
+ \big(\lambda-\eta P^{2-2s}-\eta^{-1}P^{2s-2}\big)
+ \int_0^\infty H(y)y^{2s+m-1}\dmu y.
+\]
+The parenthesis vanishes only if \(\eta P^{2-2s}\in\{\alpha,\beta\}\), so only if \(\rh s=1\). Choose the same prime for all ray representatives and sum with the weights of Lemma~\ref{lem:global}, now using essential vectors at every finite place. This gives the same pole line for the completion as Proposition~\ref{prop:place}. Duality again removes it.
+
+\section{What changes for a general archimedean type}
+Here is a proposed extension of the first argument. Separate its hypotheses from the Artin application. Let \(\Pi\) be an admissible generic restricted tensor product with automorphic central character. At infinity suppose the generic principal series has inducing characters
+\[
+ \mu_j(z)=(z/|z|)^{a_j}|z|_\C^{t_j},\qquad a_j\in\Z,\quad
+ |\rh t_j|<1/2\quad(j=1,2).
+\]
+Assume unitary central character, absolute convergence on a right half-plane, and meromorphic functional equations with the prescribed factors for the character twists of \(\Pi\) and its dual. Assume entire completions of finite order for the finite-order twists. Assume also the polynomial bounds on the finite Whittaker coefficients used in Lemma~\ref{lem:growth}, for each finite translate and its dual.
+\begin{prop}[Proposed general implication]
+Under these assumptions there is an isobaric automorphic representation with the prescribed local components outside a finite set.
+\end{prop}
+\begin{proof}
+Use the right \(a(S^1)\)-invariant archimedean vector realizing the untwisted factor in \cite[complex case]{popa}. It is finite under the maximal compact subgroup. Both its diagonal function and that of its \(w\)-translate have polynomial bounds at zero, valid after any fixed number of Euler derivatives with a common exponent, and rapid decay at infinity. Indeed the former is a power times a decaying modified Bessel function. The latter is the dual diagonal value times \(\omega_\infty\), since \(\wh(a(z))=\omega_\infty(z)^{-1} W(a(z)w)\). The dual diagonal value is radial and realizes the dual factor up to a constant by the local equation, whose archimedean epsilon factor here is constant in \(s\). Alternatively use the opposite weight formula of \cite{popa}.
+
+Lemma~\ref{lem:axis} only needs right \(a(S^1)\)-invariance. In \eqref{eq:lower} the right side now uses the \(w\)-translated vector and is multiplied by \(\omega_\infty(-\bar c r)\). Indeed \(a(\vartheta)w=w\operatorname{diag}(1,\vartheta)\) for the unit phase \(\vartheta=|c|^2/c^2\). On each ray \(c=nc_j\) the phase is fixed for \(n>0\) and the extra multiplier has \(p\)-th derivative \(\bigo_p(n^{-p})\). It is common to both progressions. The derivative estimate and Proposition~\ref{prop:flat} therefore persist.
+
+With \(b=l-k\), the differentiated archimedean integral now differs from the desired local factor by a nonzero constant times
+\[
+ P_\infty(s,\chi)=
+ \prod_{j=1}^{2}\frac{\Gamma_{\C}(s+t_j+(|a_j|+|b|)/2)}
+  {\Gamma_{\C}(s+t_j+|a_j+b|/2)} .
+\]
+Indeed the differentiation and angular integration shift the untwisted argument by \(|b|/2\). Each gamma shift in this ratio is a nonnegative integer. All polynomial zeros lie strictly left of \(\rh s=1/2\). Thus the conclusion of Proposition~\ref{prop:place} holds after multiplication by \(P_\infty(s,\chi)\).
+
+Fix a good finite place \(v\). Choose a finite-order character \(\xi\) ramified at \(v\), for example a character from the norm to \(\Q\) at a good split rational prime. If \(\chi\) is unramified at \(v\), both relevant local factors for \(\xi\chi\) at \(v\) are one. We have proved that \(P_\infty(s,\xi\chi)\Lambda(s,\Pi\otimes\xi\chi)\) is entire. The integral bounds give boundedness on finite strips, since the finite local exponential factors have real logarithmic slopes. Its dual analogue has the same property. Polynomial zeros on the two sides after reflection are disjoint. Thus the functional equation gives entire twists, bounded in finite vertical strips by division outside a compact set. Apply the converse theorem in the form \cite[Lemma~4.8]{ak} with scalar one and exceptional set \(\{v\}\) to \(\Pi\otimes\xi\). Untwisting gives the match.
+\end{proof}
+Cuspidality in this last proposition would need a further input. For instance an isobaric sum of two unitary characters of nonzero angular weights can have entire completions for every finite-order twist.
+
+
+\section{Verification boundary and reproducibility}\label{sec:formal}
+The argument in this note is offered for review. Two conditional analytic implications were formalized in Lean~4.35.0 using Mathlib. The script \texttt{check\_angular.sh} rebuilds the files and replays the selected dependencies into an empty kernel at trust level zero. The recorded run in \texttt{angular-report.txt} checked 58 theorem roots with 49,877 declarations. Its only axioms are propositional extensionality, quotient soundness and classical choice. The two main statements have the same conclusion. Given entire functions \(A,B\) with \(B\) nonzero somewhere and the two stated half-plane formulas, there is an entire \(g\) with \(gB=A\). For the application one clears the Brauer expressions with a common denominator.
+
+\smallskip
+\noindent\textbf{The lower-unipotent argument.}
+\texttt{QV.Angular.lower\_artin} uses two cosets of an additive subgroup of \(\C\), the vertical identities, analytic estimates, Taylor coefficient identifications and Mellin data. It proves flatness, holomorphy of the resulting finite sums and removal of possible poles coming from one reflected Euler factor. The matrix and unit integral calculations in \texttt{Weyl.lean} are separate checks. A test vector with the prescribed compact diagonal support is an input to that integral calculation.
+
+\smallskip
+\noindent\textbf{The Hecke argument.}
+\texttt{QV.Angular.angular\_criterion} uses the arithmetic progressions, the differentiated Hecke identity and the Mellin data. It derives the rapidly decreasing defect, the multiplier in Section~\ref{sec:hecke} and removal of poles. The two arguments share the interpolation and complex analytic gluing lemmas.
+
+\smallskip
+\noindent\textbf{Analytic estimates in the formal statements.}
+The Lean data request bounds on holomorphic disks. Here is how the Fourier expansion provides them in the spherical setting. Replace \(x,\bar x,y\) by independent complex variables \(X,Y,Z\). Around a real-plane point \(x_0\) the series converges normally for
+\[
+ \rh Z>0,\qquad |X-x_0|+|Y-\bar x_0|<\rh Z.
+\]
+Indeed \(|\bk_0(z)|\leq\bk_0(\rh z)\) and \(\bk_0(a)\leq e^{-a}\sqrt{\pi/(2a)}\) for \(a>0\), by the integral formula and \(\cosh t\geq1+t^2/2\). The remaining exponential decay in \(|\alpha|\rh Z\) absorbs polynomial coefficients. On \(|Z|\ll\rh Z\leq1\) the size is at most a fixed power of \(1/\rh Z\).
+
+For \(H_r(n)\) continue the conjugated numerator by conjugating the constants alone. Use \(Z=|v_j|^2/(rn^2)\). On each disk of radius \(c/r\) about a real node within fixed distance of \(n_*\), \(\rh Z\asymp r^3\) and the two horizontal changes are \(\bigo(cr^3)\). Choose \(c>0\) small for the fixed ray. The other side has height comparable to \(r\). For the Taylor expansion on the shrinking ray use the same radius in \(h\) with changes \(\bigo(cr)\). Cauchy's estimate gives the derivative bounds checked through \texttt{DiscBound.control}.
+
+\smallskip
+\noindent\textbf{Remaining mathematical inputs.}
+The formal statements do not construct the global Whittaker model, prove the arithmetic hypotheses for that model, verify the recent Artin holomorphy reports or prove the converse theorem. The links between those results and the inputs to the formal lemmas are the paper arguments above. Numerical checks on the \(S_3\) example over \(\Q(\im)\) are described separately in \texttt{DIHEDRAL.md}. They test normalizations in absolute convergence.
+
+\begin{thebibliography}{9}
+\small
+\bibitem{ak}
+S.~Agarwal and M.~Krishnamurthy,
+\href{https://arxiv.org/abs/2611.02217}{\emph{A converse theorem for \(\GL(2)\) over global fields without root numbers}},
+preprint, 2026. See equations (2.1), (2.5) and Lemmas 3.1, 4.8.
+\bibitem{jl}
+H.~Jacquet and R.~P. Langlands,
+\emph{Automorphic Forms on \(\GL(2)\)}, Lecture Notes in Mathematics 114, Springer, 1970. See Chapters XI and XII.
+\bibitem{liu}
+B.~Liu,
+\href{https://arxiv.org/abs/2612.28560}{\emph{Two alternative proofs of Artin holomorphy and the extended Riemann hypothesis, with applications}},
+preprint, 2026. Only the reported finite-image holomorphy statement is relevant to Theorem~\ref{thm:main}.
+\bibitem{mr}
+K.~Martin and D.~Ramakrishnan,
+\href{https://kimballmartin.github.io/papers/comparing-artin.pdf}{\emph{A comparison of automorphic and Artin \(L\)-series of \(\GL(2)\)-type agreeing at degree one primes}}. See Theorem~1.4 and Proposition~1.5.
+\bibitem{popa}
+A.~A. Popa,
+\href{https://www.imar.ro/~apopa/whitform.pdf}{\emph{Whittaker newforms for local representations of \(\GL(2)\)}}. See the complex case and Appendix (A.2)--(A.3).
+\end{thebibliography}
+\end{document}

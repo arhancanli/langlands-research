@@ -1,0 +1,41 @@
+Lean (version 4.35.0, arm64-apple-darwin24.6.0, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)
+56a005855ea17e0b0958f73ec801ae140b0a1679
+Replaying 44420 declarations from an empty kernel at trust level 0
+Axioms [Classical.choice, Quot.sound, propext]
+PASS QV.Transfer.beta_eq
+PASS QV.Transfer.beta_step
+PASS QV.Transfer.bound_term
+PASS QV.Transfer.beta_le
+PASS QV.Transfer.scaled_beta
+PASS QV.Transfer.beta_limit
+PASS QV.Transfer.spin_norm
+PASS QV.Transfer.log_split
+PASS QV.Transfer.rounded_limit
+PASS QV.Transfer.cancel_unit
+PASS QV.Transfer.zero_sum
+PASS QV.Transfer.nonzero_sum
+PASS QV.Transfer.translate_sum
+PASS QV.Transfer.recover
+PASS QV.Transfer.stable_difference
+PASS QV.Transfer.character_span
+PASS QV.Transfer.spin_diff
+PASS QV.Transfer.spin_integral
+PASS QV.Transfer.spin_fourier
+PASS QV.Transfer.ordinary
+PASS QV.Transfer.special
+PASS QV.Transfer.scalar_move
+PASS QV.Transfer.index_reduction
+PASS QV.Transfer.progression
+PASS QV.Transfer.factor_difference
+PASS QV.Transfer.euler_ne
+PASS QV.Transfer.local_ne
+PASS QV.Transfer.hit_parity
+PASS QV.Transfer.hit_error
+PASS QV.Transfer.grow
+PASS QV.Transfer.hit_grow
+PASS QV.Transfer.hit_ratio
+PASS QV.Transfer.hit_log
+PASS QV.Transfer.row_gamma_bound
+PASS QV.Transfer.sum_gamma
+PASS QV.Transfer.vanish_fourier
+PASS QV.Transfer.high_unique

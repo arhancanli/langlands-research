@@ -1,0 +1,391 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=29mm,top=27mm,bottom=27mm,headheight=14pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs,xcolor,fancyhdr,microtype,enumitem}
+\definecolor{ink}{HTML}{172940}
+\definecolor{teal}{HTML}{086A68}
+\usepackage[colorlinks=true,linkcolor=teal,urlcolor=teal,citecolor=teal,pdftitle={Pole accumulation for real quadratic twists},pdfauthor={Research draft}]{hyperref}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\footnotesize\color{teal}\textsc{Langlands research}\enspace / \enspace Global reciprocity}
+\fancyhead[R]{\footnotesize\color{ink}Review draft \enspace 21 December 2026}
+\fancyfoot[L]{\footnotesize\color{ink}Pole accumulation}
+\fancyfoot[R]{\footnotesize\color{ink}\thepage}
+\renewcommand{\headrulewidth}{0.35pt}
+\setlength{\parskip}{3pt}
+\setlength{\parindent}{1em}
+\setlist{itemsep=3pt,topsep=4pt,leftmargin=1.6em}
+\setlength{\emergencystretch}{1.8em}
+\allowdisplaybreaks[2]
+\newtheorem{thm}{Theorem}
+\newtheorem{lem}[thm]{Lemma}
+\newtheorem{cor}[thm]{Corollary}
+\newtheorem{prop}[thm]{Proposition}
+\newcommand{\A}{\mathbb A}
+\newcommand{\C}{\mathbb C}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\OO}{\mathcal O}
+\newcommand{\GL}{\mathrm{GL}}
+\newcommand{\im}{\mathrm{i}}
+\newcommand{\dmu}{\,d^\times\!}
+\newcommand{\rh}{\operatorname{Re}}
+\newcommand{\inv}{^{-1}}
+\newcommand{\defeq}{\mathrel{\mathop:}=}
+\newcommand{\opp}{\overline n}
+\newcommand{\ad}{\mathfrak a}
+\newcommand{\ve}{\varepsilon}
+\newcommand{\wh}{\widetilde W}
+\newcommand{\mat}[4]{\left(\begin{smallmatrix}#1&#2\\#3&#4\end{smallmatrix}\right)}
+\newcommand{\bigo}{\mathrm{O}}
+\newcommand{\bk}{\mathrm K}
+\newcommand{\authnote}[1]{{\small\noindent\color{teal}#1\par}}
+
+\newcommand{\D}{\mathcal D}
+\newcommand{\dd}{\partial}
+\newcommand{\db}{\bar\partial}
+\newcommand{\Lin}{\mathcal L}
+\newcommand{\Fin}{K_\infty}
+\newcommand{\mS}{\mathcal S}
+\newcommand{\vol}{\operatorname{vol}}
+\begin{document}
+
+\newcommand{\ee}{\mathrm e}
+\newcommand{\sgn}{\operatorname{sgn}}
+\newcommand{\Res}{\operatorname{Res}}
+\newcommand{\N}{\mathcal N}
+\newcommand{\MC}{\mathcal C}
+\newcommand{\MF}{\mathcal F}
+\newcommand{\ME}{\mathcal E}
+\newcommand{\MH}{\mathcal H}
+\newcommand{\tr}{\operatorname{Tr}}
+\newcommand{\ds}{\displaystyle}
+
+\newcommand{\Op}{\mathcal P}
+\newcommand{\hh}{\mathbb H}
+{\noindent\Large\bfseries\color{ink}A pole forces unbounded unit frequencies\par}
+{\noindent\large\color{ink}A finite filter on the joint transform over a real quadratic field\par}
+\smallskip
+\authnote{Research draft, 21 December 2026. This argument excludes locally finite obstructions under the hypotheses below. It leaves an accumulation problem.}
+
+\begin{abstract}
+We prove a restriction on poles of the two-frequency sums coming from a real quadratic spherical converse problem. We assume a joint identity obtained from the averaged functional equations, meromorphy of the individual sums and local logarithmic bounds. A finite polynomial in the height shifts gives a spectral expansion on the common regular component, with a freely chosen number of inverse powers in both indices. A pole accessible from that component cannot have a rapidly decreasing leading Laurent coefficient array. In particular no pole can occur in the component of the right half-plane after deleting only the limit points of poles at unbounded frequencies, with repeated locations counted. We do not know how to exclude that limit set itself.
+\end{abstract}
+
+\section{Statement}
+Work with the real quadratic setup of \cite[\S\S1--5]{period}, recalled below. Use \(\hh=\{\rh w>0\}\). Write \(K\) for the field, \(\OO\) for its ring of integers, \(x_1,x_2\) for the real embeddings, \(\N x=|x_1 x_2|\), and
+\[
+  \varepsilon=(\lambda,\lambda^{-1})\in\OO^{\times,+},\qquad
+  \lambda>1,\quad \ell=\log\lambda,\quad
+  \Omega=2\pi/\ell,\qquad y_k=k\Omega.
+\]
+Take a finite vector \(V\) of principal level \(M\OO\) and coefficients
+\(b_\alpha=\N(\alpha)^{1/2}V(\operatorname{diag}(\alpha,1))\) invariant under \(\alpha\mapsto\alpha\varepsilon\). They are supported in the trace dual of \(M\OO\) and satisfy \(|b_\alpha|\ll_\delta\N(\alpha)^\delta\) for every \(\delta>0\). The orbit count to norm \(X\) is \(O(1+X)\) by taking representatives with \(\lambda^{-1}\le|\alpha_1/\alpha_2|\le\lambda\). For \(\sigma,\tau\in\{\pm1\}\), \(k,l\in\Z\), set
+\begin{equation}\label{eq:L}
+ L_{kl}^{\sigma,\tau}(w)=
+ \sum_{\substack{[\alpha]\bmod\varepsilon\\
+     (\operatorname{sgn}\alpha_1,\operatorname{sgn}\alpha_2)=(\sigma,\tau)}}
+ b_\alpha\N(\alpha)^{-w}|\alpha_1|^{-\im y_k}|\alpha_2|^{-\im y_l}
+       \qquad(\rh w>1).
+\end{equation}
+Here \(\alpha\) ranges in \(K^\times\). Norm powers translate both labels at once. In particular \(L_{kl}(w)=L_{0,l-k}(w+\im y_k)\) with the same signs.
+
+Take \(d=M,Mb\), with \(b\) a totally positive generator of a positive power of one prime above a split rational prime. Such a power is principal in the narrow sense. Choose a common unit as above with \(Md\mid\varepsilon-1\) for both \(d\). Powers can be used to meet any fixed finite congruence conditions. The two choices of \(d\) share the same \(L\)'s in \eqref{eq:L}.
+
+Our assumptions are as follows.
+\begin{enumerate}[label=(\alph*)]
+\item The joint holomorphy and starting identity \eqref{eq:joint} below hold for both \(d\) and both phases \(\eta=\pm1\).
+\item The functions \eqref{eq:L} continue meromorphically to \(\hh\), with no poles for \(\rh w\ge1\), and the diagonal \(k=l\) is holomorphic on \(\hh\).
+\item On every compact \(K_0\subset\hh\), uniformly in the indices,
+\begin{equation}\label{eq:log}
+   \int_{K_0}\log^+ |L_{kl}^{\sigma,\tau}(w)|\,dA(w)
+               \ll_{K_0} \log(2+|k|+|l|).
+\end{equation}
+Here \(dA\) is area measure.
+\end{enumerate}
+Write \(\Op_{kl}\) for the union of the pole sets of the four sign choices. Put
+\begin{equation}\label{eq:tail}
+  E=\bigcap_{N\ge1}
+   \overline{\bigcup_{|k|+|l|\ge N}\Op_{kl}}^{\,\hh}
+\end{equation}
+using relative closure. This includes coincidences involving infinitely many pairs, even if their location is isolated in the union.
+
+\begin{thm}\label{thm:tail}
+Under (a)--(c), all \eqref{eq:L} are holomorphic in the component of \(\hh\setminus E\) containing \(\rh w>1\).
+\end{thm}
+
+\begin{cor}\label{cor:height}
+Let \(\beta\) be the supremum of the real parts of the poles, if there are any. There must be poles with \(|k|+|l|\to\infty\), bounded imaginary parts and real parts tending to \(\beta\).
+\end{cor}
+\begin{proof}
+Translation by \(\im\Omega\) and simultaneous reindexing reduce the imaginary parts to a fixed closed interval of length \(\Omega\). If \(\beta\) is approached by distinct locations there, meromorphy of each individual function forces unbounded indices. Otherwise some pole has real part \(\beta\). A point with that real part outside \(E\) has a disc in the complement meeting the right half-plane \(\rh w>\beta\), which is disjoint from \(E\). Theorem~\ref{thm:tail} excludes the pole there. If it lies in \(E\), the definition gives the assertion.
+\end{proof}
+Thus the supremum for the rows \(L_{0,r}^{\sigma,\tau}\) cannot come solely from a finite set of bounded heights and bounded \(r\). Either larger relative frequencies or larger heights of those rows must also occur.
+
+\subsection*{More general local form}
+Let \(U\) be the component containing \(\rh w>1\) in the complement in \(\hh\) of the closure of all poles.
+
+\begin{thm}\label{thm:rapid}
+Suppose \(w_0\in\hh\), \(0<\rh w_0<1\), and a punctured disc about \(w_0\) is in \(U\). Suppose every pole there at the center has order at most \(h\), with some pole of order \(h\ge1\). Define
+\[
+ a_{kl}^{\sigma,\tau}
+    =\lim_{w\to w_0}(w-w_0)^h L_{kl}^{\sigma,\tau}(w).
+\]
+Then the array \(a\) cannot be rapidly decreasing in both indices, in the sense
+\begin{equation}\label{eq:rapid}
+    |a_{kl}^{\sigma,\tau}|\ll_B (1+|k|+|l|)^{-B}
+       \qquad\text{for every }B>0.
+\end{equation}
+In particular there must be infinitely many pairs with a pole of maximal order.
+\end{thm}
+
+Theorem~\ref{thm:rapid} implies Theorem~\ref{thm:tail}. In \(\hh\setminus E\) every point has a neighborhood meeting poles of at most finitely many pairs. Shrink it further to make the pole union locally finite. Removing a relatively closed discrete subset of a planar domain leaves it path connected, by detouring along small circles around the finitely many points on a compact polygonal path. So in the designated component each pole has a punctured disc in \(U\). The nonzero leading array there would have finite support, a contradiction.
+
+
+\section{A filtered spectral expansion}
+Define
+\[
+ \widehat\Phi(s)=\frac{\Gamma(s/2)^4}{16\pi^{2s}},\qquad
+ G_\xi(z)=(2\pi)^{-z}\Gamma(z)e^{\im\xi\pi z/2},\quad \xi=\pm1 .
+\]
+Write \(D=\N d\), \(d_i>0\), and
+\begin{align}
+ L_{kl}^{d,\sigma,\tau}&=d_1^{-\im y_k}d_2^{-\im y_l} L_{kl}^{\sigma,\tau},\nonumber\\
+ \MC_d^\eta(w,z)&=\sum_{\sigma,\tau}\sum_{k,l\in\Z}
+     L_{kl}^{d,\sigma,\tau}(w)
+     G_{\eta\sigma}(z+\im y_k)G_{-\eta\tau}(z+\im y_l). \label{eq:C}
+\end{align}
+Initially \(\rh w>1\) and \(\rh z<-1/2\), avoiding poles of the factors. Denote by \(T\) the shift \(Tf(v)=f(\lambda v)\) on positive \(v\). Define for \(\rh w>1\)
+\begin{equation}\label{eq:M}
+ \ME_d^\eta(w,v)=
+    \frac{D^{1/2-w}}{\ell^2}
+       \int_{\rh(s-w)=3/4}
+      \widehat\Phi(s)\MC_d^\eta(w,w-s)v^{1/2-s}\frac{ds}{2\pi\im}.
+\end{equation}
+All vertical contours are oriented upward. Our input (a) says that for each \(v>0\) there is a function \(\MH_d^\eta(w,v)\) holomorphic in \(w\in\hh\) with
+\begin{align}\label{eq:joint}
+ \MH_d^\eta(w,v)&=
+ (1-\lambda^{w-1/2}T)(1-\lambda^{w-1/2}T^{-1})
+ \left(\ME_d^\eta(w,v)-\ME_d^{-\eta}(w,1/v)\right)
+                         \qquad(\rh w>1).
+\end{align}
+This is the conclusion of \cite[\S\S4--5]{period} by Mellin inversion. The line of inversion has absolutely convergent transform by gamma decay and the bounded coefficients in \eqref{eq:L} on compact subsets of the starting half-plane.
+
+\subsection*{Why these inputs arise}
+In the spherical case with archimedean parameters \((1,1)\) at both places, the Whittaker product on the diagonal is proportional to
+\(\prod_i |t_i|^{1/2}\bk_0(2\pi |t_i|)\). Averaging the Weyl identity over the positive unit direction gives the two-height identity in \cite[\S2]{period}, using all smooth finite vectors. With \(t_n=\lambda^{-n}\), the orbit phase for that identity is
+\[
+ \sum_{j=0}^{n-1}\exp\left(
+   2\pi\im\eta\operatorname{Tr}
+          \frac{\alpha d\varepsilon^j}{\varepsilon^n-1}\right).
+\]
+In the adjacent-pair expansion of this sum the two endpoint functions of \(t_n v\) and \(t_n/v\) are killed by the two shifts in \eqref{eq:joint}. The remaining error in the \(n\)-th term of the joint series is
+\(O_{\delta,v}((1+n)t_n^{\rh w-\delta})\) for \(n\ge1\), with arbitrary small \(\delta>0\). The separate adjacent term gives \eqref{eq:M}. We use \eqref{eq:joint} as explicit input so that the present analytic implication can be checked on its own.
+
+For finite-image data, Brauer induction and finite character decomposition give the meromorphy and the area estimate as in \cite[\S4]{moments}. With two indices, one uses the finite-idele character on totally positive principals equal to \(|\alpha_1|^{-\im y_k}|\alpha_2|^{-\im y_l}\), taking a sufficiently small open subgroup containing the chosen unit. The resulting characters have bounded finite conductor. For \(k\ne l\) the two different archimedean exponents remain distinct after pullback by any of the fixed field norms. Hecke factors then have no norm poles and are nonzero on the line of real part one. Their values on each compact grow polynomially in \(2+|k|+|l|\) by the functional equation and the strip argument. At \(w=2\) their absolute values are uniformly bounded below. The area mean of the logarithm on a larger disc centered at \(2\) bounds the area integral of the negative part by \(O(\log(2+|k|+|l|))\), as required for quotients. For the diagonal use norm shifts of the finite-order twists. They have the same bounds on compact sets for large shifts, since the finitely many possible norm poles then miss the larger disc. The finitely many small shifts have locally integrable positive logarithms. Holomorphy on the diagonal is part of (b). The application to Artin data presupposes the required finite-order input including boundedness on strips and the local compatibility described in \cite{period}.
+
+\subsection*{A polynomial of arbitrary fixed degree}
+For \(J\ge0\) put \(z=w-s,\ z'=w+s-1\), and define
+\begin{equation}\label{eq:filter}
+  P_J(w,s)=
+    \prod_{j=0}^J(1-\lambda^{z+j})^2(1-\lambda^{z'+j})^2 .
+\end{equation}
+It is invariant under \(s\mapsto1-s\). On \(v^{1/2-s}\) the operators \(A=\lambda^{w-1/2}T,\ A'=\lambda^{w-1/2}T^{-1}\) have eigenvalues \(\lambda^z,\lambda^{z'}\). Hence
+\begin{equation}\label{eq:HJ}
+ H_J(w,v)=
+    (1-A)(1-A')\prod_{j=1}^J
+       (1-\lambda^j A)^2(1-\lambda^j A')^2 \MH_d^\eta(w,v)
+\end{equation}
+is holomorphic on \(\hh\) at each \(v\). The dependence on \(d,\eta\) is understood. All shifts are finite.
+
+\begin{lem}\label{lem:shift}
+For \(\rh w>1\) we have
+\begin{align}
+ H_J(w,v)&= \frac{D^{1/2-w}}{\ell^2}
+        \left(I_J^\eta(w,v)-I_J^{-\eta}(w,1/v)\right),\label{eq:filtered}\\
+ I_J^\eta(w,v)&=
+    \int_{\rh(s-w)=J+3/4}
+       P_J(w,s)\widehat\Phi(s)
+        \MC_d^\eta(w,w-s)v^{1/2-s}\frac{ds}{2\pi\im}.\label{eq:I}
+\end{align}
+Suppose the four sign pairs in \eqref{eq:C} satisfy
+\begin{equation}\label{eq:poly}
+ |L_{kl}^{\sigma,\tau}(w)|\le C(1+|k|+|l|)^B
+\end{equation}
+on an open set in \(\hh\) with holomorphic entries, where \(B\ge0\). Then for \(J>B+2\), \eqref{eq:I} is locally normally convergent there and holomorphic in \(w\). The same holds with the coefficients multiplied by a common scalar function if the products are holomorphic and satisfy \eqref{eq:poly}.
+\end{lem}
+\begin{proof}
+Applying \eqref{eq:HJ} to \eqref{eq:joint} gives the multiplier in \eqref{eq:filter} on both terms. First shift each integral separately to the right in its own \(s\)-coordinate. In the initial domain one can shift one pair of indices at a time. The crossed poles occur only at \(s=w+j+\im y_k\) or \(s=w+j+\im y_l\), \(1\le j\le J\), of order at most two. The factor \(1-\lambda^{w-s+j}\) vanishes at both, so the square suffices. The gamma factor in \(\widehat\Phi\) has no poles there. On bounded horizontal strips of real parts the polynomial in shifts is bounded as the imaginary part varies. For each fixed pair the horizontal integrals vanish by the exponential decay of \(\widehat\Phi\) and Stirling's estimate for \(G\) away from poles. The initial and final integrals are absolutely summable, so this proves \eqref{eq:filtered} without simultaneous contour movement through the pole arrays in \(w\).
+
+To verify the estimates, parameterize the final line by \(s=w+J+3/4+\im t\). Each \(G\) is at most
+\[
+ C_J(1+|y_k-t|)^{-J-5/4}
+ \ \le\ C_{J,\ell}(1+|t|)^{J+5/4}(1+|k|)^{-J-5/4}
+\]
+or the same with \(l\). The exponential in \(G\) uses up at most the exponential decay of its gamma factor, including for either sign. On compact subsets the factor \(\widehat\Phi\) is bounded by a polynomial in \(1+|t|\) times \(e^{-\pi|t|}\). Use \(1+|k|+|l|\le(1+|k|)(1+|l|)\) to sum both series and integrate in \(t\). For \(J=0\) the same argument works with \(B=0\) since \(5/4>1\). Holomorphy follows from local normal convergence after the indicated parameterization.
+\end{proof}
+
+
+\section{Extracting the leading Laurent array}
+Under the local hypotheses of Theorem~\ref{thm:rapid}, leaving \eqref{eq:rapid} aside, we first show that the leading array gives zero in the filtered joint formula for some sufficiently large \(J\).
+
+Take a closed disc about \(w_0\) inside the given disc, and a compact path from \(\rh w>1\) to its circumference in \(U\). The union has a connected relatively compact open neighborhood \(O\) with closure contained in \(U\cup\{w_0\}\). Each
+\(f_{kl}^{\sigma,\tau}(w)=(w-w_0)^h L_{kl}^{\sigma,\tau}(w)\)
+is holomorphic there, including at \(w_0\). It satisfies \eqref{eq:poly} on \(O\) with a single \(B\). Indeed \(\log^+|f|\) is subharmonic, and the area mean inequality on small fixed-radius discs about \(\overline O\) gives the result by \eqref{eq:log}, enlarging \(O\) slightly inside the same regular region for the \(f\)'s.
+
+Choose \(J>B+2\). Multiply \eqref{eq:filtered} by \((w-w_0)^h\) and use the \(f\)'s inside \eqref{eq:I}. By Lemma~\ref{lem:shift} both sides are holomorphic on \(O\) and agree there by the identity theorem. At \(w_0\) the left side vanishes. With \(C_d^\eta(z)\) denoting \eqref{eq:C} with \(L\) replaced by \(a\) from Theorem~\ref{thm:rapid}, the scalar phases of \(d\) retained, this gives
+\begin{align}\label{eq:zero}
+&\int_{\rh(s-w_0)=J+3/4}
+ P_J(w_0,s)\widehat\Phi(s) C_d^\eta(w_0-s)v^{1/2-s}\,\frac{ds}{2\pi\im}\\
+&\quad=\int_{\rh(s-w_0)=J+3/4}
+ P_J(w_0,s)\widehat\Phi(s) C_d^{-\eta}(w_0-s)v^{s-1/2}\,\frac{ds}{2\pi\im}
+                  \qquad(v>0).\nonumber
+\end{align}
+
+\begin{prop}\label{lem:reflect}
+Without imposing \eqref{eq:rapid}, the gamma sums \(C_d^\eta\) with the leading coefficients admit meromorphic continuation from a left half-plane to the entire \(z\)-plane. As meromorphic functions of \(s\),
+\begin{equation}\label{eq:reflection}
+ \widehat\Phi(s) C_d^\eta(w_0-s)=
+       \widehat\Phi(1-s) C_d^{-\eta}(w_0+s-1).
+\end{equation}
+\end{prop}
+\begin{proof}
+The \(a\)'s have polynomial growth of degree at most \(B\). Thus the gamma sums converge normally away from the indicated pole positions for \(\rh z<-B-2\). The resulting functions are meromorphic there by clearing factors for the finitely many indices meeting any given compact set.
+
+For an arbitrarily large integer \(J>B+4\) let \(f_J(v)\) be the common value in \eqref{eq:zero}. Put \(R=\rh w_0+J+3/4\). In each integral separately we may vary the line to any real part from \(R-1/8\) to \(R+1/8\). Indeed all \(G\)-arguments avoid nonpositive integers, the estimates in Lemma~\ref{lem:shift} hold with \(1/8\) to spare, and the contour can be moved term by term. Therefore
+\[
+ |f_J(v)|\ll
+ \begin{cases} v^{1/2-R-1/8}&v\ge1,\\
+                v^{R+1/8-1/2}&0<v\le1.
+ \end{cases}
+\]
+The first bound uses the first integral and the second uses the second. It is the equality of the two integrals for the leading coefficients that makes both bounds available for one function.
+
+It follows that
+\[
+ M_J(s)=\int_0^\infty f_J(v)v^{s-1/2}\dmu v
+\]
+is holomorphic in \(1-R-1/8<\rh s<R+1/8\). Fourier inversion in \(\log v\) identifies it on \(\rh s=R\) with
+\[
+       P_J(w_0,s)\widehat\Phi(s) C_d^\eta(w_0-s).
+\]
+Indeed the integrand on the line after removing \(v^{1/2-s}\) is continuous and integrable, and the transform back is absolutely convergent by the displayed bounds. On \(\rh s=1-R\) the second formula in \eqref{eq:zero}, with \(s\mapsto1-s\), likewise gives
+\[
+       P_J(w_0,s)\widehat\Phi(1-s) C_d^{-\eta}(w_0+s-1).
+\]
+Divide \(M_J(s)\) by the common filter as a meromorphic function. On each side it agrees with the corresponding unfiltered product in the overlap with its convergence half-plane, by the identity theorem. For larger \(J\) the quotients agree on the smaller strips since they agree on their common right overlap. The strips exhaust the plane. Dividing also by the respective \(\widehat\Phi\)-factors proves both continuations and \eqref{eq:reflection}.
+\end{proof}
+
+\section{Separation and poles at reflected arguments}
+For \(k\in\Z,\ m\ge1\) consider \(s_0=w_0+m+\im y_k\) and
+\[
+              z'_0=2w_0-1+m+\im y_k .
+\]
+We have \(\rh z'_0>0\). The poles of \(\widehat\Phi(1-s)\) are at the positive odd integers. As \(0<\rh w_0<1\), \(s_0\) misses them. Both archimedean factors in \eqref{eq:reflection} are finite and nonzero there. Consequently
+\begin{equation}\label{eq:nopole}
+ C_d^\eta\text{ is regular at }-m-\im y_k
+ \quad\Longleftrightarrow\quad
+ C_d^{-\eta}\text{ is regular at }z'_0 .
+\end{equation}
+Under \eqref{eq:rapid} the right-hand regularity follows directly. On any compact set in the full plane, the \(G\)-factors away from poles grow at most polynomially in their indices. Only finitely many indices have poles there. After clearing those poles the gamma sum is locally normally convergent. Every gamma argument at \(z'_0\) has positive real part. Thus \eqref{eq:nopole} gives regularity on the left as well.
+
+Write \(a_{kl}^{d,\sigma,\tau}=d_1^{-\im y_k}d_2^{-\im y_l}a_{kl}^{\sigma,\tau}\). Fix \(k,d\) and put for \(r\ne0\)
+\[
+ X_{\sigma,\tau}(r)=a_{k,k+r}^{d,\sigma,\tau}
+                  +a_{k+r,k}^{d,-\tau,-\sigma},
+ \qquad
+ P_m(y)=\prod_{j=1}^m\frac{j}{j-\im y}.
+\]
+The notation \(P_m(y)\) here has a single real argument and denotes a moment, distinct from the two-variable filter. By (b) the coefficients with \(k=l\) vanish in the leading array. Thus \eqref{eq:nopole} gives for all \(m\ge1\)
+\begin{equation}\label{eq:rows}
+ 0=\sum_{r\ne0} P_m(y_r)\sum_{\sigma,\tau}
+    (\sigma\tau)^m G_{-\eta\tau}(\im y_r) X_{\sigma,\tau}(r).
+\end{equation}
+Indeed the two factors obey
+\[
+ \Res_{z=-m}G_\xi(z)=\frac{(2\pi\im\xi)^m}{m!},\qquad
+ G_\xi(-m+\im y)=\frac{(2\pi\im\xi)^m}{m!}G_\xi(\im y)P_m(y)
+             \quad(y\ne0).
+\]
+Multiply the residue by \((m!)^2/(2\pi)^{2m}\) and in the column term interchange \((\sigma,\tau)\) with \((-\tau,-\sigma)\). The formulas follow from gamma recurrence. Normal convergence justifies taking residues.
+
+\begin{lem}\label{lem:moment}
+Suppose \(\sum_{r\in\Z}|c_r|<\infty\). If \(\sum_r c_rP_m(y_r)=0\) for all positive \(m\) of one fixed parity, all \(c_r\) vanish.
+\end{lem}
+\begin{proof}
+Put \(F(u)=\sum_r c_r e^{\im y_r u}\), a continuous periodic function of period \(\ell\). The beta integral gives
+\[
+ P_m(y)=m\int_0^1 x^{m-1}(1-x)^{-\im y}\,dx.
+\]
+If \(m=m_0+2j\) with \(m_0=1\) or \(2\), our hypothesis says
+\[
+      \int_0^1 (x^2)^j x^{m_0-1}F(-\log(1-x))\,dx=0
+                        \qquad(j\ge0).
+\]
+Polynomials in \(x^2\) are dense in \(C[0,1]\) by polynomial approximation applied after the continuous inverse \(t\mapsto\sqrt t\). The density multiplying the polynomial is bounded and continuous on \(0<x<1\). Testing with continuous functions supported inside this interval shows it vanishes throughout it. Thus \(F\) is zero for every \(u>0\), and all Fourier coefficients vanish.
+\end{proof}
+
+Apply the lemma to \eqref{eq:rows} for the two parities. The hypotheses hold by \eqref{eq:rapid} and \(G_\xi(\im y_r)\ll_\ell(1+|r|)^{-1/2}\) for \(r\ne0\). Adding and subtracting the two equations isolates \(\sigma\tau=\delta\) for each \(\delta=\pm1\). For fixed \(r,\delta\) the two phases give a matrix on \(X_{\delta,1},X_{-\delta,-1}\) with determinant
+\[
+  G_-(\im y_r)^2-G_+(\im y_r)^2
+       =(2\pi)^{-2\im y_r}\Gamma(\im y_r)^2
+               (e^{\pi y_r}-e^{-\pi y_r})\ne0 .
+\]
+All the \(X\)'s vanish. Finally changing \(d=M\) to \(Mb\) multiplies the two terms in \(X_{\sigma,\tau}\) by
+\(b_1^{-\im y_k} b_2^{-\im y_{k+r}}\) and
+\(b_1^{-\im y_{k+r}} b_2^{-\im y_k}\).
+These are different, since equality would imply \((b_1/b_2)^r=\lambda^j\) for some integer \(j\). In \(K\) the left side comes from \((b/\bar b)^r\) with nonzero valuation at the chosen split prime and the right side from a unit. Both terms are therefore zero separately. This holds for every \(k\in\Z\) and every \(r\ne0\). Together with (b) it contradicts the choice of \(h\), proving Theorem~\ref{thm:rapid}.
+
+\section{What a polynomial leading array would require}
+The meromorphic continuation of Proposition~\ref{lem:reflect} imposes a further restriction even when the leading coefficients are only polynomially bounded. The next assertion concerns poles of the auxiliary function in \(z\), separate from the original pole in \(w\).
+
+\begin{thm}\label{thm:family}
+Under the local hypotheses of Theorem~\ref{thm:rapid}, take any nonzero entry of the leading array with indices \(k,l\). For this \(k\), some fixed \(d,\eta\), some parity \(p\), and some interval \(I\) of positive length modulo \(\ell\), the continuation of \(C_d^{-\eta}\) has a simple pole at
+\[
+                   2w_0-1+m+\im y_k
+\]
+for all sufficiently large \(m\equiv p\bmod2\) with \(\log m\bmod \ell\in I\).
+\end{thm}
+\begin{proof}
+Set \(r=l-k\ne0\). By the two nonsingular systems above, we can fix \(d,\eta,p\) for which
+\[
+ c_t=\sum_{\sigma,\tau}
+    (\sigma\tau)^p G_{-\eta\tau}(\im y_t)X_{\sigma,\tau}(t)
+                  \quad(t\ne0)
+\]
+has \(c_r\ne0\). It grows at most polynomially in \(|t|\). For \(m>B+3\) of this parity the normalized residue of \(C_d^\eta\) on the left of \eqref{eq:nopole} is
+\[
+ R_m=\frac{(m!)^2}{(2\pi)^{2m}}\Res_{z=-m-\im y_k} C_d^\eta(z)
+                   =\sum_{t\ne0} P_m(y_t)c_t
+\]
+by the same computation as \eqref{eq:rows} in the left half-plane of convergence. The diagonal is absent.
+
+For each fixed real \(y\) one has \(P_m(y)m^{-\im y}\to\Gamma(1-\im y)\), by substituting \(u=m(1-x)\) in the beta integral and dominating \((1-u/m)^{m-1}\) on \(0<u<m\) by \(e^{-u/2}\) for \(m\ge2\). For \(m\ge j\), bounding the first \(j\) factors of \(P_m\) separately gives \(|P_m(y)|\le j!|y|^{-j}\) for \(y\ne0\). Take \(j\) large enough to dominate the polynomial growth with an absolutely summable sequence. Thus
+\[
+  R_m-F(\log m)\longrightarrow0,\qquad
+  F(x)=\sum_{t\ne0}\Gamma(1-\im y_t)c_t e^{\im y_t x}.
+\]
+The periodic function \(F\) is continuous, and nonzero by its coefficient at \(r\). Choose \(I\) with a positive lower bound for \(|F|\) on it. The permitted \(m\)'s include integers of the chosen parity in intervals \((e^{a+n\ell},e^{b+n\ell})\) of growing length. The residues are nonzero for all sufficiently large such \(m\). The poles are at most simple, and \eqref{eq:reflection} transfers them to the indicated positions.
+\end{proof}
+
+\begin{cor}\label{cor:weighted}
+For at least one phase \(\eta'\) and one choice of signs \(\sigma,\tau\), rapid decay fails for the weighted array
+\[
+ |a_{kl}^{\sigma,\tau}|\,
+ \exp\big(-\pi\max(0,\eta'\sigma y_k)-\pi\max(0,-\eta'\tau y_l)\big).
+\]
+\end{cor}
+\begin{proof}
+If all these arrays were rapidly decreasing, the gamma expansion of each \(C_d^{\eta'}\) would converge locally normally throughout the positive half-plane by Stirling's estimate. In fact it would be meromorphic on the full plane after clearing the local gamma poles, hence would give the continuation of Proposition~\ref{lem:reflect}. This contradicts Theorem~\ref{thm:family}.
+\end{proof}
+
+\subsection*{Open cases}
+When distinct poles accumulate at a boundary point, there may be no punctured disc on which to identify the continuation. An isolated location shared by infinitely many indices may have unbounded orders. Even with bounded orders, polynomial growth permits a continued gamma sum to have poles at positive real parts outside its region of convergence. The proof forces a specific infinite collection of these poles if such an obstruction occurs. It does not exclude that collection.
+
+\begin{thebibliography}{9}
+\small
+\bibitem{period} \emph{Real quadratic orbits and the missing twists}, working manuscript, 21 December 2026, \texttt{period.pdf}.
+\bibitem{moments} \emph{Exponential bounds suffice for the residue argument}, working manuscript, 21 December 2026, \texttt{moments.pdf}.
+\end{thebibliography}
+\end{document}

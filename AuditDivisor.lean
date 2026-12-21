@@ -1,0 +1,3 @@
+import DivisorDefect
+import DivisorRoot
+import DivisorFive

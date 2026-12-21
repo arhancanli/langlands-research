@@ -1,0 +1,20 @@
+exact local p=5, r=2, f=1, |R|=25, sign=+1, z=20, pairs=8000
+exact local p=7, r=2, f=1, |R|=49, sign=+1, z=42, pairs=74088
+exact local p=11, r=2, f=1, |R|=121, sign=+1, z=110, pairs=1331000
+exact local p=13, r=2, f=1, |R|=169, sign=+1, z=156, pairs=3796416
+exact local p=5, r=3, f=1, |R|=125, sign=-1, z=100, pairs=1000000
+exact local p=7, r=3, f=1, |R|=343, sign=+1, z=294, pairs=25412184
+exact local p=11, r=3, f=1, |R|=1331, sign=-1, z=4, pairs=5856400
+exact local p=5, r=4, f=1, |R|=625, sign=+1, z=4, pairs=1000000
+exact local p=7, r=4, f=1, |R|=2401, sign=+1, z=5, pairs=21176820
+exact local p=5, r=2, f=2, |R|=625, sign=+1, z=5, pairs=1800000
+exact local p=7, r=2, f=2, |R|=2401, sign=+1, z=5, pairs=27659520
+cyclotomic equalities=745, phase/sign negative controls=22
+finite spectrum moduli=17, correlations=630622, worst transform error=5.13e-15
+AFE: 1556 individual comparisons, 400 weighted moments in two grids, two splits, both signs
+Hurwitz worst individual=1.98e-12, worst projected=9.68e-14, closest wrong odd sign=0.0053
+real quadratic dual Poisson identity, cases=168, max error=5.64e-14, missing torsion worst=25.6
+paired divisors over Z, weighted gcd expansion, contributor pairs=82386
+local Euler projection and cleared coefficient Parseval, errors=4.49e-16, 8.88e-16
+determinant and line parameter divisibility patterns over Z, points=10290
+PASS. Floating point diagnostics are not interval bounds.

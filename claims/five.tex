@@ -1,0 +1,365 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=29mm,top=27mm,bottom=27mm,headheight=14pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs,xcolor,fancyhdr,microtype,enumitem}
+\definecolor{ink}{HTML}{172940}
+\definecolor{teal}{HTML}{086A68}
+\usepackage[colorlinks=true,linkcolor=teal,urlcolor=teal,citecolor=teal,pdftitle={Five-letter Artin parameters},pdfauthor={Research draft}]{hyperref}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\footnotesize\color{teal}\textsc{Langlands research}\enspace / \enspace Global reciprocity}
+\fancyhead[R]{\footnotesize\color{ink}Review draft \enspace 21 December 2026}
+\fancyfoot[L]{\footnotesize\color{ink}Five-letter Artin parameters}
+\fancyfoot[R]{\footnotesize\color{ink}\thepage}
+\renewcommand{\headrulewidth}{0.35pt}
+\setlength{\parskip}{3pt}
+\setlength{\parindent}{1em}
+\setlist{itemsep=3pt,topsep=4pt,leftmargin=1.6em}
+\setlength{\emergencystretch}{1.8em}
+\allowdisplaybreaks[2]
+\newtheorem{thm}{Theorem}
+\newtheorem{lem}[thm]{Lemma}
+\newtheorem{cor}[thm]{Corollary}
+\newtheorem{prop}[thm]{Proposition}
+\newcommand{\A}{\mathbb A}
+\newcommand{\C}{\mathbb C}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\OO}{\mathcal O}
+\newcommand{\GL}{\mathrm{GL}}
+\newcommand{\im}{\mathrm{i}}
+\newcommand{\dmu}{\,d^\times\!}
+\newcommand{\rh}{\operatorname{Re}}
+\newcommand{\inv}{^{-1}}
+\newcommand{\defeq}{\mathrel{\mathop:}=}
+\newcommand{\opp}{\overline n}
+\newcommand{\ad}{\mathfrak a}
+\newcommand{\ve}{\varepsilon}
+\newcommand{\wh}{\widetilde W}
+\newcommand{\mat}[4]{\left(\begin{smallmatrix}#1&#2\\#3&#4\end{smallmatrix}\right)}
+\newcommand{\bigo}{\mathrm{O}}
+\newcommand{\bk}{\mathrm K}
+\newcommand{\authnote}[1]{{\small\noindent\color{teal}#1\par}}
+
+\newcommand{\Gal}{\operatorname{Gal}}
+\newcommand{\Tr}{\operatorname{tr}}
+\newcommand{\Ind}{\operatorname{Ind}}
+\newcommand{\Res}{\operatorname{Res}}
+\newcommand{\imrep}{\operatorname{im}}
+\newcommand{\F}{\mathbb F}
+\newcommand{\SL}{\mathrm{SL}}
+\newcommand{\PGL}{\mathrm{PGL}}
+\newcommand{\Sp}{\mathrm{Sp}}
+\newcommand{\AG}{\operatorname{AGL}}
+\newcommand{\AGa}{\operatorname{A\Gamma L}}
+\newcommand{\sgn}{\operatorname{sgn}}
+\newcommand{\RZ}{\operatorname{RZ}}
+\newcommand{\Sym}{\operatorname{Sym}}
+\newcommand{\End}{\operatorname{End}}
+\newcommand{\Ad}{\operatorname{Ad}}
+\newcommand{\ord}{\operatorname{ord}}
+\newcommand{\BC}{\operatorname{BC}}
+\newcommand{\Lw}{L^S}
+\begin{document}
+{\noindent\Large\bfseries\color{ink}Five-letter Artin parameters\par}
+{\noindent\large\color{ink}Descent, multiplicities of real zeros and the two spin signs\par}
+\smallskip
+\authnote{Research draft. Conditional on the inputs specified below. No independent review or priority claim.}
+
+\begin{abstract}
+Starting with two binary matches, we study nonabelian simple and symmetric quotients on five letters, allowing arbitrary scalar extensions. For the symmetric quotient we obtain a test involving only real zeros of multiplicity at least five. In the ordinary case over the rationals the threshold is nine. For two further representations the remaining choices are signs at one cycle type each. A comparison after a suitable auxiliary extension detects either sign even if one inspects only primes splitting completely. The existence of a consistent choice of signs remains open in this argument.
+\end{abstract}
+
+\section{Input and conclusions}\label{intro}
+Let \(F\) be a number field and \(L/F\) Galois with group \(A_5\) or \(S_5\). Put \(E=L^{A_5}\), so \(E=F\) in the first case. Write \(G_F\) for the absolute Galois group. For the symmetric group write \(\ve\) for the sign character. A parameter here is a continuous finite-image complex representation of \(G_F\). We study irreducible parameters whose projectivizations factor through \(\Gal(L/F)\). This includes every irreducible from a finite central extension of the specified quotient with the specified quotient map. All conclusions allow finite character twists.
+
+A weak match is an isobaric automorphic representation with the prescribed unramified polynomials outside finitely many places. A strong match has the prescribed Langlands parameters at all places, including infinity. Use the normalizations of \cite[\S2]{goel}. Our principal input, denoted by \(\mathrm B(E)\), is the existence of cuspidal matches over \(E\) for finite lifts of the two inequivalent icosahedral embeddings of \(\Gal(L/E)\) into \(\PGL_2(\C)\). One lift of each suffices, since different lifts differ by a finite-order character.
+
+\begin{thm}\label{main}
+Assume \(\mathrm B(E)\), the transfers and local recovery specified below, and Liu's one-sided comparison \cite[Theorem~14.1]{liu}.
+\begin{enumerate}[label=\textup{(\roman*)}]
+\item For \(A_5\), all the parameters above have strong cuspidal matches. This part needs no one-sided comparison.
+\item For \(S_5\), suppose \(\zeta_L\) has no real zero of order at least five in \(1/2<s<1\). All ordinary irreducibles and their twists have strong cuspidal matches. The same holds for the spin four induced from a plane over \(E\).
+\item For the remaining spin four and six, there are cusps matching at every good place up to a common sign on the spectrum. A sign can affect the spectrum only at the indicated class.
+\[
+\begin{array}{c|c|c|c}
+ &\text{class in }S_5&|\Tr|^2\text{ there}&
+ \text{power giving scalars}\\\hline
+ X\text{ of degree }4 &(12)(345)&3&6\\
+ Y\text{ of degree }6 &(1234)&2&4
+\end{array}
+\]
+The same zero hypothesis as in (ii) is used. The two possible global descents in each row differ by \(\ve\).
+\item If \(\zeta_F\) has no real zero in that interval, the threshold five can be increased to nine for (ii) and the \(X\) row. In particular this applies over \(\Q\). The \(Y\) row retains threshold five.
+\end{enumerate}
+\end{thm}
+
+The zero conditions concern the field \(L\) itself, even when the parameter needs a larger scalar field. Sections~\ref{four} and~\ref{six} give more precise simultaneous-zero conditions. The weaker requirement here is useful for separating the argument from the much stronger claim of \cite[Theorem~1.1]{liu}. We do not verify that claim here.
+
+\begin{thm}\label{split}
+Fix a row of (iii) and a descent. Let \(M/F\) be any solvable Galois extension of degree coprime to six for \(X\), or odd for \(Y\). Among good finite places of \(F\) splitting completely in \(M\), let \(D\) consist of those at which the chosen descent has the wrong sign and the sign affects the spectrum. If
+\begin{equation}\label{sparse}
+ \sum_{\substack{v\in D\\Nv\le x}}\frac{\log Nv}{\sqrt{Nv}}\ll\log x ,
+\end{equation}
+the descent is a strong match. There is no additional zero hypothesis on \(M\) or its composita. In fact the comparison applies whenever the auxiliary base change and the scalar power conditions of Section~\ref{powers} hold.
+\end{thm}
+
+In particular, if neither choice works, \eqref{sparse} fails for both the agreement and disagreement sets on the indicated class in every such splitting set. The theorem does not assert that either set is small. Section~\ref{powers} also gives a version that tests other rational conjugacy classes.
+
+\subsection*{Antecedents and dependencies}
+Calegari \cite[\S\S2--4]{cal} constructs the spin four and uses its exterior square to study the ordinary five over \(\Q\). Goel \cite[\S8.3]{goel} gives a positive trace comparison for the ordinary five. The central \(A_5\) calculation also appears in \cite[Lemma~7.7 and Appendix~A]{solv}. We use all three arguments. The order tests below use the two partial square functions separately, after the odd supports have been restricted.
+
+We use prime cyclic base change and automorphic induction with local compatibility, the cyclic fibre theorem, isobaric multiplicity one and the Rankin--Selberg pole formula. The small transfers are the adjoint, tensor products for \(2\times2\) and \(2\times3\), cubic and fourth symmetric powers from degree two, the quadratic Asai transfer from degree two and Kim's exterior square in degree four. See \cite[\S7.2]{solv}, \cite[\S3]{cal} and \cite{kim}. We use the open-strip holomorphy of partial twisted exterior and symmetric squares from \cite{belt,takeda}. For the strong conclusions we use the weak-to-strong argument through degree seven in \cite{up}, including its ternary input where needed. Over totally real and CM fields one can use \cite[Theorem~D]{solv} directly. All sign and zero arguments are at good primes, except for boundedness of omitted factors, which is justified separately.
+
+If an isobaric transfer has unitary roots at good places, every cuspidal summand is unitary. Indeed the modulus of its central character is a norm power and that power vanishes by the good determinants. For a weak match to an irreducible finite parameter, the pole order at one of the Rankin product with the dual is one by Brauer induction, nonvanishing of Hecke functions and the dimension of the invariant endomorphisms. The isobaric pole formula then gives a single cusp with multiplicity one. This also checks the cuspidality input when composing transfers.
+
+\section{The two double covers}
+Write \(H=\SL_2(\F_5)\) and let \(P\) be the inverse image of \(\PGL_2(\F_5)\) in \(\SL_2(\F_{25})\). Under the exceptional isomorphism \(\PGL_2(\F_5)\simeq S_5\) the images of \(H,P\) are \(A_5,S_5\), with common scalar kernel generated by \(z=-I\). One can check the isomorphism directly by the faithful action on the five Sylow two-subgroups of \(\mathrm{PSL}_2(\F_5)\) under conjugation. In the matrix model
+\[
+ P=\{(\sqrt2)^u A: u=0,1,\ A\in\GL_2(\F_5),\ 2^u\det A=1\}.
+\]
+Lifts of projective involutions square to \(z\), since the only nontrivial linear involution in this special linear group is \(z\). Lifts of distinct commuting involutions with nonidentity product anticommute, by squaring the product.
+
+\begin{lem}
+Every irreducible projective representation of either quotient is represented by an ordinary irreducible of the quotient or by an irreducible of the indicated cover on which \(z\) acts by \(-1\).
+\end{lem}
+\begin{proof}
+For completeness the relevant multiplier with coefficients in \(\C^\times\) has order at most two. Restriction to a Sylow subgroup is injective on the corresponding primary part by restriction and corestriction. The odd Sylows are cyclic, and scalars have all roots. For the Klein four group normalize the two generating lifts to involutions. Their commutator is then a sign determining the extension class. In the dihedral group of order eight normalize lifts to \(r^4=s^2=1\). The remaining relation has the form \(srs^{-1}=\delta r^{-1}\), where \(\delta^4=1\). Replacing \(r\) by a fourth root of unity times \(r\) changes \(\delta\) by its square. These relations determine the extension by writing every element as a scalar times \(r^j s^k\). Thus there are at most two classes. Anticommutation on a Klein four detects the nontrivial one in both covers. Matching multipliers by a scalar cochain gives the assertion.
+\end{proof}
+
+Choose a section of the appropriate cover and compose with \(G_F\) to get \(p(g)\), with factor set \(c(g,h)=p(g)p(h)p(gh)^{-1}\) viewed as a sign. Tate's lifting theorem \cite[Theorem~5.4]{cm} supplies a continuous finite-valued scalar \(a(g)\) such that
+\[
+ a(gh)=a(g)a(h)c(g,h),\qquad d=a^2.
+\]
+Indeed the sign obstruction vanishes with coefficients in the discrete group \(\Q/\Z\), and the image of the correcting cochain is finite by compactness. Hence \(d\) is a finite-order character. For a spin model \(T\) write \(aT\) for \(g\mapsto a(g)T(p(g))\). This is a linear representation. At a good prime we may divide a spectrum by \(a(g)\) using the same choice of lift throughout the calculation. A simultaneous sign change of scalar and lift has no effect. Linear parameters with conjugate projectivizations differ after conjugation by a finite-order character, by multiplicativity. This explains why this single scalar normalization suffices even for the central extensions in Section~\ref{intro}.
+
+\subsection{The even subgroup}
+Let \(\alpha,\beta\) be the two determinant-one complex planes on \(H\). They come from the two rotation actions of \(A_5\) on the self-dual and anti-self-dual two-forms of the real deleted permutation space. The two rotations have distinct traces on a five-cycle and are exchanged by an odd permutation \cite[Appendix~A]{solv}. Pull back through \(\mathrm{SU}_2\to\mathrm{SO}_3\). Their factor sets represent the same nontrivial multiplier as \(H\), by the involution calculation. Linearizing on \(H\) preserves determinant one since \(H\) is perfect. Indeed its commutator projects onto \(A_5\) and contains \(z\) by anticommutation.
+
+Here is a character check. Use the conjugacy classes in \(A_5\) of sizes \(1,15,20,12,12\) in order of element orders \(1,2,3,5,5\). At order two each plane has eigenvalues \(\pm i\), at order three use the lift of order three and the two primitive cubic roots, and at order five use the lift of order five. For the latter the pairs \(\zeta_5^{\pm1}\), \(\zeta_5^{\pm2}\) occur in opposite orders in the two planes. The other lift negates both planes. We use \(\zeta_j=\exp(2\pi i/j)\). Taking symmetric powers of these pairs gives the list
+\begin{equation}\label{even}
+ 1,\ \Ad\alpha,\ \Ad\beta,\ \alpha\otimes\beta,\ \Sym^4\alpha,\quad
+ \alpha,\ \beta,\ S=\Sym^3\alpha,\ B=\Sym^5\alpha .
+\end{equation}
+In particular \(S=\Sym^3\beta\), \(\Sym^4\alpha=\Sym^4\beta\) and
+\[
+ B=\alpha\otimes\Ad\beta=\beta\otimes\Ad\alpha,\qquad
+ \wedge^2 S=1+\Sym^4\alpha .
+\]
+Equalities of representations denote isomorphisms. For a check on irreducibility the squared absolute traces of \(S,B\) on the five classes are respectively \((16,0,1,1,1)\) and \((36,0,0,1,1)\). Both weighted averages are one. The tensor and fourth power have traces \((4,0,1,-1,-1)\) and \((5,1,-1,0,0)\). The planes and their adjoints are the two inequivalent pairs above. The degree squares sum to \(120\), exhausting \(H\).
+
+The two matched lifts are \(a\alpha,a\beta\) on \(G_E\), after twisting. The adjoints, tensor corrected by \(d^{-1}\), fourth power corrected by \(d^{-2}\), cube corrected by \(d^{-1}\), and the tensor of the first plane with the other adjoint give all the required matches. Here and below \(d\) on an extension means its restriction. This proves (i) and supplies the upper-field input for every subsequent descent.
+
+\subsection{Ordinary and spin extensions}
+Write \(V\) for the ordinary deleted permutation four, \(U=\wedge^2 V\) and \(W=\Sym^2V-1-V\). The removed summands come from the invariant form and coordinate multiplication projected off the constants. We give the character data needed below.
+\[
+\begin{array}{c|rrrrrrr}
+ & 1 & 2^2 & 3 & 5 & 2 & 4 & (2,3)\\\hline
+\text{size}&1&15&20&24&10&30&20\\
+V&4&0&1&-1&2&0&-1\\
+U&6&-2&0&1&0&0&0\\
+W&5&1&-1&0&1&-1&1
+\end{array}
+\]
+Thus \(1,\ve,V,V\ve,W,W\ve,U\) are all ordinary irreducibles, \(\det W=1\), and the action on the six Sylow five-subgroups has character \(1+W\ve\). The last identity follows by counting fixed points on \(\mathbb P^1(\F_5)\), or from the normalizer of order twenty. We will use
+\begin{equation}\label{Wops}
+ \wedge^2W=V\ve+U,\qquad \Sym^2W=1+V+W+W\ve .
+\end{equation}
+
+The first spin four is induced from \(\alpha\) on \(H\). For the other spin models extend \(S,B\) to \(P\), calling the results \(X,Y\). Invariance follows from \eqref{even}. For an index-two extension rescale an intertwiner for an odd generator so its square is the prescribed action of the square, possible by Schur's lemma. This gives two choices differing by \(\ve\). The five spin degrees \(4,4,4,6,6\) account for the remaining \(120\) in the sum of squares.
+
+Both \(X,Y\) have determinant one. A lift \(t\) of a transposition is conjugate to \(zt\) by a lift of a disjoint transposition. Its eigenvalues are equally many \(i,-i\). This gives determinant one, and the even subgroup has no characters. The restriction of \(\wedge^2 X\) is \(1+W|_{A_5}\), and the trace at \(t\) is two. Consequently
+\begin{equation}\label{Xops}
+ \wedge^2 X=1+W .
+\end{equation}
+
+The six has an elementary induction model. In \(P\) let \(K\) be the upper triangular subgroup of order forty, generated by the upper unitriangular group and \(o=\sqrt2\,\mathrm{diag}(1,3)\) of order eight. Use the character trivial on the unipotent subgroup, sending \(o\) to \(\zeta_8\). The center acts by \(-1\). On \(H\) the induced character is \(B\). In fact a lift of order five fixes one projective line with character one, an element over order three fixes none, and at a projective involution in \(A_5\) the two fixed lines contribute opposite fourth roots. This accounts also for the negatives of the lifts. Thus induction is irreducible. Odd elements of orders two and six in the quotient have no fixed lines, as the order-twenty point stabilizer has no transposition or element of order six. The remaining thirty odd permutations are four-cycles. By the character norm their lifts have squared absolute trace two. Twisting gives the other extension.
+
+The dual \(Y^\vee\) is \(Y\) or \(Y\ve\). At a four-cycle the square spectrum is three each of \(i,-i\) by \eqref{even}. Thus the trace has the form \(b\zeta_8+c\zeta_8^{-1}\) with \(b,c\) odd, and \(b^2+c^2=2\). Determinant one forces \(b=c\), so this trace is real and nonzero. Hence \(Y^\vee=Y\). The character formula for squares gives
+\begin{equation}\label{Yops}
+ \wedge^2Y=1+V+W+W\ve,\qquad \Sym^2Y=V\ve+W\ve+2U .
+\end{equation}
+For example the squared trace of \(Y\) in the order of the preceding table is \((36,0,0,1,0,2,0)\). The trace on the square of the lift is \((6,-6,0,1,-6,0,0)\). Adding and subtracting these rows and dividing by two verifies \eqref{Yops}.
+
+\section{The descents and a comparison principle}
+From now on \(L/F\) has group \(S_5\). The match for \(U\) is quadratic induction of the first adjoint, since the two adjoints are exchanged. The induced spin four is obtained by quadratic induction of \(a\alpha\). For \(V\) take the Asai transfer of the latter plane. The Galois tensor induction agrees projectively with \(V\) on \(G_E\) by \eqref{even}. Its projective centralizer there is trivial. A projective centralizer defines a self-twist on \(A_5\), which is trivial by perfectness. Schur's lemma then makes the centralizing matrix scalar. Comparing conjugation on \(G_E\) shows the projective agreement extends to \(G_F\). A single finite character corrects the Asai transfer. This is Calegari's construction. Twisting gives \(V\ve\).
+
+The upper cusps corresponding to \(W,aX,aY\) are invariant by multiplicity one. Let \(\Omega,\Pi_X,\Pi_Y\) denote cuspidal descents. The central characters are finite by base change. For \(\Omega\) there is a unique choice of determinant one because the rank is odd, and consequently \(\Omega\) is self-dual. The other two descents will be studied with their roots divided by \(a(g)\) at a good Frobenius \(g\). At split places all spectra match. At nonsplit places the square spectra agree, including multiplicities, by local base change. This remains true after simultaneous scalar normalization. In particular all these roots are unitary.
+
+At every omitted place the restrictions of the three local parameters to the upper field have finite image with zero monodromy by the upper strong matches. At a nonsplit place the subgroup has index two, so the original image is finite as well and the monodromy vanishes. The same reasoning works at an archimedean place. In particular reciprocals and factors at all omitted places are regular and nonzero on the real interval \(s>1/2\). This observation will also apply after further cyclic base changes.
+
+\begin{lem}\label{compare}
+Form a quotient of completed standard, Rankin--Selberg and Artin functions, placing conductors in the completion. Assume bounded unitary spectra at good places and finite parameters at the remaining places. Omit a finite set \(S\) of rational primes and write the remaining logarithmic derivative as
+\[
+ -(\log R^S)'=\sum_{p\notin S,\ j\ge1} c(p,j)(\log p)p^{-js}.
+\]
+Suppose the coefficients are real and bounded.
+\begin{enumerate}[label=\textup{(\alph*)}]
+\item If the coefficients are nonnegative, the quotient is regular and nonzero at one and some good coefficient is positive, the completed quotient has a pole at a real \(\sigma\) strictly between \(1/2\) and \(1\).
+\item If \(\sum_{p\le x,\ p\notin S}|c(p,1)|(\log p)/\sqrt p\ll\log x\), every good coefficient vanishes.
+\end{enumerate}
+\end{lem}
+\begin{proof}
+We apply \cite[Theorem~14.1]{liu}. The completed quotient is meromorphic of finite order with the functional equation under \(s\mapsto1-\bar s\) followed by conjugation and multiplication by a unit scalar. This follows from the corresponding functional equations and unitarity, with Artin continuation by Brauer induction. The omitted gamma and Euler factors and their reciprocals are regular at the stated reals. In (a) absence of such a pole gives precisely the required real holomorphy, since the good products converge absolutely to the right of one. In (b) partial summation gives absolute convergence of the first-power series for \(\rh s>1/2\). The remaining powers converge absolutely there by boundedness. Integrating the series, or using the logarithm directly, gives holomorphy and nonvanishing of the good quotient there. This verifies the real hypothesis of the cited theorem in both cases.
+\end{proof}
+
+We will also use a simpler consequence of a nonnegative comparison. If the quotient is regular and nonzero at one, the sum of \(1/Nv\) over places with a first-power discrepancy bounded below by a positive constant is finite. Indeed the logarithm on the real line to the right of one remains bounded, and the terms are nonnegative. By Chebotarev a whole conjugacy class cannot be exceptional in this sense. In our applications the logarithm of the good quotient has contributions
+\(\sum_{v,k\ge1}\Delta_v(k)(Nv)^{-ks}/k\).
+The coefficient \(c(p,j)\) is the sum of \(f_v\Delta_v(j/f_v)\) for \(v\mid p\) with residue degree \(f_v\mid j\). Thus no cancellation occurs if the local discrepancies are nonnegative.
+
+\section{The ordinary five and the spin four}\label{four}
+Start with the ordinary five. The determinant and self-duality give the following possibilities on odd classes, where \(r=\Tr W(g)\) and \(t=\Tr\Omega_v\) denotes the trace of the unramified spectrum.
+\[
+\begin{array}{c|c|r|c|c}
+ &\text{square spectrum}& r &t &(2t-1)^2-(2r-1)^2\\\hline
+ 2&1,1,1,1,1 &1&5,1,-3&80,0,48\\
+ 4&1,1,1,-1,-1 &-1&3,-1&16,0\\
+ (2,3)&1,\zeta_3,\zeta_3,\zeta_3^{-1},\zeta_3^{-1}
+ &1&3,1,-1&24,0,8
+\end{array}
+\]
+For the second row the \(i,-i\) must occur together. In the third row the real root is \(1\), and each conjugate pair has trace \(1\) or \(-1\). In each row the trace determines the spectrum. The last column is four times Goel's test in \cite[\S8.3]{goel}. It is the logarithmic comparison for the endomorphisms of \(2\Omega\boxplus\ve\) against those of \(2W+\ve\). Its nonnegativity holds at every odd power, by the same table at that power. Even powers agree. Both endomorphism functions have pole order five at one by irreducibility and the pole formula. Hence each odd class has good places with the correct spectrum, even without any zero hypothesis.
+
+\subsection{The exterior sign}
+Kim's exterior square of \(\Pi_X\) is isobaric with unitary summands by the good spectra. Over \(E\) it is \(d\boxplus d\Omega_E\), by the upper match and \eqref{Xops}. Both constituents are invariant and distinct. By the cyclic base change theorem, a cusp becoming reducible would give a pair of distinct exchanged constituents of equal degree. Thus over \(F\) the exterior square has the form
+\[
+ d\eta_1\ \boxplus\ d\eta_2\Omega,\qquad \eta_i\in\{1,\ve\}.
+\]
+Since \(\wedge^2\Pi_X\) agrees with its dual twisted by \(\det\Pi_X\) on good factors, the unique degree-one constituent gives \(\det\Pi_X=(d\eta_1)^2=d^2\). Comparing determinants on the exterior square yields \(\eta_1\eta_2^5=1\), so \(\eta_1=\eta_2\).
+
+Choose a good transposition at which the five agrees. The normalized four roots are \(i,-i\) with multiplicities \(a,4-a\). The number of positive ones on the normalized exterior square is \(a(4-a)\), which is \(0,3\) or \(4\). A negative common sign would give exactly two. Therefore
+\begin{equation}\label{ext}
+ \wedge^2\Pi_X=d\,(1\boxplus\Omega).
+\end{equation}
+This determines the exterior sign without using a zero hypothesis. Apply this identity at every good transposition. The right hand side after normalization would have six, four or two positive ones in the order of the first row. Only four works, so both spectra are correct there.
+
+At an element of type \((2,3)\) the four normalized roots are two choices among \(\pm i\) counted with multiplicity, one of \(\pm\zeta_{12}\) and one of \(\pm\zeta_{12}^{-1}\). The only possible products equal to one come from the first pair together and the last pair together. The exterior square contains at least two ones by \eqref{ext} and the real root of the five. Hence the two \(i\)-type roots have opposite signs, and the two remaining choices have equal signs. This leaves precisely the true list and its negative, of squared trace modulus three. Their exterior squares coincide. By \eqref{Xops} the five is correct there as well.
+
+At a four-cycle there are two choices from \(\pm\zeta_8\) and two from \(\pm\zeta_8^{-1}\), with multiplicities. Let \(a,b\) be the respective positive counts. The determinant gives \(a+b\) even. If the five is correct the exterior square has exactly two ones. Then
+\[
+ ab+(2-a)(2-b)=2,\qquad (a-1)(b-1)=0 .
+\]
+Parity gives \(a=b=1\), as required. Thus the only remaining possible error for \(\Omega\) is trace three at a four-cycle. At such a place the difference stays four at every odd power, and vanishes at every even power.
+
+\subsection{A simultaneous zero}
+Put \(R=\Lambda(s,\Omega)/\Lambda(s,W)\). The functions are regular and nonzero at one. The logarithmic differences just found are nonnegative. If any such error remains, Lemma~\ref{compare}(a) gives a real pole of order \(r\ge1\) at \(1/2<\sigma<1\). Drop all omitted factors simultaneously. At a good power the difference of exterior-square traces is
+\[
+ \frac{3^2-(-1)^2}{2}=4
+\]
+in the exceptional case, and zero otherwise, because the traces on the squared lists always agree. Therefore the following is an identity of meromorphic functions.
+\begin{equation}\label{wratio}
+ R^S=\frac{\Lw(s,\Omega)}{\Lw(s,W)}
+     =\frac{\Lw(s,\Omega,\wedge^2)}{\Lw(s,V\ve+U)} .
+\end{equation}
+By exterior-square holomorphy and cuspidality each denominator must have order at least \(r\) at \(\sigma\).
+
+Write \(z_0,e,v,b,w,h,u\) for the orders of the Artin functions of \(1,\ve,V,V\ve,W,W\ve,U\) at this point. The first four and the last are nonnegative by the matches already established. We have
+\[
+ w\ge r,\quad b+u\ge r,\quad w+h\ge0,\quad z_0+h\ge0.
+\]
+The third inequality follows by induction of \(W|_{A_5}\), which has a cuspidal match. The fourth follows from the permutation character \(1+W\ve\) on six letters, whose function is a Dedekind zeta function. This step allows the individual function for \(W\ve\) to have a pole. Artin factorization now gives
+\begin{align}
+ \ord_\sigma\zeta_L &= z_0+e+4v+4b+5(w+h)+6u \notag\\
+ &\ge (z_0+h)+w+4(w+h)+4(b+u)\ \ge 5r .\label{mult}
+\end{align}
+If \(z_0=0\) then \(h\ge0\) gives the bound \(9r\) directly. Over \(\Q\) the alternating zeta series excludes a real zero on this interval. This proves (ii) and the four-dimensional row of (iii), with the stated improvement. It suffices more generally that the two denominators in \eqref{wratio} have no common real zero there. The strong conclusion for the ordinary five follows by the recovery input.
+
+\section{The spin six}\label{six}
+For this section assume the ordinary matches have been obtained. At any good odd Frobenius power let \(t\) be the normalized trace of \(\Pi_Y\) at that power, and \(t_0\) the trace of the corresponding lift in \(Y\). Normalization uses the scalar raised to the same power as the Frobenius. On the transposition and \((2,3)\) classes \(t_0=0\). At a four-cycle write \(t=b\zeta_8+c\zeta_8^{-1}\), where \(b,c\in\{\pm1,\pm3\}\) by the square spectrum. Then
+\[
+ |t|^2-|t_0|^2=b^2+c^2-2\ge0 .
+\]
+These comparisons are exactly the endomorphism comparison, since the scalar is unitary. At every even class the difference vanishes. The quotient of the completed Rankin product of \(\Pi_Y\) with its dual by the Artin function of \(\End Y\) is regular and nonzero at one. Hence the first-power difference vanishes at some good places of each odd type.
+
+At such a transposition there are three roots each of \(i,-i\) in the normalized list. The normalized determinant is one there. Since \(\det\Pi_Y/d^3\) restricts trivially over \(E\), this proves \(\det\Pi_Y=d^3\). At a four-cycle of equality \(b^2+c^2=2\), and the parity of the negative count \((6-b-c)/2\) now gives \(b=c\). This exhibits a real nonzero normalized trace. Since the descent \(\Pi_Y^\vee\otimes d\) has the same base change as \(\Pi_Y\), the possibility that it equals \(\Pi_Y\otimes\ve\) is excluded at this place. We have proved
+\[
+ \Pi_Y^\vee\otimes d\simeq\Pi_Y .
+\]
+It follows that the normalized spectra are reciprocal and all normalized traces are real.
+
+The normalized partial exterior and symmetric squares have the same quotient against their corresponding finite models. Indeed the difference of their trace discrepancies at any power is the discrepancy on the square of that power, which vanishes. Write this common quotient as
+\begin{equation}\label{yratio}
+ T^S=
+ \frac{\Lw(s,\Pi_Y,\wedge^2\otimes d^{-1})}{\Lw(s,1+V+W+W\ve)}
+ =
+ \frac{\Lw(s,\Pi_Y,\Sym^2\otimes d^{-1})}{\Lw(s,V\ve+W\ve+2U)} .
+\end{equation}
+The product of these quotients is the partial endomorphism quotient. In particular we need no independent functional equation for \(T^S\). A positive discrepancy anywhere gives a real pole of that completed endomorphism quotient by Lemma~\ref{compare}(a). The omitted factors have no divisor there. Thus \(T^S\) has a pole of order \(r\ge1\), and both denominators in \eqref{yratio} have order at least \(r\) by twisted exterior and symmetric square holomorphy. All the individual orders are now nonnegative. We obtain
+\[
+ z_0+v+w+h\ge r,\qquad b+h+2u\ge r,\qquad \ord_\sigma\zeta_L\ge4r,
+\]
+the last by adding the first inequality to three times the second with the weights in \eqref{mult}. The order is always at least five. Indeed if \(u>0\) it is at least six, and if \(h>0\) at least five. Otherwise \(b\ge1\) and the first inequality gives at least one more. This excludes every positive discrepancy under (ii). Here too absence of the indicated simultaneous zeros would suffice.
+
+At a transposition equality forces three of each sign of \(i\). At type \((2,3)\) the three pairs have choices \(\pm\zeta_{12},\pm\zeta_{12}^{-1},\pm i\) with positive counts \(a,b,c\). Vanishing trace and vanishing cubed trace give, respectively,
+\[
+ a+b-2=0,\qquad a-b+2(c-1)=0,\qquad a-b-(c-1)=0 .
+\]
+Thus all counts are one. At a four-cycle the preceding parity test leaves two lists, negatives of each other. Each has scalar fourth power. This proves the six-dimensional row. In particular the unresolved supports of the two rows are disjoint.
+
+\section{Detecting signs by powers}\label{powers}
+We first give a sparse comparison in a form that does not presuppose any sign pattern. Let \(F'\) be a number field. Suppose the unitary isobaric sum \(\Sigma\) and the finite parameter \(\rho\) over \(F'\) have finite local parameters everywhere. Suppose at all unramified places outside finitely many rational primes the first traces agree except on a set satisfying \eqref{sparse}, with \(F'\) in place of \(F\). Then all good spectra agree.
+
+To see this, twist both sides by a finite Hecke character \(\chi\). Form the completed ratio
+\[
+ \frac{\Lambda(s,\Sigma\otimes\chi)\Lambda(s,\Sigma^\vee\otimes\chi^{-1})}
+      {\Lambda(s,\rho\otimes\chi)\Lambda(s,\rho^\vee\otimes\chi^{-1})}.
+\]
+Enlarge the omitted set by the rational primes under ramification of \(\chi\). Its local logarithmic coefficients are twice the real parts of the twisted differences. The rational first powers come only from places of absolute degree one, so Lemma~\ref{compare}(b) applies. Fix a good place \(v\mid p\) and an integer \(k\ge1\). Take \(\chi\) unramified at every place above \(p\) with local Frobenius values one except at \(v\), where a root of unity \(\xi\) can be prescribed arbitrarily by Grunwald--Wang \cite[Theorem~2.2]{wang}, allowing the global order to enlarge. The grouped coefficient for \(p^{f_v k}\) vanishes for every choice. Only the term
+\(2f_v\rh(\xi^k\Delta_v(k))\) varies, so \(\Delta_v(k)=0\). Equality of all power sums gives equality of the spectra. The use of arbitrary phases avoids a possible loss of imaginary parts or cancellation among places above one prime.
+
+\begin{proof}[Proof of Theorem~\ref{split}]
+Base change the chosen descent to \(M\) through a prime cyclic tower and restrict the finite parameter. The base-changed sum is unitary isobaric and has finite parameters at every place by local compatibility. The first traces agree with exceptions satisfying the same bound. Indeed the completely split places contribute at most \([M:F]\) times \eqref{sparse}. For all other unramified places the residue degree is at least two, so their total weight is
+\[
+ \ll_{M,F}\sum_{Nv\le\sqrt x}\frac{\log Nv}{Nv}\ll_{M,F}\log x
+\]
+by the elementary Chebyshev bound applied to rational primes. Apply the sparse comparison over \(M\).
+
+At \(v\) let \(j\) be its residue degree in \(M\). The resulting agreement is equality of the two lists of \(j\)-th powers. At a possible mismatch both original lists have a common scalar \(m\)-th power, with \(m=6\) for \(X\) and \(m=4\) for \(Y\). The scalar is the same because the ambiguity is a common sign and \(m\) is even. By hypothesis \(j\) is coprime to \(m\). Choose \(b\) with \(jb=1+qm\). If the scalar is \(c\), the map \(x\mapsto x^b c^{-q}\) recovers every original eigenvalue from its \(j\)-th power, with multiplicities. This proves the weak match over \(F\), and local recovery gives the strong one.
+\end{proof}
+
+The proof works for any Galois extension with the indicated compatible base change and residue degrees. One may even use a nonnormal extension with compatible base change when there is a coprime local degree at each possible mismatch and one tests all places admitting a degree-one extension. The splitting condition in the theorem is substantial. For example the sign field itself would see no mismatches at split places, and both signs disappear on squaring.
+
+\subsection{A more selective test}
+Let \(N/F\) be Galois with group \(D\), and suppose every irreducible of \(D\) has a strong match. A rational conjugacy class consists of conjugates of the generators of a fixed cyclic subgroup. Let \(C\) be any union of such classes. Suppose the set of mismatches at good places with Frobenius in \(C\) satisfies \eqref{sparse}. Write \(h_v\in D\) for a representative of the Frobenius. Then
+\begin{equation}\label{classforce}
+ h_v^k\in C\qquad\Longrightarrow\qquad \Delta_v(k)=0
+\end{equation}
+at every good place and every \(k\ge1\).
+
+In fact \(|D|1_C\) is an integral virtual character. Its coefficients are sums of conjugate character values over \(C\), algebraic integers fixed by the cyclotomic Galois group since that group acts by coprime powering. For each irreducible take the completed Rankin product of the descent against the given match, divided by the corresponding Artin product. Take the product with the indicated integer exponents, twisting the descent and its model simultaneously as above, and multiply by its contragredient version. All omitted parameters are finite. The coefficients at \(v,k\) acquire the common multiplier \(|D|1_C(h_v^k)\). The same absolute first-power estimate and phase variation prove \eqref{classforce}. For either row a mismatch has nonzero trace difference at every power coprime to \(m\), because that power remains in the exceptional class and preserves the sign. Thus even one such power in \(C\) rules out a mismatch at \(v\). Choosing \(C=\{1\}\) gives the splitting argument when the auxiliary matches are available. The proof by base change avoided those extra matches for solvable Galois extensions.
+
+\section{Examples and limits}
+Three rational quintics distinguish the archimedean inputs. Their discriminants are polynomial discriminants.
+\[
+\begin{array}{lrrl}
+ f(x)&\mathrm{disc}(f)&\#\text{ real roots}&
+ \text{quadratic factor at }p\\\hline
+ x^5-4x+1 &-259019&3& x^2+7x+7\ (13)\\
+ x^5-x-1 &2869&1& x^2+x+1\ (2)\\
+ x^5-20x^3+64x+1&86924450869&5& x^2+3x+9\ (17)
+\end{array}
+\]
+Each is irreducible modulo three by testing linear and monic quadratic divisors. At the displayed prime the factorization is squarefree of type \((2,3)\) by the absence of linear factors. Hence the group contains a five-cycle and a transposition, the cube of the latter type. Conjugating the transposition by the five-cycle gives a connected graph on five vertices and generates \(S_5\).
+
+For the first example \(E\) is imaginary quadratic. The candidate implication in \cite{angular}, with its finite-order holomorphy input, would provide \(\mathrm B(E)\). The second has double-transposition conjugation and a totally real \(E\). At every real place the two lifts have nonscalar involution, hence determinant \(-1\). Pilloni--Stroh as used in \cite[Lemma~7.7]{solv} gives this binary input. For the third the conjugation is trivial in the quotient, and this weight-one argument does not provide the two matches. The threshold-nine conclusion for the ordinary representations and the remaining sign questions are separate in all three examples.
+
+\subsection*{Verification boundary}
+The exact arithmetic in \texttt{check\_spin.py} runs through the 240 matrices, the nine even rows, the upper triangular induction and every possible normalized odd spectrum. The exterior and endomorphism tests leave \(1,1,2\) spectra for the four and \(1,2,1\) for the six in order of projective orders \(2,4,6\). Independent permutation and polynomial checks are in \texttt{check\_s5.py} and \texttt{check\_quintics.py}.
+
+The Lean files \texttt{SpinSelectors} and \texttt{SpinOrders} prove the integer comparisons and order bounds. \texttt{SpinPower} and \texttt{SpinMoments} prove the last spectral step over a characteristic-zero field. The latter needs only the first \(n_1+n_2\) positive power sums of the raised lists of lengths \(n_1,n_2\). It separates a root by multiplying by the linear factors for all competing roots and then compares multiplicities. The global descent, transfer, analytic comparisons and the unrestricted sign assertion have no formal proof in this development. In particular the two surviving signs in the exceptional cases cannot be distinguished by the local tests used here.
+
+\begin{thebibliography}{99}\small
+\bibitem{up} \emph{Recovering local Artin parameters}, companion draft (\texttt{upgrade.pdf}).
+\bibitem{angular} \emph{Finite-order tests and angular twists on \(\GL_2\)}, companion draft (\texttt{angular.pdf}).
+\bibitem{belt} D. Belt, \href{https://arxiv.org/abs/1108.2200}{On the holomorphy of exterior-square L-functions}, Theorems 5.2, 6.2.
+\bibitem{cal} F. Calegari, \href{https://math.uchicago.edu/~fcale/papers/S5.pdf}{The Artin conjecture for some \(S_5\)-extensions}, Math. Ann., \S\S2--4.
+\bibitem{cm} F. Calegari and B. Mazur, \href{https://math.uchicago.edu/~fcale/papers/calmazur2.pdf}{Nearly ordinary Galois deformations over arbitrary number fields}, Theorem 5.4.
+\bibitem{goel} D. Goel, \href{https://hexagonmath.org/pdf/2612.02011v1}{Finite group rules break the base-change barrier in Artin's (1923) conjecture}, 14 December 2026, \S\S2, 4 and 8.3.
+\bibitem{solv} D. Goel, \href{https://hexagonmath.org/pdf/2612.02004v1}{Langlands base change breaks the normality barrier in solvable extensions}, 14 December 2026, Theorem D, \S7 and Appendix A.
+\bibitem{kim} H. H. Kim, \href{https://doi.org/10.1090/S0894-0347-02-00410-1}{Functoriality for the exterior square of \(\mathrm{GL}_4\) and the symmetric fourth of \(\mathrm{GL}_2\)}, J. Amer. Math. Soc. 16 (2003).
+\bibitem{liu} B. Liu, \href{https://arxiv.org/abs/2612.28560}{Two alternative proofs of Artin holomorphy and the extended Riemann hypothesis, with applications}, Theorems 1.1 and 14.1, \S39.
+\bibitem{takeda} S. Takeda, \href{https://arxiv.org/abs/1506.04791}{On a certain metaplectic Eisenstein series and the twisted symmetric square L-function}, Theorem 7.1.
+\bibitem{wang} S. Wang, \href{https://arxiv.org/abs/1401.0389}{Grunwald--Wang theorem, an effective version}, Theorem 2.2.
+\end{thebibliography}
+\end{document}

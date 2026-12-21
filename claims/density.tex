@@ -1,0 +1,302 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=29mm,top=27mm,bottom=27mm,headheight=14pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs,xcolor,fancyhdr,microtype,enumitem}
+\definecolor{ink}{HTML}{172940}
+\definecolor{teal}{HTML}{086A68}
+\usepackage[colorlinks=true,linkcolor=teal,urlcolor=teal,citecolor=teal,pdftitle={Zeros in families of sextic twists},pdfauthor={Research draft}]{hyperref}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\footnotesize\color{teal}\textsc{Langlands research}\enspace / \enspace Global reciprocity}
+\fancyhead[R]{\footnotesize\color{ink}Review draft \enspace 21 December 2026}
+\fancyfoot[L]{\footnotesize\color{ink}Zeros in families of sextic twists}
+\fancyfoot[R]{\footnotesize\color{ink}\thepage}
+\renewcommand{\headrulewidth}{0.35pt}
+\setlength{\parskip}{3pt}
+\setlength{\parindent}{1em}
+\setlist{itemsep=3pt,topsep=4pt,leftmargin=1.6em}
+\setlength{\emergencystretch}{1.8em}
+\allowdisplaybreaks[2]
+\newtheorem{thm}{Theorem}
+\newtheorem{lem}[thm]{Lemma}
+\newtheorem{cor}[thm]{Corollary}
+\newtheorem{prop}[thm]{Proposition}
+\newcommand{\A}{\mathbb A}
+\newcommand{\C}{\mathbb C}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\OO}{\mathcal O}
+\newcommand{\GL}{\mathrm{GL}}
+\newcommand{\im}{\mathrm{i}}
+\newcommand{\dmu}{\,d^\times\!}
+\newcommand{\rh}{\operatorname{Re}}
+\newcommand{\inv}{^{-1}}
+\newcommand{\defeq}{\mathrel{\mathop:}=}
+\newcommand{\opp}{\overline n}
+\newcommand{\ad}{\mathfrak a}
+\newcommand{\ve}{\varepsilon}
+\newcommand{\wh}{\widetilde W}
+\newcommand{\mat}[4]{\left(\begin{smallmatrix}#1&#2\\#3&#4\end{smallmatrix}\right)}
+\newcommand{\bigo}{\mathrm{O}}
+\newcommand{\bk}{\mathrm K}
+\newcommand{\authnote}[1]{{\small\noindent\color{teal}#1\par}}
+
+
+\newcommand{\F}{\mathbb F}
+\newcommand{\Lw}{L^S}
+\newcommand{\Gal}{\operatorname{Gal}}
+\newcommand{\Ind}{\operatorname{Ind}}
+\newcommand{\ord}{\operatorname{ord}}
+\newcommand{\Nm}{\mathrm N}
+\newcommand{\bq}{\mathfrak q}
+\newcommand{\bp}{\mathfrak p}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\eexp}{\mathrm e}
+\newcommand{\ol}{\overline}
+\begin{document}
+{\noindent\Large\bfseries\color{ink}Zeros in families of sextic twists\par}
+{\noindent\large\color{ink}A longer detector and poles after quadratic base change\par}
+\smallskip
+\authnote{Research draft. We use Hu's unmarked moment estimates as inputs. The additional use of finite-order ERH is indicated separately.}
+
+\begin{abstract}
+We bound the number of twists by sextic residue symbols for which a fixed Hecke character has a zero in a right-hand rectangle. The exponent in Gao's count can be decreased using the independent length in the inverse second moment. Short sixth and eighth moments give a further decrease. A consequence concerns poles of unitary Weil functions with a negative induction term over a quadratic extension. For each fixed \(a>(\sqrt{190}-4)/12\), all but a power-saving exceptional set in the family are free of poles with real part at least \(a\) up to a small power of the family parameter, subject to the nonpolar hypotheses below. We construct examples with irreducible finite-image parts in every even dimension at least eight.
+\end{abstract}
+
+\section{The count}
+We use the setting of Hu \cite[Propositions 3.1--3.2]{hu}. Let \(F\) contain \(\mu_{12}\), and fix a sufficiently large finite set \(S\), including the archimedean places, the primes above 6 and all fixed ramification, with \(\OO_{F,S}\) principal. We use exterior ideals, supported away from \(S\), and write \(q_b\) for the absolute norm. Use the allowed generators of \cite{hu} modulo sixth powers of \(S\)-units. The symbol \(\chi_u(b)\) is the sextic residue symbol of \(u\) modulo \(b\), with its zero value on a common prime factor. The variable \(u\) runs over elements of \(\OO_{F,S}\) with every exterior valuation between 0 and 5, modulo sixth powers of \(S\)-units. We write \(q_u\) for the exterior norm. There are finitely many unit classes above each ideal. We call one such \(u\) a row.
+
+Fix a unitary Hecke character \(\psi\) of \(F\), in the orientation of \cite[Proposition 3.2]{hu}. More precisely the angular weights of \(\psi\) and the calibrating character \(\Lambda\) must differ at some complex place. This holds in particular if all angular weights of \(\psi\) are zero or at least one has magnitude at least two. We use
+\[
+              \xi_u=\psi\,\ol{\chi_u}.
+\]
+Simultaneous conjugation of these characters and reflection of the ordinate give the same count. A fixed norm power affects the height cutoff by a bounded shift. In the family \(U\le q_u<2U\), \(U\ge2\), each \(\xi_u\) is ramified at some exterior prime, hence is nonprincipal even modulo norm powers. It has conductor norm \(O(U)\).
+
+Let \(N(U,a,T)\) count with multiplicities all zeros of \(\Lw_F(s,\xi_u)\) with \(\rh s\ge a,\ |\operatorname{Im}s|\le T\), summed over the rows. Put
+\begin{align}
+ d&=2a-1,\qquad R(d,t)=1-\frac{2dt}3,\label{R}\\
+ t_\infty&=\frac5{5-2d^2},\qquad
+ t_\alpha=\frac{15\alpha+3\alpha d}{15\alpha-2d^2}.\label{lengths}
+\end{align}
+\begin{thm}\label{main}
+Assume the unmarked inverse and ordinary estimates in \eqref{inputs} below. For \(0\le d\le5/6\), \(T\ge1\), and every \(\epsilon>0\) one has
+\begin{equation}\label{count}
+              N(U,a,T)\ll_\epsilon U^{R(d,t)+\epsilon}(2+T)^A
+\end{equation}
+with \(t=t_\infty\). For \(0\le d\le 2/3\) one may also use \(t=t_2\), and if finite-order Hecke ERH is assumed over \(F\) one may use \(t=t_1\). The constants and \(A\) may depend on \(\epsilon\) and the fixed data. The largest available \(t\) gives the best estimate.
+\end{thm}
+
+Gao \cite[Lemma 3]{gao} obtains \(R(d,1)\) for the count of rows. A local zero bound recalled below permits conversion between the counts at the expense indicated in \eqref{count}. For \(d>0\), \(t_\infty>1\). The short moment choice gives at least \(t_\alpha\ge1+d/5\). The three columns in the table are exponents of \(U\), with the arbitrarily small loss suppressed.
+\begin{center}
+\begin{tabular}{cccc}
+\toprule
+\(a\)& \(R(d,1)\) & \(R(d,t_\infty)\) & \(R(d,t_1)\)\\
+\midrule
+\(3/4\)& \(2/3\)& \(17/27\)& \(18/29\)\\
+\(4/5\)& \(3/5\)& \(57/107\)& \(9/17\)\\
+\(5/6\)& \(5/9\)& \(17/37\)& \(59/127\)\\
+\(13/15\)& \(23/45\)& \(333/883\)& ---\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+The improvement vanishes at \(d=0\). In particular this estimate alone leaves the transition in \cite[\S9]{gao} unchanged. The application in Section~\ref{transfer} uses a different feature of the estimate, the crossing of the exponent \(1/2\).
+
+\section{Two inputs and short extra moments}
+For a smooth compactly supported test \(V\) on a fixed positive annulus, let
+\[
+ M_u(D;V)=D^{-1/2}\sum_b\mu_F(b)\xi_u(b)V(q_b/D),\qquad
+ S_u(N;V)=N^{-1/2}\sum_c\xi_u(c)V(q_c/N).
+\]
+For \(D=U^r,\ N=U^n\), \(r,n\) in bounded nonnegative ranges, the inputs are
+\begin{align}
+ \sum_{u\sim U}|M_u(D;V)|^2&\ll U^{E(r)+\epsilon},\qquad
+ E(r)=1+\tfrac56(r-1)_+,\nonumber\\
+ \sum_{u\sim U}|S_u(N;V)|^4&\ll U^{1+\epsilon}.\label{inputs}
+\end{align}
+The implied constants use finitely many seminorms with at most polynomial growth. In the first estimate use \cite[Lemma 5.1]{hu}, with its small positive parameter chosen in terms of the loss and the bounded range of \(r\). For the second, conjugate the polynomial, use the ordinary result \cite[Theorem 4.2]{hu} with no extra masks, two equal lengths and no prime slots, and take \(\kappa=1\). The actual finite character in the conjugated expression is \(\chi_u\), and the fixed background is \(\ol\psi\). These are the choices in the proof of \cite[Lemma 3]{gao}. This proof requires the inverse bound also for \(D>U\).
+
+
+\begin{lem}\label{short}
+For \(k=3,4\) one has
+\begin{equation}\label{high}
+       \sum_{u\sim U}|S_u(N;V)|^{2k}
+       \ll U^{1+\alpha(kn-1/2)_+ +\epsilon},
+\end{equation}
+where \(\alpha=2\) in general and \(\alpha=1\) with finite-order Hecke ERH. In particular the eighth moment is \(\ll U^{1+\epsilon}\) if \(n\le1/8\). The same estimates hold for a fixed finite number of derivatives of the tests in any smooth parameters, with the corresponding seminorms.
+\end{lem}
+
+\begin{proof}
+Majorize the sum in the lemma by extending each unit sector to all integral exterior ideals, with a smooth nonnegative cutoff \(W(q_u/U)\) supported on \([1/2,3]\) and at least one on \([1,2]\). For this step retain the original zero extensions of the residue symbols even at sixth powers. The added terms are nonnegative before opening the power. In one sector write \(u=\nu u_0\) with \(u_0\) an allowed generator, and absorb \(\nu\) into the column coefficients. By reciprocity on allowed generators, the \(k\)-th power is a sum over product ideals \(b\) with
+\[
+       q_b\asymp H=N^k,\qquad |c_b|\ll H^{-1/2}\tau_k(b),
+\]
+where \(\tau_k\) counts ordered ideal factorizations. After squaring, a pair \(b,c\) contributes a smooth sum over exterior ideals with a finite-order character induced by the Kummer class of \(b/c\) or its inverse, with the zeros at primes dividing \(bc\) retained. Here we identify ideals with their allowed generators for this class. Its primitive conductor has norm \(\ll q_bq_c\ll H^2\).
+
+A necessary condition for the primitive character to be principal is
+\(v_\bp(b)\equiv v_\bp(c)\bmod 6\) at every exterior prime. Thus \(b=g b_0^6,\ c=g c_0^6\) with the same sixth-power-free part. The number of pairs is
+\[
+      \ll \sum_{q_g\ll H}(H/q_g)^{1/3}\ll H ,
+\]
+by ideal counting. Their contribution is \(\ll U H^\epsilon\), including the divisor bounds.
+
+For the other pairs the smooth sum is at most \(O_\epsilon(H(UH)^\epsilon)\). Indeed shift Mellin inversion of the smoothed sum to \(\rh s=0\). The primitive nonprincipal function has there the fixed-degree convexity bound
+\(\ll_\epsilon H^{1+\epsilon}(2+|\operatorname{Im}s|)^B\). This follows from the functional equation on a line just to the left, absolute convergence on the reflected line, and interpolation. The removed Euler factors cost \(O_\epsilon((q_bq_c)^\epsilon)\) for \(\rh s\ge0\), since each is at most two. Rapid decay of the transform finishes the estimate. With finite-order ERH shift instead to \(\rh s=1/2+\epsilon\). There the primitive function is bounded by a small power of conductor times height, for example by the logarithm argument of \cite[(13)]{gao}. The resulting smooth sum is \(\ll_\epsilon U^{1/2}(UH)^{O(\epsilon)}\). Multiplying by \((\sum_b |c_b|)^2\ll H^{1+\epsilon}\) gives the two off-diagonal estimates \(H^2\) and \(U^{1/2}H\) up to arbitrarily small losses. Together with \(U\) these give \eqref{high}. Only coefficient size was used after opening the powers, so differentiation in the stated parameters is allowed.
+\end{proof}
+
+\section{A product forced by a zero}\label{detector}
+Here is the reduction from a zero to a single dyadic block. We include it because the length \(U^t\) can exceed the family parameter. Fix \(1\le t\le 3/2\), put \(D_0=U^t\) and take a smooth cutoff \(V_0\) equal to one on \([0,1]\), zero on \([2,\infty)\). For each row define
+\[
+ C_u(s)=\sum_b\mu_F(b)\xi_u(b)q_b^{-s}V_0(q_b/D_0).
+\]
+It suffices to count rows with at least one zero and to consider \(T\le U\). For larger \(T\) use the trivial row count and a larger power of \(2+T\). Each row has \(O((1+T)\log(U(2+T)))\) zeros in the rectangle, with multiplicities. To see this cover it by \(O(1+T)\) discs centered at \(2+\im j\), \(j\) integral, of radius 2. Use Jensen on slightly larger discs, the lower bound at the centers from absolute convergence and the polynomial bound on a fixed vertical strip from the functional equation. The exterior omissions at \(S\) have bounded effect there. The character at each exterior prime dividing \(u\) is ramified, so the imprimitive convention introduces no other factors there. The zero count permits the stated loss in the final exponent.
+
+Choose one zero \(\rho=\sigma+\im\gamma\) per counted row. Put \(Y_0=U^{C_0}\) with a sufficiently large fixed \(C_0\). In
+\[
+ \frac1{2\pi\im}\int_{(2)}
+    \widehat V_0(v)Y_0^v \Lw_F(\rho+v,\xi_u) C_u(\rho+v)\,dv
+\]
+shift the line to \(-1/4\). We use the Mellin transform \(\widehat f(v)=\int_0^\infty f(x)x^v\dmu x\). The zero cancels its only possible pole in the shift, at \(v=0\). The remaining integral is \(o(1)\), uniformly for the indicated \(t,\rho\), by the fixed-degree polynomial bounds, the trivial bound \(O(D_0^{3/4})\) on the polynomial, and rapid decay of the Mellin transform away from zero. In the original sum a pair \(b,c\) has weight
+\[
+         V_0(q_b/D_0)V_0(q_bq_c/Y_0).
+\]
+Terms of product norm at most \(D_0\) contribute exactly one by the Möbius identity. Inserting \(1-V_0(2q_bq_c/D_0)\) therefore leaves a sum of modulus \(1+o(1)\).
+
+Use smooth annular partitions on \(b,c\). There are \(O((1+\log U)^2)\) nonempty pairs of blocks. Nominal lengths may be taken with
+\begin{equation}\label{constraints}
+             0\le r\le t,\qquad n\ge0,\qquad r+n\ge t,\qquad
+             D=U^r,\quad N=U^n .
+\end{equation}
+Indeed the actual annuli have \(q_b\ll D_0,\ q_bq_c\gg D_0\). Clamp the first scale to \([1,D_0]\) and raise the second to at least \(\max(1,D_0/D)\). This changes each scale by at most a bounded factor and keeps all normalized supports and seminorms uniform. Also \(n\) is in a fixed bounded range since \(q_bq_c\le2Y_0\).
+
+Separate the joint cutoff in \(q_bq_c/(DN)\) by Fourier inversion in its logarithm, inserting a fixed compactly supported smooth major factor equal to one on the range of the product. All its logarithmic derivatives are uniformly bounded since the two transitions occur at normalized arguments in fixed compact sets whenever they contribute. The Fourier densities decay faster than any power of the frequency \(\nu\). Each separated test then contains \(x^{-\sigma+\im(\nu-\gamma)}\) in its own normalized variable. The remaining size outside the product of normalized sums is \((DN)^{1/2-\sigma}\le U^{-d(r+n)/2}\).
+
+Let \(M_u^*,S_u^*\) be the suprema of the absolute values of the normalized sums on the respective block over \(\sigma\in[1/2,1]\), \(|\gamma|\le T\), \(\nu\in\R\), each multiplied by \((2+|\nu|)^{-J}\) with a fixed sufficiently large \(J\). The moment bounds hold for these suprema with an additional factor \((2+T)^A\). On each unit box in the three parameters, use the elementary Sobolev bound obtained by the fundamental theorem of calculus in each coordinate followed by Hölder. This needs mixed derivatives of order at most one in each parameter. These insert bounded powers of the log of the annular variable. The bounds for the tests grow at most polynomially in the box coordinates. Choose \(J\) after these degrees, then sum the box estimates. The interval in \(\sigma\) can be treated as one box of length \(1/2\). Also \(S_u^*\ll U^{n/2}\) by counting ideals.
+
+For any fixed small \(\epsilon_0>0\), for large \(U\) each counted row therefore admits a block as in \eqref{constraints} with
+\begin{equation}\label{witness}
+                M_u^* S_u^*\ \ge\ U^{d(r+n)/2-\epsilon_0}.
+\end{equation}
+Indeed the joint density times \((2+|\nu|)^{2J}\) is integrable uniformly, and the number of blocks costs only a power of the logarithm. This is the product step in \cite[\S2]{gao} with an independently chosen inverse length and weighted suprema.
+
+
+\section{Choice of moments}
+Consider the set \(\mathcal B\) of rows attached to one block. If the ordinary \(2k\)-th moment costs \(U^b\) and the inverse second moment costs \(U^{E(r)}\), then
+\begin{equation}\label{cost}
+ \#\mathcal B\ll U^{[kE(r)+b-kd(r+n)]/(k+1)} .
+\end{equation}
+Here and through the exponent calculation suppress a factor \(U^{O(\epsilon_0)}(2+T)^A\), taking the moment losses at most \(\epsilon_0\). Raise \eqref{witness} to \(2k/(k+1)\), sum over the block and apply Hölder with exponents \((k+1)/k,k+1\). Alternatively the trivial bound on \(S_u^*\) gives exponent
+\begin{equation}\label{trivial}
+                   E(r)-d(r+n)+n .
+\end{equation}
+The factors suppressed above can all be restored before summing the dyadic blocks by taking \(\epsilon_0\) sufficiently small.
+
+If \(r\le1\), \(k=2,b=1\) already gives \(R(d,t)\). For \(1\le r\le t\) the exponents are nondecreasing in \(r\) for fixed \(n\), since \(d\le5/6\). Put \(r=t\) in their upper bounds and write \(A_0=5(t-1)/6\). We list sufficient inequalities for obtaining \(R(d,t)\), directly from \eqref{cost} and \eqref{trivial}.
+\begin{center}
+\begin{tabular}{ll}
+\toprule
+Estimate & Sufficient inequality\\
+\midrule
+Fourth moment & \(A_0\le d n\)\\
+Trivial & \(A_0+(1-d)n\le dt/3\)\\
+Sixth moment & \(A_0-d n-dt/9+\alpha(n-1/6)_+\le0\)\\
+Eighth moment, \(n\le1/8\) & \(A_0-d n\le dt/6\)\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\begin{proof}[Proof of Theorem~\ref{main}]
+For \(t=t_\infty\) we have \(A_0=d^2t/3\). Use the fourth moment when \(n\ge dt/3\), and the trivial estimate below it. Both suffice.
+
+For \(t=t_\alpha\), set
+\[
+ m=\frac16+\frac{dt}{9\alpha},\qquad A_0=d m .
+\]
+These identities and \(1+d/5\le t\le3/2\) follow from \eqref{lengths} in the stated range. Use the fourth moment for \(n\ge m\). For \(1/6\le n\le m\) the sixth moment test reduces to
+\((d-\alpha)(m-n)\le0\). For \(1/8\le n\le1/6\), use the same moment. The required left side is at most
+\[
+             d\big(1/24-(1-d)t/9\big)\le0.
+\]
+Indeed \((1-d)t\ge(1-d)(1+d/5)\ge17/45>3/8\) for \(d\le2/3\).
+
+It remains that \(n\le1/8\). If \(n\ge m-t/6\) the eighth moment suffices. Otherwise
+\[
+       A_0+(1-d)n\le m-(1-d)t/6\le dt/3,
+\]
+since \(m\le1/6+dt/9\le(1+d)t/6\). This uses only the trivial bound. The count after summing the blocks and restoring the zero multiplicities is \eqref{count}.
+\end{proof}
+
+\begin{cor}\label{threshold}
+For \(0\le d\le5/6\) we have
+\[
+ 2R(d,t_\infty)<1
+   \quad\Longleftrightarrow\quad
+    6d^2+20d>15
+   \quad\Longleftrightarrow\quad a>(\sqrt{190}-4)/12 .
+\]
+\end{cor}
+\begin{proof}
+Insert \eqref{lengths}, whose denominators are positive in the given range, and solve the quadratic.
+\end{proof}
+
+
+\section{From a quadratic field to a pole estimate}\label{transfer}
+Let \(K\) contain \(\mu_{12}\). Let \(E_i/K\) be a fixed finite list of extensions of degrees \(e_i=1,2\). Take a unitary Weil representation \(V\) of \(K\) and an identity of virtual representations
+\begin{equation}\label{virtual}
+ [V]=\sum_j [\Ind_{D_j/K}\lambda_j]-
+             \sum_i [\Ind_{E_i/K}\eta_i],
+\end{equation}
+where the \(D_j/K\) have arbitrary finite degrees and the inducing characters are unitary. Repetitions are permitted. Fix a unitary Hecke character \(\omega\) of \(K\) such that \(\psi_i=\eta_i(\omega\circ\Nm_{E_i/K})\) meets the orientation hypothesis for the moments over \(E_i\). Assume those moments. Use \(u\) as in Section 1 over \(K\), choosing \(S_K\) large enough for all the fixed data and using all places above it in each extension. We can arrange principality of each enlarged ring of integers by adjoining the primes below finite generating sets for their ideal class groups.
+
+For one particularly useful hypothesis suppose all \(\eta_i,\lambda_j\) have finite order. One may take for \(\omega\) the norm pullback from \(\Q(\im)\) of the fourth angular power, defined on \((z)\) by \((z/|z|)^4\). All resulting angular weights have absolute value four, including after pullback to the extensions. This is a twist of infinite order modulo norm powers.
+
+\begin{thm}\label{poles}
+For \(1/2\le a\le11/12\), the sum, over \(U\le q_u<2U\), of the pole multiplicities of
+\[
+                 L_K(s,V\otimes\omega\ol{\chi_u})
+\]
+in \(\rh s\ge a,\ |\operatorname{Im}s|\le T\) is
+\[
+               \ll_\epsilon \sum_i U^{e_i R(d,t_\infty)+\epsilon}(2+T)^A
+\]
+for all sufficiently large \(U\). For each \(a>(\sqrt{190}-4)/12\) there is \(\gamma>0\) such that at most \(O(U^{1-\gamma})\) rows can have a pole there with \(|\operatorname{Im}s|\le U^\gamma\). For \(a>11/12\) one can just use the result at \(11/12\).
+\end{thm}
+
+\begin{proof}
+At an exterior prime \(\bp\) of norm \(q\), for \(\bq\) above it of residue degree \(f\), and for \(u\) a unit at \(\bp\), one has
+\[
+     u^{(q^f-1)/6}=
+     \big(u^{(q-1)/6}\big)^{1+q+\cdots+q^{f-1}}
+     =\big(u^{(q-1)/6}\big)^f
+            \quad\text{in the residue field at }\bq .
+\]
+Here \(q\equiv1\bmod6\). Thus the pullback of \(\chi_u\) through the norm is the sextic character defined by \(u\) upstairs, with common zeros on the nonunits. We excluded the primes ramified in the extensions, so exterior valuations of \(u\) upstairs are unchanged. In particular they remain less than six. Its exterior norm becomes \(q_u^{e_i}\). The map on classes has bounded fibers. The exterior ideal upstairs recovers each valuation downstairs, leaving at most the fixed number of \(S_K\)-unit classes. The range of upstairs norms is covered by a bounded number of dyadic intervals at scale \(U^{e_i}\).
+
+Apply the induction formula to \eqref{virtual} and the twisting character. Every positive term is an entire Hecke function for large \(U\), since some exterior prime divides \(u\), giving nontrivial tame ramification also after pullback. The same argument applies to the negative terms. The finitely many omitted local factors are holomorphic and nonvanishing in the open right half-plane by unitarity. A pole order is at most the sum of the zero orders in the denominator. Theorem~\ref{main} over each \(E_i\), the dyadic cover and the bounded fibers give the first assertion. Corollary~\ref{threshold} gives the second by choosing \(\gamma\) and the losses small enough. The family has order \(U\) by the ideal counting asymptotic and Möbius inversion to remove sixth powers.
+\end{proof}
+
+At \(a=5/6\) the quadratic contribution at fixed height is \(O_\epsilon(U^{34/37+\epsilon})\). The earlier estimate \(R(d,1)\) at the same point gives exponent \(10/9\) after the quadratic change of norm. More generally, that estimate requires \(a>7/8\) to give a power saving for this change of norm. Finite-order ERH has not been used in Theorem~\ref{poles} beyond any dependencies of the unmarked inputs.
+
+\subsection{A nonabelian family}
+Take a quadratic \(E/K\), a degree \(m\ge5\) extension \(D/E\) with normal closure of group \(S_m\), and a finite character \(\eta\) of \(E\). Let \(W\) be the degree \(m-1\) sum-zero part of the permutation representation on the embeddings of \(D/E\). Then
+\[
+       V=\Ind_{E/K}(\eta\otimes W),\qquad
+       [V]=[\Ind_{D/K}(\eta\circ\Nm_{D/E})]-[\Ind_{E/K}\eta].
+\]
+This follows by tensoring the full permutation representation with \(\eta\) and using induction in stages. For \(\eta\) not fixed by the nontrivial automorphism of \(E/K\), the quadratic induction in the denominator is irreducible. The numerator of the ratio is just one Hecke function regardless of \(m\).
+
+Here is an existence argument making \(V\) irreducible as well. Choose a split prime in \(E/K\) and take the quadratic character of an element of valuation one at one of the two primes above it and zero at its conjugate. Use odd residue characteristic. Weak approximation supplies the element, and the ramification at just one of this pair makes the character noninvariant.
+
+At a second split prime of large odd residue characteristic away from the ramification of this character, prescribe squarefree reduction of a monic polynomial of degree \(m\) over \(E\) with one quadratic and all other factors linear at one prime, and complete splitting at its conjugate. At two further primes prescribe unramified factorization types \((m)\) and \((m-1,1)\). These prescriptions are possible by finite-field factorization and the Chinese remainder theorem. Split primes outside a fixed finite set exist by Chebotarev. The Galois group is transitive, and the \((m-1)\)-cycle makes a point stabilizer transitive on the remaining points. Double transitivity and the transposition then give \(S_m\). The sum-zero representation \(W\) is irreducible by the two orbits on ordered pairs.
+
+At the second split prime the two conjugate restrictions \(\eta\otimes W\) and its conjugate are inequivalent, since the Frobenius image in one acts by a scalar times a transposition and in the other by a scalar. The action of a transposition on \(W\) has both signs. The index-two induction is therefore irreducible by Frobenius reciprocity, giving the claimed dimensions \(2(m-1)\). With the fourth angular power above, Theorem~\ref{poles} applies to all these examples.
+
+\subsection*{Remaining questions}
+The power saving concerns the number of possible exceptions. It gives no exclusion of a specified exceptional row. Nor is there a uniform bound here when the base angular character varies. Further control in the latter direction would be relevant to analytic continuation in the positive-unit-rank converse problem. The holomorphy of a quotient at every zero of its denominator and the existence of corresponding automorphic representations both remain separate issues.
+
+\begin{thebibliography}{9}\small
+\bibitem{hu} B. Hu, \href{https://hexagonmath.org/pdf/2610.00216v2}{A seven-eighths zero-free half-plane for unitary Weil \(L\)-functions}, 13 October 2026. We use Proposition 3.1, Theorem 4.2 and Lemma 5.1.
+\bibitem{gao} Z. Gao, \href{https://hexagonmath.org/pdf/2612.03421v1}{A \(13/15\) half-plane for unitary Weil \(L\)-functions and signed Gaussian prime pairs}, 17 December 2026. See Lemma 3 and Sections 4 and 9.
+\end{thebibliography}
+\end{document}

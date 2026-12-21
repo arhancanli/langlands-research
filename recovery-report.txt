@@ -1,0 +1,44 @@
+Lean (version 4.35.0, arm64-apple-darwin24.6.0, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)
+56a005855ea17e0b0958f73ec801ae140b0a1679
+Replaying 37365 declarations from an empty kernel at trust level 0
+Axioms [Classical.choice, Quot.sound, propext]
+PASS QV.Recovery.subnormal_all
+PASS QV.Recovery.diff_mem
+PASS QV.Recovery.diff_mul
+PASS QV.Recovery.all_diff
+PASS QV.Recovery.normal_diff
+PASS QV.Recovery.derived_le
+PASS QV.Recovery.fibre
+PASS QV.Recovery.fibre_test
+PASS QV.Recovery.recover_one
+PASS QV.Recovery.cyclic_mem
+PASS QV.Recovery.cyclic_subnormal
+PASS QV.Recovery.cyclic_split
+PASS QV.Recovery.recover_all
+PASS QV.Recovery.abelian_by_nilpotent
+PASS QV.Recovery.twisted_trace
+PASS QV.Recovery.line_tests
+PASS QV.Recovery.tests_zero
+PASS QV.Recovery.tested_traces
+PASS QV.Recovery.sub_compl
+PASS QV.Recovery.range_bij
+PASS QV.Recovery.split_character
+PASS QV.Recovery.residual
+PASS QV.Recovery.nonzero_map
+PASS QV.Recovery.ker_lt
+PASS QV.Recovery.zero_iso
+PASS QV.Recovery.character_iso
+PASS QV.Recovery.recover_iso
+PASS QV.Recovery.part_le
+PASS QV.Recovery.image_le
+PASS QV.Recovery.coset_count
+PASS QV.Recovery.part_index
+PASS QV.Recovery.index_iso
+PASS QV.Recovery.gaussian_unit
+PASS QV.Recovery.quartic_roots
+PASS QV.Recovery.cube_congr
+PASS QV.Recovery.cost_rigid
+PASS QV.Recovery.same_cubes
+PASS QV.Recovery.sixth_recover
+PASS QV.Recovery.sixth_collision
+PASS QV.Recovery.five_cost

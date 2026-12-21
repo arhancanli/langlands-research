@@ -1,0 +1,449 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=29mm,top=27mm,bottom=27mm,headheight=14pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs,xcolor,fancyhdr,microtype,enumitem}
+\definecolor{ink}{HTML}{172940}
+\definecolor{teal}{HTML}{086A68}
+\usepackage[colorlinks=true,linkcolor=teal,urlcolor=teal,citecolor=teal,pdftitle={A Swan bound for converse theorems},pdfauthor={Research draft}]{hyperref}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\footnotesize\color{teal}\textsc{Langlands research}\enspace / \enspace Converse theorems}
+\fancyhead[R]{\footnotesize\color{ink}Review draft \enspace 21 December 2026}
+\fancyfoot[L]{\footnotesize\color{ink}A Swan bound for converse theorems}
+\fancyfoot[R]{\footnotesize\color{ink}\thepage}
+\renewcommand{\headrulewidth}{0.35pt}
+\setlength{\parskip}{3pt}
+\setlength{\parindent}{1em}
+\setlist{itemsep=3pt,topsep=4pt,leftmargin=1.6em}
+\setlength{\emergencystretch}{1.8em}
+\allowdisplaybreaks[2]
+\newtheorem{thm}{Theorem}
+\newtheorem{lem}[thm]{Lemma}
+\newtheorem{cor}[thm]{Corollary}
+\newtheorem{prop}[thm]{Proposition}
+\newcommand{\A}{\mathbb A}
+\newcommand{\C}{\mathbb C}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\OO}{\mathcal O}
+\newcommand{\GL}{\mathrm{GL}}
+\newcommand{\im}{\mathrm{i}}
+\newcommand{\dmu}{\,d^\times\!}
+\newcommand{\rh}{\operatorname{Re}}
+\newcommand{\inv}{^{-1}}
+\newcommand{\defeq}{\mathrel{\mathop:}=}
+\newcommand{\opp}{\overline n}
+\newcommand{\ad}{\mathfrak a}
+\newcommand{\ve}{\varepsilon}
+\newcommand{\wh}{\widetilde W}
+\newcommand{\mat}[4]{\left(\begin{smallmatrix}#1&#2\\#3&#4\end{smallmatrix}\right)}
+\newcommand{\bigo}{\mathrm{O}}
+\newcommand{\bk}{\mathrm K}
+\newcommand{\authnote}[1]{{\small\noindent\color{teal}#1\par}}
+
+\newcommand{\Sw}{\operatorname{Sw}}
+\newcommand{\WD}{\operatorname{WD}}
+\newcommand{\Gal}{\operatorname{Gal}}
+\newcommand{\Hom}{\operatorname{Hom}}
+\newcommand{\ord}{\operatorname{ord}}
+\newcommand{\Fr}{\operatorname{Fr}}
+\newcommand{\fp}{\mathfrak p}
+\newcommand{\dd}{\mathrm d}
+\newcommand{\I}{\mathcal I}
+\begin{document}
+\begin{center}
+{\Large\bfseries\color{ink} A Swan bound for converse theorems\par}
+\medskip
+{\small\color{teal}Local recovery and a conditional global application for $\GL_n$}
+\end{center}
+\authnote{Research draft, pending independent review. The local proof is independent of the proposed global converse in \texttt{flags.pdf}.}
+
+\begin{abstract}
+To distinguish a generic representation of a nonarchimedean $\GL_n$ from others with the same central character, we propose a finite test up to unramified twisting. It suffices to use supercuspidals of degrees through $\lfloor n/2\rfloor$ whose Swan conductor is at most the Swan conductor of the given representation. This bound is on the total Swan conductor, with no factor of the twisting degree. The proof first detects every small Weil summand, then uses Deligne--Henniart stability and the local converse theorem in the remaining degree. In rank two a Kirillov model argument lowers the cutoff to half the total Swan conductor. For a given weak global lift, two character equations separate the Swan conductors and the Euler polynomials at arbitrarily many omitted places. Further local tests recover the inducing data. A two-place example on $\GL_3$ exhibits a genuine scalar obstruction.
+\end{abstract}
+
+\section{The local statement}
+Let $K$ be a nonarchimedean local field with residue cardinality $q$. Use the local Langlands correspondence for general linear groups, including its compatibility with Rankin--Selberg factors for pairs, central characters, duals and unramified twists \cite{Harris,Li,LL}. All local representations are smooth and complex. Write $V_\pi$ for the underlying semisimple Weil representation of the Frobenius-semisimple Weil--Deligne parameter of $\pi$. Put
+\[
+ b(\pi)=\Sw(V_\pi),\qquad r=\lfloor n/2\rfloor.
+\]
+In particular $b$ ignores tame inertia and monodromy. For supercuspidals of rank $m>1$ it is the usual conductor exponent minus $m$. For characters it is the conductor exponent minus one, truncated at zero. Fix an additive character $\psi$ of conductor $\OO_K$.
+
+\begin{thm}[Local test]\label{thm:local}
+Let $\pi,\pi'$ be irreducible generic representations of $\GL_n(K)$, $n\ge2$, with the same central character. Suppose
+\[
+ \gamma(s,\pi\times\tau,\psi)=\gamma(s,\pi'\times\tau,\psi)
+ \tag{1}
+\]
+as meromorphic functions for all supercuspidals $\tau$ of $\GL_m(K)$ with $1\le m\le r$ and $b(\tau)\le b(\pi)$. Include characters in rank one. Then $\pi\simeq\pi'$. One representative per unramified twist class suffices.
+\end{thm}
+
+The point is to give a common budget for reducible Weil data. For two irreducible parameters of dimension $n$ and common break $\beta$, stability on its own already restricts the twists in degree $m$ to breaks at most $2\beta$, hence Swan conductor at most $\lfloor2m\beta\rfloor$. The conjecture of Luo--Stevens \cite[Conj.~1.3]{LS} asks for a depth bound by $\beta$ itself. Section~\ref{sec:two} gives a separate proof in degree two. In higher degree our general argument uses the twice-depth cutoff for irreducibles.
+
+\section{Reading the underlying Weil representation}
+Use $X=q^{-s}$ and a Frobenius element $\Fr$ with $|\Fr|=q^{-1}$. For a Weil representation $V$ set
+\[
+ P_V(X)=\det(1-X\Fr\mid V^{I_K}).
+\]
+For a Weil--Deligne pair $(V,N)$, write $P_{V,N}$ for the corresponding determinant on $(\ker N)^{I_K}$.
+
+\begin{lem}\label{lem:ratio}
+The standard gamma factor of $(V,N)$ equals that of $(V,0)$. For a nonzero constant $c_V$ one has
+\[
+ \gamma(s,V,\psi)=c_V X^{\dim V+\Sw(V)}
+ \frac{P_V(X)}{P_V(qX)}.
+ \tag{2}
+\]
+Thus proportional gamma factors for two equal-dimensional parameters imply equal Swan conductors and equal polynomials $P_V$. Equality of the underlying Weil representations gives equality of gamma factors, including their constants.
+\end{lem}
+\begin{proof}
+Write $H=V^{I_K}$, $H_0=\ker(N|H)$ and $D=H/H_0$. The epsilon correction from monodromy is $\det(-X\Fr\mid D)$. In $\gamma=\varepsilon L(1-s,V^\vee,N^\vee)/L(s,V,N)$ the other two corrections are
+\[
+ \frac{\det(1-q^{-1}X^{-1}\Fr^{-1}\mid NH)}
+      {\det(1-X\Fr\mid D)}.
+\]
+Here inertia invariants are exact, and the dual kernel corresponds to the dual of $H/NH$. Since $N$ maps $D$ isomorphically to $NH$ with Frobenius scaled by $q^{-1}$, the two corrections cancel the epsilon correction exactly. These are the usual Weil--Deligne factor conventions \cite{LL}.
+
+For $N=0$ the epsilon exponent is $\dim V-\dim H+\Sw(V)$ at the chosen additive conductor. Clearing the inverse powers in the dual Euler denominator contributes $\dim H$ and gives $P_V(qX)$ up to a constant. This proves (2). The order at zero gives the Swan assertion. Since the polynomials have constant coefficient one, the rational function $R=P_V/P_{V'}$ now satisfies $R(qX)=R(X)$. Its Taylor expansion at zero is constant since $q>1$, and $R(0)=1$.
+\end{proof}
+
+\begin{lem}\label{lem:count}
+For every irreducible Weil representation $D$,
+\[
+ \ord_{X=1}P_{V\otimes D^\vee}(X)=
+ \dim\Hom_{W_K}(D,V).
+ \tag{3}
+\]
+In particular proportionality for the twist by $D^\vee$ detects the exact multiplicity of $D$.
+\end{lem}
+\begin{proof}
+On the inertia invariants Frobenius is semisimple. Its eigenvalue 1 gives exactly the full Weil invariants, identified with the indicated Hom space. Schur's lemma gives the multiplicity.
+\end{proof}
+
+
+\section{A single large summand}
+For an irreducible Weil representation $D$ of degree $d$ use break $\beta(D)=\Sw(D)/d$, with the value zero in the tame or unramified case. This is also the depth of its supercuspidal representation. We write gamma factors interchangeably for Weil representations and for the corresponding representations of general linear groups.
+
+\begin{lem}[Stability]\label{lem:stable}
+If $D,D'$ are irreducible of dimension $d$ with equal determinant and Swan conductor $t$, and $T$ is irreducible of dimension $m$ and Swan conductor $u$ with $du>2mt$, then
+\[
+ \gamma(s,D\otimes T,\psi)=\gamma(s,D'\otimes T,\psi).
+ \tag{4}
+\]
+\end{lem}
+\begin{proof}
+The nonzero break $u/m$ is strictly greater than both breaks of $D,D'$. Thus neither tensor has inertia invariants, by testing on the ramification subgroup of upper numbering $u/m$. The same holds for the duals. Apply Deligne--Henniart \cite[Th.~4.6]{DH} to $V=T$ with an arbitrary unramified twist and $W=D-D'$. The virtual representation $W$ has dimension zero, highest break at most $t/d<(u/m)/2$, and trivial determinant. The theorem gives epsilon quotient one. This proves (4) for every $s$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:local}]
+An unramified twist translates $s$, proving the assertion about representatives. Put $V=V_\pi$, $V'=V_{\pi'}$, $B=b(\pi)$. In this paragraph we need only that each tested ratio is a nonzero constant. The trivial twist gives $\Sw(V')=B$ by (2). Every summand on either side has Swan conductor at most $B$ by nonnegativity and additivity. For every summand of dimension at most $r$ on either side, (3) applied with its dual as twist shows that its multiplicities are equal. Subtract the identical small parts. The common remaining dimension $d$ is either zero or greater than $r$. Two remaining summands on either side would require at least $2(r+1)>n$ dimensions. Thus if $d>0$ we are comparing single irreducibles $D,D'$ of the same dimension, with the same determinant by central character compatibility and the same Swan conductor $t\le B$.
+
+Use exact equality now. For $d>0$ cancel the common factors. To apply the local converse theorem in degree $d$, take any irreducible $T$ of dimension $m\le\lfloor d/2\rfloor$. If $du>2mt$ for $u=\Sw(T)$, use (4). Otherwise $u\le 2mt/d\le t\le B$ and the hypothesis applies. Thus all the requisite supercuspidal twists agree. The local converse theorem \cite[Th.~1.3]{JL} gives $D\simeq D'$ by the correspondence. Here and below, multiplicativity extends the test on supercuspidals to the test on arbitrary irreducible generic twists of the same rank range.
+
+We now have $V\simeq V'$ in all cases. Lemma~\ref{lem:ratio} applied to every tensor gives equality of the gamma factors in degree $n$ for all supercuspidal twists, regardless of the two monodromy operators. The same local converse theorem in degree $n$ gives $\pi\simeq\pi'$. This last step uses genericity.
+\end{proof}
+
+\begin{cor}[Test tailored to the given parameter]\label{cor:adapt}
+For exact equality with the same central character, the following list suffices.
+\begin{enumerate}
+\item Test the trivial character and the dual of each distinct summand of $V$ of dimension at most $r$.
+\item If $V$ has a remaining summand of degree $d>r$ and Swan conductor $t$, test all supercuspidals of degree $1\le m\le\lfloor d/2\rfloor$ with Swan conductor at most $t$.
+\end{enumerate}
+If the second remainder is independently known to be irreducible, the last bound can be replaced by $\lfloor 2mt/d\rfloor$.
+\end{cor}
+\begin{proof}
+The first tests determine the multiplicities of the specified summands in $V'$ and the total Swan conductor. Subtracting them leaves dimension $d$ and Swan conductor $t$ when there is a remainder. If the primed remainder is reducible, it contains an irreducible of dimension at most $\lfloor d/2\rfloor$ and Swan conductor at most $t$. Its dual detects the discrepancy by (3) after cancellation. When both remainders are irreducible, (4) completes the proof as above.
+\end{proof}
+
+For fixed $m,B$ the test is finite up to unramified twists. A supercuspidal in the test has conductor exponent at most $m+B$ and hence a vector fixed by the principal congruence subgroup of that level by local newform theory \cite{Mat}. Only finitely many Bernstein components occur at a fixed compact open level \cite[Th.~3.4 and proof]{Bern}. In a supercuspidal component all irreducibles differ by unramified twists. In degree one the finiteness is immediate from $\OO_K^\times/(1+\fp^{1+B})$.
+
+
+\section{An exact depth bound in rank two}\label{sec:two}
+
+In this section $a(\chi)$ denotes the ordinary character conductor exponent, with $a(\chi)=0$ for unramified characters. Write $U=\OO_K^\times$, $U^j=1+\fp^j$ for $j>0$, and fix a uniformizer $\varpi$.
+
+\begin{thm}[Rank two]\label{thm:two}
+Let $\pi$ be supercuspidal on $\GL_2(K)$, $\pi'$ irreducible generic with the same central character $\omega$. Put $t=b(\pi)$, $A=t+2$, $H=\lfloor A/2\rfloor$. Suppose that for a \emph{single} constant $c\ne0$ one has
+\[
+ \gamma(s,\pi\times\chi,\psi)=c\,\gamma(s,\pi'\times\chi,\psi)
+ \qquad(a(\chi)\le H).
+ \tag{5}
+\]
+Then $\pi'$ is supercuspidal. Every twist with $a(\chi)>H$ has equal gamma factors, with no scalar. When $A$ is even one has $c=1$. When $A$ is odd the only further possibility is $c=-1$ and $\pi'\simeq\pi\otimes(\eta\circ\det)$ with $\eta$ the unramified quadratic character. That possibility always gives (5) for odd $A$.
+
+In particular exact equality at depths at most $t/2$ suffices, giving the degree-two case of \cite[Conj.~1.3]{LS}. For proportional equality it suffices to use conductor exponents at most $\lceil A/2\rceil$.
+\end{thm}
+\begin{proof}
+The trivial twist and (2) give $b(\pi')=t$. A reducible $V_{\pi'}$ has a character summand of Swan conductor at most $\lfloor t/2\rfloor$. Its dual would contradict (3). Thus $\pi'$ is supercuspidal. The determinant has break at most $t/2$, so $a(\omega)\le H$.
+
+Use the two Kirillov models on the same space $C_c^\infty(K^\times)$ for $\psi$ \cite{Sch,JacL}. The upper triangular action is common. Write $N$ for the operator of $\mat{1}{1}{0}{1}$, given by multiplication by $\psi(y)$, and $W,W'$ for the operators of $w=\mat{0}{-1}{1}{0}$. We have
+\[
+ WNW=N^{-1}WN^{-1},\qquad W^2=\omega(-1)\,\mathrm{id},
+ \tag{6}
+\]
+and likewise with $W'$. More generally $wn(z)w=n(-z^{-1})\operatorname{diag}(z^{-1},z)w n(-z^{-1})$ for $z\ne0$, where $n(z)=\mat{1}{z}{0}{1}$.
+
+For clarity, on the shell $v_K(y)=j$ take the function $f_{j,\mu}(\varpi^j u)=\mu(u)$ for $u\in U$, extended by zero, where $\mu$ is a character of $U$. The diagonal commutation law shows that $W f_{j,\mu}$ has unit character $\omega\mu^{-1}$. The local functional equation gives
+\[
+ W f_{j,\mu}=\lambda_{\pi,\mu,j}\,
+ f_{-j-a(\pi\times\mu^{-1}),\,\omega\mu^{-1}}.
+ \tag{7}
+\]
+Here characters of $U$ used as twists are extended by value one on $\varpi$. The scalars are nonzero, and their ratio for the two models is the ratio of the corresponding gamma factors when the exponents agree. Indeed put
+$Z(s,f,\chi)=\int_{K^\times} f(y)\chi(y)|y|^{s-1/2}\dmu y$
+with $\mathrm{vol}(U)=1$. For $\chi=\mu^{-1}$ the input is $q^{-j(s-1/2)}$. The transformed integral $Z(1-s,Wf,\omega^{-1}\chi^{-1})$ is this input times $\gamma(s,\pi\times\chi,\psi)$ up to a fixed convention factor common to both models. Both local $L$-factors are one. Equating Laurent coefficients gives (7), including the sign of the shell index.
+
+Let $\mathcal L_H$ be the subspace fixed by multiplication of the argument by $U^H$. It is spanned by the $f_{j,\mu}$ with $a(\mu)\le H$. By (5) and (7),
+\[
+ W=cW'\quad\text{on }\mathcal L_H.
+\]
+This space is stable under both operators by $a(\omega)\le H$. Squaring gives $c^2=1$.
+
+Fix an integer $k>H$ and set $f=f_{k-A,1}$. Since $k-A\ge-H$, both $f$ and $N^{-1}f$ belong to $\mathcal L_H$. Apply (6) to $f$, substitute $W=cW'$ on these two inputs and cancel $c$. This gives
+\[
+ W(NW'f)=W'(NW'f).
+ \tag{8}
+\]
+The common-input vector in (8) is a nonzero multiple, on the shell $-k$, of
+$u\mapsto\omega(u)\psi(\varpi^{-k}u)$, and zero off it. For any unit character $\nu$ of conductor $k$, the projection onto $\nu$ is nonzero. Indeed $\nu\omega^{-1}$ has conductor $k$ and the coefficient is a primitive Gauss sum. To see nonvanishing directly, extend the primitive character by zero off the units of $\OO_K/\fp^k$. Its additive Fourier transform vanishes on nonunits by multiplication by $U^{k-1}$, and has constant magnitude on units by change of variables. Fourier inversion forces that magnitude to be nonzero. Here $k\ge2$.
+
+The kernel of $W-W'$ is stable under the diagonal group, by the common action and $w$ normalizing it. Thus we can project (8) onto $\nu$ and move the shell by all powers of $\varpi$. It follows that $W=W'$ on every $f_{j,\nu}$ with $a(\nu)>H$, proving the high-twist assertion.
+
+If $A=2H$, use (8) also at $k=H$. Its nonzero input belongs to $\mathcal L_H$, so invertibility gives $c=1$. In this case, or whenever $c=1$, the common Borel and Weyl actions identify the representations. If $A$ is odd, all tested characters have break strictly less than $t/2$ and all untested ones strictly greater. Consequently the twist conductor is $A$ in the first case and $2a(\chi)$ in the second, by the unequal-break tensor rule. Twisting by $\eta$ therefore multiplies the respective gamma factors by $-1$ and $1$. The determinant is unchanged. For $c=-1$ the local converse theorem identifies $\pi'$ with this quadratic twist, and the same computation verifies occurrence. A character of conductor $H+1\ge2$ exists and the high-twist assertion fixes $c$ if (5) is also required for that character.
+\end{proof}
+
+
+\begin{cor}\label{cor:two}
+For arbitrary irreducible generic $\pi$ on $\GL_2$, the exact test of Theorem~\ref{thm:local} works with $b(\chi)\le\lfloor b(\pi)/2\rfloor$. In the proportional version, $b(\chi)\le\lceil b(\pi)/2\rceil$ suffices.
+\end{cor}
+\begin{proof}
+It remains to handle a reducible underlying Weil representation. The smaller-Swan character summand is detected by its dual under the floor bound. The other character is then fixed by the determinant. Apply Lemma~\ref{lem:ratio} and local converse. This also fixes any common scalar by the trivial twist.
+\end{proof}
+
+\section{Proportional comparison in higher rank}
+\begin{thm}\label{thm:prop}
+In Theorem~\ref{thm:local} suppose the equality is replaced by
+\[
+ \gamma(s,\pi\times\tau,\psi)=c^m\gamma(s,\pi'\times\tau,\psi)
+ \tag{9}
+\]
+with one constant $c\ne0$ independent of the twist. The same conclusion holds, and $c=1$, in any of the following cases.
+\begin{enumerate}
+\item $B=b(\pi)>0$.
+\item All irreducible summands of $V_\pi$ of dimension greater than $r$ have dimension at most two.
+\item $B=0$ and (9) holds also for one character with positive Swan conductor.
+\end{enumerate}
+\end{thm}
+\begin{proof}
+The first paragraph of the proof of Theorem~\ref{thm:local} applies. If no summand remains, the trivial twist forces $c=1$. If $d=2$, after cancellation Corollary~\ref{cor:two} applies since $\lceil t/2\rceil\le B$. If $d\ge3$ and $B>0$, choose a character of Swan conductor $B$. Such characters exist since $U^B/U^{B+1}$ is nontrivial, characters extend in the finite abelian group $U/U^{B+1}$, and one can set the value on $\varpi$ to one. Then $d B>2t$ so (4) after cancellation gives $c=1$. When $B=0$ the extra character works by the same argument. Apply Theorem~\ref{thm:local}.
+\end{proof}
+
+\paragraph{Why the extra condition can be necessary.}
+Take $q=2$ and $n=3$. Tame inertia admits characters of order seven; Frobenius acts on the six primitive ones with two orbits $\{1,2,4\}$ and $\{3,6,5\}$ in exponent notation. Choose one character from each orbit, extend to the Weil group of the unramified cubic extension by setting the value on $\Fr^3$ to one, and induce to $W_K$. The distinct inertia multisets give inequivalent irreducibles. Both determinants are trivial since the orbit exponents sum to zero modulo seven and Frobenius acts by a three-cycle. There is only one allowable twist class for $B=0$, since the residue multiplicative group is trivial. Neither parameter has nonzero inertia invariants, so (2) gives a constant quotient for the trivial twist, unchanged by unramified translation. Thus (9) holds and the two supercuspidals differ. Theorem~\ref{thm:local} implies that this constant differs from one.
+
+The example also warns against inferring the individual equalities from a product of local equations. With two copies of this place, reversing the pair at the second place gives reciprocal constants. We turn this observation into a global counterexample below.
+
+
+\section{A global obstruction independent of the weak converse}
+Let $F$ be a global field with ring of adeles $\A$. We record the globalization needed here and in the application. The additional ramification away from a finite set is unrestricted.
+
+\begin{lem}\label{lem:globalize}
+Let $S$ be a finite set of finite places and $S_0\subseteq S$ nonempty. At each $v\in S_0$ prescribe a supercuspidal of $\GL_m(F_v)$ up to unramified twist. A unitary cuspidal automorphic representation exists with these local classes and spherical at $S\setminus S_0$. If a global unitary central character is given, matching the prescribed local central characters exactly and unramified on $S\setminus S_0$, we can prescribe those supercuspidals exactly.
+\end{lem}
+\begin{proof}
+The product of the unit groups at $S$, embedded by one elsewhere, maps injectively into $F^\times\backslash\A^\times$ and is compact. The desired character there, trivial on the units at $S\setminus S_0$, extends to a continuous unitary character of the idele class group by Pontryagin duality. At $v\in S_0$ use an unramified twist matching this central character, possible by taking an $m$th root of the unramified quotient. The resulting supercuspidals are unitarizable by compactness of their matrix coefficients modulo center. For $m=1$ the global character itself works.
+
+For $m>1$ use a Poincaré series as in \cite{GL}. Write $G=\GL_m$ and $Z$ for its center. Choose a product $f$ transforming by the chosen character on $Z(\A)$, smooth and compactly supported modulo center. At $S_0$ use matrix coefficients of the prescribed supercuspidals nonzero at one. At $S\setminus S_0$ and almost everywhere else use the function supported on $Z(F_v)G(\OO_v)$ equal to one on $G(\OO_v)$. Choose all other factors nonzero at one. The support modulo center meets the discrete subgroup $\mathrm{PGL}_m(F)$ in a finite set. Shrink it at one further finite place away from $S$ to exclude every nonidentity rational point in that set, retaining $f(1)\ne0$. This works since a nonidentity rational point stays nonidentity over every completion. Then
+\[
+ P(f)(g)=\sum_{\delta\in Z(F)\backslash G(F)} f(\delta g)
+\]
+is nonzero at one. It is compactly supported modulo center and rational points. Its constant terms along proper parabolics vanish by unfolding the integral over the radical and using the vanishing of the corresponding integrals of a supercuspidal matrix coefficient at one place in $S_0$. The map intertwines right translations. The prescribed local coefficient spaces with a fixed left functional give the required irreducibles for right translation at $S_0$. A nonzero cuspidal spectral projection therefore retains those types and the spherical vectors at $S\setminus S_0$.
+\end{proof}
+
+\begin{prop}[Two omitted places]\label{prop:bad}
+Over both $F=\Q(\sqrt{17})$ and $F=\mathbb F_2(z)$, there is a generic irreducible admissible adelic representation $\pi$ of $\GL_3$ with trivial central character which satisfies the usual analytic conditions for all character twists of Swan conductor zero at two specified places. It is not cuspidal automorphic. It agrees with a cuspidal representation away from those two places, and the two local Swan conductors of $\pi$ are zero.
+\end{prop}
+\begin{proof}
+Take $v,w$ above 2 in the number field (2 splits since $17\equiv1\bmod8$), or $0,\infty$ on the rational function field. Identify the two completions. Let $\sigma,\sigma'$ correspond to the two tame parameters in the preceding example. Globalize them in that order to a cuspidal $\Pi$ with trivial central character by Lemma~\ref{lem:globalize}. Define $\pi$ by interchanging these two local components.
+
+At either place a character of Swan conductor zero is unramified since $q=2$. The standard local factors there, also for duals, are one after any such twist. The epsilon quotients are therefore the constant gamma quotients already computed. Changing the additive character does not alter the quotients, since the dimensions and determinants agree, and changing the unramified twist merely translates the variable. Thus the two quotients cancel even for different local unramified twists. The completed functions, duals and products of epsilon factors for $\pi$ and $\Pi$ agree for each allowed Hecke character. Accordingly the analytic conditions of entireness, boundedness in vertical strips and the functional equation hold by automorphic theory \cite{Cog}. Yet strong multiplicity one would force any cuspidal realization to be $\Pi$, contrary to the mismatch at $v$.
+\end{proof}
+
+
+\section{Recovery from a weak lift, with finitely many equations}
+
+We now assume given a weak lift. This section is independent of how it was constructed. Let $n\ge3$, $r=\lfloor n/2\rfloor$. Suppose $\pi$ is generic irreducible admissible on $\GL_n(\A)$ with automorphic central character, and an irreducible automorphic $\Pi$ satisfies $\pi_v\simeq\Pi_v$ outside a nonempty finite set $S$ of finite places. Write the global cuspidal inducing data of $\Pi$ as
+\[
+ \rho_i=\sigma_i|\det|^{u_i},\qquad i=1,\ldots,\ell,
+\]
+with $\sigma_i$ unitary cuspidal of degree $n_i$ and $u_i$ real. In particular $\Pi_v$ is a subquotient of the normalized induction of the $\rho_{i,v}$. Put
+\[
+ V_v=V_{\pi_v},\qquad V'_v=\bigoplus_i V_{\rho_{i,v}},
+ \qquad B_v=\Sw(V_v),\qquad B'_v=\Sw(V'_v)
+ \quad(v\text{ finite}).
+\]
+The determinant characters coincide by strong multiplicity one in degree one. We can therefore normalize each additive character at the finite places to conductor $\OO_v$ when comparing gamma quotients. The factors from the change of character cancel, also after tensoring with the same twist.
+
+An equation for $\tau$ means the standard completed Rankin--Selberg functional equation for $\pi\times\tau$ as a meromorphic identity with the prescribed local factors. Meromorphic continuation here follows already from the weak lift and the partial product for its inducing data. No boundedness assumption is used for the additional equations.
+
+\begin{lem}\label{lem:outside}
+An equation for a cuspidal twist $\tau$ implies
+\[
+ \prod_{v\in S}
+ \frac{\gamma(s,V_v\otimes V_{\tau_v},\psi_v)}
+ {\gamma(s,V'_v\otimes V_{\tau_v},\psi_v)}=1 .
+ \tag{10}
+\]
+The untwisted equation is included by using the trivial character.
+\end{lem}
+\begin{proof}
+Compare with the product of equations for $\rho_i\times\tau$. Remove a common finite set containing $S$, the infinite places and all ramification. The partial products away from this set coincide, also for the duals, by unramified induction. On the remaining places outside $S$, the generic $\pi_v$ is a subquotient of the induced representation. Its pair gamma factor is the product of those for the inducing data. At finite places this follows from multiplicativity for the generic constituent, equivalently from the common supercuspidal support and Lemma~\ref{lem:ratio}. At infinity use the functional equation for the induced module \cite[Th.~2.1, Lem.~2.4, \S11]{Jac}. More explicitly, expand each generic inducing representation in its irreducible standard module, and use induction in stages. The Whittaker functional on a generic subquotient pulls back to its defining submodule and extends to the full induction by exactness. Thus its Whittaker functions satisfy the same functional equation, with gamma factor the product for the inducing parameters. Nonvanishing of the local integrals fixes the factor. This argument requires only the comparison of gamma factors at those places. Finally Lemma~\ref{lem:ratio} removes monodromy at $S$.
+\end{proof}
+
+\begin{lem}[Two character equations]\label{lem:twoeq}
+There is a unitary Hecke character $\xi$, unramified at $S$ and selectable using only $S$ and the $V_v$ there, such that the equations for $1$ and $\xi$ imply
+\[
+ B_v=B'_v,\qquad P_{V_v}=P_{V'_v}\quad(v\in S).
+ \tag{11}
+\]
+Consequently each standard gamma quotient at $S$ is a constant $c_v$, with $\prod c_v=1$. For $|S|=1$ the equation for $1$ suffices.
+\end{lem}
+\begin{proof}
+Put $D(s)=\prod_{v\in S}P_{V_v}(q_v^{-s})$ and define $D'(s)$ by the primed data, the prime denoting the second product. By (2) and (10) for $1$,
+\[
+  1=C \left(\prod_{v\in S} q_v^{B_v-B'_v}\right)^{-s}
+ \frac{D(s)D'(s-1)}{D'(s)D(s-1)}
+\]
+for a constant $C\ne0$. Let real $s$ tend to positive infinity. The fraction tends to one, so the product in parentheses and $C$ are both one. Now $D/D'$ has period one and tends to one along rightward integer translates. Hence $D=D'$.
+
+There are only finitely many possible tuples $(B'_v,P_{V'_v})$. Nonnegativity bounds every $B'_v$ by the product identity. For the polynomials write $q_v=p_v^{f_v}$ with $p_v$ a rational prime. Regard the identity $D=D'$ as a polynomial identity in the finitely many variables $p^{-s}$. Indeed distinct positive integers give linearly independent Dirichlet monomials, by successively taking the smallest integer and sending real $s$ to infinity. Set all variables but one to zero. We obtain
+\[
+ \prod_{p_v=p} P_{V_v}(X^{f_v})=
+ \prod_{p_v=p} P_{V'_v}(X^{f_v}).
+\]
+A polynomial of constant coefficient one has only finitely many divisors normalized to have that constant coefficient. This bounds all possibilities, including places of the same norm.
+
+For each different candidate conductor tuple exclude the locus $\prod_v z_v^{B_v-B'_v}=1$ in the unit torus. For each different candidate polynomial tuple exclude
+\[
+ \prod_v P_{V_v}(z_v)=\prod_v P_{V'_v}(z_v).
+\]
+These are proper closed subsets with empty interior. For the second assertion use independent variables and set all but one to zero to test polynomial identity. A nonzero Laurent polynomial cannot vanish on an open subset of the torus.
+
+The tuples $z_v=\xi_v(\varpi_v)$ for unitary Hecke characters unramified at $S$ are dense. Indeed $\Z^S$ embeds by uniformizers into the idele class group modulo $\prod_{v\in S}\OO_v^\times$, since a rational scalar equal to one at every place outside $S$ equals one. Characters of this locally compact abelian group separate points. Thus the image in the torus has trivial annihilator, proving density. Select a tuple avoiding the finitely many excluded sets.
+
+Apply (10) to $\xi$. The local substitution is $X\mapsto z_v X$. First taking the same limit gives $\prod_v z_v^{B_v-B'_v}=1$. Periodicity then gives equality of the shifted products, which at $s=0$ is precisely the second polynomial test. All different candidates have been excluded. This proves (11), and (2) gives the remaining conclusions. For a singleton, use (10) directly.
+\end{proof}
+
+
+
+\begin{prop}[An explicit finite-order choice]\label{prop:digits}
+The character in Lemma~\ref{lem:twoeq} can be chosen of odd prime order. Enumerate $S$ as $v_0,\ldots,v_{a-1}$ and set
+\[
+ M=2+\sum_{v\in S} f_v B_v,\qquad
+ D_p(Y)=\prod_{p_v=p}P_{V_v}(Y^{f_v}).
+\]
+Choose a prime $\ell>\max(2,M^a,\max_{v\in S}f_v)$ different from the characteristic of $F$ and different from the order of any root of unity occurring as a ratio of two roots of a single $D_p$. With $\zeta$ a primitive $\ell$th root, prescribe
+\[
+ \xi_{v_i}(\varpi_{v_i})=\zeta^{\,f_{v_i}M^i},\qquad
+ \xi_{v_i}|_{\OO_{v_i}^\times}=1.
+ \tag{12}
+\]
+\end{prop}
+\begin{proof}
+The first equation implies $\sum_{p_v=p}f_v B_v=\sum_{p_v=p}f_v B'_v$ for every $p$ by unique factorization. Thus all $f_v B_v$ and $f_v B'_v$ lie between zero and $M-1$. In the second equation the limit gives equality modulo $\ell$ of their two base-$M$ expansions with weights $M^i$. Both are in $[0,M^a)$, so every digit agrees.
+
+Each $Q_i(Y)=P_{V_{v_i}}(Y^{f_{v_i}})$ and its primed version divide $D_{p_{v_i}}$. After the second equation they enter the corresponding product with argument $\zeta^{M^i}Y$. For any fixed $p$ the sets of possible roots
+\[
+ \zeta^{-M^i}\{\alpha:D_p(\alpha)=0\},\qquad p_{v_i}=p,
+\]
+are pairwise disjoint. An intersection for two indices would give a ratio of order exactly $\ell$ since the $M^i$ are distinct modulo $\ell$. The shifted product identity therefore determines every individual root multiplicity. The constant terms are one, so $Q_i=Q'_i$ for all $i$.
+
+For completeness, (12) is realizable over either kind of global field. Put $C=F^\times\backslash\A^\times$ and $U_S=\prod_{v\in S}\OO_v^\times$. The subgroup $C^\ell U_S$ is closed. Indeed the idele norm has compact kernel and is proper onto its image, which is $\R_{>0}$ or an infinite cyclic subgroup. Taking $\ell$th powers is proper there. Thus the power image in $C$ is closed, and multiplication by the compact $U_S$ preserves closedness.
+
+The uniformizers embed $(\Z/\ell)^S$ into $C/(C^\ell U_S)$. For a relation, a rational scalar $x$ must be an $\ell$th power locally at all places outside $S$. Then $x$ is an $\ell$th power in $F$. Otherwise it is still not an $\ell$th power in $F(\mu_\ell)$ by the norm and coprimality of the degree with $\ell$. Chebotarev for the splitting field of $X^\ell-x$ gives a place outside $S$ whose Frobenius acts trivially on $\mu_\ell$ and nontrivially by translation on the roots. Avoid the finitely many places of bad reduction. This contradicts local solvability. Returning to the relation, each uniformizer exponent is divisible by $\ell$ by valuations. Now extend the prescribed character of the finite subgroup by Pontryagin duality. The ambient quotient has exponent $\ell$ and the prescribed character is nontrivial. This proves the assertion.
+\end{proof}
+
+\begin{thm}[Finite recovery of the local inducing data]\label{thm:recover}
+Assume the weak lift and the two equations of Lemma~\ref{lem:twoeq}. For $v\in S$ make the following finite list of local supercuspidal tests, up to unramified twist.
+\begin{enumerate}
+\item Take the list of Corollary~\ref{cor:adapt} for $V_v$. If the remaining degree $d$ is two, one may replace the second list there by characters of Swan conductor at most $\lceil t/2\rceil$.
+\item If the remaining degree is at least three and $t=0$, include one character of Swan conductor one. This last test may be omitted at one place in total.
+\end{enumerate}
+For each test, require the equation for a single unitary cuspidal globalization of that local class, spherical at $S\setminus\{v\}$. Already spherical tests need no additional equation. Then
+\[
+                         V_v\simeq V'_v\qquad(v\in S).
+ \tag{13}
+\]
+In particular a simpler sufficient list is all supercuspidal twists of degrees through $r$ and Swan conductor at most $B_v$ at $v$, with a single extra character of Swan conductor one at the places with $B_v=0$ and remaining degree at least three, except possibly one.
+\end{thm}
+\begin{proof}
+Use Lemma~\ref{lem:globalize} for the test globalizations. At every $w\in S\setminus\{v\}$ the twist of degree $m$ is spherical, hence its parameter is a sum of unramified characters. The ratio at $w$ in (10) is $c_w^m$. Therefore (10) implies (9) at $v$ with $c=c_v$, since $\prod c_w=1$. It holds for the whole chosen unramified twist class by translation, and for a spherical character by Lemma~\ref{lem:twoeq}.
+
+Work with the Weil data directly. Equations (2) and (3) subtract the indicated small summands as in Corollary~\ref{cor:adapt}. In remaining degree two a reducible second remainder would have a character of Swan conductor at most $\lfloor t/2\rfloor$, detected as before. In higher remaining degree the whole second list excludes reducibility. If the remainder is empty all quotients are one. In degree two apply Theorem~\ref{thm:two} to the supercuspidals for the remaining summands. In degree at least three and $t>0$, a character of Swan conductor $t$ in the second list forces $c_v=1$ by (4). For $t=0$ the extra character has that effect wherever supplied. The product formula for $c_v$ forces the same at a possible final omitted place. Now apply the exact comparison of the irreducible remainders in Corollary~\ref{cor:adapt}. This proves (13) without assuming that the weak lift is generic at $S$. For the simpler list, if $t=0<B_v$ the extra character is already included.
+\end{proof}
+
+\section{Testing cuspidality at a finite set of real arguments}
+
+For $1\le m\le r$ and $v\in S$, take all isomorphism classes of $m$-dimensional direct summands $E$ of $V_v$, including partial multiplicities. Set
+\[
+ u_v(E)=-\frac{\log|\det(E)(\Fr_v)|}{m\log q_v},\qquad
+ \mathcal U_m=\bigcap_{v\in S}\{u_v(E):E\subseteq V_v,\ \dim E=m\}.
+ \tag{14}
+\]
+All these sets are finite, even for repeated summands. A unitary cuspidal $\tau$ of degree $m$ is admissible for $u\in\mathcal U_m$ in this test if $V_{\tau_v}|\cdot|^u$ is a summand of $V_v$ for every $v\in S$.
+
+\begin{thm}[Pole test]\label{thm:end}
+Under the hypotheses of Theorem~\ref{thm:recover}, suppose that for $m\le r$, $u\in\mathcal U_m$ and each such admissible $\tau$,
+\[
+ \begin{array}{ll}
+ L(s,\pi\times\widetilde\tau)&\text{is regular at }s=1-u,\\
+ L(s,\widetilde\pi\times\tau)&\text{is regular at }s=1+u .
+ \end{array}
+ \tag{15}
+\]
+Then $\pi$ is cuspidal automorphic. If the central character is unitary it suffices to impose the first test for $u\le0$ and the second for $u\ge0$. If every $\mathcal U_m$ is empty, or if $\pi_v$ is supercuspidal at any finite place, (15) may be dropped.
+\end{thm}
+\begin{proof}
+Suppose $\ell>1$. Choose distinct indices of smallest and largest shift, choosing any two different indices if all are equal. At least one of the two degrees is at most $r$. For that index $i$, (13) shows that $V_{\sigma_{i,v}}|\cdot|^{u_i}$ is a summand everywhere on $S$. The central character of $\sigma_i$ is unitary, so (14) gives $u_i\in\mathcal U_{n_i}$. This also shows $\tau=\sigma_i$ is admissible. If $\pi_v$ is supercuspidal at $v\in S$, (13) already precludes $\ell>1$. Outside $S$ use that a supercuspidal cannot be a subquotient of proper parabolic induction.
+
+If $i$ is the minimum, removing sufficiently many places $T$ gives
+\[
+ L^T(s,\pi\times\widetilde{\sigma_i})
+   =\prod_j L^T(s+u_j,\sigma_j\times\widetilde{\sigma_i}).
+\]
+At $1-u_i$ the diagonal term has a pole and none of the others vanishes, by nonvanishing for unitary cuspidal pairs on $\rh s\ge1$ \cite[\S\S4.3--4.4]{Cog}. Restoring the local factors on the left cannot cancel the pole. This contradicts (15). For the maximum use the dual equation of partial products and $1+u_i$. When the central character is unitary $\sum n_i u_i=0$, so the minimum is nonpositive and the maximum nonnegative.
+
+Thus $\Pi$ itself is cuspidal. At $S$, (13) and Lemma~\ref{lem:ratio} give equality of all twisted gamma factors. Local converse for the two generic representations gives $\pi_v\simeq\Pi_v$ there too.
+\end{proof}
+
+The list of local equations in Theorem~\ref{thm:recover} is finite. The list of real arguments in (15) is finite, but the family of possible global $\tau$ there can be infinite. For instance, with $n=5$, if the degrees of the irreducible Weil summands at two places are $(1,4)$ and $(2,3)$, there is no common small degree. Thus both $\mathcal U_1$ and $\mathcal U_2$ are empty. If at one place all Frobenius eigenvalues have absolute value one then only $u=0$ can occur.
+
+\begin{cor}[Conditional application to a converse theorem]
+Assume the weak converse proposed in the companion draft \cite{Flags}, with the stated genericity, growth and central character assumptions. Let $S$ be nonempty and finite, consisting of finite places. Suppose all cuspidal twists through degree $r$ spherical on $S$ are nice in the sense of that draft. Impose the additional finite equations of Theorem~\ref{thm:recover} and the pole conditions of Theorem~\ref{thm:end} when applicable. Then $\pi$ is cuspidal automorphic.
+\end{cor}
+\begin{proof}
+The proposed weak converse supplies $\Pi$ with exact agreement outside $S$. The two character equations already belong to the spherical family. Apply the two preceding theorems.
+\end{proof}
+
+As a more uniform hypothesis, one may require niceness through degree $r$ for all cuspidal twists satisfying $b(\tau_v)\le B_v$ at every $v\in S$, together with just the indicated additional character equations when needed. Indeed a summand in (14) has Swan conductor at most $B_v$, unchanged by taking duals or unramified shifts. Proposition~\ref{prop:bad} shows that in general one cannot dispense with all the extra equations at once. The global counterexample, the local results, and the recovery theorems starting from an existing weak lift do not depend on the companion conjectural input.
+
+
+\clearpage
+\begin{thebibliography}{99}
+\bibitem{Cog} J. W. Cogdell, \href{https://people.math.osu.edu/cogdell.1/pcmi-www.pdf}{L-functions and converse theorems for $\GL_n$}, Park City lectures.
+\bibitem{LL} J. W. Cogdell, \href{https://nms.kcl.ac.uk/martin.dickson/bb/notes/cogdell_1.pdf}{Langlands correspondences for $\GL_n$}, Lecture 1.
+\bibitem{DH} P. Deligne and G. Henniart, \href{https://publications.ias.edu/sites/default/files/Number43.pdf\#page=22}{Sur la variation, par torsion, des constantes locales d'équations fonctionnelles de fonctions $L$}, Invent. Math. \textbf{64} (1981), 89--118.
+\bibitem{GL} W. T. Gan and L. Lomelí, \href{https://arxiv.org/abs/1510.00131}{Globalization of supercuspidal representations over function fields and applications}, in particular the Poincaré series construction.
+\bibitem{Harris} M. Harris, \href{https://webusers.imj-prg.fr/~michael.harris/IHPcourse.pdf}{The local Langlands correspondence}, IHP course notes.
+\bibitem{Jac} H. Jacquet, \href{https://www.math.columbia.edu/~hj/PerfectRankinSelberg.pdf}{Archimedean Rankin--Selberg integrals}, especially Theorem 2.1 and \S11.
+\bibitem{JacL} H. Jacquet and R. P. Langlands, Automorphic forms on $\GL(2)$, Lecture Notes in Mathematics \textbf{114} (1970), Proposition 2.10.
+\bibitem{JL} H. Jacquet and B. Liu, \href{https://arxiv.org/abs/1601.03656}{On the local converse theorem for $p$-adic $\GL_n$}, Theorem 1.3.
+\bibitem{Bern} D. Kazhdan, M. Solleveld and Y. Varshavsky, \href{https://www.math.ru.nl/~solleveld/ell.pdf}{Rationality properties of complex representations of reductive $p$-adic groups}, Theorem 3.4.
+\bibitem{Li} S. D. Li-Huerta, \href{https://math.mit.edu/~sdlh/papers/llc.pdf}{The local Langlands correspondence for $\GL_n$ over function fields}.
+\bibitem{LS} D. C. Luo and S. Stevens, \href{https://arxiv.org/abs/2505.22357}{On the local converse theorem for depth $1/N$ supercuspidal representations of $\GL(2N,F)$}, Conjecture 1.3.
+\bibitem{Mat} N. Matringe, \href{https://ems.press/content/serial-article-files/26209}{Essential Whittaker functions for $\GL(n)$}, Doc. Math. \textbf{18} (2013), 1191--1214.
+\bibitem{Sch} R. Schmidt, \href{https://math.unt.edu/~schmidt/papers/gl2.pdf}{Some remarks on local newforms for $\GL(2)$}, \S\S2.4 and 3.2.
+\bibitem{Flags} \emph{A half-rank converse with prescribed unramified places}, companion draft, \texttt{flags.pdf}, 21 December 2026. Proposed weak converse only.
+\end{thebibliography}
+\end{document}

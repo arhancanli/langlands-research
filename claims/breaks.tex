@@ -1,0 +1,378 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=29mm,top=27mm,bottom=27mm,headheight=14pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs,xcolor,fancyhdr,microtype,enumitem}
+\definecolor{ink}{HTML}{172940}
+\definecolor{teal}{HTML}{086A68}
+\usepackage[colorlinks=true,linkcolor=teal,urlcolor=teal,citecolor=teal,pdftitle={Depth and the local converse problem},pdfauthor={Research draft}]{hyperref}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\footnotesize\color{teal}\textsc{Langlands research}\enspace / \enspace Local Langlands}
+\fancyhead[R]{\footnotesize\color{ink}Review draft \enspace 21 December 2026}
+\fancyfoot[L]{\footnotesize\color{ink}Depth and the local converse problem}
+\fancyfoot[R]{\footnotesize\color{ink}\thepage}
+\renewcommand{\headrulewidth}{0.35pt}
+\setlength{\parskip}{3pt}
+\setlength{\parindent}{1em}
+\setlist{itemsep=3pt,topsep=4pt,leftmargin=1.6em}
+\setlength{\emergencystretch}{1.8em}
+\allowdisplaybreaks[2]
+\newtheorem{thm}{Theorem}
+\newtheorem{lem}[thm]{Lemma}
+\newtheorem{cor}[thm]{Corollary}
+\newtheorem{prop}[thm]{Proposition}
+\newcommand{\A}{\mathbb A}
+\newcommand{\C}{\mathbb C}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\OO}{\mathcal O}
+\newcommand{\GL}{\mathrm{GL}}
+\newcommand{\im}{\mathrm{i}}
+\newcommand{\dmu}{\,d^\times\!}
+\newcommand{\rh}{\operatorname{Re}}
+\newcommand{\inv}{^{-1}}
+\newcommand{\defeq}{\mathrel{\mathop:}=}
+\newcommand{\opp}{\overline n}
+\newcommand{\ad}{\mathfrak a}
+\newcommand{\ve}{\varepsilon}
+\newcommand{\wh}{\widetilde W}
+\newcommand{\mat}[4]{\left(\begin{smallmatrix}#1&#2\\#3&#4\end{smallmatrix}\right)}
+\newcommand{\bigo}{\mathrm{O}}
+\newcommand{\bk}{\mathrm K}
+\newcommand{\authnote}[1]{{\small\noindent\color{teal}#1\par}}
+
+\newcommand{\Sw}{\operatorname{Sw}}
+\newcommand{\WD}{\operatorname{WD}}
+\newcommand{\Gal}{\operatorname{Gal}}
+\newcommand{\Hom}{\operatorname{Hom}}
+\newcommand{\ord}{\operatorname{ord}}
+\newcommand{\Fr}{\operatorname{Fr}}
+\newcommand{\fp}{\mathfrak p}
+\newcommand{\dd}{\mathrm d}
+\newcommand{\I}{\mathcal I}
+
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\Ind}{\operatorname{Ind}}
+\newcommand{\Nm}{\operatorname{N}}
+\newcommand{\F}{\mathbb F}
+\newcommand{\dep}{\operatorname{dep}}
+\newcommand{\eps}{\varepsilon}
+\begin{document}
+\begin{center}
+{\Large\bfseries\color{ink} Depth and the local converse problem\par}
+\medskip
+{\small\color{teal}A proposed counterexample over $\Q_7$ and the depth of a distinguishing twist}
+\end{center}
+\authnote{Research draft, 21 December 2026. The proofs are for independent review.}
+
+\begin{abstract}
+We construct two different supercuspidal representations of $\GL_3(\Q_7)$ with trivial central character and depth $2/3$. Their gamma factors agree for all character twists of depth at most $2/3$. A character of depth one distinguishes them. This would disprove Conjecture 1.3 of Luo and Stevens as stated. The calculation uses only a tame cubic extension, two characters of conductor three and the one-dimensional local constant formula. We then describe a family in higher rank in which the depth of a distinguishing twist is forced by two neighboring rational numbers.
+\end{abstract}
+
+\section{A pair in degree three}
+
+Luo and Stevens \cite[Conj.~1.3]{LS} ask whether two supercuspidals of $\GL_n(F)$ of equal depth $d$ with the same central character must be isomorphic when their twisted gamma factors agree for every supercuspidal of degree at most $\lfloor n/2\rfloor$ and depth at most $d$. We use the ordinary Moy--Prasad depth. In rank one it is the conductor exponent minus one, truncated at zero. Conjecture 1.3 concerns the individual supercuspidal twists. There is no restriction on unramified translations in the test below.
+
+\begin{thm}\label{thm:three}
+There are inequivalent unitary supercuspidals $\pi_+,\pi_-$ of $\GL_3(\Q_7)$ of depth $2/3$ and trivial central character such that for every quasi-character $\chi$ of $\Q_7^\times$ of conductor exponent at most one,
+\[
+ \gamma(s,\pi_+\times\chi,\psi)=\gamma(s,\pi_-\times\chi,\psi).
+ \tag{1}
+\]
+For every $\chi$ of conductor exponent two the two functions differ. The assertions hold for every nontrivial additive character $\psi$.
+\end{thm}
+
+Here $\lfloor 3/2\rfloor=1$. Characters of conductor exponent at most one are exactly the twists required by the conjecture. The usual half-rank local converse theorem \cite{JL} uses characters of unrestricted depth and is consistent with this example. The positive results on simple and middle supercuspidals in \cite{LS,AHL} have different hypotheses.
+
+\subsection{Conventions}
+Put $F=\Q_7$, $E=F(z)$ with $z^3=7$. This is totally tamely ramified of degree three by Eisenstein, and cyclic since $F$ contains the cube roots of unity. Put $U_E^i=1+z^i\OO_E$ for $i\ge1$. Write $\zeta=\exp(2\pi\im/7)$. Choose $\psi$ trivial on $7\Z_7$ with $\psi(a)=\zeta^{\bar a}$ on $\Z_7$, and put $\psi_E=\psi\circ\Tr_{E/F}$. Then $\psi_E$ has conductor $z\OO_E$, since $\Tr(x_0+x_1z+x_2z^2)=3x_0$ for $x_i\in F$. Exponents of $\zeta$ are in $\F_7$.
+
+Use local class field theory and the local Langlands correspondence for $\GL_n$, including compatibility with character twists, determinants and local factors \cite{Harris}. On Weil parameters the tensor product of $\Ind_{W_E}^{W_F}\theta$ with $\chi$ is the induction of $\theta(\chi\circ\Nm_{E/F})$. The quotient of epsilon factors for two such inductions is the quotient over $E$ with additive character $\psi_E$ by induction in degree zero \cite[Lem.~2.6]{AS}. In these comparisons both characters over $E$ are ramified, as are the duals. The corresponding local $L$-factors are one.
+
+We spell out the convention for a character $\Lambda$ of $E^\times$ of conductor exponent $h>0$. Its epsilon factor equals, up to a nonzero function depending only on $s,h$ and the measure,
+\[
+ \Lambda(z^{h-1})\!
+ \sum_{u\in(\OO_E/z^h)^\times}\Lambda(u)^{-1}
+                    \psi_E(u/z^{h-1}).
+ \tag{2}
+\]
+Indeed the shell in Tate's formula is $v_E(x)=1-h$ with this additive conductor \cite[eq.~(5)]{Sch}. Both the shift by one and the inverse multiplicative character matter in the computation. A change of the common additive character leaves each quotient unchanged by equality of the two determinants.
+
+\subsection{The two characters}
+Each unit is uniquely of the form
+\[
+ u=r(1+az+bz^2)\pmod{z^3}
+\]
+with $r$ a Teichmüller lift of an element of $\F_7^\times$ and $a,b\in\F_7$. Write $r$ also for its residue. For $\epsilon=1,-1$ define
+\[
+ \theta_\epsilon(z)=1,\qquad
+ \theta_\epsilon(u)=\zeta^{\,3(b-a^2/2+\epsilon a)}.
+ \tag{3}
+\]
+The product law on the last two coordinates is
+$(a,b)(a',b')=(a+a',b+b'+aa')$, so (3) defines a character. Both are trivial on $F^\times$ and have conductor exponent three by their common nontrivial value on $U_E^2/U_E^3$.
+
+An automorphism sending $z$ to $\lambda z$ for a cube root of unity acts on the two coordinates by $\bar\lambda,\bar\lambda^2$. The coefficients on $b$ separate the three conjugates of each character and force $\lambda=1$ in any attempted identification between the two orbits. The coefficients on $a$ then differ. Thus
+\[
+ D_\epsilon=\Ind_{W_E}^{W_F}\theta_\epsilon
+\]
+are irreducible and distinct, by restriction to the normal subgroup $W_E$. Their determinants are trivial. Indeed the determinant is the sign of the coset action times the transfer of the inducing character, which corresponds to its restriction to $F^\times$. The coset action is cyclic of order three. Their Artin conductor exponent is $3+2=5$ by the conductor-discriminant formula, since the different exponent is two and the residue degree one. Equivalently their single positive break is $2/3$ by tame change of upper numbering. Hence the corresponding unitary supercuspidals $\pi_\epsilon$ have depth $5/3-1=2/3$ \cite[Prop.~2.6]{ABPS}.
+
+\subsection{Every permitted twist}
+If $a(\chi)\le1$, the norm twist on units is $\chi(r^3)$, since the extension is totally ramified. It does not change $h=3$. In (2) the additive phase is $\zeta^{3rb}$. The common prefactor cancels and the sums are
+\[
+ \sum_{r\in\F_7^\times}\chi(r^3)^{-1}
+ \sum_{a,b\in\F_7}\zeta^{\,3((r-1)b+a^2/2-\epsilon a)}
+ =7\sum_{a\in\F_7}\zeta^{\,3(a^2/2-\epsilon a)}.
+ \tag{4}
+\]
+The $b$-sum forces $r=1$. Replacing $a$ by $-a$ shows that (4) is independent of the sign. This proves (1) for all unramified parts of $\chi$.
+
+\subsection{The first distinguishing twists}
+If $a(\chi)=2$ write $\chi(1+7x)=\zeta^{j\bar x}$ on $1+7\Z_7$ for $j\in\F_7^\times$. Now $h=4$, as follows from
+\[
+ \Nm_{E/F}\big(r(1+az+bz^2+cz^3)\big)
+  \equiv r^3\big(1+7(3c+a^3-3ab)\big)\pmod{49}.
+ \tag{5}
+\]
+The lifts of $a,b,c$ can be arbitrary integral representatives. Formula (5) follows by expanding the cubic norm
+$x^3+7y^3+49w^3-21xyw$ of $x+yz+wz^2$. The norm of $U_E^4$ lies in $1+49\Z_7$, and the $c$ term is nontrivial at level three. In (2) the additive term is $\psi(3r/7)\zeta^{3rc}$, with $r$ lifted as above. Apart from the common prefactor the sum is
+\[
+ \sum_{r\in\F_7^\times}\!\psi(3r/7)\chi(r^3)^{-1}
+ \sum_{a,b,c\in\F_7}
+ \zeta^{\,3(r-j)c+3(ja-1)b+3a^2/2-3\epsilon a-ja^3}.
+ \tag{6}
+\]
+The $c$-sum forces $r=j$, then the $b$-sum forces $a=j^{-1}$. The surviving term is a nonzero multiple of 49. Consequently
+\[
+ \frac{\gamma(s,\pi_+\times\chi,\psi)}
+      {\gamma(s,\pi_-\times\chi,\psi)}
+ =\zeta^{-6/j}=\zeta^{1/j}\ne1 .
+ \tag{7}
+\]
+This proves Theorem~\ref{thm:three}. It also checks inequivalence without comparing the two Galois orbits. The argument up to here uses no formula for twisting by representations of higher degree.
+
+
+\subsection{A finite model for verification}
+For a direct link with the finite computation, use the quotient of $E^\times$ that forgets $z^\Z$, the Teichmüller units and $U_E^3$. The coordinates $(x,y)=(a,b-a^2/2)$ identify it with $A=\F_7^2$ under addition. Local reciprocity transports the quotient to $W_E$. The kernel there is normal in $W_F$ by equivariance. Choose the generator of $\Gal(E/F)$ acting on $z$ by the cube root reducing to $2$. The action on $A$ is $(x,y)\mapsto(2x,4y)$, since a change of the uniformizer by a Teichmüller unit is killed in this quotient. The cube of any lift of the generator belongs to $A$ in the quotient and is fixed by this action. The only fixed vector is zero. Thus the quotient of $W_F$ is
+\[
+ G=A\rtimes\Z/3,\qquad |G|=147 .
+\]
+Write $\rho_i=2^i\in\F_7^\times$ for $i\in\Z/3$. The induced function associated to a vector $v\in\C^{\Z/3}$ is
+$f_v(x,y,t)=\zeta^{3(y+\epsilon x)}v(t)$. Right translation gives
+\[
+ [D_\epsilon(x,y,t)v](i)=
+ \zeta^{3(\rho_i^2 y+\epsilon\rho_i x)}v(i+t).
+ \tag{8}
+\]
+The $y$-subgroup separates the three coordinate lines, and the translations permute them transitively. The eigenvalues of $(1,0,0)$ for the two signs are disjoint. The determinant is one since $\sum\rho_i=\sum\rho_i^2=0$ and the three-cycles are even.
+
+The accompanying Lean calculations include (8) as a complex representation, the induced functions, irreducibility, inequivalence, the determinants and the finite sums (4) and (6). They take the two residue weights in these sums as arbitrary functions of $r$, with weight zero at $r=0$ in the application. The local field realization of $G$, the induction law for epsilon factors and the local Langlands correspondence are mathematical inputs outside the formal calculation.
+
+
+\section{A single possible depth in arbitrary degree}
+We now use tame induction and the norm calculation of Adrian--Stevens \cite[Prop.~2.7]{AS}. The statement below concerns the depth of the test as well as its dimension. For the original rank sharpness problem see \cite{Adr,AS}.
+
+Let $F$ be a nonarchimedean local field of characteristic zero and residue characteristic $p>n$. Write $\varpi$ for a uniformizer. Fix $n\ge3$ and $b\ge2$ with $\gcd(b,n)=1$, and put
+\[
+ d=b/n,\qquad r=\lfloor n/2\rfloor.
+\]
+There is a unique $i$ in $1,\ldots,r$ for which $ib$ is congruent to $1$ or $-1$ modulo $n$. Indeed the two inverse residues are complementary and neither can equal $n/2$. Define $h\in\{1,-1\}$, $a$ and $\delta$ by
+\[
+ na-ib=h,\qquad a=(ib+h)/n,\qquad \delta=a/i .
+ \tag{9}
+\]
+Here $a>0$ and $\gcd(a,i)=1$. In particular $\delta-d=h/(ni)$.
+
+\begin{thm}\label{thm:depth}
+For these $n,b,F$ there exist inequivalent unitary supercuspidals $\pi,\pi'$ of $\GL_n(F)$ with the same central character and depth $d$ having the following properties.
+\begin{enumerate}
+\item If a supercuspidal $\tau$ of degree $m\le r$ distinguishes them by twisted gamma factors, then $\dep(\tau)=\delta$ and $i\mid m$.
+\item A supercuspidal of degree $i$ and depth $\delta$ distinguishes them.
+\end{enumerate}
+\end{thm}
+
+For $h=1$ this gives counterexamples to the proposed depth cutoff. In particular $b=2n-1$ works for every $n\ge3$, with $i=1$, $\delta=2$. This includes the example of depth $5/3$ in degree three. For odd $n$, $b=2$ gives $i=r$ and $\delta=1/r$. Thus the only distinguishing twists through half the rank in this family have both the largest permitted degree and strictly greater depth. Theorem~\ref{thm:three} gives a direct proof in the first such degree.
+
+\begin{center}
+\begin{tabular}{cccccc}
+\toprule
+$n$ & $b$ & $d$ & $i$ & $\delta$ & possible degrees through $r$\\
+\midrule
+3 & 2 & $2/3$ & 1 & $1$ & 1\\
+3 & 5 & $5/3$ & 1 & $2$ & 1\\
+4 & 3 & $3/4$ & 1 & $1$ & 1, 2\\
+5 & 2 & $2/5$ & 2 & $1/2$ & 2\\
+5 & 3 & $3/5$ & 2 & $1/2$ & 2\\
+7 & 3 & $3/7$ & 2 & $1/2$ & 2\\
+8 & 5 & $5/8$ & 3 & $2/3$ & 3\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\subsection{Notation and construction}
+Use an additive character $\psi_F$ trivial on $\fp_F$ and nontrivial on $\OO_F$. For any tame extension $K/F$ write $\psi_K=\psi_F\circ\Tr_{K/F}$, also of level one. Normalize $v(\varpi)=1$ on the algebraic closure. In this section write $U_K(j)=1+\fp_K^j$ for the integral unit filtration, and use $v$ for comparisons of normalized depths.
+
+Put $E=F(z)$ with $z^n=\varpi$ and $\beta=z^{-b}$. Write $k$ for the residue field of $F$ and $\lambda$ for the additive character of $k$ induced by $\psi_E$ on $\OO_E$. It is nontrivial since the trace on residues is multiplication by $n$. Choose the scaling of $\psi_F$ so that $\lambda(1)\ne1$. Call a character of positive normalized depth $d$ represented by $\beta$ if its value at $1+y$ for $v(y)>d/2$ is $\psi_E(\beta y)$, as in \cite[\S2.1]{AS}. The class of $\beta$ at the leading valuation is minimal since $\gcd(n,b)=1$.
+
+First let $b\ge3$. On $U_E(\lfloor b/2\rfloor+1)$ prescribe
+\[
+ \theta(1+y)=\psi_E(\beta y).
+\]
+The product term in $yy'$ disappears since $v(\beta yy')>0$. Extend to a finite-order character of $E^\times$ via the finite unit quotient modulo $U_E(b+1)$ and a value one on $z$. Define $\eta$ trivial on $z$ and the Teichmüller units by
+\[
+ \eta(1+uz)=\lambda(\bar u),\qquad u\in\OO_E .
+\]
+In particular $\eta$ is trivial on $F^\times$ and on $U_E(2)$. Put $\theta'=\theta\eta$. Both characters are represented by $\beta$, agree on units at $v(y)\ge d/2$ and have conductor exponent $b+1$.
+
+For $b=2$, $n$ is odd. Use instead the two characters trivial on $z$ and the Teichmüller units given by
+\[
+ \theta_\pm(1+uz+vz^2)=
+ \lambda\big(v-u^2/2\pm u\big)
+ \quad \pmod{U_E(3)} ,
+ \tag{10}
+\]
+where the coordinates $u,v\in k$ on the left are lifted from $\OO_F$. This is well defined since $n\ge3$. Set $\theta=\theta_+$ and $\theta'=\theta_-$. Both are represented by $\beta$ on $U_E(2)$, but they need not coincide at the half-depth endpoint $U_E(1)$. We will treat that endpoint explicitly. In either construction $\theta'/\theta$ is trivial on $F^\times$, on $z$ and on $U_E(2)$, and takes a nontrivial value at $1+z$ and $1-z$.
+
+The characters are admissible over $F$ since the leading valuation of a representative has denominator $n$. Every element differing from $\beta$ by an element of valuation at least $-d/2$ still generates $E$ by its valuation. The minimality criterion and the theorem of Moy in \cite[Th.~2.2 and \S2.1]{AS} give irreducible inductions. They are inequivalent, since an $F$-automorphism of $E$ carrying one character to the other acts on $z$ by an $n$th root of unity whose $b$th power must be one by the common last-layer character. It must be the identity. The induced determinants agree by the restriction to $F^\times$, and both depths are $b/n$ by tame restriction. Let $\pi,\pi'$ be the supercuspidals for these parameters.
+
+
+\subsection{Comparison for twists of unequal depth}
+Let $\tau$ be supercuspidal of degree $m\le r$. Since $p>n$, its parameter is induced from a character $\nu$ of $L^\times$ for a tame extension of degree $[L:F]=m$, by \cite[Th.~2.2]{AS}. The character itself can be wildly ramified. Choose a representative $\alpha\in L$ for $\nu$, setting $\alpha=0$ at depth zero. Write $t=\dep(\tau)$, so $v(\alpha)=-t$ when $t>0$. Since $mt$ is integral and $d$ has denominator $n$, equality $t=d$ is impossible.
+
+Put
+\[
+ H(\beta,\alpha)=\prod_{\sigma:L\hookrightarrow\overline F}
+                     (\beta+\sigma\alpha)\in E^\times,\qquad
+ \omega=\theta'/\theta .
+ \tag{11}
+\]
+For $b\ge3$ the criterion of \cite[Prop.~2.7]{AS} is precisely
+\[
+ \gamma(s,\pi\times\tau,\psi_F)=\gamma(s,\pi'\times\tau,\psi_F)
+ \quad\Longleftrightarrow\quad \omega(H(\beta,\alpha))=1 .
+ \tag{12}
+\]
+It is also valid in our $b=2$ case for $t>d$. We give the argument to make the endpoint issue transparent.
+
+Decompose the tensor product by the Mackey formula, keeping $E$ fixed and varying the embeddings of $L$. For one representative $\sigma$ per $W_E$-orbit of these embeddings put $K=E\sigma(L)$. The two inducing characters over $K$ are the products of the corresponding norm pulls of $\theta$ or $\theta'$ and $\sigma\nu$. They have depth $D=\max(d,t)$, represented by $\beta+\sigma\alpha$, since the two valuations differ \cite[Lem.~2.3]{AS}. The quotient of these characters is $\omega\circ\Nm_{K/E}$. It is trivial on $1+y$ for $v(y)>1/n$, by the norm product expansion and discreteness of $v(E^\times)$. In the cases under consideration $D/2>1/n$.
+
+Here is the character calculation behind (12). Suppose characters of $K^\times$ of depth $D$ agree on $1+y$ for $v(y)\ge D/2$ and have common representative $c_0$. In the Tate integral over $v(x)=-D$ change variables by $x\mapsto x(1+y)$ for $v(y)>D/2$. Averaging over this subgroup removes all $x$ except those with $v(x-c_0)\ge-D/2$. Indeed with $e_K$ the ramification index over $F$, the annihilator of $\fp_K^{\lfloor e_KD/2\rfloor+1}$ under $\psi_K$ is $\fp_K^{-\lfloor e_KD/2\rfloor}$. For the surviving $x$, one has $v(x/c_0-1)\ge D/2$. The quotient of the two characters there is the quotient at $c_0$, so the quotient of local factors is its inverse with convention (2). This proves the equality criterion regardless of the direction of the quotient.
+
+In the Mackey comparison all induction constants cancel. The product of the norms of $\beta+\sigma\alpha$ to $E$ is exactly (11), as each norm ranges over the embeddings in one orbit. This proves (12) for $D/2>1/n$.
+
+\paragraph{The boundary case $b=2$ and $t<d$.}
+Since $m\le(n-1)/2$, the inequality $0<t<2/n$ is impossible. A tame irreducible Weil representation of degree $m$ is induced from a tame character of the unramified extension $L/F$ of degree $m$. Indeed tame inertia is procyclic and Frobenius acts transitively on its character spaces, each of dimension one by irreducibility. There is just one Mackey summand over $K=EL$.
+
+On $K$ the uniformizer is still $z$ and the residue field is $k_m$ of degree $m$ over $k$. Put $\lambda_m=\lambda\circ\Tr_{k_m/k}$. Pulling (10) through the unramified norm gives (10) with $\lambda_m$ instead of $\lambda$. To see this, multiply the conjugates modulo $z^3$ and use additivity of the two coordinates $(u,v-u^2/2)$. The other norm pull, from $\nu$, is tame. The trace phase in (2) is $\lambda_m(rv)$ on the residue coordinates of $r(1+uz+vz^2)$. Here choose the lifts from $\OO_L$, so the terms in $z^{-1},z^{-2}$ have zero trace to $L$. As in (4), the sum over $v$ forces $r=1$ and the substitution $u\mapsto-u$ proves equality. The uniformizer factors coincide as well. Thus the two gamma factors agree in the boundary case. This calculation is necessary because the original characters differ on the first unit layer.
+
+
+\subsection{Forcing the depth}
+\begin{proof}[Proof of Theorem~\ref{thm:depth}]
+The twist of depth zero does not distinguish the pair. For $b=2$ this was checked directly. Otherwise $\alpha=0$ gives $H=\beta^m$, killed by $\omega$. Take $t>0$ and use (12).
+
+For $t<d$ divide (11) by $\beta^m$. For $t>d$ divide instead by $\Nm_{L/F}\alpha$. Both factors are killed by $\omega$. Denote the resulting unit by $U$. Its expansion has one of the following forms, where $e_j$ denotes the $j$th elementary symmetric polynomial in all embeddings of the indicated element.
+\[
+ \begin{array}{lll}
+ t<d & U=1+\displaystyle\sum_{j=1}^m e_j(\alpha)\,\beta^{-j},
+      & n v(e_j(\alpha)\beta^{-j})\ge j(b-nt),\\[5pt]
+ t>d & U=1+\displaystyle\sum_{j=1}^m e_j(\alpha^{-1})\,\beta^j,
+      & n v(e_j(\alpha^{-1})\beta^j)\ge j(nt-b).
+ \end{array}
+ \tag{13}
+\]
+Every nonzero term after the constant has positive integral $z$-valuation $nv$. Moreover $e_j\in F$, so that valuation is congruent to $jb$ in the first row and $-jb$ in the second, modulo $n$. Since $\omega$ kills $U_E(2)$, inequality of gamma factors requires a term of $z$-valuation one. It follows that $j=i$ and
+\[
+ \begin{array}{ll}
+ t<d:\quad ib\equiv1\bmod n,\quad (ib-1)/(ni)\le t<d,\\
+ t>d:\quad ib\equiv-1\bmod n,\quad d<t\le(ib+1)/(ni).
+ \end{array}
+\]
+In either case $t$ belongs to the closed interval with endpoints $a/i$ and $b/n$, excluding $b/n$. If $t=u/m$ were strictly between them, the positive integers $|nu-bm|$ and $|am-iu|$ would give
+\[
+ m=i|nu-bm|+n|am-iu|\ \ge i+n
+\]
+by $|na-ib|=1$. This is impossible. Hence $t=a/i$, and $i\mid m$.
+
+For existence take $L=F(w)$ with $w^i=\varpi$, including $L=F$ if $i=1$, and $\alpha=w^{-a}$. Choose a character of $L^\times$ represented by $\alpha$ on the strictly deeper half of the unit filtration, exactly as in the construction over $E$. It is admissible by $\gcd(a,i)=1$, and its induction gives a twist of degree $i$ and depth $\delta$. Since $\alpha$ has minimal polynomial $X^i-\varpi^{-a}$,
+\[
+ H(\beta,\alpha)=\beta^i-(-1)^i\varpi^{-a}.
+\]
+In both cases the normalized $U$ is $1-(-1)^i z$, by (9). Our choice of $\omega$ is nontrivial there. When $b=2$ this witness lies on the higher side, where (12) applies. The proof is complete.
+\end{proof}
+
+\begin{cor}\label{cor:prescribe}
+Given $n\ge3$ and $1\le i\le\lfloor n/2\rfloor$ coprime to $n$, infinitely many positive depths $d$ admit a pair as above for which every distinguishing twist through half the rank must have depth $d+1/(ni)$ and degree a multiple of $i$. If $i>n/4$ only degree $i$ is possible.
+\end{cor}
+\begin{proof}
+Take arbitrarily large $b$ with $ib\equiv-1\bmod n$ and apply Theorem~\ref{thm:depth}.
+\end{proof}
+
+
+\section{The exact degree and depth alternatives below $n$}
+Increasing the twisting degree can compensate for a restriction on depth. Define
+\[
+\begin{gathered}
+ i_-\in\{1,\dots,n-1\},\quad i_- b\equiv 1\bmod n,\qquad i_+=n-i_-,\\
+ a_-=\frac{i_- b-1}{n},\qquad a_+=\frac{i_+ b+1}{n},\qquad
+ d_\pm=\frac{a_\pm}{i_\pm}.
+\end{gathered}
+\]
+Then $d_-<d<d_+$. The two denominators add to $n$, and the numerators add to $b$.
+
+\begin{thm}\label{thm:spectrum}
+For the pair constructed in Theorem~\ref{thm:depth} and $1\le m<n$, there is a distinguishing supercuspidal twist of degree $m$ and depth $t$ if and only if
+\[
+ (t=d_-\ \text{and}\ i_-\mid m)
+ \qquad\text{or}\qquad
+ (t=d_+\ \text{and}\ i_+\mid m).
+ \tag{14}
+\]
+\end{thm}
+\begin{proof}
+The proof of (12) applies for all $m<n$ except possibly when $b=2$ and $t<d$. In this last case $t$ can now be positive. We check the half-depth endpoint in each Mackey summand. As above let $K=E\sigma(L)$, put $c_0=\beta+\sigma\alpha$, and write $\Lambda_\pm$ for the two products of norm pulls. Averaging the Tate integral with $v(y)>1/n$ restricts its support to $c_0(1+y)$ with $v(y)\ge1/n$. The integral can then be written over this last set of $y$ with additive Haar measure, up to a common constant. We claim
+\[
+ \frac{\Lambda_+(1+y)}{\Lambda_-(1-y)}
+       =\psi_K(2c_0y)\qquad(v(y)\ge1/n).
+ \tag{15}
+\]
+The norm pull of $\sigma\nu$ contributes $\psi_K(2\sigma\alpha\,y)$ since $v(y)>t/2$. For the other pull, expand
+\[
+ \Nm_{K/E}(1\pm y)\equiv
+  1\pm A z+(\pm B+C)z^2\pmod{z^3},
+\]
+where $Az+Bz^2$ represents $\Tr_{K/E}y$ modulo $z^3$ and $Cz^2$ is the second elementary symmetric term. Indeed all conjugates have valuation at least $1/n$, so terms of degree three and higher disappear. In (10) the two linear contributions from the signs of the characters agree, as do the quadratic expressions in $A$ and the common $C$. The ratio is $\lambda(2B)=\psi_K(2\beta y)$, using $\beta=z^{-2}$ and $n\ge3$. This proves (15). Now
+\[
+ \Lambda_+(1+y)^{-1}\psi_K(c_0y)
+ =\Lambda_-(1-y)^{-1}\psi_K(-c_0y).
+\]
+The involution $y\mapsto-y$ gives equal integrals after the outside character values at $c_0$ are removed. Thus (12) is valid also at this endpoint.
+
+Use (13) again. Since $j\le m<n$, the only possible valuation-one term on the lower side has $j=i_-$, and on the higher side $j=i_+$. The same determinant-one fraction argument excludes all strictly intermediate depths, now using $m<n$ instead of $m\le r$. This proves necessity.
+
+Conversely take either sign and abbreviate $a_\pm,i_\pm$ by $a_0,i_0$. Let $m=k_0i_0<n$. Take $L_0=F(w)$ with $w^{i_0}=\varpi$, and $L/L_0$ unramified of degree $k_0$. Set $\alpha=w^{-a_0}$. In $L^\times$ choose a character $\nu$ represented by $\alpha$ as before, prescribing its restriction to the Teichmüller units to have full order $q^{k_0}-1$, where $q$ is the residue cardinality of $F$.
+
+This is an admissible pair. If the restriction to principal units comes by norm from a subfield $M$ between $F$ and $L$, tame norm pullback preserves normalized positive depth. Thus the denominator $i_0$ divides $e(M/F)$. Since $e(L/F)=i_0$, necessarily $L/M$ is unramified. If $M$ is proper, its residue field is strictly smaller, so the prescribed character on Teichmüller units cannot come by norm from $M$. This verifies both admissibility conditions. The resulting induction is irreducible by \cite[Th.~2.2]{AS}.
+
+In (11) every conjugate of $\alpha$ over $F$ now occurs $k_0$ times. Consequently the normalized unit is $(1-(-1)^{i_0}z)^{k_0}$. Its value under $\omega$ is nontrivial, since the value before taking powers has order $p$ and $1\le k_0<p$. This proves sufficiency.
+\end{proof}
+
+\begin{cor}[Cost of imposing the depth cutoff]\label{cor:cost}
+For every $n\ge3$ and $p>n$, if only twists of depth at most the depth of the pair are permitted, a uniform converse bound on twisting degree, if it exists in the range below $n$, must be at least $n-1$. This obstruction holds at infinitely many depths.
+\end{cor}
+\begin{proof}
+Take $b=kn-1$ for any $k\ge1$. Then $i_+=1$, $d_+=k$, $i_-=n-1$ and $d_-=k-1/(n-1)$. For this pair every allowed twist of degree at most $n-2$ fails to distinguish, while a twist of degree $n-1$ works. For $n=3,k=1$ this gives depths $1/2$ in degree two and $1$ in degree one.
+\end{proof}
+
+\begin{thebibliography}{99}
+\bibitem{Adr} M. Adrian, \href{https://arxiv.org/abs/2303.08656}{On the sharpness of the bound for the local converse theorem of $p$-adic $\GL_N$, general $N$}.
+\bibitem{AHL} M. Adrian, M. Horzepa and D. C. Luo, \href{https://arxiv.org/abs/2610.24918}{Local converse theorems for $k$-middle supercuspidal representations of $p$-adic $\GL(kn)$}.
+\bibitem{AS} M. Adrian and S. Stevens, \href{https://arxiv.org/abs/2509.22390}{On sharpness in local converse theorems for classical groups and $G_2$}, \S2.
+\bibitem{ABPS} A.-M. Aubert, P. Baum, R. Plymen and M. Solleveld, \href{https://www.math.ru.nl/~solleveld/depthLLC.pdf}{Depth and the local Langlands correspondence}.
+\bibitem{Harris} M. Harris, \href{https://webusers.imj-prg.fr/~michael.harris/IHPcourse.pdf}{The local Langlands correspondence}, IHP course notes.
+\bibitem{JL} H. Jacquet and B. Liu, \href{https://arxiv.org/abs/1601.03656}{On the local converse theorem for $p$-adic $\GL_n$}, Theorem 1.3.
+\bibitem{LS} D. C. Luo and S. Stevens, \href{https://arxiv.org/abs/2505.22357}{On the local converse theorem for depth $1/N$ supercuspidal representations of $\GL(2N,F)$}, Conjecture 1.3.
+\bibitem{Sch} R. Schmidt, \href{https://math.unt.edu/~schmidt/papers/gl2.pdf}{Some remarks on local newforms for $\GL(2)$}, \S\S2.4 and 3.2.
+\end{thebibliography}
+\end{document}

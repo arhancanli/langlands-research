@@ -1,0 +1,26 @@
+Exact split-prime controls in Q(sqrt(2))
+p=17 branch= 6 power=    24 r=1  cosets=  2312  wrong progression=  48  unscaled=   0
+p=17 branch= 6 power=   408 r=2  cosets=  2312  wrong progression=  48  unscaled=  64
+p=17 branch=11 power=    24 r=1  cosets=  2312  wrong progression=  48  unscaled=   0
+p=17 branch=11 power=   408 r=2  cosets=  2312  wrong progression=  48  unscaled=  64
+p=23 branch= 5 power=    33 r=1  cosets=  4232  wrong progression=  66  unscaled=   0
+p=23 branch= 5 power=   759 r=2  cosets=  4232  wrong progression=  66  unscaled=  88
+p=23 branch=18 power=    33 r=1  cosets=  4232  wrong progression=  66  unscaled=   0
+p=23 branch=18 power=   759 r=2  cosets=  4232  wrong progression=  66  unscaled=  88
+p=31 branch= 8 power=    15 r=2  cosets=  7688  wrong progression=  90  unscaled=   0
+p=31 branch= 8 power=   465 r=3  cosets=  7688  wrong progression=  90  unscaled= 120
+p=31 branch=23 power=    15 r=2  cosets=  7688  wrong progression=  90  unscaled=   0
+p=31 branch=23 power=   465 r=3  cosets=  7688  wrong progression=  90  unscaled= 120
+p=41 branch=17 power=    15 r=1  cosets= 13448  wrong progression= 120  unscaled=   0
+p=41 branch=17 power=   615 r=2  cosets= 13448  wrong progression= 120  unscaled= 160
+p=41 branch=24 power=    15 r=1  cosets= 13448  wrong progression= 120  unscaled=   0
+p=41 branch=24 power=   615 r=2  cosets= 13448  wrong progression= 120  unscaled= 160
+All finite checks passed.
+characters 3236
+cosets 110720
+exceptional 3456
+phase 10380
+shells 40
+unscaled 864
+wrong 1296
+No analytic hypothesis is checked here.

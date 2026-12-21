@@ -1,0 +1,37 @@
+Lean (version 4.35.0, arm64-apple-darwin24.6.0, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)
+56a005855ea17e0b0958f73ec801ae140b0a1679
+Replaying 48829 declarations from an empty kernel at trust level 0
+Axioms [Classical.choice, Quot.sound, propext]
+PASS QV.Vertical.sq_coord
+PASS QV.Vertical.coord_ne
+PASS QV.Vertical.fraction_mono
+PASS QV.Vertical.seq_ratio
+PASS QV.Vertical.ratio_monotone
+PASS QV.Vertical.half_conj
+PASS QV.Vertical.sin_half
+PASS QV.Vertical.gamma_half
+PASS QV.Vertical.cosh_window
+PASS QV.Vertical.loss_pos
+PASS QV.Vertical.loss_sq
+PASS QV.Vertical.gamma_half_window
+PASS QV.Vertical.norm_window
+PASS QV.Vertical.coord_add
+PASS QV.Vertical.gamma_shift
+PASS QV.Vertical.base_window
+PASS QV.Vertical.gamma_lower
+PASS QV.Vertical.gamma_upper
+PASS QV.Vertical.vertical_gamma
+PASS QV.Vertical.base_pos
+PASS QV.Vertical.turn_window
+PASS QV.Vertical.turn_eq
+PASS QV.Vertical.phase_exact
+PASS QV.Vertical.centre_exact
+PASS QV.Vertical.low_pos
+PASS QV.Vertical.balanced
+PASS QV.Vertical.tilted_kernel
+PASS QV.Vertical.cauchy
+PASS QV.Vertical.two_scales
+PASS QV.Vertical.root_decay
+PASS QV.Vertical.jet_majorant
+PASS QV.Vertical.tail_two
+PASS QV.Vertical.uniform_jet

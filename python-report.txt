@@ -1,0 +1,326 @@
+## check_a5.py
+PASS all 60 elements, seven monomial rows, both degree-12 characters
+polynomial discriminant 268684727248076769842884 index squared relative to field discriminant 1951^4 18544447684
+PASS five real roots [(-27, -26), (-4, -3), (-1, 0), (1, 2), (29, 30)]
+PASS 3043 admissible pole vectors in [-5,5]^5
+PASS good reduction witnesses {'5': (3, []), '3+1+1': (13, [3, 4])}
+## check_background.py
+T=3   76 cases   max phase error 1.7216e-155   max error/bound 0.95139   wrong background ratio 5.318e+24
+T=4   62 cases   max phase error 1.4924e-155   max error/bound 0.55924   wrong background ratio 1.2403e+34
+T=7   58 cases   max phase error 2.4025e-155   max error/bound 0.80918   wrong background ratio 1.2088e+51
+Passed. Only coprime numerator and denominator. These are numerical controls.
+## check_breaks.py
+degree three, six distinct characters; unit product checks 172872
+all six tame unit characters, 294 terms per sum, exact equality
+all 36 depth-one unit characters, 2058 terms per sum, exact ratio zeta_7^(j^-1)
+all 2058 norm expansions checked by determinants
+coprime input pairs 5161 valuation candidates 7573570 matching degree/depth endpoints 43738
+## check_cubic.py
+exact local p=5, r=2, f=1, |R|=25, sign=+1, z=20, pairs=8000
+exact local p=7, r=2, f=1, |R|=49, sign=+1, z=42, pairs=74088
+exact local p=11, r=2, f=1, |R|=121, sign=+1, z=110, pairs=1331000
+exact local p=13, r=2, f=1, |R|=169, sign=+1, z=156, pairs=3796416
+exact local p=5, r=3, f=1, |R|=125, sign=-1, z=100, pairs=1000000
+exact local p=7, r=3, f=1, |R|=343, sign=+1, z=294, pairs=25412184
+exact local p=11, r=3, f=1, |R|=1331, sign=-1, z=4, pairs=5856400
+exact local p=5, r=4, f=1, |R|=625, sign=+1, z=4, pairs=1000000
+exact local p=7, r=4, f=1, |R|=2401, sign=+1, z=5, pairs=21176820
+exact local p=5, r=2, f=2, |R|=625, sign=+1, z=5, pairs=1800000
+exact local p=7, r=2, f=2, |R|=2401, sign=+1, z=5, pairs=27659520
+cyclotomic equalities=745, phase/sign negative controls=22
+finite spectrum moduli=17, correlations=630622, worst transform error=5.13e-15
+AFE: 1556 individual comparisons, 400 weighted moments in two grids, two splits, both signs
+Hurwitz worst individual=1.98e-12, worst projected=9.68e-14, closest wrong odd sign=0.0053
+real quadratic dual Poisson identity, cases=168, max error=5.64e-14, missing torsion worst=25.6
+paired divisors over Z, weighted gcd expansion, contributor pairs=82386
+local Euler projection and cleared coefficient Parseval, errors=4.49e-16, 8.88e-16
+determinant and line parameter divisibility patterns over Z, points=10290
+PASS. Floating point diagnostics are not interval bounds.
+## check_cutoff.py
+p=5 n=4 k=2 N=2 u=3 b=5 collisions=2 layers=3 mixed=2 log=1 shallow=0 product_comparisons=25 sums=98
+p=7 n=6 k=2 N=3 u=1 b=2 collisions=2 layers=1 mixed=0 log=1 shallow=0 product_comparisons=5 sums=20
+p=7 n=6 k=2 N=3 u=3 b=8 collisions=2 layers=6 mixed=2 log=4 shallow=0 product_comparisons=124 sums=404
+p=7 n=6 k=2 N=3 u=5 b=14 collisions=2 layers=11 mixed=4 log=6 shallow=1 product_comparisons=250 sums=814
+p=7 n=6 k=3 N=2 u=5 b=9 collisions=3 layers=7 mixed=4 log=3 shallow=0 product_comparisons=112 sums=582
+p=11 n=10 k=2 N=5 u=5 b=24 collisions=2 layers=21 mixed=4 log=16 shallow=1 product_comparisons=1468 sums=3778
+p=11 n=10 k=5 N=2 u=7 b=13 collisions=5 layers=11 mixed=6 log=5 shallow=0 product_comparisons=396 sums=3815
+p=13 n=12 k=3 N=4 u=7 b=27 collisions=3 layers=24 mixed=6 log=17 shallow=1 product_comparisons=2204 sums=9099
+p=13 n=12 k=4 N=3 u=7 b=20 collisions=4 layers=18 mixed=6 log=12 shallow=0 product_comparisons=1374 sums=8416
+p=13 n=12 k=6 N=2 u=5 b=9 collisions=6 layers=8 mixed=4 log=4 shallow=0 product_comparisons=416 sums=4358
+## check_density.py
+a 3/4 old 2/3 long 17/27 short 1 18/29
+a 4/5 old 3/5 long 57/107 short 1 9/17
+a 5/6 old 5/9 long 17/37 short 1 59/127
+a 13/15 old 23/45 long 333/883 short 1 None
+{'envelopes': 1303, 'checks': 13670, 'length controls': 1300}
+embedded, all pairs, rejected missing square, rejected wrong norm 390 31878 320 26784
+integer sixth-power matching pairs at 20000 20756
+PASS
+## check_dihedral.py
+R=340 cut=52 nonzero ideals=19237 lambda(3+2i)=-1
+vertical max relative 7.76e-15
+Hecke jets max relative 1.29e-14, wrong phase 1.85
+Fricke jets max relative 2.3e-15
+angular Mellin relative 3.02e-12, quadrature estimate 2.6e-13
+lower translates max 6.23e-14, local polynomial 7.57e-16, wrong dual phase 0.222
+## check_divisor.py
+PASS 90 supported matrices, 30 killed by a central commutator
+PASS 60 order-four generators with either line giving the square root
+PASS 180 choices at orders six and ten fail the equality as required
+PASS {'minimal ordinary four': 4, 'minimal plane': 18, 'minimal spin four': 4, 'ordinary': 6316, 'spin': 1741} 38544 dimension-sensitive inequalities
+PASS 120 pole sizes and 14640 equality vectors for the plane order
+## check_edge.py
+36 quotient counts and 36 failed small-circle controls
+m 2 eta -1 contour 2.84104e-46 wrong signs 0.0737345 heights (6, 40) errors ['0.295857', '1.88406e-33']
+m 3 eta 1 contour 2.1496e-47 wrong signs 0.0223647 heights (6, 40) errors ['0.0133504', '1.04966e-20']
+PASS
+## check_flags.py
+controls: 208 unit and nonunit shears, 9 changes of character
+block exchanges: 1296 conjugations passed, failed column-only rule reproduced
+ranks 3 to 16, primes 2,3,5 and depths 1,2,3: 630 splits and cell inversions, 1890 planes
+rank 3, q^d=4, exhaustive integral lower factor 16/16
+rank 4, q^d=3, exhaustive integral lower factor 27/81
+rank 5, q^d=2, exhaustive integral lower factor 32768/65536
+Exact finite matrix checks passed. The analytic converse is not tested here.
+## check_frame.py
+Finite lower translations, both signs of the real embeddings, z = (-6.25 + 0.72j)
+p = 3 P = 4 relative errors, short 1.4743e-9 long 2.5514e-15 wrong sign 0.63049
+p = 5 P = 6 relative errors, short 3.6999e-13 long 6.6715e-18 wrong sign 0.0023993
+p = 11 P = 12 relative errors, short 4.2703e-17 long 3.7628e-22 wrong sign 1.4293e-7
+12 regularized sample controls passed. No theorem follows from truncation.
+## check_grid.py
+Q(zeta_8) exact displacement and trace tests 144
+Extraneous T-shift fails 144 matrix tests and 141 Fourier sign tests
+Exact shifted-grid matrix inverses tested on 48 polynomial coefficients
+Sign patterns through twelve selected places 8190
+## check_mesh.py
+Q(sqrt(2)), p=7, exponent 80514720, 12 prime generators
+p=7, H=2, r=1, independent coordinates=2058
+Q(sqrt(2)), p=17, exponent 3927001414671458323200, 32 prime generators
+p=17, H=1, r=1, independent coordinates=272
+Q(sqrt(2)), p=23, exponent 2244682601622576224041270136198400, 44 prime generators
+p=23, H=1, r=1, independent coordinates=506
+p=3, H=1, r=1, independent coordinates=6
+p=3, H=2, r=2, independent coordinates=54
+p=3, H=3, r=1, independent coordinates=486
+p=3, H=3, r=2, independent coordinates=486
+p=3, H=4, r=1, independent coordinates=4374
+p=5, H=2, r=1, independent coordinates=500
+p=5, H=3, r=2, independent coordinates=12500
+{'cosets': 298, 'imprimitive': 298, 'coeffs': 21242, 'sign': 10, 'covariance': 6, 'numerators': 176, 'Euler': 180}
+Exact finite controls passed
+## check_moments.py
+lambda 2.61803 geometric factor 0.6792851
+ 120  first  20  max error     490.3   raw weight norm   0.874   wrong 491.6
+ 240  first  39  max error   0.05783   raw weight norm  0.9295   wrong 5.169
+ 480  first  77  max error  3.073e-9   raw weight norm   0.962   wrong 5.183
+ 960  first 154  max error 2.919e-24   raw weight norm 0.98002   wrong 5.183
+lambda 5.82843 geometric factor 0.8419829
+ 180  first  15  max error     1.106   raw weight norm 0.94635   wrong 6.223
+ 360  first  29  max error  0.001966   raw weight norm 0.97096   wrong 5.183
+ 720  first  57  max error  5.965e-8   raw weight norm 0.98465   wrong 5.183
+1440  first 114  max error 5.648e-17   raw weight norm 0.99203   wrong 5.183
+48 parity tests passed. Frequencies include both signs, with six independent quadratures.
+## check_nearby.py
+p=5 n=3 b=2 m=1 t=1 H=3 tests=3 separated=5 full_unit_sums=15
+p=5 n=3 b=2 m=2 t=1/2 H=4 tests=3 separated=5 full_unit_sums=15
+p=5 n=3 b=4 m=1 t=1 H=4 tests=3 separated=25 full_unit_sums=75
+p=5 n=3 b=4 m=2 t=3/2 H=9 tests=5 separated=25 full_unit_sums=0
+p=5 n=3 b=5 m=1 t=2 H=6 tests=5 separated=125 full_unit_sums=10
+p=5 n=3 b=5 m=2 t=3/2 H=10 tests=10 separated=125 full_unit_sums=0
+p=5 n=4 b=3 m=1 t=1 H=4 tests=4 separated=25 full_unit_sums=100
+p=5 n=4 b=3 m=3 t=2/3 H=9 tests=4 separated=25 full_unit_sums=0
+p=5 n=4 b=5 m=1 t=1 H=5 tests=4 separated=125 full_unit_sums=8
+p=5 n=4 b=5 m=3 t=4/3 H=16 tests=11 separated=125 full_unit_sums=0
+p=5 n=3 b=7 m=1 t=2 H=7 tests=6 separated=625 full_unit_sums=0
+## check_norm.py
+PASS 8 spin inductions on all 120 matrices, including both choices on each generator
+PASS both tensor identities and the tetrahedral row on all 120 matrices
+PASS 26780 local conductor pairs, 302 missing factors, 3324 partial drops
+PASS 27840 interior and endpoint checks plus both full-slope thresholds
+PASS l m a x y R 6 2 7/12 0 1 1
+PASS l m a x y R 6 2 3/5 25/264 45/44 259/264
+PASS l m a x y R 6 2 2/3 5/16 9/8 43/48
+PASS l m a x y R 6 2 3/4 10/21 9/7 16/21
+PASS l m a x y R 6 2 4/5 100/163 235/163 655/978
+PASS l m a x y R 6 2 5/6 5/7 11/7 25/42
+PASS l m a x y R 6 2 9/10 175/187 355/187 445/1122
+PASS l m a x y R 6 5 5/6 3/16 21/8 7/8
+PASS l m a x y R 6 6 9/10 5/12 10/3 2/3
+PASS l m a x y R 6 10 11/12 6/35 36/7 6/7
+PASS l m a x y R 3 2 3/4 4/15 6/5 13/15
+PASS l m a x y R 4 2 3/4 3/8 5/4 13/16
+PASS 17472 power choices and convex costs, including the strict 7/12 improvement
+## check_orbit.py
+Real quadratic traces in Z[e], e^2 - T e + 1 = 0
+mpmath 1.4.1 digits 160 periods [1, 2, 3, 4, 5, 7, 8, 12, 19, 24, 30, 40, 48, 60, 72]
+T=3   105 cases   max phase error 1.1576e-146   max error/bound 0.221125   omitting adjacent terms yields 1.389e+29 times bound
+T=4   105 cases   max phase error 1.0043e-146   max error/bound 0.188133   omitting adjacent terms yields 1.429e+40 times bound
+T=5   105 cases   max phase error 5.9014e-148   max error/bound 0.159993   omitting adjacent terms yields 7.861e+47 times bound
+T=7   105 cases   max phase error 4.6257e-149   max error/bound 0.121756   omitting adjacent terms yields 9.361e+58 times bound
+Passed. Numerical diagnostics only. See ClusterLimit.lean for the general inequality.
+## check_orbit_move.py
+Q(sqrt(2)), inert p, unramified spherical Satake (1,1), 158 digits
+p= 3  66 cases  12 partial  max errors 5.624e-157  error/bound 0.93793  wrong/bound 2.276e+50
+p= 5  66 cases  16 partial  max errors 1.069e-157  error/bound 0.94442  wrong/bound 4.064e+50
+p=11  66 cases  12 partial  max errors 1.961e-157  error/bound 0.94442  wrong/bound 1.02e+51
+p=13  66 cases   2 partial  max errors 3.626e-156  error/bound 0.94442  wrong/bound 2.531e+50
+264 cases passed. Transport uses exact local trace arithmetic.
+Comparing the real adjacent sums uses numerical estimates.
+## check_period.py
+Direct sample regular parts vs two gamma rows: 12 max abs error 4.52967e-20
+Incorrect phase min abs discrepancy 1.44691
+Finite band row 0 entries: 80 max abs error 7.1776e-27 detectable index errors: 20
+Finite band row 2 entries: 80 max abs error 8.23372e-27 detectable index errors: 20
+Finite band row -3 entries: 80 max abs error 7.37621e-27 detectable index errors: 20
+## check_permutation.py
+PASS four pairs, 1659 subgroups, [('binary needed', 8), ('induction index 1', 174), ('induction index 3', 32), ('induction index 4', 12), ('zero or one generator class', 1433)]
+PASS cubic descent, 112 outer elements, 10 possible spectra checked over a full period
+PASS negative control, identical first and third traces, second traces 7 and 1
+PASS signed quintic, 10 pair weights in two quadratic orbits of five
+## check_poles.py
+Two gamma poles in one summand. Filtered contour controls
+  J 0  common integral (0.9965169289 + 0.2179446108j)  max error 4.9097e-40
+  J 1  common integral (-1284.35859 + 6403.001923j)  max error 2.3882e-37
+  J 2  common integral (-5.557769632e+10 - 5517165682.0j)  max error 4.369e-33
+  One missing zero changes the integral by 9.1338379e+10  residue discrepancy 1.8809e-37
+48  leading-row residue comparisons, max absolute error 1.7643e-49
+  Opposite column sign control, minimum discrepancy 0.015688
+Residue approximation at log phase by a continuous Fourier polynomial
+  m 11  difference 0.0384565
+  m 101  difference 0.00798252
+  m 1001  difference 0.000417044
+  m 10001  difference 5.14979e-5
+Synthetic finite coefficients. No arithmetic pole or vanishing is inferred.
+## check_probe.py
+Unit orbit with lambda + 1/lambda = 6, v = 0.84, 104 digits
+D*N =         28    abs error 2.8899        scaled 18.67778
+D*N =        448    abs error 1.8084        scaled 114.02891
+D*N =       7168    abs error 1.0446        scaled 758.04143
+D*N =     114688    abs error 0.62481       scaled 5664.69723
+D*N =    1835008    abs error 0.34544       scaled 41100.72643
+D*N =   29360128    abs error 0.027908      scaled 45032.34471
+D*N =  469762048    abs error 0.0053265     scaled 119335.96256
+D*N = 7516192768    abs error 0.00094318    scaled 298610.95826
+D*N = 120259084288    abs error 7.2754e-5     scaled 330001.29599
+D*N = 1924145348608    abs error 1.138e-6      scaled 74769.27971
+D*N = 30786325577728    abs error 4.0778e-7     scaled 391603.48508
+D*N = 492581209243648    abs error 5.1751e-9     scaled 73187.09799
+Max scaled coefficient error 551206.3
+Largest ratios to the computed majorants, pair and total 0.00616683 0.00322875
+Comparison of complex-ray Laplace integration with Mellin inversion
+v=0.84   four comparisons, largest absolute discrepancy 1.28413e-14
+v=10   four comparisons, largest absolute discrepancy 5.36258e-15
+v=78   four comparisons, largest absolute discrepancy 1.39645e-15
+v=210   four comparisons, largest absolute discrepancy 1.10328e-15
+Under-resolved 1024-square real grid error, v=.84, constant mode 0.00310747
+Direct lattice samples on the sign-projected kernel, k=1, l=-1
+v=0.84 mod 1 T= 15      723 samples  error 0.29233  reversed phase 0.16149
+v=0.84 mod 1 T= 60    11564 samples  error 0.0011659  reversed phase 0.15005
+v=0.84 mod 1 T=180   104068 samples  error 0.0022871  reversed phase 0.1504
+v=0.84 mod 1 T=360   416271 samples  error 0.0001122  reversed phase 0.15017
+v=0.84 mod 3 T= 15       80 samples  error 0.80337  reversed phase 0.66415
+v=0.84 mod 3 T= 60     1285 samples  error 0.027623  reversed phase 0.13482
+v=0.84 mod 3 T=180    11562 samples  error 0.021387  reversed phase 0.15483
+v=0.84 mod 3 T=360    46254 samples  error 0.00033848  reversed phase 0.15012
+v=210 mod 1 T= 15      723 samples  error 3.3685e-05  reversed phase 0.0025827
+v=210 mod 1 T= 60    11564 samples  error 5.2448e-09  reversed phase 0.0025551
+v=210 mod 1 T=180   104068 samples  error 3.558e-11  reversed phase 0.0025551
+v=210 mod 1 T=360   416271 samples  error 1.8741e-12  reversed phase 0.0025551
+v=210 mod 3 T= 15       80 samples  error 0.00059927  reversed phase 0.0021859
+v=210 mod 3 T= 60     1285 samples  error 4.3691e-06  reversed phase 0.0025517
+v=210 mod 3 T=180    11562 samples  error 1.9452e-08  reversed phase 0.0025551
+v=210 mod 3 T=360    46254 samples  error 2.2472e-10  reversed phase 0.0025551
+Numerical controls passed. The coarse real-grid result is not an accuracy test.
+The computations do not test continuation in w.
+## check_quintics.py
+PASS ascending (1, -4, 0, 0, 0, 1) disc -259019 real roots 3 5 at 3, 2+3 at 13 quadratic (7, 7)
+PASS ascending (-1, -1, 0, 0, 0, 1) disc 2869 real roots 1 5 at 3, 2+3 at 2 quadratic (1, 1)
+PASS ascending (1, 64, 0, -20, 0, 1) disc 86924450869 real roots 5 5 at 3, 2+3 at 17 quadratic (9, 3)
+## check_rank3.py
+125 exact rational tests of both matrix factorizations passed
+708 exact prime-power shell sums passed, 53 nonzero boundary terms
+Reversing the Fourier sign changes 75 boundary terms
+Checks cover Q_p examples. The general local proof is in RANK3.md.
+## check_ray.py
+ordinary class number one, pivot and deletion tests: 512 moduli, h=2073600000, h*=911328244
+ratio Euler values and derivatives: 6480 signed pairs, max discrepancy 7e-40
+Q(sqrt(5)), f=(29), 25 primitive characters, 12 non-norm
+  balanced ideal count 388 through norm 899, asymmetric error 2.48e-16, Hurwitz error 1.14e-15, wrong-sign control 0.85
+  finite M=16, m=4, |mean|=0.73592828, second=0.61695920, ratio=0.87783834
+Q(sqrt(5)), f=(41), 39 primitive characters, 20 non-norm
+  balanced ideal count 548 through norm 1271, asymmetric error 6.75e-16, Hurwitz error 1.23e-15, wrong-sign control 1.05
+  finite M=22, m=4, |mean|=0.76636883, second=0.73272386, ratio=0.80155869
+## check_recovery.py
+PASS S4 x S3 order 144 subgroups 372 subgroup-element pairs 3812 indices [(1, 2772), (3, 1040)]
+PASS S3 wreath S2 order 72 subgroups 112 subgroup-element pairs 826 indices [(1, 826)]
+PASS AGL(1,5) x S2 order 40 subgroups 40 subgroup-element pairs 258 indices [(1, 258)]
+PASS AGL(1,7) order 42 subgroups 26 subgroup-element pairs 162 indices [(1, 162)]
+PASS four ambient models 550 subgroups with repeats, 5058 pairs
+PASS negative control S4 tested subgroups 7 maximum index 1 nonmatching elements 12
+PASS negative control AΓL(1,8) tested subgroups 18 maximum index 4 nonmatching elements 112
+## check_s5.py
+PASS (2, 1, 1, 1) 10 (1, ((-3, 48), (1, 0), (5, 80)))
+PASS (3, 2) 20 (1, ((-1, 8), (1, 0), (3, 24)))
+PASS (4, 1) 30 (-1, ((-1, 0), (3, 16)))
+PASS 120 elements, W irreducible on S5 and A5, all determinant-one reciprocal lifts and all powers
+## check_sparse.py
+Cyclotomic monomials through total degree 9, all distinct: 715
+Finite vector identities, wrong lower sign rejected: 160
+Bonferroni block combinations: 28561 overcounts without the loss: 3464
+Simultaneous sieve grids: 80 common nodes: 561 forbidden residue counts: 3014 one-scale mistakes: 735
+Prime-removal paths: 23328 including vanishing coefficients: 20256
+## check_spin.py
+PASS 240 matrices, 120 even, 81 character inner products, all even powers and outer action
+PASS both extensions of the spin six by induction from the order-40 subgroup
+order, four lifts, four survivors, six lifts, six survivors, number of odd elements
+PASS 2 5 1 7 1 20
+PASS 4 9 1 16 2 60
+PASS 6 12 2 27 1 40
+PASS unique exterior sign at transpositions and nonnegative endomorphism cost at all powers
+PASS five Sylow-2 subgroups, quotient map on 57600 products, 49 ordinary inner products
+PASS every exterior and symmetric square identity for W and Y and every odd power of W
+PASS sharp coprimality tests on the two remaining pairs of spectra
+## check_swan.py
+monodromy cancellation and normalized formula 540
+summand multisets 54027 test signatures 49991 two possible final labels 4036
+F8 tame GL3, trace [1, 0, 0, 1, 0, 1, 1] Gauss factors (0, 2, 2, 0, 2, 0) (-2, -2, -2, 0, -2, 0) product 8; swapping cancels
+two-equation labels 4 places 7 roots; repeated roots, hidden swap and forbidden-order controls passed
+## check_transfer.py
+Exact split-prime controls in Q(sqrt(2))
+p=17 branch= 6 power=    24 r=1  cosets=  2312  wrong progression=  48  unscaled=   0
+p=17 branch= 6 power=   408 r=2  cosets=  2312  wrong progression=  48  unscaled=  64
+p=17 branch=11 power=    24 r=1  cosets=  2312  wrong progression=  48  unscaled=   0
+p=17 branch=11 power=   408 r=2  cosets=  2312  wrong progression=  48  unscaled=  64
+p=23 branch= 5 power=    33 r=1  cosets=  4232  wrong progression=  66  unscaled=   0
+p=23 branch= 5 power=   759 r=2  cosets=  4232  wrong progression=  66  unscaled=  88
+p=23 branch=18 power=    33 r=1  cosets=  4232  wrong progression=  66  unscaled=   0
+p=23 branch=18 power=   759 r=2  cosets=  4232  wrong progression=  66  unscaled=  88
+p=31 branch= 8 power=    15 r=2  cosets=  7688  wrong progression=  90  unscaled=   0
+p=31 branch= 8 power=   465 r=3  cosets=  7688  wrong progression=  90  unscaled= 120
+p=31 branch=23 power=    15 r=2  cosets=  7688  wrong progression=  90  unscaled=   0
+p=31 branch=23 power=   465 r=3  cosets=  7688  wrong progression=  90  unscaled= 120
+p=41 branch=17 power=    15 r=1  cosets= 13448  wrong progression= 120  unscaled=   0
+p=41 branch=17 power=   615 r=2  cosets= 13448  wrong progression= 120  unscaled= 160
+p=41 branch=24 power=    15 r=1  cosets= 13448  wrong progression= 120  unscaled=   0
+p=41 branch=24 power=   615 r=2  cosets= 13448  wrong progression= 120  unscaled= 160
+All finite checks passed.
+characters 3236
+cosets 110720
+exceptional 3456
+phase 10380
+shells 40
+unscaled 864
+wrong 1296
+No analytic hypothesis is checked here.
+## check_tree.py
+PASS p 2 depth 4 product entries 138 and reject missing root correction
+PASS p 3 depth 4 product entries 483 and reject missing root correction
+PASS p 5 depth 4 product entries 2811 and reject missing root correction
+PASS p 7 depth 4 product entries 9603 and reject missing root correction
+## check_vertical.py
+translate 100000001 m 2 residue abs 0.02742657 cutoffs (8, 42, 84) errors ['3.42523', '3.31939e-54', '3.27349e-56'] filter value error 3.44739e-55 log reciprocal 25.4995 wrong turn log cost 2.92433e+9 missing height log drift -73.6827
+translate -100000001 m 3 residue abs 0.01496339 cutoffs (8, 42, 84) errors ['1.01525', '8.11952e-40', '3.49822e-58'] filter value error 1.61543e-56 log reciprocal 26.0998 wrong turn log cost 2.92433e+9 missing height log drift -110.524
+translate 1000000000000000000000001 m 3 residue abs 0.01496339 cutoffs (8, 42, 84) errors ['2.6643', '1.56777e-39', '1.04543e-57'] filter value error 1.61542e-56 log reciprocal 62.9411 wrong turn log cost 2.92433e+25 missing height log drift -331.572
+translate -1000000000000000000000001 m 2 residue abs 0.02742657 cutoffs (8, 42, 84) errors ['9.04946', '6.38133e-54', '9.78476e-56'] filter value error 3.44739e-55 log reciprocal 62.3409 wrong turn log cost 2.92433e+25 missing height log drift -221.048
+PASS

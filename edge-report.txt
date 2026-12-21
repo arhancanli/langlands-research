@@ -1,0 +1,16 @@
+Lean (version 4.35.0, arm64-apple-darwin24.6.0, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)
+56a005855ea17e0b0958f73ec801ae140b0a1679
+Replaying 46948 declarations from an empty kernel at trust level 0
+Axioms [Classical.choice, Quot.sound, propext]
+PASS QV.Edge.disk_order
+PASS QV.Edge.log_ratio
+PASS QV.Edge.boundary
+PASS QV.Edge.weight_bound
+PASS QV.Edge.weight_value
+PASS QV.Edge.mass
+PASS QV.Edge.forcing
+PASS QV.Edge.beta_large
+PASS QV.Edge.gap
+PASS QV.Edge.scale_bound
+PASS QV.Edge.central_room
+PASS QV.Edge.tail_room

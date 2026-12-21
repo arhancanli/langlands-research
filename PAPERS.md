@@ -1,0 +1,61 @@
+# Manuscripts and verification guides
+
+These are unrefereed drafts. The Lean links list selected statements. Several articles share an argument or verification guide. External theorems and the passage from the written argument to the formal hypotheses need separate scrutiny.
+
+## Local converse theorems
+
+The papers study depth restrictions for supercuspidal twists. The local field arguments and comparisons with Langlands parameters remain open to review.
+
+| Manuscript | Pages | Source | Review | Lean |
+|---|---:|---|---|---|
+| [Depth and the local converse problem](claims/breaks.pdf) | 8 | [TeX](claims/breaks.tex) | [Guide](claims/20261221-breaks.md) | [Theorems](breaks.roots) |
+| [The depth cutoff for supercuspidal twists](claims/cutoff.pdf) | 17 | [TeX](claims/cutoff.tex) | [Guide](claims/20261221-cutoff.md) | [Theorems](cutoff.roots) |
+| [A single twisting depth for coprime Swan conductor](claims/nearby.pdf) | 8 | [TeX](claims/nearby.tex) | [Guide](claims/20261221-nearby.md) | [Theorems](nearby.roots) |
+| [The depth cutoff in prime rank](claims/prime.pdf) | 6 | [TeX](claims/prime.tex) | [Guide](claims/20261221-prime.md) | [Theorems](prime.roots) |
+| [A Swan bound for converse theorems](claims/swan.pdf) | 12 | [TeX](claims/swan.tex) | [Guide](claims/20261221-swan.md) | [Theorems](swan.roots) |
+
+## Converse theorems and recovery
+
+These arguments use external analytic results. The notes on [literature and overlap](GLOBAL.md) are essential to the Artin applications.
+
+| Manuscript | Pages | Source | Review | Lean |
+|---|---:|---|---|---|
+| [Half-rank twists with prescribed unramified places](claims/flags.pdf) | 13 | [TeX](claims/flags.tex) | [Guide](claims/20261221-flags.md) | [Theorems](flags.roots) |
+| [Restricted twists on GL(2) over number fields](claims/product.pdf) | 11 | [TeX](claims/product.tex) | [Guide](claims/20261221-grid.md) | [Theorems](grid.roots) |
+| [From a vertical identity to Weyl invariance on GL(2)](claims/grid.pdf) | 8 | [TeX](claims/grid.tex) | [Guide](claims/20261221-grid.md) | [Theorems](grid.roots) |
+| [Sparse twists on GL(2)](claims/sparse.pdf) | 9 | [TeX](claims/sparse.tex) | [Guide](claims/20261221-sparse.md) | [Theorems](sparse.roots) |
+| [Finite-order tests and angular twists on GL(2)](claims/angular.pdf) | 9 | [TeX](claims/angular.tex) | [Guide](claims/20261220-angular.md) | [Theorems](angular.roots) |
+| [Recovering local Artin parameters](claims/upgrade.pdf) | 8 | [TeX](claims/upgrade.tex) | [Guide](claims/20261221-recovery.md) | [Theorems](recovery.roots) |
+| [Local tests on permutation groups](claims/permutation.pdf) | 10 | [TeX](claims/permutation.tex) | [Guide](claims/20261221-recovery.md) | [Theorems](recovery.roots) |
+| [Five-letter Artin parameters](claims/five.pdf) | 11 | [TeX](claims/five.tex) | [Guide](claims/20261221-five.md) | [Theorems](spin.roots) |
+
+## The real quadratic obstruction
+
+Finite-order data alone leave an infinite family of logarithmic frequencies. The accumulation and moment criteria describe what would be needed to continue the argument. See also the [unit-orbit estimate](claims/20261221-orbit.md).
+
+| Manuscript | Pages | Source | Review | Lean |
+|---|---:|---|---|---|
+| [Real quadratic orbit identities](claims/period.pdf) | 10 | [TeX](claims/period.tex) | [Guide](claims/20261221-period.md) | [Theorems](period.roots) |
+| [Finite translations and frequency splitting](claims/moving.pdf) | 8 | [TeX](claims/moving.tex) | [Guide](claims/20261221-period.md) | [Theorems](moving.roots) |
+| [Binomial inversion of residue rows](claims/moments.pdf) | 7 | [TeX](claims/moments.tex) | [Guide](claims/20261221-probe.md) | [Theorems](moments.roots) |
+| [One height on the unit torus](claims/probe.pdf) | 8 | [TeX](claims/probe.tex) | [Guide](claims/20261221-probe.md) | [Theorems](probe.roots) |
+| [Pole accumulation for real quadratic twists](claims/poles.pdf) | 8 | [TeX](claims/poles.tex) | [Guide](claims/20261221-poles.md) | [Theorems](poles.roots) |
+| [Regularity across a split prime](claims/transfer.pdf) | 9 | [TeX](claims/transfer.tex) | [Guide](claims/20261221-transfer.md) | [Theorems](transfer.roots) |
+| [Poles at the edge of the regular region](claims/edge.pdf) | 9 | [TeX](claims/edge.tex) | [Guide](claims/20261221-edge.md) | [Theorems](edge.roots) |
+| [Moving frequencies and nearby zeros](claims/motion.pdf) | 6 | [TeX](claims/motion.tex) | [Guide](claims/20261221-edge.md) | [Theorems](motion.roots) |
+| [Vertical shifts and boundary derivatives](claims/vertical.pdf) | 10 | [TeX](claims/vertical.tex) | [Guide](claims/20261221-vertical.md) | [Theorems](vertical.roots) |
+| [A vertical line of accumulation](claims/mesh.pdf) | 10 | [TeX](claims/mesh.tex) | [Guide](claims/20261221-mesh.md) | [Theorems](mesh.roots) |
+
+## Zeros, norm twists and central values
+
+The zero estimates and nonvanishing results have different hypotheses. Use the paper statements to check the allowed infinity types, conductors and representations.
+
+| Manuscript | Pages | Source | Review | Lean |
+|---|---:|---|---|---|
+| [Zeros in families of sextic twists](claims/density.pdf) | 7 | [TeX](claims/density.tex) | [Guide](claims/20261221-density.md) | [Theorems](density.roots) |
+| [Norms and icosahedral twists](claims/norm.pdf) | 12 | [TeX](claims/norm.tex) | [Guide](claims/20261221-norm.md) | [Theorems](norm.roots) |
+| [A divisor over the projective field](claims/divisor.pdf) | 6 | [TeX](claims/divisor.tex) | [Guide](claims/20261221-divisor.md) | [Theorems](divisor.roots) |
+| [Ray class nonvanishing](claims/ray.pdf) | 9 | [TeX](claims/ray.tex) | [Guide](claims/20261221-ray.md) | [Theorems](ray.roots) |
+| [Central values of degree three](claims/cubic.pdf) | 31 | [TeX](claims/cubic.tex) | [Guide](claims/20261221-cubic.md) | [Theorems](cubic.roots) |
+
+See the [setup and rerun instructions](README.md#reproduce-the-proofs) for the combined replay.

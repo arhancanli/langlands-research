@@ -1,0 +1,5 @@
+translate 100000001 m 2 residue abs 0.02742657 cutoffs (8, 42, 84) errors ['3.42523', '3.31939e-54', '3.27349e-56'] filter value error 3.44739e-55 log reciprocal 25.4995 wrong turn log cost 2.92433e+9 missing height log drift -73.6827
+translate -100000001 m 3 residue abs 0.01496339 cutoffs (8, 42, 84) errors ['1.01525', '8.11952e-40', '3.49822e-58'] filter value error 1.61543e-56 log reciprocal 26.0998 wrong turn log cost 2.92433e+9 missing height log drift -110.524
+translate 1000000000000000000000001 m 3 residue abs 0.01496339 cutoffs (8, 42, 84) errors ['2.6643', '1.56777e-39', '1.04543e-57'] filter value error 1.61542e-56 log reciprocal 62.9411 wrong turn log cost 2.92433e+25 missing height log drift -331.572
+translate -1000000000000000000000001 m 2 residue abs 0.02742657 cutoffs (8, 42, 84) errors ['9.04946', '6.38133e-54', '9.78476e-56'] filter value error 3.44739e-55 log reciprocal 62.3409 wrong turn log cost 2.92433e+25 missing height log drift -221.048
+PASS

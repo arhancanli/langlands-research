@@ -1,0 +1,324 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=29mm,top=27mm,bottom=27mm,headheight=14pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs,xcolor,fancyhdr,microtype,enumitem}
+\definecolor{ink}{HTML}{172940}
+\definecolor{teal}{HTML}{086A68}
+\usepackage[colorlinks=true,linkcolor=teal,urlcolor=teal,citecolor=teal,pdftitle={Binomial inversion of residue rows},pdfauthor={Research draft}]{hyperref}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\footnotesize\color{teal}\textsc{Langlands research}\enspace / \enspace Global reciprocity}
+\fancyhead[R]{\footnotesize\color{ink}Review draft \enspace 21 December 2026}
+\fancyfoot[L]{\footnotesize\color{ink}Binomial inversion of residue rows}
+\fancyfoot[R]{\footnotesize\color{ink}\thepage}
+\renewcommand{\headrulewidth}{0.35pt}
+\setlength{\parskip}{3pt}
+\setlength{\parindent}{1em}
+\setlist{itemsep=3pt,topsep=4pt,leftmargin=1.6em}
+\setlength{\emergencystretch}{1.8em}
+\allowdisplaybreaks[2]
+\newtheorem{thm}{Theorem}
+\newtheorem{lem}[thm]{Lemma}
+\newtheorem{cor}[thm]{Corollary}
+\newtheorem{prop}[thm]{Proposition}
+\newcommand{\A}{\mathbb A}
+\newcommand{\C}{\mathbb C}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\OO}{\mathcal O}
+\newcommand{\GL}{\mathrm{GL}}
+\newcommand{\im}{\mathrm{i}}
+\newcommand{\dmu}{\,d^\times\!}
+\newcommand{\rh}{\operatorname{Re}}
+\newcommand{\inv}{^{-1}}
+\newcommand{\defeq}{\mathrel{\mathop:}=}
+\newcommand{\opp}{\overline n}
+\newcommand{\ad}{\mathfrak a}
+\newcommand{\ve}{\varepsilon}
+\newcommand{\wh}{\widetilde W}
+\newcommand{\mat}[4]{\left(\begin{smallmatrix}#1&#2\\#3&#4\end{smallmatrix}\right)}
+\newcommand{\bigo}{\mathrm{O}}
+\newcommand{\bk}{\mathrm K}
+\newcommand{\authnote}[1]{{\small\noindent\color{teal}#1\par}}
+
+\newcommand{\D}{\mathcal D}
+\newcommand{\dd}{\partial}
+\newcommand{\db}{\bar\partial}
+\newcommand{\Lin}{\mathcal L}
+\newcommand{\Fin}{K_\infty}
+\newcommand{\mS}{\mathcal S}
+\newcommand{\vol}{\operatorname{vol}}
+\begin{document}
+
+\newcommand{\ee}{\mathrm e}
+\newcommand{\sgn}{\operatorname{sgn}}
+\newcommand{\Res}{\operatorname{Res}}
+\newcommand{\N}{\mathcal N}
+\newcommand{\MC}{\mathcal C}
+\newcommand{\MF}{\mathcal F}
+\newcommand{\ME}{\mathcal E}
+\newcommand{\MH}{\mathcal H}
+\newcommand{\tr}{\operatorname{Tr}}
+\newcommand{\ds}{\displaystyle}
+
+{\noindent\Large\bfseries\color{ink}Exponential bounds suffice for the residue argument\par}
+{\noindent\large\color{ink}Binomial inversion on either parity and simultaneous continuation\par}
+\smallskip
+\authnote{Working manuscript, 21 December 2026. A conditional transfer result. The required holomorphic continuation of the input rows is open.}
+
+\begin{abstract}
+An earlier reduction for spherical real quadratic data required polynomial growth in the order of a normalized Mellin residue. We prove that exponential growth on compact sets suffices in the finite-image case. One may discard an initial segment of the residues, use either parity, and even omit a fixed small fraction of the rows at each scale in the inversion. A binomial transform and an integral over one logarithmic period give exponentially accurate frequency projections. The rate can be restored wherever the recovered functions are simultaneously regular. This permits propagation with an arbitrarily large finite outer growth exponent.
+\end{abstract}
+
+\section{An analytic transfer theorem}
+Fix \(\lambda>1\), let \(\ell=\log\lambda,\ y_k=2\pi k/\ell\) for \(k\in\Z\), and set
+\[
+  P_m(y)=\prod_{h=1}^m\frac{h}{h-\im y}
+        =m\int_0^1 x^{m-1}(1-x)^{-\im y}\,dx,\qquad m\ge1.
+\]
+The integral follows from the beta identity, or \(m-1\) integrations by parts. For real \(y\),
+\begin{equation}\label{eq:basic}
+ 1\ge |P_m(y)|\ge \exp\left(-\tfrac12 y^2\sum_{h\ge1}h^{-2}\right)>0,\qquad
+ |P_m(y)|\le J! |y|^{-J}\quad(1\le J\le m,\ y\ne0).
+\end{equation}
+The lower bound follows from \(\log(1+t)\le t\), and the upper bound on the right uses only the first \(J\) factors. Our recovery estimates are for each fixed target frequency.
+
+Let \(D\subset\C\) be a connected open set, \(D_0\subset D\) a nonempty open disc. Let \(c_k(w)\) be meromorphic functions on \(D\), holomorphic on \(D_0\). Require that on any open subset \(O\subset D\) where all the \(c_k\) are holomorphic, every compact \(K\subset O\) has constants \(B_K,C_K\) with
+\begin{equation}\label{eq:regular}
+ \sup_K |c_k|\le C_K(1+|k|)^{B_K}.
+\end{equation}
+We will prove this condition for the arithmetic application. One can put \(c_0=0\).
+
+\begin{thm}\label{thm:main}
+Fix \(p\in\{0,1\}\). For all sufficiently large \(m\equiv p\bmod2\), suppose there is a holomorphic function \(R_m\) on \(D\) agreeing on \(D_0\) with
+\begin{equation}\label{eq:row}
+      R_m(w)=\sum_{k\in\Z}P_m(y_k)c_k(w),
+\end{equation}
+and on each compact \(K\subset D\) suppose
+\begin{equation}\label{eq:growth}
+       \sup_K |R_m|\le C_K \exp(A_K m)
+\end{equation}
+with finite constants independent of \(m\). Then every \(c_k\) is holomorphic on \(D\).
+\end{thm}
+
+It suffices to use the hypotheses separately on each relatively compact connected subdomain containing a fixed smaller starting disc. In that version the threshold for \(m\) may depend on the subdomain. Indeed each point is reached by a compact path from the disc and a relatively compact connected neighborhood of that path and the smaller disc. Conversely, if all \(c_k\) are holomorphic in \(D\), \eqref{eq:regular} and \eqref{eq:basic} give locally uniform absolute convergence and a uniform bound for all sufficiently large \(m\) on each such subdomain with compact closure in \(D\). Thus the version permitting a varying threshold gives an equivalence.
+
+\section{A projection with exponential error}
+Put
+\begin{equation}\label{eq:window}
+ a_0=\frac{2}{2\lambda+1},\qquad
+ a_1=\lambda a_0,\qquad \rho=1-a_0=2a_1-1.
+\end{equation}
+Then \(0<a_0<a_1<1\), \(\log(a_1/a_0)=\ell\), and \(0<\rho<1\). Write \(b_{N,m}(a)=\binom{N}{m}a^m(1-a)^{N-m}\) and set, for \(1\le m\le N\),
+\begin{equation}\label{eq:weights}
+ V_{N,m}(r)=\frac2\ell\int_{a_0}^{a_1} b_{N,m}(a)a^{-\im y_r}\,\frac{da}{a}.
+\end{equation}
+The sum of their absolute values is at most \(2\), by the binomial theorem. Our inversion uses a subset
+\[
+       I_N=\{m:\ a_0 N/2\le m\le N,\ m\equiv p\bmod2\}.
+\]
+
+\begin{lem}\label{lem:binomial}
+For all real \(y\), \(a_0\le a\le a_1\), and \(N\ge1\),
+\begin{align}
+\left|\sum_{m=1}^N b_{N,m}(a)P_m(y)-a^{\im y} P_N(y)\right|
+ &\le(1-a)^N,\label{eq:positive}\\
+\left|\sum_{m=1}^N (-1)^m b_{N,m}(a)P_m(y)\right|
+ &\le N\rho^{N-1}.\label{eq:negative}
+\end{align}
+\end{lem}
+\begin{proof}
+Substitute the integral for \(P_m\) and differentiate the binomial polynomial in \(x\). The positive sum equals
+\[
+ Na\int_0^1(1-a+ax)^{N-1}(1-x)^{-\im y}\,dx
+  =N a^{\im y}\int_{1-a}^1 t^{N-1}(1-t)^{-\im y}\,dt .
+\]
+The missing part is bounded by \(N\int_0^{1-a} t^{N-1}dt\). For the alternating sum the integral is
+\[
+        -Na\int_0^1 (1-a-ax)^{N-1}(1-x)^{-\im y}\,dx.
+\]
+The absolute value of the base in the integer power is at most \(\max(1-a,2a-1)\le\rho\).
+\end{proof}
+
+\begin{prop}\label{prop:proj}
+There is a constant \(c>0\) depending only on \(\lambda\) with the following property. For any \(B\ge0\), there is a constant \(C_B\) such that for all sufficiently large \(N\), uniformly in \(r\in\Z\),
+\begin{equation}\label{eq:proj}
+ \sum_{k\in\Z}(1+|k|)^B
+ \left|\sum_{m\in I_N} V_{N,m}(r)P_m(y_k)
+     -{\boldsymbol 1}_{k=r}P_N(y_k)\right|\le C_B e^{-cN}.
+\end{equation}
+\end{prop}
+\begin{proof}
+First keep the entire chosen parity. The multiplier \(1+(-1)^p(-1)^m\) equals twice its indicator. Integrate Lemma~\ref{lem:binomial} against \(a^{-\im y_r} da/(\ell a)\). Since the interval spans one period in \(\log a\), the leading integral is \({\boldsymbol 1}_{k=r}P_N(y_k)\) exactly. The error is bounded by \(\rho^N+N\rho^{N-1}\), uniformly in both frequencies.
+
+Removing \(m<a_0N/2\) costs at most twice the lower binomial tail, since \(|P_m|\le1\). For \(a\ge a_0\) that tail is bounded by
+\[
+    2^{a_0N/2}\sum_{m=0}^N2^{-m} b_{N,m}(a)
+    =2^{a_0N/2}(1-a/2)^N
+    \le \exp\left(-\frac{(1-\log2)a_0}{2}N\right).
+\]
+The error in absolute value inside \eqref{eq:proj} is therefore \(O(e^{-2cN})\) for some \(c>0\) depending only on \(\lambda\). On the other hand it is \(O_J((1+|k|)^{-J})\) for every fixed integer \(J\), once \(a_0N/2\ge J\), by \eqref{eq:basic} and the bound on the weights. Take the geometric mean of the two estimates and sum with \(J>2B+2\). This preserves the same positive \(c\) for all \(B\).
+\end{proof}
+
+\section{Continuation without separating pole sets}
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+For each \(r\in\Z\) form, for sufficiently large \(N\),
+\begin{equation}\label{eq:sequence}
+    T_N(r,w)=P_N(y_r)^{-1}\sum_{m\in I_N}V_{N,m}(r)R_m(w).
+\end{equation}
+Set the finitely many unused initial terms to zero. These are holomorphic on \(D\). On each compact \(K\subset D\) they are \(O_{K,r}(\exp(A_K N))\), taking \(A_K\) nonnegative. The same holds for successive differences. The exponent is independent of \(r\), by the fixed-frequency lower bound in \eqref{eq:basic}.
+
+Let \(U\) be the component containing \(D_0\) of the interior of the set where all the meromorphic functions \(c_k\) are regular. This interior matters if the union of pole sets has accumulation points. On each compact \(K\subset U\), for every \(r\),
+\begin{equation}\label{eq:restore}
+       T_N(r,w)=c_r(w)+O_{K,r}(e^{-cN}).
+\end{equation}
+Indeed put \(K\) and a small disc in \(D_0\) inside an open connected subset with compact closure in \(U\), using finitely many discs and connecting paths. On this closure \eqref{eq:regular} applies. For large enough \(m\) the series \eqref{eq:row} converges normally there by \eqref{eq:basic}, so the identity theorem proves equality with \(R_m\) on the connected subset. Every \(m\in I_N\) is eventually above this threshold. Now use \eqref{eq:proj} and divide by \(P_N(y_r)\). The exponential rate \(c\) is restored on each compact, independently of its location and of the exponent in \eqref{eq:regular}.
+
+If \(U\ne D\), take \(z\in D\cap\partial U\), a closed disc about \(z\) contained in \(D\), and let \(A\ge0\) be the common growth exponent there. Choose \(M>4\) so large that
+\[
+              2(A+c)\log 4\le c\log M .
+\]
+Take a point \(w_0\in U\) sufficiently close to \(z\). Set \(2a=\operatorname{dist}(w_0,\C\setminus U)>0\). Since \(2a\le |w_0-z|\), the closed disc of radius \(Ma\) at \(w_0\) lies in the chosen disc about \(z\). On the closed disc of radius \(a\), the successive differences of \(T_N(r,\cdot)\) have rate \(-c\) by \eqref{eq:restore}. At radius \(Ma\) they have rate \(A\). Hadamard's three-circles theorem gives rate at most
+\[
+           -c+(A+c)\frac{\log 4}{\log M}\le -c/2
+\]
+on the disc of radius \(4a\). The constants may depend on \(r\). The disc is common to all \(r\).
+
+For each \(r\) the sequence converges uniformly there. Its limit is holomorphic in the open disc and equals the meromorphic \(c_r\) there by agreement on the inner disc. Hence the open disc of radius \(4a\) is contained in \(U\). This contradicts the definition of \(2a\). Connectedness proves \(U=D\).
+\end{proof}
+
+\begin{cor}\label{cor:germ}
+On a relatively compact connected subdomain as above, it suffices that for some threshold \(m_0\) the germ
+\[
+           \sum_{\substack{m\ge m_0\\m\equiv p\bmod2}} R_m(w)z^m
+\]
+from the starting disc extend holomorphically to a neighborhood of the zero section \(z=0\) over the subdomain. Conversely, simultaneous regularity of all \(c_k\) supplies this germ for sufficiently large \(m_0\).
+\end{cor}
+\begin{proof}
+Cauchy's inequalities on compact sets, using a finite covering, give \eqref{eq:growth}. For the converse use the uniform bound after Theorem~\ref{thm:main}.
+\end{proof}
+
+There is an additional weakening. The proof uses holomorphic continuation with a common exponential exponent only for the finite weighted sums \eqref{eq:sequence}. If one has it directly for those sums, the identity on \(U\) still follows by applying the identity theorem to each weighted sum for sufficiently large \(N\), without continuing its constituent rows separately.
+
+\section{The growth condition for Artin data}
+A convenient criterion uses only growth of logarithms averaged over area. Write \(dA\) for planar Lebesgue measure and \(\log^+ t=\max(\log t,0)\), with value zero at \(t=0\).
+
+\begin{lem}\label{lem:mean}
+If the meromorphic \(c_k\) satisfy
+\[
+       \int_K \log^+|c_k(w)|\,dA(w)\ll_K\log(2+|k|)
+\]
+on compact sets, then \eqref{eq:regular} holds. The integral bound follows if each \(c_k\) is a sum of a bounded number of quotients \(U_k/V_k\) of entire functions, both polynomially bounded in \(1+|k|\) on compact sets, and \(|V_k(w_*)|\gg (2+|k|)^{-C}\) at a fixed common point \(w_*\). Constant scalar factors of polynomial size are allowed.
+\end{lem}
+\begin{proof}
+Where \(c_k\) is holomorphic, \(\log^+|c_k|\) is subharmonic. Apply the area mean inequality on discs of a fixed small radius about points in the compact subset of \(O\). Their union is contained in a compact subset of \(O\). Exponentiating gives \eqref{eq:regular}.
+
+For the sufficient condition, use a large closed disc centered at \(w_*\) containing the given compact. The area mean of \(\log |V_k|\) is at least \(\log |V_k(w_*)|\). The positive part is bounded by \(O(\log(2+|k|))\) by assumption. Hence the integral of the negative part has that same upper bound. For each quotient use \(\log^+|U_k/V_k|\le\log^+|U_k|+\log^-|V_k|\) almost everywhere. For a bounded sum use the triangle inequality. This proof needs no lower bound on the distance between distinct zeros.
+\end{proof}
+
+\subsection*{Application to the two-dimensional finite-image case}
+Use the notation of \cite[\S\S5--7]{period} for a real quadratic field \(K\), a fixed finite vector \(V\) of principal level \(M\), and a totally positive unit \(\varepsilon=(\lambda,\lambda^{-1})\) fixing \(V\) on the diagonal. Put \(\N\alpha=|\alpha_1\alpha_2|\), \(b_\alpha=\N(\alpha)^{1/2}V(\operatorname{diag}(\alpha,1))\). The sums needed for the row with initial index zero, up to fixed sign changes and scalar factors of modulus one, are
+\begin{align}\label{eq:partial}
+  D_k^{\sigma,\tau}(w)
+    =\sum_{\substack{[\alpha]\bmod\varepsilon\\
+        (\operatorname{sgn}\alpha_1,\operatorname{sgn}\alpha_2)=(\sigma,\tau)}}
+        b_\alpha\N(\alpha)^{-w}|\alpha_2|^{-\im y_k},\qquad k\ne0 ,
+\end{align}
+and the analogous sums with subscript one in place of two on the absolute value. Assume the local factors are those of a fixed finite-image Artin parameter. We use local Whittaker zeta theory, Artin formalism and the standard Hecke functional equation as external inputs. Holomorphy of the individual infinite-order twists is not assumed.
+
+\begin{prop}\label{prop:growth}
+These partial sums continue meromorphically and satisfy the integral condition of Lemma~\ref{lem:mean}. The same holds for any bounded fixed-size linear combinations with scalar coefficients of polynomial growth in \(k\).
+\end{prop}
+\begin{proof}
+Choose an open subgroup \(J\) of the finite integral units fixing the vector under diagonal translation, containing \(\varepsilon\), and such that the totally positive global units in \(J\) are exactly \(\langle\varepsilon\rangle\). Here is one construction. Let \(e>1\) at the first embedding generate the totally positive units and write \(\varepsilon=e^h\). For each prime power \(p^a\mid h\) the order of \(e\) modulo increasing powers of a prime over \(p\) has unbounded \(p\)-part. Indeed the kernel of reduction to the residue units is a \(p\)-group at each finite level, and bounded orders would force a fixed power of \(e\) to be one in the completion. Take a simultaneous modulus for which the order of \(e\) is divisible by \(h\). The preimage of the subgroup generated by \(\varepsilon\) modulo this modulus intersects the totally positive units as claimed. Intersect also with the diagonal stabilizer of \(V\).
+
+In the finite ideles let \(B=K_+^\times J\), with \(K_+^\times\) the totally positive elements of \(K^\times\). It has finite index by finiteness of the narrow ray class group. On \(B\) the rule
+\[
+          \alpha u\longmapsto|\alpha_2|^{-\im y_k},
+             \qquad \alpha\in K_+^\times,\quad u\in J
+\]
+is a well-defined unitary character. Extend it to the finite ideles and multiply by all characters of the quotient by \(B\). Existence of an extension follows by adjoining generators of the finite quotient successively and taking roots in the circle. The extensions are continuous since \(J\) is open. Give each extension the archimedean factor \(|x_2|^{\im y_k}\) and suitable signs. The signs exist since the product character on \(K^\times\) is already trivial on \(K_+^\times\). This gives Hecke characters with finite conductors bounded independently of \(k\).
+
+Choose \(\beta\in K^\times\) with signs \((\sigma,\tau)\). By finite character orthogonality the sum \eqref{eq:partial} is a bounded linear combination of finite Whittaker zeta integrals
+\[
+     \int_{\A_f^\times} V(\operatorname{diag}(t,1))
+          \chi_f(t)|t|_f^{w-1/2}\dmu t .
+\]
+Indeed orthogonality cuts out \(\beta B\), and after dividing by the volume of \(J\) its cosets modulo \(J\) are indexed by the \(\alpha\) in \eqref{eq:partial}. On each coset the extension has value \(|\alpha_2|^{-\im y_k}\) up to a constant of modulus one depending on \(\beta\) and the extension. Also \(|\alpha|_f=(\N\alpha)^{-1}\). This argument takes place first in the common right half-plane.
+
+By local zeta theory each factorizable integral is the twisted Euler product over the finite places times Laurent polynomials at finitely many places. More precisely, one uses a finite sum of factorizable vectors, the unramified identity and the local polynomial description \cite[before (2.5)]{ak}. The local characters on integral units have only finitely many possibilities at the exceptional places. Their remaining unramified parameters have modulus one. Thus the Laurent polynomial corrections are uniformly bounded on compact \(w\)-sets.
+
+Brauer induction for the fixed finite parameter now writes each twisted finite \(L\)-function as a fixed-length product and quotient of finite Hecke \(L\)-functions over fixed extensions. The characters are finite-order factors times the original Hecke character pulled back by norm. Their finite conductors are bounded. They retain different exponents over the two real embeddings since \(k\ne0\), so none is a norm power. Each finite Hecke function is entire by classical Hecke theory \cite[Theorems 5.16 and 5.22]{tate}. At \(w_*=2\) each is bounded away from zero by absolute convergence, uniformly in the character.
+
+For clarity, the polynomial upper bound on every compact set follows by taking two vertical lines \(2\) and \(-B\) with \(B>0\) large and moving the right line farther right if needed. On the right use absolute convergence. On the left use the functional equation and Stirling's estimate. Each gamma quotient has size bounded by a fixed power of \(2+|k|+|\operatorname{Im}w|\), since the imaginary shifts are \(O(1+|k|)\) and the numerator gamma arguments have positive real part. At bounded imaginary arguments the reciprocal gamma factors are entire. The finite conductor contribution is bounded. Apply Phragmén--Lindelöf in the strip after division by a sufficiently large fixed power of \(2+B+|k|+w\). For each fixed character the growth condition follows from the split Tate integral for the completion and the reciprocals of the archimedean gamma factors. In particular the completion is bounded on bounded strips for the fixed character by the absolutely convergent integrals on the two norm tails with rapidly decreasing tests realizing the local factors. Only the boundary constants enter the resulting bound. This proves the hypotheses of Lemma~\ref{lem:mean}, with the same proof for the first embedding.
+\end{proof}
+
+\subsection*{Consequence for the real quadratic reduction}
+Use two totally positive numerators \(d,d'\) as in \cite[\S6]{period}, with ratio a totally positive generator of a positive power of a prime ideal over a split rational prime. Choose one common unit for the two numerators, as in that argument. For each numerator, phase \(\eta=\pm1\), parity \(p\), and nonzero frequency \(k\), set
+\begin{align*}
+ G_\xi(z)&=(2\pi)^{-z}\Gamma(z)e^{\im \xi\pi z/2},\\
+ c_k(w)&=\sum_{\sigma,\tau=\pm1}
+     (\sigma\tau)^p G_{-\eta\tau}(\im y_k)
+ \left(L_{0,k}^{d,\sigma,\tau}(w)+L_{k,0}^{d,-\tau,-\sigma}(w)\right).
+\end{align*}
+Here \(L_{0,k}^{d,\sigma,\tau}=|d_2|^{-\im y_k}D_k^{\sigma,\tau}\) and \(L_{k,0}\) uses the first embedding. Set \(c_0=0\). By Stirling's bound and Proposition~\ref{prop:growth} these are meromorphic functions satisfying \eqref{eq:regular}. Their moments \eqref{eq:row} are exactly the normalized off-diagonal residues \(R_{m,0}^{d,\eta}\) in \cite[\S6]{period}, with \(m\equiv p\bmod2\).
+
+\begin{cor}\label{cor:artin}
+In this setting replace the polynomial bound in \cite[(13)]{period} by a locally exponential bound on the holomorphic continuation of the high rows for the two numerators and the two signs. Then every series \eqref{eq:partial} and its analogue for the first embedding is holomorphic throughout the designated connected domain containing \(\rh w>1\). It also suffices to have the germ condition of Corollary~\ref{cor:germ} separately on the indicated relatively compact subdomains.
+\end{cor}
+\begin{proof}
+Theorem~\ref{thm:main} applies individually to every \(c_k\) family. The two parities separate the two products \(\sigma\tau\). The two phases then give a matrix of determinant
+\[
+      (2\pi)^{-2\im y_k}\Gamma(\im y_k)^2
+                (e^{\pi y_k}-e^{-\pi y_k})\ne0 .
+\]
+Finally the two numerators separate the two summands since
+\(
+ |d'_1/d_1|^{-\im y_k}\ne |d'_2/d_2|^{-\im y_k}.
+\)
+Indeed equality would force a nonzero power of the ratio of the generator to its conjugate to be a unit. The two distinct prime valuations rule this out. All inversions are at a fixed \(k\), so no quantitative lower bound on this determinant is necessary.
+\end{proof}
+
+\subsection*{Remaining step}
+The input is still a continuation for one side. The paired transform \cite[\S4]{period} and its extension \cite[\S\S3--6]{moving} do not yield that input by direct Mellin subtraction. Theorem~\ref{thm:main} reduces the required control to local analyticity in a second variable or direct control of the binomial averages. It does not establish that control for an Artin parameter. No claim of automorphy over positive unit rank follows from this note alone.
+
+\section{Numerical and formal checks}
+The finite projections admit evaluation without high derivatives. Write \(V_{N,m}(r)=(2/\ell)v_m\), \(s=-\im y_r\). Then
+\[
+ v_{N+1}=0,\qquad
+ (m+s)v_m=(m+1)v_{m+1}
+        +\binom{N}{m}\big[a^{m+s}(1-a)^{N-m}\big]_{a_0}^{a_1}
+ \quad(m=N,\ldots,1).
+\]
+Integrate the derivative of the expression in brackets to get the recurrence. The homogeneous backward multiplier has absolute value at most \((m+1)/m\), so a perturbation at one step is amplified by at most \(N+1\) down to \(m=1\). The subsequent division by \(P_N(y_r)\) may be ill-conditioned for large \(r\).
+
+The script \texttt{check\_moments.py} uses 116 decimal digits. It takes a finite model with twelve nonzero labels from \(-157\) to \(271\), coefficient \(((1+|k|)^3+\im(3k-2))/(11-2\im k)\), and target frequencies \(-3,1,2\). Each calculation uses precisely the indicated parity above the growing cutoff. Errors below are maxima over both parities and the three targets. Six individual weights were also checked by quadrature. The last column uses the opposite sign in the exponent of \eqref{eq:weights}.
+\begin{center}\small
+\begin{tabular}{lrrrr}
+\toprule
+\(\lambda\) & \(N\) & Cutoff & Maximum error & Reversed sign \\
+\midrule
+\((3+\sqrt5)/2\)&120&20&\(4.90\cdot10^2\)&\(492\)\\
+ &240&39&\(5.78\cdot10^{-2}\)&\(5.17\)\\
+ &480&77&\(3.07\cdot10^{-9}\)&\(5.18\)\\
+ &960&154&\(2.92\cdot10^{-24}\)&\(5.18\)\\
+\midrule
+\(3+2\sqrt2\)&180&15&\(1.11\)&\(6.22\)\\
+ &360&29&\(1.97\cdot10^{-3}\)&\(5.18\)\\
+ &720&57&\(5.97\cdot10^{-8}\)&\(5.18\)\\
+ &1440&114&\(5.65\cdot10^{-17}\)&\(5.18\)\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+{\raggedright Run \texttt{./check\_moments.sh} for the Lean proofs in this note. The two files \texttt{MomentKernel.lean} and \texttt{MomentProject.lean} prove the beta formula and nonvanishing, both binomial estimates, log-phase orthogonality and the projection estimate for each individual frequency before the lower cutoff. They index by \(j=m-1,\ n=N-1\) and use \(P_m/m\) as the moment, so the final bound there is divided by \(N\). The sign of the alternating term can be chosen either way. \texttt{MomentReach.lean} proves the disc extension argument for a family with the stated common growth and restored rates, assuming convergence on a disc implies inclusion in the regular region. The proof uses the three-circles estimate of \texttt{PeriodDisc.lean}. Series tails, identification of the meromorphic functions and the application to Hecke theory remain paper arguments.\par}
+
+\begin{thebibliography}{9}
+\small
+\bibitem{period} \emph{Real quadratic orbits and the missing twists}, working manuscript, 21 December 2026, \texttt{period.pdf}.
+\bibitem{moving} \emph{Finite translations on a real quadratic unit orbit}, working manuscript, 21 December 2026, \texttt{moving.pdf}.
+\bibitem{ak} S.~Agarwal and M.~Krishnamurthy, \href{https://arxiv.org/abs/2611.02217}{\emph{A converse theorem for \(\GL(2)\) over global fields without root numbers}}, preprint, 2026.
+\bibitem{tate} B.~Poonen, \href{https://math.mit.edu/~poonen/786/notes.pdf\#page=38}{\emph{Tate's thesis}}, MIT 18.786 notes, \S5.11 and the preceding global zeta argument.
+\end{thebibliography}
+\end{document}

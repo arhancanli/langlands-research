@@ -1,0 +1,457 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=29mm,top=27mm,bottom=27mm,headheight=14pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs,xcolor,fancyhdr,microtype,enumitem}
+\definecolor{ink}{HTML}{172940}
+\definecolor{teal}{HTML}{086A68}
+\usepackage[colorlinks=true,linkcolor=teal,urlcolor=teal,citecolor=teal,pdftitle={A vertical line of accumulation},pdfauthor={Research draft}]{hyperref}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\footnotesize\color{teal}\textsc{Langlands research}\enspace / \enspace Global reciprocity}
+\fancyhead[R]{\footnotesize\color{ink}Review draft \enspace 21 December 2026}
+\fancyfoot[L]{\footnotesize\color{ink}A vertical line of accumulation}
+\fancyfoot[R]{\footnotesize\color{ink}\thepage}
+\renewcommand{\headrulewidth}{0.35pt}
+\setlength{\parskip}{3pt}
+\setlength{\parindent}{1em}
+\setlist{itemsep=3pt,topsep=4pt,leftmargin=1.6em}
+\setlength{\emergencystretch}{1.8em}
+\allowdisplaybreaks[2]
+\newtheorem{thm}{Theorem}
+\newtheorem{lem}[thm]{Lemma}
+\newtheorem{cor}[thm]{Corollary}
+\newtheorem{prop}[thm]{Proposition}
+\newcommand{\A}{\mathbb A}
+\newcommand{\C}{\mathbb C}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\OO}{\mathcal O}
+\newcommand{\GL}{\mathrm{GL}}
+\newcommand{\im}{\mathrm{i}}
+\newcommand{\dmu}{\,d^\times\!}
+\newcommand{\rh}{\operatorname{Re}}
+\newcommand{\inv}{^{-1}}
+\newcommand{\defeq}{\mathrel{\mathop:}=}
+\newcommand{\opp}{\overline n}
+\newcommand{\ad}{\mathfrak a}
+\newcommand{\ve}{\varepsilon}
+\newcommand{\wh}{\widetilde W}
+\newcommand{\mat}[4]{\left(\begin{smallmatrix}#1&#2\\#3&#4\end{smallmatrix}\right)}
+\newcommand{\bigo}{\mathrm{O}}
+\newcommand{\bk}{\mathrm K}
+\newcommand{\authnote}[1]{{\small\noindent\color{teal}#1\par}}
+
+\newcommand{\D}{\mathcal D}
+\newcommand{\dd}{\partial}
+\newcommand{\db}{\bar\partial}
+\newcommand{\Lin}{\mathcal L}
+\newcommand{\Fin}{K_\infty}
+\newcommand{\mS}{\mathcal S}
+\newcommand{\vol}{\operatorname{vol}}
+\begin{document}
+
+\newcommand{\ee}{\mathrm e}
+\newcommand{\sgn}{\operatorname{sgn}}
+\newcommand{\Res}{\operatorname{Res}}
+\newcommand{\N}{\mathcal N}
+\newcommand{\MC}{\mathcal C}
+\newcommand{\MF}{\mathcal F}
+\newcommand{\ME}{\mathcal E}
+\newcommand{\MH}{\mathcal H}
+\newcommand{\tr}{\operatorname{Tr}}
+\newcommand{\ds}{\displaystyle}
+
+\newcommand{\Op}{\mathcal P}
+\newcommand{\hh}{\mathbb H}
+
+\newcommand{\bp}{\mathfrak p}
+\newcommand{\vp}{v_{\bp}}
+\newcommand{\np}{\overline n}
+\newcommand{\rad}{\varpi}
+\newcommand{\rr}{\mathfrak r}
+\newcommand{\U}{\mathcal U}
+\newcommand{\W}{\mathcal W}
+\newcommand{\ZC}{\mathcal Z}
+\newcommand{\ff}{\mathbb F}
+\newcommand{\Lc}{\mathcal L}
+
+\newcommand{\HT}{\mathcal H}
+\newcommand{\ord}{\operatorname{ord}}
+\newcommand{\card}{\operatorname{card}}
+\newcommand{\occ}{\operatorname{mult}}
+
+\newcommand{\Om}{\Omega}
+\newcommand{\pa}{\mathcal P}
+\newcommand{\sq}{\mathcal S}
+\newcommand{\vn}{\mathcal V}
+
+{\noindent\Large\bfseries\color{ink}A vertical line of accumulation\par}
+{\noindent\large\color{ink}Common shifts of two real frequencies at a split prime\par}
+\smallskip
+\authnote{Research manuscript, 21 December 2026. Proposed theorem conditional on the indicated analytic inputs. No independent review.}
+
+\begin{abstract}
+For a real quadratic converse problem with spherical archimedean data we derive a consequence of an attained rightmost pole. Working at just one auxiliary split prime and leaving the original finite vector fixed, we force poles of a single family to accumulate at every point on the vertical line of that pole. The family uses one fixed unit, independently of the depth at the prime. For each primitive fraction of the resulting vertical period with prime power denominator we obtain a quantitative alternative involving pole orders and the locations of the other poles. The construction uses the diagonal of a pair of finite Fourier transforms. Its average over units is an explicit local operator with a zero-free multiplier. The conclusion allows a dense set of limit points and does not establish holomorphy.
+\end{abstract}
+
+\section{Statement}
+Let \(K\) be real quadratic, with ordered embeddings \(x\mapsto x_1,x_2\), ring of integers \(\OO\), absolute norm \(\N x=|x_1x_2|\) and trace character with positive archimedean sign. Write \(\ee(u)=\exp(2\pi\im u)\). The global parameter is generic on \(\GL_2\) with automorphic central character, unitary local data and the principal series of the pair \((1,1)\) at each real place. Write \(a(t)=\operatorname{diag}(t,1)\), \(n(t)=1+tE_{12}\), \(\np(t)=1+tE_{21}\), and \(w_0=\mat01{-1}0\). Matrices act on finite Whittaker vectors by right translation. For such a vector \(X\) put
+\[
+ b_\alpha(X)=(\N\alpha)^{1/2} X(a(\alpha)),\qquad
+ F_X(y)=\sqrt{y_1y_2}\sum_{\alpha\in K^\times} b_\alpha(X)
+      \prod_{j=1}^2 K_0(2\pi |\alpha_j| y_j)
+\]
+for \(y=(y_1,y_2)\in\R_{>0}^2\). The Bessel function is \(K_0\) and \(h(t)=(e^t,e^{-t})\). We use the following inputs.
+\begin{enumerate}[label=\textup{(\roman*)}]
+\item The coefficients have fractional ideal support and satisfy
+\(|b_\alpha(X)|\ll_{\delta,X}(\N\alpha)^\delta\) there for all \(\delta>0\). For every such vector and every totally positive unit \(\gamma\) with \(\gamma_1>1\) and \(a(\gamma)X=X\) we have
+\begin{equation}\label{axis}
+ \int_0^{\log\gamma_1} F_X(yh(t))\,dt
+  =\int_0^{\log\gamma_1} F_{w_0 X}(y^{-1}h(t))\,dt .
+\end{equation}
+\item For each fixed such unit, \(B=\log\gamma_1\), all \(k,l\in\Z\) and each real sign pair \(\sigma,\tau\), put
+\begin{equation}\label{dir}
+ \Lc_{kl}^{\sigma,\tau}(X,B;w)=
+ \sum_{\substack{[\alpha]\bmod\gamma\\(\sgn\alpha_1,\sgn\alpha_2)=(\sigma,\tau)}}
+ b_\alpha(X)(\N\alpha)^{-w}|\alpha_1|^{-2\pi\im k/B}|\alpha_2|^{-2\pi\im l/B}.
+\end{equation}
+The sum is over multiplicative orbits. It is absolutely convergent for \(\rh w>1\) and we assume meromorphy in \(\hh=\{\rh w>0\}\), with holomorphy on \(\rh w\ge1\) and throughout \(\hh\) if \(k=l\). Write \(\Lc\) for an entry. On each compact set \(C\subset\hh\) we require
+\begin{equation}\label{area}
+ \int_C\log^+|\Lc(w)|\,dA(w)
+  +\#\{\text{poles of }\Lc\text{ in }C\}\ll_{C,X,B}\log(2+|k|+|l|),
+\end{equation}
+counting orders. Identically zero entries have no poles.
+\item We have the usual spherical Whittaker formula with roots of modulus one at almost all finite places. At those places the standard finite vector \(S\) has \(S(1)=1\).
+\end{enumerate}
+The first two hypotheses are those in \cite[\S\S1--2]{edge}, allowing arbitrary fixed powers of the unit. For finite-image parameters the intended inputs are finite-order entire functional equations with local compatibility and bounds on strips, and Brauer induction for the general twists. See \cite[\S1]{period}, \cite[\S4]{mo} and \cite[\S1]{tr}. We use the displayed hypotheses directly.
+
+For any \(X,B\) write \(\sq(X,B)\) for the union of pole locations of \eqref{dir}, with all signs and both indices included. This union need not be discrete. Assume that for \(0<\beta<1\) all entries in use for all fixed finite vectors and periods are regular in \(\rh w>\beta\). It suffices to assume this for the original vector and the finite spaces used at the auxiliary prime at each depth. Fix a factorizable vector \(V\) of principal level \(M\OO\), and a unit \(\varepsilon_0\) fixing it as above. Put \(\ell_0=\log(\varepsilon_0)_1\).
+
+\begin{thm}\label{main}
+Suppose some entry for \(V,\ell_0\) has a pole of order \(h\ge1\) at \(\alpha_*\) with \(\rh\alpha_*=\beta\). There are an odd split prime \(p\) and one positive power \(\varepsilon\) of \(\varepsilon_0\), with \(\ell=\log\varepsilon_1\) and \(\Om=2\pi/\ell\), such that every point of \(\rh w=\beta\) is a limit of distinct points of \(\sq(V,\ell)\). Already \(\overline{\sq(V,\ell_0)}\) contains a nondegenerate segment of that line.
+
+More precisely take any \(H\ge1\), \(P=p^H\) and \(j\in\Z\) with \(p\nmid j\). At
+\[
+                         x=\alpha_*-\im\Om j/P
+\]
+either there is an entry for \(V,\ell\) with pole order at least \(h\), or there exist \(A_0,c,\kappa>0\) such that for all sufficiently large integers \(N\)
+\begin{equation}\label{weight}
+  R_N=e^{-\kappa N/\log N},\quad T_N=e^{A_0 N},\qquad
+  \sum_{0<|b-x|\le5R_N} n_V(b,T_N)\log\frac{10R_N}{|b-x|}\ \ge\ cN .
+\end{equation}
+Here \(n_V(b,T)\) is the largest pole order at \(b\) in \eqref{dir} for \(V,\ell\) among \(|k|+|l|\le T\), over all signs, or zero in the absence of poles. The constants may depend on the shift. No uniform estimate as \(H\) increases is asserted.
+\end{thm}
+
+A pole of this kind is stronger than a sequence whose real parts tend to the supremum. In particular the theorem has an attainment condition. It also concerns a union over two indices. Each individual meromorphic function still has locally finite poles.
+
+
+\section{A fixed finite list of numerators}
+Choose an odd split prime \(p\nmid M\), away from the different and the bad places, and a prime \(\bp=(\rad)\) of norm \(p\) with totally positive generator \(\rad\equiv1\bmod M\OO\). Require that \(V\) has factor \(S\) at \(\bp\). This is possible by choosing degree-one primes in the trivial narrow ray class \cite[pp.~7--8]{ray}. At \(\bp\) identify the local field with \(\Q_p\), and normalize \(\vp(p)=1\). First take a power \(\varepsilon'\) of \(\varepsilon_0\) satisfying \(\varepsilon'\equiv1\bmod M^2\bp\), and let \(r=\vp(\varepsilon'-1)\ge1\).
+
+For every class \(a\in(\OO/\bp^r)^\times\) choose two totally positive elements \(b\equiv a\bmod\bp^r\) generating degree-one prime ideals, with distinct underlying rational primes throughout the list, all outside the excluded places. Require in addition \(p\nmid\N b-1\). To arrange this, prescribe the residue at \(\bar\bp\) to be a unit such that the product with \(a\bmod\bp\) differs from one. This uses \(p>2\). Lift these simultaneous conditions to a totally positive element, by the Chinese remainder theorem and addition of a sufficiently large positive rational integer multiple of the modulus. Its principal ideal defines a narrow ray class modulo \(\bp^r\bar\bp\). A prime in it has a totally positive generator satisfying the same conditions, by the definition of the class. Each class contains infinitely many degree-one primes since it has positive density and primes of larger residue degree have density zero. Now set
+\[
+  \varepsilon=(\varepsilon')^{\,\operatorname{lcm}_{b}(\N b-1)},\qquad
+  \lambda=\varepsilon_1,\quad \ell=\log\lambda .
+\]
+This is \(1\) modulo every \(b\) and still \(\vp(\varepsilon-1)=r\). Indeed the exponent is prime to \(p\), so the geometric sum multiplying \(\varepsilon'-1\) is a unit at \(\bp\).
+
+At depth \(H\) use the numerators
+\begin{equation}\label{num}
+       d=M\rad^{r+H} b,\qquad \eta\in\{-1,1\}.
+\end{equation}
+At the other finite places the lower translations by
+\((\varepsilon^i-\varepsilon^v)/(\eta d)\), \(i,v\in\Z\), fix \(V\). The numerator is divisible by \(M^2 b\) away from \(\bp\). At \(\bp\) the translations depend only on \(i,v\bmod P\), since
+\begin{equation}\label{lte}
+                 \vp(\varepsilon^n-1)=r+v_p(n)\qquad(n\ne0).
+\end{equation}
+For positive \(n\) prime to \(p\) this follows as for \(\varepsilon'\). A further \(p\)th power raises the valuation by exactly one by the binomial expansion, using \(p>2\), and inversion preserves the valuation. In particular \(\varepsilon^P\equiv1\bmod Md\OO\). The local orbit of all these lower translates is fixed under \(a(\varepsilon^P)\), since conjugating the parameter by this diagonal divides it by \(\varepsilon^P\), changing it by an integral element locally.
+
+On replacing \(\varepsilon_0\) by \(\varepsilon=\varepsilon_0^J\), entries with indices \(Jk,Jl\) in \eqref{dir} are the old ones multiplied by \(J\). The disjoint decomposition into \(J\) old-unit translates shows more generally that all entries vanish unless \(k-l\) is divisible by \(J\). If \(k=Jk_0+a,\ l=Jl_0+a\), the new entry is \(J\) times the old entry at \(w+\im\Om a\). In particular
+\begin{equation}\label{copies}
+             \sq(V,\ell)=\bigcup_{a=0}^{J-1}
+                     \big(\sq(V,\ell_0)-\im\Om a\big).
+\end{equation}
+Work from now on with a fixed entry at \(\alpha_*\) for \(V,\ell\). Denote its indices by \(k_0,l_0\), necessarily distinct.
+
+\section{The Fourier block and the unramified direction}
+For \(k,l\in\Z\), put
+\begin{equation}\label{block}
+  Y_{kl}^{\eta,d}=\frac1{P^2}\sum_{i,v\bmod P}
+   \ee((ki-lv)/P)
+    \np\!\left(\frac{\varepsilon^i-\varepsilon^v}{\eta d}\right)V .
+\end{equation}
+The lower translation is at all finite places. This is the pair of finite transforms of \cite[\S4]{mov}, with the sign \(\eta\) included in the denominator. Changing \(i,v\) simultaneously by one proves
+\[
+             a(\varepsilon) Y_{kl}^{\eta,d}
+                        =\ee((k-l)/P)Y_{kl}^{\eta,d}.
+\]
+In particular it is legitimate to use orbits modulo \(\varepsilon\) in a series with this vector and real frequencies \(y_k=2\pi k/(P\ell),\ y_l=2\pi l/(P\ell)\). The resulting function is
+\[
+      \mathcal A_{kl}^{\sigma,\tau}(\eta,d;w)
+                    =\frac1P\Lc_{kl}^{\sigma,\tau}(Y_{kl}^{\eta,d},P\ell;w).
+\]
+It has the growth in \eqref{area} for fixed \(P\) because the list of vectors is finite. We shall recover only pairs \(k\equiv l\bmod P\), for which \eqref{block} is a diagonal block. The other terms still occur in the reconstruction.
+
+\subsection{Dependence on the numerator}
+Identify \(R=\Z/p^H\Z\) with \(\OO_\bp/p^H\OO_\bp\). Write
+\[
+ f(i)=\frac{\varepsilon^i-1}{\varepsilon-1}\bmod p^H,\qquad
+ u=\frac{p^H(\varepsilon-1)}{\eta d}\bmod p^H\in R^\times,\qquad
+ Y(t)=\np_\bp(p^{-H}t)V .
+\]
+Here and below \(\np_\bp\) acts at just \(\bp\), and lifts of \(t\in R\) make no difference. Identity \eqref{lte} makes \(f\) well defined and implies that \(f(i)-f(v)\) is associated to \(i-v\) in \(R\), meaning it differs by a unit factor. Thus \(Y_{kl}^{\eta,d}\) for \(k\equiv l\equiv j\bmod P\) is
+\[
+ B_j(u)=\frac1{P^2}\sum_{i,v\in R}
+       \ee(j(i-v)/P)\,Y\big(u(f(i)-f(v))\big).
+\]
+
+\begin{lem}\label{rep}
+The block \(B_j(u)\) depends only on \(u\) modulo \(p^r R\). For each such class, separately for each sign \(\eta\), there are two choices in \eqref{num} giving this block. Their ratio is not a unit even after division by its conjugate.
+\end{lem}
+\begin{proof}
+The map \(f:R\to R\) is a bijection by the association just proved. The values of \(\varepsilon^i=1+(\varepsilon-1)f(i)\) in \(R\) therefore fill \(1+p^rR\). Multiplying \(u\) by \(\varepsilon^n\) translates both summation indices by \(n\) and preserves their difference. In \eqref{num} the local unit \(u\) is a fixed unit times \((\eta b)^{-1}\) at this depth. Use the corresponding pair of \(b\)'s from the list, choosing any lift of a unit class if \(H<r\). The quotient of these generators divided by its conjugate has nonzero valuation at the first prime, by the disjointness and splitting requirements.
+\end{proof}
+
+
+\subsection{The averaged block}
+Let \(\delta=p^{H-1}\bmod P\), \(U=R^\times\) and
+\[
+              W=\frac1{p-1}\sum_{a\in\ff_p^\times}\np_\bp(a/\rad)V .
+\]
+
+\begin{prop}\label{average}
+For \(p\nmid j\),
+\[
+             \frac1{|U|}\sum_{u\in U} B_j(u)=\frac{V-W}{P}.
+\]
+\end{prop}
+\begin{proof}
+Set \(G(z)=|U|^{-1}\sum_{u\in U}Y(uz)\), constant on associated elements. For each fixed difference \(z=i-v\) there are \(P\) pairs. Averaging \eqref{block} therefore gives
+\[
+                    P^{-1}\sum_{z\in R} \ee(jz/P)G(z).
+\]
+Replace \(G(0)\) by \(G(\delta)\). This modified function is invariant under \(z\mapsto z+\delta\). Indeed outside the subgroup \(\delta R\) this addition leaves the valuation unchanged, and inside it all nonzero values are associated. The Fourier sum of the modified function vanishes since \(\ee(j/p)\ne1\). Restoring the deleted value leaves \(P^{-1}(G(0)-G(\delta))\). We have \(G(0)=V\), and \(G(\delta)=W\) since \(p/\rad\) is a local unit and reduction of \(U\) is uniform on the nonzero residue classes.
+\end{proof}
+
+For \(k=Pk_0+j,\ l=Pl_0+j\), set
+\[
+ Z=p^{-w}\rad_1^{-\im y_k}\rad_2^{-\im y_l},\qquad
+ E(Z)=(1-\xi_1 Z)(1-\xi_2 Z),\quad \omega=\xi_1\xi_2 ,
+\]
+where \(\xi_1,\xi_2\) are the spherical roots at \(\bp\). Suppress the fixed signs of the original pole. For vectors fixed by \(a(\varepsilon)\) put
+\[
+             \mathcal B(X;w)=\frac1P\Lc_{kl}(X,P\ell;w)
+                       =\Lc_{k_0l_0}(X,\ell;w+\im\Om j/P).
+\]
+
+\begin{prop}\label{Euler}
+In the open critical strip,
+\[
+           \mathcal B(V-W;w)=
+         \frac{E(pZ)}{(p-1)\omega p Z^2}\,\mathcal B(V;w).
+\]
+In particular at \(x=\alpha_*-\im\Om j/P\) some \(B_j(u)\) has an entry of pole order at least \(h\) for the fixed \(k,l\) and signs.
+\end{prop}
+\begin{proof}
+If \(c=a/\rad\) with \(a\) a local unit, then
+\[
+ \np(c)=(cI_2)a(c^{-2}) n(c)
+                    \mat0{-1}1{1/c}.
+\]
+The last factor is integral invertible. Moving the unit part of the diagonal to the right permutes the nonzero residues in the upper translation. Thus \(W\) is \(\omega^{-1}a_\bp(\rad^2)\) times the average of \(n_\bp(a/\rad)V\) over those residues. This last average multiplies the local coefficient at valuation zero by \(-1/(p-1)\), and at positive valuations by one. At negative valuations the coefficient vanishes. The part of \(\mathcal B(V;w)\) at valuation zero is \(E(Z)\mathcal B(V;w)\) by the spherical formula, using \(\rad\equiv1\bmod M\OO\) and positivity at both embeddings. The factor \(a_\bp(\rad^2)\) acts on this full averaged series by \(p^{-1}Z^{-2}\) by substituting \(\alpha\rad^2\) for the summation element. It follows that
+\[
+ \mathcal B(W;w)=
+ \frac{1-pE(Z)/(p-1)}{\omega p Z^2}\,\mathcal B(V;w).
+\]
+These calculations start in absolute convergence and extend meromorphically. Subtracting gives the claim. The multiplier never vanishes since \(|pZ|>1\) and the roots have modulus one. Apply Proposition~\ref{average} to the coefficient at \((w-x)^{-h}\). A summand contributing nontrivially may have a higher pole order. There is no assumption of a common bound on all pole orders.
+\end{proof}
+
+
+\section{The two different frequency grids}\label{sec:grids}
+For precision we state the analytic identity needed for this application and give its derivation using \cite{mov}. With \(q=\lambda^P,\ y_k=2\pi k/(P\ell)\), let
+\[
+ \widehat\Phi(s)=\Gamma(s/2)^4/(16\pi^{2s}),\qquad
+ G_\xi(z)=(2\pi)^{-z}\Gamma(z)e^{\im\xi\pi z/2},\qquad
+ D_{kl}=d_1^{-\im y_k}d_2^{-\im y_l}.
+\]
+Define two arrays, omitting the terms \(k=l\),
+\begin{align*}
+ A_{kl}^{\sigma,\tau}(w)&=\mathcal A_{kl}^{\sigma,\tau}(\eta,d;w),\\
+ C_{kl}^{\sigma,\tau}(w)&=
+ \begin{cases}
+     \Lc_{k/P,l/P}^{\sigma,\tau}(V,\ell;w),&P\mid k,\ P\mid l,\\
+     0,&\text{otherwise}.
+ \end{cases}
+\end{align*}
+We call \(A\) the target and \(C\) the source. The grid of the source before insertion of zero entries has spacing \(\Om\), independently of \(H\). In particular the poles to be counted in \eqref{weight} are precisely from that grid. For either array \(B\) use
+\begin{align}
+ K^\nu(B;w,t)&=\sum_{k\ne l}\sum_{\sigma,\tau}
+ D_{kl}B_{kl}^{\sigma,\tau}(w)
+    G_{\nu\sigma}(-t+\im y_k)G_{-\nu\tau}(-t+\im y_l),\label{K}\\
+ Q_J(w,t)&=\prod_{a=0}^J(1-q^{-t+a})^2(1-q^{2w+t-1+a})^2,\nonumber\\
+ I_J^\nu(B;w,v)&=\int_{\rh t=J+3/4} Q_J(w,t)
+  \widehat\Phi(w+t)K^\nu(B;w,t)v^{1/2-w-t}\frac{dt}{2\pi\im}.\nonumber
+\end{align}
+
+\begin{lem}\label{joint}
+On any relatively compact connected open subset of \(\hh\) meeting \(\rh w>1\), for all sufficiently large \(J\),
+\[
+        H_J(w,v)=I_J^\eta(A;w,v)-I_J^{-\eta}(C;w,1/v)
+\]
+has holomorphic continuation from \(\rh w>1\). For any fixed \(D'>0\), it is bounded by \(\exp(O_{D'}(J^2))\) on compact subsets and \(|\log v|\le D'J\).
+\end{lem}
+\begin{proof}
+First retain both diagonals. For \(t_n=\lambda^{-n}\) the two terms of the mixed difference in \cite[\S3]{mov} have vectors \(V\) and
+\[
+               \np\left((1-\varepsilon^{-n})/(\eta d)\right)V .
+\]
+The latter is the adjacent-pair vector. The exact reflected vector before the adjacent expansion has \((\varepsilon^n-1)/(\eta d)\) in the same place. For clarity, writing
+\(\Phi(y)=\int_0^\infty K_0(2\pi s)K_0(2\pi y/s)\,ds/s\) and \(D=\N d\), the adjacent sum at height \(v\) and sign \(\nu\) is
+\[
+ \sqrt{t_n D v}\sum_{\alpha\in K^\times} b_\alpha(X)
+  (\ee(\nu\alpha_1d_1)-1)(\ee(-\nu\alpha_2d_2 t_n)-1)
+                  \Phi(t_n D v\N\alpha) .
+\]
+Use sign \(\eta\) on the translated side, \(-\eta\) on the original. The mixed difference shifts \(n\) by \(P\) and \(v\) by \(q^{\pm1}\) and is applied to the difference at \(v,1/v\). Summed against \(t_n^{w-1/2}\) for \(n\in\Z\), it is holomorphic on \(\hh\). These claims use \eqref{axis}, the telescoping adjacent-pair estimate and the growth proof of \cite[\S\S3,6]{mov}. The congruence there is precisely \(\varepsilon^P\equiv1\bmod Md\OO\), verified above. The mixed difference can be used with the sides reversed by negating the difference and replacing \(v\) by \(1/v\).
+
+In the region of absolute convergence the individual adjacent sums have Mellin formulas \cite[\S4]{mov} on \(1/2<\rh t<1\), with \(s=w+t\). On the original side the coefficients recur with period one in the orbit index, giving \(C\) above. On the translated side write \(\alpha\varepsilon^a\) for the elements of an orbit and put \(v'=-n-a\). The coefficient in that formula is
+\[
+            b_\alpha\!\left(\np\big((\varepsilon^{-a}
+                           -\varepsilon^{v'})/(\eta d)\big)V\right).
+\]
+The two periodized increments supply phases \(\ee((-ka-lv')/P)\). Substituting \(i=-a,\ v=v'\) in the finite sum gives \eqref{block}, including its negative second sign. The two factors of \(P^{-1}\) are already in that block. Summing over \(\varepsilon\)-orbits accounts separately for the \(1/P\) in \(\mathcal A\). The common factor outside the two transforms is \(D^{1/2-w}/\ell^2\), nonvanishing.
+
+Complete the two shift factors from the mixed difference to \(Q_J\) by further shifts. Inversion on \(\rh t=3/4\) then allows moving both lines to \(J+3/4\) in their respective variables since \(q^{\im y_k}=1\) removes the gamma poles encountered. The common multiplier is unchanged under \(s\mapsto1-s\). For the shift one may move each pair separately and use absolute convergence on the final lines. The original mixed difference grows at most exponentially in \(|\log v|\) on compact \(w\)-sets by \cite[\S6]{mov}. The product of coefficient norms for the additional shifts is bounded by \(\prod_{a=0}^J(1+C'q^a)^4\), and the largest log height displacement is \(O(J+1)\). This gives the claimed bound. Finally remove the two diagonals. By holomorphy and the area mean applied to \eqref{area}, they have polynomial bounds in their indices on compacts. For large enough \(J\) their integrals converge normally and have the claimed estimate by the gamma bounds below.
+\end{proof}
+
+
+\section{Extracting a pole while the vectors vary}
+Assume that no source entry has order at least \(h\) at \(x\). Multiply the two arrays and \(H_J\) by \((w-x)^{h-1}\), keeping the old letters. Thus the sources are regular at the center in question, while by Proposition~\ref{Euler} at least one specified target entry retains a pole. Choose the corresponding class \(u\) once. Use the two numerators of Lemma~\ref{rep} for each of the two signs separately. We give the details of adapting \cite[\S\S3--6]{edge} because equality of the target vectors for other labels would be an unwarranted assumption.
+
+Set \(R=R_N,\ T=T_N\) as in \eqref{weight}, where \(0<\kappa\le1\) will be small and \(A_0>0\) large. Introduce
+\[
+ z_N=x+R,\quad r_N=R e^{-1/N^2},\quad
+ D_-=\overline B(z_N,r_N),\qquad D_+=\overline B(z_N,e r_N),
+\]
+\[
+ B_N(w)=\prod_{0<|b-x|\le5R}
+         \left(\frac{w-b}{10R}\right)^{n_V(b,T)} .
+\]
+The disc \(D_-\) lies in \(\rh w>\beta\) with margin at least \(R/(2N^2)\) for large \(N\). We have \(|B_N|\le1\) on \(D_+\), and \(-\log|B_N(x)|\) is exactly the sum on the left of \eqref{weight}.
+
+On \(D_-\), entries of both arrays are bounded by
+\((2+|k|+|l|)^{B'}\) with
+\[
+              B'=O(1+\log(2N^2/R))=o(N).
+\]
+On \(D_+\) the same estimate holds for the product of \(B_N\) with any source entry within the cutoff. Indeed on a slightly larger fixed disc about \(x\) clear the poles using factors normalized to have modulus at most one. By \eqref{area} their number is \(O(\log(2+|k|+|l|))\) and the holomorphic product is polynomially bounded on a smaller fixed disc by the subharmonic mean inequality. On \(D_-\) restore each pole factor with loss \(O(N^2/R)\). On \(D_+\) the factors for the truncated source poles within \(5R\) are canceled at cost \(O(1/R)\) per factor and the remaining poles are at distance \(\ge R\). Excess factors of \(B_N\) cost at most one. This proves the estimates without dependence on the total degree of \(B_N\).
+
+\subsection{Reconstruction on a finite interval}
+Set \(L=P\ell\), \(J=2N\), \(\delta=1/(2q+1)\), and let \(m\) range over the integers in \([\delta N,N]\). Fix the row \(k=Pk_0+j\). On each circle
+\[
+      |t-m-\im y_k|=\theta,\qquad 0<\theta<\min(1/8,\pi/(2L)),
+\]
+form the function
+\begin{equation}\label{reconstruct}
+ \frac{\displaystyle\int_{-D'N}^{D'N} B_N(w)
+       \left[H_J(w,e^a)+I_J^{-\eta}(C_{\le T};w,e^{-a})\right]
+        e^{(w+t-1/2)a}\,da}
+      {Q_J(w,t)\widehat\Phi(w+t)} .
+\end{equation}
+Here \(C_{\le T}\) keeps the source labels \(|k|+|l|\le T\) in the enlarged grid, hence \(|k/P|+|l/P|\le T\) for nonzero entries. All poles of these terms on a neighborhood of \(D_+\) have been cleared. The denominator is nonzero. In the first half of the product the nearest zero is at the center of the circle and the second half has large positive real exponents. Thus \eqref{reconstruct} is holomorphic in \(w\) near \(D_+\).
+
+For fixed sufficiently large \(D'\) and then sufficiently large cutoff constant \(A_0\), \eqref{reconstruct} is bounded by \(\exp(O(N^2))\) on \(D_+\) and equals
+\[
+                       B_N(w)K^\eta(A;w,t)+O(e^{-N^2})
+\]
+on \(D_-\). To verify the estimates, for \(t'=b+\im u'\) on the half-integer lines with \(\delta N/3\le b\le J+1\), also on \(b=J+3/4\), or on the small circles, recurrence and Stirling give
+\begin{align*}
+ |G_\xi(-t'+\im y_i)|&\le e^{O(N\log(2N))}
+    (1+|u'|)^{b+1}(1+|i|)^{-b-1/2},\\
+ |\widehat\Phi(w+t')|&\le e^{O(N\log(2N))}
+       (1+|u'|)^{O(N)}e^{-\pi|u'|},\qquad |Q_J(w,t')|\le e^{O(N^2)} .
+\end{align*}
+Use that each linear denominator in the recurrence is bounded below by a constant times \(1+|u'-y_i|\), using the distance to the poles. On the circles the reciprocal of the denominator of \eqref{reconstruct} costs at most \(e^{O(N^2)}\). These bounds give the asserted outer estimate by Lemma~\ref{joint}. On the inner disc one may use the full integral for the target by continuation on \(\rh w>\beta\). In detail a fixed compact path from \(\rh w>1\) to a point on the right of \(x\) and the horizontal segment to \(z_N\) use the same \(o(N)\) index exponent bound by the distance estimate.
+
+The full target after multiplication by \(e^{(w+t-1/2)a}\) has tails bounded by
+\(\exp(C_1N^2-\delta N|a|/4)\). Use the original line at the positive end and shift it to a half-integer between \(\delta N/3\) and \(\delta N/2\) at the negative end. The poles crossed in each pair are removed by \(Q_J\), and the estimates sum absolutely. Fourier inversion in \(a\) on the intermediate line recovers the product in the denominator times \(K^\eta\). Thus truncation costs at most \(e^{-2N^2}\) after division for large \(D'\). The neglected source tail after division costs at most \(\exp(C_2(D')N^2)T^{-\delta N/12}\) by reserving \(\delta N/12\) powers of the larger index in the gamma estimate. This gives the claimed accuracy. The argument uses no common contour passing poles in \(w\).
+
+
+\subsection{The four choices of numerator and sign}
+Take the circular integral of \eqref{reconstruct} divided by \(2\pi\im\), and multiply by \(-(m!)^2/(2\pi)^{2m}\). The target diagonal has been omitted. All poles at \(t=m+\im y_k\) are simple in the remaining series and come from one row or one column. The gamma recurrence gives, to \(O(e^{-N^2/2})\) on \(D_-\),
+\[
+ B_N\sum_{v'\in\Z} P_m(y_{v'}) c_{v'},\qquad
+ P_m(y)=\prod_{a=1}^m\frac{a}{a-\im y},
+\]
+where \(c_0=0\). For \(v'\ne0\) and \(m\equiv h_0\bmod2\) the coefficients are
+\[
+ c_{v'}=
+  \sum_{\sigma,\tau}(\sigma\tau)^{h_0}G_{-\eta\tau}(\im y_{v'})
+   \left[D_{k,k+v'} A_{k,k+v'}^{\sigma,\tau}
+               +D_{k+v',k} A_{k+v',k}^{-\tau,-\sigma}\right].
+\]
+Indeed \(\Res_{z=-m}G_\xi(z)=(2\pi\im\xi)^m/m!\) and
+\(G_\xi(-m+\im y)=(2\pi\im\xi)^m G_\xi(\im y)P_m(y)/m!\) for \(y\ne0\). The negative sign in the normalization comes from \(-t\). The sign permutation handles the exchanged column. In this expression every index \(v'\) is allowed. Its vector may depend on \(v'\), \(\eta\) and \(d\).
+
+Let \(v_0=l-k=P(l_0-k_0)\ne0\). We recall the binomial projection of \cite[\S2]{mo}. Take \(a_0=2\delta,\ a_1=q a_0\), and use the weights
+\[
+ W_m=\frac2L\int_{a_0}^{a_1}{N\choose m}a^m(1-a)^{N-m}
+                        a^{-\im y_{v_0}}\,\frac{da}{a}
+\]
+on the indicated parity and range, zero elsewhere. They have total absolute value at most two. For some \(c_0'>0\) independent of \(v'\),
+\[
+ \left|\sum_m W_m P_m(y_{v'})
+          -1_{v'=v_0} P_N(y_{v'})\right|\ll e^{-c_0' N}.
+\]
+Indeed the beta integral \(P_m(y)=m\int_0^1 s^{m-1}(1-s)^{-\im y}ds\)
+turns the positive binomial sum into
+\(a^{\im y}P_N(y)+O((1-a)^N)\) and bounds the alternating one by
+\(N\max(1-a,2a-1)^{N-1}\). Omitting \(m<\delta N\) costs \(O(2^{\delta N}(1-\delta)^N)\). The main term is integrated over one log period.
+
+For \(|v'|\le N^3\) the coefficients \(c_{v'}\) on \(D_-\) are bounded by \(\exp(C_3(\log^2 N+\kappa N))\) by the index bound and Stirling. Decrease \(\kappa\) to ensure \(C_3\kappa<c_0'/4\). For \(|v'|>N^3\) use \(|P_m(y_{v'})|\le(CN/|v'|)^m\) to dominate the \(o(N)\) power growth, giving a total error \(O(e^{-c_4 N\log N})\). Divide by \(P_N(y_{v_0})\), bounded away from zero for the fixed index by convergence of \(\sum_{a\ge1}a^{-2}\). This reconstructs \(B_N c_{v_0}\) with error \(O(e^{-c_5 N})\) on \(D_-\) and bound \(\exp(O(N^2))\) on \(D_+\).
+
+The following order of inversion is important.
+\begin{enumerate}
+\item Combine the parities for the same numerator and sign to separate \(\sigma\tau=1,-1\).
+\item For fixed \(\eta\), use its two numerators to separate the row from the exchanged column. At \(v_0\) the two vectors are both \(B_j(u)\) by Lemma~\ref{rep}. The two phases for the row and column have a nonzero determinant. Otherwise the ratio \(a\) of the two generators \(b\) would satisfy \((a_1/a_2)^{v_0}=\lambda^{P n}\) for some \(n\in\Z\), contradicting the valuation of \(a/\bar a\) at one of those split primes.
+\item Only now use \(\eta=\pm1\). For each product of signs, the two remaining signs are separated by a determinant equal up to sign to
+\[
+ (2\pi)^{-2\im y_{v_0}}\Gamma(\im y_{v_0})^2
+                 (e^{\pi y_{v_0}}-e^{-\pi y_{v_0}})\ne0 .
+\]
+The numerators used in the preceding step could differ for the two values of \(\eta\), since the \(D\)'s are already removed.
+\end{enumerate}
+Thus for the specified target entry \(f\) after multiplication by \((w-x)^{h-1}\) we have holomorphic functions \(F_N\) near \(D_+\) such that
+\[
+  \sup_{D_-}|B_N f-F_N|\le e^{-c_6 N},\qquad
+  \sup_{D_+}|F_N|\le e^{C_6 N^2}.
+\]
+All four choices use the same source polynomial \(B_N\). The fixed matrices in the last three steps need no uniform conditioning in \(H\).
+
+\section{The line of limit points}
+Let \(h'\ge1\) be the actual pole order of \(f\) at \(x\), and \(g(w)=(w-x)^{h'}f(w)\). For sufficiently large \(N\), \(g\) is holomorphic and bounded on a fixed neighborhood of \(D_+\) and \(g(x)\ne0\). The function
+\[
+                   g(w)B_N(w)-(w-x)^{h'}F_N(w)
+\]
+is bounded on the inner and outer discs by \(e^{-c_7 N}\) and \(e^{C_7 N^2}\), respectively. The point \(x\) lies at radius \(R\). Its logarithmic interpolation parameter is exactly \(1/N^2\). Hadamard's three-circles theorem therefore gives
+\[
+          |g(x)|\,|B_N(x)|\le \exp(-c_7 N+c_7/N+C_7).
+\]
+Taking logarithms proves \eqref{weight}.
+
+Consequently every \(\alpha_*-\im\Om j/p^H\), \(p\nmid j\), belongs to \(\overline{\sq(V,\ell)}\). These shifts are dense on the vertical line. Indeed among any two consecutive integer numerators at least one is prime to \(p\). Each open ball centered on the line contains a smaller ball centered on such a shifted point and avoiding its original center. It follows that every point is approached by distinct poles, even if some individual shifts are themselves poles. By \eqref{copies} a finite union of translates of the closed set \(\overline{\sq(V,\ell_0)}\) covers the line. At least one of them contains a relatively open interval, for a finite union of closed sets with empty interior has empty interior. This proves Theorem~\ref{main}.
+
+\paragraph{What the result leaves open.}
+The family in \eqref{dir} can have arbitrarily large indices. There is no contradiction here between a full line of limit points and meromorphy of every individual entry. Neither an unattained supremum nor this simultaneous density has been excluded. A common pole-free neighborhood at even one point of the line for the enlarged period would exclude attainment, as would the absence of intervals of limit points for the original period.
+
+\begin{thebibliography}{9}
+\small
+\bibitem{ray} A.~V.~Sutherland, \href{https://live.ocw.mit.edu/courses/18-785-number-theory-i-fall-2021/mit18_785f21_lec28.pdf\#page=7}{Global class field theory and the Chebotarev density theorem}, MIT 18.785, Lecture 28 (2021).
+\bibitem{period} \emph{Real quadratic orbits and the missing twists}, draft, \texttt{period.pdf}.
+\bibitem{mov} \emph{Finite translations on a real quadratic unit orbit}, draft, \texttt{moving.pdf}.
+\bibitem{mo} \emph{Exponential bounds suffice for the residue argument}, draft, \texttt{moments.pdf}.
+\bibitem{tr} \emph{Regularity across a split prime}, draft, \texttt{transfer.pdf}.
+\bibitem{edge} \emph{Poles at the edge of the regular region}, draft, \texttt{edge.pdf}.
+\end{thebibliography}
+\end{document}

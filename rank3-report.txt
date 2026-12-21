@@ -1,0 +1,4 @@
+125 exact rational tests of both matrix factorizations passed
+708 exact prime-power shell sums passed, 53 nonzero boundary terms
+Reversing the Fourier sign changes 75 boundary terms
+Checks cover Q_p examples. The general local proof is in RANK3.md.

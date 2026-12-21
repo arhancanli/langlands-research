@@ -1,0 +1,31 @@
+Lean (version 4.35.0, arm64-apple-darwin24.6.0, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)
+56a005855ea17e0b0958f73ec801ae140b0a1679
+Replaying 32020 declarations from an empty kernel at trust level 0
+Axioms [Quot.sound, Classical.choice, propext]
+PASS QV.Sparse.block_zero
+PASS QV.Sparse.block_succ
+PASS QV.Sparse.block_bounds
+PASS QV.Sparse.loss_insert
+PASS QV.Sparse.product_difference
+PASS QV.Sparse.pointwise_sieve
+PASS QV.Sparse.independent_sieve
+PASS QV.Sparse.interval_witness
+PASS QV.Sparse.forbidden_card
+PASS QV.Sparse.two_terms
+PASS QV.Sparse.elem_insert
+PASS QV.Sparse.elem_zero
+PASS QV.Sparse.factorial_elem
+PASS QV.Sparse.weight_bound
+PASS QV.Sparse.pos_mem
+PASS QV.Sparse.pos_mono
+PASS QV.Sparse.sample_unit
+PASS QV.Sparse.continuous_sample
+PASS QV.Sparse.continuous_sample_inv
+PASS QV.Sparse.separated_recover
+PASS QV.Sparse.missing_point
+PASS QV.Sparse.restore_line
+PASS QV.Sparse.common_bound
+PASS QV.Sparse.sparse_uniform
+PASS QV.Sparse.one_prime
+PASS QV.Sparse.all_indices
+PASS QV.Sparse.adelic_reduction

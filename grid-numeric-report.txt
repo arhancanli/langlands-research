@@ -1,0 +1,4 @@
+Q(zeta_8) exact displacement and trace tests 144
+Extraneous T-shift fails 144 matrix tests and 141 Fourier sign tests
+Exact shifted-grid matrix inverses tested on 48 polynomial coefficients
+Sign patterns through twelve selected places 8190

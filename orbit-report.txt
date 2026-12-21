@@ -1,0 +1,34 @@
+Lean (version 4.35.0, arm64-apple-darwin24.6.0, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)
+56a005855ea17e0b0958f73ec801ae140b0a1679
+Replaying 27652 declarations from an empty kernel at trust level 0
+Axioms [Classical.choice, Quot.sound, propext]
+PASS QV.Orbit.phase_estimate
+PASS QV.Orbit.gap
+PASS QV.Orbit.before_estimate
+PASS QV.Orbit.orbit_step
+PASS QV.Orbit.finite_error
+PASS QV.Orbit.convolution
+PASS QV.Orbit.profile_sum
+PASS QV.Orbit.wedge_sum
+PASS QV.Orbit.majorant_bound
+PASS QV.Orbit.cluster_bound
+PASS QV.Orbit.tendsto_edges
+PASS QV.Orbit.summable_envelope
+PASS QV.Orbit.summable_adjacent
+PASS QV.Orbit.correlation_bound
+PASS QV.Orbit.sum_exp
+PASS QV.Orbit.angle_sum
+PASS QV.Orbit.lift_phase
+PASS QV.Orbit.compatible
+PASS QV.Orbit.e_bound
+PASS QV.Orbit.jump_bound
+PASS QV.Orbit.choose_center
+PASS QV.Orbit.real_quadratic_bound
+PASS QV.Orbit.trace_rec
+PASS QV.Orbit.trace_induction
+PASS QV.Orbit.two_test_bound
+PASS QV.Orbit.transport
+PASS QV.Orbit.expansion
+PASS QV.Orbit.move_cut
+PASS QV.Orbit.split_expansion
+PASS QV.Orbit.pair_bound

@@ -1,0 +1,11 @@
+lambda 2.61803 geometric factor 0.6792851
+ 120  first  20  max error     490.3   raw weight norm   0.874   wrong 491.6
+ 240  first  39  max error   0.05783   raw weight norm  0.9295   wrong 5.169
+ 480  first  77  max error  3.073e-9   raw weight norm   0.962   wrong 5.183
+ 960  first 154  max error 2.919e-24   raw weight norm 0.98002   wrong 5.183
+lambda 5.82843 geometric factor 0.8419829
+ 180  first  15  max error     1.106   raw weight norm 0.94635   wrong 6.223
+ 360  first  29  max error  0.001966   raw weight norm 0.97096   wrong 5.183
+ 720  first  57  max error  5.965e-8   raw weight norm 0.98465   wrong 5.183
+1440  first 114  max error 5.648e-17   raw weight norm 0.99203   wrong 5.183
+48 parity tests passed. Frequencies include both signs, with six independent quadratures.

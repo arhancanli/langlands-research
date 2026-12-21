@@ -1,0 +1,455 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=29mm,top=27mm,bottom=27mm,headheight=14pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs,xcolor,fancyhdr,microtype,enumitem}
+\definecolor{ink}{HTML}{172940}
+\definecolor{teal}{HTML}{086A68}
+\usepackage[colorlinks=true,linkcolor=teal,urlcolor=teal,citecolor=teal,pdftitle={Vertical shifts and boundary derivatives},pdfauthor={Research draft}]{hyperref}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\footnotesize\color{teal}\textsc{Langlands research}\enspace / \enspace Global reciprocity}
+\fancyhead[R]{\footnotesize\color{ink}Review draft \enspace 21 December 2026}
+\fancyfoot[L]{\footnotesize\color{ink}Vertical shifts and boundary derivatives}
+\fancyfoot[R]{\footnotesize\color{ink}\thepage}
+\renewcommand{\headrulewidth}{0.35pt}
+\setlength{\parskip}{3pt}
+\setlength{\parindent}{1em}
+\setlist{itemsep=3pt,topsep=4pt,leftmargin=1.6em}
+\setlength{\emergencystretch}{1.8em}
+\allowdisplaybreaks[2]
+\newtheorem{thm}{Theorem}
+\newtheorem{lem}[thm]{Lemma}
+\newtheorem{cor}[thm]{Corollary}
+\newtheorem{prop}[thm]{Proposition}
+\newcommand{\A}{\mathbb A}
+\newcommand{\C}{\mathbb C}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\OO}{\mathcal O}
+\newcommand{\GL}{\mathrm{GL}}
+\newcommand{\im}{\mathrm{i}}
+\newcommand{\dmu}{\,d^\times\!}
+\newcommand{\rh}{\operatorname{Re}}
+\newcommand{\inv}{^{-1}}
+\newcommand{\defeq}{\mathrel{\mathop:}=}
+\newcommand{\opp}{\overline n}
+\newcommand{\ad}{\mathfrak a}
+\newcommand{\ve}{\varepsilon}
+\newcommand{\wh}{\widetilde W}
+\newcommand{\mat}[4]{\left(\begin{smallmatrix}#1&#2\\#3&#4\end{smallmatrix}\right)}
+\newcommand{\bigo}{\mathrm{O}}
+\newcommand{\bk}{\mathrm K}
+\newcommand{\authnote}[1]{{\small\noindent\color{teal}#1\par}}
+
+\newcommand{\D}{\mathcal D}
+\newcommand{\dd}{\partial}
+\newcommand{\db}{\bar\partial}
+\newcommand{\Lin}{\mathcal L}
+\newcommand{\Fin}{K_\infty}
+\newcommand{\mS}{\mathcal S}
+\newcommand{\vol}{\operatorname{vol}}
+\begin{document}
+
+\newcommand{\ee}{\mathrm e}
+\newcommand{\sgn}{\operatorname{sgn}}
+\newcommand{\Res}{\operatorname{Res}}
+\newcommand{\N}{\mathcal N}
+\newcommand{\MC}{\mathcal C}
+\newcommand{\MF}{\mathcal F}
+\newcommand{\ME}{\mathcal E}
+\newcommand{\MH}{\mathcal H}
+\newcommand{\tr}{\operatorname{Tr}}
+\newcommand{\ds}{\displaystyle}
+
+\newcommand{\Op}{\mathcal P}
+\newcommand{\hh}{\mathbb H}
+
+\newcommand{\bp}{\mathfrak p}
+\newcommand{\vp}{v_{\bp}}
+\newcommand{\np}{\overline n}
+\newcommand{\rad}{\varpi}
+\newcommand{\rr}{\mathfrak r}
+\newcommand{\U}{\mathcal U}
+\newcommand{\W}{\mathcal W}
+\newcommand{\ZC}{\mathcal Z}
+\newcommand{\ff}{\mathbb F}
+\newcommand{\Lc}{\mathcal L}
+
+\newcommand{\HT}{\mathcal H}
+\newcommand{\ord}{\operatorname{ord}}
+\newcommand{\card}{\operatorname{card}}
+
+{\noindent\Large\bfseries\color{ink}Vertical shifts and boundary derivatives\par}
+{\noindent\large\color{ink}An estimate for relative twists over a real quadratic field\par}
+\smallskip
+\authnote{Research draft, 21 December 2026. Conditional on the spherical comparison data. No independent review recorded.}
+
+\begin{abstract}
+We move the logarithmic height to within an inverse frequency of the boundary of its strip of holomorphy. A simultaneous real shift cancels the power of the common vertical frequency in the reciprocal gamma factor. In a comparison of two twist families this enlarges the range of the common frequency from quadratic in a parameter \(N\) to \(\exp(cN/\log N)\). When one family is regular, the other has an estimate of order \(\exp(-c\sqrt n)\) for Taylor coefficients at a tangent circle with explicit losses in both frequencies. It follows that the boundary values of the family in a weighted sequence space are of Gevrey class two. A uniform neighborhood of holomorphy remains open.
+\end{abstract}
+
+\section{Two estimates}
+Here are the conventions and hypotheses. We use the real quadratic comparison of \cite[\S\S1--2]{edge} and \cite[\S\S2--4]{tr}. In particular \(X\) is the source vector, \(Y=T_uX\) a target under the specified finite lower translation. We also allow the conclusions for the comparison of the unramified vector \(V\) and a nontrivial residue character vector \(Y_\rho\), in either order. The finitely many direct comparisons needed in this case are to have the same regularity domain on the starting side. A fixed choice of sign pair on a vector \(B\) gives the entries
+\[
+ \Lc_{kl}^{\sigma,\tau}(B;w)=
+ \sum_{[\alpha]} b_\alpha(B)\N(\alpha)^{-w}
+    |\alpha_1|^{-\im y_k}|\alpha_2|^{-\im y_l},
+ \qquad y_k=2\pi k/L,\qquad k\equiv l\pmod p.
+\]
+The sum for \(\rh w>1\) uses the stated signs and orbits of the positive unit
+\((\lambda,\lambda^{-1})\), with \(q=\lambda^p,\ L=\log q\).
+Write \(\hh=\{\rh w>0\}\). The entries are meromorphic on \(\hh\), regular on \(\rh w\ge1\), with the diagonal regular on \(\hh\). On each compact subset of \(\hh\) the pole count with multiplicity plus the integral of the positive log of the modulus is \(O(\log(2+|k|+|l|))\). We require the joint identity and bounds in Section~\ref{joint} below.
+
+Let the open disc \(B(z,R)\), \(0<R\), lie in the connected common regular open region reached from \(\rh w>1\). Let \(w_*\) be a point of its boundary, with the closed disc of center \(w_*\) and radius \(6R\) inside the open critical strip. We may use a smaller tangent disc to achieve this. Write
+\[
+       f_{kj}=\Lc_{k,k+j}^{\sigma,\tau}(Y;\cdot),\qquad
+       j\ne0,\quad p\mid j,\qquad K=2+|k|,\quad M=2+|k|+|j|.
+\]
+
+\begin{thm}\label{jets}
+Suppose that all source entries are regular in an open neighborhood of the closed disc of center \(w_*\) and radius \(5R\). With constants \(c,C>0\) independent of \(k,j,n\) one has
+\begin{align}
+ R^n\frac{|f_{kj}^{(n)}(z)|}{n!}
+ &\le C\exp\{C\log M\log(2+n)
+           +\min(0,C|j|-c\sqrt{n+1})\} .\label{coeff}
+\end{align}
+One can also use the bound
+\begin{equation}\label{second}
+ C\exp\{C|j|+C\log K\log(2+\log K)-c\sqrt{n+1}\}.
+\end{equation}
+Constants in different estimates can change. In particular no individual target entry has a pole on the closed tangent disc.
+\end{thm}
+
+\begin{cor}\label{Gevrey}
+Put \(W_{kj}=\exp\{-A(|j|+\log K\log(2+\log K))\}\), with \(A\) sufficiently large. The sequence
+\[
+       t\longmapsto (W_{kj} f_{kj}(z+R e^{\im t}))_{k,j}
+\]
+has derivatives of all orders in \(\ell^1\). Their norms at order \(r\) are bounded by \(C^{r+1}(r!)^2\). Without weights, at each fixed order the boundary derivatives of a single entry are bounded by
+\(\exp(C_r\log M\log(2+M))\).
+\end{cor}
+
+For the estimate allowing poles in the source, form \(B_N(w)\) by taking at each distinct source pole \(b\) within \(5R\) of \(w_*\) the factor
+\((w-b)/(10R)\) to the largest order at \(b\) with indices \(|k'|+|l'|\le T=\exp(A_0N)\). Include a pole at \(w_*\) if present. Let \(P_N\) use just the poles of \(f_{kj}\) there with their orders. The empty product is one.
+
+\begin{thm}\label{move}
+There are constants \(A_0,\epsilon,\eta,c>0\) such that for all large \(N\), uniformly for
+\begin{equation}\label{range}
+  \log K\le\epsilon N/\log N,\qquad 0<|j|\le \epsilon N ,
+\end{equation}
+there exists a holomorphic \(F_N\) near the closed disc of center \(z\) and radius \(R\exp(\eta/N)\) with
+\[
+   |P_N B_N f_{kj}-P_N F_N|\le e^{-cN}
+\]
+throughout this closed disc. Both products are holomorphic there.
+\end{thm}
+
+The previous moving frequency argument \cite{mo} used \(|k|\le N^2\). Its zero-count consequence under a lower bound at a point of absolute convergence needs an adjustment of the radius for the larger frequencies. We give the adjustment in Section~\ref{zero}.
+
+\section{The strip of complex heights}\label{joint}
+Put
+\begin{align*}
+ G_\xi(b)&=(2\pi)^{-b}\Gamma(b)e^{\im\xi\pi b/2},\qquad
+ \widehat\Phi(s)=\Gamma(s/2)^4/(16\pi^{2s}),\\
+ C^\nu(B;w,-t)&=
+ \sum_{\sigma,\tau}\sum_{\substack{k'\equiv l'\ (p)\\ k'\ne l'}}
+ c_{k'l'}\Lc_{k'l'}^{\sigma,\tau}(B;w)
+ G_{\nu\sigma}(-t+\im y_{k'})G_{-\nu\tau}(-t+\im y_{l'}),\\
+ Q_J(w,t)&=\prod_{i=0}^J(1-q^{-t+i})^2(1-q^{2w+t-1+i})^2,\\
+ I_J^\nu(B;w,h)&=\int_{\rh t=J+3/4} Q_J(w,t)\widehat\Phi(w+t)
+ C^\nu(B;w,-t)e^{(1/2-w-t)h}\frac{dt}{2\pi\im}.
+\end{align*}
+Here \(h\) is the log height, and
+\(c_{k'l'}=\exp(2\pi\im k'a/p)d_1^{-\im y_{k'}}d_2^{-\im y_{l'}}\)
+for each choice of direction \(\nu=\pm1\), numerator \(d\) and progression \(a\) as in \cite[\S2]{edge}. We use the two numerators in that paper and adjust the progression with \(d,\nu\) to keep the same target. Initially \(\rh w>1\). We require the joint function
+\begin{equation}\label{H}
+ H_J(w,h)=I_J^\nu(Y;w,h)-I_J^{-\nu}(X;w,-h)
+\end{equation}
+to be holomorphic for \(w\in\hh,\ |\operatorname{Im} h|<\pi\), for all sufficiently large \(J\) on each relatively compact connected domain of use meeting the starting region. On compact \(w\)-sets we require
+\begin{equation}\label{strip}
+ |H_J(w,x+\im\theta)|\le
+       \exp(CJ^2+C(1+|x|))\,\delta^{-C},
+ \qquad \delta=\min(1,\pi-|\theta|)>0 .
+\end{equation}
+
+\begin{prop}\label{stripprop}
+The input \eqref{strip} holds in the setting of the orbit proof in \cite[\S\S3--4]{tr}, with the coefficient estimates and averaged identity of that proof.
+\end{prop}
+\begin{proof}
+We give the details for passing from positive height to the strip. The basic archimedean test has the representation
+\[
+ \Phi(e^{h})=\int_{\rh s=b}\widehat\Phi(s)e^{-sh}\frac{ds}{2\pi\im}
+       \qquad (b>0).
+\]
+On any fixed such line the integrand with \(r\) log derivatives is bounded by
+\(C_{b,r}e^{-b x}(1+|\operatorname{Im}s|)^{2b+r+2}
+ e^{-\delta|\operatorname{Im}s|}\).
+Thus for \(Y>0\) one can use the bound
+\(C_{b,r}Y^{-b}\delta^{-C_{b,r}}\) on \(\Phi(Ye^{\im\theta})\) and its derivatives. The test has the same value on the positive axis as the Mellin convolution of the two Bessel functions by inversion. In the averaged identity and in the progression identity with phases, the series on both sides are now locally normally convergent in this strip. Equality there follows by the identity theorem. In the averaged identity the reversed height has opposite argument. Consequently the rapid estimate at small positive height for the term with no horizontal translation likewise holds for the modulus of the height with one fixed power of \(\delta^{-1}\) for each required order. This last use of the reversed series is important.
+
+For clarity write \(t_n=\lambda^{-n},\ D=\N(d)\) and \(R_h=e^{|x|}\). The basic joint series of \cite[\S4]{tr} uses the mixed difference of two sums with heights \(t_nD e^{\pm h}\), weight \(t_n^{w-1/2}\) and two phase increments. The coefficient bound, orbit count and adjacent-pair estimate are unchanged. Write \(b_0=\rh w\) and take a small \(\gamma>0\) below the lower bound of \(b_0\). Here are sufficient majorants, omitting a common fixed power of \(\delta^{-1}\). Bounded shifts have no effect on the estimates.
+\begin{itemize}
+ \item For \(R_h^{-1}\le t_n\le R_h\), dyadic summation with the two-increment orbit bound of \cite[\S4]{tr} gives
+ \(O((1+|x|)t_n^{b_0-1/2}(t_n/R_h)^{-1/2-\gamma})\).
+ The logarithm in the orbit bound costs \(O(1+|x|+|\log(Y\N\alpha)|)\) at modulus \(Y\) of either height.
+ \item For \(t_n>R_h\) use the same dyadic estimate with arbitrary fixed extra powers of \(R_h/t_n\). These two ranges sum to \(O(e^{C(1+|x|)})\).
+ \item When \(t_n<R_h^{-1}\), the single-increment terms are cancelled by the two shifts. At \(Y\asymp t_n R_h^{\pm1}\), the remaining adjacent-pair and change-of-height errors before weighting are
+ \(O((1+n)(t_n^2Y^{-3/2-\gamma}+t_nY^{-1/2-\gamma}))\).
+ The change by a positive factor \(1+O(t_n)\) uses the first log derivative at fixed argument. The no-translation term is \(O((1+n)Y)\) by the averaged identity. After weighting these bounds are summable with at most a fixed power of \(R_h\).
+\end{itemize}
+Only finitely many test bounds were used. This proves holomorphy and \eqref{strip} for the basic mixed difference. The remaining factors of \(Q_J\) use real shifts of \(h\) of size \(O(J)\) and cost at most \(\exp(CJ^2)\) in total coefficients. To remove the diagonal use a fixed half-integer line to the right of its fixed polynomial growth exponent plus three. The shifts to this line cross only poles removed by \(Q_J\). The estimate on this line follows from Lemma~\ref{vert} below. This gives \eqref{strip}, and \eqref{H} follows from the identity on real heights by holomorphy.
+\end{proof}
+
+\section{An estimate uniform in the translate}
+Set
+\[
+ \theta_k=\begin{cases}\pi-K^{-1}&k\ge0,\\ -\pi+K^{-1}&k<0,\end{cases}
+ \quad h_k(u)=2\log K+u+\im\theta_k,\quad u\in\R .
+\]
+For clarity in this section let \(J=2N\) and use \(a\) for the real part of the integration variable \(t\). Choose \(a\) at distance at least \(1/8\) from integers, \(1\le a\le J+1\). We may replace the coefficients in \(C^\nu\) by any array bounded in modulus by
+\((2+|k'|+|l'|)^B\) with \(B\ge0\), allowing also the diagonal. Use \(I_{J,a}\) for the integral on \(\rh t=a\) with that array.
+
+\begin{lem}\label{vert}
+Suppose \(a\ge B+3\), \(B=O(1+\log N)\). Uniformly on compact sets of \(w\) in \(\hh\),
+\begin{align}
+ |I_{J,a}(w,h_k(u))|&\le
+   e^{CN^2} K^{C+B} e^{(1/2-\rh w-a)u},\label{ia}\\
+ |I_{J,a}(w,-h_k(u))|&\le
+   e^{CN^2} K^{4a+C+B} e^{(\rh w+a-1/2)u}.\label{ib}
+\end{align}
+If restricted to \(|k'|+|l'|>T\), one may multiply the bounds by
+\((K/T)^\beta\) for \(0\le\beta\le a-B-3\), enlarging \(C\).
+\end{lem}
+\begin{proof}
+Write \(t=a+\im v\). Gamma recurrence and the fixed-strip vertical bound give
+\[
+ |G_\xi(-t+\im y_i)|\le e^{C N\log(2N)}
+                        (1+|v-y_i|)^{-a-1/2}.
+\]
+In this estimate the phase cancels at most the exponential decay of the gamma function. For the sum use
+\[
+ 2+|k'|+|l'|\le C(2+|v|)(1+|v-y_{k'}|)(1+|v-y_{l'}|).
+\]
+Reserve \(T^{-\beta}\) at the price of replacing \(B\) by \(B+\beta\) in the restricted case. The two shifted sums after this are bounded uniformly using exponent two. Also
+\[
+ |\widehat\Phi(w+t)|\le e^{CN\log(2N)}
+                  (2+|v|)^{2a+C}e^{-\pi|v|}.
+\]
+For example reduce the real part of \((w+t)/2\) into a fixed compact positive interval. Each recurrence factor costs at most \(C(N+1)(2+|v|)\), and the fourth power gives exponent \(2a+O(1)\). Use \(|Q_J|\le e^{CN^2}\). With either imaginary height shift the remaining integral is dominated up to these factors by
+\[
+    \int_{\R}(2+|v|)^{2a+C+B+\beta}e^{-|v|/K}\,dv
+       \le e^{CN\log(2N)}K^{2a+C'+B+\beta}.
+\]
+Rescale by \(K\) and bound the remaining moment by an integer factorial. The real part of the height shift contributes \(K^{1-2\rh w-2a}\) in \eqref{ia}, and \(K^{2\rh w+2a-1}\) in \eqref{ib}. This proves the lemma. The same proof for an arbitrary \(x+\im\theta\) without the real shift costs at most a fixed power of \(\delta^{-1}\) when \(a,B\) are fixed, as used in Section~\ref{joint}.
+\end{proof}
+
+Fix \(0<\delta_0<1\), \(\delta_0 N\le m\le N\), and write
+\[
+   t_m=m+\im y_k,\quad |t-t_m|=\vartheta,\qquad
+          0<\vartheta<\min(1/8,\pi/(2L)).
+\]
+On this circle
+\begin{equation}\label{ratio}
+ \left|\frac{\exp((w+t-1/2)h_k(u))}
+                  {Q_J(w,t)\widehat\Phi(w+t)}\right|
+ \le e^{CN^2}K^C e^{(\rh w+\rh t-1/2)u}.
+\end{equation}
+Indeed \(Q_J\) is bounded below by \(e^{-CN^2}\) there. In its first product use \(q^{\im y_k}=1\) and the fixed circle at the one potentially singular factor. The second product has large real exponents. Gamma recurrence gives
+\[
+ |\widehat\Phi(w+t)|^{-1}
+    \le e^{CN\log(2N)}e^{\pi|y_k|}K^{-2\rh t+C}.
+\]
+To see the sign of the power directly, reduce \((w+t)/2\) into real part \([1/2,3/2]\); each linear factor has modulus at least \(cK\), using the bounded imaginary offset and the fixed spacing \(2\pi/L\). There are \(\rh t/2+O(1)\) such factors before taking fourth powers. The remaining fixed-strip reciprocal is bounded by its exponential times a fixed power. Now
+\(\pi|y_k|-y_k\theta_k=|y_k|/K=O(1)\), and the height's real shift cancels \(K^{-2\rh t}\). This proves \eqref{ratio}.
+
+\section{Reconstruction on a tilted line}
+Set
+\[
+      D_-=\overline B(z,R e^{-1/N^2}),\qquad
+      D_+=\overline B(z,R e^{1/2}).
+\]
+On \(D_-\) all entries are bounded by \((2+|k'|+|l'|)^{C\log(2N)}\). To see this locally, multiply each entry by its own normalized pole factors inside \(5R\) of \(w_*\). The log area bound and the mean inequality on fixed small discs give polynomial bounds after multiplication within \(4R\). On \(D_-\) every removed pole is at distance \(\gg N^{-2}\) from the evaluation point. Dividing back costs at most the asserted power by the pole count. The same argument on a fixed path through the common open region gives a fixed power there. In particular we can continue normally convergent series from that path to \(D_-\) for sufficiently large \(N\), taking slightly larger discs if needed. On \(D_+\) the cleared source entries of the finite sum, with \(B_N\) included, are bounded by a fixed power. The extra factors in \(B_N\) have modulus at most one in the smaller discs used in this argument.
+
+We use either of the following two conventions.
+\begin{enumerate}[label=(\alph*)]
+\item In Theorem~\ref{jets}, take \(B_N=1,\ T=\infty\), allowing every \(k,j\). The source has a fixed polynomial bound on \(D_+\).
+\item In Theorem~\ref{move}, use the stated \(B_N,T\) and \(\log K\le N/\log N\).
+\end{enumerate}
+Write \(I_{J,\le T}\) for the restriction to \(|k'|+|l'|\le T\). For \(D\) a sufficiently large fixed constant, form
+\begin{equation}\label{reco}
+ \mathcal A_N(w,t)=
+ \int_{-DN}^{DN}
+ B_N(w)\big[H_J(w,h_k(u))+I_{J,\le T}^{-\nu}(X;w,-h_k(u))\big]
+ \frac{e^{(w+t-1/2)h_k(u)}}{Q_J(w,t)\widehat\Phi(w+t)}\,du.
+\end{equation}
+In (a) the infinite source integral is defined locally by its convergent series. All statements of holomorphy on closed discs mean on neighborhoods of them.
+
+\begin{prop}\label{rec}
+On \(D_+\), \(\mathcal A_N\) is holomorphic in \(w\) and bounded by \(e^{C N^2}K^C\). On \(D_-\) one has
+\begin{equation}\label{err}
+ |\mathcal A_N(w,t)-B_N(w)C^\nu(Y;w,-t)|
+ \le e^{-N^2}K^{C\log(2N)}
+\end{equation}
+uniformly on the indicated circles. Choose \(A_0\) in case (b) sufficiently large after choosing \(D\).
+\end{prop}
+\begin{proof}
+For the outer estimate shift the source to a fixed half-integer \(a\) above its polynomial exponent plus three. Every pole crossed is killed by \(Q_J\), including both copies at a double pole. The \(\widehat\Phi\) arguments retain positive real part. The shift holds for each pair by exponential decay at fixed imaginary height strictly inside the strip. Absolute summation is then valid on both final lines. Use \eqref{ib}, \eqref{strip} and \eqref{ratio}. The power of \(K\) is fixed because \(a\) is fixed here.
+
+For the inner estimate first replace the bracket in \eqref{reco} by the whole target integral using \eqref{H} and the continuation on the common region. For \(u\ge0\) use the line \(2N+3/4\) for the target, and for \(u<0\) a half-integer between \(\delta_0 N/3\) and \(\delta_0 N/2\). Again all crossed poles are killed. After using \eqref{ia} and \eqref{ratio} the two tails are bounded by integrals of
+\[
+     e^{C_1 N^2} K^{C_2\log(2N)}e^{-c_0N|u|}.
+\]
+Extend to the full line with error at most half the right side of \eqref{err}, taking \(D\) sufficiently large. Mellin inversion gives exactly \(B_N C^\nu(Y;w,-t)\). Indeed, one may use the line \(\rh t'=\rh t\) in the definition of the target integral. The shift inside the strip in log height multiplies its Fourier transform by the exponential at \(2\log K+\im\theta_k\), cancelled by the numerator of \eqref{reco}. The Fourier kernel on this line is integrable and continuous after the filter, and the transformed function is integrable by the two tail bounds. If the line passes through a removed pole, use the filled value there. For absolute summability on the line at such positions use small circles and the maximum principle on each filtered summand. One can equally obtain inversion there by a limit from neighboring lines.
+
+In case (b) restore the omitted reflected tail on the finite height interval. Use \eqref{ib} with \(a=2N+3/4\), \(B=C\log(2N)\), \(\beta=N\) and \eqref{ratio}. This error is at most
+\[
+     e^{C_D N^2} K^{C_3 N} T^{-N}
+\]
+for large \(N\). The stated choices of \(K,T\) finish the proof. There is no such term in (a).
+\end{proof}
+
+\section{Passage to coefficients}
+We detail the effect on the estimates of the row and column separation in \cite[\S4]{edge}. Both conventions of Proposition~\ref{rec} give holomorphic \(F_N\) on \(D_+\) satisfying
+\begin{align}
+  \sup_{D_-}|B_N f_{kj}-F_N|&\le
+       \exp(-c_1N+C|j|) K^{C\log(2N)},\label{inner}\\
+  \sup_{D_+}|F_N|&\le
+       \exp(C_4N^2+C|j|) K^C .\label{outer}
+\end{align}
+We explain why the first estimate holds even without a size restriction on \(j\).
+
+For \(r\ne0\) let \(p_m(y)=\prod_{i=1}^m i/(i-\im y)\). Integrate on the circle of \eqref{ratio}, multiplying the residue in \(t\) by
+\(- (m!)^2/(2\pi)^{2m}\) and removing the common phase \(\exp(2\pi\im ka/p)\). After this normalization, the residue of the target is
+\[
+ R_m=\sum_{r\ne0}p_m(y_r)c_r,\qquad c_r=0\ \text{if }p\nmid r .
+\]
+For a fixed parity of \(m\), \(c_r\) is the sum over signs of
+\[
+ (\sigma\tau)^m G_{-\nu\tau}(\im y_r)
+ \big[D_{k,k+r}\Lc_{k,k+r}^{\sigma,\tau}(Y)
+           +D_{k+r,k}\Lc_{k+r,k}^{-\tau,-\sigma}(Y)\big],
+ \qquad D_{i,l}=d_1^{-\im y_i}d_2^{-\im y_l}.
+\]
+This follows by gamma recurrence. The two phase factors in the row and the column agree by \(p\mid r\). The normalization costs at most \(\exp(CN\log(2N))\) in the circle error of Proposition~\ref{rec}. On the inner disc,
+\[
+          |c_r|\le K^{C\log(2N)}(2+|r|)^{C\log(2N)}.
+\]
+This follows from the pole-clearing bound and boundedness of \(G_\xi\) on the nonzero imaginary grid.
+
+Take \(a_0=2/(2q+1)\), \(a_1=qa_0\), \(\delta_0=a_0/2\).
+For each parity use \(m\) of that parity in \([\delta_0N,N]\), with weights
+\[
+        V_m=\frac2L\int_{a_0}^{a_1}
+          {N\choose m}a^m(1-a)^{N-m}a^{-\im y_j}\frac{da}a.
+\]
+These have total absolute sum at most two. For every \(r\),
+\[
+      \left|\sum_m V_m p_m(y_r)-1_{r=j}p_N(y_j)\right|\le C e^{-c_2N}.
+\]
+Indeed insert \(p_m(y)=m\int_0^1 x^{m-1}(1-x)^{-\im y}dx\) and differentiate the binomial sum. Using all positive indices gives \(a^{\im y}p_N(y)\) up to \((1-a)^N\), and the alternating sum is bounded by \(N\max(1-a,2a-1)^{N-1}\). The removed lower tail is bounded by twice \(2^{\delta_0N}(1-a_0/2)^N\). Integration over one period of \(\log a\) proves the estimate.
+
+Sum the errors for \(|r|\le N^3\) using the displayed bound on \(c_r\). For \(|r|>N^3\) use \(|p_m(y_r)|\le(CN/|r|)^m\) for every retained \(m\) and also for \(m=N\) in the subtracted term if \(r=j\). The tail after removal of the common power of \(K\) is at most \(\exp(-c_3N\log N)\) by \(m\ge\delta_0 N\). This proves exponential accuracy with the stated loss in \(K\) before division by \(p_N(y_j)\).
+
+All remaining divisions cost at most \(e^{C|j|}\). For the product use
+\(\sum_{i\ge1}\log(1+y^2/i^2)\le\int_0^\infty\log(1+y^2/v^2)\,dv=O(|y|)\).
+Separate the two sign products by the two parities. The two choices of direction give a matrix of bounded entries with determinant of modulus \(2\pi/|y_j|\) by reflection. The numerator determinant has modulus
+\(|1-\exp(\im y_j\log(b_1/b_2))|\), where \(b\) is the totally positive generator of a power of a split prime in \cite{tr}. This is at least \(e^{-C|j|}\): taking the nearest multiple of \(L\) to \(j\log(b_1/b_2)\) compares \((b/\bar b)^j\) with a unit of exponent \(O(|j|)\). They are distinct by valuation, and clearing denominators bounds the other embedding and both denominators by \(e^{C|j|}\). Use the nonzero integral norm of the difference after clearing. This proves \eqref{inner}--\eqref{outer} for a direct comparison.
+
+For \(V,Y_\rho\) use the combinations of \cite[\S2]{edge}. In one direction the source \(Y_0\) is \(V\) times an everywhere regular nonzero multiplier. In the other, combine \(T_uY_\rho\) to obtain \(Y_0-H_0\), which equals \(V\) times a multiplier with numerator \((1-\xi_1pZ)(1-\xi_2pZ)\), \(|Z|=p^{-\rh w}\), \(|\xi_i|=1\). Both this multiplier and its inverse are uniformly bounded on the fixed compact substrip. Thus the estimates pass through these operations, with the prescribed pole factors.
+
+\begin{proof}[Proof of Theorem~\ref{move}]
+Take \(\epsilon\) sufficiently small in \eqref{range}. Then \eqref{inner} is at most \(e^{-c_4N}\) and \eqref{outer} at most \(e^{C_5N^2}\). On \(D_+\) we also have \(|P_Nf_{kj}|\le M^{C_6}\) by the pole count and area mean. Apply the three-circles theorem to \(P_N B_N f_{kj}-P_N F_N\). The interpolation parameter at \(R e^{\eta/N}\) is
+\[
+                 \frac{\eta/N+1/N^2}{1/2+1/N^2}.
+\]
+For sufficiently small fixed \(\eta>0\) the log of the resulting bound is at most \(-cN\) for large \(N\).
+\end{proof}
+
+\section{The boundary and the scale of nearby zeros}\label{zero}
+\begin{proof}[Proof of Theorem~\ref{jets}]
+Use convention (a). For the bound with the minimum replaced by zero, take \(N\) comparable to \(\sqrt{n+1}\), increasing it by a fixed constant for small \(n\), and apply Cauchy's estimate directly on \(D_-\). The pole-clearing argument gives \(|f_{kj}|\le M^{C\log(2N)}\) there. The radius loss \(e^{n/N^2}\) is bounded.
+
+For the other bound take \(N=\lfloor d\sqrt n\rfloor\) with \(d>0\) small enough that \(C_4d^2<1/4\) in \eqref{outer}. Apply Cauchy's estimate to \(f_{kj}-F_N\) on \(D_-\) and to \(F_N\) on \(D_+\). The scaled coefficient on the left of \eqref{coeff} is at most
+\[
+ e^{n/N^2-c_1N+C|j|}K^{C\log(2N)}
+       +e^{-n/2+C_4N^2+C|j|}K^C .
+\]
+This proves \eqref{coeff} for large \(n\), and the first bound treats the remaining finite range after adjustment of constants. In this last display the common translate loss only uses \(K\). Maximizing \(C\log K\log(2+n)-c\sqrt{n+1}/2\) in \(n\) proves \eqref{second}. The absolute convergence at radius \(R\) for fixed \(k,j\) excludes a boundary pole by the bounded radial limit and meromorphy.
+\end{proof}
+
+\begin{proof}[Proof of Corollary~\ref{Gevrey}]
+For sufficiently large \(A\) the \(\ell^1\)-norm of the weighted \(n\)th coefficient is bounded by \(C\exp(-c\sqrt{n+1})\) by \eqref{second}. For each \(r\) we have
+\[
+    (n+1)^r e^{-c\sqrt{n+1}}\le
+        \frac{(2r+4)!}{c^{2r+4}(n+1)^2}.
+\]
+Sum and use \((2r)!\le4^r(r!)^2\). This justifies all angular differentiations and gives the stated bound. For the fixed-order assertion without weights, use \eqref{coeff} without a gain for \(n\le C_7 M^2\). Above this cutoff take \(C_7\) large enough that \(C|j|\le c\sqrt{n+1}/2\); absorb the log loss by the same maximization as in the theorem. This proves the corollary.
+\end{proof}
+
+Here is the adjusted zero count. We give the dependence on the number of zeros because the nearest-neighbor scale changes at the end of \eqref{range}.
+
+\begin{cor}\label{count}
+Assume source regularity as in Theorem~\ref{jets} and the range \eqref{range}. Assume in addition a fixed open disc centered at \(s_0\) in absolute convergence, contained in \(\hh\), containing the closed \(6R\) neighborhood of \(w_*\), on which the log area and pole count bounds hold on compact subsets. Suppose \(|f_{kj}(s_0)|\ge M^{-C}\). There is a \(\gamma>0\) such that for
+\[
+               r=\exp(-\gamma N/\log M)
+\]
+and every pole \(\alpha\) with \(|\alpha-w_*|\le\eta R/(2N)\), some \(t\in[r,2r]\) gives at least as many zeros as poles of \(f_{kj}\) in \(B(\alpha,t)\), counted with multiplicity. We decrease \(\epsilon\) in \eqref{range} if needed.
+\end{cor}
+\begin{proof}
+Write \(Z_N\) as \(P_N\) with zeros in place of poles. The number of zeros used is \(O(\log M)\), and within \(4R\) of \(w_*\),
+\[
+                      |P_N f_{kj}/Z_N|\ge M^{-C_8}
+\]
+after filling removable singularities. Indeed clear all poles on a slightly larger closed subdisc about \(s_0\) containing the \(6R\) neighborhood in its interior. The cleared function has polynomial upper bound on a smaller concentric subdisc by the area mean and a reciprocal polynomial lower bound at \(s_0\) since every pole is a fixed distance from it. Jensen gives the zero count, and the log mean inequality bounds the integral of the negative log by \(O(\log M)\) on a further subdisc. The log of each added or removed normalized linear factor has bounded absolute area integral. The harmonic log of \(|P_N f_{kj}/Z_N|\) now gives the claimed bound by the mean value formula.
+
+Take \(\gamma\) small, and then \(\epsilon\) small enough for \(2r<\eta R/(2N)\) for large \(N\). There exists a radius \(t\in[r,2r]\), avoiding poles and zeros on the circle, with
+\[
+    \sum_{\beta}\log\frac{10R}{|t-|\alpha-\beta||}
+               \le C_9\log M\,(1+\log(1/r)),
+\]
+where \(\beta\) runs through the zeros used in \(Z_N\) with multiplicity. Average over the interval and rescale to \([1,2]\). The integral of \(\log^+(1/|u-b|)\) there is bounded by two for every \(b\in\R\). Thus on the whole circle \(|P_N f_{kj}|\) exceeds \(e^{-cN}\) in Theorem~\ref{move}, since \(\log M=o(N)\) and \(\gamma\) is sufficiently small. That theorem applies on the circle by the triangle inequality and \(e^{\eta/N}\ge1+\eta/N\). Here \(B_N=1\). Rouch\'e's theorem gives the same count for \(P_N f_{kj}\) and \(P_N F_N\). The latter has at least the zeros of \(P_N\), proving the assertion.
+\end{proof}
+
+A signed partial sum need not have the lower bound at \(s_0\). It is a separate hypothesis. At the largest allowed common frequency the displayed scale can be a power of \(N^{-1}\). With fixed \(j\) and \(N\) a sufficiently large constant times \(\log K\log(2+\log K)\), the proximity requirement is of order \(1/(\log K\log(2+\log K))\). The corollary does not exclude a close zero-pole pair. In particular this argument does not yet imply the common regularity of the targets across the tangent circle.
+
+\section{Exact continuation with a fixed power of the translate}
+One also obtains a vertical estimate for the full kernel, including its values away from the circles of reconstruction. Let \(\mathcal O\Subset\hh\) be a connected open set meeting \(\rh w>1\), and assume all direct source entries are regular on an open neighborhood of \(\overline{\mathcal O}\) in common. Take the filled diagonal out of both integrals as above.
+
+\begin{prop}\label{full}
+For some \(a_*>0\), the off-diagonal series \(C^\nu(Y;w,-t)\) continues from \(\rh w>1\) to \(\mathcal O\times\{\rh t>a_*\}\) as a meromorphic function with at most simple poles at \(t=m+\im y_k\). At a fixed positive distance from the pole grid, writing \(a=\rh t,\ b=\operatorname{Im}t\), it satisfies
+\[
+       |C^\nu(Y;w,-t)|\le \exp(C a^2)(2+|b|)^C .
+\]
+In particular the normalized residues satisfy \(|R_m(w)|\le\exp(C m^2)(2+|k|)^C\) for all sufficiently large \(m\). The exponent in the translate is independent of \(m\).
+\end{prop}
+\begin{proof}
+Work on a connected enlargement compactly contained in the common regular neighborhood. Set \(K'=2+|b|\) and use the log height \(h=2\log K'+u+\im\theta\) with \(\theta\) equal to \(\pi-1/K'\) times the sign of \(b\), choosing the positive sign at zero. Put
+\(I=H_J(w,h)+I_J^{-\nu}(X;w,-h)\)
+for a large \(J\). The integral for \(X\) can be taken on a fixed line by the uniform polynomial bound from the area mean. Thus by \eqref{strip} and \eqref{ib} we have
+\[
+             |I|\le e^{C J^2+C(1+|u|)}(K')^C
+\]
+throughout the enlargement. On a fixed starting disc of absolute convergence one may use the target integral on the line \(J+3/4\). By \eqref{ia} this gives the same bound with an extra factor \(e^{-Ju}\) for \(u\ge0\), after increasing \(C\). Repeated application of the three-circles theorem along a finite cover of paths gives the bound on \(\overline{\mathcal O}\) with an extra \(e^{-\theta_0 Ju}\) for \(u\ge0\) for some fixed \(\theta_0>0\). Indeed divide by the common bound and propagate the estimate from a smaller disc to an intermediate concentric disc at each step. A fixed fraction of the log improvement survives independently of \(u,J,K'\).
+
+Take \(a_*\) large compared to the fixed height exponent \(C\) and choose \(J\) comparable to \(a\) with \(\theta_0J>2a+C+2\), increasing \(C\) for the compact \(w\)-set. The integral of
+\[
+          I\,e^{(w+t-1/2)h}/(Q_J(w,t)\widehat\Phi(w+t))
+\]
+over the full \(u\)-line now converges locally normally in \(w\) away from the grid. The estimate \eqref{ratio} works with the same proof at every such \(t\) with \(K'\) in place of \(K\) and \(J\asymp a\), uniformly away from the grid. This proves the asserted bound. To see joint meromorphy use a fixed height offset and fixed \(J\) locally near any given \(t\). The construction agrees with the kernel in the starting region by Mellin inversion, so the choices agree by the identity theorem. At the grid point the possible double-pole coefficient from division by \(Q_J\) vanishes on the starting disc and hence throughout \(\mathcal O\). Integration on the small circles proves the last estimate.
+\end{proof}
+
+The quadratic exponent in \(a\) matters. An estimate with a linear exponent in the order for the normalized moments would give the transfer in \cite{mom}. The power of the translate proved here does not change that exponent.
+
+\section{Verification boundary}
+The files \texttt{VerticalRatio}, \texttt{VerticalHalf} and \texttt{VerticalBound} establish the gamma comparison used for the height shift in Lean. In particular Euler's product gives monotonicity in \(x>0\) of \(|\Gamma(x+\im t)|/\Gamma(x)\), and reflection gives the precise decay at \(x=1/2\). Recurrence then bounds both sides after an arbitrary integer shift. The file \texttt{VerticalTurn} checks the cancellation with the exponential along the rotated height, using \(2\log((1+|t|)/4)\) at half the vertical argument. This differs from our center by a bounded quantity, allowed in \eqref{ratio}. The file \texttt{VerticalTaylor} proves the two-radius Cauchy estimate and its decay implication, and \texttt{VerticalJets} the factorial summation estimate. The script \texttt{check\_vertical.sh} replayed 33 selected results over 48,829 declarations at trust level zero. The arithmetic hypotheses, strip continuation, double sums, full contour reconstruction and their application to the twist families are paper arguments.
+
+In \texttt{check\_vertical.py} we tested finite signed rows and columns, at common translates of both signs with absolute value \(10^8+1\) and \(10^{24}+1\). We integrated the height analytically first and evaluated the two vertical lines numerically. The simple pole after multiplication by the two zeros of the filter was recovered from the first derivative. The error at cutoff 8 was between 1 and 10, and at cutoff 84 it was below \(10^{-55}\) in these four tests. Turning the contour in the opposite direction introduced a log loss exceeding \(10^{25}\) in the larger tests. These finite comparisons have no rigorous error enclosure.
+
+\begin{thebibliography}{9}\small
+\bibitem{tr} \emph{Regularity across a split prime}, draft \texttt{transfer.pdf}.
+\bibitem{edge} \emph{Poles at the edge of the regular region}, draft \texttt{edge.pdf}.
+\bibitem{mo} \emph{Moving frequencies and nearby zeros}, draft \texttt{motion.pdf}.
+\bibitem{mom} \emph{Exponential bounds suffice for the residue argument}, draft \texttt{moments.pdf}.
+\end{thebibliography}
+\end{document}

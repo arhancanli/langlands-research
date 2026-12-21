@@ -1,0 +1,4 @@
+36 quotient counts and 36 failed small-circle controls
+m 2 eta -1 contour 2.84104e-46 wrong signs 0.0737345 heights (6, 40) errors ['0.295857', '1.88406e-33']
+m 3 eta 1 contour 2.1496e-47 wrong signs 0.0223647 heights (6, 40) errors ['0.0133504', '1.04966e-20']
+PASS

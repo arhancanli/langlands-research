@@ -1,0 +1,7 @@
+controls: 208 unit and nonunit shears, 9 changes of character
+block exchanges: 1296 conjugations passed, failed column-only rule reproduced
+ranks 3 to 16, primes 2,3,5 and depths 1,2,3: 630 splits and cell inversions, 1890 planes
+rank 3, q^d=4, exhaustive integral lower factor 16/16
+rank 4, q^d=3, exhaustive integral lower factor 27/81
+rank 5, q^d=2, exhaustive integral lower factor 32768/65536
+Exact finite matrix checks passed. The analytic converse is not tested here.

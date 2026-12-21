@@ -1,0 +1,4 @@
+T=3   76 cases   max phase error 1.7216e-155   max error/bound 0.95139   wrong background ratio 5.318e+24
+T=4   62 cases   max phase error 1.4924e-155   max error/bound 0.55924   wrong background ratio 1.2403e+34
+T=7   58 cases   max phase error 2.4025e-155   max error/bound 0.80918   wrong background ratio 1.2088e+51
+Passed. Only coprime numerator and denominator. These are numerical controls.

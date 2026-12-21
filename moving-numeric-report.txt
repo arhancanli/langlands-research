@@ -1,0 +1,12 @@
+Q(sqrt(2)), inert p, unramified spherical Satake (1,1), 158 digits
+p= 3  66 cases  12 partial  max errors 5.624e-157  error/bound 0.93793  wrong/bound 2.276e+50
+p= 5  66 cases  16 partial  max errors 1.069e-157  error/bound 0.94442  wrong/bound 4.064e+50
+p=11  66 cases  12 partial  max errors 1.961e-157  error/bound 0.94442  wrong/bound 1.02e+51
+p=13  66 cases   2 partial  max errors 3.626e-156  error/bound 0.94442  wrong/bound 2.531e+50
+264 cases passed. Transport uses exact local trace arithmetic.
+Comparing the real adjacent sums uses numerical estimates.
+Finite lower translations, both signs of the real embeddings, z = (-6.25 + 0.72j)
+p = 3 P = 4 relative errors, short 1.4743e-9 long 2.5514e-15 wrong sign 0.63049
+p = 5 P = 6 relative errors, short 3.6999e-13 long 6.6715e-18 wrong sign 0.0023993
+p = 11 P = 12 relative errors, short 4.2703e-17 long 3.7628e-22 wrong sign 1.4293e-7
+12 regularized sample controls passed. No theorem follows from truncation.

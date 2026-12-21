@@ -1,0 +1,8 @@
+a 3/4 old 2/3 long 17/27 short 1 18/29
+a 4/5 old 3/5 long 57/107 short 1 9/17
+a 5/6 old 5/9 long 17/37 short 1 59/127
+a 13/15 old 23/45 long 333/883 short 1 None
+{'envelopes': 1303, 'checks': 13670, 'length controls': 1300}
+embedded, all pairs, rejected missing square, rejected wrong norm 390 31878 320 26784
+integer sixth-power matching pairs at 20000 20756
+PASS

@@ -1,0 +1,300 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=29mm,top=27mm,bottom=27mm,headheight=14pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs,xcolor,fancyhdr,microtype,enumitem}
+\definecolor{ink}{HTML}{172940}
+\definecolor{teal}{HTML}{086A68}
+\usepackage[colorlinks=true,linkcolor=teal,urlcolor=teal,citecolor=teal,pdftitle={Moving frequencies and nearby zeros},pdfauthor={Research draft}]{hyperref}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\footnotesize\color{teal}\textsc{Langlands research}\enspace / \enspace Global reciprocity}
+\fancyhead[R]{\footnotesize\color{ink}Review draft \enspace 21 December 2026}
+\fancyfoot[L]{\footnotesize\color{ink}Moving frequencies and nearby zeros}
+\fancyfoot[R]{\footnotesize\color{ink}\thepage}
+\renewcommand{\headrulewidth}{0.35pt}
+\setlength{\parskip}{3pt}
+\setlength{\parindent}{1em}
+\setlist{itemsep=3pt,topsep=4pt,leftmargin=1.6em}
+\setlength{\emergencystretch}{1.8em}
+\allowdisplaybreaks[2]
+\newtheorem{thm}{Theorem}
+\newtheorem{lem}[thm]{Lemma}
+\newtheorem{cor}[thm]{Corollary}
+\newtheorem{prop}[thm]{Proposition}
+\newcommand{\A}{\mathbb A}
+\newcommand{\C}{\mathbb C}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\OO}{\mathcal O}
+\newcommand{\GL}{\mathrm{GL}}
+\newcommand{\im}{\mathrm{i}}
+\newcommand{\dmu}{\,d^\times\!}
+\newcommand{\rh}{\operatorname{Re}}
+\newcommand{\inv}{^{-1}}
+\newcommand{\defeq}{\mathrel{\mathop:}=}
+\newcommand{\opp}{\overline n}
+\newcommand{\ad}{\mathfrak a}
+\newcommand{\ve}{\varepsilon}
+\newcommand{\wh}{\widetilde W}
+\newcommand{\mat}[4]{\left(\begin{smallmatrix}#1&#2\\#3&#4\end{smallmatrix}\right)}
+\newcommand{\bigo}{\mathrm{O}}
+\newcommand{\bk}{\mathrm K}
+\newcommand{\authnote}[1]{{\small\noindent\color{teal}#1\par}}
+
+\newcommand{\D}{\mathcal D}
+\newcommand{\dd}{\partial}
+\newcommand{\db}{\bar\partial}
+\newcommand{\Lin}{\mathcal L}
+\newcommand{\Fin}{K_\infty}
+\newcommand{\mS}{\mathcal S}
+\newcommand{\vol}{\operatorname{vol}}
+\begin{document}
+
+\newcommand{\ee}{\mathrm e}
+\newcommand{\sgn}{\operatorname{sgn}}
+\newcommand{\Res}{\operatorname{Res}}
+\newcommand{\N}{\mathcal N}
+\newcommand{\MC}{\mathcal C}
+\newcommand{\MF}{\mathcal F}
+\newcommand{\ME}{\mathcal E}
+\newcommand{\MH}{\mathcal H}
+\newcommand{\tr}{\operatorname{Tr}}
+\newcommand{\ds}{\displaystyle}
+
+\newcommand{\Op}{\mathcal P}
+\newcommand{\hh}{\mathbb H}
+
+\newcommand{\bp}{\mathfrak p}
+\newcommand{\vp}{v_{\bp}}
+\newcommand{\np}{\overline n}
+\newcommand{\rad}{\varpi}
+\newcommand{\rr}{\mathfrak r}
+\newcommand{\U}{\mathcal U}
+\newcommand{\W}{\mathcal W}
+\newcommand{\ZC}{\mathcal Z}
+\newcommand{\ff}{\mathbb F}
+\newcommand{\Lc}{\mathcal L}
+
+\newcommand{\HT}{\mathcal H}
+\newcommand{\ord}{\operatorname{ord}}
+\newcommand{\card}{\operatorname{card}}
+
+{\noindent\Large\bfseries\color{ink}Moving frequencies and nearby zeros\par}
+{\noindent\large\color{ink}The divisors of real quadratic twists near a tangent disc\par}
+\smallskip
+\authnote{Research draft, 21 December 2026. Conditional on the analytic inputs in \emph{Poles at the edge of the regular region}.}
+
+\begin{abstract}
+We allow both labels of a real quadratic twist to grow. A common imaginary translate can grow quadratically in a scale parameter, while the difference of the labels can grow linearly. If a comparison family is regular across a circle, then a pole within a reciprocal scale of the circle must be accompanied by at least as much zero multiplicity in an exponentially smaller neighborhood, subject to a normalization at a point of absolute convergence. A separate result continues high gamma moments throughout a domain of regularity of the comparison family.
+\end{abstract}
+
+\section{Statement}
+Use the notation, bounds and filtered functional identities of \cite[\S\S1--2]{edge}. In particular \(w_*\) lies in the open critical strip, \(B(w_*+r_0\vartheta,r_0)\) lies in the common regular component reached from the right, and \(|\vartheta|=1\). The finite operators \(T_u\) and the vectors \(V,Y_\rho\) are as there. We use a fixed finite collection of comparisons, with the same tangent disc for all of them. In each comparison the source \(X\) and target \(Y\) may be
+\[
+  (X,T_uX),\quad X\in\W,\qquad
+  (V,Y_\rho),\qquad (Y_\rho,V).
+\]
+Here \(\rho\) is any fixed nontrivial residue character when present.
+
+Take a fixed sufficiently small \(0<R<r_0/4\) and put \(z=w_*+R\vartheta\). Take \(R\) small enough that the closed disc of radius \(6R\) about \(w_*\) is in the strip. The scale \(N\) will grow with \(R\) fixed. For the cutoff \(T=\exp(A N)\), take the maximum pole order \(n(b,T)\) at \(b\) over source entries in the collection with \(|k|+|l|\le T\), including \(b=w_*\). Use the finite polynomial
+\begin{equation}\label{B}
+       B_N(w)=\prod_{|b-w_*|\le5R}
+                         \left(\frac{w-b}{10R}\right)^{n(b,T)} .
+\end{equation}
+All estimates allow \(B_N=1\), as occurs if every source is regular across this fixed neighborhood.
+
+The targets \(f_N\) considered below are sums of a bounded number of entries of the target families with labels
+\begin{equation}\label{freq}
+      (k,k+j),\qquad |k|\le N^2,\quad 0<|j|\le\epsilon N,\quad p\mid j.
+\end{equation}
+The entries and the sign pairs can depend on \(N\). The coefficients may be holomorphic functions of \(w\) bounded by \(N^{C_0}\) on fixed neighborhoods of the discs under consideration for some fixed exponent \(C_0\). The prime, unit and grid may vary among the fixed comparisons. We may add to \(f_N\) diagonal terms with the same bounds and \(|k|\le N^2\).
+
+\begin{thm}\label{main}
+There are constants \(A,\epsilon,\eta,c>0\) for which the following holds for large \(N\). Use \eqref{B} and \eqref{freq}. Let \(P_N\) be the polynomial removing the poles of \(f_N\) within \(5R\) of \(w_*\), using the same linear factors as in \eqref{B} and the actual pole orders. There is a function \(F_N\) holomorphic near the closed disc of center \(z\) and radius \(R\exp(\eta/N)\) such that
+\begin{equation}\label{ap}
+ \left|P_N B_N f_N-P_N F_N\right|\le e^{-cN}
+ \qquad (|w-z|\le R\exp(\eta/N)).
+\end{equation}
+Both products here are holomorphic. In particular, at a pole \(\alpha\) of \(f_N\) with \(|\alpha-w_*|\le\eta R/(2N)\) we have
+\[
+                  |B_N(\alpha)(P_N f_N)(\alpha)|\le e^{-cN}.
+\]
+This conclusion requires no lower bound on \(f_N\).
+\end{thm}
+
+For a zero-count consequence impose the following normalization. In a fixed open disc \(\mathcal D\subset\hh\) containing the closed \(6R\) neighborhood and centered at \(s_0\) in \(\rh s>1\), assume that the coefficients above are defined with the stated bounds on compact subsets. Assume for some fixed \(C\)
+\begin{equation}\label{anchor}
+       N^{-C}\le |f_N(s_0)|\le N^C .
+\end{equation}
+For instance any such finite expansion that is a full unitary Euler product of fixed degree on the right has the requisite nonvanishing there by absolute convergence, up to a multiplier with this two-sided bound. A signed partial sum need not be such an Euler product. We impose \eqref{anchor} separately.
+
+\begin{thm}\label{zero}
+Assume \eqref{anchor}. If \(\alpha\) is a pole as above and \(B_N(\alpha)\ne0\), then
+\begin{equation}\label{pot}
+ \log\frac1{|B_N(\alpha)|}
+ +\sum_{\substack{\beta\text{ zero of }f_N\\|\beta-w_*|\le 5R}}
+     \ord_\beta(f_N)\log\frac{10R}{|\beta-\alpha|}
+ \ \ge\ cN-O(\log N).
+\end{equation}
+In particular if all sources are regular on the closed \(5R\) neighborhood, there is a constant \(\gamma>0\) such that, with
+\(r=\exp(-\gamma N/\log N)\), one can find \(r\le t\le2r\) with
+\begin{equation}\label{balance}
+       \#\{\text{zeros of } f_N\text{ in }B(\alpha,t)\}
+       \ \ge\ \#\{\text{poles of } f_N\text{ in }B(\alpha,t)\},
+\end{equation}
+both counted with multiplicity. The circle can be chosen free of both zeros and poles.
+\end{thm}
+
+In the case of common translates \(k\) with a fixed nonzero difference, one can use \(N\) of order \(\sqrt{|k|}\). For general labels take \(N\) comparable to
+\(\max(1,\sqrt{|k|},|j|/\epsilon)\), increasing the implicit factor to use the displayed inequalities. The proximity requirement on \(\alpha\) remains essential.
+
+\section{Uniform constants in the projection}
+We describe all changes to \cite[\S\S3--5]{edge}. Take \(J=2N\) and the inner and outer radii
+\[
+             a_N=R\exp(-1/N^2),\qquad b_N=a_N\exp(1).
+\]
+At the inner circle the distance to the complement of the tangent disc is at least \(R/(2N^2)\). Thus the bound for each entry on the inner closed disc and the cleared source on the outer disc is
+\[
+           (2+|k'|+|l'|)^{C_1\log(2N)} .
+\]
+This follows from the pole count and area mean, with the center factor included in \eqref{B}. The proof of the finite reconstruction uses this bound inside sums over all \(k',l'\). The chosen row \(k\) in \eqref{freq} first enters the contour
+\[
+            |t-m-\im y_k|=\theta,\qquad
+            \delta N\le m\le N,\qquad y_k=2\pi k/L ,
+\]
+where the fixed \(\delta,\theta>0\) are as in that proof. On this circle \(|\im t|\le C N^2\). The lower bound for \(|Q_J(w,t)|\) used in the reciprocal estimate is unchanged by translating by \(\im y_k\), since \(q^{\im y_k}=1\). Also
+\[
+               |\widehat\Phi(w+t)|^{-1}\le\exp(C_2N^2).
+\]
+Indeed reduce the large positive real part of \((w+t)/2\) to \([1,2]\) by recurrence. The additional factors have modulus at least one. On that fixed strip use Stirling's inequality for the reciprocal. The exponent is at most a constant times \(1+|\im t|\).
+
+The end estimates of the finite log-height integral involve only \(\rh t\) after this division. All constants in the finite reconstruction proposition in \cite{edge} can therefore be chosen for \(|k|\le N^2\) by increasing the height interval constant \(D\) and then the cutoff constant \(A\). This gives residue estimates with error \(\exp(-N^2/2)\) and outer bound \(\exp(C_3N^2)\), uniformly in the indicated rows. The gamma factors in the coefficients of the binomial projection depend on the label difference. They are bounded at every nonzero grid point. The polynomial bound at \(|j'|\le N^3\) is \(\exp(O(\log^2 N))\) because \(|k|\le N^2\). For \(|j'|>N^3\) the tail estimate there still applies. Before division by \(P_N(y_j)\) of \cite{edge}, the inner error is consequently \(\exp(-c_0 N)\) for a fixed \(c_0>0\). We now bound the cost of that division and of both finite inversions. In this paragraph \(P_N(y)\) with a real argument denotes the beta product, distinct from the holomorphic pole polynomial of Theorem~\ref{main}.
+
+\begin{lem}\label{cost}
+The combined inverse norm in recovering a single frequency from the two parities, two signs and two numerators is bounded by \(\exp(C_4(1+|j|))\), including the division by the beta product. The constants are independent of the common translate \(k\).
+\end{lem}
+\begin{proof}
+First
+\[
+ \log\left|\prod_{i=1}^N\frac{i-\im y}{i}\right|
+ \le \tfrac12\int_0^\infty \log(1+y^2/t^2)\,dt
+ \ll |y|.
+\]
+Use monotonicity and rescale, observing integrability at both endpoints. The entries of the sign matrix are bounded on the nonzero grid. Its determinant has modulus \(2\pi/|y_j|\) by the reflection formula for the gamma function. Hence this inverse costs \(O(1+|j|)\).
+
+For the numerator matrix the determinant has modulus
+\[
+       |1-\exp(\im y_j\log(b_1/b_2))|.
+\]
+Take the nearest integer \(m'\) to \(j\log(b_1/b_2)/L\). Then \(|m'|\ll1+|j|\) and
+\(a=(b/\bar b)^j\varepsilon^{-pm'}\) is not one, by the valuation at a split prime. Write \(a=r/s\) with integral \(r,s\) and \(s\ne0\), both embeddings bounded by \(\exp(C_5(1+|j|))\), simply using the powers of \(b,\bar b\) and the unit. Since \(|\mathrm N_{K/\Q}(r-s)|\ge1\),
+\[
+             |a_1-1|\ge\exp(-C_6(1+|j|)).
+\]
+The first embedding is positive and \(|\log a_1|\le L/2\). On this fixed interval
+\(|1-\exp(2\pi\im\log a_1/L)|\gg_L |a_1-1|\).
+This proves the bound for the second inverse. All remaining factors have bounded cost.
+\end{proof}
+
+Choose \(\epsilon\) in \eqref{freq} small compared with \(c_0/C_4\) for the fixed collection. After division the same argument gives, for each direct target entry, a holomorphic approximation to \(B_N\) times that entry, with inner error \(\exp(-c_1 N)\) and outer bound \(\exp(C_7N^2)\). The finite vector identifications of \cite[\S2]{edge} apply to the same approximation. In the direction from \(Y_\rho\) to \(V\) use the linear combination of \(T_uY_\rho\) giving \(Y_0-H_0\), then divide by the Euler multiplier of \(V\). In the reverse direction clear the source \(Y_0\) using the same poles as \(V\), apply the direct estimates and form \(Y_\rho\). All Euler multipliers and their inverses are uniformly bounded on this fixed compact substrip because \(|pZ|=p^{1-\rh w}>1\) is bounded away from one. The diagonal is already holomorphic, with polynomial bounds there. Thus for the indicated \(f_N\) we obtain holomorphic \(F_N\) on a neighborhood of the outer disc with
+\begin{align}
+ \sup_{|w-z|\le a_N}|B_N f_N-F_N|&\le e^{-c_2N},&
+ \sup_{|w-z|\le b_N}|F_N|&\le e^{C_8N^2} .\label{bounds}
+\end{align}
+
+\begin{proof}[Proof of Theorem~\ref{main}]
+The function \(P_N f_N\) is bounded on the outer disc by a fixed power of \(N\), by the pole count and area mean argument with the fixed margin between \(4R\) and \(5R\). The number of poles of a sum is at most the sum of the counts, and its positive log area is \(O(\log N)\) by the same facts for the summands and the coefficient bounds. Also \(|B_N|,|P_N|\le1\) there. Use \eqref{bounds} on the holomorphic function
+\[
+                      E_N=P_N B_N f_N-P_N F_N .
+\]
+The log interpolation parameter for radius \(R\exp(\eta/N)\) is
+\(\eta/N+1/N^2\). Thus
+\[
+ \log\sup_{|w-z|\le R\exp(\eta/N)}|E_N(w)|
+ \le -c_2N+(\eta/N+1/N^2)(C_9N^2+c_2N).
+\]
+Choose \(\eta>0\) small enough. This is at most \(-c N\) for a fixed positive \(c\) and large \(N\). At the specified pole \(\alpha\), \(P_N F_N\) vanishes. This gives the last claim.
+\end{proof}
+
+\section{Divisor comparison}
+Let \(Z_N(w)\) be the polynomial formed like \(P_N\) but using the zeros of \(f_N\) in the closed \(5R\) neighborhood. We first record uniform control for the remaining nonvanishing factor. Our use of \(O(\log N)\) rather than \(O(1)\) in \eqref{pot} is important here.
+
+\begin{lem}\label{fact}
+Under \eqref{anchor}, the number of zeros in \(Z_N\), with multiplicity, is \(O(\log N)\), and
+\[
+        \left|\log\left|\frac{P_N(w) f_N(w)}{Z_N(w)}\right|\right|
+                \le C_{10}\log N,\qquad |w-w_*|\le 4R ,
+\]
+after the removable singularities are filled.
+\end{lem}
+\begin{proof}
+Use nested concentric closed subdiscs of \(\mathcal D\) strictly containing the closed \(6R\) neighborhood. Clear all the poles of \(f_N\) in the largest subdisc by linear factors normalized by twice its radius. There are \(O(\log N)\). All poles are a fixed distance from \(s_0\) by the right half-plane. Thus the resulting holomorphic function is at least \(N^{-C_{11}}\) in modulus there by \eqref{anchor}. On a slightly smaller disc it is at most \(N^{C_{12}}\) by the area mean. Jensen's formula gives the zero count on a further smaller disc. The integral of the negative part of its logarithm is \(O(\log N)\) there as well, by the mean inequality at \(s_0\) and the positive part bound. Removing the normalizing factors preserves an area bound \(O(\log N)\) for the absolute logarithm of \(f_N\), since the absolute log of one normalized linear factor has bounded integral uniformly in its center. The logs of \(P_N,Z_N\) cost \(O(\log N)\) in area by the same reasoning. Their combination in the assertion is harmonic on the open \(5R\) neighborhood, so the mean value formula gives the uniform bound on the smaller disc.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{zero}]
+At \(\alpha\), apply Lemma~\ref{fact} to the inequality in Theorem~\ref{main}, then take logarithms. This gives \eqref{pot}.
+
+Assume now \(B_N=1\). Let \(M_N\le C_{13}\log N\) be the total order of the zeros in \(Z_N\). For
+\(r=\exp(-\gamma N/\log N)\) choose \(t\in[r,2r]\) at distance at least \(r/(4(M_N+1))\) from all their distances to \(\alpha\). The excluded intervals have total length less than \(r/2\). Also avoid the finitely many pole distances. The circle about \(\alpha\) of radius \(t\) lies in the disc of \eqref{ap} for large \(N\), since \(2r=o(1/N)\). There
+\begin{align*}
+ \log|P_N f_N|
+ &\ge -C_{10}\log N-M_N\log\!\left(\frac{40 R(M_N+1)}r\right)\\
+ &\ge -C_{13}\gamma N-O(\log N\log\log N).
+\end{align*}
+Take \(\gamma\) small enough that this exceeds \(-cN\). By Rouch\'e's theorem \(P_N f_N\) and \(P_N F_N\) have the same number of zeros in this circle. The second has at least the zeros of \(P_N\). The first has exactly the zeros of \(f_N\), since the pole factors cancel with exact multiplicity. This proves \eqref{balance}.
+\end{proof}
+
+For a direct interpretation, if every pole under consideration has a zero-free neighborhood of radius \(N^{-B}\) for some fixed \(B\), and the sources are regular across the tangent disc, then there are no such poles within \(\eta R/(2N)\) of the specified point for large \(N\). Such zero separation has not been proved here.
+
+\section{Exact continuation of individual high moments}
+When the comparison family is regular on a domain, the finite reconstruction admits another form. This statement is distinct from the moving-label estimate.
+
+\begin{prop}\label{gauss}
+Let \(\mathcal O\subset\hh\) be a relatively compact connected domain meeting \(\rh w>1\). Assume the source family is regular on an open neighborhood of its closure, in the sense that the entire neighborhood is free of poles of every source entry. For this proposition use also the global height bound
+\[
+     |H_J(w,e^x)|\le \exp(CJ^2+C(1+|x|))\qquad(x\in\R)
+\]
+on compact subsets of that neighborhood used in the proof. Then for every fixed row, sign and numerator of the direct comparison, the normalized off-diagonal residues
+\[
+ R_m(w)=\sum_{j\in\Z} P_m(y_j)c_j(w),\qquad h_0=m\bmod 2 ,
+\]
+of \cite[\S4.3]{edge} continue from absolute convergence to \(\mathcal O\) for all sufficiently large \(m\). Here \(P_m(y)\) is the beta product. On \(\mathcal O\) they are bounded by \(\exp(C_{\mathcal O}m^2)\), allowing constants depending on the row and fixed data.
+\end{prop}
+The stated bound on \(H_J\) follows from the same finite height shifts as in \cite[\S2]{edge}. For the entire diagonal terms one may shift each Mellin line back to a sufficiently large fixed half-integer independent of \(J\), since \(Q_J\) removes all crossed poles. This gives a height exponent independent of \(J\).
+
+\begin{proof}
+Take a connected open enlargement with compact closure in the common source neighborhood. On it the coefficients of the source have polynomial growth of fixed degree by the area bound. For large \(J\) define
+\[
+       I(w,x)=H_J(w,e^x)+ I_J^{-\eta}(X;w,e^{-x}).
+\]
+This is holomorphic in \(w\) and equals \(I_J^\eta(Y;w,e^x)\) on the starting disc. Shift the line for the source to a fixed half-integer above its polynomial exponent plus three. The same gamma bounds as in \cite[\S4]{edge} give
+\[
+ |I(w,x)|\le \exp(CJ^2+C(1+|x|)).
+\]
+On a closed disc with nonempty interior inside the starting set, use the target line \(J+3/4\) instead. For \(x\ge0\) one gets
+\[
+ |I(w,x)|\le \exp(C'J^2+C'(1+x)-Jx).
+\]
+By a finite chain of applications of the three-circles theorem, on all of \(\overline{\mathcal O}\) the bound for \(x\ge0\) becomes
+\begin{equation}\label{decay}
+ |I(w,x)|\le \exp(C''J^2+C''(1+x)-\theta_0 Jx)
+\end{equation}
+for some \(\theta_0>0\) independent of \(x,J\). Indeed after dividing by the larger common exponential, the bound is one on the enlargement and \(e^{-Jx}\) on the starting disc. Enlarge a smaller disc by a fixed intermediate factor within the enlargement, retaining a positive fraction of this last exponent. A finite collection of paths and a finite cover suffice by compactness. We may decrease \(\theta_0\) to at most one.
+
+Choose \(J=\lceil 3m/\theta_0\rceil\). Now on the small circle about \(m+\im y_k\) used for the residue the integral
+\[
+     \frac{1}{Q_J(w,t)\widehat\Phi(w+t)}
+           \int_{\R} I(w,x)e^{(w+t-1/2)x}\,dx
+\]
+is locally normally convergent. The negative end uses the global bound, and the positive end uses \eqref{decay}. Its absolute value is at most \(\exp(C'''m^2)\) by the same reciprocal bound as before. On the starting set this is exactly \(C^\eta(Y;w,-t)\) by Mellin inversion, using the two contour shifts of \cite[\S4.2]{edge}. Integrating on the circle with the normalization in that paper proves the proposition.
+\end{proof}
+
+The moment criterion of \cite{mo} needs a bound exponential in \(m\) itself for arbitrary regularity on \(\mathcal O\). A quadratic exponent suffices for the shrinking-circle calculation of \cite{edge} and the present finite approximations. There is no step here from the quadratic exponent to the linear one.
+
+\begin{thebibliography}{9}\small
+\bibitem{edge} \emph{Poles at the edge of the regular region}, companion draft, \texttt{edge.pdf}.
+\bibitem{tr} \emph{Regularity across a split prime}, companion draft, \texttt{transfer.pdf}.
+\bibitem{mo} \emph{Exponential bounds suffice for the residue argument}, companion draft, \texttt{moments.pdf}.
+\end{thebibliography}
+\end{document}

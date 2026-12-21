@@ -1,0 +1,47 @@
+Lean (version 4.35.0, arm64-apple-darwin24.6.0, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)
+56a005855ea17e0b0958f73ec801ae140b0a1679
+Replaying 57293 declarations from an empty kernel at trust level 0
+Axioms [Classical.choice, Quot.sound, propext]
+PASS QV.Divisor.class_invariant
+PASS QV.Divisor.central
+PASS QV.Divisor.vanishes
+PASS QV.Divisor.orthogonal
+PASS QV.Divisor.parseval
+PASS QV.Divisor.recover
+PASS QV.Divisor.local_bound
+PASS QV.Divisor.height
+PASS QV.Divisor.supported
+PASS QV.Divisor.bound
+PASS QV.Divisor.one_bound
+PASS QV.Divisor.thin_support
+PASS QV.Divisor.zero_order
+PASS QV.Divisor.pos_one
+PASS QV.Divisor.at_one
+PASS QV.Divisor.deg_nonneg
+PASS QV.Divisor.norm_deg
+PASS QV.Divisor.square_count
+PASS QV.Divisor.individual
+PASS QV.Divisor.rigidity
+PASS QV.Divisor.margin
+PASS QV.Divisor.simple_degree
+PASS QV.Divisor.residual
+PASS QV.Divisor.defect
+PASS QV.Divisor.disc
+PASS QV.Divisor.fixed_order_limit
+PASS QV.Divisor.pole_loss
+PASS QV.DivisorRoot.conjugate
+PASS QV.DivisorRoot.multiply
+PASS QV.DivisorRoot.irregular
+PASS QV.DivisorRoot.class_formula
+PASS QV.DivisorRoot.scalar
+PASS QV.DivisorRoot.same_sum
+PASS QV.DivisorFive.spin_identity
+PASS QV.DivisorFive.spin_order
+PASS QV.DivisorFive.spin_minimum
+PASS QV.DivisorFive.spin_minimum_converse
+PASS QV.DivisorFive.rank_four_minimum
+PASS QV.DivisorFive.all_three
+PASS QV.DivisorFive.ordinary_orders
+PASS QV.DivisorFive.ordinary_minimum_even
+PASS QV.DivisorFive.ordinary_minimum_odd
+PASS QV.DivisorFive.ordinary_sharp

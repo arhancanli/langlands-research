@@ -1,0 +1,1177 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=29mm,top=27mm,bottom=27mm,headheight=14pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs,xcolor,fancyhdr,microtype,enumitem}
+\definecolor{ink}{HTML}{172940}
+\definecolor{teal}{HTML}{086A68}
+\usepackage[colorlinks=true,linkcolor=teal,urlcolor=teal,citecolor=teal,pdftitle={Central values of degree three},pdfauthor={Research draft}]{hyperref}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\footnotesize\color{teal}\textsc{Langlands research}\enspace / \enspace Global reciprocity}
+\fancyhead[R]{\footnotesize\color{ink}Review draft \enspace 21 December 2026}
+\fancyfoot[L]{\footnotesize\color{ink}Central values of degree three}
+\fancyfoot[R]{\footnotesize\color{ink}\thepage}
+\renewcommand{\headrulewidth}{0.35pt}
+\setlength{\parskip}{3pt}
+\setlength{\parindent}{1em}
+\setlist{itemsep=3pt,topsep=4pt,leftmargin=1.6em}
+\setlength{\emergencystretch}{1.8em}
+\allowdisplaybreaks[2]
+\newtheorem{thm}{Theorem}
+\newtheorem{lem}[thm]{Lemma}
+\newtheorem{cor}[thm]{Corollary}
+\newtheorem{prop}[thm]{Proposition}
+\newcommand{\A}{\mathbb A}
+\newcommand{\C}{\mathbb C}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\OO}{\mathcal O}
+\newcommand{\GL}{\mathrm{GL}}
+\newcommand{\im}{\mathrm{i}}
+\newcommand{\dmu}{\,d^\times\!}
+\newcommand{\rh}{\operatorname{Re}}
+\newcommand{\inv}{^{-1}}
+\newcommand{\defeq}{\mathrel{\mathop:}=}
+\newcommand{\opp}{\overline n}
+\newcommand{\ad}{\mathfrak a}
+\newcommand{\ve}{\varepsilon}
+\newcommand{\wh}{\widetilde W}
+\newcommand{\mat}[4]{\left(\begin{smallmatrix}#1&#2\\#3&#4\end{smallmatrix}\right)}
+\newcommand{\bigo}{\mathrm{O}}
+\newcommand{\bk}{\mathrm K}
+\newcommand{\authnote}[1]{{\small\noindent\color{teal}#1\par}}
+
+
+\newcommand{\F}{\mathbb F}
+\newcommand{\Lw}{L^S}
+\newcommand{\Gal}{\operatorname{Gal}}
+\newcommand{\Ind}{\operatorname{Ind}}
+\newcommand{\ord}{\operatorname{ord}}
+\newcommand{\Nm}{\mathrm N}
+\newcommand{\bq}{\mathfrak q}
+\newcommand{\bp}{\mathfrak p}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\eexp}{\mathrm e}
+\newcommand{\ol}{\overline}
+\newcommand{\Bcost}{\mathcal B}
+\newcommand{\ch}{\chi}
+
+\newcommand{\ff}{\mathfrak f}
+\newcommand{\ttt}{\mathfrak t}
+\newcommand{\mm}{\mathfrak m}
+\newcommand{\cc}{\mathfrak c}
+\newcommand{\Tt}{\mathcal T}
+\newcommand{\Rr}{\mathcal R}
+\newcommand{\Hh}{\mathcal H}
+\newcommand{\PP}{\mathcal P}
+\newcommand{\abs}[1]{\left|#1\right|}
+\newcommand{\qof}[1]{\mathrm N(#1)}
+\newcommand{\Mell}{\mathcal H_P}
+\newcommand{\ii}{\mathrm i}
+\newcommand{\dd}{\,\mathrm d}
+\begin{document}
+
+\newcommand{\bn}{\mathfrak n}
+\newcommand{\bb}{\mathfrak b}
+\newcommand{\bl}{\mathfrak l}
+\newcommand{\br}{\mathfrak r}
+\newcommand{\be}{\mathfrak e}
+\newcommand{\bd}{\mathfrak d}
+\newcommand{\cl}{\operatorname{Cl}}
+\newcommand{\T}{\mathbb T}
+\newcommand{\Kl}{\operatorname{Kl}}
+\newcommand{\Kstar}{\mathcal K}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\Li}{\mathcal L}
+\newcommand{\sig}{\varsigma}
+\newcommand{\ang}{\operatorname{ang}}
+\newcommand{\grad}{\nabla}
+\newcommand{\id}{\operatorname{id}}
+
+{\noindent\Large\bfseries\color{ink}Central twists of degree three over a number field\par}
+{\noindent\large\color{ink}Recovering coefficients at a single finite conductor\par}
+\smallskip
+\authnote{Research draft, 21 December 2026. Proposed proof for checking. No independent review or priority claim.}
+
+\begin{abstract}
+We propose a twisted first moment of the central values of a tempered cuspidal representation of \(\GL_3\) over any fixed number field. The finite conductor of the twisting characters is fixed within the average. We allow prime powers and, more generally, moduli with \(2^{\omega(\bq)}\le(\log\Nm\bq)^{1-\eta}\). The archimedean signs and angular characters are prescribed, and the relative real exponents range in a fixed window. The main term recovers any fixed coefficient prime to the conductor. We deduce determination, and a lower bound of order \((\Nm\bq)^{1/2}\) at prime powers for the number of twists exceeding a prescribed fixed threshold in any prescribed real direction. Without temperedness, our second argument treats almost all conductors and, separately, almost all prime conductors. Writing \(Q\) for the conductor norm and \(Z=\log\log Q\), the proposed lower bound above a fixed multiple of \(Z^u\) in any fixed direction is \(Q Z^{1-u^2-\varepsilon}/\log Q\) up to a constant, for fixed \(u\ge0\).
+
+The proof combines a sieve in translates of ideals with a multiplicative decomposition of a sum weighted by a three-variable Kloosterman sum. Completion is used both for the correlations of distinct dilations and to sieve the diagonal second moment.
+\end{abstract}
+
+\section{Results}
+Let \(K\) be a number field, \(d=[K:\Q]\), \(d_v=1,2\) at the real and complex places respectively. Use ordinary absolute value at both in describing characters. A continuous unitary Hecke character modulo common norm powers has a unique representative trivial on the positive real scalars at infinity. Fix signs at the real places and integer angular weights at the complex places. Denote their product by \(\sig\), a character of the compact part of \(K_\infty^\times\). Write
+\[
+   \chi_\infty(x)=\sig(x)\exp\big(\im\langle t,\log |x|\rangle\big),
+   \qquad t\in E=\{t:\ \textstyle\sum_{v\mid\infty} t_v=0\}.
+\]
+Here \(\log |x|\) has coordinates \(\log |x_v|\). Thus \(E\) is dual to
+\(H=\{h:\sum d_v h_v=0\}\) by the ordinary pairing. Put
+\[
+ \ell(x)_v=\log |x_v|-\frac1d\log\!\left(\prod |x_j|^{d_j}\right).
+\]
+Use dual Haar measures with Fourier kernel \(e^{\im\langle t,h\rangle}\), normalized so that the lattice of unit logarithms has covolume one in \(H\). The trivial spaces have mass one. Fix a smooth compactly supported function \(h\) on \(E\). Write \(\sum_{\chi}^{*}\) for the sum over these representatives with the specified discrete infinity type and finite conductor \emph{equal} to \(\bq\). With \(h(t_\chi)\) inserted this is a finite sum.
+
+Let \(\pi\) be a fixed unitary cuspidal representation of \(\GL_3(\A_K)\), tempered at every place. Denote by \(\lambda(\bn)\) its finite standard coefficients, normalized so the critical line is \(\rh s=1/2\). We write \(L\) for the finite \(L\)-function. Put
+\[
+ Q=\Nm\bq,\qquad L_0=\log Q,\qquad D=2^{\omega(\bq)},\qquad
+ \phi^*(\bq)=\sum_{\ttt\mid\bq}\mu(\bq/\ttt)\phi(\ttt),
+\]
+where \(\omega\) counts distinct prime ideals and \(\phi\) counts invertible residues. Let \(h_K\) be the ordinary class number and \(w_K\) the number of roots of unity in \(K\). Fix \(0<\eta<1\). Take \(\bq\) prime to 6, the different and the conductor of \(\pi\), and impose
+\begin{equation}\label{mod}
+                       D\le L_0^{\,1-\eta}.
+\end{equation}
+We study \(Q\to\infty\). In particular one may fix a good prime ideal and let its exponent tend to infinity. If \(1-\eta>\log 2\), \eqref{mod} holds on a set of natural density one among the ideals subject to the fixed coprimality condition.
+
+\begin{thm}\label{main}
+Fix \(B_0>0\). For a nonzero fractional ideal \(\ad=\ad_+/\ad_-\) in reduced form, put \(H(\ad)=\Nm(\ad_+\ad_-)\). Uniformly for \(\ad\) prime to \(\bq\) with \(H(\ad)\le(\log L_0)^{B_0}\), writing \(\lambda(\ad)=0\) for a nonintegral fractional ideal, we have
+\begin{align}
+ \frac{w_K}{h_K\phi^*(\bq)}
+ \sum_{\chi}^{*} h(t_\chi)\overline{\chi(\ad)}
+                  L(1/2,\pi\otimes\chi)
+  &= \frac{\lambda(\ad)}{\sqrt{\Nm\ad}}\int_E h(t)\,dt
+       +O\left(\sqrt{\frac{D}{L_0}}(\log L_0)^C\right).\label{first}
+\end{align}
+The constant and \(C\) may depend on the fixed data. The same formula without the central value has main term \(1_{\ad=\OO_K}\int_E h(t)\,dt\). The latter error can be replaced by \(O_A(L_0^{-A})\) for every \(A>0\).
+\end{thm}
+
+\begin{cor}\label{count}
+Fix any nonempty bounded open subset of \(E\), real \(\theta\), and \(B>0\). For every sufficiently large admissible \(\bq\), the number of characters in this window satisfying
+\[
+             \rh(e^{-\im\theta} L(1/2,\pi\otimes\chi))>B
+\]
+is \(\gg Q^{1/2}(\log\log Q)^{-C}\) throughout \eqref{mod}. For a bounded number of prime divisors it is \(\gg Q^{1/2}\). The constants can depend on the fixed data.
+\end{cor}
+
+\begin{cor}\label{det}
+Consider two such representations and any fixed nonempty open window with the same discrete type. Suppose their central twists agree in the window for an unbounded sequence of common admissible conductors. Then the representations are isomorphic.
+\end{cor}
+
+\begin{thm}\label{avg}
+Let \(\pi\) be any fixed unitary cuspidal representation of \(\GL_3(\A_K)\). Retain the fixed coprimality conditions. The following assertions hold for almost all ideals \(\bq\), and separately for almost all prime ideals \(\bq\). Here almost all means except a set of relative natural density zero in the indicated family.
+\begin{enumerate}[label=\rm(\roman*)]
+\item For fixed \(B_0,A>0\) and fixed test \(h\), formula \eqref{first} holds with error \(O((\log L_0)^{-A})\), simultaneously for the indicated \(\ad\).
+\item Fix the window, direction and threshold of Corollary~\ref{count}. Given any function \(F_0(Q)\to\infty\), the lower bound for the number is
+\[
+ \ge\frac{Q}{L_0 F_0(Q)}
+      \quad\text{for ideals},\qquad
+ \ge\frac{Q}{L_0^2 F_0(Q)}
+      \quad\text{for prime ideals}.
+\]
+\item For any two fixed inequivalent representations as above and any fixed nonempty open window, at least one twist in the window distinguishes them at the central point.
+\end{enumerate}
+The exceptional sets are allowed to depend on the fixed data of each assertion.
+\end{thm}
+
+\begin{thm}\label{freq}
+With the hypotheses and both meanings of almost all in Theorem~\ref{avg}, take a fixed nonempty bounded open window in \(E\), a fixed \(\theta\in\R\), and \(B>0,\ u\ge0,\ \varepsilon>0\). Write \(Z=\log\log Q\). For almost all \(\bq\),
+\[
+ \#\big\{\chi\ \text{as in Corollary~\ref{count}}:
+             \rh(e^{-\im\theta}L(1/2,\pi\otimes\chi))> B Z^u\big\}
+      \gg \frac{Q}{\log Q} Z^{\,1-u^2-\varepsilon}.
+\]
+\end{thm}
+
+We give the simpler count of Theorem~\ref{avg} first as it uses only the ordinary additive large sieve. The strengthening in Theorem~\ref{freq} will require a second argument for the density of prime denominators, a bound for smoothed sums near frequencies of smaller denominator, and a growing family of local weights. The exponent of \(Z\) is a lower bound only.
+
+Theorem~\ref{avg} drops temperedness. The trade is an exceptional set of conductors. In the first sum of the functional equation we average over the conductors \emph{after} taking absolute values. Correlations between their divisors allow a saving at lengths slightly below \(Q^2\). The second sum is handled individually as in Theorem~\ref{main}, with the estimates for prime coefficients modified. We prove the theorem in Section~\ref{almost}.
+
+The use of relative real exponents matters in positive unit rank. Over \(\Q\) and imaginary quadratic fields one may take trivial discrete type and use only finite-order twists. In Section~\ref{artin} we give a finite-image version over these fields with a separate holomorphy input. The theorem does not establish automorphy from central values.
+
+For context, Luo's and Blomer--Li's results over \(\Q\) involve varying moduli, as discussed in \cite[\S1]{lll}. The periodic twist estimates of \cite{klms} study a different length problem for a fixed automorphic form over \(\Q\). Kuan and Lesesvre \cite{les} study determination by quadratic twists over number fields, conditionally on an Euler product in the case outside the Gelbart--Jacquet lifts. We seek a formula at each conductor in \eqref{mod}. We assume temperedness and obtain a logarithmic error.
+
+\section{Characters and analytic input}
+Write \(U=\OO_K^\times\) and \(\mu_K\) for its torsion. For a finite modulus \(\ttt\), let \(U_\ttt=(\OO_K/\ttt)^\times\). At finite places our ideal convention uses an idele for an ideal with the same valuations as its exponents. Its infinite part is one. Fix uniformizers and use them for all such representatives. For ideals prime to the modulus this choice is immaterial.
+
+For \(g\in C_c^\infty(E)\) put
+\[
+         \widehat g(v)=\int_E g(t)e^{-\im\langle t,v\rangle}\,dt.
+\]
+Use the fixed \(\sig\) throughout. For a finite idele \(b\) let \((b)\) denote its ideal. With the sum over all characters of conductor dividing \(\ttt\),
+\begin{equation}\label{orth}
+ \sum_{\chi\bmod\ttt}g(t_\chi)\chi_f(b)
+   = \frac{h_K\phi(\ttt)}{w_K}
+     \sum_{\substack{x\in K^\times,\ (x)=(b)\\ b/x\equiv 1\bmod\ttt}}
+             \sig(x)^{-1}\widehat g(\ell(x)).
+\end{equation}
+On the right, \(b/x\) is a finite unit idele. To prove the formula, take a character \(\xi\) of \(U_\ttt\). A pair \((\xi,t)\) occurs exactly when
+\(\xi(u)\sig(u)e^{\im\langle t,\ell(u)\rangle}=1\) for every \(u\in U\). Indeed define the character on the product of the finite units and all infinite factors, impose triviality on \(K^\times\), and extend over the finite ideal class group by taking roots. There are \(h_K\) extensions. Their sum vanishes unless \((b)\) is principal. For a generator \(x_0\) the evaluation is then \(\xi(b/x_0)\sig(x_0)^{-1}e^{-\im\langle t,\ell(x_0)\rangle}\). Sum over the coset of the dual log lattice by Poisson summation. The translate factor at the unit \(u\) is \((\xi(u)\sig(u))^{-1}\) with the displayed Fourier convention. The torsion condition is imposed by averaging over \(\mu_K\). Summing over \(\xi\) gives \eqref{orth}.
+
+Several elementary uniform bounds will be used. We have
+\begin{equation}\label{ratio}
+       Q/\phi^*(\bq)\ll (\log L_0)^C,\qquad
+       \sum_{\ttt\mid\bq,\,\mu(\bq/\ttt)\ne0}1=D .
+\end{equation}
+At a prime of norm \(p\), the local ratio of \(\phi^*\) to norm is \(1-2/p\) at exponent one and \((1-1/p)^2\) above it. Sum the reciprocals for \(p\le L_0\) by the prime ideal theorem and bound the other sum by \(\omega(\bq)/L_0\). For the density assertion in Section 1, a uniformly chosen integral ideal of norm at most \(X\) is divisible by a given integral ideal \(\bb\) with probability
+\[
+  1/\Nm\bb+O_K\big(X^{-1/d}(\Nm\bb)^{-1+1/d}\big)
+       \qquad(\Nm\bb\le X),
+\]
+by the standard ideal count with error \(O_K(X^{1-1/d})\). In the count of prime divisors of norm at most \(X^{1/4}\), this gives mean \(\log\log X+O(1)\) and variance \(O(\log\log X)\) on expanding the square. Indeed the pair errors sum to \(O_K(X^{-1/(2d)})\) using all ideals in each variable for an upper bound. There are at most four other prime divisors. Chebyshev's inequality, discarding norms below \(\sqrt X\), proves the assertion. The fixed coprimality condition retains positive density.
+
+For the coefficient estimates use
+\begin{align}
+ |\lambda(\bn)|&\le \tau_3(\bn),&
+ \sum_{\Nm\bn\le X}|\lambda(\bn)|^2&\ll X ,\label{coeff}\\
+ \sum_{\Nm\bp\le X}\frac{|\lambda(\bp)|^j}{\Nm\bp}
+    &\le \log\log X+O(1)\quad (j=1,2),&
+ \sum_\bp\frac{|\lambda(\bp)|^2}{\Nm\bp}&=\infty. \label{primes}
+\end{align}
+Here \(\tau_3\) counts ordered ideal triples of given product. Temperedness gives the first estimate. The Rankin--Selberg product of \(\pi\) and its contragredient has a simple pole at one. Outside the fixed bad places its coefficients majorize \(|\lambda(\bn)|^2\) by the Cauchy identity for Schur polynomials, which includes the one-row term. The mean bound follows by a smooth majorant and a contour shift in the incomplete Rankin--Selberg product, then summing the omitted prime powers by the divisor bound. The possible norm self-twist is trivial by central characters. The log of that product at \(1+1/\log X\) is \(\log\log X+O(1)\). Higher prime powers, the cost of truncating the prime sum there, and of replacing the weight on the initial primes by \(1/\Nm\bp\), are all \(O(1)\) by temperedness and the prime ideal theorem. This gives \eqref{primes} for \(j=2\) with equality up to a bounded term. Use \(2x\le 1+x^2\) for \(j=1\).
+
+\subsection{The functional equation}
+Write \(\mathfrak c=\mathfrak f_\pi\bd_K^3\), with \(\bd_K\) the different, and \(C_\bq=\cc\bq^3\). Let \(b_\bq\) be the finite representative of \(C_\bq\). Use the standard trace character. At each \(\bp^r\Vert\bq\) use the primitive additive character \(e_\bp(u)=\psi_\bp(u/\varpi_\bp^r)\) on the residue ring. Denote their product by \(e_\bq\). Put
+\[
+ \tau(\xi)=\sum_{u\in U_\bq}\xi(u)^{-1}e_\bq(u),
+       \qquad \xi=\chi|_{\widehat{\OO}_K^\times}.
+\]
+With standard local epsilon factors the root number has the form
+\begin{equation}\label{root}
+ \epsilon_{\rm fin+arch}(\pi\otimes\chi)
+     =\zeta_\bq\,e_\infty(t_\chi)\,\chi_f(b_\bq)\,
+                        Q^{-3/2}\tau(\xi)^3,
+       \qquad |\zeta_\bq|=|e_\infty(t)|=1 .
+\end{equation}
+At primes dividing \(\bq\), each of the three unramified parameters contributes the normalized Tate sum \(p^{-r/2}\tau_\bp(\xi_\bp)\) times its value and the value of \(\chi_\bp\) at \(\varpi_\bp^r\). At all other finite places the unramified twisting rule contributes \(\chi_\bp(\varpi_\bp)^{v_\bp(\ff_\pi)+3v_\bp(\bd_K)}\). The remaining constants have modulus one, and the archimedean factor is smooth on the fixed type. We use the standard completed functional equation and vertical bounds for cuspidal standard twists, and standard Rankin--Selberg theory for \eqref{coeff}--\eqref{primes}, see \cite{gj,jps,bb,ta}.
+
+For any \(X>0\), \(Y=\Nm C_\bq/X\), the approximate functional equation is
+\begin{align}
+ L(1/2,\pi\otimes\chi)
+ &=\sum_{\bn}\frac{\lambda(\bn)\chi(\bn)}{\sqrt{\Nm\bn}}\,
+                      V_{t_\chi}(\Nm\bn/X)\nonumber\\
+ &\quad+\epsilon_{0}(\pi\otimes\chi)
+      \sum_{\bn}\frac{\ol{\lambda(\bn)}\,\ol{\chi(\bn)}}{\sqrt{\Nm\bn}}\,
+                      V'_{t_\chi}(\Nm\bn/Y),\label{afe}
+\end{align}
+where \(\chi\) is extended by zero on nonunits at \(\bq\). For example integrate
+\(e^{s^2}G_t(1/2+s)u^{-s}/(sG_t(1/2))\) on \(\rh s=2\) with measure \(ds/(2\pi\im)\) to define \(V_t(u)\), with \(G_t\) the gamma product. Use the dual product for \(V'_t\) with the dual gamma value at the center, so that \(\epsilon_0\) is \eqref{root} multiplied by the ratio of that dual gamma value to \(G_t(1/2)\). Absorb the ratio in \(e_\infty\) when using \eqref{root} in \eqref{afe}. This ratio has modulus one. A contour shift and the completed equation prove \eqref{afe} with this convention. Both tests decrease rapidly at infinity and equal \(1+O(u^{1/4})\) at zero, also after differentiating the error in log scale and in \(t\) on compact sets. This follows by shifting to the right or to \(\rh s=-1/4\) and using the tempered gamma factors.
+
+\section{A progression estimate in the archimedean variables}\label{shiu}
+We give details of the sieve since its uniformity in the unit variable and the index is used at the critical lengths. Use the Euclidean norm on \(K_\infty\cong\R^d\). Every fractional ideal \(I\) has shortest nonzero vector \(\gg_K(\Nm I)^{1/d}\) by the field norm. Its covolume is a fixed multiple of \(\Nm I\). The successive minima theorem therefore gives a fundamental parallelepiped of diameter \(O_K((\Nm I)^{1/d})\). In a box of side \(O_K(V^{1/d})\), counting a coset gives its volume divided by covolume with error
+\begin{equation}\label{geo}
+                O_K\big(1+(V/\Nm I)^{1-1/d}\big).
+\end{equation}
+This follows by counting the boundary cells. Balls or fixed bounded boxes scaled by \(V^{1/d}\) obey the same estimate.
+
+Let \(\bb\) be a fractional ideal prime to \(\ttt\mid\bq\). Count \(x\in\bb^{-1}\) with \(x\equiv r\bmod\ttt\) in one unit residue class, inside such a box with \(V=H_0/\Nm\bb\), centered at zero, excluding \(x=0\). The resulting \(\bn=(x)\bb\) are integral of norm \(O_K(H_0)\). Set \(T=\Nm\ttt,\ M_0=H_0/T\). For an ideal \(D_1\) prime to \(\ttt\), imposing \(D_1\mid\bn\) replaces the lattice by one coset of \(D_1\ttt\bb^{-1}\), by the Chinese remainder theorem. Its main term is \(c_{\rm box}M_0/\Nm D_1\) with the error \eqref{geo} at ratio \(M_0/\Nm D_1\).
+
+\begin{lem}\label{sieve}
+For \(Q^{3/2}\le H_0\), the above count with weight \(|\lambda(\bn)|\) is \(O(M_0(\log L_0)^C)\). Without the weight, for all \(H_0>0\) it is \(O(1+M_0)\).
+\end{lem}
+\begin{proof}
+The second assertion follows from \eqref{geo}. We will use the following elementary upper sieve. Given any finite set of primes \(\mathcal P_1\) not dividing \(\ttt\), use squarefree divisors \(e\) of their product of norm at most \(Z\). Put
+\[
+ G=\sum_e 1/\phi(e),\qquad
+ \alpha_e=\frac{\mu(e)\Nm e}{\phi(e)G}
+        \sum_{\substack{f,\ (f,e)=1\\\Nm f\le Z/\Nm e}}\frac{1}{\phi(f)}
+\]
+where \(f\) uses the same primes, squarefree. Then \(\alpha_1=1\) and \(|\alpha_e|\le1\) by including all divisors of \(e\) times each \(f\) in \(G\). For the condition of having no prime of the set, majorize by \((\sum_{e\mid\bn}\alpha_e)^2\). Its main-term multiplier is
+\begin{align}
+ \sum_{e,f}\frac{\alpha_e\alpha_f}{\Nm[e,f]}
+   &=\sum_g\phi(g)
+          \left(\sum_{g\mid e}\frac{\alpha_e}{\Nm e}\right)^2
+     =1/G .\label{sel}
+\end{align}
+Use \(\sum_{g\mid(e,f)}\phi(g)=\Nm(e,f)\) and M\"obius inversion, giving \(\mu(g)/(\phi(g)G)\) inside the square. The same formula applies to sieving \(\bn/D_1\) after requiring \(D_1\mid\bn\), even at primes dividing \(D_1\). For the weights \(1/\phi(e)\) on unrestricted squarefree products of primes of norm \(<z\), the mean of \(\log\Nm e\) is at most \(C_K\log z\) for \(z\ge2\), by the prime ideal theorem. Thus at least half the weight remains when \(Z\ge z^{2C_K}\).
+
+Choose \(\xi>0\) sufficiently small in terms of \(K\), \(Z_1=H_0^\xi\), and \(Z=Z_1^{2C_K+1}\), increasing \(C_K\) to at least one. For \(\Nm D_1\le Z_1\), apply the sieve to \(\bn/D_1\) with all primes of norm \(<z\), \(2\le z\le Z_1\), omitting \(\ttt\). We obtain
+\begin{equation}\label{small}
+     \ll \frac{M_0(\log L_0)^C}{\Nm D_1\log z}.
+\end{equation}
+Indeed the main bound is Mertens' estimate and \eqref{ratio}. The error is \(O_K(Z^2(1+M_0^{1-1/d}))\), absorbed since \(M_0\ge H_0^{1/3}\) and we may take \((4C_K+3)\xi<1/(4d)\). For \(z<2\) use \(\log(2z)\) with the trivial count.
+
+Order the distinct prime powers of \(\bn\) by nondecreasing norm of the underlying prime, breaking ties in any fixed way. Take \(D_1\) the longest initial product of these complete powers of norm at most \(Z_1\). Write \(u\) for the norm of the next prime, or infinity if none. If \(u>Z_1^{1/4}\), the remaining divisor weight is bounded in terms of \(\xi,K\) since \(\tau_3\le 3^\Omega\), where \(\Omega\) counts with multiplicity. Use \eqref{small} at \(z=Z_1^{1/4}\) and
+\begin{equation}\label{euler}
+       \sum_{\Nm D_1\le Z_1}\frac{|\lambda(D_1)|}{\Nm D_1}
+                          \ll\log(2Z_1)
+\end{equation}
+by \eqref{primes} and the divisor bound on prime powers.
+
+When \(u\le Z_1^{1/4}\) and \(\Nm D_1\le\sqrt{Z_1}\), the next prime power exceeds \(\sqrt{Z_1}\). A power of this prime has norm between \(\sqrt{Z_1}\) and \(Z_1^{3/4}\). For each of \(O(Z_1^{1/4})\) primes use the least such power and the lattice count. The total \(O(M_0 Z_1^{-1/4})\) absorbs the loss \(H_0^{o(1)}\) in the weights.
+
+In the remaining case \(\Nm D_1>\sqrt{Z_1}\). Bin \(u\) by
+\(z_{i+1}<u\le z_i,\ z_i=Z_1^{1/i},\ i\ge4\).
+The remaining divisor weight is at most \(e^{C_1 i}\). Apply \eqref{small} at \(z_{i+1}\). For any fixed \(A>0\), when \(\log z_i\ge4A+2\),
+\begin{equation}\label{rankin}
+ \sum_{\substack{\Nm D_1>\sqrt{Z_1}\\
+                   \bp\mid D_1\ \Rightarrow\ \Nm\bp\le z_i}}
+            \frac{|\lambda(D_1)|}{\Nm D_1}
+       \ll_A e^{-A i/2}\log z_i.
+\end{equation}
+Multiply by \((\Nm D_1/\sqrt{Z_1})^{A/\log z_i}\). In the resulting Euler product the terms from powers of exponent at least two have bounded total log contribution. In the prime terms the change costs \(O_A(1)\) since
+\(p^{A/\log z_i}-1\ll_A\log p/\log z_i\) for \(p\le z_i\). Now take \(A>2C_1+2\) and sum the geometric majorant. For the remaining bins \(D_1\) is supported on a fixed finite set of primes. There are \(H_0^{o(1)}\) such \(D_1\) below the cutoff, and the trivial count \(O(M_0/\sqrt{Z_1})\) for each absorbs the full divisor loss. This proves the lemma.
+\end{proof}
+
+\subsection{The first sum}
+Choose
+\begin{equation}\label{length}
+              X=\frac{Q^2}{D L_0},\qquad
+              Y=\Nm\cc\cdot QD L_0 .
+\end{equation}
+In \eqref{afe} average the first sum as in \eqref{first}. Require \((\bn,\bq)=1\) throughout, then impose primitivity by M\"obius inversion over \(\ttt\mid\bq\). At each term of this inversion \eqref{orth} applies with \((b)=\bn/\ad\) and with \(g(t)=h(t)V_t(\Nm\bn/X)\). The contribution from \(x=1\) is precisely the stated main term up to \(O(Q^{-1/4})\), by \eqref{length} and \(H(\ad)\le(\log L_0)^{B_0}\). For all the other terms we must bound, up to the factor \(\phi(\ttt)/\phi^*(\bq)\),
+\[
+ \sum_{\substack{x\in\ad^{-1},\ x\ne0,1\\ x\equiv1\bmod\ttt}}
+   \frac{|\lambda((x)\ad)|}{\sqrt{\Nm((x)\ad)}}
+   (1+\|\ell(x)\|)^{-A}
+   (1+\Nm((x)\ad)/X)^{-A}.
+\]
+The Fourier decay follows by integration by parts in \(t\), including all the directional derivatives of the tests on their compact parameter set.
+
+For a dyadic norm interval \([H_0,2H_0]\), divide \(H\) into translates of a bounded unit-logarithm cell. In each cell multiply \(x\) by a suitable unit to return to the central cell. This keeps \(\bn=(x)\ad\) fixed and changes its generator's prescribed residue to another unit class. All coordinates then have absolute values \(O_K((H_0/\Nm\ad)^{1/d})\), and the weights over the cells sum to \(O_K(1)\) for \(A\) sufficiently large. For \(H_0\ge Q^{3/2}\), Lemma~\ref{sieve} gives a total over the dyadic intervals of
+\(O((\log L_0)^C\sqrt X/T)\).
+For the smaller intervals use \(H_0^{o(1)}(1+H_0/T)\) before division by \(\sqrt{H_0}\). The \(H_0/T\) term contributes \(O(Q^{3/4+o(1)}/T)\). The constant term for \(H_0\ge Q^{1/4}\) contributes \(O(Q^{-1/8+o(1)})\). Below that cutoff if \(T\le Q^{1/2}\) the normalizing factor \(\phi(\ttt)/\phi^*(\bq)\) saves a power of \(Q\). Otherwise \(x\ne1\) and \(x-1\in\ttt\ad_+^{-1}\) give
+\[
+      T/\Nm\ad_+\le |N_{K/\Q}(x-1)|
+         \le C_K e^{d\|\ell(x)\|}\max(1,H_0/\Nm\ad).
+\]
+Here use the sup norm for \(\ell\). Thus only cells of log size \(\gg L_0\) occur. To use their arbitrary log saving without a divisor loss in \(Q\), bound \(|\lambda(\bn)|\ll(\Nm\bn)^{1/4}\) in these smallest intervals so the dyadic majorants from the constant term are summable. These bounds, \eqref{ratio} and \eqref{length} give total error
+\begin{equation}\label{primal}
+        \ll (\log L_0)^C D\sqrt X/Q + O(L_0^{-10})
+                  \ll (\log L_0)^C\sqrt{D/L_0}.
+\end{equation}
+For the unweighted character sum in Theorem~\ref{main}, take \(\bn=\OO_K\) and use just the last, small-norm argument. This gives any fixed inverse log power for \(x\ne1\).
+
+\section{A finite calculation}
+For the rest of the proof use
+\begin{equation}\label{defKl}
+   \Kstar_\bq(z)=\frac{1}{Q\phi(\bq)}
+          \sum_{\xi\ {\rm primitive\ on}\ U_\bq}\tau(\xi)^3\,\xi(z)
+\end{equation}
+on units, extended by zero. Here primitive means having full conductor at each factor, with no condition on global units. These kernels multiply on the local factors with the chosen additive characters. Orthogonality and the absolute value \(\sqrt Q\) of a primitive Gauss sum give
+\begin{align}
+  \sum_{z\bmod\bq}|\Kstar_\bq(z)|^2&=Q\phi^*(\bq)/\phi(\bq)\le Q,\label{diag}\\
+  \sum_{z\bmod\bq}\Kstar_\bq(z)\ol{\Kstar_\bq(Bz)}
+     &=\frac{Q}{\phi(\bq)}\sum_{\xi\ {\rm primitive}}\ol{\xi(B)}
+                       \quad(B\in U_\bq).\label{const}
+\end{align}
+For clarity a multiplicative character on units extended by zero has additive Fourier transform of constant modulus on units, vanishing at nonunits when primitive, by multiplication by a unit in the appropriate kernel. Parseval gives the claimed Gauss norm.
+
+\begin{lem}\label{local}
+With \(B\) a unit, \(T_1\) any residue, put
+\[
+  S(B,T_1)=\sum_{z\bmod\bq}\Kstar_\bq(z)
+          \ol{\Kstar_\bq(Bz)}\,e_\bq(T_1z).
+\]
+For an absolute \(C_0\) we have
+\begin{equation}\label{cancellation}
+ \|\Kstar_\bq\|_\infty\le C_0^{\omega(\bq)},\qquad
+ |S(B,T_1)|\le C_0^{\omega(\bq)} Q^{2/3}
+                             \Nm(\bq,B-1,T_1).
+\end{equation}
+The last ideal is defined locally by minimum valuations.
+\end{lem}
+
+\begin{proof}
+Work at a single factor \(\bp^r\) of norm \(p^r\), where \(p\) denotes residue cardinality. Write \(\psi_r\) for the primitive additive character on \(R=\OO/\bp^r\). For \(z\) a unit, multiplicative orthogonality gives
+\begin{equation}\label{hyper}
+ \Kstar_{\bp^r}(z)=
+ \frac1{p^r}\sum_{a,b\in R^\times}
+   \psi_r\left(a+b+\frac{z}{ab}\right)
+          +\frac{1_{r=1}}{p(p-1)} .
+\end{equation}
+Indeed for \(r\ge2\) the imprimitive Gauss sums vanish by summing the last lifts. For \(r=1\) the omitted trivial character has Gauss sum \(-1\).
+
+For \(r=1\) the first term is the normalized three-variable Kloosterman sum. Use Deligne's bound of three and square-root cancellation for the two dilates with nonzero additive frequency, see \cite[\S3.3, Corollary 3.4]{fkm}. We recall why the estimate with nonzero additive frequency also holds over residue fields of arbitrary degree. The rank-three Kloosterman sheaf for the chosen additive character is pure of weight zero after normalization, tame at zero and of break \(1/3\) at infinity \cite[Chapter 4 and Chapter 11]{katz}. An arbitrary nontrivial additive character is obtained by a scalar change of the trace character, hence by a dilation in the product variable. The tensor of one dilate with the dual of another has all breaks at infinity at most \(1/3\). After tensoring with the nontrivial linear Artin--Schreier sheaf of break one, it has no geometric coinvariants. Its compactly supported cohomology in degree one has bounded dimension by the conductor formula, with degree two zero. The trace formula and the weight bound over the residue field give \(O(\sqrt p)\), exactly the nonzero-frequency argument needed here. The correction in \eqref{hyper} costs \(O(1)\). At frequency zero use \eqref{const}.
+
+For \(r\ge2\) we give the calculation, using residue characteristic prime to six. One has
+\begin{equation}\label{roots}
+       \Kstar_{\bp^r}(z)
+         =\kappa_r\sum_{\substack{x\in R^\times\\ x^3=z}}
+                                    \psi_r(3x),\qquad |\kappa_r|=1,
+\end{equation}
+where \(\kappa_r=1\) at even exponents. Write \(r=2m\) or \(2m+1\). Group the two variables first modulo \(\bp^{r-m}\), summing the lifts by additive orthogonality. The derivatives are \(1-z/(a^2 b),1-z/(ab^2)\), so a contribution requires \(a=b,\ a^3=z\bmod\bp^m\). Each root lifts uniquely all the way to \(R\) by Hensel's lemma. At even exponent the lifted block contributes \(p^{2m}\psi_r(3x)\) before normalization. At odd exponent write \(a=x+\varpi^m s,\ b=x+\varpi^m t\). The phase argument modulo \(\bp^{2m+1}\) is
+\[
+            3x+\varpi^{2m}x^{-1}(s^2+st+t^2).
+\]
+The two residue variables supply a nondegenerate quadratic Gauss sum divided by \(p\). Its modulus is one and it is independent of \(x\), since the form has dimension two and the scalar changes the determinant by a square. This proves \eqref{roots}.
+
+Use \eqref{roots} twice. Parametrizing by the first root and the ratio \(\rho\) of the second root to it yields
+\[
+        S(B,T_1)=\sum_{\rho^3=B}\sum_{x\in R^\times}
+                \psi_r\big(3(1-\rho)x+T_1 x^3\big).
+\]
+With \(I=\bp^m R\), translation by the square-zero ideal \(\bp^{r-m}R\) and orthogonality restrict the inner sum exactly to
+\(3(1-\rho)+3T_1 x^2\in I\). If \(x,y\) both satisfy the condition, subtracting the congruences and then cross-multiplying them by the opposite squares gives
+\[
+       T_1(y^2-x^2)\in I,\qquad (1-B)(y^2-x^2)\in I .
+\]
+For the latter use \(1-B=(1-\rho)(1+\rho+\rho^2)\). For \(C=T_1\) or \(1-B\), fix one such \(x\) if it exists. Since \(2x\) is a unit, at least one of \(y+x,y-x\) is invertible, so \(C(y-x)\in I\) or \(C(y+x)\in I\). This gives at most \(2|I|\cdot|\ker(C:R\to R)|\) choices for \(y\), since every nonempty fiber of multiplication by \(C\) is a coset of the kernel. Its kernel size equals its cokernel size, \(\Nm(\bp^r,C)\). Distinct cube roots of \(B\) have distinct reductions by Hensel's lemma, so there are at most three. Thus
+\[
+    |S(B,T_1)|\le 6p^{r-m}
+          \min\{\Nm(\bp^r,1-B),\Nm(\bp^r,T_1)\}.
+\]
+Use \(r-m\le 2r/3\). The minimum of the local norms is the norm of the three-way greatest common divisor. Multiplying proves \eqref{cancellation}.
+\end{proof}
+
+\section{Completion in a fractional ideal}
+Let \(I\) be any fractional ideal. Choose an additive identification \(I/\bq I\to\OO/\bq\) by local scalar multiplications, and write \(z(x)\) for the residue of \(x\) under this identification. For \(W\) supported on a fixed compact subset of \(K_\infty\), let
+\[
+    \mathcal S_B(W,U;I)=
+      \sum_{x\in I}W(x/U)\Kstar_\bq(z(x))\ol{\Kstar_\bq(Bz(x))},
+      \qquad V=U^d/\Nm I,\quad U>0 .
+\]
+This local use of \(U\) denotes a positive scale. The assumed weights are smooth and all constants can be taken uniform for bounded support and a fixed finite number of bounded derivatives. Write \(c_W\) for the integral of \(W\) divided by the covolume of \(\OO\).
+
+\begin{lem}\label{comp}
+For \(V\le Q L_0^{A_1}\) with \(A_1\) fixed, uniformly in \(I\) and the identifications,
+\begin{align}
+  \mathcal S_1(W,U;I)
+      &= c_W V\,\phi^*(\bq)/\phi(\bq)
+         +O\left(Q^{2/3+o(1)}(1+Q/V)\right),\label{auto}\\
+  |\mathcal S_B(W,U;I)|
+      &\ll Q^{2/3+o(1)}\,\Nm(\bq,B-1).\label{cross}
+\end{align}
+\end{lem}
+\begin{proof}
+Apply additive Fourier expansion on \(I/\bq I\), then Poisson summation with the trace pairing. Up to the fixed covolume factor, the result is
+\[
+       \frac VQ\sum_{\xi\in(\bq I)^\vee}
+                  \widehat W(U\xi)\, S(B,T_\xi).
+\]
+Here \(J^\vee=\bd_K^{-1}J^{-1}\), and \(T_\xi\) represents the additive character on the residue ring induced by the trace against \(\xi\), with the appropriate sign. The choice of sign is immaterial for the estimates. In \eqref{auto} the zero dual vector gives the asserted main term by \eqref{diag}. For a nonzero \(\xi\), divisibility \(D_1\mid(\bq,T_\xi)\) implies
+\(\xi\in D_1(\bq I)^\vee\): locally an additive character with parameter divisible by \(\bp^i\) is trivial on \(\bp^{r-i} I_\bp\). Consequently
+\[
+          \Nm(\bq,T_\xi)\ll_K Q\Nm I\,|N_{K/\Q}\xi|
+                      \ll_K (Q/V)\|U\xi\|^d.
+\]
+Points of \(U(\bq I)^\vee\) are separated by \(\gg_K(V/Q)^{1/d}\) by the norm bound. The sum of \((1+\|U\xi\|^d)|\widehat W(U\xi)|\) is therefore \(O(1+Q/V)\). Combining with Lemma~\ref{local} gives \eqref{auto}, and using just the \(B-1\) divisor for all \(\xi\) gives \eqref{cross}. Here \(C_0^{\omega(\bq)}\) and fixed powers of \(L_0\) are \(Q^{o(1)}\).
+\end{proof}
+
+\section{Breaking up the dual sum}\label{dual}
+Write \(\bb=C_\bq/\ad\), \(I=\bb^{-1}\) and let \(z(x)\) at \(\bp^r\Vert\bq\) be the residue of \(\varpi_\bp^{3r}x\) modulo \(\bp^r\) for \(x\in I\). This identifies \(I/\bq I\) with the residue ring. For \(\bn=(x)\bb\) prime to \(\bq\), the finite idele \(b_\bq b_\ad^{-1}b_\bn^{-1}\) has ideal \((x^{-1})\). Use the proof of \eqref{orth}, summing the \(t\)'s first for each primitive \(\xi\), with \(g(t)=h(t)e_\infty(t)V'_t(\Nm\bn/Y)\). This time the finite character sum, with the Gauss factors in \eqref{root}, gives \(\phi(\bq)\Kstar_\bq(z(x))/\sqrt Q\) by \eqref{defKl}. The torsion average still supplies \(1/w_K\) in summing over all generators. The resulting normalized dual term is exactly
+\begin{equation}\label{direct}
+ \frac{\zeta_\bq\phi(\bq)}{\sqrt Q\,\phi^*(\bq)}
+      \sum_{0\ne x\in I}
+       \frac{\ol{\lambda((x)\bb)}}{\sqrt{\Nm((x)\bb)}}
+                   \Kstar_\bq(z(x))\,\sig(x)
+            \widehat g(-\ell(x)).
+\end{equation}
+Here \(g\) depends on the displayed ideal. The extension by zero removes the coprimality condition. In particular ordinary finite-order character orthogonality alone is not used for the generator sum when the unit rank is positive.
+
+We give the estimate for a dyadic interval \(H_0\le\Nm((x)\bb)\le 2H_0\). Use a smooth dyadic partition and also a smooth partition on \(H\) by unit-log lattice translates of a fixed compact set. One such partition is obtained by dividing a nonnegative smooth bump, positive on a fundamental parallelepiped, by the positive sum of its translates. Return each cell to that compact set by multiplying by a unit. This changes the identification \(z\) by a unit, harmless in Lemma~\ref{comp}. The remaining scaled variables \(x/U,\ U^d=H_0/\Nm\bb\), belong to a fixed compact set in \(K_\infty^\times\). Apart from \(H_0^{-1/2}\) the smooth weights and a fixed number of their derivatives are bounded by
+\[
+              C_A(1+\|\nu\|)^{-A}(1+H_0/Y)^{-A}
+\]
+in the cell at log translate \(\nu\). This follows by Fourier decay in the log shape, with any needed derivatives, and the derivative bounds after \eqref{afe}. We can sum over the cells after a uniform estimate. In particular the varying norm of \(\bb\) costs nothing.
+
+We will use the following two elementary estimates on such a compact archimedean piece. The constants in them are uniform in \(\bb\) and the chosen identification, provided the latter is given by local scalar multiplication. Put \(\bn_x=(x)\bb\).
+\begin{align}
+  \sum_x^\#|\lambda(\bn_x)|^2&\ll H_0 ,\label{m2}\\
+  \sum_x^\#|\Kstar_\bq(z(x))|^2&\ll H_0
+       \quad (Q L_0^{-A_2}\le H_0\le Q L_0^{A_2}) .\label{k2}
+\end{align}
+The sharp sign denotes \(x\in I\) with \(x/U\) in a fixed compact subset of \(K_\infty^\times\). For \eqref{m2} each ideal occurs a bounded number of times by the unit lattice, so use \eqref{coeff}. For \eqref{k2} take a smooth nonnegative majorant in \eqref{auto}. The exponent \(A_2\) here and in the next proposition may be any fixed positive number.
+
+\begin{prop}\label{bil}
+Let \(W\) be smooth on \(K_\infty\), supported on a fixed compact subset of \(K_\infty^\times\) and with bounded derivatives up to a sufficiently large fixed order depending on \(K\). Then, for \(Q L_0^{-A_2}\le H_0\le Q L_0^{A_2}\),
+\begin{equation}\label{target}
+   \sum_{x\in I} W(x/U)\,\ol{\lambda(\bn_x)}\,
+          \Kstar_\bq(z(x))\ll H_0\frac{\log L_0}{L_0} .
+\end{equation}
+Throughout, a term at \(x=0\) with vanishing test is omitted.
+\end{prop}
+
+\subsection{The part without a medium prime}
+Take \(P_0=L_0^{20}\), \(P_1=Q^\kappa\) for a sufficiently small constant \(\kappa>0\). Let \(\PP\) be the prime ideals of norm in \([P_0,P_1]\) not dividing \(\bq\). Define \(r(\bn)=\#\{\bl\in\PP:\bl\mid\bn\}\). We claim
+\begin{align}
+ \sum_{x:\,r(\bn_x)=0}^\#|\lambda(\bn_x)|^2
+        &\ll H_0\frac{\log L_0}{L_0},\label{rough1}\\
+ \sum_{x:\,r(\bn_x)=0}^\#|\Kstar_\bq(z(x))|^2
+        &\ll H_0\frac{\log L_0}{L_0}.\label{rough2}
+\end{align}
+Together these give the required estimate for this part by Cauchy--Schwarz.
+
+For \eqref{rough1} use the bounded generator multiplicity. The small-prime part \(\bn_0\) of \(\bn\), comprising prime powers of norm of the \emph{prime} below \(P_0\), can first be restricted to \(\Nm\bn_0\le Q^{1/4}\). Indeed use the estimate \eqref{coeff} on the remaining factor and Rankin's trick on \(\bn_0\), increasing the inverse-norm exponent in the numerator by \(1/\log P_0\). By \eqref{primes} the cost is
+\(O(H_0\log P_0 \exp(-L_0/(4\log P_0)))\),
+using the same argument as \eqref{rankin} with \(|\lambda|^2\). For large \(Q\) one could have primes in the interval \([P_0,P_1]\) dividing \(\bq\), which were omitted from \(\PP\). Here and below in estimating \eqref{target} we may restrict \eqref{rough1} to \((\bn_x,\bq)=1\) since the kernel vanishes otherwise. Even without this restriction, include those omitted primes with the small primes in the preceding Rankin argument using instead the following bound. The total contribution for ideals divisible by any one such prime is
+\[
+ \ll H_0\sum_{\substack{\bp\mid\bq\\\Nm\bp\ge P_0}}
+            \sum_{j\ge1}\frac{\tau_3(\bp^j)^2}{(\Nm\bp)^j}
+     \ll H_0\omega(\bq)/P_0
+\]
+by splitting off its full power. Discard them before using the Rankin argument.
+
+The remaining large-prime part has boundedly many prime factors with multiplicities, so its \(|\lambda|^2\) weight is bounded. There are \(O_K(V/\log Q)\) ideals of norm at most \(V\) with all prime divisors larger than \(Q^\kappa\), for \(V\) between \(Q^{2/3}\) and \(Q^2\). Indeed separate the unit ideal and sum on a last prime of norm at least \(Q^\kappa\) using the prime ideal theorem. For the other factors the sum of reciprocal norms is \(O_{K,\kappa}(1)\) by the Euler product over this range. Take \(V\asymp H_0/\Nm\bn_0\), and use
+\(\sum_{\bn_0}|\lambda(\bn_0)|^2/\Nm\bn_0\ll\log P_0\)
+by \eqref{primes}. This proves \eqref{rough1}.
+
+For \eqref{rough2}, take a smooth nonnegative majorant of the compact piece. Impose \(r(\bn_x)=0\) by the upper sieve \eqref{sel} with \(\mathcal P_1=\PP\) and \(Z=Q^{1/100}\). On expanding the square, a divisibility condition by \(g=[e,f]\) restricts \(x\) to \(g I\). Since \(g\) is prime to \(\bq\) the same local residue map works. Formula \eqref{auto} on \(g I\) gives main term
+\(c_W H_0\phi^*(\bq)/(\Nm g\,\phi(\bq))\)
+and error \(O(Q^{2/3+o(1)}Z^2)\). Even after summing over \(O_K(Z^2)\) pairs the errors save a fixed power. Take \(2C_K\kappa<1/100\) as in Section~\ref{shiu}. Then \(G\gg\log P_1/\log P_0\) by Mertens' estimate and the same mean-log bound, since the excluded primes dividing \(\bq\) have total reciprocal norm \(O(\omega(\bq)/P_0)\) in this interval. This proves \eqref{rough2}. In particular the sup norm \(C_0^{\omega(\bq)}\) has not been charged against this logarithmic saving.
+
+\subsection{The bilinear part}
+For \(r(\bn)>0\) write \(1=\sum_{\bl\mid\bn,\ \bl\in\PP}1/r(\bn)\). Up to an error \(O(H_0P_0^{-1/2})\) in \eqref{target}, we can replace \(\ol{\lambda(\bn)}\) on this part by
+\[
+      \sum_{\substack{\bl\mm=\bn\\\bl\in\PP}}
+           \ol{\lambda(\bl)}\,
+               \frac{\ol{\lambda(\mm)}}{1+r(\mm)} .
+\]
+Indeed an individual summand changes only for \(\bl^2\mid\bn\), and both weights are \(\le1/r(\bn)\). The squared coefficient error is bounded by twice the sum over such \(\bl\) of
+\(|\lambda(\bn)|^2+9|\lambda(\bn/\bl)|^2\)
+by weighted Cauchy--Schwarz. Splitting off the full prime power as above gives total \(O(H_0/P_0)\) by \eqref{coeff}, the bounded generator multiplicity and the sum of reciprocal squares. Use \eqref{k2}.
+
+Divide the primes into dyadic intervals \([P,2P]\) and ideal classes. For a single class in one interval put
+\[
+  T_\bl(\mm)=\sum_{(x)\bb=\bl\mm}W(x/U)\Kstar_\bq(z(x)).
+\]
+On this part Cauchy--Schwarz in \(\mm\) and \eqref{coeff} bound the square of the sum by
+\begin{equation}\label{cs}
+       O(H_0/P)
+       \sum_{\mm}\left|\sum_{\bl}\ol{\lambda(\bl)}T_\bl(\mm)\right|^2.
+\end{equation}
+We may take all integral \(\mm\) in the second factor, since the weights impose the norm range. For a diagonal pair the inner product of the vectors \(T_\bl\) is \(O(H_0/P)\). Use bounded multiplicity and \eqref{auto} on \(\bl I\), for which \(V=H_0/\Nm\bl\). Its error \(O(Q^{2/3+o(1)}P)\) is acceptable for \(\kappa<1/6\).
+
+For two distinct primes in the class take a generator \(\alpha\) of \(\bl'/\bl\) with all absolute values and their inverses bounded in terms of \(K\), by the unit lattice and the dyadic range. In the cross product, if \(x\) is the first generator, the second must be \(\alpha u x\), \(u\in\OO_K^\times\). Only a bounded set of units can occur by the compact support away from all coordinate hyperplanes. Conversely, every \(0\ne x\in\bl I\) gives one integral \(\mm\) via \((x)\bb=\bl\mm\). The cross product is therefore a bounded sum of the expressions in \eqref{cross} for \(\bl I\), with weight \(W(v)\ol{W(\alpha u v)}\) and \(B=\alpha u\bmod\bq\). The factor \(\alpha u\) is a unit at the conductor. Since \(\bl\ne\bl'\),
+\[
+        0\ne (1-\alpha u)\bl\subseteq\OO_K,\qquad
+        \Nm(\bq,1-\alpha u)\le\Nm((1-\alpha u)\bl)\ll P .
+\]
+Thus each cross product is \(O(Q^{2/3+o(1)}P)\). This bound uses no lower bound for a distance between the archimedean arguments of two generators.
+
+There are \(O(P)\) primes in the interval and \(|\lambda(\bl)|\le3\). Taking the square root in \eqref{cs}, the absolute value of the bilinear sum is
+\[
+     O\left(\frac{H_0}{\sqrt P}
+                +H_0^{1/2}Q^{1/3+o(1)}P\right)
+\]
+after the diagonal and off-diagonal estimates. Summing over dyadic intervals and the fixed class group gives \(O(H_0 L_0^{-9})\) for sufficiently small \(\kappa\). This and the estimate for \(r(\bn)=0\) prove Proposition~\ref{bil}.
+
+\subsection{Conclusion of the first moment}
+In \eqref{direct} take first \(Q L_0^{-A_2}\le H_0\le Q L_0^{A_2}\), for a sufficiently large fixed \(A_2\). By Proposition~\ref{bil} these intervals contribute
+\[
+ \ll (\log L_0)^C Q^{-1/2} \frac{\log L_0}{L_0}
+            \sum_{H_0\text{ dyadic}}\sqrt{H_0}(1+H_0/Y)^{-3}
+      \ll (\log L_0)^{C+1}\sqrt{D/L_0}.
+\]
+Outside this range use \eqref{m2}, the count \(O(1+H_0)\) and
+\(\|\Kstar_\bq\|_\infty\le C_0^{\omega(\bq)}\le L_0^{C_2}\).
+Below the range take \(A_2>2C_2+30\) and note \(H_0\gg1\). Above the range use rapid decay and \(Y\ll Q L_0^2\). The sum outside is \(O(L_0^{-10})\). These bounds sum over the log cells with their displayed weights. Together with \eqref{primal} this proves Theorem~\ref{main}.
+
+\section{Determination and large values}
+\begin{proof}[Proof of Corollary~\ref{det}]
+Take a nonnegative smooth \(h\) in the window with nonzero integral. Write \(Z=\log L_0\). If \(\pi_1,\pi_2\) are inequivalent, the Rankin--Selberg product for \(\pi_1\) and \(\widetilde\pi_2\) has no pole at one. Let its order there be \(a\ge0\). Taking real parts of its logarithm on the real axis at \(1+1/\log x\) and truncating as in \eqref{primes} gives
+\[
+   \sum_{\Nm\bp\le x}\frac{|\lambda_1(\bp)-\lambda_2(\bp)|^2}{\Nm\bp}
+                   =(2+2a)\log\log x+O(1).
+\]
+The finitely many excluded local factors are regular and nonzero at one. By taking \(B_1>1\) sufficiently large we can make the sum restricted to \(Z<\Nm\bp\le Z^{B_1}\) exceed any prescribed fixed constant for all large \(Z\). The loss from primes dividing \(\bq\) is at most \(36\omega(\bq)/Z=O(1)\). At all remaining primes in this interval the assumed equality and \eqref{first} give
+\[
+        |\lambda_1(\bp)-\lambda_2(\bp)|
+             \ll Z^{C+B_1/2}L_0^{-\eta/2}.
+\]
+This tends to zero fast enough for the restricted reciprocal-prime sum to tend to zero, a contradiction.
+\end{proof}
+
+\begin{lem}\label{second}
+For any fixed bounded archimedean window,
+\[
+              \sum_{\chi\ {\rm in\ window}}^{*}
+                  |L(1/2,\pi\otimes\chi)|^2\ll Q^{3/2}.
+\]
+\end{lem}
+\begin{proof}
+Use \eqref{afe} with both lengths \((\Nm C_\bq)^{1/2}\). Separate the two parts by the triangle inequality in the Euclidean norm over characters. The root number has modulus one. For a dyadic interval of norms \(H_0\le\Nm\bn<2H_0\), insert a nonnegative smooth majorant of the window and sum each squared Dirichlet polynomial over all characters modulo \(\bq\), using the same test at imprimitive characters and restricting ideals to \((\bn,\bq)=1\). Apply \eqref{orth} to the product with the conjugate. By the derivative bounds the kernel between \(\bn,\mm\) in the interval is bounded by
+\[
+ C_A Q(1+H_0/Q^{3/2})^{-A}
+ \sum_{\substack{(x)=\bn/\mm\\ x\equiv1\bmod\bq}}
+                       (1+\|\ell(x)\|)^{-A}.
+\]
+With \(\mm\) fixed, the sum over \(\bn\) of just the sum over generators is \(O(1+H_0/Q)\). Indeed \(x\in\mm^{-1}\) and after balancing each log cell the box has bounded size and the lattice is \(\bq\mm^{-1}\), so use \eqref{geo}. The same holds with \(\bn\) fixed by inversion. The row and column bound and \eqref{coeff} give a squared norm at most
+\(C_A(Q+H_0)(1+H_0/Q^{3/2})^{-A}\)
+on this interval, using \(2|ab|\le |a|^2+|b|^2\) for the two coefficients normalized by the square roots of the ideal norms. Summing the square roots of these bounds gives \(O(Q^{3/4})\), which proves the lemma.
+\end{proof}
+
+\begin{proof}[Proof of Corollary~\ref{count}]
+Again use a nonnegative \(h\) in the window, this time of integral one. For \(Z=\log L_0\) choose
+\[
+   \mathcal R=\{\bp\nmid\bq: Z<\Nm\bp\le Z^{B_1}\},
+   \qquad S=\sum_{\bp\in\mathcal R}|\lambda(\bp)|^2/\Nm\bp.
+\]
+By \eqref{primes}, with its bounded-error equality for squares, \(S\) exceeds any prescribed fixed constant for all large \(Q\) by increasing the fixed \(B_1\), even after deleting primes dividing \(\bq\). Define
+\[
+   R(\chi)=1+\frac{e^{\im\theta}}{\sqrt S}
+             \sum_{\bp\in\mathcal R}
+                  \frac{\ol{\lambda(\bp)}}{\sqrt{\Nm\bp}}\ol{\chi(\bp)}.
+\]
+Let \(\mathbb E\) denote summation with the weight \(w_K h(t_\chi)/(h_K\phi^*(\bq))\). Then
+\begin{align*}
+   \mathbb E |R|^2&=2+o(1),\\
+   \mathbb E |R|^2 L(1/2,\pi\otimes\chi)&=2+e^{\im\theta}\sqrt S+o(1).
+\end{align*}
+Indeed the cross terms for distinct primes have nonintegral ratio and the single conjugate polynomial in the expansion has reciprocal prime indices, also nonintegral. All errors sum to \(o(1)\) since there are only \(O(Z^{2B_1})\) terms and Theorem~\ref{main} allows this fixed exponent with \(B_0=2B_1\).
+
+Projecting onto direction \(\theta\) gives
+\[
+ \mathbb E |R|^2\big(\rh(e^{-\im\theta}L(1/2,\pi\otimes\chi))-B\big)
+        =2\cos\theta+\sqrt S-2B+o(1)>1
+\]
+for our choice of \(B_1\). The characters exceeding the threshold alone contribute at least one. Since \(\sup|R|^2\ll Z^{C}\), Cauchy--Schwarz and Lemma~\ref{second} give for their number \(N_B\)
+\[
+              \phi^*(\bq)\ll Z^C \sqrt{N_B}\,Q^{3/4}.
+\]
+Use \eqref{ratio}. For bounded \(\omega(\bq)\) one may use a fixed finite set of primes of sufficiently large total mass and delete the prime divisors of \(\bq\). This keeps \(S\) sufficiently large with \(\sup|R|\) bounded independently of \(Q\), and \(\phi^*(\bq)\gg Q\). This proves the result.
+\end{proof}
+
+\section{Almost all conductors without temperedness}\label{almost}
+We prove Theorem~\ref{avg}. Here and through Section~\ref{win} we drop the temperedness assumption on the cuspidal representation. Set
+\[
+  R_0\le Q<2R_0,\quad L=\log R_0,\quad Z=\log L,\quad
+  b=9/5,\quad X=Q^2/L^b,\quad Y=\Nm\cc\cdot QL^b.
+\]
+In estimates here \(L\) without arguments is the logarithm. Write \(p=\Nm\bp\).
+
+\subsection{Prime and prime power bounds}
+By the bounds towards Ramanujan \cite[\S\S4--6]{bb}, we can fix \(0<\vartheta<1/2\) bounding the local exponents in absolute value. Put \(\Delta=1-2\vartheta>0\). In particular every inverse root of a finite Euler factor has size at most \(p^\vartheta\). At infinity the gamma factors in \eqref{afe} allow \(1+O(u^c)\) for some fixed \(c>0\) at zero, with the same statement for derivatives of the error, by shifting a sufficiently small distance. The omitted finite factors of the Rankin--Selberg product are regular and nonzero on \(\rh s=1\), by the local parameter bounds. No power of the conductor is lost in these assertions.
+
+We retain the second bound of \eqref{coeff}. Indeed use the same Schur majorization outside the fixed ramified set, where the incomplete product has nonnegative coefficients and at most a simple pole on the line of absolute convergence at one, with no other poles on the line. The mean bound follows by Wiener--Ikehara, and the finitely many omitted prime powers are summable with inverse norm by \(\vartheta<1/2\).
+
+For the unramified Rankin--Selberg product \(F(s)\) of \(\pi\) against its dual, the logarithmic coefficients are nonnegative. We have
+\begin{equation}\label{cheb}
+           \sum_{p\le x}|\lambda(\bp)|^2\log p \ll x .
+\end{equation}
+Indeed \(F\) has no zero on \(\rh s=1\). If \(F(1+\im t)=0,\ t\ne0\), use \(3+4\cos v+\cos(2v)\ge0\) in the convergent logarithm. For real \(\sigma>1\) this gives
+\[
+                F(\sigma)^3 |F(\sigma+\im t)|^4
+                        |F(\sigma+2\im t)|\ge1.
+\]
+The left side would tend to zero by the simple pole and the absence of other poles on that line. Apply Wiener--Ikehara to \(-F'/F\), dropping the nonnegative higher powers. This gives \eqref{cheb} after allowing the fixed ramified primes.
+
+At a good prime put \(M_\bp=1+|\lambda(\bp)|\). In degree three, the maximum modulus \(m_\bp\) of the Satake parameters is \(\le 2M_\bp\). Indeed the multiset is invariant under inverse conjugation. If \(m_\bp>1\) there is one parameter of modulus \(m_\bp\), one of modulus \(1\), and one of modulus \(1/m_\bp\). Use the triangle inequality. Consequently for \(j\ge1\)
+\[
+   |\lambda(\bp^j)| \ll (j+1)^2 M_\bp p^{(j-1)\vartheta},
+    \qquad \left|\sum_i\alpha_{\bp,i}^{\,j}\right|
+                        \ll M_\bp p^{(j-1)\vartheta}.
+\]
+Here \(\alpha_{\bp,i}\) are the Satake parameters. Hence
+\begin{equation}\label{power}
+ \sum_{p>P}\sum_{j\ge2}
+     \frac{|\lambda(\bp^j)|^2+|\lambda(\bp)|^2|\lambda(\bp^{j-1})|^2}{p^j}
+       \ll P^{-\Delta} \qquad(P\ \text{sufficiently large}).
+\end{equation}
+For the second term bound the first factor by \(9p^{2\vartheta}\). The sum over \(j\) is \(O(M_\bp^2 p^{-1-\Delta})\) and \eqref{cheb} suffices. The same proof bounds the higher powers in \(\log F\) absolutely, also for two fixed forms by Cauchy--Schwarz. The truncated prime comparisons of \eqref{primes} and Corollary~\ref{det} now follow as before. In the truncation use \eqref{cheb} and partial summation in place of the pointwise bound. For example the change up to \(x\) costs \(O((\log x)^{-1}\sum_{p\le x}M_\bp^2\log p/p)=O(1)\), and the tail at \(1+1/\log x\) is \(O(1)\) by the integral of \(t^{-1-1/\log x}/\log t\) above \(x\).
+
+\subsection{The second sum is still small}
+We use the individual estimate of Section~\ref{dual} for \(\omega(\bq)\le (21/20)Z\), which loses a density-zero set by the variance calculation. This restriction includes all the prime conductors under discussion. Put \(P_0=L^J\), with \(J>30+10/\Delta\) fixed. We detail the adjustments to Proposition~\ref{bil}.
+
+In \eqref{rough1} one may restrict to \((\bn_x,\bq)=1\), since \(\Kstar_\bq\) vanishes otherwise. In the Rankin estimate for the small-prime part the higher power terms stay bounded after multiplying the weights by \((\Nm\bn_0)^{1/\log P_0}\). For large \(P_0\) the geometric sum at each good prime from exponent two up is \(O(M_\bp^2/p^{1+\Delta/2})\). The finitely many bad primes are harmless as well. The change at exponent one costs \(O(1)\) by \eqref{cheb}. For the large-prime part, the analogue of the last-prime count is
+\[
+  \sum_{\substack{\Nm\mm\le V\\\bp\mid\mm\ \Rightarrow\ p>Q^\kappa}}
+         |\lambda(\mm)|^2\ll V/\log Q\qquad (Q^{2/3}\le V\le Q^2).
+\]
+For repeated primes remove their entire power and use \eqref{power} and the mean-square bound. For squarefree products other than the unit ideal, sum on a last prime using \eqref{cheb} and \(\log p\ge\kappa\log Q\). The remaining reciprocal product is bounded by \(\prod_{Q^\kappa<p\le Q^2}(1+|\lambda(\bp)|^2/p)=O(1)\) by the bounded-error prime comparison. This gives \eqref{rough1} on the required support. The proof of \eqref{rough2} is unchanged.
+
+The squared coefficient error in the bilinear decomposition is now \(O(H_0P_0^{-\Delta})\), using \(|\lambda(\bl)|^2\) in place of \(9\) before applying \eqref{power}. In \eqref{cs} we have \(\sum_{\bl}|\lambda(\bl)|^2\ll P\) by \eqref{cheb}, hence \(\sum_{\bl}|\lambda(\bl)|\ll P\) as well. This gives exactly the same diagonal and cross bounds. Thus Proposition~\ref{bil} holds on this family, and the argument following the proposition gives the following bound for \eqref{direct} at the present lengths:
+\begin{equation}\label{avgdual}
+                      \ll Z^C L^{b/2-1}=Z^C L^{-1/10}.
+\end{equation}
+All estimates here are uniform in the fractional test ideal of Theorem~\ref{avg}.
+
+\subsection{Pairs of conductor divisors}
+Let \(\mathcal D\) denote the conductors in the interval with the coprimality and \(\omega\) restrictions above, in one of the two families. Write \(M=\#\mathcal D\). Thus \(M\asymp R_0\) in the first case and \(M\asymp R_0/L\) in the prime case. Put
+\[
+        \beta=\frac18+\frac{21}{20}\log 2 < \frac{9}{10}.
+\]
+We need the following elementary inequality:
+\begin{equation}\label{pairs}
+ \frac{1}{M^2}\sum_{\bq,\bq'\in\mathcal D}
+       \sum_{\ttt\mid\bq,\,\ttt'\mid\bq'} \Nm(\ttt,\ttt')
+                  \ll Z^C L^{2\beta}.
+\end{equation}
+For prime moduli the left side is \(O(1+R_0/M)=O(L)\). In the other case insert \(2^{-\omega(\bq)-\omega(\bq')}\), paying at most \(L^{(21/10)\log 2}\), and enlarge to all ideals up to \(2R_0\). Expand the greatest common divisor using the totient sum as in \eqref{sel}. The weighted numerator is then
+\[
+ \sum_{\Nm g\le 2R_0}\phi(g)
+     \left(\sum_{\Nm v\le 2R_0/\Nm g}
+          2^{-\omega(gv)}\tau_2(v)\right)^2.
+\]
+The inner sum is
+\(\ll 2^{-\omega(g)}(R_0/\Nm g) Z^C\).
+To see this, remove \(2^{-\omega(g)}\). The remaining multiplicative weight has value \(j+1\) at \(\bp^j\), \(j\ge1\), if \(\bp\mid g\), and \((j+1)/2\) otherwise. Its convolution with the M\"obius function is nonnegative, equals zero at primes outside \(g\), and is at most one at all positive prime powers. Sum this convolution divided by norm using the Euler product, which is \(O(Z^C)\) since \(\prod_{\bp\mid g}(1-1/p)^{-1}\ll Z^C\) by the reasoning of \eqref{ratio}. Sum the other factor, the constant-one function, by the ideal count. Finally
+\[
+ \sum_{\Nm g\le2R_0}\frac{4^{-\omega(g)}}{\Nm g}
+      \le\prod_{p\le2R_0}\left(1+\frac{1}{4(p-1)}\right)
+          \ll L^{1/4}.
+\]
+This proves \eqref{pairs}. The saving relies on the restriction to a typical number of prime factors before introducing the weights.
+
+\subsection{Averaging the first sum}
+Fix \(\ad\), allowing \(H(\ad)\le (2Z)^{B_0}\). Omit the conductors not prime to \(\ad\) from the numerator of the average but keep the denominator \(M\). The term \(x=1\) gives the main term, with a power-saving error by the estimate for the test at zero. For a dyadic \(H_0\ge 1\) and a unit-log cell at \(\nu\), let \(\mathcal X\) comprise the original \(x\in\ad^{-1}\), \(x\ne0,1\), with \(\Nm((x)\ad)\) in that interval and \(\ell(x)\) in that cell. For \(x\in\mathcal X\) put
+\[
+          A(x)=\frac{1}{M}\sum_{\substack{\bq\in\mathcal D\\(\bq,\ad)=1}}
+             \sum_{\substack{\ttt\mid\bq\\x\equiv1\bmod\ttt}}
+                        \frac{\Nm\ttt}{Q}.
+\]
+Taking absolute values in the primitive projection, applying \eqref{ratio} and Cauchy--Schwarz, we bound the mean of the absolute off-diagonal contribution from this cell by
+\begin{equation}\label{acell}
+ C_N Z^C (1+\|\nu\|)^{-N}(1+H_0 L^b/R_0^2)^{-N}
+                       \left(\sum_{x\in\mathcal X} A(x)^2\right)^{1/2}
+\end{equation}
+for every \(N>0\). Indeed \(\sum_{x\in\mathcal X}|\lambda((x)\ad)|^2/H_0\ll1\) by the second bound of \eqref{coeff} and bounded generator multiplicity. This use of Cauchy--Schwarz is across the generators after forming a nonnegative mean over the conductors.
+
+On expanding the square, a pair of divisors \(\ttt,\ttt'\) specifies a common residue modulo \(g=[\ttt,\ttt']\). Translate the cell back by a unit. The lattice count is \(O(1+H_0/\Nm g)\). We also have, if there is a solution in the original cell,
+\[
+      \Nm g\le \Nm\ad_+\,|N_{K/\Q}(x-1)|
+                    \ll Z^{C} e^{c_1\|\nu\|} H_0,
+\]
+since \(x\ne1\). Thus the count is bounded both by the previous estimate and by \(O(Z^{C} e^{c_1\|\nu\|} H_0/\Nm g)\). For the \(H_0/\Nm g\) term use
+\(\Nm\ttt\,\Nm\ttt'/\Nm g=\Nm(\ttt,\ttt')\) and \eqref{pairs}. For the boundary term one can simply use \(\sum_{\ttt\mid\bq}\Nm\ttt/Q\ll Z^C\). Together these give
+\begin{equation}\label{twocell}
+   \left(\sum_{x\in\mathcal X} A(x)^2\right)^{1/2}
+     \ll Z^C\min\{1+J_0,\ e^{c_2\|\nu\|} J_0\},
+                \qquad J_0= L^\beta \sqrt{H_0}/R_0 ,
+\end{equation}
+where \(c_2>0\) is fixed.
+
+We spell out the summation of the boundary term, since a factor \(L\) here would lose the saving. For \(\|\nu\|\le c_3 Z\) use the exponential bound with \(c_3>0\) so small that \(\beta+c_2c_3<b/2\). The sum in \(H_0\) of \(J_0\) with the decay in \eqref{acell} is \(O(L^{\beta-b/2})\). This region therefore saves a fixed power of \(L\). For \(\|\nu\|>c_3 Z\), the exponential bound still gives a bounded dyadic sum when \(H_0\le R_0^2 L^{-4} e^{-2c_2\|\nu\|}\). Above this cutoff use \(1+J_0\). The sum of the constant term with the norm decay is \(O(1+Z+\|\nu\|)\) by counting dyadic intervals up to \(R_0^2/L^b\) and taking a geometric tail. The polynomial decrease in \(\nu\) now yields \(O_A(Z^{-A})\) in total for every prescribed \(A\), choosing \(N\) large enough. This proves the stated mean absolute bound for the first sum.
+
+Combine this estimate with \eqref{avgdual}. There are \(O_{B_0}(Z^{2B_0})\) possible fractional test ideals by the ideal count. Apply Markov's inequality with an arbitrarily large inverse power of \(Z\) and take their union, respecting the coprimality restriction on each. This proves part (i) outside \(o(M)\) exceptions on the dyadic interval. Dyadic summation gives the relative natural density assertion.
+
+\subsection{A second moment over conductors}
+We record the large sieve argument to account for the choice of archimedean representatives. For any fixed bounded window we claim
+\begin{equation}\label{allsecond}
+  \sum_{R_0\le\Nm\bq<2R_0} \ \sum_{\chi\ {\rm in\ window}}^*
+                    |L(1/2,\pi\otimes\chi)|^2 \ll R_0^2 L .
+\end{equation}
+The outer sum retains the fixed coprimality conditions. We use no \(\omega\) restriction here.
+
+First let \(I\) be a fixed fractional ideal. For each modulus take the primitive additive characters on \(I/\bq I\), meaning characters that do not factor through a proper divisor. For \(a_x\) supported on \(x\in I\) with \(\|x\|\le C H_0^{1/d}\), \(H_0\ge1\), we have
+\begin{equation}\label{addls}
+ \sum_{\bq}\sum_{\gamma\ {\rm primitive}}
+         \left|\sum_x a_x\gamma(x)\right|^2
+         \ll_{C,I,K} (R_0^2+H_0)\sum_x|a_x|^2 .
+\end{equation}
+Indeed the frequency classes \(\xi\) modulo \(I^\vee\) have exact denominator ideal \(\bq=\{a\in\OO:a\xi\in I^\vee\}\). Distinct classes are separated modulo \(I^\vee\) by \(\gg_{I,K} R_0^{-2/d}\), since their differences, including any lattice translate, are nonzero in \((\bq\bq')^{-1}I^\vee\). Apply duality to the matrix of characters, majorizing the spatial support by a nonnegative smooth cutoff at scale \(H_0^{1/d}\). Poisson summation bounds each Gram entry by
+\[
+  \ll_N H_0\sum_{v\in I^\vee}
+          (1+H_0^{1/d}\|\xi-\xi'+v\|)^{-N}.
+\]
+Packing the separated points gives row and column sums \(O(H_0+R_0^2)\) for \(N>d\). This proves \eqref{addls} by the row and column bound.
+
+For the multiplicative version take any local scalar identification \(z:I/\bq I\longrightarrow\OO/\bq\). Then
+\[
+  \sum_{\bq}\sum_{\xi\ {\rm primitive\ on}\ U_\bq}
+        \left|\sum_x a_x \xi(z(x))^{-1}\right|^2
+   \ll (R_0^2+H_0)\sum_x |a_x|^2 ,
+\]
+where the inverse character is extended by zero. In fact
+\(\sum_{u\in U_\bq}\xi(u)e_\bq(u z(x))\)
+is this inverse character times a Gauss sum of modulus \(\sqrt Q\). After squaring, enlarge to all \(\xi\) in the numerator and apply character orthogonality. The resulting factor \(\phi(\bq)/Q\) is at most one, and the additive characters indexed by \(u\) are primitive, giving the assertion by \eqref{addls}.
+
+Choose a fixed integral representative \(\bb\) in each ideal class and put \(I=\bb^{-1}\). For each integral \(\bn\) of this class choose one generator \(x\in I\) with \(\bn=(x)\bb\) and \(\ell(x)\) in a bounded log cell. At primes dividing \(\bq\) let \(z(x)\) be the residue of \(b_\bb x\), where \(b_\bb\) is the fixed finite representative of \(\bb\). This gives the required local scalar identification even if \(\bb\) and \(\bq\) share primes. For \(\bn\) prime to \(\bq\) one has
+\[
+     \chi(\bn)=\chi_f(b_\bb)\xi(z(x))^{-1}
+                      \sig(x)^{-1} e^{-\im\langle t_\chi,\ell(x)\rangle}.
+\]
+This follows by factoring \(b_\bn\) as \(x b_\bb\) times a finite unit. Both sides have the same zero extension. Each primitive \(\xi\) occurs a bounded number of times in the window by the coset description preceding \eqref{orth}. The factor \(\chi_f(b_\bb)\) is constant in this class for a given character and has modulus one.
+
+Use the balanced lengths in \eqref{afe}. In the first piece take all norms up to \(H_0=R_0^{3/2}\) at once. The remaining weights on each \(\lambda(\bn)/\sqrt{\Nm\bn}\) besides the residue character and constant factor are smooth functions of \(t\) and \(s=Q/R_0\) on a fixed compact box, with uniformly bounded derivatives. This follows from bounded \(\ell(x)\) and the derivative estimates for \(V_t\) on bounded arguments down to zero. Insert a smooth cutoff equal to one on the box and expand in a Fourier series on a larger box with periodic boundary conditions. The coefficient at each mode \(k\) is \(O_N((1+\|k\|)^{-N})\), uniformly in \(\bn,R_0\). The Fourier phases are common to all ideals in the class for each character. The multiplicative estimate and the triangle inequality in the Euclidean norm over the family therefore give squared norm
+\[
+          \ll R_0^2\sum_{\Nm\bn\le R_0^{3/2}}
+                             |\lambda(\bn)|^2/\Nm\bn \ll R_0^2 L .
+\]
+The support condition on \(x\) follows from the choice of log cell. For the dyadic tails with norms comparable to \(H_0>R_0^{3/2}\) the squared bounds are \(O_N((R_0^2+H_0)(H_0/R_0^{3/2})^{-N})\) by the same proof and rapid decay. Their square roots sum to \(O(R_0)\). The dual part of \eqref{afe} obeys the same estimates by conjugation of characters and the modulus-one root factor. Sum also over the fixed class group. This proves \eqref{allsecond}.
+
+\subsection{Deductions for the two families}
+We first give the count with the powers of \(L_0\) in Theorem~\ref{avg}. Fix an arbitrarily small \(\epsilon>0\). For all but \(O(\epsilon M)\) conductors the individual second moment is \(O_\epsilon(R_0^2 L/M)\) by \eqref{allsecond}. On deleting another \(O(\epsilon M)\) we have \(\phi^*(\bq)\gg_\epsilon Q\). Indeed for the ideal family the mean of \(\sum_{\bp\mid\bq}1/p\) is \(O(1)\) by the count of multiples, and for prime conductors the claim is automatic.
+
+Choose a fixed finite set of good primes with \(\sum |\lambda(\bp)|^2/p\) as large as needed in Corollary~\ref{count}, plus one. We may take the primes beyond a bound depending on \(\epsilon\) so the loss on deleting those dividing \(\bq\) is at most one with \(O(\epsilon M)\) exceptions. In fact the expected loss in the ideal family is bounded by a constant times \(\sum|\lambda(\bp)|^2/p^2\) over that tail, tending to zero by \eqref{cheb}. In the prime family none is lost eventually. Use the retained primes in the calculation with \(R(\chi)\), which is now \(O_\epsilon(1)\). Part (i) and the unweighted character estimate justify the expansion outside \(o(M)\) exceptions, since all possible test ideals belong to a fixed finite set. The conclusion by Cauchy--Schwarz is
+\[
+           N_B\gg_\epsilon Q^2 M/(R_0^2 L)\gg_\epsilon M/L .
+\]
+Eventually any \(F_0(Q)\to\infty\) absorbs the constants depending on \(\epsilon\). Since \(\epsilon\) was arbitrary this proves part (ii).
+
+For part (iii), if the two representations are inequivalent, their discrepancy sum over good primes \(\sum|\lambda_1(\bp)-\lambda_2(\bp)|^2/p\) diverges by the same logarithmic comparison as in Corollary~\ref{det}, using the prime power estimates above. Choose a fixed finite set with sum greater than two and expected deletion loss arbitrarily small as above. Outside \(O(\epsilon M)\) exceptions the remaining discrepancy sum is at least one. If all the central values there agreed, part (i) applied to these primes with a single nonnegative smooth test in the window of positive integral would force this finite sum to be \(o(1)\), outside a further \(o(M)\) set. Let \(\epsilon\) tend to zero. This proves part (iii) and completes the proof of Theorem~\ref{avg}.
+
+\section{The additional estimates for large values}\label{sharp}
+We continue to use \(R_0,L,Z\) as in Section~\ref{almost}. Replacing \(\log\log Q\) by \(Z\) in Theorem~\ref{freq} only changes the fixed threshold by a bounded factor. The aim of this section and the next two is to prove that theorem.
+
+\subsection{A choice of test with stronger decay}
+Let \(0<\alpha<1\). We can fix \(h\ge0\), supported in our window, of integral one and satisfying
+\[
+             |\partial^\ell h|\le C^{1+|\ell|}(|\ell|!)^{1/\alpha}.
+\]
+For example in each coordinate convolve uniform probability measures on centered intervals of lengths \(c j^{-1/\alpha}\), \(j\ge1\), translate, and take a product in a small box. The limiting probability measure exists by summability of the lengths. Differentiate the first \(k\) interval densities once each as measures, and bound the next density in sup norm. This gives the asserted bounds, with continuity of every derivative from one further convolution. The mass-one function works on the zero space.
+
+For this test the two estimates of Theorem~\ref{main}, with \(\pi\) now as in Theorem~\ref{avg}, hold outside \(o(M)\) exceptions with error
+\begin{equation}\label{smaller}
+             O(\exp(-c Z^\alpha))
+             \quad\text{for all}\quad H(\ad)\le\exp(Z^{\alpha'})
+                    \quad(0<\alpha'<\alpha)
+\end{equation}
+subject to the usual coprimality. In fact the norm weight \(V_t(y)\) is holomorphic in the complexified \(t\) on a fixed neighborhood of the compact support, with bounds \(O_N((1+y)^{-N})\) there. Use the gamma integral on the right and its small shift to the left, taking the neighborhood sufficiently small to retain the gap to the poles. By Cauchy's estimates and the product rule \(h(t)V_t(y)\) has the same derivative bounds as \(h\), up to a constant base for each fixed \(N\) and the norm decay. Integration by parts \(k\) times with \(k\) a small multiple of \(\|\nu\|^\alpha\) gives \(\exp(-c\|\nu\|^\alpha)\) in \eqref{acell}. The height factor in the second member of the minimum in \eqref{twocell} may cost \(\exp(O(Z^{\alpha'}))\), since the bound on the norm of \(x-1\) uses only a fixed power of the height. The first member needs no such factor. In the large-cell argument decrease the lower dyadic cutoff by \(\exp(-C Z^{\alpha'})\) to compensate. This costs \(O(Z^{\alpha'})\) additional intervals with the first member. The mean error is thus \(O(\exp(-c Z^\alpha))\), since the cells \(\|\nu\|\le c_3 Z\) still save a power of \(L\). The dual bound \eqref{avgdual} is unchanged. Apply Markov's inequality with a smaller \(c\), and sum over at most \(O(\exp(2 Z^{\alpha'}))\) ideals. For the unweighted assertion one can use the small-norm argument after \eqref{primal} directly with this Fourier decay. This proves \eqref{smaller}.
+
+\subsection{Admissible sets of denominators for the large sieve}
+We shall use either all moduli in the dyadic range satisfying prescribed divisibility at a finite set of primes, or just the prime moduli. In the first case let \(\mathcal S\) be a set with
+\[
+       \Nm\left(\prod_{\bp\in\mathcal S}\bp\right)=R_0^{o(1)}.
+\]
+For \(\mathcal T\subseteq\mathcal S\) require \(\bp\nmid\bq\) for \(\bp\in\mathcal T\) and \(\bp\mid\bq\) for \(\bp\in\mathcal S\setminus\mathcal T\). Write
+\[
+       \delta_{\mathcal T}=
+         \prod_{\bp\in\mathcal T}(1-1/p)
+         \prod_{\bp\in\mathcal S\setminus\mathcal T}1/p.
+\]
+Write \(\rho_0=\delta_{\mathcal T}\) in this case and \(\rho_0=1/L\) in the prime case. Retaining any subset of the indicated conductors will suffice in upper bounds. For prime moduli, the usual general-coefficient estimate may incur an extra \(\log\log R_0\), compare the setting over \(\Q\) in \cite{iwa}. The coefficients here have analytic structure that will be used on the part where the elementary count is inefficient.
+
+Fix a fractional ideal \(I\) as in \eqref{addls}, and let the spatial support be in \(\|x\|\ll H^{1/d}\), with \(1\le H\le R_0^{1.51}\). Here \(H\) is a scale unrelated to the logarithm space. Put \(W_0=R_0^2/H\). The frequencies are the classes \(\xi\) of exact denominator \(\bq\) in \(K/I^\vee\), viewed in \(K_\infty/I^\vee\). For a representative of a class we allow any lattice translate. Use the ordinary trace pairing on \(K_\infty\), with additive kernel \(\exp(2\pi\im\tr(\cdot))\). Fix
+\(\epsilon_0=1/100\). Call a frequency exceptional at scale \(H\) if some \(\xi_0\in K\), with denominator \(\bd_0\) relative to \(I^\vee\), satisfies
+\begin{equation}\label{bad}
+       (\Nm\bd_0)\prod_{v\mid\infty}
+             (1+H^{1/d}|\xi_v-\xi_{0,v}|)^{d_v}
+                       \le R_0^{\epsilon_0} H/R_0 .
+\end{equation}
+The property is independent of the lift. A frequency may be exceptional at one scale and ordinary at another.
+
+\begin{lem}\label{regular}
+In every ball of radius \(H^{-1/d}\) in \(K_\infty\) the number of ordinary frequencies, including lattice translates, is \(O(\rho_0 W_0)\). Consequently on these frequencies the factor \(R_0^2+H\) in \eqref{addls} may be replaced by \(O(\rho_0 R_0^2)\).
+\end{lem}
+\begin{proof}
+Fix the center \(\xi_*\) and an ideal class for \(\bq\). Write \(\bq=(y)A^{-1}\) with \(A\) a fixed fractional ideal and \(y\in A\) chosen so that every \(|y_v|\asymp R_0^{1/d}\). Put \(J=I^\vee\). Every point counted gives a pair
+\[
+ (y,u)\in A\times AJ,\qquad u=y\xi,\quad
+     |y_v|\ll R_0^{1/d},\qquad |y_v\xi_{*,v}-u_v|\ll (R_0/H)^{1/d}.
+\]
+We count such pairs, dropping the requirement of exact denominator where convenient.
+
+Minkowski's theorem on the lattice \(A\times AJ\) gives a nonzero pair \((a,c)\) in the same lattice for which
+\[
+       \Lambda_v=\max\left\{\frac{|a_v|}{R_0^{1/d}},
+                \frac{|a_v\xi_{*,v}-c_v|}{(R_0/H)^{1/d}}\right\}
+                       \ll W_0^{-1/(2d)} .
+\]
+Indeed the relevant body has volume a constant times \(W_0\) before this shrinkage. We must have \(a\ne0\) once \(H\) is sufficiently large, since otherwise \(|N c|\ll H^{-1/2}\) for \(c\in AJ\). For bounded \(H\) the lemma follows directly by counting \(O(\Nm\bq)\) points per modulus and \(O(\rho_0 R_0)\) moduli. For the divisibility conditions this latter bound follows by inclusion and exclusion with the ideal count, since the product of prescribed primes has norm \(R_0^{o(1)}\). For primes it is the prime ideal theorem. Multiply the chosen pair by a unit to obtain \(\Lambda_v\asymp\Lambda\) for all \(v\), where \(\Lambda=(\prod_v\Lambda_v^{d_v})^{1/d}\), by the unit lattice.
+
+Define
+\[
+  g=(a)A^{-1}+(c)(AJ)^{-1},\qquad
+  D_0=(a)A^{-1}g^{-1},\qquad
+  G_0=W_0\Lambda^d/\Nm g,\qquad G_1=\Nm g/\Lambda^d .
+\]
+The integral ideal \(D_0\) is the denominator of \(c/a\) relative to \(J\), by taking valuations. If even one ordinary point is in the ball then
+\[
+       G_0\gg R_0^{\epsilon_0},\qquad G_1\gg W_0^{1/2}.
+\]
+For the first inequality use
+\(1+H^{1/d}|\xi_v-c_v/a_v|\ll\Lambda R_0^{1/d}/|a_v|\).
+Multiplying and including \(\Nm D_0\) bounds the left side of \eqref{bad} for this approximation by \(O(G_0 H/R_0)\). The second follows from Minkowski's bound.
+
+The determinant \(z=au-yc\) belongs to \(gA^2J\), with \(|z_v|\ll\Lambda W_0^{1/d}\). Hence it has \(O(G_0)\) possibilities, including zero. For each fixed \(z\) with a solution \((y_0,u_0)\), all solutions are
+\[
+                  (y,u)=(y_0,u_0)+t(a,c),\quad t\in g^{-1}.
+\]
+If the base solution is in the box, the other solutions in the box have \(|t_v|\ll1/\Lambda\), by the lower bounds for the \(\Lambda_v\). The volume divided by covolume for this second count is \(O(G_1)\). These counts multiply to \(O(W_0)\).
+
+For clarity consider a prime \(\bp\) in the divisibility test. Dividing the two entries of \((a,c)\) locally by generators of \(A g,AJ g\), respectively, gives a primitive column. If \(\bp\mid D_0\), the first entry is zero and the second invertible modulo \(\bp\). Therefore \(y\in\bp A\) is equivalent to \(z\in\bp g A^2 J\). If \(\bp\nmid D_0\), for each fixed determinant the condition \(y\in\bp A\) specifies one residue class of \(t\) modulo \(\bp g^{-1}\). For the first family impose the prescribed conditions on \(z\) or \(t\) accordingly. In each box apply \eqref{geo} to the residue classes for the product modulus on that variable. The relative error in the count for any one residue is \(o(1)\) relative to the full box main term divided by the index, since \(G_0,G_1\) exceed fixed powers of \(R_0\) and the index is \(R_0^{o(1)}\). This proves \(O(\delta_{\mathcal T} W_0)\) uniformly.
+
+For prime conductors use the same split to sieve out all primes of norm \(<R_0^\zeta\), with \(\zeta>0\) sufficiently small in terms of \(K,\epsilon_0\). The estimates apply first to every \(t\)-box uniformly in \(z\), then to the \(z\)-box. For either box with volume ratio comparable to \(G_i\) the sieve \eqref{sel} with level \(R_0^{(2C_K+1)\zeta}\) gives an upper bound of order
+\[
+      G_i\prod_{\bp\ {\rm assigned\ to\ that\ box}}(1-1/p).
+\]
+Indeed each squarefree intersection imposes just one residue, and the total error is at most a constant times \(R_0^{2(2C_K+1)\zeta}(1+G_i^{1-1/d})\), absorbed for small \(\zeta\). The weight retained in \(G\) of \eqref{sel} is at least half by the same mean-log argument. The two products combine to \(O(1/L)\), even when \(D_0\) is divisible by many small primes. This proves the counting assertion.
+
+Finally use the proof of \eqref{addls} with the ordinary frequencies alone. Covering a dilated ball by unit balls after scaling by \(H^{1/d}\) gives a row bound \(O(H\rho_0 W_0)\) by rapid decay. This proves the second assertion.
+\end{proof}
+
+\subsection{Analytic estimate at smaller denominators}
+Fix a fractional ideal \(\bb\), put \(I=\bb^{-1}\), and use a smooth function \(w\) supported on a fixed compact subset of \(K_\infty^\times\). Uniformity below needs only finitely many bounded derivatives, with the order allowed to depend on \(K,\pi\). Define
+\[
+  F_h(\xi)=\sum_{0\ne x\in I}
+       \frac{\lambda((x)\bb)}{\sqrt{\Nm((x)\bb)}}w(x/h^{1/d})
+                   \exp(2\pi\im\tr(\xi x)),\qquad h>0 .
+\]
+Here \(h\) is a local scale. We first show for any integral ideal \(\bd_0\) of norm \(D\) and any \(l\in K_\infty\), putting \(B_l=\prod_v(1+|l_v|)^{d_v}\),
+\begin{equation}\label{near}
+  \sum_{\xi_0\in \bd_0^{-1} I^\vee/I^\vee}
+      |F_h(\xi_0+l/h^{1/d})|^2
+          \ll_\epsilon D^{7+\epsilon}B_l^7/h^2 .
+\end{equation}
+The same estimate holds with the supremum over \(l\) in a unit cube inside the sum, using the maximum \(B_l\) on that cube. Indeed the ordinary Sobolev bound on a slightly enlarged cube reduces this to derivatives in \(l\), which insert smooth bounded factors on the same support.
+
+To prove \eqref{near}, set \(w_l(y)=w(y)\exp(2\pi\im\tr(l y))\). Parseval on \(I/\bd_0 I\) makes the left side \(D\) times the sum of the squares of the residue-class sums with weight \(w_l\). Divide the residues by \(g=((x)\bb,\bd_0)\) and put \(e=\bd_0/g,\ \bb'=\bb/g\). The residues in that part identify with \(U_e\) using the local coordinates \(b_{\bb'}x\) on \(gI\). Parseval on \(U_e\) makes its contribution to the residue-class energy the mean over \(\eta\in\widehat U_e\) of the squares of
+\begin{equation}\label{locsum}
+  \sum_{0\ne x\in gI}
+       \frac{\lambda((x)\bb)}{\sqrt{\Nm((x)\bb)}}\,
+             \eta(b_{\bb'}x)^{-1}w_l(x/h^{1/d}),
+\end{equation}
+with zero extension. This includes \(e=1\).
+
+Allow all discrete infinity types for the following auxiliary characters. Let \(\chi\) run over Hecke characters with finite unit character \(\eta\) modulo \(e\), trivial on the archimedean positive scalar subgroup. For \(s\in\C\) set
+\[
+   D_{g,e}(s,\chi)=
+       \sum_{(\mm,e)=1}
+               \frac{\lambda(g\mm)\chi(\mm)}{(\Nm(g\mm))^s}
+       \qquad (\rh s\text{ sufficiently large}).
+\]
+Up to a fixed Haar constant, \eqref{locsum} equals
+\begin{equation}\label{period}
+ \frac{1}{h_K}\sum_\chi \chi_f(b_{\bb'})^{-1}
+   \int_{(2)} \widehat w_l(\chi_\infty,z)
+                  (h\Nm\bb)^z D_{g,e}(1/2+z,\chi)
+                         \frac{dz}{2\pi\im},
+\end{equation}
+where
+\[
+  \widehat w_l(\chi_\infty,z)
+     =\int_{K_\infty^\times} w_l(y)\chi_\infty(y)
+           \left(\prod_v |y_v|^{d_v}\right)^z d^\times y .
+\]
+Indeed for a generator \(x\) of \(\mm/\bb'\) the character ratio outside the integral times \(\chi(\mm)\) equals
+\(\eta(b_{\bb'}x)^{-1}\chi_\infty(x)^{-1}\), and summing over the class group extensions removes other ideal classes. Fourier inversion on the archimedean variables is applied to the periodization
+\(\sum_{u\in U}\eta(u)^{-1} w_l(yu)\). It transforms by \(\eta\) on units and expands in inverse characters with \(\chi_\infty(u)=\eta(u)^{-1}\). The scalar Mellin factor is as displayed because \(|N x|=\Nm(g\mm)/\Nm\bb\). This proves \eqref{period}, with a normalization constant independent of \(\eta,e,g\).
+
+For an auxiliary character write \(k_v\) for the angular index at a complex place and zero at a real place. Define
+\[
+         B(\chi,\tau)=\prod_{v\mid\infty}
+               (1+|k_v|+|t_v+d_v\tau|)^{d_v}.
+\]
+The series \(D_{g,e}\) continues to an entire function and
+\begin{equation}\label{continued}
+           |D_{g,e}(-1/2+\im\tau,\chi)|
+                    \ll_\epsilon D^{3+\epsilon} B(\chi,\tau)^3 .
+\end{equation}
+Here a possibly imprimitive \(\eta\) gives an underlying Hecke character of conductor \(f\mid e\). For \(L(s,\pi\otimes\chi)\) the bound on this line is \(O((\Nm f)^3 B(\chi,\tau)^3)\). Use the functional equation at distance one from the center, absolute boundedness at \(3/2\) by \(\vartheta<1/2\), and Stirling's formula for the gamma ratio, uniformly in the angular index. In the complex gamma factors the angular shift is half the absolute value of an integer index plus a fixed integer, in the sense of \(|k_v+k_0|/2\). The conductor bound \(\ll_\pi(\Nm f)^3\) follows at good primes by unramified twisting and at the fixed bad primes by the conductor bound for a character twist. For example on inertia the codimension of invariants after twisting is bounded by the original codimension plus three times that for the character, on each ramification group. The nilpotent contribution is bounded at the fixed bad primes.
+
+The finite modifications giving \(D_{g,e}\) are polynomials in \(p^{-s}\) times this entire standard function. At \(\bp\mid e\) the replacement local factor is \(\lambda(\bp^j)p^{-js}\), \(j=v_\bp(g)\), so multiply by the inverse twisted local factor as well. The replacement costs \(O((j+1)^2 p^j)\). Where \(\chi\) is unramified the inverse costs \(O(p^3)\), paid from \((\Nm(e/f))^3\). Where \(\chi\) is ramified the inverse is one outside the fixed bad primes, and bounded at those primes. At \(\bp^j\Vert g\) outside \(e\), \(j\ge1\), put \(X=\chi(\bp)p^{-s}\). The multiplier is
+\[
+      p^{-js}\prod_i(1-\alpha_{\bp,i}X)
+                       \sum_{r\ge0}\lambda(\bp^{j+r})X^r .
+\]
+The product after \(p^{-js}\) is a polynomial of degree at most two by the local recurrence, also at bad primes. Its coefficient at \(X^i\) is \(O((j+1)^2 p^{(j+i)\vartheta})\) for \(0\le i\le2\). Thus the multiplier costs \(O((j+1)^2p^{j+2})\), with \(j+2\le3j\). Multiplying gives \eqref{continued}, since the fixed powers of divisor functions and constant factors per prime are \(O_\epsilon(D^\epsilon)\). The same local reasoning and the standard equation give polynomial bounds on the intervening strip.
+
+For the archimedean transforms we need
+\begin{equation}\label{archlone}
+ \sum_\chi\int_{\R}
+          |\widehat w_l(\chi_\infty,-1+\im\tau)| B(\chi,\tau)^3\,d\tau
+                   \ll B_l^{7/2}.
+\end{equation}
+Here the finite character \(\eta\) is still fixed. Write \(b_v=1+|l_v|\),
+\(a_v=1+|k_v|+|t_v+d_v\tau|\), and \(P_N=\prod_v(1+a_v/b_v)^N\). For any fixed integer \(N\) we have
+\[
+          \sum_\chi\int|\widehat w_l|^2 P_N^2\,d\tau\ll_N 1 .
+\]
+To see this, take products of log-radius and angular derivatives of \(w_l(y)|N y|^{-1}\), dividing each derivative at \(v\) by \(b_v\). These functions are uniformly bounded on a fixed compact support. Periodization as in \eqref{period} has bounded overlap there by the unit lattice, so Plancherel gives the estimate, with the finite class multiplicity absorbed. On the other hand \(\sum_\chi\int P_N^{-2}d\tau\ll_N B_l\) for sufficiently large \(N\). Indeed for fixed discrete type the relative exponents form at most one coset of a fixed lattice with bounded multiplicity. Thickening each lattice point by a fixed small cell and including the scalar direction \(d_v\tau\) bounds the count with all \(a_v\le A_v\), \(A_v\ge1\), by \(O(\prod_v A_v^{d_v})\), after counting also the angular indices. Sum on dyadic boxes. Since \(B(\chi,\tau)^3\le B_l^3 P_6\), Cauchy--Schwarz proves \eqref{archlone} by using \(P_{N+6}\) for the first factor.
+
+Shift \eqref{period} to \(\rh z=-1\). Smooth compact support gives rapid transform decay on the strip for each \(l\), so the shift is justified also with the sum of characters. Equations \eqref{continued} and \eqref{archlone} bound \eqref{locsum} by \(O_\epsilon(D^{3+\epsilon} B_l^{7/2}/h)\). The two Parseval identities and the divisor bound now prove \eqref{near}.
+
+\subsection{Summing the exceptional frequencies}
+Suppose \(1\le H\le R_0^{1.51}\), \(H R_0^{-0.06}\le h\le C H\). For distinct frequency classes with denominators of norm in \([R_0,2R_0)\), restricted to those admitting an approximation with
+\[
+                 D B_l\le C R_0^{\epsilon_0} H/R_0,
+        \qquad \xi=\xi_0+l/h^{1/d}
+\]
+in the notation of \eqref{near}, we have
+\begin{equation}\label{badtotal}
+                \sum_{\xi}|F_h(\xi)|^2 \ll R_0^{1.88}.
+\end{equation}
+Take each approximant modulo \(I^\vee\). Group \(D\) in dyadic intervals of size \(D_1\) and the \(1+|l_v|\) in dyadic intervals with product of sizes to powers \(d_v\) equal to \(B_1\). There are \(O(D_1)\) possible denominator ideals and \(O(B_1)\) unit cubes of shifts. For each rational center and cube there are \(O(R_0^2/h)\) frequencies by separation as in \eqref{addls}. The estimate \eqref{near} with the supremum therefore gives a total, allowing the logarithmic number of dyadic choices, at most
+\[
+ \ll_\epsilon R_0^\epsilon\frac{R_0^2}{h^3}
+                           (R_0^{\epsilon_0}H/R_0)^8
+   \ll_\epsilon R_0^{2+\epsilon+0.18+0.08-8} H^5 .
+\]
+As \(5\cdot1.51=7.55\), this gives \eqref{badtotal} for small \(\epsilon\).
+
+We describe how to use this also for a term with \(\bn=(x)\bb\) required to be a multiple of a fixed integral ideal \(d_1\) of norm \(R_0^{o(1)}\), with coefficient \(\lambda(\bn/d_1)/\sqrt{\Nm(\bn/d_1)}\). We assume \((d_1,\bq)=1\) on the family. The lattice is now \(d_1 I\). Write \(d_1 I=a I_1\) with \(I_1\) one of finitely many fixed lattices and \(a\) balanced by units, so \(|a_v|\asymp(\Nm d_1)^{1/d}\). Set \(x=a y\). The coefficient becomes the original standard coefficient with ideal \((y)I_1^{-1}\). The frequency \(\xi\) goes to \(a\xi\) modulo \(I_1^\vee\), still of exact denominator \(\bq\) and injectively for this family. Indeed restriction to \(d_1 I\) at every conductor prime preserves the entire local quotient. The approximant \(a\xi_0\) has denominator dividing the old one. If the original spatial weight is smooth on scale \(H_1^{1/d}\), \(H_1\le C H\), then the new scale is \(h=H_1/\Nm d_1\), with bounded smooth change of shape. The new shift \(h^{1/d}a(\xi-\xi_0)\) has coordinates bounded by a constant times \(H^{1/d}|\xi_v-\xi_{0,v}|\). Thus \eqref{badtotal} still applies on the original exceptional set as long as \(h\ge H R_0^{-0.06}\). This argument permits arbitrary weights from a bounded smooth family, and finite sums of these terms with total absolute coefficient \(R_0^{o(1)}\), at the cost of a factor \(R_0^{o(1)}\).
+
+\section{A local weight in the second moment}\label{weighted}
+We use a set \(\mathcal S\) as above with every prime of norm at most \(L\). For a prescribed subset \(\mathcal T\) of the primes not dividing the conductor, take a Laurent polynomial \(P\) in variables \(X_\bp\), \(\bp\in\mathcal T\), on the product of unit circles with probability Haar measure \(dX\). In the prime family take \(\mathcal T=\mathcal S\). Use the notation
+\[
+       \mathcal L_{\mathcal T}(X)
+          =\prod_{\bp\in\mathcal T}\prod_i
+                 (1-\alpha_{\bp,i}X_\bp/\sqrt p)^{-1},
+    \qquad
+       \mathcal V_{\mathcal T}(P)=
+          \frac{\int |P(X)\mathcal L_{\mathcal T}(X)|^2\,dX}
+               {\int |\mathcal L_{\mathcal T}(X)|^2\,dX}.
+\]
+At a character the input to \(P\) is \(X_\bp=\chi(\bp)\). We assume the sum of the absolute coefficients of \(P\) is \(L^{o(1)}\). Multiplication by a monomial of modulus one is permitted to clear denominators. Require that the resulting polynomial have all monomials indexed by integral ideals of norm \(R_0^{o(1)}\), with the log of their maximum norm at most \(L^{o(1)}\). These conditions, including the little-oh bounds, will hold uniformly over \(\mathcal T\).
+
+\begin{prop}\label{wls}
+In a fixed bounded window, with the outer sum over the prescribed family and \(\rho_0\) as above,
+\begin{equation}\label{wlsformula}
+ \sum_{\bq}\sum_{\chi\ {\rm in\ window}}^*
+       |P(\chi)L(1/2,\pi\otimes\chi)|^2
+   \ll \rho_0 R_0^2\big(L\mathcal V_{\mathcal T}(P)+L^{o(1)}\big).
+\end{equation}
+\end{prop}
+\begin{proof}
+Use the balanced approximate functional equation. By the triangle inequality treat the two pieces separately. For the second we may conjugate the dual sum inside the absolute value and omit the root factor. This returns the coefficients \(\lambda(\bn)\chi(\bn)\) with a conjugated dual test. In both pieces the modulus of \(P\) permits the same choice of the cleared polynomial
+\(\sum_{d_1} b_{d_1}\chi(d_1)\).
+
+Here are the details of the change from multiplicative to additive sums in this proof. For each ideal class representative \(\bb\), use all \(x\) with \((x)\bb=\bn\), multiplying by a smooth partition factor \(j(\ell(x))\) supported in a bounded set and satisfying \(\sum_{u\in U}j(\ell(ux))=1\). Use the normalized bump construction in Section~\ref{dual}, including the torsion factor \(1/w_K\). Thus each \(\bn\) occurs a bounded number of times. Use the character identity in the proof of \eqref{allsecond} on the output ideal after multiplication by the polynomial. We shall have weights in \(x\) containing
+\[
+         j(\ell(x))\sig(x)^{-1}
+                         \exp(-\im\langle t_\chi,\ell(x)\rangle)
+\]
+and possibly a test depending on \(t_\chi,Q/R_0\). Separate these parameters by a Fourier series on a fixed compact box as in that proof. The smooth coefficients on each spatial scale then have seminorms bounded by \(O_N((1+\|k\|)^{-N})\) at Fourier mode \(k\), times the estimates indicated below. This follows by integration by parts, also after each of the fixed number of required spatial derivatives. Take the Euclidean triangle inequality over the modes. At each mode the outside character phase has modulus at most one after removal of the cutoff. The finite Gauss expansion and orthogonality of \eqref{addls} reduce the bound to the sum of squared additive sums at the specified frequencies. In particular the split between ordinary and exceptional frequencies is made \emph{after} this reduction.
+
+To arrange the spatial scales, use \(H=R_0^{0.95}\) for all norms up to this value. Here there can be no exceptional frequency by \eqref{bad}. For larger norms up to \(R_0^{1.51}\) group smooth dyadic intervals in a bounded number of blocks whose upper scales \(H\) have successive ratios at most \(R_0^{0.04}\), starting at \(R_0^{0.95}\) and ending at \(R_0^{1.51}\). More explicitly, choose the intervals by their dyadic centers, allowing constant factors on either side of each endpoint. Blocks referring to output norms include a cutoff on that norm after multiplication by the polynomial. The exception test \eqref{bad} uses the upper scale of the block. For an exceptional sum split into the original dyadic intervals and into \(d_1\)-terms. The transformed scales in the paragraph after \eqref{badtotal} are at least \(H R_0^{-0.06}\), since the shifts \(d_1\) have norm \(R_0^{o(1)}\). Thus the total squared cost on exceptional frequencies is \(O(R_0^{1.88+o(1)})\), permitting triangle inequalities over \(O(L)\) intervals and the absolute coefficients. The estimate is absorbed even for the smallest \(\rho_0=R_0^{-o(1)}\). Norms above \(R_0^{1.51}\) contribute a power saving of any fixed order by rapid test decay, using \eqref{addls} dyadically since each input norm is at least the output divided by \(R_0^{o(1)}\). In making these statements use smooth partitions with uniformly bounded derivatives in log scale.
+
+On ordinary frequencies we must keep the combined coefficients. Fix a smooth cutoff \(v_0(y)\) equal to one for \(0\le y\le1\) and zero for \(y\ge2\). Replace the archimedean test in each \(d_1\)-term by \(v_0(\Nm\bn/R_0^{3/2})\), now with \(\bn\) the output ideal. On a dyadic interval \(\Nm\bn\asymp H_1\) the error and all required derivatives are bounded by a constant times
+\[
+        \min\{1,(H_1/R_0^{3/2})^c\}
+                      (1+H_1/(R_0^{3/2}\Nm d_1))^{-2}.
+\]
+This uses \(\Nm d_1\ge1\), and \(c>0\) as at the start of Section~\ref{almost}. Summing these bounds on dyadic intervals for fixed \(d_1\) gives \(O(1+\log\Nm d_1)\). On each such interval the sum of squares of the original normalized coefficients is \(O(1)\) by the mean bound, with bounded generator multiplicity. Lemma~\ref{regular}, the triangle inequality over intervals and \(d_1\), and the hypotheses on \(P\) therefore bound the squared error on ordinary frequencies by \(\rho_0 R_0^2 L^{o(1)}\). For the low block the same argument uses the entire frequency set. For the main term at a fixed Fourier mode only the partition and the infinity type need parameter separation, independent of the input ideal. Apply Lemma~\ref{regular} once per block, keeping the sum over \(d_1\) inside. This gives the squared bound
+\[
+     \ll \rho_0 R_0^2 \sum_{\Nm\bn\le 2R_0^{3/2}}
+                     \frac{|c(\bn)|^2}{\Nm\bn},
+ \qquad c(\bn)=\sum_{d_1\mid\bn} b_{d_1}
+                        \sqrt{\Nm d_1}\lambda(\bn/d_1).
+\]
+
+For \(\delta=1/L\) majorize the last coefficient sum by a constant times the full sum at exponent \(1+\delta\). This equals, before the constant,
+\[
+      \left(\sum_{\bn}\frac{|\lambda(\bn)|^2}{(\Nm\bn)^{1+\delta}}\right)
+         \frac{\int |P_\delta \mathcal L_{\mathcal T,\delta}|^2\,dX}
+              {\int |\mathcal L_{\mathcal T,\delta}|^2\,dX}.
+\]
+Here in the cleared polynomial and local product replace \(X_\bp\) by \(p^{-\delta/2}X_\bp\). This identity is Parseval in the primes of \(\mathcal T\) and multiplicativity at the rest. The first factor is \(O(L)\). The ratio is
+\(\mathcal V_{\mathcal T}(P)+O(L^{-1+o(1)})\).
+Indeed \(P_\delta-P=O(L^{-1+o(1)})\) in sup norm for the cleared version. Also the local product changes relatively in \(L^2(dX)\) by \(O(L^{-1+o(1)})\). To check this, under the independent probabilities on exponents \(j\ge0\) proportional to \(|\lambda(\bp^j)|^2/p^j\), the second moment of \(\sum_{\bp\in\mathcal T}j_\bp\log p\) is \(O((1+\log L)^2)\). This follows by \eqref{cheb} and partial summation for \(j=1\), and the geometric estimate proving \eqref{power} for higher \(j\), also with the factors \(j^2(\log p)^2\). The multiplier difference from one is at most \((\delta/2)\sum j_\bp\log p\). Parseval proves the stated change, and Cauchy--Schwarz and the sup bound for \(P\) prove the ratio estimate. This finishes \eqref{wlsformula}.
+\end{proof}
+
+\section{Selecting a direction and size}\label{win}
+Fix the data of Theorem~\ref{freq}. Choose \(0<\gamma<1/4\) small and put
+\[
+     \mathcal S=\{\bp:\exp(Z^\gamma)<p\le\exp(Z^{1-\gamma})\},
+                \qquad \sigma_0=1-2\gamma.
+\]
+The upper endpoint is \(L^{o(1)}\), and the log of the product norm is \(L^{o(1)}\). Work with \(\mathcal T\subseteq\mathcal S\) omitting at most \(2Z\) primes. This includes the required sets on the conductors retained in Section~\ref{almost}. Then uniformly
+\[
+      s=\sum_{\bp\in\mathcal T}|\lambda(\bp)|^2/p
+         =\sigma_0\log Z+O(1).
+\]
+Use the bounded-error prime comparison and the deletion bound \(O(Z\exp(-\Delta Z^\gamma))\). Choose a fixed \(a>0\) with
+\begin{equation}\label{apar}
+          a\sigma_0>u,\qquad
+               (1-a^2)\sigma_0>1-u^2-\varepsilon/2 .
+\end{equation}
+This is possible for sufficiently small \(\gamma\) by continuity, including \(u=0\).
+
+\subsection{A polynomial with three controlled averages}
+Write \(\mathbb E_X\) for Haar probability on the variables of \(\mathcal T\), and put
+\[
+         U_1+\im U_2=\sum_{\bp\in\mathcal T}
+                    \lambda(\bp)X_\bp/\sqrt p,\qquad
+         L_{\rm loc}=\mathcal L_{\mathcal T}(X).
+\]
+We construct a real nonnegative Laurent polynomial \(P\) satisfying
+\begin{align}
+  \mathbb E_X P &\ll e^{-a^2s}/\sqrt s ,\label{mass}\\
+  \mathbb E_X P\,\rh(e^{-\im\theta}L_{\rm loc})
+                    &\gg e^{(a-a^2)s}/\sqrt s ,\label{response}\\
+  \mathcal V_{\mathcal T}(P) &\ll e^{-(a-1)^2s}/\sqrt s .\label{cost}
+\end{align}
+The absolute coefficient sum is at most \(\exp(Z^{1-\gamma/2})\), and the same bound holds for the height of each fractional monomial index. In fact the construction will give \(\exp(O((\log Z)^5 Z^{1-\gamma}))\). Clearing denominators by a common monomial costs log norm \(L^{o(1)}\), as required in Proposition~\ref{wls}.
+
+We give the details of the approximation. Uniformly for complex \(z_1,z_2\) of sizes \(O_a(1+s)\), independence and expansion at each prime give
+\begin{equation}\label{gauss}
+  \mathbb E_X e^{z_1 U_1+z_2 U_2}
+   =\exp\!\left(\frac{s}{4}(z_1^2+z_2^2)
+                      +O_a(e^{-c Z^\gamma})\right).
+\end{equation}
+The local variance in each coordinate is \(|\lambda(\bp)|^2/(2p)\), the covariance zero. The total cubic remainders in the logarithms are bounded by \(O_a((1+s)^3 s\max_{\mathcal T}|\lambda(\bp)|/\sqrt p)\), giving the stated error. The coordinates also have subgaussian bounds for all real parameters, for instance \(\mathbb E_X e^{tU_j}\le e^{st^2/4}\) by expanding the circle integral \(\sum_{k\ge0}(t|\lambda(\bp)|/(2\sqrt p))^{2k}/(k!)^2\) locally and multiplying.
+
+With the logarithm given by the local power series, write
+\(\log L_{\rm loc}=U_1+\im U_2+E_0\). Then
+\(\mathbb E_X |E_0|^2\ll e^{-c Z^\gamma}\), by orthogonality and the higher-power estimates of Section~\ref{almost}. Also for any fixed \(r>0\), \(\mathbb E_X |L_{\rm loc}|^r\le e^{O_r(s)}\). Indeed each local log has mean zero and sup norm \(O(M_\bp/\sqrt p)\) by the Satake estimate there, and the sum of the squared sup norms is \(O(s)\) by Mertens' estimate and the prime comparison. Expand the exponential locally. Thus in any fixed finite \(L^r\) norm, \(r\ge1\),
+\[
+                 L_{\rm loc}=e^{U_1+\im U_2}+O_r(e^{-c_r Z^\gamma}).
+\]
+For instance split at \(|E_0|=e^{-c Z^\gamma/4}\) and use the higher moments on its exceptional set. In particular \(\mathbb E_X |L_{\rm loc}|^2=(1+o(1))e^s\).
+
+Take \(A_0=100(1+a)^2,\ m=\lceil A_0^2s^2\rceil\) and
+\[
+       G=\cos^m\left(\frac{U_1-as}{A_0s}\right)
+                       (1+e^{\im(U_2-\theta)}),\qquad P_* = |G|^2.
+\]
+First check \eqref{mass}--\eqref{cost} for \(P_*\). Replace \(L_{\rm loc}\) by its exponential and \(U_1,U_2\) by independent centered real Gaussians of variance \(s/2\). The error in each numerator and denominator is \(O_a(e^{-c Z^\gamma})\) by \eqref{gauss} and the preceding norm bounds. Indeed the trigonometric polynomials \(P_*,P_*^2\) in \(U_1,U_2\) have bounded sums of absolute Fourier coefficients and frequencies \(O_a(s)\), with bounded real parts in the exponents after inserting the exponentials. The expectation for the angular factor in \eqref{response} after this replacement is
+\[
+ \mathbb E\big[(2+2\cos(U_2-\theta))\cos(U_2-\theta)\big]
+                  =1+O(e^{-s/4}).
+\]
+For \(j=0,1,2\) and \(k=1,2\), the radial integrals satisfy
+\[
+  \frac1{\sqrt{\pi s}}\int_\R e^{-x^2/s+jx}
+       \cos^{2mk}\left(\frac{x-as}{A_0s}\right)\,dx
+                     \asymp_a e^{(ja-a^2)s}/\sqrt s .
+\]
+On \(|x-as|\le1\) one gets the lower bound. Up to distance \(A_0s\) use \(|\cos v|\le e^{-v^2/2}\) for \(|v|\le1\), followed by integration of the Gaussian in \(x-as\). Beyond that distance the original Gaussian majorant with the chosen \(A_0\) is exponentially smaller. This proves all three estimates for \(P_*\).
+
+To get the polynomial, expand \(G\) into exponentials \(e^{\im(v_1U_1+v_2U_2)}\) with total absolute coefficient at most two. Replace each exponential by its Taylor polynomial through degree \(n-1\), where \(n=\lceil s^5\rceil\), obtaining \(G_1\). The \(L^8\) norm of the error is at most
+\[
+            2\left(C_a s\sqrt{sn}/n\right)^n .
+\]
+Use the real-argument integral remainder and the moment bound \(\|U_j\|_{8n}\ll\sqrt{sn}\) from the subgaussian tail. This error is smaller than \(e^{-C s}\) for every fixed \(C\) as \(s\to\infty\). Set \(P=|G_1|^2\). H\"older's inequality and the local moment bounds transfer \eqref{mass}--\eqref{cost} to \(P\). Each variable in \(U_1,U_2\) occurs linearly or as its inverse, with total absolute coefficient sum over the variables at most \(\exp(O(Z^{1-\gamma}))\). Hence log coefficient sum and log maximum height after expansion are \(O_a(n Z^{1-\gamma})\). A common clearing ideal is \(\prod_{\bp\in\mathcal T}\bp^{2n}\), with log norm \(L^{o(1)}\). This proves the claims about \(P\).
+
+\subsection{Conclusion of Theorem~\ref{freq}}
+For each retained conductor set \(\mathcal T=\{\bp\in\mathcal S:\bp\nmid\bq\}\) and use the polynomial just constructed. Choose \(1-\gamma/2<\alpha'<\alpha<1\) in \eqref{smaller}. Take the test supported in the window as there. With the normalization \(\mathbb E\) of Corollary~\ref{count}, outside \(o(M)\) conductors we obtain
+\begin{align*}
+ \mathbb E P(\chi)&=\mathbb E_X P(X)+O_A(Z^{-A}),\\
+ \mathbb E P(\chi)L(1/2,\pi\otimes\chi)
+     &=\mathbb E_X P(X)L_{\rm loc}(X)+O_A(Z^{-A})
+\end{align*}
+for any fixed \(A\). Indeed a Laurent monomial corresponds to the conjugate of the inverse fractional index in \eqref{first}. Its main term is exactly the constant coefficient after multiplication by the local product. The errors sum as claimed by the absolute coefficient bound and \eqref{smaller}, simultaneously for all the varying polynomials. There is no union over subsets at this step.
+
+Write \(N_B(\bq)\) for the count in Theorem~\ref{freq}, and use \(2B Z^u\) as an intermediate threshold. Since \(a\sigma_0>u\), \eqref{mass} and \eqref{response} give
+\[
+   \mathbb E P(\chi)
+      \big(\rh(e^{-\im\theta}L(1/2,\pi\otimes\chi))-2B Z^u\big)
+                 \gg e^{(a-a^2)s}/\sqrt{s}.
+\]
+The summation sign implicit in \(\mathbb E\) includes the parenthesis. Drop terms at or below the intermediate threshold, using \(P\ge0\). Cauchy--Schwarz gives
+\begin{equation}\label{lastcount}
+   (\phi^*(\bq))^2 e^{2(a-a^2)s}/s
+        \ll N_B(\bq)
+                  \sum_{\chi\ {\rm in\ window}}^*
+                     |P(\chi)L(1/2,\pi\otimes\chi)|^2 .
+\end{equation}
+For the ideal family sum Proposition~\ref{wls} over all relevant subsets \(\mathcal T\), using \(\sum_{\mathcal T}\delta_\mathcal T=1\). For the prime family use it once with \(\rho_0=1/L\). By \eqref{cost} the resulting bound in either family is
+\[
+      \ll M R_0 L\,\frac{e^{-(a-1)^2\sigma_0\log Z}}{\sqrt{\log Z}},
+\]
+since \(L^{o(1)}\) in \eqref{wlsformula} is absorbed. Outside \(o(M)\) exceptions the sum on the right of \eqref{lastcount} is at most \(Z^{\varepsilon/10}\) times this bound divided by \(M\), and \(\phi^*(\bq)\gg Q Z^{-\varepsilon/10}\) by the bounded-mean reciprocal prime estimate used after \eqref{allsecond}. Substitution yields
+\[
+          N_B(\bq)\gg \frac{Q}{L}
+             \frac{Z^{(1-a^2)\sigma_0-3\varepsilon/10}}{\sqrt{\log Z}}.
+\]
+Equation \eqref{apar} proves Theorem~\ref{freq}. All deletions were of relative density zero in the indicated family.
+
+\section{Finite image data}\label{artin}
+Here is an application requiring only a subset of the analytic inputs. Let \(K=\Q\) or an imaginary quadratic field, and let \(\rho\) be an irreducible three-dimensional complex Artin representation of \(G_K\). Use trivial discrete type at infinity and the corresponding character family. One can also fix a sign over \(\Q\). Suppose the completed Artin functions for the finite-order twists under consideration and their duals are entire. This input is reported by Liu \cite[Theorem 1.1]{liu}. We keep its use explicit and do not independently verify that work. Then Theorem~\ref{main} and both corollaries hold with these data and the corresponding isomorphism conclusion for Artin representations.
+
+Indeed \(E=0\), so the family uses only finite-order characters. The gamma factors, local conductor and root-number rules are the Artin rules, and the completed equation follows by Brauer induction with the local induction factors cancelled globally. Entire functions here have finite order by the same quotient representation by Hecke functions. Standard strip bounds follow by the functional equation and Phragm\'en--Lindel\"of. For \eqref{coeff} one can work with the nonnegative Dirichlet series of \(|\lambda(\bn)|^2\). On the right of one it equals the Artin function of \(\rho\otimes\bar\rho\) times an Euler product with absolutely convergent corrections on \(\rh s>1/2\), since the first prime terms agree outside the ramified set and the higher coefficients are divisor bounded. For the mean upper bound it suffices that the Artin product have a simple pole at one and be regular elsewhere on \(\rh s=1\), true by its Brauer expression and ordinary Hecke nonvanishing on that line. Use Wiener--Ikehara. The simple pole at one has order given by the dimension of invariants, here one. Equivalently the prime estimates in \eqref{primes} follow by the same log argument at one, as does the prime comparison for two inequivalent representations since the tensor against the dual then has no invariants. Thus no automorphy input for \(\rho\) is needed in this deduction. Over a field of positive unit rank the relative exponents in the theorem generally give infinite-order characters, and finite-order holomorphy alone does not justify this extension.
+
+If one assumes also that the entire completed twists in this paragraph have all their zeros on the critical line, as reported in the same theorem of \cite{liu}, then for every fixed \(\delta>0\) the lower bound of Corollary~\ref{count} becomes \(\gg_\delta Q^{1-\delta}\) at every conductor satisfying \eqref{mod}. Here are details of the uniformity needed. Write \(L_\chi\) for such a finite Artin \(L\)-function. In \(\rh s>1/2\) use the holomorphic log extending the Euler logarithm. In a fixed strip containing \(1/2\le\rh s\le4\) we have
+\[
+    |L_\chi(s)|\ll (Q(2+|\Im s|))^C
+\]
+by the uniform Euler bound at two, the functional equation, and the strip principle, using the fixed infinity type. For \(0<e<1/4\), apply Borel--Carath\'eodory to the log about \(2+\im t\) with radii \(3/2-e/4,\ 3/2-e/2\). This bounds its modulus on the smaller disk by \(O_e(\log(Q(2+|t|)))\). On the disk of radius \(3/4\) the Euler bound on the log is absolute. The three-circles theorem at radius \(3/2-e\) saves a fixed positive power of the logarithm. Hence on \(\rh s=1/2+e\), \(L_\chi(s)\ll_{e,b}(Q(2+|t|))^b\) for every \(b>0\). The equation gives the same bound times \(O_e(Q^{3e}(2+|t|)^{3de})\) at \(1/2-e\). Apply the strip principle to \(e^{(s-1/2)^2}L_\chi(s)\) between these lines and take \(b,e\) arbitrarily small. Thus \(L_\chi(1/2)\ll_\delta Q^{\delta/2}\). In the proof of Corollary~\ref{count} bound each large term by this estimate and \(\sup|R|^2\ll(\log\log Q)^C\) in place of Cauchy--Schwarz. The claimed count follows from \eqref{ratio}. This last deduction is conditional on the zero statement as well as the holomorphy statement.
+
+\section*{Verification boundary}
+The companion Lean development verifies the square and higher-power calculations for finite quotients of Dedekind domains. In the formal statement a character \(\xi\) is full when for every nonunit \(t\) there is a unit \(b\) with \(tb=t\) and \(\xi(b)\ne1\). At \(\bp^r\) this means primitivity. Indeed the stabilizer for \(v_\bp(t)=j>0\) consists of units congruent to one modulo \(\bp^{r-j}\), with all units for \(t=0\). For \(r>1\) take \(j=1\) to test the smallest of these subgroups. The ring proof treats the quadratic sum on the entire ideal \(\bp^m R\) and uses similarities of \(x^2+xy+y^2\). The theorem \texttt{QV.Cube.prime\_power\_min} gives the local bound with constant six for \(r\ge2\). The prime-field correction is checked separately. The external finite-field trace estimate, global analytic steps and interpretation of the character family lie outside the formal proof. In particular, the steps for Theorem~\ref{freq} call for scrutiny of uniformity in the archimedean parameters, the frequency count with prescribed prime divisors and the dependence on the growing weight.
+
+\begin{thebibliography}{99}
+\small
+\bibitem{bb} V.~Blomer and F.~Brumley,
+\href{https://webusers.imj-prg.fr/~farrell.brumley/Research_files/BB-BAMS.pdf}{\emph{The role of the Ramanujan conjecture in analytic number theory}}, Bull. Amer. Math. Soc. 50 (2013).
+\bibitem{fkm} \'E.~Fouvry, E.~Kowalski and P.~Michel,
+\href{https://arxiv.org/pdf/1405.2293\#page=18}{\emph{A study in sums of products}}, especially Corollary 3.4.
+\bibitem{gj} R.~Godement and H.~Jacquet, \emph{Zeta Functions of Simple Algebras}, Lecture Notes in Mathematics 260, Springer, 1972.
+\bibitem{iwa} H.~Iwaniec,
+\href{https://doi.org/10.4171/RMI/1381}{\emph{The large sieve with prime moduli}}, Rev. Mat. Iberoam. 38 (2022), 2337--2354.
+\bibitem{jps} H.~Jacquet, I.~I.~Piatetski-Shapiro and J.~Shalika,
+\emph{Rankin--Selberg convolutions}, Amer. J. Math. 105 (1983), 367--464. See also H.~Jacquet and J.~Shalika, \emph{On Euler products and the classification of automorphic representations I, II}, Amer. J. Math. 103 (1981).
+\bibitem{katz} N.~M.~Katz,
+\href{https://web.math.princeton.edu/~nmk/Katz-GKM.pdf}{\emph{Gauss Sums, Kloosterman Sums, and Monodromy Groups}}, Annals of Mathematics Studies 116, Princeton University Press, 1988.
+\bibitem{klms} E.~Kowalski, Y.~Lin, P.~Michel and W.~Sawin,
+\href{https://arxiv.org/abs/1905.05080}{\emph{Periodic twists of \(\GL_3\)-automorphic forms}}.
+\bibitem{les} C.~I.~Kuan and D.~Lesesvre,
+\href{https://academic.oup.com/qjmath/article-abstract/73/3/991/6551976}{\emph{Quadratic twists of central values for \(\GL(3)\)}}, Q. J. Math. 73 (2022).
+\bibitem{lll} J.~Li, X.~Li and Y.~Lin,
+\href{https://arxiv.org/abs/2610.10661}{\emph{Simultaneous non-vanishing of twists of \(\GL_3\) and \(\GL_1\) \(L\)-functions}}, preprint (2026).
+\bibitem{liu} B.~Liu,
+\href{https://arxiv.org/abs/2612.28560}{\emph{Two alternative proofs of Artin holomorphy and the extended Riemann hypothesis, with applications}}, preprint (2026). Only used as a reported input in Section~\ref{artin}.
+\bibitem{ta} J.~Tate, \emph{Number theoretic background}, in \emph{Automorphic Forms, Representations and \(L\)-Functions}, Proc. Sympos. Pure Math. 33 (1979), part 2. For local epsilon factors see also B.~Poonen, \href{https://math.mit.edu/~poonen/786/notes.pdf}{\emph{Tate's thesis}}.
+\end{thebibliography}
+\end{document}

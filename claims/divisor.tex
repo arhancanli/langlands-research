@@ -1,0 +1,302 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=29mm,top=27mm,bottom=27mm,headheight=14pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs,xcolor,fancyhdr,microtype,enumitem}
+\definecolor{ink}{HTML}{172940}
+\definecolor{teal}{HTML}{086A68}
+\usepackage[colorlinks=true,linkcolor=teal,urlcolor=teal,citecolor=teal,pdftitle={A divisor over the projective field},pdfauthor={Research draft}]{hyperref}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\footnotesize\color{teal}\textsc{Langlands research}\enspace / \enspace Global reciprocity}
+\fancyhead[R]{\footnotesize\color{ink}Review draft \enspace 21 December 2026}
+\fancyfoot[L]{\footnotesize\color{ink}A divisor over the projective field}
+\fancyfoot[R]{\footnotesize\color{ink}\thepage}
+\renewcommand{\headrulewidth}{0.35pt}
+\setlength{\parskip}{3pt}
+\setlength{\parindent}{1em}
+\setlist{itemsep=3pt,topsep=4pt,leftmargin=1.6em}
+\setlength{\emergencystretch}{1.8em}
+\allowdisplaybreaks[2]
+\newtheorem{thm}{Theorem}
+\newtheorem{lem}[thm]{Lemma}
+\newtheorem{cor}[thm]{Corollary}
+\newtheorem{prop}[thm]{Proposition}
+\newcommand{\A}{\mathbb A}
+\newcommand{\C}{\mathbb C}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\OO}{\mathcal O}
+\newcommand{\GL}{\mathrm{GL}}
+\newcommand{\im}{\mathrm{i}}
+\newcommand{\dmu}{\,d^\times\!}
+\newcommand{\rh}{\operatorname{Re}}
+\newcommand{\inv}{^{-1}}
+\newcommand{\defeq}{\mathrel{\mathop:}=}
+\newcommand{\opp}{\overline n}
+\newcommand{\ad}{\mathfrak a}
+\newcommand{\ve}{\varepsilon}
+\newcommand{\wh}{\widetilde W}
+\newcommand{\mat}[4]{\left(\begin{smallmatrix}#1&#2\\#3&#4\end{smallmatrix}\right)}
+\newcommand{\bigo}{\mathrm{O}}
+\newcommand{\bk}{\mathrm K}
+\newcommand{\authnote}[1]{{\small\noindent\color{teal}#1\par}}
+
+
+\newcommand{\F}{\mathbb F}
+\newcommand{\Lw}{L^S}
+\newcommand{\Gal}{\operatorname{Gal}}
+\newcommand{\Ind}{\operatorname{Ind}}
+\newcommand{\ord}{\operatorname{ord}}
+\newcommand{\Nm}{\mathrm N}
+\newcommand{\bq}{\mathfrak q}
+\newcommand{\bp}{\mathfrak p}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\eexp}{\mathrm e}
+\newcommand{\ol}{\overline}
+\newcommand{\Bcost}{\mathcal B}
+\newcommand{\ch}{\chi}
+\newcommand{\Irr}{\operatorname{Irr}}
+\newcommand{\pr}{\operatorname{pr}}
+\newcommand{\Res}{\operatorname{Res}}
+\newcommand{\proj}{\operatorname{PGL}}
+\newcommand{\idt}{\mathbf1}
+\newcommand{\D}{\mathcal D}
+\begin{document}
+{\noindent\Large\bfseries\color{ink}A Hecke divisor over the projective field\par}
+{\noindent\large\color{ink}Orders, induction and twists of irreducible Weil representations\par}
+\smallskip
+\authnote{Mathematical draft, 21 December 2026. The companion norm estimates are proposed analytic inputs. The pointwise comparisons do not depend on those estimates.}
+
+\begin{abstract}
+After primitive induction, we use one Hecke function over the projective field to control the orders in a scalar character block. A central commutator can force the corresponding Heilbronn character to vanish. We keep this support loss in the square bound and obtain a dimension-dependent inequality for each signed order. We describe a root of the controlling function, give a sufficient condition for that root to be induced from a line and compute the binary icosahedral example, where both inducing lines on a lifted involution give the square root. Combining the order comparison and density estimates over the base field gives an exceptional-set bound with an exponent depending only on the rank and the real part.
+\end{abstract}
+
+\section{The projective field}
+Let \(K\) be a number field and \(R\) an irreducible continuous unitary representation of its global Weil group \(W_K\), of dimension \(n\). Let \(\chi\) denote any unitary Hecke character of \(K\). Our comparisons hold at each \(s_0\) with \(0<\rh s_0<1\), with order positive at a zero. We use finite-place functions in the unitary normalization. Omitting finitely many Euler factors does not affect their orders here because the eigenvalues on inertia invariants have absolute value one.
+
+By primitive induction and the description in Tate \cite[(2.2.3)--(2.2.4), (2.3)]{tate}, take \(F/K\) of degree \(d\) and
+\begin{equation}\label{pr}
+       R=\Ind_{W_F}^{W_K}(\rho\otimes\omega),\qquad
+       \dim\rho=r,\quad n=dr ,
+\end{equation}
+with \(\rho\) primitive of finite image and \(\omega\) a unitary character. To recall the reduction, a nonprimitive irreducible is induced from an irreducible of smaller dimension at a finite-index Weil subgroup. Iteration terminates. The resulting primitive representation has finite projective image, and the global lifting theorem gives a finite-image lift, leaving a character. Unitarity of the inducing representation follows by restriction from \(R\). The residual character is unitary since the finite-image lift is unitarizable. Tensoring by a character preserves primitivity.
+
+Write \(G=\rho(W_F)\), \(Z=G\cap\C^\times\) for the scalar matrices, and \(\lambda\) for their action on \(\rho\). Put \(P=G/Z\) and \(p=|P|\). The finite Galois extension cut out by \(\rho\) is \(L/F\), with projective field \(E=L^Z\). Thus \([E:K]=dp\). These data are fixed as \(\chi\) varies. On \(W_E\) the composition with \(\lambda\) gives a single finite-order character, also denoted by \(\lambda\). Put
+\[
+   \eta=\omega\cdot(\chi\circ\Nm_{F/K}),\qquad
+   \D(s)=L_E(s,\lambda\cdot(\eta\circ\Nm_{E/F})).
+\]
+Thus the dependence on \(\chi\) is only through the norm to \(K\), even if \(F/K\) is nonnormal.
+
+Use the scalar block \(I=\{\pi\in\Irr(G):\pi|_Z=\pi(1)\lambda\}\), identifying representations and characters. Set
+\[
+       r_\pi=\pi(1),\qquad
+       a_\pi=\ord_{s_0}L_F(s,\pi\otimes\eta),\qquad
+       z=\ord_{s_0}\D(s).
+\]
+Induction gives \(a_\rho=\ord_{s_0}L_K(s,R\otimes\chi)\). These orders exist by Brauer induction and Hecke theory, including infinite-order unitary twists. For the global Weil conventions and induction see also \cite[\S9.1]{hu}. By Frobenius reciprocity
+\begin{equation}\label{reg}
+      \Ind_Z^G\lambda=\bigoplus_{\pi\in I} r_\pi\pi,
+       \qquad \sum_{\pi\in I} r_\pi^2=p,\qquad
+       z=\sum_{\pi\in I} r_\pi a_\pi\ge0.
+\end{equation}
+The last inequality is holomorphy of a Hecke function in the open strip.
+
+Every abelian normal subgroup of \(G\) is scalar. Otherwise its simultaneous weight spaces form a nontrivial system of imprimitivity by irreducibility. Consequently \(p\le J(r)\) for any Jordan bound in rank \(r\) \cite{jordan}. In particular a scalar extension of arbitrarily large size cannot increase this projective degree.
+
+
+\section{A square bound with the central character fixed}
+Call \(u\in P\) regular for \(\lambda\) if
+\[
+   \lambda([g,x])=1
+       \quad\text{whenever }\bar g=u,\quad\bar x\in C_P(u).
+\]
+This does not depend on the lifts. Write \(s\) for the number of these elements of \(P\), so \(1\le s\le p\). In this section \(s\) is a count. We return to the complex variable in the next section.
+
+\begin{thm}\label{block}
+At every \(s_0\) in the indicated strip one has
+\begin{align}
+       p\sum_{\pi\in I} a_\pi^2 &\le s\,z^2,\label{sq}\\
+       (p a_\pi-r_\pi z)^2
+                   &\le (p-r_\pi^2)(s-1)z^2\qquad(\pi\in I).\label{dim}
+\end{align}
+In particular \(|a_\pi|\le z\). For \(z>0\), equality implies \(a_\pi=z\), \(r_\pi=1\) and all other orders zero. Thus for \(r_\pi>1\), a zero or pole of multiplicity \(k>0\) requires \(z\ge k+1\).
+\end{thm}
+
+The character argument is in the Heilbronn--Stark tradition. See \cite[\S\S3.1.6, 5.3]{wong} for the square inequalities and the extension to Hecke twists of infinite type. We give the details to identify the exact controlling function for a single scalar character and the effect of missing classes.
+
+\begin{proof}
+Form the virtual character
+\[
+                 \Theta=\sum_{\pi\in I} a_\pi\pi .
+\]
+For each \(g\in G\) let \(B=\langle g,Z\rangle\). It is abelian. For \(\alpha\in\widehat B\) whose restriction to \(Z\) is \(\lambda\), every constituent of \(\Ind_B^G\alpha\) belongs to \(I\). Thus
+\[
+ \langle\Res_B\Theta,\alpha\rangle_B
+      =\ord_{s_0}L_{L^B}(s,\alpha\cdot(\eta\circ\Nm_{L^B/F}))\ge0 .
+\]
+For other \(\alpha\) this inner product is zero by the action of \(Z\). This proves positivity of the restriction to \(B\), hence also to the cyclic subgroup generated by \(g\). Consequently
+\[
+             |\Theta(g)|\le \Theta(1)=z .
+\]
+If \(xgx^{-1}=cg\) for \(c\in Z\) with \(\lambda(c)\ne1\), invariance under conjugation gives \(\Theta(g)=\lambda(c)\Theta(g)\), so \(\Theta(g)=0\). The same holds for every \(\pi\) in the block. There are at most \(s|Z|\) remaining elements. Orthogonality now gives \eqref{sq}.
+
+For a particular \(\pi\) put \(a=a_\pi,\ D=r_\pi\). Apply Cauchy--Schwarz to the two vectors of dimensions and orders with this coordinate removed. By \eqref{reg} and \eqref{sq},
+\[
+         (z-Da)^2\le(p-D^2)\left(\frac{s}{p}z^2-a^2\right).
+\]
+Multiplying by \(p\) and rearranging gives \eqref{dim}. If \(|a|=z>0\), the square bound forces all other entries to be zero, and \(z=Da\) gives the assertion.
+\end{proof}
+
+Writing \(a_\pi=-k<0\) makes the asymmetry visible. A necessary condition for a pole is
+\begin{equation}\label{pole}
+        pk\le\big(\sqrt{(p-r_\pi^2)(s-1)}-r_\pi\big)z.
+\end{equation}
+For example \(s=1\) forces \(a_\pi=r_\pi z/p\). More generally \((p-r_\pi^2)s\le p\) excludes a pole of that constituent. The comparison includes all twists, without any assumption on the location of Hecke zeros. In the strip, if \(r_\pi>1\), both \(\D L_F(\pi\otimes\eta)\) and \(\D/L_F(\pi\otimes\eta)\) are holomorphic and have precisely the same zero \emph{set} as \(\D\). Their multiplicities may differ.
+
+
+\section{A root and smaller fields}
+Write \(m_0=\gcd_{\pi\in I}r_\pi\). For \(m\mid m_0\) the actual representation
+\[
+                 A_m=\bigoplus_{\pi\in I} (r_\pi/m)\pi
+\]
+has
+\begin{equation}\label{root}
+                  L_F(s,A_m\otimes\eta)^m=\D(s)
+\end{equation}
+by \eqref{reg}. This gives a canonical holomorphic root in the strip, normalized to have Dirichlet coefficient one at the unit ideal. It is already meromorphic on the plane by induction, so the identity proves holomorphy everywhere that the right hand side is holomorphic. If \(m>1\), a simple norm pole on the right is impossible. In particular \(m_0\mid z\). The same identity holds for completed functions by induction of their local factors.
+
+\begin{prop}\label{line}
+Let \(B\) be a subgroup containing \(Z\), and suppose that \(\lambda\) extends to a line \(\alpha\) on \(B\). Suppose that every nonidentity element of \(B/Z\) is irregular in \(P\). Then \([B:Z]\mid m_0\) and
+\[
+                   A_{[B:Z]}=\Ind_B^G\alpha .
+\]
+Every such extension of \(\lambda\) gives the same representation.
+\end{prop}
+\begin{proof}
+On \(Z\), the character of \(\Ind_B^G\alpha\) has value \([G:B]\lambda\). If an element outside \(Z\) has no conjugate in \(B\), the induced trace vanishes. Otherwise its image in \(P\) is irregular by hypothesis, so the trace again vanishes by the scalar commutator argument. This agrees everywhere with \(\Ind_Z^G\lambda/[B:Z]\). The integer multiplicities on the left prove the divisibility. Equivalently, each \(\pi|_B\) contains \(\alpha\) exactly \(r_\pi/[B:Z]\) times.
+\end{proof}
+
+For a different use of a subgroup \(Z\le B\le G\), let \(I_B\) denote its corresponding scalar block. Transitivity gives
+\begin{equation}\label{B}
+                 \Ind_Z^G\lambda=\sum_{\theta\in I_B}
+                    \theta(1)\Ind_B^G\theta .
+\end{equation}
+Suppose that every \(\theta\in I_B\) is monomial, say \(\theta=\Ind_{J_\theta}^B\alpha_\theta\) from a line. Then
+\begin{equation}\label{small}
+ \D(s)=\prod_{\theta\in I_B}
+     L_{L^{J_\theta}}\!\left(s,\alpha_\theta\cdot
+                       (\eta\circ\Nm_{L^{J_\theta}/F})\right)^{\theta(1)} .
+\end{equation}
+All orders on the right are nonnegative in the strip. The maximum degree over \(K\) needed to count them is
+\begin{equation}\label{M}
+       M_B=d[G:B]\max_{\theta\in I_B}\theta(1)
+             \le \frac{dp}{\sqrt{[B:Z]}} .
+\end{equation}
+Indeed \(\sum_{I_B}\theta(1)^2=[B:Z]\). For \(B\) abelian this is simply \(d[G:B]\). One can take the preimage of any cyclic subgroup of \(P\). One can also take \(B=ZQ\) with \(Q\) a Sylow subgroup of \(G\), since \(B\) is nilpotent and its irreducibles are monomial \cite{serre}.
+
+For clarity, \(m_B=\gcd_{\theta\in I_B}\theta(1)\) divides \(m_0\) by restriction, and \(m_0\mid[G:B]m_B\) by induction. When \(Q\) is a Sylow \(\ell\)-subgroup, \(m_B\) is an \(\ell\)-power since the prime-to-\(\ell\) part of \(B\) is central and all irreducible degrees of \(Q\) are \(\ell\)-powers. Thus \(m_B\) is exactly the \(\ell\)-part of \(m_0\). Dividing all multiplicities in \eqref{B} by \(m_B\) gives a factorization of the corresponding root by positive inductions. This need not supply one inducing line for the full root.
+
+
+\section{A density consequence in each rank}
+Use the characters and ordering in \cite[\S1]{norm}. In the all-orders family a row is a primitive finite unit character of an exterior modulus of norm in \([U,2U)\). Choose any unitary Hecke lift of archimedean size at most \(H\), unramified at the fixed excluded primes. In the quadratic family use squarefree exterior ideals instead, and for order dividing \(\ell\ge3\), require \(K\supset\mu_\ell\) and use \(\ell\)-th power free exterior ideals. For both symbol families the parameter is the ideal norm, and the generator and bounded-conductor twists are allowed as in that reference. Enlarge the fixed set to contain all ramification involved, and in the symbol cases to allow the stated Kummer construction.
+
+Let \(N_R(U,a,T,H)\) be the sum over rows of the maximum, over choices of one lift, of
+\[
+ \sum_{\substack{s_0:\ a\le\rh s_0<1\\|\operatorname{Im}s_0|\le T}}
+                   \left|\ord_{s_0} L_K(s,R\otimes\chi)\right| .
+\]
+Count the nonzero orders only. Here \(1/2<a<1\), \(T,H\ge1\) and \(U\ge2\). This measures zeros and poles together. No holomorphy assumption on \(L_K(s,R\otimes\chi)\) is used.
+
+\begin{cor}\label{density}
+Assume the corresponding mean-square and detection arguments in \cite{norm}, including the indicated sieve inputs for the symbol families. Set \(M=M_B\) for any \(B\) as in \eqref{small}, or \(M=dp\) without such a choice. For all orders put \(b=2\), and for quadratic symbols \(b=1\). Then
+\begin{equation}\label{rate}
+      N_R(U,a,T,H)\ll_\epsilon
+          U^{\,\max\{4b(1-a)/(3-2a),\,M(1-a)\}+\epsilon}
+                     (2+H+T)^A .
+\end{equation}
+For higher-order symbols one can use the exponents of \cite[Theorems 2 and 4]{norm} with degree \(M\). In particular an admissible exponent in all three cases, apart from \(\epsilon\), is \(\max(8,M)(1-a)\).
+
+One may replace \(M\) in these estimates by
+\[
+                       C_n=\max_{r\mid n}(n/r)J(r).
+\]
+The exponent is then independent of the particular representation of rank \(n\). The implicit constants may still depend on it, on the fields, the choice of \(a,\epsilon\), and the other fixed data.
+\end{cor}
+
+\begin{proof}
+By Theorem~\ref{block} the entire count for the block at a given point satisfies
+\[
+            \sum_{\pi\in I}|a_\pi|
+                 \le \sqrt{|I|s/p}\ z .
+\]
+The fixed linear combination of Hecke zero divisors in \eqref{small} can be summed using \cite{norm} since every variable character upstairs is the pullback from \(K\). Maximizing the sum in one row costs at most the sum of the separate maxima. With \(u=2a-1\) the exponent of \cite[equation (14)]{norm} is
+\[
+                  \max\{2b/(2-u),M/2\}(1-u).
+\]
+This gives \eqref{rate}. When a formula uses a larger degree than the actual one, simply use the larger upper bound on the finite conductor and its corresponding length in the mean-square estimate. In particular the choice \(\lambda=2\) in the powered estimate gives the stated bound for every degree up to \(\max(8,M)\). The Jordan bound completes the proof.
+\end{proof}
+
+The estimates in \eqref{rate} save a power over \(U^b\) for \(a>\max(1/2,1-b/M)\). In large rank the uniform cutoff may be very close to one. The force of the comparison is that one can instead choose a small inducing index from the actual group. For example if \(P=A_5\), one can take the preimage of a five-cycle subgroup and get \(M=12d\) for all orders of vanishing in the block. For poles alone several much smaller degrees are available in \cite{norm}.
+
+
+\section{The two icosahedral blocks}
+Take \(G=2.A_5\) and \(Z=\{\pm1\}\). For the spin block \(\lambda(-1)=-1\), use the variables \(x,y,v,w\) for the orders in dimensions \(2,2,4,6\) in that order. Put \(C=v+w\) and \(B_0=x+y+w\). The order on the projective field is
+\begin{equation}\label{binary}
+                   z=2q,\qquad q=x+y+2v+3w=B_0+2C .
+\end{equation}
+Here \(q\) is the order of a single Hecke function over a degree-30 extension of the ground field \(F\).
+
+Indeed the 15 involutions in \(A_5\) have centralizer a four-group whose preimage is quaternion. The two lifts of each involution are interchanged by conjugation, so all are irregular. The centralizers for projective orders three and five are cyclic, hence their preimages abelian. Thus \(s=45\) and the support factor in \eqref{sq} is exactly \(3/4\). For any lifted involution \(g\), \(g^2=-1\), and the two characters of \(\langle g\rangle\) taking \(g\) to \(i\) and to \(-i\) both give the root in Proposition~\ref{line}. The same proof works with a finite scalar extension, using the subgroup generated by the scalars and \(g\).
+
+\begin{prop}\label{spin}
+At a pole of the first plane of order \(k>0\), one has \(q\ge2k\), with equality exactly for
+\[
+                (x,y,v,w)=(-k,k-w,k-w,w),\qquad 0\le w\le2k .
+\]
+At a pole of the spin four of order \(k\) one has \(q\ge k\), with equality exactly at \((0,0,-k,k)\). For simultaneous poles,
+\[
+                    2\big(p(x)+p(y)+p(v)\big)\le3q ,
+                \qquad p(a)=\max(0,-a).
+\]
+All bounds are sharp as inequalities on the five nonnegative rows below.
+\end{prop}
+\begin{proof}
+The rows of \cite[(2.10)]{booker} are \(w,C,x+C,y+C,B_0\). Their nonnegativity under unitary twisting is recalled in \cite[Proposition 5]{norm}. It uses the tetrahedral theorem of Langlands for \(B_0\). If \(x=-k\), then \(C\ge k\). Equality in \(q\ge2k\) requires \(C=k,\ B_0=0\), giving exactly the displayed range. If \(v=-k\), then \(w=C+k\) and \(B_0\ge k-C\) from \(x,y\ge-C\). Hence \(q\ge k+C\), with equality at the minimum only when \(C=0,\ x=y=0\). For the combined bound, each plane costs at most \(C\). When \(v<0\) the additional cost \(k\) is at most \(B_0+C\). Therefore the sum is at most \(3C+B_0\le3q/2\). The endpoint \(w=2k\) in the plane family realizes simultaneous equality. Each stated equality vector satisfies all five inequalities.
+\end{proof}
+
+
+For comparison put \(t,b,c,D,e\) for the orders in the ordinary block, of dimensions \(1,3,3,4,5\). Here \(z=t+3b+3c+4D+5e\). At most one of the two threes can have a pole, and a pole of order \(k\) in either requires \(z\ge4k\). Indeed when \(b=-k\),
+\[
+             z=4k+t+3(b+c)+4(b+D+e)+e .
+\]
+The remaining terms are nonnegative by \cite[(2.10)]{booker}. Equality is possible in the inequalities at \((0,-k,k,k,0)\).
+
+If \(D=-k\), the sharp necessary bound from the seven rows is
+\[
+                    z\ge \lceil 5k/2\rceil .
+\]
+In fact \(t\ge k,\ b+c\ge k,\ b,c\ge k-e\), so
+\[
+              z\ge \max\{5e,3k-e\}.
+\]
+Minimizing over integer \(e\ge0\) gives the displayed bound with equality only for
+\[
+         t=k,\qquad b=c=\lceil k/2\rceil,\qquad e=\lfloor k/2\rfloor.
+\]
+These values also satisfy all the required rows. In particular the comparison of the two four-dimensional constituents depends on which central character is used. No equality configuration with a negative order is asserted to occur as an analytic divisor.
+
+\section{What is missing}
+The order identities are compatible with pole cancellation. For instance increasing the multiplicities in \eqref{binary} can accommodate arbitrarily high putative poles by Proposition~\ref{spin}. A count over characters also allows exceptional rows. To deduce individual holomorphy one needs a restriction on how the zeros of the controlling factors are shared, or a construction of the desired representation on the automorphic side. The Jordan bound supplies neither. The comparison treats the full continuous unitary Weil setting, including relative archimedean frequencies where reduction to finite-order characters by a common norm shift is unavailable.
+
+\begin{thebibliography}{9}\small
+\bibitem{booker} A.~R.~Booker, \href{https://arxiv.org/pdf/math/0507502\#page=10}{Artin's conjecture, Turing's method and the Riemann hypothesis}, equation (2.10).
+\bibitem{jordan} M.~J.~Collins, \href{https://ora.ox.ac.uk/objects/uuid\%3Ad761f7cd-d7a8-4480-b10a-bc5d849005e6}{On Jordan's theorem for complex linear groups}, J.~Group Theory 10 (2007).
+\bibitem{hu} B.~Hu, \href{https://hexagonmath.org/pdf/2610.00216v2\#page=54}{A seven-eighths zero-free half-plane for unitary Weil \(L\)-functions}, preprint, \S9.
+\bibitem{norm} \href{norm.pdf}{Hecke twists through a relative norm}, companion draft, 21 December 2026.
+\bibitem{serre} J.-P.~Serre, \href{https://www.college-de-france.fr/media/jean-pierre-serre/UPL3821667391778701726_6___Bounds_for_the_orders.pdf\#page=12}{Bounds for the orders of the finite subgroups of \(G(k)\)}, monomiality argument.
+\bibitem{tate} J.~Tate, \href{https://www.math.ias.edu/~goresky/pdf/3-01Tate.pdf\#page=8}{Number theoretic background}, in Automorphic forms, representations and \(L\)-functions (1979).
+\bibitem{wong} P.-J.~Wong, \href{https://qspace.library.queensu.ca/server/api/core/bitstreams/4cb5f4f4-a516-4a55-93ef-f98fed3ad0ac/content\#page=101}{Character theory and Artin \(L\)-functions}, Queen's University thesis (2017).
+\end{thebibliography}
+\end{document}

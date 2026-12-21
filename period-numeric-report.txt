@@ -1,0 +1,5 @@
+Direct sample regular parts vs two gamma rows: 12 max abs error 4.52967e-20
+Incorrect phase min abs discrepancy 1.44691
+Finite band row 0 entries: 80 max abs error 7.1776e-27 detectable index errors: 20
+Finite band row 2 entries: 80 max abs error 8.23372e-27 detectable index errors: 20
+Finite band row -3 entries: 80 max abs error 7.37621e-27 detectable index errors: 20

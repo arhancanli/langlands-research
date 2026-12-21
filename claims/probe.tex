@@ -1,0 +1,339 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=29mm,top=27mm,bottom=27mm,headheight=14pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs,xcolor,fancyhdr,microtype,enumitem}
+\definecolor{ink}{HTML}{172940}
+\definecolor{teal}{HTML}{086A68}
+\usepackage[colorlinks=true,linkcolor=teal,urlcolor=teal,citecolor=teal,pdftitle={One height on the unit torus},pdfauthor={Research draft}]{hyperref}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\footnotesize\color{teal}\textsc{Langlands research}\enspace / \enspace Global reciprocity}
+\fancyhead[R]{\footnotesize\color{ink}Review draft \enspace 21 December 2026}
+\fancyfoot[L]{\footnotesize\color{ink}One height on the unit torus}
+\fancyfoot[R]{\footnotesize\color{ink}\thepage}
+\renewcommand{\headrulewidth}{0.35pt}
+\setlength{\parskip}{3pt}
+\setlength{\parindent}{1em}
+\setlist{itemsep=3pt,topsep=4pt,leftmargin=1.6em}
+\setlength{\emergencystretch}{1.8em}
+\allowdisplaybreaks[2]
+\newtheorem{thm}{Theorem}
+\newtheorem{lem}[thm]{Lemma}
+\newtheorem{cor}[thm]{Corollary}
+\newtheorem{prop}[thm]{Proposition}
+\newcommand{\A}{\mathbb A}
+\newcommand{\C}{\mathbb C}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\OO}{\mathcal O}
+\newcommand{\GL}{\mathrm{GL}}
+\newcommand{\im}{\mathrm{i}}
+\newcommand{\dmu}{\,d^\times\!}
+\newcommand{\rh}{\operatorname{Re}}
+\newcommand{\inv}{^{-1}}
+\newcommand{\defeq}{\mathrel{\mathop:}=}
+\newcommand{\opp}{\overline n}
+\newcommand{\ad}{\mathfrak a}
+\newcommand{\ve}{\varepsilon}
+\newcommand{\wh}{\widetilde W}
+\newcommand{\mat}[4]{\left(\begin{smallmatrix}#1&#2\\#3&#4\end{smallmatrix}\right)}
+\newcommand{\bigo}{\mathrm{O}}
+\newcommand{\bk}{\mathrm K}
+\newcommand{\authnote}[1]{{\small\noindent\color{teal}#1\par}}
+
+\newcommand{\D}{\mathcal D}
+\newcommand{\dd}{\partial}
+\newcommand{\db}{\bar\partial}
+\newcommand{\Lin}{\mathcal L}
+\newcommand{\Fin}{K_\infty}
+\newcommand{\mS}{\mathcal S}
+\newcommand{\vol}{\operatorname{vol}}
+\begin{document}
+
+\newcommand{\ee}{\mathrm e}
+\newcommand{\sgn}{\operatorname{sgn}}
+\newcommand{\Res}{\operatorname{Res}}
+\newcommand{\N}{\mathcal N}
+\newcommand{\MC}{\mathcal C}
+\newcommand{\MF}{\mathcal F}
+\newcommand{\ME}{\mathcal E}
+\newcommand{\MH}{\mathcal H}
+\newcommand{\tr}{\operatorname{Tr}}
+\newcommand{\ds}{\displaystyle}
+
+{\noindent\Large\bfseries\color{ink}A single height for the real quadratic unit frequencies\par}
+{\noindent\large\color{ink}A smooth kernel, a lattice projection and an additive-series criterion\par}
+\smallskip
+\authnote{Manuscript, 21 December 2026. This is a reduction. Continuing the indicated series of finite-order tests is the outstanding hypothesis.}
+
+\begin{abstract}
+For a fixed positive unit of a real quadratic field we construct an explicit linear combination of rescaled exponential weights. Inserting it in a series of additive unit-orbit sums gives, up to a term holomorphic for \(\rh w>0\), the restriction of a smooth periodic function to the logarithms of integral numerators. A single positive height outside a countable exceptional set detects every frequency and every sign combination. We give sufficient continuation criteria via lattice sampling. In the finite-image case the estimates allow growth exponential in the square of the logarithm of the numerator size. No divisibility of the unit minus one by the numerator is required.
+\end{abstract}
+
+\section{The series}
+Let \(K\) be real quadratic with ordered embeddings \(x_1,x_2\), ring \(\OO\), and \(\N x=|x_1x_2|\). Write \(\ee(t)=e^{2\pi\im t}\).
+Take \(M\in\Z_{>0}\), \(I=M\OO\) and coefficients \(b_\alpha\), \(\alpha\in K^\times\), supported in the trace dual \(I^*\). Suppose
+\[
+ b_{\alpha\varepsilon}=b_\alpha,\quad
+ \varepsilon=(\lambda,\lambda^{-1})\in\OO^{\times,+},\quad
+ \lambda>1,\qquad b_\alpha\ll_\delta(\N\alpha)^\delta\quad(\delta>0).
+\]
+Here the superscript \(+\) means totally positive. Put \(\ell=\log\lambda,\ q=\lambda^{-1},\ \Omega=2\pi/\ell\). Sums over \([\alpha]\) use one element per orbit under the powers of \(\varepsilon\). Norms in the support are bounded below by a positive constant. The number of orbits to norm \(X\) is \(O(1+X)\) by choosing representatives with \(\lambda^{-1}\le|\alpha_1/\alpha_2|\le\lambda\) and counting lattice points.
+
+For \(d\in I\setminus\{0\}\), \(D=\N d\), \(m\ge1\), define
+\begin{equation}\label{eq:A}
+  A_m(\alpha d)=\sum_{j=0}^{m-1}
+       \ee\left(\operatorname{Tr}_{K/\Q}
+                 \frac{\alpha d\varepsilon^j}{\varepsilon^m-1}\right).
+\end{equation}
+These are well defined on the orbits since \(\operatorname{Tr}(\alpha d\varepsilon^j)\in\Z\). Define the entire function \(Q\), coefficients \(c_i,a_i\) and one weight \(\Psi_v\) by
+\begin{align}
+ Q(z)&=\prod_{j=0}^\infty (1-q^j z)=\sum_{i\ge0}c_i z^i,\qquad
+ Q(z)^2=\sum_{i\ge0} a_i z^i, \label{eq:Q}\\
+ \phi_v(X)&=X e^{-vX},\qquad
+ \Psi_v(X)=\sum_{i\ge0}a_i\phi_v(q^i X),\qquad v,X>0. \label{eq:psi}
+\end{align}
+Our input series is
+\begin{equation}\label{eq:Z}
+ Z_d(w;v)=\sum_{m\ge1}\sum_{[\alpha]}
+    b_\alpha(\N\alpha)^{-w} A_m(\alpha d)\,\Psi_v(D\N\alpha\,q^m)
+            \qquad(\rh w>1).
+\end{equation}
+The question is to continue the sum in \(m\). In the global application every fixed \(m\) is a finite-order test. In fact for fixed \(m,d\) the inner sum with its weight is entire by rapid decay. The strong uniform information in the \(m\)-direction remains to be established.
+
+For \(k,l\in\Z\) and \(\sigma,\tau=\pm1\) the outputs are
+\begin{equation}\label{eq:L}
+ L^{\sigma,\tau}_{kl}(w)=
+ \sum_{\substack{[\alpha]\\(\operatorname{sgn}\alpha_1,\operatorname{sgn}\alpha_2)
+     =(\sigma,\tau)}} b_\alpha(\N\alpha)^{-w}
+       |\alpha_1|^{-\im k\Omega}|\alpha_2|^{-\im l\Omega}.
+\end{equation}
+In finite-image applications, the relative frequencies \(k-l\ne0\) give the missing continuous character twists, by varying the finite vector as in \cite[\S7]{period}.
+
+\begin{thm}\label{thm:main}
+Outside a countable set of \(v>0\) depending only on \(\lambda\), the following holds. Let \(W\) be a connected open subset of \(\rh w>0\) containing \(\rh w>1\). Suppose the individual \(Z_d(\cdot;v)\) are holomorphic on \(W\) by continuation. It suffices to take a translate \(d_*+J\subset I\) of any full sublattice, omitting zero. Write \(|d|_*=\max(|d_1|,|d_2|)\).
+\begin{enumerate}[label=(\roman*)]
+\item If on every compact \(K_0\subset W\)
+\[
+        \sup_{K_0}|Z_d(w;v)|\ll_{K_0}(2+|d|_*)^{A_{K_0}}
+\]
+with a finite exponent, then every \eqref{eq:L} continues holomorphically to \(W\).
+\item Suppose in addition that \eqref{eq:L} are meromorphic on \(W\), with polynomial bounds in \(1+|k|+|l|\) on compact subsets of every open region where all are regular. Then the same conclusion follows under the weaker bound
+\begin{equation}\label{eq:growth}
+   \sup_{K_0}|Z_d(w;v)|\ll_{K_0}
+       \exp\left(A_{K_0}\log^2(2+|d|_*)\right).
+\end{equation}
+Conversely, if all \eqref{eq:L} are regular on \(W\) with these polynomial frequency bounds, the \(Z_d\) continue there and are uniformly bounded in \(d\) on compact sets for every fixed \(v>0\).
+\end{enumerate}
+\end{thm}
+
+The polynomial frequency bounds on common regular regions in (ii) hold in the finite-image setting of \cite{moments}. The proof there for a row applies also to two indices. For \(k\ne l\) this follows by using the powers on both embeddings in the same finite character expansion. The gamma estimates on fixed \(w\)-discs are polynomial in \(1+|k|+|l|\). When \(k=l\), only imaginary norm shifts occur. There are finitely many possible Hecke factors apart from that shift. On a fixed larger disc, the shifts of norm poles are absent for all sufficiently large \(|k|\). The finitely many remaining meromorphic functions have locally integrable positive logarithms. Thus the area-mean argument of \cite{moments} applies also to the diagonal. No separation of poles is required.
+
+\section{Removing the endpoints}
+The product \eqref{eq:Q} converges normally on compact sets. From \(Q(z)=(1-z)Q(qz)\) we obtain
+\begin{equation}\label{eq:coeff}
+ c_i=\frac{(-1)^i q^{i(i-1)/2}}{\prod_{1\le h\le i}(1-q^h)},\qquad
+ |c_i|+|a_i|\ll_\lambda e^{-c i^2}
+\end{equation}
+for some \(c>0\), by convolution and positivity of the limiting denominator. Consequently \(\Psi_v=O(X)\) at zero and \(O_B(X^{-B})\) at infinity for every fixed \(B>0\). This follows directly from \(\phi_v(u)\ll_B u^{-B}\) and \(\sum|a_i|q^{-iB}<\infty\). For all \(A>0\) and \(X\) bounded below by a fixed positive number,
+\begin{equation}\label{eq:grid}
+   \sum_{n\in\Z}(1+|n|)^A (Xq^n)^b e^{-vXq^n}
+       \ll_{A,b,v,\lambda} (1+|\log X|)^A \qquad(b>0).
+\end{equation}
+Indeed shift \(n\) by the integer part of \(\log X/\ell\) and sum the two tails. With \(|A_m|\le m\), these estimates justify absolute convergence and rearrangement in \eqref{eq:Z}.
+
+For a sign \(\xi\) define
+\begin{equation}\label{eq:B}
+ B_\xi(x)=\sum_{i\ge0}c_i(\ee(\xi\lambda^i x)-1),\qquad x\in\R .
+\end{equation}
+All its ordinary derivatives exist and are bounded by \eqref{eq:coeff}. They vanish at zero since \(Q(\lambda^h)=0\) for \(h\ge1\) and the constant is zero. Define the smooth test
+\begin{align}\label{eq:F}
+ F_d(w;v)&=\sum_{[\alpha]} b_\alpha(\N\alpha)^{-w}
+     \sum_{j,h\in\Z} B_+(\alpha_1d_1\lambda^j)
+       B_-(\alpha_2d_2\lambda^h)
+        \phi_v(\N(\alpha)D\lambda^{j+h}).
+\end{align}
+This expression makes sense for arbitrary real \(d_1,d_2\ne0\) using \(D=|d_1d_2|\). For \(\rh w>1\) it converges absolutely and is separately periodic in \(\log|d_i|\), with period \(\ell\) on each sign quadrant. The estimates in the next section give normal convergence with all logarithmic derivatives.
+
+\begin{prop}\label{prop:err}
+For integral-level \(d\), \(Z_d-F_d\) extends holomorphically to \(\rh w>0\). On compact subsets there it is
+\[
+               O\big(D^{-1}(1+\log D)\big).
+\]
+The implied constant is independent of \(d\).
+\end{prop}
+\begin{proof}
+For \(a=\alpha d\) put
+\[
+ b_j(a)=\ee(a_1\lambda^j)-1=\ee(-a_2\lambda^{-j})-1,\quad
+ C_n(a)=\sum_j b_j(a)b_{j+n}(a),\quad H(a)=\sum_j b_j(a).
+\]
+The equality of phases follows by trace integrality. We use the adjacent-pair calculation of \cite[\S3]{period},
+\begin{align}
+ |H(a)|+|C_n(a)|&\ll_\lambda 1+\log(2+\N a),\nonumber\\
+ A_m(a)&=m+H(a)+C_m(a)
+               +O_\lambda\big((1+m)\N(a)q^{2m}\big),\qquad m\ge1 .\label{eq:cluster}
+\end{align}
+That calculation uses only trace integrality. To recall the bound, center the sequence at the nearest integer to \(\log|a_2/a_1|/(2\ell)\). Writing the center as \(j_0\), one has \(|b_j(a)|\le\min(2,2\pi\sqrt{\lambda\N a}\,q^{|j-j_0|})\). On each progression of step \(m\) the product of \(1+b_j\) gives its phase in \(A_m\). Expand the product by the first and last selected positions. The inner factors have modulus one. At separation \(km\) the outer pair costs \(O_\lambda((1+km)\N(a)q^{km})\) after summing positions. Summing \(k\ge2\) proves \eqref{eq:cluster}.
+
+In \eqref{eq:F} group by \(j+h=-n\). Expanding the two \(B\)'s gives the coefficient
+\[
+          Y_n(a)=\sum_{i\ge0}a_i C_{n-i}(a).
+\]
+Indeed the first factor uses \(b_{j+r}\) and the second \(b_{-h-s}\) when the shifts in \eqref{eq:B} are \(r,s\). Their separation is \(n-r-s\). The rearrangement is absolute by the bounds above, also for absolute pair sums. In \eqref{eq:Z} the corresponding coefficient of \(\phi_v(\N(a)q^n)\) is
+\[
+          Y'_n(a)=\sum_{0\le i<n}a_i A_{n-i}(a),
+\]
+taken to be zero for \(n\le0\). As \(Q^2\) has a double zero at \(1\), the full sums of \(a_i\) and \(i a_i\) vanish. Hence
+\begin{equation}\label{eq:err}
+       |Y_n(a)-Y'_n(a)|\ll (1+|n|)\N(a)q^{2n}\qquad(n\in\Z).
+\end{equation}
+For \(n>0\) use \eqref{eq:cluster} and \(\sum |a_i|q^{-2i}<\infty\) on \(i<n\). The omitted tails of the affine and correlation terms are bounded using \eqref{eq:coeff}, \(1+\log(2+\N a)\ll\N a\) and the positive lower norm bound. For \(n\le0\) the assertion follows directly from the bound on \(C_n\).
+
+Multiplication of \eqref{eq:err} by \(\phi_v(\N(a)q^n)\) produces at most a constant times
+\[
+     \frac{1+|n|}{\N a}\,(\N(a)q^n)^3 e^{-v\N(a)q^n}.
+\]
+By \eqref{eq:grid} the sum is \(O((1+|\log\N a|)/\N a)\). Now sum over \([\alpha]\) with the factor \(b_\alpha(\N\alpha)^{-w}\). The orbit count gives absolute local convergence for \(\rh w>0\), with the claimed dependence on \(D\).
+\end{proof}
+
+\section{The periodic kernel}
+For \(x,y\in\R\) and \(\xi,\zeta=\pm1\), put
+\[
+ H_{\xi,\zeta}(x,y;v)
+      = B_\xi(e^x)B_\zeta(e^y)\phi_v(e^{x+y}).
+\]
+The inner sum in \eqref{eq:F} is the periodization of this function in both coordinates. At \(\alpha\) of signs \(\sigma,\tau\) and \(d\) of signs \(e_1,e_2\), the signs in \(H\) are \((e_1\sigma,-e_2\tau)\) and the arguments are \(\log|\alpha_i|+\log|d_i|\).
+
+\begin{lem}\label{lem:smooth}
+For \(v\) in any compact subset of \(\rh v>0\), every derivative of total order at most \(j\) of \(H_{\xi,\zeta}\) is bounded by
+\begin{equation}\label{eq:der}
+              C_v\exp(C_{\lambda,v}(j+1)^2)e^{-|x|-|y|}.
+\end{equation}
+For a fixed height the constant in the exponent may depend on \(v\). All subsequent estimates use only a fixed height.
+\end{lem}
+\begin{proof}
+By \eqref{eq:coeff} the ordinary derivatives of \(B_\xi\) of order \(h\) are bounded by \((2\pi)^h\sum_i|c_i|\lambda^{ih}\le\exp(C(h+1)^2)\). For \(x\le0\), Taylor's theorem and vanishing at zero give the additional factor \(e^{Ax}\) with bound \(\exp(C(h+A+1)^2)\) for any nonnegative integer \(A\). Passing to logarithmic derivatives of order at most \(j\) costs at most \(\exp(C(j+1)^2)\) by the expansion of \((u\,d/du)^j\) in ordinary derivatives. For \(x\ge0\) the corresponding bound includes \(e^{jx}\). The same holds in \(y\).
+
+The logarithmic derivatives of \(\phi_v\) to order \(j\) are a polynomial in \(vX\) of degree at most \(j\), times \(X e^{-vX}\), with sum of absolute coefficient values at most \(\exp(C(j+1)^2)\). Multiplying them by \(X^a\) for \(0\le a\le j+1\) still gives a bound of this form, using \(t^r e^{-t}\le r!\) and the positive lower bound for \(\rh v\). When both coordinates are positive take \(a=j+1\). When both are negative take \(A=1\) in each negative coordinate. For \(x\ge0,\ y\le0\), use \(A=j+2\) in the latter. Then
+\[
+           e^{jx+(j+2)y}=e^{(j+1)(x+y)}e^{-x+y}.
+\]
+This gives \eqref{eq:der} and the other mixed case is identical.
+\end{proof}
+
+Use Fourier coefficients with multiplier \(e^{\im\Omega(kx+ly)}\) on the torus of period \(\ell\). For \(p,r\in\{0,1\}\), set \(B^{[p]}=B_++(-1)^p B_-\), and put
+\begin{align}
+ K_{kl}^{pr}(v)
+ &=\ell^{-2}\int_0^\infty\!\!\int_0^\infty B^{[p]}(x)B^{[r]}(y)
+    \phi_v(xy)x^{\im k\Omega}y^{\im l\Omega}\dmu x\dmu y,\label{eq:mult}\\
+ L_{kl}^{pr,\mathrm{sgn}}(w)&=
+   \sum_{\sigma,\tau=\pm1}\sigma^p\tau^r L_{kl}^{\sigma,\tau}(w).\nonumber
+\end{align}
+For \(x,y\in\R\) denote by \(F_{e_1,e_2}(w;x,y)\) the function \eqref{eq:F} at \(d=(e_1 e^x,e_2 e^y)\), with \(v\) fixed. The \((k,l)\) Fourier coefficient of
+\begin{equation}\label{eq:sign}
+      \sum_{e_1,e_2=\pm1} e_1^p(-e_2)^r F_{e_1,e_2}(w;x,y)
+\end{equation}
+is exactly \(K_{kl}^{pr}(v)L_{kl}^{pr,\mathrm{sgn}}(w)\). Indeed unfold both periods and translate by the two logs of \(\alpha\), producing the negative imaginary exponents in \eqref{eq:L}. The sum over the two signs supplies the factors \(\sigma^p\tau^r\).
+
+\begin{lem}\label{lem:nonzero}
+Each \(K_{kl}^{pr}\) is holomorphic in \(\rh v>0\) and not identically zero. There is a common countable exceptional set outside which all these numbers are nonzero.
+\end{lem}
+\begin{proof}
+Holomorphy follows from \eqref{eq:der}. For \(1<\rh s<2\), integrate against \(v^s\dmu v\) in \eqref{eq:mult}. Absolute convergence follows by boundedness of the \(B\)'s at infinity and flatness at zero. The result is
+\[
+  \ell^{-2}\Gamma(s)
+   \widehat B^{[p]}(1-s+\im k\Omega)\,
+   \widehat B^{[r]}(1-s+\im l\Omega).
+\]
+For \(-1<\rh z<0\) the same Mellin calculation as in \cite[\S5]{period} gives
+\[
+ \widehat B^{[p]}(z)=Q(\lambda^{-z})(2\pi)^{-z}\Gamma(z)
+       \left(e^{\im\pi z/2}+(-1)^p e^{-\im\pi z/2}\right).
+\]
+Termwise integration is justified by \(\sum_i|c_i|\lambda^{-i\rh z}<\infty\). The product for \(Q\) has no zero with \(1<|\lambda^{-z}|<\lambda\), and neither trigonometric factor has a zero in this open strip. Thus the displayed Mellin transform is nonzero. Each zero set on the positive real axis is discrete, and there are countably many indices.
+\end{proof}
+
+On any compact part of a common regular region under assumption (ii), the Fourier series with these coefficients defines the continuation of \eqref{eq:sign} from the initial component. By repeated integration by parts in \eqref{eq:der}, the \(K\)'s decay faster than any power of \(1+|k|+|l|\). More precisely, for every integer \(j\ge0\),
+\begin{equation}\label{eq:multbd}
+ |K_{kl}^{pr}(v)|\ll_v e^{C(j+1)^2}(1+|k|+|l|)^{-j}.
+\end{equation}
+Thus the continued torus functions have derivatives to order \(j\) bounded by \(C_{K_0}\exp(C'(j+1)^2)\) on a compact \(K_0\). The constant \(C'\) is independent of the compact and the polynomial growth exponent there. Indeed take \(j+B+4\) integrations for a nonnegative integer growth exponent \(B\) and use \((j+B+5)^2\le2(j+1)^2+2(B+4)^2\). Invert the finite sign combinations to recover the individual quadrants. At admissible sampled \(d\), uniqueness identifies this continuation with \(Z_d\) minus the error of Proposition~\ref{prop:err}.
+
+\section{Sampling at the integral numerators}
+Choose a nonnegative \(C^\infty\) function \(\theta\) of compact support with
+\[
+       \sum_{n\in\Z}\theta(x+n\ell)=1,\qquad
+       \|\theta^{(j)}\|_\infty\le C e^{C(j+1)^2}.
+\]
+For example convolve the indicator of \([0,\ell]\) with a smooth probability density proportional to \(\exp(-1/(1-x^2))\) on \((-1,1)\), zero elsewhere. For the derivative bound on the density, Cauchy's estimate on a circle of radius \((1-|x|)/8\) gives a constant times \(j! (8/(1-|x|))^j e^{-c/(1-|x|)}\) for an absolute \(c>0\). Indeed \(1/(1-z^2)\) is the average of \(1/(1-z)\) and \(1/(1+z)\), and the real part of the nearer term is bounded below by a positive constant over \(1-|x|\). Maximizing the estimate gives the assertion.
+
+Write \(\mathcal D=d_*+J\), viewed as a lattice translate in \(\R^2\), and let \(h_J\) be the covolume of \(J\). For fixed \(k,l\), signs \(e_1,e_2\), and \(T\ge1\), take
+\begin{align}\label{eq:sample}
+ S_T(w)&=\frac{h_J}{\ell^2}
+ \sum_{\substack{d\in\mathcal D\\(\operatorname{sgn}d_1,\operatorname{sgn}d_2)=(e_1,e_2)}}
+ \frac{\theta(\log(|d_1|/T))\theta(\log(|d_2|/T))}{|d_1d_2|}\\
+ &\hspace{12em}{}\cdot
+     e^{\im\Omega(k\log|d_1|+l\log|d_2|)} F_d(w;v).\nonumber
+\end{align}
+Use the continuation of \(F_d\) from Proposition~\ref{prop:err} when needed. The sum has \(O(T^2)\) terms and the absolute weight of each is \(O(T^{-2})\). We record its accuracy under common regularity.
+
+\begin{lem}\label{lem:sample}
+On compact subsets of \(\rh w>1\), the error between \eqref{eq:sample} and the \((k,l)\) coefficient in the given quadrant is \(O_{k,l,K_0}(e^{-c\log^2 T})\) with a fixed \(c>0\). Under (ii) the same rate holds on every compact in the component of simultaneous regularity containing \(\rh w>1\), with \(c\) independent of the compact and of the indices.
+\end{lem}
+\begin{proof}
+The corresponding integral in \(d\) with ordinary area measure replacing \(h_J\) times counting measure gives the coefficient exactly, by the log change of variables and the partition of unity. Scale \(d\) by \(1/T\) in that integral. The resulting integrand, extended by zero outside the quadrant, has fixed compact support away from the axes. Its derivatives of order at most \(j\) are bounded by
+\(
+ C_{k,l,K_0}\exp(C_1(j+1)^2)
+\)
+with a fixed \(C_1\). Indeed the torus derivatives were bounded above. The log compositions, reciprocal factors and product rules cost at most \(\exp(O((j+1)\log(j+2)))\) times a fixed exponential in \(j\). A factor \((1+|k|+|l|)^j\) is absorbed into \(C_{k,l}\exp((j+1)^2)\). The translations by \(\log T\) have no derivative cost.
+
+Apply Poisson summation to this smooth compactly supported integrand at the rescaled lattice. The nonzero dual lattice vectors \(\xi\) contribute at most
+\[
+ C_{k,l,K_0}\exp(C_2(j+1)^2) T^{-j}\sum_{\xi\ne0}|\xi|^{-j}
+\]
+by \(j\) integrations by parts in a largest coordinate, for \(j\ge3\). The shift contributes only unit phases. The lattice sum is \(O_J(C_J^j)\), where here \(J\) is the fixed lattice. Taking \(j\) proportional to \(\log T\) with a sufficiently small positive constant proves the bound, increasing the prefactor for bounded \(T\).
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+In (i) take \(T=e^n\). Combine the four sums \eqref{eq:sample} as in \eqref{eq:sign} and divide by the fixed nonzero multiplier \eqref{eq:mult}. The resulting functions are holomorphic on \(W\), with at most exponential growth in \(n\) on each compact. On the initial half-plane they converge to \(L_{kl}^{pr,\mathrm{sgn}}\) with error \(O(e^{-c n^2})\). The propagation argument of \cite[\S7]{period} applies. Explicitly, successive differences decay faster than every geometric rate on the initial half-plane. The set where they do so on some closed disc neighborhood is open. At a boundary point in \(W\), take a disc of radius \(4a\) in \(W\) and a point of the set at distance less than \(a\) from its center. Apply three circles about this second point with outer radius \(3a\), inner radius at most \(a\) inside the set with the stated rate, and intermediate radius \(2a\). Arbitrarily large decay exponents on the inner disc outweigh the fixed exponential outer growth. This includes a neighborhood of the boundary point. Connectedness and uniform convergence give the extension. Invert the sign sums.
+
+For (ii) take \(T=e^{\sqrt n}\). The same sequences have at most exponential growth in \(n\), with exponent independent of \(k,l,p,r\). Dividing by the fixed multiplier affects only the prefactor. On every compact in the common regular component their errors are \(O_{k,l,K_0}(e^{-cn})\) with the same \(c\), by Lemma~\ref{lem:sample}. Apply the disc enlargement in \cite[\S3]{moments}. For clarity, if a boundary point exists inside \(W\), choose an outer growth bound \(A\ge0\) on a disc about it and take \(M'>4\) with \(2(A+c)\log4<c\log M'\). At a nearby point of the component let \(2a\) be the distance to its complement and take the point close enough for radius \(M'a\) to stay in the outer disc. Three circles at radii \(a,4a,M'a\) give rate at most \(-c/2\) for every successive difference on the intermediate disc. All limits are holomorphic there and agree with the meromorphic targets. Inverting the sign sums makes every target regular on the same disc, contradicting the distance \(2a\). The converse follows from \eqref{eq:multbd}, the uniform frequency bounds on compact sets and Proposition~\ref{prop:err}.
+\end{proof}
+
+\section{What is required of the finite-order tests}
+The scalar weight has Mellin transform
+\begin{equation}\label{eq:weight}
+      \widehat\Psi_v(s)=v^{-s-1}\Gamma(s+1)\,Q(\lambda^s)^2
+                    \qquad(\rh s>-1).
+\end{equation}
+This follows by the variable change \(X\mapsto q^i X\) and \eqref{eq:coeff}. The transform has double zeros at \(s=j+\im k\Omega\), \(j\ge0,\ k\in\Z\). In the right half-plane of \eqref{eq:Z} take \(1-\rh w<\beta<0\). Then
+\begin{align}\label{eq:vertical}
+ Z_d(w;v)&=\frac{1}{2\pi\im}\int_{\rh s=\beta}
+       \widehat\Psi_v(s)D^{-s}
+       \sum_{m\ge1}\lambda^{ms}\mathcal A_m^d(w+s)\,ds,\nonumber\\
+ \mathcal A_m^d(z)&=\sum_{[\alpha]} b_\alpha A_m(\alpha d)(\N\alpha)^{-z}.
+\end{align}
+Here one should also choose \(\beta>-1\). Absolute convergence follows from \(|A_m|\le m\) and the gamma decay, since the \(Q\)-factor is bounded on a fixed vertical line.
+
+For each fixed \(m\) the coefficient in \eqref{eq:A} is a function of the residue class of \(\alpha\) on a fixed fractional ideal with a modulus depending on \(m,d\). More directly, the period of the finite translate \(n(-d/(\varepsilon^m-1))V\) under the diagonal unit divides \(m\ell\). Summation over orbits of \(\varepsilon^m\) for this vector gives precisely \(\mathcal A_m^d\). Finite character orthogonality as in \cite[\S4]{moments}, with trivial relative exponent and summing the four sign classes, expresses it using finite-order tests. Thus the original finite-order input concerns each fixed \(m\). It gives no immediate normal convergence of the series in \eqref{eq:vertical} past \(\rh w=1\). In particular the double zeros in \eqref{eq:weight} alone do not justify crossing that boundary.
+
+\subsection*{An exact freedom in the choice of height}
+One may replace the chosen \(v\) by integration against any compactly supported smooth scalar function on \((0,\infty)\), provided the resulting multipliers are nonzero. The single-height statement already follows from Lemma~\ref{lem:nonzero}. It is an existence statement. A finite computation at a particular height does not certify nonvanishing for infinitely many frequency pairs.
+
+\section{Controls}
+The accompanying script \texttt{check\_probe.py} checks three parts of the calculation over \(\Q(\sqrt2)\) with \(\lambda=3+2\sqrt2\).
+\begin{enumerate}
+\item For the single orbit \(a=(3+\varepsilon)2^{2r}\), \(0\le r\le11\), it computes \eqref{eq:A} from integer traces and compares the weighted result with the two real embeddings in \eqref{eq:F}. It uses 104 digits, \(v=0.84\), and checks \eqref{eq:err} against the absolute majorant obtained by convolving the explicit geometric bound of \cite[\S3]{period} with \(|a_i|\) and adding the affine tails. The largest ratios to the computed majorants were below \(0.0062\) for the coefficient checks and \(0.0033\) for the weighted sums. The constants are large. At \(\N a=29{,}360{,}128\) the actual discrepancy was \(0.0279\), above an initial test threshold of \(0.001\). At \(\N a=492{,}581{,}209{,}243{,}648\) it was \(5.18\cdot10^{-9}\). These are finite truncations.
+\item The multipliers were computed by Mellin inversion and separately by first integrating \(x\) with the Laplace integral for \(\Gamma(1+\im k\Omega)\), then rotating the \(y\)-ray by \(\pm\pi/4\) according to the sign of the exponential in \(B^{[r]}\). For heights \(0.84,10,78,210\) and four frequency and parity choices the largest absolute discrepancy was below \(1.3\cdot10^{-14}\). A direct \(1024\)-square grid at height \(0.84\) missed the constant coefficient by \(0.00311\). The oscillatory tail can be poorly resolved at that size.
+\item The lattice test samples the already sign-projected kernel on the positive quadrant. For \(k=1,l=-1,p=0,r=1\), \(T=360\), it uses both the full integral lattice and the translate \(1+\sqrt2+3\OO\). The corresponding sample counts are \(416{,}271\) and \(46{,}254\). The maximum error was \(3.39\cdot10^{-4}\) at \(v=0.84\) and \(2.25\cdot10^{-10}\) at \(v=210\). Reversing the Fourier phase at \(v=210\) gave errors above \(0.0025\). The direct lattice test concerns quadrature after sign projection. It does not use a sign reflection as a field operation.
+\end{enumerate}
+Neither the numerical tests nor the abstract propagation lemmas establish the required continuation in \(w\). The new unresolved input in this formulation is the analytic behavior of \eqref{eq:Z} as a function of \(w\), with the dependence on the numerator specified in Theorem~\ref{thm:main}.
+
+\begin{thebibliography}{9}
+\small
+\bibitem{period} \emph{Real quadratic orbits and the missing twists}, working manuscript, 21 December 2026, \texttt{period.pdf}.
+\bibitem{moments} \emph{Exponential bounds suffice for the residue argument}, working manuscript, 21 December 2026, \texttt{moments.pdf}.
+\end{thebibliography}
+\end{document}

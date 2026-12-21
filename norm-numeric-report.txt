@@ -1,0 +1,17 @@
+PASS 8 spin inductions on all 120 matrices, including both choices on each generator
+PASS both tensor identities and the tetrahedral row on all 120 matrices
+PASS 26780 local conductor pairs, 302 missing factors, 3324 partial drops
+PASS 27840 interior and endpoint checks plus both full-slope thresholds
+PASS l m a x y R 6 2 7/12 0 1 1
+PASS l m a x y R 6 2 3/5 25/264 45/44 259/264
+PASS l m a x y R 6 2 2/3 5/16 9/8 43/48
+PASS l m a x y R 6 2 3/4 10/21 9/7 16/21
+PASS l m a x y R 6 2 4/5 100/163 235/163 655/978
+PASS l m a x y R 6 2 5/6 5/7 11/7 25/42
+PASS l m a x y R 6 2 9/10 175/187 355/187 445/1122
+PASS l m a x y R 6 5 5/6 3/16 21/8 7/8
+PASS l m a x y R 6 6 9/10 5/12 10/3 2/3
+PASS l m a x y R 6 10 11/12 6/35 36/7 6/7
+PASS l m a x y R 3 2 3/4 4/15 6/5 13/15
+PASS l m a x y R 4 2 3/4 3/8 5/4 13/16
+PASS 17472 power choices and convex costs, including the strict 7/12 improvement

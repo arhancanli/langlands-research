@@ -1,0 +1,16 @@
+Lean (version 4.35.0, arm64-apple-darwin24.6.0, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)
+56a005855ea17e0b0958f73ec801ae140b0a1679
+Replaying 17020 declarations from an empty kernel at trust level 0
+Axioms [Classical.choice, Quot.sound, propext]
+PASS QV.PrimeTest.change_degree
+PASS QV.PrimeTest.change_value
+PASS QV.PrimeTest.change_nonzero
+PASS QV.PrimeTest.common_denominator
+PASS QV.PrimeTest.separate_poles
+PASS QV.PrimeTest.space_ratio
+PASS QV.PrimeTest.partial_powers
+PASS QV.PrimeTest.power_ratio
+PASS QV.PrimeTest.tame_recovery
+PASS QV.PrimeTest.translate
+PASS QV.PrimeTest.mixed
+PASS QV.PrimeTest.cross_detect

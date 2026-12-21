@@ -1,0 +1,493 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=29mm,top=27mm,bottom=27mm,headheight=14pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs,xcolor,fancyhdr,microtype,enumitem}
+\definecolor{ink}{HTML}{172940}
+\definecolor{teal}{HTML}{086A68}
+\usepackage[colorlinks=true,linkcolor=teal,urlcolor=teal,citecolor=teal,pdftitle={Half-rank twists with prescribed unramified places},pdfauthor={Research draft}]{hyperref}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\footnotesize\color{teal}\textsc{Langlands research}\enspace / \enspace Converse theorems}
+\fancyhead[R]{\footnotesize\color{ink}Review draft \enspace 21 December 2026}
+\fancyfoot[L]{\footnotesize\color{ink}Half-rank twists with prescribed unramified places}
+\fancyfoot[R]{\footnotesize\color{ink}\thepage}
+\renewcommand{\headrulewidth}{0.35pt}
+\setlength{\parskip}{3pt}
+\setlength{\parindent}{1em}
+\setlist{itemsep=3pt,topsep=4pt,leftmargin=1.6em}
+\setlength{\emergencystretch}{1.8em}
+\allowdisplaybreaks[2]
+\newtheorem{thm}{Theorem}
+\newtheorem{lem}[thm]{Lemma}
+\newtheorem{cor}[thm]{Corollary}
+\newtheorem{prop}[thm]{Proposition}
+\newcommand{\A}{\mathbb A}
+\newcommand{\C}{\mathbb C}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\OO}{\mathcal O}
+\newcommand{\GL}{\mathrm{GL}}
+\newcommand{\im}{\mathrm{i}}
+\newcommand{\dmu}{\,d^\times\!}
+\newcommand{\rh}{\operatorname{Re}}
+\newcommand{\inv}{^{-1}}
+\newcommand{\defeq}{\mathrel{\mathop:}=}
+\newcommand{\opp}{\overline n}
+\newcommand{\ad}{\mathfrak a}
+\newcommand{\ve}{\varepsilon}
+\newcommand{\wh}{\widetilde W}
+\newcommand{\mat}[4]{\left(\begin{smallmatrix}#1&#2\\#3&#4\end{smallmatrix}\right)}
+\newcommand{\bigo}{\mathrm{O}}
+\newcommand{\bk}{\mathrm K}
+\newcommand{\authnote}[1]{{\small\noindent\color{teal}#1\par}}
+
+\newcommand{\fp}{\mathfrak p}
+\newcommand{\Hom}{\operatorname{Hom}}
+\newcommand{\Tr}{\operatorname{tr}}
+\newcommand{\pn}[2]{\mathcal P_{#1,#2}}
+\newcommand{\bxi}{\xi^{\circ}}
+\newcommand{\txi}{\xi^\star}
+\newcommand{\AS}{\A^{S}}
+\newcommand{\Nv}{\mathcal U}
+\newcommand{\Kv}{\mathcal K}
+\newcommand{\G}{\mathrm G}
+\begin{document}
+\begin{center}
+{\Large\bfseries\color{ink} Half-rank twists with prescribed\\[3pt] unramified places\par}
+\medskip
+{\small\color{teal}A proposed weak converse for $\GL_n$ over a global field}
+\end{center}
+\authnote{Research draft. The argument awaits independent review. The principal assertions about automorphic forms and local representations are on paper.}
+
+\begin{abstract}
+When twists must be spherical at a fixed finite set, an unrestricted Fourier expansion of the projection identity can lose the local invariance that made the identity available. We retain just the chains with unit weights. An average at the prescribed places selects block characters containing such a chain. A congruence calculation lets one vary the flag in Fourier inversion while keeping the averaged vector fixed. A separate Whittaker calculation shows that the vector survives the average. The conclusion sought is agreement at every place off the prescribed set.
+\end{abstract}
+
+\section{Statement and dependencies}
+Let $F$ be a global field, $\A$ its adeles, and $S$ a \emph{nonempty} finite set of nonarchimedean places. Write $\AS$ for the adeles away from $S$. Put $G=\GL_n$, $n\ge3$, and
+\[
+ r=\lfloor n/2\rfloor,\qquad h=n-r-1,\qquad t=n-2h\in\{1,2\}.
+\]
+We have $n=h+1+r$. Use completed Rankin--Selberg functions with the local factors at $S$ included. Work in the generic framework of \cite[\S2]{JL}. In particular $\pi=\bigotimes'_v\pi_v$ is irreducible admissible and generic with automorphic central character. At infinity use the smooth moderate-growth globalizations. Assume the usual polynomial bounds $q_v^{-M}\le|\alpha_{v,i}|\le q_v^{M}$ at almost all places for some fixed $M$, so the Euler products for $\pi$, its dual and each twist converge in a right half-plane. Use normalized induction throughout.
+
+\begin{thm}[Proposed weak converse]\label{thm:main}
+Suppose for every $1\le m\le r$ and every cuspidal automorphic $\tau$ of $\GL_m(\A)$ unramified at every $v\in S$ that $L(s,\pi\times\tau)$ and its dual are entire, bounded on vertical strips, and obey the standard equation
+\[
+ L(s,\pi\times\tau)=
+ \varepsilon(s,\pi\times\tau,\psi)L(1-s,\widetilde\pi\times\widetilde\tau).
+\]
+Then an irreducible automorphic representation $\Pi$ of $G(\A)$ satisfies
+$\Pi_v\simeq\pi_v$ for every $v\notin S$.
+\end{thm}
+
+This is the second part of Jacquet's conjecture in \cite[Conj.~5.1]{Cog}, in the indicated generic setting. The conclusion permits a noncuspidal representation and makes no assertion at $S$. For $n=3,4$ the rank bound is classical. The general $n-2$ bound and the passage from congruence invariance to a weak lift come from Cogdell--Piatetski-Shapiro \cite{CPS94,CPS99,Cog}. The unrestricted half-rank problem has recent proposed proofs \cite{Barez,Chai}. We use the flag refinement of \cite[Lemma 5.1]{Barez} with a local restriction, and explain that refinement in full. We use neither half-rank theorem as input.
+
+The argument needs one analytic identity at rank $r$ for vectors fixed by the integral mirabolic at $S$. After that identity we work entirely with rational subgroups, compact unipotent periods, and local vectors, until returning to automorphic forms in the last section. In particular we never apply the analytic identity directly to the vector obtained by averaging.
+
+\section{The projection and its domain}
+Choose a global additive character $\psi$ trivial on $F$ of conductor $\OO_v$ at all $v\in S$, by rational rescaling and weak approximation. The equation is unchanged since the change in the global factor is trivial by the product formula and the rational central characters. Write $N_n$ for the upper unitriangular group and use $\psi(\sum_i u_{i,i+1})$ as its Whittaker character. With $e_i$ the column basis and $e_i^*$ its dual, put
+\[
+ P=\{g:e_n^*g=e_n^*\},\quad Q=\{g:ge_1=e_1\},\quad
+ H_0=\ker e_n^*,\qquad L_0=Fe_1.
+\]
+For the Whittaker function $W_\xi$ use
+\[
+ U_\xi(g)=\sum_{\gamma\in N_n(F)\backslash P(F)} W_\xi(\gamma g),\qquad
+ V_\xi(g)=\sum_{\gamma\in N_n(F)\backslash Q(F)} W_\xi(\gamma g).
+\]
+Use smooth pure tensors and their finite sums. These series converge absolutely locally uniformly \cite[Lemma 6.1]{CPS94}. For $V$ one can apply the result to the inverse-transpose involution with reversal of the basis and inverse character. The rational center acts trivially. Thus $U_\xi,V_\xi$ are left invariant by the full rational stabilizers of $H_0,L_0$ respectively. Set
+\[
+ U_H(g)=U_\xi(\delta_Hg),\qquad V_L(g)=V_\xi(\delta_Lg)
+\]
+where $\delta_H,\delta_L$ are rational and send $H,L$ to $H_0,L_0$. These functions are well-defined. For $\delta\in G(F)$ we have $V_L(\delta g)=V_{\delta^{-1}L}(g)$, and likewise for $U_H$. We keep the vector implicit only when it is clear.
+
+
+For a split unipotent subgroup $D$ below, let $[D]=D(F)\backslash D(\A)$ with probability measure. Write
+\[
+ \pn{D}{\chi}f(g)=\int_{[D]} f(ug)\overline{\chi(u)}\,du
+\]
+for $f$ left invariant by $D(F)$ and a unitary character trivial on $D(F)$. We refer to $g=(g^S,1)$ with arbitrary $g^S\in G(\AS)$ as the slice. Changing the vector at $S$ by $\pi_S(x)$ amounts to setting $g_S=x$.
+
+\begin{prop}[Analytic input]\label{prop:analytic}
+At each $v\in S$ fix a vector $\bxi_v$ invariant by $P(\OO_v)$. Use the tensor $\bxi_S$ on the slice with arbitrary vectors elsewhere. Let $Y$ be the upper radical of type $(r+1,1,\ldots,1)$ and $\alpha$ the cycle taking $e_{r+1}$ to $e_1$, $e_j$ to $e_{j+1}$ for $1\le j\le r$, fixing all later columns. Under the hypotheses of Theorem~\ref{thm:main},
+\[
+ \pn{Y}{\psi_n}U_\xi(g)=\pn{Y}{\psi_n}\big(V_\xi(\alpha\,\cdot)\big)(g)
+ \qquad (g_S=1).
+ \tag{1}
+\]
+Here $\psi_n$ is the restriction of the Whittaker character.
+\end{prop}
+\begin{proof}
+This is the restricted-vector form of the Cogdell--Piatetski-Shapiro projection argument. We detail the restriction because \cite[Thm.~2.2]{JL} itself states an unrestricted identity. Use \cite[\S5.2, Prop.~5.1 and the restriction in \S5.4]{Cog} with $m=r$. In the two global integrals the projected functions evaluated on $\operatorname{diag}(x,I_{n-r})$ are right invariant under $\prod_{v\in S}\GL_r(\OO_v)$ in $x$, since this subgroup fixes the input vector. This holds on the $V$ side too, with $\alpha$ on the left. A right translate away from $S$ leaves this property intact.
+
+In either initial half-plane one may average the automorphic test vector over that compact group. Consequently both integrals vanish for an irreducible test representation without spherical vectors at $S$. If it has spherical vectors then so do the cuspidal data inducing it. Indeed taking compact invariants is exact, and evaluation at the identity identifies the spherical vectors of a normalized induction with the compact invariants of the inducing module by Iwasawa decomposition. Hence in the noncuspidal step of the projection argument all the required cuspidal twists have degrees at most $r$ and are unramified at $S$. The hypotheses supply the same entire continuation, strip bounds and equality of the integrals by the local equations as in \cite[\S5.2]{Cog}. This dichotomy applies afresh after \emph{each} determinant twist. In particular the Mellin inversion still tests all characters of the idele class group. The rest of the spectral inversion at the identity is unchanged. Translating away from $S$ gives (1). We use the convention with inverse character in the period, obtainable also by changing the sign in both Whittaker data.
+\end{proof}
+
+
+\section{The projection on a block radical}
+We record two elementary rules for the slice. All the split unipotent groups used for these rules are given by matrix entries, with weak approximation over $S$.
+\begin{lem}[Periods on the slice]\label{lem:slice}
+Suppose $D\triangleleft E$, $f$ is left $E(F)$-invariant, and $\chi$ is a character of $E(\A)$ trivial on $E(F)$. Assume a fixed open subgroup at $S$ fixes $f$ on the right.
+\begin{enumerate}[label=(\roman*)]
+\item If $\pn{D}{\chi|_D} f$ vanishes on the slice then $\pn{E}{\chi} f$ vanishes there.
+\item If $E/D$ is a vector group and $\pn{E}{\chi\lambda}f$ vanishes on the slice for every character $\lambda$ of $[E/D]$, then $\pn{D}{\chi|_D} f$ vanishes there.
+\end{enumerate}
+\end{lem}
+\begin{proof}
+For (i), the smaller period is left invariant by $E(F)$ since conjugation preserves its character and probability measure. At any $u g$ with $u\in E(\A)$ and $g_S=1$ choose $\delta\in E(F)$ so that $\delta_S u_S$ belongs to the open right stabilizer. Left invariance, followed by right invariance, gives zero. Integrate in stages. For (ii), at fixed $g$ in the slice the function
+\[
+ u\longmapsto\overline{\chi(u)}\,\pn{D}{\chi|_D}f(ug)
+\]
+descends to the compact additive quotient $[E/D]$. Its Fourier coefficients are the given periods. Use Fourier uniqueness for continuous functions and evaluate at the identity. The same proof works for a direct product of additive groups.
+\end{proof}
+
+Here is the group calculation used to move a block. Use any rational basis
+\[
+ (b_0,\ldots,b_{r-1},a_0,\ldots,a_h)
+\]
+whose matrix belongs to $P(\OO_v)$ at all $v\in S$. Thus $a_h$ is the only vector with nonzero last coordinate, which is 1. Let $L=Fa_0$. Group the vectors by subscript into blocks $A_i$, the last having size $t$. Let $N$ be the radical for these blocks, in increasing order of subscript. Entries of matrices refer to the indicated basis, with $u_{v,w}$ the coordinate at $v$ of $u w$. Use the character
+\[
+ \chi(u)=\psi\left(\sum_{i=1}^{h} c_i u_{a_{i-1},a_i}
+             +\sum_{i=1}^{r-1} e'_i u_{b_{i-1},b_i}\right)
+\]
+where the $c_i\in F$ are units at $S$ and $e'_i\in F$ are arbitrary.
+
+\begin{prop}[Moving the large block]\label{prop:chain}
+With the original vector $\bxi_S$ of Proposition~\ref{prop:analytic},
+\[
+ \pn N{\chi}(U_{H_0}-V_L)(g)=0\qquad (g_S=1).
+ \tag{2}
+\]
+\end{prop}
+\begin{proof}
+For $1\le k\le h$ put $W_k=\langle b_j:j\ge k\rangle$ and let $Y_k$ be the upper radical for the successive blocks
+\[
+ A_0,\ldots,A_{k-2},\quad A_{k-1}\oplus W_k,\quad
+ Fa_k,Fa_{k+1},\ldots,Fa_h.
+\]
+Put $Y_{h+1}=N$. On $Y_k$ take $\chi_k$ given by all the $a$ terms and only the $b$ terms with $i<k$. These are characters because every indicated entry is in an adjacent block. All groups have rational points preserving $H_0$ and $L$.
+
+For $Y_1$ this is (1) after rational change of basis. In standard coordinates the line of $V_\xi(\alpha\,\cdot)$ is $Fe_{r+1}$. The change of basis preserves $H_0$ and fixes the vector at $S$. Insert the weights by rational diagonal conjugation with last entry 1. The other chain entries are chosen recursively for the required ratios and are units throughout $S$. The outside argument remains arbitrary.
+
+Assume the assertion for $Y_k$ with $k\le h$. Denote by $D_k$ the kernel of the projection onto the column $x$ from $a_k$ into $W_k$. This projection is additive. There are two descriptions of the common subgroup,
+\[
+ \begin{split}
+ D_k&=\ker\left(Y_k\longrightarrow\Hom(Fa_k,W_k)\right)\\
+    &=\ker\left(Y_{k+1}\longrightarrow\Hom(W_k,A_{k-1})\right).
+ \end{split}
+\]
+Indeed the order changes from $(A_{k-1}\oplus W_k,Fa_k)$ to $(A_{k-1},W_k\oplus Fa_k)$. The two kernels keep the block from $a_k$ into $A_{k-1}$ and all blocks involving earlier and later positions. The two characters restrict equally, since the potential new term from $b_k$ into $b_{k-1}$ vanishes on $D_k$.
+
+Fix a rational row $\mu$ on $W_k$. If integral at $S$, use the shear $s$ adding $\mu/c_k$ from $W_k$ into $a_{k-1}$. It is a Levi element of $Y_k$'s parabolic. It preserves both endpoints and fixes $\bxi_S$. Under $u\mapsto sus^{-1}$ the outgoing column to the large block changes the argument of $\psi$ by $\mu x$. In the preceding adjacent block, right multiplication by $s^{-1}$ alters only columns in $W_k$, on which the preceding character is trivial. Thus the induction hypothesis supplies vanishing with the additional factor $\psi(\mu x)$. This last check requires retaining the earlier rows into $W_k$. Discarding those rows would destroy normalization by $s$.
+
+If $\mu$ is nonintegral at some prescribed place, translate on the right by an integral $x_v$ in the column in question with $\psi_v(\mu x_v)\ne1$. Such translations fix $\bxi_v$ by integral mirabolic invariance. They are invisible to $\chi_k$, so the coefficient with additional factor again vanishes. Lemma~\ref{lem:slice}(ii) gives the assertion for $D_k$, and part (i) passes to $Y_{k+1}$ with $\chi_{k+1}$. This includes a zero-dimensional $W_k$. Induction gives (2).
+\end{proof}
+
+The restriction to units in (2) is essential to this proof. With a nonunit $c_k$, a row $\mu$ can be integral while the required conjugating row fails to be integral.
+
+\section{One local vector at each prescribed place}
+Use the same standard decomposition at all places,
+\[
+ F^n=A_0\oplus\cdots\oplus A_h,\qquad
+ A_i=F a_i\oplus F b_i\ (0\le i<h),\qquad \dim A_h=t.
+\]
+The final block has basis $a_h$ if $t=1$, and $b_h,a_h$ in that order if $t=2$. All displayed vectors are standard coordinate vectors, with $a_0=e_1,\ b_0=e_2,\ a_h=e_n$. The $b$'s run from $b_0$ to $b_{r-1}$. Let $N$ be the upper block radical. Let $J_i:A_i\to A_{i+1}$ take $a_i$ to $a_{i+1}$ and $b_i$ to $b_{i+1}$ when present, to zero otherwise. In particular the last map is surjective. For any list of maps $T_i:A_i\to A_{i+1}$ put
+\[
+ \chi_T(u)=\psi\left(\sum_{i=0}^{h-1}\Tr(T_i u_{i,i+1})\right).
+ \tag{3}
+\]
+The same notation with a subscript $v$ denotes a local character. Trace duality gives all characters on the adjacent block quotient.
+
+Fix $v\in S$ for now and omit its subscript. Use the uniformizer $\varpi$, maximal ideal $\fp$, residue cardinality $q$ and ring $\OO$. Let $K=\GL_n(\OO)$ and $K(d)=1+\fp^d M_n(\OO)$ for $d\ge1$. Choose $\bxi$ fixed by $P(\OO)$ with $W_{\bxi}(1)=1$. To see existence, in the local Kirillov model take the function supported on $N_n(F_v)P(\OO)$ equal to the Whittaker character on the first factor and constant on the right factor. This is well-defined by the conductor choice and belongs to the compact induction contained in the model. Restriction to $P(F_v)$ is injective \cite[\S1.3]{Cog}. By smoothness choose $d\ge 1$ so that $K(d)$ fixes $\bxi$. Depths may be chosen independently at the different places.
+\[
+ D=\operatorname{diag}(\varpi^{id} I_{A_i})_{0\le i\le h},
+ \qquad \Nv=D N(\OO) D^{-1},\qquad
+ \txi=\int_{\Nv}\overline{\chi_{J,v}(u)}\,\pi_v(u)\bxi\,du.
+ \tag{4}
+\]
+Use probability measure. The block $u_{ij}$ for $i<j$ ranges over $\fp^{-(j-i)d}$ entry by entry. In particular $\txi$ is an eigenvector for $\Nv$ with character $\chi_{J,v}$.
+
+\begin{lem}[Congruence invariance]\label{lem:depth}
+The vector $\txi$ is fixed by $D K(d)D^{-1}$.
+\end{lem}
+\begin{proof}
+Work before conjugating by $D$, with $w=\pi_v(D^{-1})\bxi$. Then $\pi_v(D^{-1})\txi$ is its $N(\OO)$ average with a character trivial on $N(\OO)\cap K(d)$. For $k\in K(d)$ and $u\in N(\OO)$ the element $u^{-1}ku\in K(d)$ factors as $x\ell$ with $x$ upper block unitriangular in $K(d)$ and $\ell$ lower block triangular in $K(d)$. This follows by block elimination from the last diagonal block, all pivots being invertible over $\OO$. Since $D\ell D^{-1}\in K(d)$, $\pi_v(\ell)w=w$.
+
+For clarity, to justify the change of variable in the average, let $B_-$ denote the lower block parabolic. The set $N(\OO) B_-(\OO)/B_-(\OO)$ in $K/B_-(\OO)$ is the inverse image of the upper cell modulo $\fp$. It is preserved by $K(d)$. Its normalized restricted invariant measure is Haar on $N(\OO)$ by simple transitivity. The operation $u\mapsto ux$ above is precisely left translation by $k$ in this chart. It preserves measure and the character, proving the claim.
+\end{proof}
+
+
+\begin{lem}[Nonvanishing]\label{lem:nonzero}
+Let $\sigma$ send the ordered list
+$(b_0,\ldots,b_{r-1},a_0,\ldots,a_h)$
+to the standard basis in order. It fixes the last coordinate. Then
+\[
+ W_{\txi}(\sigma)=q^{-d\binom{r+1}{3}}\ne0.
+ \tag{5}
+\]
+\end{lem}
+\begin{proof}
+In the order defined by $\sigma$ write $\sigma u\sigma^{-1}$ in two-by-two block form as
+\[
+ \begin{pmatrix}B&Y\\X&A\end{pmatrix},
+\]
+where the capital letters in the diagonal are upper unitriangular. In every block the off-identity entries have row grade $i$ strictly less than column grade $j$ and lie in $\fp^{-(j-i)d}$. Factor the matrix as
+\[
+ \begin{pmatrix}B-YA^{-1}X&Y\\0&A\end{pmatrix}
+ \begin{pmatrix}I&0\\ A^{-1}X&I\end{pmatrix}.
+\]
+Both factors satisfy the same entry bounds, since the exponents add along a path. The first is upper unitriangular in the new order. Its Whittaker character is $\chi_{J,v}(u)$ since the correction has gap at least two and the connecting entry at $(b_{r-1},a_0)$ is zero. The second is lower unitriangular, fixes the first column and has identity last row. The product gives a bijective factorization into compact upper and lower subgroups. Product probability measure pushes to Haar, for example by passage to the finite quotients of $N(\OO)$ after undoing the scaling and permutation. As $\sigma\in P(\OO)$ the integral reduces to the average of $W_{\bxi}$ on this lower subgroup.
+
+Write one such lower element $l$ as $u' z k$ by ordinary Iwasawa decomposition with $u'\in N_n(F_v)$, $z$ diagonal, $k\in P(\OO)$. The indicated choice of $k$ is possible by factoring the upper left $(n-1)$-block since $l$ has identity last row. We may take $z_n=1$. If $W_{\bxi}(l)\ne0$, right invariance under each integral simple root gives $\operatorname{ord}(z_i)\ge\operatorname{ord}(z_{i+1})$. Their sum is zero by the determinant, so all are zero. Then $l\in N_n(F_v)K$. A lower unitriangular element of this set is integral. Indeed the bottom row of $l$ is integral, and the exterior products of the last $j$ rows are integral for every $j$, since left multiplication by an upper unitriangular matrix preserves them. The minor using the last $j-1$ columns and a column to their left recovers the corresponding entry of row $n-j+1$. Conversely every integral $l$ here fixes $\bxi$.
+
+The free lower entries are precisely $(a_i,b_j)$ with $0\le i<j\le r-1$. The probability of integrality is
+\[
+ \prod_{j=1}^{r-1}\prod_{i=0}^{j-1} q^{-d(j-i)}
+ = q^{-d\binom{r+1}{3}}.
+\]
+This proves (5), with no condition on the Satake parameters or conductor of $\pi_v$.
+\end{proof}
+
+\section{Comparison with a moving line}
+Use $\txi_S=\bigotimes_{v\in S}\txi_v$ from now on, except where we explicitly return to $\bxi_S$. At $v$ write the depth as $d_v$ and the scaling as $D_v$. Call a rational change of basis $l$ admissible here if it is lower block unitriangular, fixes $A_0$ pointwise, and
+\[
+ l_{ji}\in\fp_v^{(j-i+1)d_v}M_{\dim A_j,\dim A_i}(\OO_v)
+ \qquad (j>i,\ v\in S).
+ \tag{6}
+\]
+The condition at each $v$ is membership in $D_v K_v(d_v)D_v^{-1}$ for these lower matrices. In particular products and inverses remain admissible, and $l$ fixes the averaged vector at $S$.
+
+Let $L_z=F(a_0+z b_0)$ for $z\in F$ integral throughout $S$, including $z=0$. In this section $L_0=F a_0$ agrees with the earlier convention.
+\begin{prop}\label{prop:fullflag}
+For the function $Z=V_{L_0}-V_{L_z}$ every period on the slice along $l N l^{-1}$ with character transported from (3) is zero, for each admissible $l$ and every rational $T$.
+\end{prop}
+\begin{proof}
+Rational conjugation by $l$ reduces to $l=1$, since it fixes both lines, leaves the vector at $S$ unchanged and allows arbitrary outside arguments. The period transforms on the right under $N(\A)$ by its character. If $\chi_{T,v}$ disagrees with $\chi_{J,v}$ on $\Nv_v$ at any specified place, the period is zero. Thus assume
+\[
+ T_i\equiv J_i\pmod{\fp_v^{d_v}}\qquad(0\le i<h,\ v\in S).
+ \tag{7}
+\]
+These are precisely the equality conditions by trace duality and the conductor.
+
+We now choose the basis for (2) depending on the frequency. Put $a'_0=a_0+zb_0$, $T=T_{h-1}\cdots T_0$ in the next two formulas only, and $\ell=e_n^*T$ on $A_0$. Then $c=\ell(a'_0)$ is a unit throughout $S$ by (7), so we may set
+\[
+ b'_0=b_0-c^{-1}\ell(b_0)a'_0,\qquad
+ a'_h=c^{-1}T a'_0 .
+\]
+Propagate the pair $(a'_0,b'_0)$ through the first $h-1$ maps to get $(a'_i,b'_i)$ in $A_i$ for $0<i<h$. All these bases are integral and unimodular at $S$, since the initial determinant is 1 and the intermediate arrows reduce to the identity. In the final block $a'_h$ has last coordinate 1. When $t=2$ keep $b'_h=b_h$. The last image of $b'_{h-1}$ is in $\ker e_n^*$, hence is zero for $t=1$ or a multiple of $b'_h$ for $t=2$. Thus the ordered basis with all the $b'$ vectors first and then the $a'$ vectors belongs to $P(\OO_v)$ throughout $S$. In these coordinates the character (3) has exactly the form required for (2), with $a$ weights $1,\ldots,1,c$. This argument includes $h=1$. Applied to the original vector $\bxi_S$, (2) gives
+\[
+ \pn N{\chi_T}(U_{H_0}-V_{L_z})(g)=0\qquad(g_S=1)
+\]
+for this vector. Passing to (4) preserves zero by the right $N(\A)$ equivariance of the period, even though (1) is unavailable on the averaged vector. Repeat with $z=0$ and subtract, eliminating $U_{H_0}$.
+\end{proof}
+
+
+\begin{prop}[Removing the flag]\label{prop:remove}
+For $\txi_S$ and every $z$ integral at $S$,
+\[
+ V_{L_z}(g)=V_{L_0}(g)\qquad (g_S=1).
+ \tag{8}
+\]
+\end{prop}
+\begin{proof}
+For $1\le j\le h$ merge the last blocks to obtain
+\[
+ A_0,\ldots,A_{j-1},\quad B_j=A_j\oplus\cdots\oplus A_h.
+\]
+Write $R_j$ for the subgroup of this upper radical consisting of entries of block gap at least two. We show by descending induction that the trivial period of $Z$ on $R_j$ and on every $lR_jl^{-1}$ vanishes on the slice. Again it suffices at each stage to prove the assertion for the original coordinates, since $l$ is admissible. For $j=h$ use Proposition~\ref{prop:fullflag} and Lemma~\ref{lem:slice}(ii) on the adjacent block quotient $N/R_h$.
+
+Let $2\le j\le h$ and suppose the assertion for $j$. To pass to $j-1$, set
+$X=\Hom(B_{j-1},A_{j-2})$ embedded by $x\mapsto I+x$. This vector group normalizes $R_{j-1}$. For fixed $g_S=1$ form the continuous function on $[X]$
+\[
+ \Phi(x)=\int_{[R_{j-1}]} Z(u(I+x)g)\,du .
+\]
+It is periodic because $X(F)$ fixes both lines. The Fourier frequencies are rational maps $T:A_{j-2}\to B_{j-1}$ with pairing $\Tr(Tx)$. For a nonzero Fourier coefficient, translation by the local part $X(F_v)\cap\Nv_v$ must give the same character as the eigenvector in (4). Indeed these translations add directly to $x$ on the right and commute with the away argument. Writing $T_i$ now for the component into $A_i$, this forces
+\[
+ T_{j-1}\equiv J_{j-2}\pmod{\fp_v^{d_v}},\qquad
+ T_i\equiv0\pmod{\fp_v^{(i-j+2)d_v}}\quad(i\ge j,\ v\in S).
+ \tag{9}
+\]
+As $j-1<h$, the first map is square of size two. It is invertible over every $\OO_v$ in $S$ and over $F$ since $S$ is nonempty.
+
+Choose $l$ with only one nontrivial block column below the diagonal, namely
+\[
+ l_{i,j-1}=T_i T_{j-1}^{-1}\qquad(i\ge j).
+\]
+By (9) these entries have exactly the lower bounds required in (6). Thus $l$ is admissible. It sends $A_{j-1}$ onto $\operatorname{im}T$ and fixes $B_j$ pointwise. In the splitting $B_{j-1}=\operatorname{im}T\oplus B_j$ let $X_0$ be the subgroup of $X$ vanishing on $\operatorname{im}T$. Then
+\[
+ l R_j l^{-1}=R_{j-1}\rtimes X_0,\qquad \Tr(Tx)=0\quad(x\in X_0).
+ \tag{10}
+\]
+In fact all old gap-two and higher entries survive the split. The new ones are the maps from $B_j$ to $A_{j-2}$ extended by zero on the two-plane. The trace assertion follows from $xT=0$.
+
+The frequency under consideration is a character of $R_{j-1}\rtimes X$ trivial on the normal subgroup in (10). Integrating in stages, Lemma~\ref{lem:slice}(i) and the induction hypothesis give zero. Hence every frequency vanishes. Evaluation at $x=0$ proves the $j-1$ assertion. At $j=1$ the group is trivial, proving (8). This proof also covers $h=1$, when only the initial Fourier inversion is needed.
+\end{proof}
+
+
+\section{Passage to an automorphic representation}
+Return to the vector notation and define
+\[
+ \phi_{\xi^S}(g^S)=V_{\xi^S\otimes\txi_S}(g^S,1).
+\]
+All statements concern arbitrary outside vectors in the usual smooth space, taking the $K_\infty$-finite part for algebraic representations. Choose $m_v\ge1$ so that $K_v(m_v)$ fixes $\txi_v$ at every prescribed place. For integers $a\ge1$ write
+\[
+ K_S[ a ]=\prod_{v\in S}K_v(a m_v),\qquad
+ \Gamma[a]=G(F)\cap (G(\AS) K_S[a]).
+\]
+
+\begin{lem}\label{lem:cong}
+The functions $\phi_{\xi^S}$ are invariant on the left by $\Gamma[2]$ acting in the outside components.
+\end{lem}
+\begin{proof}
+For $\delta\in\Gamma[1]$ left translation in those components gives $V_{\delta^{-1}L_0}(g^S,1)$ by invariance of the vector. Thus every element preserving $L_0$ in this group and every $I+z E_{21}$ with $\operatorname{ord}_v z\ge m_v$ for $v\in S$ gives invariance, the latter by (8) with $-z$.
+
+By weak approximation fix $a\in F^\times$ with $\operatorname{ord}_v a=m_v$ throughout $S$. For $i>2$ and $\operatorname{ord}_v x\ge2m_v$ the commutator
+\[
+ [I+aE_{i2},I+(x/a)E_{21}]=I+x E_{i1}
+\]
+therefore gives invariance. For $\delta\in\Gamma[2]$ its first entry $\delta_{11}$ is a unit at all these places. Clear each later entry of column one by the corresponding elementary matrix with parameter $-\delta_{i1}/\delta_{11}$. What remains preserves $L_0$ and belongs to $\Gamma[2]$.
+\end{proof}
+
+Weak approximation gives $G(\A)=G(F)\,(G(\AS)K_S[2])$. Thus define
+\[
+ \Phi_{\xi^S}\big(\gamma(g^S,k_S)\big)=\phi_{\xi^S}(g^S)
+ \qquad(\gamma\in G(F),\ k_S\in K_S[2]).
+ \tag{11}
+\]
+Lemma~\ref{lem:cong} proves independence of choices. These functions have the given central character. For the $S$ part, approximate a central idele there by a rational scalar modulo $K_S[2]$ and apply the global central character to its outside components. The map is equivariant for the outside action.
+
+\begin{lem}\label{lem:inject}
+For $\xi^S\ne0$, the function $\Phi_{\xi^S}$ is nonzero.
+\end{lem}
+\begin{proof}
+It suffices by irreducibility to test a nonzero pure tensor. Suppose its slice function were zero. For $q_S\in Q(F_S)$, weak approximation in $Q$ gives $q\in Q(F)$ with $q_S$ in the same right coset of the local stabilizer as the components of $q$. Left $Q(F)$ invariance then gives
+\[
+ V_{\xi^S\otimes\txi_S}(g^S,q_S)=0
+\]
+for every such argument. Since $N_n\subset Q$, the full Whittaker coefficient there vanishes. Unfolding this coefficient recovers $W_{\xi^S\otimes\txi_S}$, by the dual of \cite[Lemma 6.3]{CPS94}. At every specified place the local Whittaker function is nonzero by (5). Its restriction to $Q(F_v)$ is nonzero by Kirillov injectivity applied after the inverse-transpose involution with basis reversal. Choosing the local arguments independently, with identity at almost all places, contradicts the vanishing.
+\end{proof}
+
+\begin{lem}\label{lem:growth}
+The $K_\infty$-finite vectors in (11) are automorphic forms of moderate growth.
+\end{lem}
+\begin{proof}
+They are smooth and finite under the archimedean enveloping-algebra center by outside equivariance and the usual smooth convergence estimates for Whittaker sums \cite[\S\S4,6]{CPS94}. We spell out the growth issue for (11). Use a multiplicative adelic height $\|g\|$ given by the product of local maxima of 1 and the entries of $g,g^{-1}$ in normalized absolute value. Constants at the archimedean places are harmless.
+
+First $U_\xi(g)$ is polynomially bounded for this height. Write
+$g=z\,n(x)\operatorname{diag}(b,1)k$ by parabolic Iwasawa decomposition with $z$ scalar, $n(x)$ in the last column radical and $k$ in the standard maximal compact. The sum of absolute values is independent of $x$ up to the scalar factor, since each summand acquires only a unitary phase from that column. The global gauge estimate underlying \cite[Lemmas 6.1--6.2]{CPS94} bounds this absolute sum by $C|\omega_\pi(z)|\,|\det b|_{\A}^{-M'}$ for sufficiently large $M'$, uniformly in $k$. In using the reduction of $b$ there, rational translations permute the terms and upper unipotent translations change Whittaker phases. Equivalently one can apply the same summable majorant before inserting any phases. The scalar norm $|z|_{\A}$ and its reciprocal have polynomial bounds in $\|g\|$ from the last row of $g$ and the inverse matrix. The determinant identity gives the same for $|\det b|_{\A}^{\pm1}$. The involution gives the analogous bound for $V$. This also applies to fixed derivatives, by replacing the archimedean vector.
+
+
+Next choose the rational $\gamma$ of (11) with polynomially bounded height in $\|g\|$. For each $v\in S$ let $B_v\ge0$ bound below the valuations of all entries of $g_v$ and $g_v^{-1}$ by $-B_v$, using the smallest such integer. Approximate the entries of $g_v$ modulo $\fp_v^{B_v+2m_v}$ by rational entries with these same pole bounds. Then $g_v^{-1}\gamma\in K_v(2m_v)$, so $\gamma$ is invertible since $S\ne\varnothing$. Over a number field use the Chinese remainder theorem in the fractional ideal $\prod_{v\in S}\fp_v^{-B_v}$, modulo $\prod_{v\in S}\fp_v^{B_v+2m_v}$. Representatives at infinity have size at most a constant times the norm of the modulus by reduction modulo that integer times $\OO_F$. Over a function field allow a further pole at one place outside $S$ of degree cost $O(1+\sum_{v\in S}B_v\deg v)$. Riemann--Roch gives surjectivity onto the specified jets by making the degree after imposing them greater than $2g_F-2$, with $g_F$ the genus. In either case the entry heights are polynomially bounded. The adjugate and the product formula for the determinant give the inverse bound. Apply the first estimate to $\phi_{\xi^S}((\gamma^{-1}g)^S)$ to conclude.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+By Lemmas~\ref{lem:inject} and \ref{lem:growth} the outside module $\pi^S$ occurs in the space of automorphic forms. Generate a module there also under the local groups at $S$. As an outside module it is a sum of copies of the same irreducible module, since these actions commute with the outside action. It is therefore isotypic, with the usual algebraic decomposition $\pi^S\otimes E$, where $E$ is the multiplicity space (Schur's lemma). This is the algebraic smooth and $K_\infty$-finite formulation. The space $E$ is cyclic for $G(F_S)$, generated by the inclusion (11). Take an irreducible quotient of $E$. By the standard admissibility and tensor factorization theorems for smooth irreducible representations of the finite product of these local groups, the resulting irreducible automorphic subquotient agrees with $\pi$ at all places off $S$. This is the weak conclusion.
+\end{proof}
+
+\section{Two consequences and recovery at spherical places}
+The weak statement also proves the unrestricted result. We give this first since its proof needs no comparison of local gamma factors.
+
+\begin{lem}[Pole test]\label{lem:poles}
+Suppose an automorphic representation $\Pi$ agrees with $\pi$ almost everywhere and has cuspidal support
+$\sigma_i|\det|^{u_i}$, where $\sigma_i$ is unitary cuspidal on $\GL_{n_i}$ and $u_i\in\R$. If $k$, the number of summands, exceeds one, choose an index of minimum shift and a \emph{different} index of maximum shift, allowing ties. At least one has degree at most $r$. If one such small extreme summand is unramified everywhere in $S$, the analytic hypotheses give a contradiction.
+\end{lem}
+\begin{proof}
+This is the endpoint argument in \cite[\S5.4.1]{Cog}. Indeed two degrees greater than $r$ would already exceed $n$ in sum. If $i$ is the minimum, twist by $\widetilde\sigma_i$. After removing a finite set $T$ including the archimedean, ramified and exceptional places, the partial product is
+\[
+ L^T(s,\pi\times\widetilde\sigma_i)=
+ \prod_{j=1}^k L^T(s+u_j,\sigma_j\times\widetilde\sigma_i).
+\]
+At $s=1-u_i$ the $i$th factor has a pole. All arguments have real part at least one, so no other factor vanishes. Here one uses Rankin--Selberg nonvanishing for unitary cuspidal pairs, with the local factors finite and nonzero in this region \cite[\S\S4.3--4.4]{Cog}. Restoring the omitted local factors on the left cannot cancel a pole, as they have no zeros. If $i$ is the maximum use $\widetilde\pi$ and $\sigma_i$ instead.
+\end{proof}
+
+\begin{cor}[Unrestricted conclusion]\label{cor:strong}
+If all cuspidal twists through rank $r$ have the stated properties, then $\pi$ is cuspidal automorphic.
+\end{cor}
+\begin{proof}
+Use Theorem~\ref{thm:main} twice with two distinct auxiliary singletons. For each output apply Lemma~\ref{lem:poles} with the \emph{empty} restriction, since every twist is allowed. The support is a single cuspidal representation, hence the output itself is cuspidal. Strong multiplicity one makes the two outputs equal. Every place is covered by at least one of the two agreements.
+\end{proof}
+
+In fact spherical places can be retained even with the restricted twisting family. In the following comparison the $\sigma_i$ are as in Lemma~\ref{lem:poles}. Denote $\sigma_i|\det|^{u_i}$ by $\rho_i$.
+
+\begin{lem}[Separating the finite factors]\label{lem:sep}
+For $v\in S$, the ratio
+\[
+ \frac{\gamma(s,\pi_v,\psi_v)}
+      {\prod_i\gamma(s,\rho_{i,v},\psi_v)}
+ \tag{12}
+\]
+is constant as a rational function of $X=q_v^{-s}$.
+\end{lem}
+\begin{proof}
+Choose $T$ as in Lemma~\ref{lem:poles}, also containing $S$ and the exceptional places for $\psi$. Compare the functional equations for $\pi\otimes\chi$ and for the product of the $\rho_i\otimes\chi$, where $\chi$ is a unitary Hecke character unramified at all finite places in $T$. At every place outside $T$ the local factors agree, also when $\chi$ ramifies there. This follows from equality of the unramified inducing characters as multisets and the local formulas for their twists. Thus the product over $T$ of the twisted gamma ratios is one, by cancelling the common partial products. This uses $\gamma=\varepsilon L(1-s,\widetilde{\ \cdot\ })/L(s,\cdot)$ locally. At the archimedean places take $\chi$ trivial.
+
+For a number field prescribe an unramified character taking any root of unity on the uniformizer at $v$ and the trivial characters at $T\setminus\{v\}$. Grunwald--Wang in its character form permits this, allowing doubling of the exponent in the exceptional case \cite{Wang}. Dividing by the identity for $\chi=1$ shows that (12) is unchanged under $X\mapsto\zeta X$ for every root of unity $\zeta$.
+
+For a function field the available tuple of local unramified parameters is dense in the full compact torus indexed by $T$. Indeed $\Z^T$ maps injectively to the idele class group modulo $\prod_{w\in T}\OO_w^\times$ by the uniformizers. A rational scalar in a relation would equal 1 outside $T$, hence be 1. Characters of this locally compact abelian quotient separate points, so the annihilator of the image of its dual in the torus is trivial. This proves density. At each fixed $s$ off the finitely many exceptional real parts of zeros and poles of the rational factors, use continuity, and then meromorphic identity. In either case the rational function in (12) is constant.
+\end{proof}
+
+\begin{cor}[Spherical recovery]\label{cor:spherical}
+The output in Theorem~\ref{thm:main} also agrees with $\pi$ at every $v\in S$ where $\pi_v$ is spherical. If this holds throughout $S$ then $\pi$ is cuspidal automorphic.
+\end{cor}
+\begin{proof}
+Fix such a place. Write $\alpha_j$ for the Satake parameters of $\pi_v$. The standard unramified principal series is irreducible by genericity, so no quotient of two parameters equals $q_v$. Up to a nonzero Laurent monomial its gamma factor is
+\[
+ \frac{\prod_j(1-\alpha_j X)}
+      {\prod_j(1-q_v^{-1}\alpha_j^{-1} X^{-1})}.
+\]
+The numerator has $n$ zeros with multiplicities in $\C^\times$ and no cancellation. Each $\rho_{i,v}$ contributes at most $n_i$ finite nonzero zeros to the product on the other side of (12), by the degree bound for the reciprocal standard local polynomial. Equality in that bound requires unramifiedness. In the local Langlands description its degree is $\dim(\ker N_{\rm WD})^{I_v}$, so a full degree forces trivial inertia and zero monodromy \cite{Local}. Equivalently use the unramified part of the standard local factor \cite{Matringe}.
+
+Equality of the divisors by Lemma~\ref{lem:sep} therefore forces full degree for every summand, no cancellation and equality of the two Satake multisets. By induction in stages the local induced representation is the same irreducible principal series as $\pi_v$, so every local constituent agrees. If this works at all of $S$, all inducing data are spherical there. Lemma~\ref{lem:poles} gives cuspidality and the everywhere agreement gives the claim.
+\end{proof}
+
+\section{An extension using standard modules}
+The multiplicity question in the last step of the proof deserves attention if genericity is dropped. We give a separate version so that this step can be assessed independently of the generic argument.
+
+\begin{prop}[Proposed standard-module extension]\label{prop:std}
+Take irreducible admissible local factors, without assuming genericity, with the same central character and convergence hypotheses. Use the Rankin--Selberg factors defined by the local standard modules. The same weak conclusion of Theorem~\ref{thm:main} holds. With unrestricted twists the conclusion of Corollary~\ref{cor:strong} holds. Recovery at an individual omitted place as in Corollary~\ref{cor:spherical} still applies if the local input there is spherical \emph{and generic}.
+\end{prop}
+\begin{proof}
+Let $\Xi_v$ be the representation induced in Langlands order with irreducible quotient $\pi_v$. At infinity work algebraically with the Harish-Chandra modules and use their smooth globalizations for the integrals. We use the following standard-module facts as in \cite[\S\S1--2,6]{CPS94} and \cite[\S3.1]{BK}.
+\begin{enumerate}[label=(\alph*)]
+\item The modules have finite length and the maps from $\Xi_v$ to their Whittaker models are injective. The distinguished vector at almost every place has Whittaker value 1 in the normalized model. All constituents have the original central character.
+\item The Rankin--Selberg factors against the inducing data used in the projection argument are computed with $\mathcal W(\Xi_v,\psi_v)$. The inverse-transpose involution with basis reversal sends this model to that of the standard module of $\widetilde\pi_v$. The gauge estimates and both local integral calculations in Proposition~\ref{prop:analytic} use the induced Whittaker models. Thus apply the analytic argument to the full standard modules first. Subsequent restrictions on vectors require no changes of the analytic factors.
+\end{enumerate}
+In particular one must keep the factors defined by the full standard module even if the vectors at some places will be taken inside smaller submodules. We continue to use the projection theorem in its standard-module setting \cite{CPS94,CPS99,Cog}.
+
+At each $v\in S$ choose an irreducible submodule of $\Xi_v$. It is generic, as injectivity of the Whittaker realization implies a nonzero restriction of the Whittaker functional to this submodule. Choose (4) there. Off $S$ use the full standard modules at first. All steps through (11) and the growth proof carry over. Injectivity on outside tensors follows directly from the proof of Lemma~\ref{lem:inject}. For a general finite sum, the vanishing of the slice implies that the outside Whittaker function vanishes identically, by choosing once and for all a nonvanishing argument in $Q(F_S)$ at the omitted places. The tensor product of the outside Whittaker embeddings is injective. Indeed any finite sum with fixed distinguished tails reduces to finitely many factors by evaluation at the identity on the tails, and tensor products of spaces of functions embed in functions of the separate variables.
+
+At each $v\notin S$ choose a submodule $U_v\subset\Xi_v$ of minimum length among submodules having $\pi_v$ as a constituent. A composition series gives an exact sequence
+\[
+ 0\longrightarrow M_v\longrightarrow U_v\longrightarrow\pi_v
+ \longrightarrow 0,\qquad M_v\ \text{has no constituent isomorphic to }\pi_v.
+\]
+This choice needs no multiplicity-one assumption. At almost every $v$, exactness of taking compact invariants shows that $U_v$ contains the distinguished spherical vector of $\Xi_v$, since the spherical space is one-dimensional and $\pi_v$ is spherical. Its image in $\pi_v$ is nonzero. Normalize the quotient on this line. Thus $U=\bigotimes'_{v\notin S}U_v$ sits in (11), and the outside quotient to $\pi^S$ has kernel
+\[
+ M=\sum_{v\notin S} M_v\otimes\bigotimes'_{w\notin S,\ w\ne v} U_w .
+\]
+The formula follows from the ordinary finite tensor quotient, applied to each finite sum with fixed distinguished tails.
+
+Let $B$ denote the action of $G(F_S)$, and write $BU,BM$ for the linear spans of the translates in the space of automorphic forms. The outside action commutes with $B$. We claim $U\cap BM=M$. If the intersection were larger, it would map onto the irreducible $\pi^S$. Choose a vector with nonzero image. It is contained in a finite sum of translates of the indicated summands of $M$. Its outside cyclic submodule would show that this finite sum has $\pi^S$ as a subquotient. In a finite sum a simple subquotient must occur in one summand, by filtering by successive partial sums and using the induced filtration on the subquotient. Yet for the summand indexed by $v$, restriction to the $v$-action is a sum of copies of $M_v$, whereas $\pi^S$ restricts to a sum of copies of $\pi_v$. This is impossible, using the same finite-sum argument on a lift of a cyclic vector for one such copy.
+
+Consequently $BU/BM$ is nonzero and outside-isotypic of type $\pi^S$, generated under $B$ by a single copy. The multiplicity-space quotient in the proof of Theorem~\ref{thm:main} now applies verbatim. The pole test and the two-auxiliary-place argument require only the agreement off $S$. For the local comparison in Lemma~\ref{lem:sep}, outside $T$ use the Satake multiset of the unramified standard module even when the quotient is nongeneric. The no-cancellation step at the place being recovered still needs genericity there.
+\end{proof}
+
+\section{What the argument uses}
+The geometric step uses only (1) on the original mirabolic-invariant vectors, the two rational stabilizer invariances, and elementary Fourier inversion. The local step uses Kirillov theory, including injectivity, in addition to the group calculations. The final step uses the standard Whittaker sum estimates and the subquotient definition of automorphic representation. The comparison does not generally identify ramified factors at $S$. The assumption $S\ne\varnothing$ supplies a place at which (9) forces the invertibility of the first component of every surviving frequency. Dropping that assumption in the proof would allow singular frequencies.
+
+For orientation, in rank five the blocks are $(2,2,1)$, the selected simple entries in ordinary coordinates are $(1,3),(2,4),(3,5)$, and the only lower entry after the order change is $(a_0,b_1)$. The local value is $q^{-d}$. The only refinement splits a three-dimensional terminal block using a two-dimensional image. In rank six the blocks are $(2,2,2)$, the lower entries have gaps $1,2,1$ and the local value is $q^{-4d}$.
+
+\begin{thebibliography}{10}
+\bibitem{Barez} S. Barez, \href{https://hexagonmath.org/pdf/2612.03098v1}{The global converse theorem for $\mathrm{GL}_n$ with twists through half the rank}, preprint, December 2026. See in particular \S5.
+\bibitem{BK} A. R. Booker and M. Krishnamurthy, \href{https://people.maths.bris.ac.uk/~maarb/papers/gln.pdf}{A converse theorem for $\mathrm{GL}(n)$}, in particular \S3.1 on the input models.
+\bibitem{Chai} J. Chai, \href{https://hexagonmath.org/pdf/2612.04236v2}{A half-rank global converse theorem for $\mathrm{GL}_n$ by adelic root exchange}, preprint, December 2026. See the scope in \S8.
+\bibitem{Cog} J. W. Cogdell, \href{https://people.math.osu.edu/cogdell.1/pcmi-www.pdf}{L-functions and converse theorems for $\mathrm{GL}_n$}, Park City lectures. See \S1.3, \S5.2, \S5.4 and Conjecture 5.1.
+\bibitem{CPS94} J. W. Cogdell and I. I. Piatetski-Shapiro, \href{https://www.numdam.org/item/PMIHES_1994__79__157_0.pdf}{Converse theorems for $\mathrm{GL}_n$}, Publ. Math. IHÉS \textbf{79} (1994), 157--214.
+\bibitem{CPS99} J. W. Cogdell and I. I. Piatetski-Shapiro, Converse theorems for $\mathrm{GL}_n$, II, J. Reine Angew. Math. \textbf{507} (1999), 165--188.
+\bibitem{JL} H. Jacquet and B. Liu, \href{https://arxiv.org/abs/1604.02033}{A remark on a converse theorem of Cogdell and Piatetski-Shapiro}, especially \S2, Theorem 2.2 and Proposition 2.3.
+\bibitem{Local} J. W. Cogdell, \href{https://nms.kcl.ac.uk/martin.dickson/bb/notes/cogdell_1.pdf}{Langlands correspondences for $\mathrm{GL}_n$}, Lecture 1, local factors.
+\bibitem{Matringe} N. Matringe, \href{https://ems.press/content/serial-article-files/26209}{Essential Whittaker functions for $\mathrm{GL}(n)$}, Doc. Math. \textbf{18} (2013), 1191--1214.
+\bibitem{Wang} S. Wang, \href{https://arxiv.org/abs/1401.0389}{Grunwald--Wang theorem, an effective version}, arXiv:1401.0389.
+\end{thebibliography}
+\end{document}

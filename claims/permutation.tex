@@ -1,0 +1,286 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=29mm,top=27mm,bottom=27mm,headheight=14pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs,xcolor,fancyhdr,microtype,enumitem}
+\definecolor{ink}{HTML}{172940}
+\definecolor{teal}{HTML}{086A68}
+\usepackage[colorlinks=true,linkcolor=teal,urlcolor=teal,citecolor=teal,pdftitle={Local tests on permutation groups},pdfauthor={Research draft}]{hyperref}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\footnotesize\color{teal}\textsc{Langlands research}\enspace / \enspace Global reciprocity}
+\fancyhead[R]{\footnotesize\color{ink}Review draft \enspace 21 December 2026}
+\fancyfoot[L]{\footnotesize\color{ink}Local tests on permutation groups}
+\fancyfoot[R]{\footnotesize\color{ink}\thepage}
+\renewcommand{\headrulewidth}{0.35pt}
+\setlength{\parskip}{3pt}
+\setlength{\parindent}{1em}
+\setlist{itemsep=3pt,topsep=4pt,leftmargin=1.6em}
+\setlength{\emergencystretch}{1.8em}
+\allowdisplaybreaks[2]
+\newtheorem{thm}{Theorem}
+\newtheorem{lem}[thm]{Lemma}
+\newtheorem{cor}[thm]{Corollary}
+\newtheorem{prop}[thm]{Proposition}
+\newcommand{\A}{\mathbb A}
+\newcommand{\C}{\mathbb C}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\OO}{\mathcal O}
+\newcommand{\GL}{\mathrm{GL}}
+\newcommand{\im}{\mathrm{i}}
+\newcommand{\dmu}{\,d^\times\!}
+\newcommand{\rh}{\operatorname{Re}}
+\newcommand{\inv}{^{-1}}
+\newcommand{\defeq}{\mathrel{\mathop:}=}
+\newcommand{\opp}{\overline n}
+\newcommand{\ad}{\mathfrak a}
+\newcommand{\ve}{\varepsilon}
+\newcommand{\wh}{\widetilde W}
+\newcommand{\mat}[4]{\left(\begin{smallmatrix}#1&#2\\#3&#4\end{smallmatrix}\right)}
+\newcommand{\bigo}{\mathrm{O}}
+\newcommand{\bk}{\mathrm K}
+\newcommand{\authnote}[1]{{\small\noindent\color{teal}#1\par}}
+
+\newcommand{\Gal}{\operatorname{Gal}}
+\newcommand{\Tr}{\operatorname{tr}}
+\newcommand{\Ind}{\operatorname{Ind}}
+\newcommand{\Res}{\operatorname{Res}}
+\newcommand{\imrep}{\operatorname{im}}
+\newcommand{\F}{\mathbb F}
+\newcommand{\SL}{\mathrm{SL}}
+\newcommand{\PGL}{\mathrm{PGL}}
+\newcommand{\Sp}{\mathrm{Sp}}
+\newcommand{\AG}{\operatorname{AGL}}
+\newcommand{\AGa}{\operatorname{A\Gamma L}}
+\newcommand{\sgn}{\operatorname{sgn}}
+\newcommand{\RZ}{\operatorname{RZ}}
+\begin{document}
+{\noindent\Large\bfseries\color{ink}Local tests on permutation groups\par}
+{\noindent\large\color{ink}Recovering omitted places with no bound on representation rank\par}
+\smallskip
+\authnote{Research draft. Companion to \emph{Recovering local Artin parameters}. The transfer inputs and the indicated real-zero hypothesis are external.}
+
+\begin{abstract}
+Starting from a weak Artin match over an arbitrary number field, we use character twists after cyclic towers and one further induction of bounded degree. The elementary criterion involves the size of a middle normal section. We apply it to solvable permutation groups, analyze two signed four-letter actions, and give a cubic descent for the deleted permutation representation on the affine line over eight elements. The last step uses a one-sided Euler product comparison. It has nonscalar cubes at one of the two relevant classes.
+\end{abstract}
+
+\section{Results}
+Keep the conventions of \cite{up}. Let \(F\) be any number field. Suppose the finite-image complex representation \(\rho\) of \(G_F\) and a unitary isobaric sum \(\Pi\) on \(\GL_n(\A_F)\) have the same unramified polynomials outside a finite set. At the finite place under study let \(D\) denote the image of the local Galois group under \(\rho\). We allow every \(n\). Write \(\RZ(P)\) for nonvanishing of the Dedekind zeta function of \(P\) at real arguments strictly between \(1/2\) and \(1\).
+
+\begin{thm}\label{main}
+The parameters at the specified place agree in each of the following cases.
+\begin{enumerate}[label=\textup{(\alph*)}]
+\item There are normal subgroups \(A\le B\) of \(D\) with \(A\) abelian, \(D/B\) nilpotent and \([B:A]\le3\). This includes every \(D\) embedding in \(S_7\).
+\item With the quartic induction inputs of Wang and Goel, the index in (a) may be four. With these inputs the conclusion holds for every \(D\) embedding in \(S_{11}\), with the additional hypothesis in (c) at the specified exceptions.
+\item The additional hypothesis is needed in this argument only at dyadic places. In a chosen faithful permutation action of degree at most eleven, the exceptions are a transitive constituent with group \(\AGa(1,8)\), or a degree-ten constituent with a quotient
+\[
+ \{a\in\F_2^5:\ \textstyle\sum a_i=0\}\rtimes T,\qquad T=D_{10}\ \text{or}\ C_5\rtimes C_4
+\]
+in the indicated actions on five coordinates. Assume \(\RZ(P)\) for the auxiliary global fields realizing these particular groups as constructed below. The finite quotients may vary with the place.
+\end{enumerate}
+\end{thm}
+Here \(D_{10}\) has ten elements. Assuming \cite[Theorem~1.1]{liu} supplies all the real-zero conditions. We isolate them to distinguish the parts independent of this input. The base field need have no reality property. For totally real and CM fields the stronger all-rank statement without any local group bound is already provided by \cite[Theorem~D]{solv}. The present argument assumes existence of the weak match. It concerns that match's omitted places, with a separate global construction in Section~\ref{aff}.
+
+\section{Which tests are available?}
+By the cyclic tower argument of \cite[\S2]{up}, the parameter of \(\Pi\) has trivial monodromy and factors through \(D\). Let \(f\) be the difference of the two characters as a class function on \(D\), and use the usual Hermitian pairing divided by group order. For each subnormal \(J\le D\) we can realize its fixed field locally by a tower of global prime cyclic steps. Restricting to \(J\) corresponds to taking this strong base change. A test of \(J\) with a strong global realization over the tower field gives
+\begin{equation}\label{test}
+                  \langle f|_J,\theta\rangle_J=0
+\end{equation}
+by the fixed-space comparison for the tensor products with its dual. Briefly, the completed quotient on the two sides reduces to finitely many local factors and an exponential. Both lists now have finite local parameters. Neither has local divisors on \(\rh s\ge1/2\), and reflection shows the quotient has no divisor. A character twist trivial at our place and deep at other finite discrepancies isolates its pole count at zero. Infinity types already agree. The pole count is the dimension of invariants, giving \eqref{test}.
+
+There are three useful observations.
+\begin{enumerate}
+\item Every binary irreducible test is available, by \cite[\S3]{up}. So are all lines. If \(H\le J\) has index at most three, \(\Ind_H^J\lambda\) is available for every linear character \(\lambda\). Indeed choose a global field with the prescribed single completion of that degree by polynomial approximation, then prescribe the local character there. Use cyclic induction or cubic induction, including the nonnormal case. In the reducible cubic case a line constituent gives a global extension of the inducing character. The remaining permutation complement is split or the dihedral binary. By reciprocity \eqref{test} gives the test of \(\lambda\) on \(H\).
+\item With the quartic inputs one may take \([J:H]=4\) as well. Globalize the quartic field and the character in the same way. Apply prime cyclic induction twice when there is an intermediate quadratic field. For primitive quartics the respective strong induction results are \cite[Proposition~3.2]{wang} for \(A_4\) closure and \cite[\S3.1]{goel} for \(S_4\) closure, including the reducible cases. We only need finite-order inducing characters.
+\item All these tests are available on quotients of subnormal groups, inflated back and twisted by arbitrary lines of those groups. For a quotient, each preimage of a subnormal subgroup is subnormal and the induction index is unchanged. Tensoring with a line passes through induction. Additional globalized tests retain this property by twisting with global characters and using the same construction over each tower field.
+\end{enumerate}
+In particular for
+\[
+ J\ \text{subnormal in }D,\qquad H\le J,\qquad [J:H]\le m
+\]
+with \(m=3\) or \(4\) as above, Fourier inversion on \(H/H'\) yields
+\begin{equation}\label{coset}
+                 \sum_{y\in xH'} f(y)=0 \qquad(x\in H),
+                 \qquad H'=[H,H].
+\end{equation}
+
+\subsection{The middle section}
+For \(A,B\) as in Theorem~\ref{main} and \(x\in D\) take
+\[
+                 H=A\langle x\rangle,\qquad J=B\langle x\rangle.
+\]
+The latter is subnormal since its image modulo \(B\) is a subgroup of a finite nilpotent group. Further, \([J:H]=[B:B\cap H]\le[B:A]\). The image of the homomorphism \(a\mapsto axa^{-1}x^{-1}\) on \(A\) is exactly \(H'\), since it is normal in \(H\) and its quotient is abelian. Thus \(xH'\) is one \(A\)-orbit. Equation~\eqref{coset} gives \(f(x)=0\).
+
+The same proof works inside each subgroup and for subgroups of a group with such a series, intersecting the two normal groups. In particular no cyclicity of \(B/A\) is required. The conditions are sufficient. For instance, if one allowed only \(m=1\), the standard three of \(S_4\) and its sign twist would give the same tests. Every proper subnormal subgroup is contained in \(A_4\), and neither representation has a line on \(S_4\). Two copies on each side even have equal determinant. This is an obstruction to these particular fixed-space tests.
+
+\section{Three reductions for the permutation argument}
+\paragraph{Choosing a subgroup for a single element.}
+Starting at \(D\), replace \(J\) by \(\langle x\rangle J'\) as long as the subgroup decreases. All steps are normal and at the end
+\begin{equation}\label{min}
+                        J=\langle x\rangle J'.
+\end{equation}
+Every quotient of this \(J\) which is nilpotent is cyclic generated by the image of \(x\). Indeed a proper cyclic subgroup would be in a maximal subgroup, which is normal with cyclic quotient of prime order, contradicting generation of the abelianization. One may run this argument with any subnormal starting group. In particular if \(D\) has abelian normal \(A\), one may replace the middle section bound by
+\begin{equation}\label{small}
+                  \left|\imrep(J'\longrightarrow D/A)\right|\le m.
+\end{equation}
+Use \(H=(A\cap J)\langle x\rangle\) in \(J\). Its index is bounded by the left side of \eqref{small}.
+
+\paragraph{Averaging on a quotient.}
+The proof is linear in the class function \(f\). If the tests determine every class function on \(J/L\), with \(L\triangleleft J\), then the coset averages of \(f|_J\) over \(L\) vanish. Indeed pair the average with the tests on the quotient and use their inflations. For subnormal subgroups downstairs the equality follows by averaging over their preimages. This works too after multiplying \(f|_J\) by any character of \(J/J'\). Consequently
+\begin{equation}\label{fibres}
+       \sum_{\substack{y\in J,\ yL=xL\\ yJ'=xJ'}} f(y)=0 .
+\end{equation}
+In fact one applies Fourier inversion on \(J/J'\) to the weighted coset sums. The test families used below are closed under the required inflations and twists by observation 3 above.
+
+\begin{lem}\label{product}
+Suppose \(D\) embeds in \(D_1\times D_2\) and \(D_2\) has an abelian normal subgroup with nilpotent quotient. Suppose on the first projection of each \(J\) chosen by \eqref{min} the indicated tests determine every class function. Then the tests determine \(f\).
+\end{lem}
+\begin{proof}
+Fix \(x\), choose \(J\) as above and put \(L=\ker(J\to D_1)\). Write \(J_2\) for its second projection. By \eqref{min} the image of \(J_2\) modulo the given abelian subgroup is cyclic. Thus \(J_2'\) is abelian. On \(J_2'\) the map \(a\mapsto ax_2a^{-1}x_2^{-1}\) is onto by \eqref{min} and the cyclic preimage argument, hence is bijective. The group \(L\cap J'\) embeds in \(J_2'\) as an \(x_2\)-stable subgroup. On it the same map is still injective and therefore onto. The fibre in \eqref{fibres} is exactly the orbit of \(x\) under \(L\cap J'\). Its sum is zero, proving the claim.
+\end{proof}
+
+\paragraph{Local group structure.}
+At residue characteristic \(p\), every section of \(D\) has a normal \(p\)-subgroup with cyclic-by-cyclic quotient, by intersecting and projecting the inertia filtration. For \(p\ne3\) every elementary abelian 3-group which occurs as an image of \(J'\) has order at most three, because the commutator after killing wild inertia is cyclic. For \(p\ne2\) no section is \(A_4\) or \(S_4\), as neither has a nontrivial normal odd \(p\)-subgroup and neither has cyclic commutator. In statements about smaller permutation groups, all quotient tests are still over a completion of a number field in a cyclic tower. An abstract hypothesis that a field over \(F\) be Galois is unnecessary here.
+
+\section{Small permutation groups}
+\subsection{At most seven letters}
+A faithful solvable primitive permutation group has a regular elementary abelian normal subgroup. Indeed a minimal nontrivial normal subgroup is elementary abelian, its orbits form blocks and it is transitive by primitivity. An abelian transitive subgroup acts regularly by faithfulness. A point stabilizer acts faithfully and irreducibly on the regular subgroup, since invariant subspaces give blocks. In prime degree \(r\) this gives a subgroup of \(\AG(1,r)\), with abelian translation kernel and cyclic quotient.
+
+The following ambient groups suffice up to abstract embedding for every solvable subgroup of \(S_7\). The middle column gives a normal abelian group \(A\) in each ambient group.
+\begin{center}
+\begin{tabular}{@{}lll@{}}
+\toprule
+Ambient group & \(A\) & quotient by \(A\)\\
+\midrule
+\(S_4\times S_3\) & \(V_4\times C_3\) & \(S_3\times C_2\)\\
+\(S_3\wr S_2\) & \(C_3^2\) & \(C_2\wr S_2\)\\
+\(\AG(1,5)\times S_2\) & \(C_5\times S_2\) & \(C_4\)\\
+\(\AG(1,7)\) & \(C_7\) & \(C_6\)\\
+\bottomrule
+\end{tabular}
+\end{center}
+Here \(V_4\) is the normal Klein four. Only the first quotient needs a middle section, of order three. To see exhaustiveness, degree six is imprimitive, with two blocks of three or three pairs. In the latter case \(C_2^3\rtimes S_3\simeq C_2\times S_4\), by splitting off the constant line from the even sign plane. Degrees five and seven follow from the prime case. The other orbit partitions fit into \(4+3\), including \(3+2+2\) by putting the two pairs in the four-letter block. This proves (a).
+
+\subsection{A useful extension for many small orbits}
+A product of any number of the four models in the table can be treated locally using \(m=3\). For \(p\ne3\), take the product of the abelian kernels. The quotient has a normal elementary abelian 3-subgroup with nilpotent quotient. By \eqref{min} the image of \(J'\) is in that elementary abelian group, so \eqref{small} holds by the local condition. For \(p=3\), every projection to \(S_4\) is in a point stabilizer or a Sylow two, since the other possible large subgroups \(A_4,S_4\) are excluded. Both the point stabilizer and the Sylow two are abelian-by-nilpotent. Thus the product of the actual projections is abelian-by-nilpotent. The point of this observation is that one need not assume independence of the different orbits.
+
+\subsection{Two blocks of four}
+A transitive group on eight letters preserving two blocks of four is in \(S_4\wr S_2\). Modulo the normal abelian \(V_4^2\) the quotient has normal \(C_3^2\) and 2-group quotient. At \(p\ne3\) use \eqref{small} as above. At \(p=3\) the block stabilizer acts transitively on each block and its projections can only be 2-groups. Hence the whole group is a 2-group.
+
+\section{Four blocks of two}\label{pairs}
+Consider any subgroup of \(\F_2^4\rtimes S_4\) in its signed permutation action. Denote by \(W\) the even sign vectors, by \(z=(1,1,1,1)\) the scalar sign and by \(Z=\langle z\rangle\). Choose \(x,J\) by \eqref{min}. If the projection to \(S_4\) is proper it lies in a point stabilizer, a Sylow two or \(A_4\). Modulo the abelian kernel these cases admit the middle section bound four, using \(V_4\) in the last case. Suppose now the projection is all of \(S_4\). Then \(x\) projects to an odd permutation, and the total sign of a vector in a signed permutation of \(J\) is prescribed by a fixed power of the permutation sign. Indeed these are two maps into \(C_2\), and \(J^{\rm ab}\) is cyclic with the second map surjective.
+
+The kernel inside \(W\) is \(S_4\)-invariant, so is \(0,Z\) or \(W\), as the orbit of any vector of weight two spans \(W\). For the zero kernel the seven-letter argument applies. In the other cases the tests determine class functions on \(J/Z\). For kernel \(Z\) this is \(S_4\). For kernel \(W\), \(J\) is the whole subgroup defined by the one parity equation. Modulo \(Z\), the inverse image of \(V_4\) is abelian, as the pure double transpositions commute and act trivially on \(W/Z\). Its quotient is \(S_3\), so (a) applies. Thus in either case
+\begin{equation}\label{minus}
+                        f(yz)=-f(y)\quad(y\in J).
+\end{equation}
+
+\subsection{The full even sign kernel}
+For a four-cycle lift, conjugate by the alternating sign vector along the cycle. It has even weight and toggles all four signs. Thus \(y\) and \(yz\) are conjugate. For the lift of a transposition there are two fixed positions. If their signs differ, one can interchange the positions and then adjust the signs along the transposed pair. A permutation of the fixed positions lifts to \(J\) with its required total sign by putting a correcting sign on a fixed position. Conjugation by a vector supported at one transposed and one fixed position toggles both transposed signs. These operations conjugate \(y\) to \(yz\) when the two fixed signs differ. They also show there is only one class for each of the patterns \(++\) and \(--\), as the product on the transposed pair is prescribed. For this last assertion one first conjugates the projected transposition to a fixed pair using surjectivity to \(S_4\).
+
+The signed four-dimensional representation is induced from a line of the stabilizer of one coordinate. Its trace on the remaining two classes is \(2,-2\). Test against this character times \(1-\sgn\), using the difference of two permitted quartic tests. All other odd classes give zero by \eqref{minus} and conjugacy. The two remaining classes have equal size, being related by \(z\). Thus their two values vanish by \eqref{minus} and the test.
+
+\subsection{The central sign kernel}
+Every lift of a transposition squares to one, since the square is scalar and acts trivially on a fixed coordinate. The square of a double-transposition lift must equal \(z\). Otherwise lifts of disjoint transpositions commute. Take lifts of the three adjacent transpositions and adjust the second and third by \(z\) successively to ensure that the two consecutive products cube to one. These are the Coxeter relations giving a splitting. Then \(J\simeq S_4\times C_2\), contrary to \eqref{min}. Consequently lifts of disjoint transpositions commute up to \(z\), so \eqref{minus} settles the transposition classes. The remaining odd elements lift four-cycles, have order eight and lie in at most two classes exchanged by \(z\).
+
+There is an irreducible binary on which \(z\) acts by \(-1\). Indeed the squares of the degrees above this central character sum to 24. No line occurs, since \(J^{\rm ab}\) is cyclic and the transposition lifts are involutions generating \(J\) together with their products, including \(z\). With all degrees at least three there is no partition of 24 into such squares. A binary as asserted is faithful. A nontrivial kernel disjoint from \(Z\) would project onto a normal subgroup containing \(V_4\), impossible since the double-transposition lifts square to \(z\). Its trace on an order-eight lift cannot be zero, since then the square would act by a scalar whereas it projects to a noncentral double transposition. Pair with this binary character times \(1-\sgn\). As before \eqref{minus} and the opposite nonzero traces separate the two classes. This completes the proof for every subgroup preserving the four pairs.
+
+\section{A cubic descent on the affine line}\label{aff}
+Let \(V=\F_8^+\), \(T=\F_8^\times\rtimes\langle t\rangle\) with \(t(u)=u^2\), \(D_*=V\rtimes T=\AGa(1,8)\), and \(D_0=V\rtimes\F_8^\times\). Write \(Y\) for the seven-dimensional complement to constants in the permutation representation. It is irreducible even on \(D_0\), where the seven distinct nontrivial translation weights form one orbit. Its determinant is one. Translations act by four transpositions, multiplications by seven-cycles or the identity, and \(t\) by two three-cycles.
+
+\begin{prop}\label{seven}
+Let \(P/F\) be a Galois extension with group \(D_*\). Assuming \(\RZ(P)\) and the Euler comparison \cite[Theorem~14.1]{liu}, \(Y\) has a cuspidal weak match over \(F\). Every irreducible of \(D_*\) then has a strong match.
+\end{prop}
+The argument follows the method of \cite[\S\S14--15]{liu}. The scalar-power hypothesis of Theorem 15.1 there would miss the order-six class, since the cube of an element of order six is a nontrivial translation.
+
+\begin{proof}
+Over the cyclic cubic \(P^{D_0}\), the base restriction is induced from a linear translation weight through degree seven, with distinct conjugates. Cyclic automorphic induction gives a cusp. Descend it to \(F\), possible by invariance and strong multiplicity one. Among its three descents choose determinant one. The determinant of a descent factors through the cubic group and raising to the seventh power permutes that character group, so the choice is unique. In particular the descent \(\Pi_7\) is self-dual.
+
+For an element outside \(D_0\) the permutation has the form \(u\mapsto a u^{2^i}+b\), \(i=1,2\). A scaling removes \(a\), since \(2^i-1\) is prime to seven. The cube is translation by the absolute trace of the resulting \(b\). When this trace is zero the map has two fixed points, as the image of \(u^{2^i}-u\) is the trace kernel. Otherwise it has none. The two cycle lists and the traces on \(Y\) are
+\[
+\begin{array}{c|c|r|r}
+\text{order}&\text{cycles}&\Tr Y(g)&\Tr Y(g^3)\\ \hline
+3&1,1,3,3& 1&7\\
+6&2,6&-1&-1 .
+\end{array}
+\]
+In the second row the square is of order three with two fixed points. At good inert primes, base change gives the cube spectrum precisely. For every powered pair of spectra outside the subgroup, both multisets are reciprocal lists of sixth roots of unity. Their traces are integers. For such a list \(X\),
+\begin{equation}\label{congr}
+                     \Tr X\equiv \Tr X^3\pmod 3.
+\end{equation}
+This follows on the real signs and the two kinds of nonreal conjugate pairs separately. Thus the two traces are congruent modulo three, and the required one is \(1\) or \(-1\). Writing \(b_j,a_j\) for the obtained and required traces at any good prime and power \(j\), we obtain
+\begin{equation}\label{cost}
+                     0\le |b_j|^2-|a_j|^2\le49.
+\end{equation}
+Equality forces \(b_j=a_j\). Powers inside \(D_0\) already match. Using all powers matters here, since a single first trace and a prescribed cube spectrum need not determine the list at order six.
+
+For clarity, apply the cited comparison to the ratio of the completed Rankin--Selberg function of \(\Pi_7\) against its dual and the completed Artin function of \(\operatorname{End}Y\). Both functions have the reflected functional equations, finite order in the meromorphic sense and a simple pole at one. The numerator has no other pole on the real interval \(s>1/2\). All irreducibles of \(D_*\) are monomial. Those trivial on \(V\) are lines or cubic inductions from \(C_7\), and the others are obtained by extending a fixed nontrivial weight to \(V\rtimes C_3\) in the three possible ways and inducing. The squared dimensions \(3+2\cdot9+3\cdot49\) exhaust 168. Hence in the open real interval the Artin factors are holomorphic and nonvanishing under \(\RZ(P)\), using the regular character factorization. At one use Hecke nonvanishing on the nontrivial factors. The finite bad factors and gamma quotient have holomorphic reciprocal at real \(s>1/2\), since the denominator has finite-image local parameters and automorphic local reciprocals are entire.
+
+Discard all places over the finitely many bad rational primes. For rational \(p\) outside that set the logarithmic derivative coefficient in units of \(\log p\) at \(p^j\) is
+\[
+         \sum_{v\mid p,\ f_v\mid j} f_v
+         \left(|b_{v,j/f_v}|^2-|a_{v,j/f_v}|^2\right),
+\]
+where \(f_v\) is the residue degree. It lies between zero and \(49[F:\Q]\). Theorem 14.1 of \cite{liu} gives zero at every such prime power. Each summand vanishes by \eqref{cost}. Equality of the integer traces at all powers gives the full good polynomials by Newton's identities. This proves the weak match. Its two twists give the other sevens. The lines and induced threes have their usual matches. To upgrade the seven there is an elementary shortcut. Every proper subgroup of \(D_*\) is abelian-by-nilpotent. If it projects onto \(T\), its translation kernel is zero by irreducibility and properness, leaving \(T\) itself, which is metabelian. Otherwise the projection is cyclic. At a place with the full decomposition group first restrict to \(D_0\) by the cyclic tower comparison. This gives exact agreement there by the abelian-by-nilpotent criterion. Since the restriction of the seven is irreducible, the two extensions to \(D_*\) differ by a character of the cubic quotient by Schur's lemma. Their determinants coincide by global multiplicity one, so the character is trivial. This avoids any primitive ternary test for the seven.
+\end{proof}
+
+\paragraph{Why these tests help.}
+All proper subnormal subgroups of \(D_*\) are in \(D_0\), as \(D_*^{\rm ab}=C_3\) and a proper subnormal subgroup of a finite solvable group is inside a proper normal subgroup of prime index. A proper subgroup of index at most four is also in \(D_0\). Indeed one projecting onto the cubic quotient must contain a Sylow seven and hence project onto \(T\). Its intersection with \(V\) is either trivial or full by irreducibility, giving index eight or one. Consequently the distinct sevens have identical line tests through every subnormal chain followed by a step of degree at most four. On the whole group they have no line, and on \(D_0\) they agree. Taking three copies even equalizes determinants. Proposition~\ref{seven} supplies the missing tests when the full local quotient can be realized globally.
+
+\subsection{Realizing the auxiliary group}
+We record explicitly how to obtain the required global tests. Suppose a local surjection to \(D_*\) is given. Its cyclic cubic quotient globalizes by Grunwald--Wang. Lift the homomorphism to \(C_7\rtimes C_3\) and next to \(V\rtimes T\). For each split step \(M\rtimes B\), the \(B\)-module \(M\) is over a prime field \(\F_l\) with \(l\nmid|B|\), hence is a direct summand of finitely many copies of the regular module by Maschke. The given local lift prescribes a cocycle with values in \(M\). Shapiro and Grunwald--Wang, with exponent \(l\), give surjectivity from global to local first cohomology for the regular module, since the group of the prescribed completion is all of \(B\). Project to \(M\) and adjust by a coboundary. This lifts the map with exactly its specified restriction and full image. It is the same argument as the plane step of \cite{up}. The desired field \(P\) is the fixed field of the final kernel. The zero condition is on this global field. It does not follow merely from having prescribed a completion.
+
+\subsection{Primitive degree eight}
+A solvable primitive eight-letter group has the form \(V\rtimes T_0\) with irreducible \(T_0\le\GL_3(\F_2)\). A minimal nontrivial normal subgroup of \(T_0\) cannot be a 2-group by fixed vectors. As \(|\GL_3(\F_2)|=168\), the only possibilities are cyclic of order three or seven. An element of order three has a unique fixed line which would be invariant. Hence \(T_0\) normalizes a seven. Identifying the space with \(\F_8\), the seven acts by multiplication, and its normalizer is \(T\). Indeed it normalizes the field algebra generated by a generator, and the kernel of its action on that field is the multiplicative group. Thus \(T_0=C_7\) or \(T\). In the former case the group is abelian-by-cyclic. The latter case was just treated. A primitive regular elementary abelian normal subgroup of rank greater than one in a local group forces the residue characteristic to be its prime. Otherwise the wild image is disjoint from it and centralizes it, hence trivial because a regular abelian group is its own permutation centralizer. A cyclic normal inertia group with cyclic quotient cannot accommodate this minimal normal subgroup.
+
+\section{Nine, ten and eleven letters}
+\subsection{Degree nine}
+A primitive degree-nine group has regular \(\F_3^2\) and irreducible complement \(T_0\le\GL_2(\F_3)\). The residue characteristic is three by the preceding argument. The complement as quotient has trivial normal 3-core by irreducibility. Thus it has a cyclic normal 2-subgroup with cyclic quotient since \(|\GL_2(\F_3)|=48\). If the quotient had order divisible by three, the preimage of its order-three subgroup would be a direct product of that 2-subgroup with a group of order three, as the automorphism group of a cyclic 2-group is a 2-group. Its unique Sylow three would be normal in \(T_0\), impossible. Thus \(T_0\) is a 2-group.
+
+An imprimitive transitive group preserves three triples and is contained in \(S_3\wr S_3\). Divide by its intersection \(A\) with \(C_3^3\). The quotient is in \(C_2^3\rtimes S_3\simeq C_2\times S_4\). For \(p=3\) its projection to \(S_4\) avoids \(S_4\) and \(A_4\), so has a normal subgroup of order at most three with 2-group quotient. For \(p=2\), if \(A=1\) the seven-letter table suffices for the quotient. Otherwise the normal wild subgroup centralizes \(A\), and its projection onto the permutation group of the three blocks is trivial since that projection would be a normal 2-subgroup of \(C_3\) or \(S_3\). Now \(A\) projects nontrivially onto every coordinate by transitivity. In \(S_3^3\) its centralizer is contained in \(C_3^3\), forcing the wild subgroup to be trivial. This leaves a cyclic-by-cyclic group. At other residue characteristics the group is tame.
+
+\subsection{Degree ten}
+Degree ten is imprimitive. For two blocks of five the group embeds into \(\AG(1,5)\wr C_2\) since a block stabilizer acts transitively on that block and is solvable. The normal translation product has 2-group quotient. For five blocks of two write the group as a subgroup of
+\[
+ \F_2^5\rtimes T,\qquad T=C_5,\ D_{10}\ \text{or}\ C_5\rtimes C_4,
+\]
+projecting onto \(T\), the transitive permutation group on the five blocks. Split the signs into the constant line and the even sign space \(V_5\). The latter is simple under \(C_5\) since two has order four modulo five. The image after dropping the constant line therefore either has trivial sign kernel and is isomorphic to \(T\), or equals \(V_5\rtimes T\). In the former case the original group is a subgroup of \(C_2\times T\), abelian-by-nilpotent. The cyclic \(T\) case is immediate as well. In the remaining cases we have a local quotient with abelian irreducible regular translation group \(V_5\) in its affine action, forcing \(p=2\).
+
+Realize the projected local quotient globally as in Section~\ref{aff}. First prescribe the cyclic degree-two or degree-four quotient, next the order-five module by Shapiro and splitting. For the last step, \(V_5\) is a direct summand of the permutation module \(\F_2^5\), by the odd number of coordinates. Shapiro on that permutation module uses the field fixed by a point stabilizer and quadratic characters. There is just one completion over the chosen place by the full local image. Thus the same construction works even though the complement has even order. For the resulting global field \(P\), apply \cite[Corollary~38.11]{liu} with \(\RZ(P)\) to get all ordinary weak matches of \(V_5\rtimes T\).
+
+To check the strong matching needed for all these tests, consider a nontrivial character of \(V_5\). It is indexed by a singleton or an unordered pair of positions, identifying a subset with its complement. For \(D_{10}\) all three orbits have size five. For \(C_5\rtimes C_4\) the two orbit sizes are five and ten. The stabilizers in either complement are cyclic. Each weight extends trivially across its stabilizer, and all irreducibles above its orbit are induced from the extensions by the elementary little-group construction. Those trivial on \(V_5\) have degree at most four. Thus \cite{up} supplies every required local parameter except possibly in degree ten.
+
+The degree-ten orbit splits into two size-five orbits over the normal subgroup \(V_5\rtimes D_{10}\). The pair stabilizer has order two and lies in that subgroup. Induce each given weight extension first to that subgroup and then through the quadratic step. As in the proof of that corollary, over the quadratic intermediate field the same global extension \(P\) satisfies the very same zero condition. Corollary 38.11 of \cite{liu} there and the rank-five upgrade supply the strong matches. Prime cyclic induction therefore supplies a strong match in degree ten. No general rank-ten upgrade is assumed. The extra constant sign in the original group causes no loss. Its projection together with that to \(V_5\rtimes T\) is injective. If the constant kernel is nontrivial the group is the full direct product, and twisting by both characters of that line determines the two fibres separately. Otherwise it projects isomorphically. This treats degree ten.
+
+\subsection{Completing the list}
+Transitive degree eleven is the prime case. For intransitive groups whose orbits have size at most seven use the product argument following the table. Otherwise there is a unique orbit of size at least eight, and all remaining coordinates together form a permutation set of size at most three. Its group is abelian-by-nilpotent, and Lemma~\ref{product} applies to the large projection. For completeness, the image of the subnormal group \(J\) of \eqref{min} in the large transitive projection is subnormal. At the first loss of transitivity in the projected subnormal chain, a normal subgroup of a transitive group has equally sized orbits of proper divisor size, hence of size at most five. Every further subgroup has orbits of size at most five. Thus those images are treated by the small-orbit argument even if the last orbits have unequal sizes. A still transitive subgroup in the exceptional affine degree-eight case is either the whole group or contained in \(D_0\) by subnormality. The degree-ten and degree-eleven cases have no remaining nontrivial projection. This proves Theorem~\ref{main}.
+
+\section{Computational checks and limitations}
+The finite checks are separate from the group proofs. The following table describes the direct enumeration used to check the small-orbit reduction. Counts are per ambient model, so the same abstract subgroup can occur repeatedly.
+\begin{center}
+\begin{tabular}{@{}lrrr@{}}
+\toprule
+Ambient group & Subgroups & Tested pairs \((D,x)\) & Index three\\
+\midrule
+\(S_4\times S_3\)&372&3812&1040\\
+\(S_3\wr S_2\)&112&826&0\\
+\(\AG(1,5)\times C_2\)&40&258&0\\
+\(\AG(1,7)\)&26&162&0\\
+\bottomrule
+\end{tabular}
+\end{center}
+The script \texttt{check\_recovery.py} builds subgroups by adjoining representatives of double cosets and checks the displayed cyclic preimage and commutator orbit conditions. It also computes the two failures of restricted line tests. The companion \texttt{check\_permutation.py} recomputes the class equations for all 1659 subgroups of the group preserving four pairs. For each group one can discard elements in proper normal subgroups by induction and use \eqref{coset} on the remaining classes. Among the resulting groups, 1433 have at most one remaining class, 174 more are separated by degree one, 32 more by degree three, and 12 more by degree four. The eight failures all have order 48 and exactly the missing opposite direction on the order-eight classes described in Section~\ref{pairs}. The script checks the effect of that additional row. The existence of the binary character giving it is proved in the text.
+
+For the affine example, the script checks 112 outer elements and every reciprocal list consistent with a cube spectrum. If only first and third traces were tested, the list of three positive and four negative signs would survive at an order-six element. The second trace would be seven instead of one. This failure is also a checked integer identity in \texttt{RecoverySelectors.lean}.
+
+The Lean development through \texttt{RecoveryIndex.lean} proves the bounded middle section implication on finite complex representations, from the input of equal dimensions of twisted fixed spaces on the allowed subgroups. It proves existence of an intertwining isomorphism, using an induction on kernels. The selector file proves the integer trace comparison for reciprocal sixth-root multisets and recovery of the counts from size and the first three traces. The remaining group-specific arguments, the passage from a weak match to the fixed-space equalities, and the external analytic results have no formal verification in this development.
+
+\begin{thebibliography}{9}\small
+\bibitem{up} \emph{Recovering local Artin parameters}, companion draft (\texttt{upgrade.pdf}).
+\bibitem{goel} D. Goel, \href{https://hexagonmath.org/pdf/2612.02011v1}{Finite group rules break the base-change barrier in Artin's (1923) conjecture}, 14 December 2026, \S\S2.3--3.1.
+\bibitem{solv} D. Goel, \href{https://hexagonmath.org/pdf/2612.02004v1}{Langlands base change breaks the normality barrier in solvable extensions}, 14 December 2026, Theorem D.
+\bibitem{liu} B. Liu, \href{https://arxiv.org/abs/2612.28560}{Two alternative proofs of Artin holomorphy and the extended Riemann hypothesis, with applications}, Theorems 1.1, 14.1, 15.1 and 38.10, Corollary 38.11.
+\bibitem{wang} J. Wang, \href{https://arxiv.org/abs/2609.38231v2}{Strong Artin conjecture for generalized octahedral representations in \(\GL_3\)}, Propositions 3.2 and 3.7.
+\end{thebibliography}
+\end{document}

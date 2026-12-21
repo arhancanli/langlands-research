@@ -1,0 +1,13 @@
+Two gamma poles in one summand. Filtered contour controls
+  J 0  common integral (0.9965169289 + 0.2179446108j)  max error 4.9097e-40
+  J 1  common integral (-1284.35859 + 6403.001923j)  max error 2.3882e-37
+  J 2  common integral (-5.557769632e+10 - 5517165682.0j)  max error 4.369e-33
+  One missing zero changes the integral by 9.1338379e+10  residue discrepancy 1.8809e-37
+48  leading-row residue comparisons, max absolute error 1.7643e-49
+  Opposite column sign control, minimum discrepancy 0.015688
+Residue approximation at log phase by a continuous Fourier polynomial
+  m 11  difference 0.0384565
+  m 101  difference 0.00798252
+  m 1001  difference 0.000417044
+  m 10001  difference 5.14979e-5
+Synthetic finite coefficients. No arithmetic pole or vanishing is inferred.

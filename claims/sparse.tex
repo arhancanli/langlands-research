@@ -1,0 +1,330 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=29mm,top=27mm,bottom=27mm,headheight=14pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs,xcolor,fancyhdr,microtype,enumitem}
+\definecolor{ink}{HTML}{172940}
+\definecolor{teal}{HTML}{086A68}
+\usepackage[colorlinks=true,linkcolor=teal,urlcolor=teal,citecolor=teal,pdftitle={Sparse twists on GL(2)},pdfauthor={Research draft}]{hyperref}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\footnotesize\color{teal}\textsc{Langlands research}\enspace / \enspace Global reciprocity}
+\fancyhead[R]{\footnotesize\color{ink}Review draft \enspace 21 December 2026}
+\fancyfoot[L]{\footnotesize\color{ink}Twists with bounded prime support}
+\fancyfoot[R]{\footnotesize\color{ink}\thepage}
+\renewcommand{\headrulewidth}{0.35pt}
+\setlength{\parskip}{3pt}
+\setlength{\parindent}{1em}
+\setlist{itemsep=3pt,topsep=4pt,leftmargin=1.6em}
+\setlength{\emergencystretch}{1.8em}
+\allowdisplaybreaks[2]
+\newtheorem{thm}{Theorem}
+\newtheorem{lem}[thm]{Lemma}
+\newtheorem{cor}[thm]{Corollary}
+\newtheorem{prop}[thm]{Proposition}
+\newcommand{\A}{\mathbb A}
+\newcommand{\C}{\mathbb C}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\OO}{\mathcal O}
+\newcommand{\GL}{\mathrm{GL}}
+\newcommand{\im}{\mathrm{i}}
+\newcommand{\dmu}{\,d^\times\!}
+\newcommand{\rh}{\operatorname{Re}}
+\newcommand{\inv}{^{-1}}
+\newcommand{\defeq}{\mathrel{\mathop:}=}
+\newcommand{\opp}{\overline n}
+\newcommand{\ad}{\mathfrak a}
+\newcommand{\ve}{\varepsilon}
+\newcommand{\wh}{\widetilde W}
+\newcommand{\mat}[4]{\left(\begin{smallmatrix}#1&#2\\#3&#4\end{smallmatrix}\right)}
+\newcommand{\bigo}{\mathrm{O}}
+\newcommand{\bk}{\mathrm K}
+\newcommand{\authnote}[1]{{\small\noindent\color{teal}#1\par}}
+
+\newcommand{\D}{\mathcal D}
+\newcommand{\dd}{\partial}
+\newcommand{\db}{\bar\partial}
+\newcommand{\Lin}{\mathcal L}
+\newcommand{\Fin}{K_\infty}
+\newcommand{\mS}{\mathcal S}
+\newcommand{\vol}{\operatorname{vol}}
+\begin{document}
+
+\newcommand{\RP}{\mathcal P}
+\newcommand{\vp}{\mathcal V}
+\newcommand{\ef}{\mathrm e}
+{\noindent\Large\bfseries\color{ink}A converse with bounded prime support\par}
+{\noindent\large\color{ink}Removing angular twists and restricting the finite conductors together\par}
+\smallskip
+\authnote{Working manuscript, 21 December 2026. Companion to \emph{Restricted twists on \(\GL_2\) over number fields}. Proposed proof for review, with no claim of independent verification or priority.}
+
+\begin{abstract}
+We give a refinement of the argument in the companion manuscript. A lower-bound sieve produces comparison points common to two scales of a translated Whittaker sum. Interpolation in just one lattice coordinate recovers missing samples. Taking limits first in the uniform norm keeps the number of permitted primes independent of differentiation order. Single-prime enlargements of a fixed set suffice for comparison of arbitrary Fourier coefficients, even when the index of a coefficient has many prime divisors.
+\end{abstract}
+
+\section{Statement and conventions}
+Use the hypotheses on \(K,\Pi,S,T\), local measures, the archimedean characters and matrices of \cite{P}. Write \(n=[K:\Q]\), \(s_0=|S|\geq 1\). In particular the components at \(S\) are spherical complex principal series with trivial central character. For a character \(\chi\) let \(b(\chi)\) be the number of distinct \emph{rational} primes below its ramified finite places. No bound on conductor exponents is implicit.
+\begin{thm}[Proposed sparse converse]\label{thm:main}
+For \(R\) as in Section~\ref{sec:axis} there is a bound \(N=|R|+s_0+M(n)\) with \(M(n)\) depending only on the degree, such that the conclusion of the proposed converse in \cite{P} holds if its analytic conditions are imposed only for characters trivial on the circles at \(S\) with \(b(\chi)\leq N\).
+\end{thm}
+The bound below depends on the initial local data and a choice of finitely many primes. It can be fixed before testing the functional equations. It is very large. The proof also gives a more specific family with unrestricted ramification in a prescribed fixed set and a bound on the total number of prime factors outside that set, counted with multiplicity except for at most \(s_0\) further rational primes.
+
+For clarity, \(\Pi\) is a restricted tensor product of irreducible unitary generic local representations of \(\GL_2\) with automorphic central character. The analytic conditions are absolute convergence in a right half-plane, entire continuation, boundedness in finite vertical strips and the prescribed completed functional equations for the twists and their duals. The conclusion is a cuspidal automorphic realization at every place. Over imaginary quadratic fields the tests reduce, up to norm powers, to finite-order characters with bounded prime support. At positive unit rank the relative real exponents are still required. For comparison, Li and Zhang \cite{LZ} use twists unramified at every finite place without our circle restriction, over fields other than \(\Q\) and imaginary quadratic fields.
+
+We write \(V\) for a finite Whittaker vector and \(U\) for a smooth test at \(T\). With \(W_S\) the spherical test of \cite{P} and \(W=W_SU V\), set
+\[
+ \mathcal U_W(h)=\sum_{\alpha\in K^\times}W(a(\alpha)h),
+ \qquad F_V(z,y;g)=\mathcal U_W(n(z)a(y),g,1).
+\]
+Here \(a(r)=\operatorname{diag}(r,1)\), \(n(x)\) and \(\opp(x)\) are the upper and lower unipotents, \(g\in\GL_2(K_T)\) and the positive heights \(y\) occur at \(S\). Write \(w=\mat01{-1}0\). The difference
+\[
+ D_V(z,y;g)=F_V(z,y;g)-F_{wV}(\iota(z,y);w_Tg)
+\]
+uses the simultaneous hyperbolic inversion \(\iota_v(z,y)=(-\bar z,y)/(|z|^2+y^2)\). The notation \(bV\) denotes right translation at finite places. We use the local bounds, differential equations, axis-to-displacement computation and final Weyl calculation in \cite{P}. We detail every change necessitated by the smaller test family.
+
+\section{The finite sets and the axis identity}\label{sec:axis}
+Fix a finite set \(R\) of rational primes containing the following.
+\begin{itemize}
+\item Include every prime at most \(4n\), every prime below the different or a ramified finite component of \(\Pi\), and primes below ideals generating the class group.
+\item Include a prime splitting completely in the normal closure of \(K\). Such a prime exists by Chebotarev.
+\end{itemize}
+Write \(\OO_P=\OO[1/p:p\in P]\) for \(P\supset R\) finite. Then \(\OO_P\) is a principal ideal domain. Let \(\vp_P\) consist of the finite vectors with arbitrary components over \(P\) and the normalized spherical components elsewhere, taking finite linear combinations. For \(r\in\OO_P,\ u\in\OO_P^\times\), it is stable under \(n(r),a(u),w\). All spherical Whittaker functions used outside \(P\) have value one at \(1\).
+
+For a vector \(B\), suppose that \(a(\OO_v^\times)\) fixes \(B\) away from a set above at most \(N\) rational primes. Then
+\begin{equation}\label{eq:axis}
+ D_B(0,y;g)=0 \qquad \text{for all }y,g,U .
+\end{equation}
+Indeed the transforms of both Whittaker sums on the idele class group vanish against characters ramified at one of the excluded places, by right translation there. On the second sum the argument is \(w a(t)\), so the same right invariance applies. The identical argument uses the circles at \(S\). All remaining twists are available. The Mellin inversion argument of \cite{P}, last section, applies. This proof uses only invariance of \(B\) under the indicated diagonal units. A full maximal compact stabilizer there is unnecessary.
+
+Fix \(V\in\vp_P\) and choose an ideal \(I=D\OO\), with \(D>0\) an integer supported in \(P\), such that \(n(\widehat I)V=V\). For \(c\in I,\ x\in\OO_P,\ C=c-x\ne0\), the vector needed for the displacement in \cite{P} is
+\[
+ B=n(1/C)\opp(-C)wV
+   =(-C I_2)a(C^{-2})\opp(1/C)V .
+\]
+At any place outside \(P\) with \(v(C)=0\) this vector is spherical. More generally \(v(C)\leq0\) suffices for diagonal unit invariance. At \(v(C)>0\) outside \(P\) it is \(n(1/C)V_v\) locally, fixed by \(a(1+\mathfrak p_v^{v(C)})\). Consequently \eqref{eq:axis} for this vector holds when at most \(N-|P|\) rational primes outside \(P\) divide \(C\). We shall arrange the stronger bound
+\begin{equation}\label{eq:cost}
+ \Omega_P(C):=\sum_{p\notin P}\sum_{v\mid p} f_v v(C)\leq M
+\end{equation}
+for a fixed \(M\), where \(f_v\) denotes the residue degree. In particular \(N=|R|+s_0+M\) suffices for all sets with \(|P\setminus R|\leq s_0\). The version with multiplicities follows by retaining the local stabilizers just computed.
+
+
+\section{An elementary sieve in one coordinate}
+We record a version uniform in the forbidden residue classes. This permits both a varying polynomial and intervals far from the origin.
+\begin{lem}\label{lem:sieve}
+Given \(k\geq1\), there is an \(\eta=\eta(k)>0\) as follows. Suppose at most \(k\) residues are forbidden at each rational prime \(2k<p\le H^\eta\). Every interval of \(H\) consecutive integers, for \(H\) sufficiently large in terms of \(k\), contains a point avoiding all the forbidden residues.
+\end{lem}
+\begin{proof}
+Put \(Z=H^\eta\). Partition the primes under consideration into blocks
+\(Z^{2^{-j-1}}<p\leq Z^{2^{-j}}\), \(j\geq0\), dropping empty blocks. There are \(\bigo(1+\log\log H)\) blocks. If \(\rho_p\) is the forbidden proportion, then
+\(\sum_{p\text{ in a block}}\rho_p\leq A=A(k)\)
+by the elementary Mertens estimate for \(\sum_{p\le X}1/p\), applied at \(X\) and \(\sqrt X\), with the small ranges absorbed. In the independent uniform residue model the probability \(p_j\) of passing block \(j\) is therefore at least \(e^{-2A}\), since \(\rho_p<1/2\).
+
+Write \(e_r\) for the elementary symmetric polynomial of degree \(r\) in the zero-one failure indicators within one block. For an integer \(L\geq1\) set \(l_j=2(L+j)\), and put
+\[
+ U_j=\sum_{r=0}^{l_j}(-1)^r e_r,\qquad E_j=e_{l_j}.
+\]
+For the indicator \(I_j\) of passing this block, the Bonferroni inequalities give \(0\le U_j-I_j\le E_j\). Telescoping the products gives the pointwise lower bound
+\begin{equation}\label{eq:sieve}
+ \prod_j I_j\ \geq\ \prod_j U_j-\sum_j E_j\prod_{i\ne j}U_i .
+\end{equation}
+In the independent model \(\mathbb E E_j\leq A^{l_j}/l_j!\). Choose \(L\) with
+\[
+                   \sum_{j\geq0}e^{2A} A^{l_j}/l_j!<1/2 .
+\] Independence between blocks and \(\mathbb E U_j\geq p_j\) show that the right side of \eqref{eq:sieve} has expectation at least \(\tfrac12\prod_j p_j\gg_k (1+\log H)^{-C_k}\).
+
+Set \(\eta=1/(16(L+1))\). Every monomial on the right has squarefree modulus
+\[
+ d\leq Z^{\sum_{j\ge0} 2(L+j)2^{-j}}=Z^{4(L+1)}=H^{1/4}.
+\]
+For each such \(d\) there is at most one corresponding monomial in each product and its coefficient there has absolute value at most one. The discrepancy of its sum on an interval of length \(H\) from \(H\) times its model expectation is at most \(k^{\omega(d)}\leq d\) by the Chinese remainder theorem, with \(\omega(d)\) the number of prime factors. Hence the total discrepancy is \(\bigo_k((1+\log\log H)H^{1/2})\). This is smaller than the main term just obtained for large \(H\), which proves the lemma.
+\end{proof}
+
+\section{Two kinds of samples}\label{sec:samples}
+We require directions \(d\in I\cap\OO_P^\times\) rich enough to separate every polynomial in \(u_v^+=1/\bar d_v,\ u_v^-=1/d_v\) at the places \(v\in S\). Choose a prime ideal over the completely split prime in \(R\) and let a positive power of it be \((\pi)\). Take
+\[
+                        d=D\pi^j,\qquad j\ge0 .
+\]
+The images of \(\pi\) under all embeddings into a normal closure are multiplicatively independent. Indeed the extensions of the conjugate ideals to the normal closure have nonempty disjoint supports. To see disjointness, label primes of the normal closure above the split prime by elements of its Galois group using a fixed prime above \((\pi)\). The primes above the chosen prime of \(K\) are then labelled by the subgroup fixing \(K\). The conjugate supports correspond to its distinct left cosets. Thus every monomial in the \(u_v^\pm\) has along these directions the form \(b\,\lambda^j\) with \(b\ne0\), and the bases \(\lambda\) for distinct monomials are distinct. The Vandermonde matrix separates any finite list.
+
+We can take the exponent \(B=2n+1\) independent of \(P,V\) and the differentiation order in the estimate from \cite{P}
+\begin{equation}\label{eq:q}
+ \|D_{n(-x)V}\|_{C^l}\ll_{V,l} q^B
+        \qquad(x\in q^{-1}\OO)
+\end{equation}
+on compact sets of the remaining variables, with dependence on \(U\) through continuous seminorms. Here is a uniform justification. By the unitary Kirillov norm formula \cite[\S2.5]{nel}, the restriction of a local Whittaker vector to \(a(t)\) is in \(L^2(K_v^\times,d^\times t)\) with invariant norm. At a fixed exceptional finite place, local constancy on cosets of a fixed open subgroup of units therefore bounds this restriction uniformly in \(t\), also for the finitely many compact translates. At an infinite place, translated local Sobolev bounds on \(K_v^\times\) give the same assertion, controlled by a continuous seminorm, using the norm formula also on derivatives by the diagonal group. Apply this to every fixed right derivative. Differentiating further by upper unipotents before evaluation gives arbitrary rapid decay for large \(|t|\), since on the diagonal this multiplies by linear coordinates of \(t\). Compact translates have uniform seminorms.
+
+For \(n(-x)\) or \(wn(-x)\) at the finite places the Iwasawa diagonal ratio \(r\) has \(0\le v(r)\le 2v(q)\). The frequency support lies in \(q^{-2}\mathfrak a\) for a fixed fractional ideal depending on \(V\). Outside the exceptional places, which here include all places over \(P\), the bound at \(\alpha r\) is \(1+v(\alpha r)\) when the valuation is nonnegative, and zero otherwise. The product of \(Q_v^{v(\alpha r)}\) there, where \(Q_v\) is the residue size, is at most \(C_V q^{2n}(1+\|\alpha\|)^n\) by the norm formula and the fixed lower valuation cutoffs at the exceptional places. For any \(\epsilon>0\) the product of the factors \(1+v(\alpha r)\) is bounded by a constant times the \(\epsilon\)-power of this estimate. Indeed \(1+l\leq Q_v^{\epsilon l}\) for all \(l\geq0\) when \(Q_v^\epsilon\geq2\), and the remaining finite list costs only a fixed constant. Take \(\epsilon=1/(2n)\). The archimedean factor after differentiation on compact sets is \(O_{l,A}((1+\|\alpha\|)^{-A})\) for any \(A>0\), by the preceding norm argument, Iwasawa decomposition on compact sets and unipotent equivariance. The lattice contributes \(O_V(q^{2n})\) after summation with sufficiently rapid decay. This gives \eqref{eq:q} with the asserted exponent.
+
+Choose
+\[
+ k=2n,\qquad \eta=\eta(k),\qquad
+ \delta=\frac1{2(B+1)},\qquad
+ M=\left\lceil\frac{4n(1+\delta)}{\eta\delta}\right\rceil .
+\]
+For the rest of the proof call \((t,x)\) allowed, for fixed \(P,d\), if \(t\) is a positive integer, \(x\in\OO_P,\ td-x\ne0\), and \(\Omega_P(td-x)\leq M\).
+
+\begin{lem}\label{lem:points}
+The following hold for each such \(P,d\).
+\begin{enumerate}
+\item For every fixed \(x\in\OO_P\) there are arbitrarily large integers \(t\) with \((t,x)\) allowed.
+\item Let \(X\leq t,t'\leq2X\) be integers and \(q\) a power of \(2\) with \(X^\delta/2<q\le X^\delta\). Choose an integral basis of \(\OO\) beginning with \(1\). For any \(x_0\in q^{-1}\OO\) in a fixed compact set and any fixed integer \(J\geq1\), put \(H=\lfloor q^{1/2}\rfloor\). In each of the \(J\) intervals of integers
+\[
+                2iH\le m<(2i+1)H,\qquad 1\le i\le J ,
+\]
+there is an \(m\) such that \(x=x_0+m/q\) is allowed for both scales, for all sufficiently large \(X\). The lower threshold is uniform over these points and scales.
+\end{enumerate}
+\end{lem}
+\begin{proof}
+For the first assertion take a fixed \(P\)-supported integer \(q_0>0\) clearing the denominator of \(x\). The integral polynomial
+\(N_{K/\Q}(q_0td-q_0x)\) has degree \(n\) and leading coefficient supported on \(P\). It has at most \(n\) roots modulo every prime outside \(P\). Sieve \(X\leq t<2X\) with \(X\) a large integer, omitting all primes in \(P\). The absolute norm is nonzero and at most \(O_{x,d,q_0}(X^n)\). Every prime divisor outside \(P\) exceeds \(X^\eta\) at an avoiding point, so the total multiplicity there is at most \(M\) for large \(X\).
+
+For the second assertion use the polynomial
+\[
+ N_{K/\Q}(qtd-qx_0-m)\,N_{K/\Q}(qt'd-qx_0-m).
+\]
+It is monic of degree \(2n\) in \(m\). Use Lemma~\ref{lem:sieve} on each stated interval with the residues that are roots away from \(P\). Each individual absolute norm is nonzero and \(\ll (qX)^n\) uniformly on the compact set, since \(m/q\) tends to zero. Each prime divisor outside \(P\) at the chosen point exceeds \(H^\eta\). The ratio of the log of the bound on an individual norm to \(\eta\log H\) tends to \(2n(1+\delta)/(\delta\eta)\), leaving the stated slack in \(M\). The denominators are supported on \(P\). The formula for valuations of norms gives exactly the cost in \eqref{eq:cost}.
+\end{proof}
+
+
+\section{Smooth recovery on the common samples}
+\begin{lem}\label{lem:limit}
+Let \(G_t(x,Y)\) be smooth functions locally on \(\Fin\) and on extra variables \(Y\), defined for all sufficiently large positive integers \(t\) on each compact set. Suppose their local \(C^l\) norms are \(\ll_l t^E\) for some \(E\geq1\) independent of \(l\). On allowed samples suppose
+\[
+ G_t(x,Y)=A(x,Y)+O(q^B/t),\qquad x\in q^{-1}\OO\cap\OO_P ,
+\]
+uniformly on compact sets, for a function \(A\) defined on \(\OO_P\) in the first variable. Then \(G_t\) converges locally smoothly to an extension of \(A\). If the bounds are given by continuous seminorms in an additional smooth vector, so are the corresponding bounds on the limit.
+\end{lem}
+\begin{proof}
+Work on a compact box and on a slightly larger box in local real coordinates. For \(t,t'\in[X,2X]\) use \(q,H\) from Lemma~\ref{lem:points}. Write \(G=G_t-G_{t'}\). For a fixed full grid point \(x_0\) of spacing \(1/q\) we have
+\(
+ |G(x_0+m_i/q,Y)|\ll q^B/X
+\)
+at the \(J\) nodes supplied there. On the scale \(H/q\) the node coordinates \(m_i/H\) lie in \([2i,2i+1]\) and are separated by at least one. The Lagrange evaluation weights at zero are bounded in terms of \(J\) alone. Apply them to the Taylor polynomial about \(x_0\) on this line, of degree \(J-1\). The remainders give
+\[
+             |G(x_0,Y)|\ll_J q^B/X+X^E q^{-J/2}.
+\]
+Now the bound holds on the full grid. Tensor interpolation on \(J\) consecutive nodes in each coordinate, using the same Taylor estimate on compact neighborhoods, costs only an additional \(O_J(X^E q^{-J})\). Choose \(J\) large enough that \(E-\delta J/2<-1/2\). Because \(\delta B<1/2\), this proves \(\|G\|_\infty\ll X^{-1/2}\).
+
+For every fixed derivative of order \(j>0\) in any of the variables, apply Taylor interpolation on a real grid of spacing \(X^{-\theta}\) near an arbitrary point, with \(\theta=1/(4(j+1))\). A tensor of \(l>j\) nodes per coordinate bounds this derivative by
+\[
+             O_{l,j}(X^{-1/2+\theta j}+X^{E-\theta(l-j)}).
+\]
+Indeed on the rescaled grid the coefficient map of a polynomial of degree below \(l\) in each coordinate is bounded, and the full Taylor remainder costs \(O_l(X^{E-\theta l})\) before undoing the scaling. Choose \(l\) so that the second term is \(O(X^{-1/4})\). All orders thus have summable differences along the dyadic sequence. Comparing an arbitrary integer with the lower dyadic endpoint of its block gives the same smooth limit. At each fixed \(x\in\OO_P\) apply part one of Lemma~\ref{lem:points} and the sample estimate with a fixed denominator to identify the limit with \(A\). The estimates use only finitely many seminorms at each order, including a starting term on the chosen compact set.
+\end{proof}
+
+\section{The induction with varying finite sets}
+We now follow the proof in \cite{P}, specifying which vector spaces are used at each step. Start with \eqref{eq:axis} for every \(V\in\vp_P\) with \(|P\setminus R|\leq s_0\). For \(m\geq1\) assume the vanishing at the axes of all horizontal derivatives of total order \(<m\) for all
+\[
+ V\in\vp_P,\qquad |P\setminus R|\leq h_m:=\max(0,s_0-m+1).
+\]
+For such \(V,P\), write \(x=(z,x_T)\in\Fin\), \(c=td\) with \(d\) chosen as in Section~\ref{sec:samples}, \(C_S=c_S-z\), and
+\[
+ p_v=\frac{C_vy_v^2}{|C_v|^2+y_v^2},\qquad h_v=\frac{y_v|C_v|^2}{|C_v|^2+y_v^2}.
+\]
+Here the heights \(h_v\) are separate from the integer \(h_m\). The displaced function is
+\[
+ f_c(x,y;g)=D_V(z-c_S+p,h;n(x_T-c_T)g).
+\]
+By Section~\ref{sec:axis} and the displacement identity of \cite{P}, on allowed samples
+\[
+ f_c(x,y;g)=D_{n(-x)V}(p,h;g).
+\]
+For \(x\in\OO_P\), the vector on this right side lies in \(\vp_P\). Consequently the induction hypothesis is applicable there. For a horizontal multi-index \(\alpha\) with the Wirtinger pair at each place, write
+\[
+ A_{\alpha,V}(x,y;g)=
+ \frac{\prod_{v\in S}y_v^{2(\alpha_v^++\alpha_v^-)}}{\alpha!}
+ \dd^\alpha D_{n(-x)V}(0,y;g).
+\]
+Use the Taylor computation of \cite{P} on the allowed samples. With \(u_v^\pm\) as above it reads
+\begin{align*}
+ f_{td}&=t^{-m}a_d+t^{-m-1} b_d+O(q^B t^{-m-2}),\\
+ a_d&=\sum_{|\alpha|=m}u^\alpha A_{\alpha,V},\\
+ b_d&=\sum_{|\alpha|=m+1}u^\alpha A_{\alpha,V}
+ +\sum_{|\alpha|=m}u^\alpha A_{\alpha,V}
+      \sum_v(\alpha_v^+\bar z_vu_v^++\alpha_v^- z_vu_v^-).
+\end{align*}
+Each term with both signs at a place is zero by the separate Laplace equation. The common \(B\) in \eqref{eq:q} works for all the coefficients and errors on fixed compact sets, independently of \(m\). The left side and its derivatives are bounded by \(O_l(t^b)\) with \(b\) independent of the order, as in \cite{P}.
+
+Apply Lemma~\ref{lem:limit} to \(t^m f_{td}\) and then to \(t^{m+1}(f_{td}-t^{-m}a_d)\) using the smooth extension of \(a_d\). This proves the expansion through both terms with error \(o(t^{-m-1})\) locally smoothly. Invert the finitely many directions as in Section~\ref{sec:samples}. We obtain smooth extensions of every coefficient at degrees \(m,m+1\), uniquely determined by the dense set \(\OO_P\) containing \(\OO[1/2]\). Thus they agree on overlapping spaces even when the directions and the fixed lattice were chosen separately. Periodicity modulo \(I\) follows on \(\OO_P\) and passes by continuity. The same argument gives linearity in the vectors.
+
+Undo the displacement in the archimedean variables, exactly as in \cite{P}. The two successive coefficients of the actual translates are
+\[
+ a_d,\qquad b_d-\sum_{v\in S}y_v^2(u_v^+\dd_v+u_v^-\db_v)a_d .
+\]
+Both solve each separate Laplace equation. The comparison of monomials is valid by the same Vandermonde argument. Thus coefficients of degree \(m\) with a repeated sign are constant in \(x\). At distinct places \(J\subset S\) with \(|J|=m\), write \(P_\epsilon\) for the product of the indicated horizontal derivatives and \(\sigma_\epsilon=(-1)^{\#\{v:\epsilon_v=-\}}\). The remaining sign family satisfies
+\[
+ P_{-\epsilon}A_{\epsilon,V}=\sigma_\epsilon H_V .
+\]
+Here \(H_V\) is periodic of mean zero and solves every separate Laplace equation. In this case \(h_m\ge1\). We now use a single extra rational prime to identify \(H_V\) on the smaller spaces.
+
+
+\section{One additional prime per induction step}
+For the sign family, the covariances of \cite{P} remain valid on \(\vp_P\) for
+\(r\in\OO_P,\ s\in\OO_P^\times\). In particular
+\begin{align*}
+ H_{n(r)V}(x,y;g)&=H_V(x-r,y;g),\\
+ H_{a(s)V}(x,y;g)&=H_V(x/s,y/|s_S|;a(s_T)^{-1}g),\\
+ H_V(x+(0,r_T),y;g)&=H_V(x,y;n(r_T)g),\qquad r_T\in K_T.
+\end{align*}
+The first two formulas come by extending the corresponding formulas for \(A_\epsilon\) on \(\OO_P\) and taking opposite derivatives. The last follows from the actual displaced functions and their limits.
+
+For a pure tensor write \(V_P\) for its factors over \(P\), and let \(W_v^0\) at a finite good place denote the normalized spherical vector. The Fourier coefficient of \(H_V\) at \(\beta\in K^\times\), with normalized Haar measure on a common period lattice quotient, vanishes unless \(\beta\in\OO_P\). Indeed all possible dual lattices of \(D\OO\) lie in \(\OO_P\) by the choice of \(R\). For \(\beta\in\OO_P\setminus\{0\}\) the coefficient has the form
+\begin{equation}\label{eq:coefficient}
+ C^P_\beta(y)\, V_P(a(\beta))\, U(a(\beta_T)g).
+\end{equation}
+For this assertion use the first covariance and the density of \(\OO_P\) in the finite product of the completions above \(P\), by the Chinese remainder theorem after clearing denominators. The additive characters outside \(P\) are trivial on \(\beta\OO_P\) locally there. The last covariance treats \(T\). The seminorm bounds of Lemma~\ref{lem:limit} give continuity at \(T\). Local Whittaker uniqueness gives \eqref{eq:coefficient} and the freedom of the local tests makes the scalar unique. The diagonal covariance yields
+\begin{equation}\label{eq:scale}
+ C^P_\beta(y)=C^P_{\beta s}(y/|s_S|)\quad(s\in\OO_P^\times).
+\end{equation}
+
+Now fix \(P\) with \(|P\setminus R|\leq h_m-1\). For every \(p\notin P\) the argument just given also applies to \(P'=P\cup\{p\}\). On \(\vp_P\) the two constructions agree. Therefore
+\begin{equation}\label{eq:edge}
+ C^P_\beta(y)=
+ \left(\prod_{v\mid p} W_v^0(a(\beta))\right) C^{P'}_\beta(y)
+ \qquad(0\ne\beta\in\OO_P).
+\end{equation}
+There is a unit \(s\in\OO_{P'}^\times\) with \(v(s)=-v(\beta)\) at each \(v\mid p\) and zero valuations outside \(P'\), by principality of the fractional ideal of \(\OO_P\) with these exponents. Put \(\beta'=\beta s\). Then \(\beta'\) belongs to \(\OO_P\) and is a unit at all places over \(p\). Apply \eqref{eq:scale} in \(P'\) and \eqref{eq:edge} at \(\beta'\). This gives
+\[
+ C^P_\beta(y)=
+ \left(\prod_{v\mid p} W_v^0(a(\beta))\right) C^P_{\beta'}(y/|s_S|).
+\]
+Crucially this step never divides by a possibly zero spherical coefficient. At primes outside \(P'\), valuations are unchanged, so the removed factors do not reappear. Repeating the step from the original \(P\), and then using \eqref{eq:scale} on a unit of \(\OO_P\), gives
+\[
+ C^P_\beta(y)=
+ \left(\prod_{p\notin P}\prod_{v\mid p} W_v^0(a(\beta))\right)
+ C^P_1(|\beta_S|y).
+\]
+For \(\beta\notin\OO_P\) the spherical product is zero and so is the Fourier coefficient. A single enlargement has thus sufficed at each step even for an index with unboundedly many prime divisors.
+
+The argument excluding growing solutions of the Bessel equations in \cite{P} now applies to \(C_1^P\). Use a rational prime outside \(P\) unramified in \(K\), with the diagonal function \({\bf1}_{\OO_v^\times}\) at every place over \(P\). For the frequencies \(p^j\) this fixes the evaluations over \(P\) at one. The product of good spherical coefficients over \(p\) satisfies the same invertible recurrence, and archimedean tests at \(T\) have the same seminorm bounds. Hence \(H_V=\kappa_P F_V(z,y;n(x_T)g)\) on \(\vp_P\). No agreement of the constants for different \(P\) is needed.
+
+Apply the Weyl and Euler equations of \cite{P} within \(\vp_P\). This space is stable under \(w\), and for the final Fourier extraction \(n(-x)V\) with \(x\in\OO_P\) suffices by density. Each local factor can be made nonzero at \(1\), including the normalized spherical factors outside \(P\). It follows that \(\kappa_P=0\), so all degree \(m\) coefficients are constant in \(x\) on the stated smaller spaces.
+
+The constants vanish by upper and lower unipotent invariance. In detail, independence of \(x\) gives invariance under \(n(\OO_P)\) as functionals in \(V\). By density and finite smoothness this includes every upper unipotent in the local factors over \(P\). The Weyl relation with reversed signs gives the corresponding lower invariance. The span of differences under a local \(\mathrm{SL}_2\) at just one such place is nonzero by genericity, and is the whole local space by normality and irreducibility. Thus the constants vanish. When \(m>s_0\), every admissible index already has a repeated sign, and this last vanishing argument needs no extra prime. Since \(h_{m+1}=\max(0,h_m-1)\), induction proves vanishing to all orders on \(\vp_R\). Analytic elliptic regularity in the \(S\)-variables gives
+\begin{equation}\label{eq:done}
+        D_V(z,y;g)=0\quad\text{identically for }V\in\vp_R .
+\end{equation}
+
+\section{From the fixed finite set to all adeles}
+Take \(V\in\vp_R\) and write \(K^R=\prod_{p\notin R}\prod_{v\mid p}\GL_2(\OO_v)\). For arguments with outside component in \(K^R\), equation~\eqref{eq:done} gives invariance of \(\mathcal U_W\) under left multiplication by the global \(w\). Indeed right \(K^R\)-invariance removes the outside argument, and arbitrary finite components over \(R\) can be absorbed in \(V\). The center and right maximal compact at \(S\) give all the archimedean arguments there. The set of these adelic arguments is preserved by \(\GL_2(\OO_R)\). Since \(\OO_R^\times\) contains \(2^\Z\), the elementary generation theorem of Morgan, Rapinchuk and Sury \cite{mrs} applies to \(\mathrm{SL}_2(\OO_R)\). Together with \(B(K)\)-invariance and \(w\), this proves invariance under \(\GL_2(\OO_R)\) on that set.
+
+For every \(h\in\GL_2(\A)\) there is \(b\in B(K)\) with \((bh)^R\in K^R\), where the superscript denotes the finite components outside \(R\). Indeed decompose \(h^R\) locally into upper triangular times compact. Choose two rational diagonal entries cancelling the valuations of the triangular diagonals at all these places, using principality over \(\OO_R\). The remaining outside upper coordinate is a finite adele. A rational upper translation puts it in the product of the integer rings, by additive approximation. This proves the assertion.
+
+For \(\gamma\in\GL_2(K)\) choose \(b_1,b_2\) in this way for \(h,\gamma h\), respectively. Then \(b_2\gamma b_1^{-1}\in\GL_2(\OO_R)\), as is seen by taking the quotient of the two integral invertible outside arguments. Applying the invariances gives
+\[
+ \mathcal U_W(\gamma h)=\mathcal U_W(b_2\gamma h)
+                   =\mathcal U_W(b_1h)=\mathcal U_W(h).
+\]
+This gives the full automorphic transformation law. Right translates of one nonzero pure tensor generate the given irreducible module. Cuspidality, nonvanishing and square integrability follow from the Fourier expansion and the estimates in the last section of \cite{P}. This finishes the proposed proof.
+
+\subsection*{Review boundary}
+This manuscript depends on the geometric and representation-theoretic arguments of \cite{P}. In addition, check simultaneous sieving in Lemma~\ref{lem:points}, the use of the same \(B\) for all vectors and orders, the return from \(P'\) to \(P\) in \eqref{eq:edge}, and the last adelic reduction. None of the global conclusions is certified by the auxiliary machine checks.
+\begin{thebibliography}{9}
+\small
+\bibitem{P} \emph{Restricted twists on \(\GL_2\) over number fields}, companion manuscript of 21 December 2026, \texttt{product.tex}.
+\bibitem{LZ} S.~Li and P.~Zhang, \href{https://arxiv.org/abs/2612.25674}{\emph{A converse theorem for \(\GL(2)\) with unramified twists}}, preprint, 2026.
+\bibitem{mrs} A.~V.~Morgan, A.~S.~Rapinchuk and B.~Sury, \href{https://msp.org/ant/2018/12-8/ant-v12-n8-p04-p.pdf}{\emph{Bounded generation of \(\mathrm{SL}_2\) over rings of \(S\)-integers with infinitely many units}}, Algebra Number Theory \textbf{12} (2018), 1949--1974.
+\bibitem{nel} P.~D.~Nelson, \href{https://arxiv.org/pdf/1702.02908#page=13}{\emph{Subconvex equidistribution of cusp forms, reduction to Eisenstein observables}}, \S2.5.
+\end{thebibliography}
+\end{document}

@@ -1,0 +1,41 @@
+Lean (version 4.35.0, arm64-apple-darwin24.6.0, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)
+56a005855ea17e0b0958f73ec801ae140b0a1679
+Replaying 13402 declarations from an empty kernel at trust level 0
+Axioms [Classical.choice, Quot.sound, propext]
+PASS QV.Arthur.slide
+PASS QV.Arthur.drop
+PASS QV.Arthur.doubleBound
+PASS QV.Arthur.retreat
+PASS QV.Arthur.backwards
+PASS QV.Arthur.filtered
+PASS QV.Arthur.vanish
+PASS QV.Arthur.downshift
+PASS QV.Arthur.rev_eq
+PASS QV.Arthur.terminal
+PASS QV.Arthur.shifted_wave
+PASS QV.Arthur.energy
+PASS QV.Arthur.energy_le
+PASS QV.Arthur.fixed_contradiction
+PASS QV.Arthur.both
+PASS QV.Arthur.small
+PASS QV.Arthur.certify
+PASS QV.Arthur.test_iff
+PASS QV.Arthur.evaluation
+PASS QV.Arthur.weighted_error
+PASS QV.Arthur.residual_error
+PASS QV.Arthur.place
+PASS QV.Arthur.back_error
+PASS QV.Arthur.reverse_product
+PASS QV.Arthur.energy_id
+PASS QV.Arthur.energy_residual
+PASS QV.Arthur.no_fixed
+PASS QV.Arthur.if_vanish
+PASS QV.Arthur.criterion
+PASS QV.Arthur.eval_step
+PASS QV.Arthur.step_bound
+PASS QV.Arthur.make_coefficients
+PASS QV.Arthur.normalize_filter
+PASS QV.Arthur.short_test
+PASS QV.Arthur.counts
+PASS QV.Arthur.estimated
+PASS QV.Arthur.prime_test

@@ -1,0 +1,25 @@
+Lean (version 4.35.0, arm64-apple-darwin24.6.0, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)
+56a005855ea17e0b0958f73ec801ae140b0a1679
+Replaying 47287 declarations from an empty kernel at trust level 0
+Axioms [Classical.choice, Quot.sound, propext]
+PASS QV.Probe.mass_pos
+PASS QV.Probe.finite_mass
+PASS QV.Probe.weight_pos
+PASS QV.Probe.translate_weight
+PASS QV.Probe.affine_complex
+PASS QV.Probe.filter_bound
+PASS QV.Probe.summable_coeff
+PASS QV.Probe.recurrence
+PASS QV.Probe.functional
+PASS QV.Probe.all_zeros
+PASS QV.Probe.square_summable
+PASS QV.Probe.square_zero
+PASS QV.Probe.linear_bound
+PASS QV.Probe.weighted_coeff
+PASS QV.Probe.square_linear
+PASS QV.Probe.affine_cancel
+PASS QV.Probe.fast_samples
+PASS QV.Probe.sample_extension
+PASS QV.Probe.choose_order
+PASS QV.Probe.rate_samples
+PASS QV.Probe.common_extension

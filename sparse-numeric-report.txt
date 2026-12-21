@@ -1,0 +1,5 @@
+Cyclotomic monomials through total degree 9, all distinct: 715
+Finite vector identities, wrong lower sign rejected: 160
+Bonferroni block combinations: 28561 overcounts without the loss: 3464
+Simultaneous sieve grids: 80 common nodes: 561 forbidden residue counts: 3014 one-scale mistakes: 735
+Prime-removal paths: 23328 including vanishing coefficients: 20256

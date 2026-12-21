@@ -1,0 +1,14 @@
+QV.Pole.slow_growth
+QV.Pole.ratio
+QV.Pole.ratio_bound
+QV.Pole.beta_rigid
+QV.Pole.split_test
+QV.Pole.test_zero
+QV.Pole.one_entry
+QV.Pole.log_window
+QV.Pole.row_unique
+QV.Pole.solve_two
+QV.Pole.solve_four
+QV.Pole.signs_zero
+QV.Pole.solve_pair
+QV.Pole.separate_entry

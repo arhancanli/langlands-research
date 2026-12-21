@@ -1,0 +1,54 @@
+Lean (version 4.35.0, arm64-apple-darwin24.6.0, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)
+56a005855ea17e0b0958f73ec801ae140b0a1679
+Replaying 62782 declarations from an empty kernel at trust level 0
+Axioms [Classical.choice, Quot.sound, propext]
+PASS QV.RayColor.allowed
+PASS QV.RayColor.palettes_card
+PASS QV.RayColor.total
+PASS QV.RayColor.separate
+PASS QV.RayColor.support_le
+PASS QV.RayColor.split_rows
+PASS QV.RayAllocate.label_exists
+PASS QV.RayAllocate.bound
+PASS QV.RayAllocate.finite_fibres
+PASS QV.RayTuple.label_fibre
+PASS QV.RayTuple.same_total
+PASS QV.RayTuple.numerator_count
+PASS QV.RayTuple.tuple_fibre
+PASS QV.RayAmplify.signed_fibre
+PASS QV.RayAmplify.one_colour
+PASS QV.RayAmplify.power_bound
+PASS QV.RayAmplify.product_lemma
+PASS QV.RaySpacing.fractional_lower
+PASS QV.RaySpacing.arch_upper
+PASS QV.RaySpacing.separated
+PASS QV.RayBalance.reduce
+PASS QV.RayBalance.place_pos
+PASS QV.RayBalance.mean_total
+PASS QV.RayBalance.shifted
+PASS QV.RayBalance.last_coordinate
+PASS QV.RayBalance.balance
+PASS QV.RayResidue.subtract
+PASS QV.RayResidue.normalized
+PASS QV.RayResidue.injectivity
+PASS QV.RayResidue.code_bound
+PASS QV.RayMultiply.near_iff
+PASS QV.RayMultiply.near_mul
+PASS QV.RayMultiply.near_product
+PASS QV.RayMultiply.norm_product
+PASS QV.RayMultiply.span_unit
+PASS QV.RayMultiply.unit_order
+PASS QV.RayMultiply.order_product
+PASS QV.RayJoin.net_order
+PASS QV.RayJoin.residue_products
+PASS QV.RayJoin.number_field_bound
+PASS QV.RayShape.derivative
+PASS QV.RayShape.endpoints
+PASS QV.RayShape.square_integral
+PASS QV.RayShape.excess
+PASS QV.RayProportion.restricted
+PASS QV.RayProportion.gram
+PASS QV.RayProportion.finite_rate
+PASS QV.RayProportion.moment_rate
+PASS QV.RayProportion.price_gap
+PASS QV.RayProportion.limit_rate

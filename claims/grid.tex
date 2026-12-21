@@ -1,0 +1,368 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=29mm,top=27mm,bottom=27mm,headheight=14pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs,xcolor,fancyhdr,microtype,enumitem}
+\definecolor{ink}{HTML}{172940}
+\definecolor{teal}{HTML}{086A68}
+\usepackage[colorlinks=true,linkcolor=teal,urlcolor=teal,citecolor=teal,pdftitle={From a vertical identity to Weyl invariance on GL(2)},pdfauthor={Research draft}]{hyperref}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\footnotesize\color{teal}\textsc{Langlands research}\enspace / \enspace Global reciprocity}
+\fancyhead[R]{\footnotesize\color{ink}Review draft \enspace 21 December 2026}
+\fancyfoot[L]{\footnotesize\color{ink}From a vertical identity to Weyl invariance}
+\fancyfoot[R]{\footnotesize\color{ink}\thepage}
+\renewcommand{\headrulewidth}{0.35pt}
+\setlength{\parskip}{3pt}
+\setlength{\parindent}{1em}
+\setlist{itemsep=3pt,topsep=4pt,leftmargin=1.6em}
+\setlength{\emergencystretch}{1.8em}
+\allowdisplaybreaks[2]
+\newtheorem{thm}{Theorem}
+\newtheorem{lem}[thm]{Lemma}
+\newtheorem{cor}[thm]{Corollary}
+\newtheorem{prop}[thm]{Proposition}
+\newcommand{\A}{\mathbb A}
+\newcommand{\C}{\mathbb C}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\OO}{\mathcal O}
+\newcommand{\GL}{\mathrm{GL}}
+\newcommand{\im}{\mathrm{i}}
+\newcommand{\dmu}{\,d^\times\!}
+\newcommand{\rh}{\operatorname{Re}}
+\newcommand{\inv}{^{-1}}
+\newcommand{\defeq}{\mathrel{\mathop:}=}
+\newcommand{\opp}{\overline n}
+\newcommand{\ad}{\mathfrak a}
+\newcommand{\ve}{\varepsilon}
+\newcommand{\wh}{\widetilde W}
+\newcommand{\mat}[4]{\left(\begin{smallmatrix}#1&#2\\#3&#4\end{smallmatrix}\right)}
+\newcommand{\bigo}{\mathrm{O}}
+\newcommand{\bk}{\mathrm K}
+\newcommand{\authnote}[1]{{\small\noindent\color{teal}#1\par}}
+
+\newcommand{\D}{\mathcal D}
+\newcommand{\J}{\mathcal J}
+\newcommand{\dd}{\partial}
+\newcommand{\db}{\bar\partial}
+\newcommand{\N}{\mathcal N}
+\newcommand{\Lin}{\mathcal L}
+\newcommand{\IotaW}{\iota}
+\begin{document}
+
+{\noindent\Large\bfseries\color{ink}From a vertical identity to Weyl invariance\par}
+{\noindent\large\color{ink}A proposed spherical converse theorem over imaginary quadratic fields\par}
+\smallskip
+\authnote{Research draft for independent checking. This argument is distinct from the angular Mellin argument. The deductions here are paper proofs.}
+
+\begin{abstract}
+For a spherical Whittaker expansion on hyperbolic three-space, suppose that its defect under the rational Weyl element vanishes on the vertical axis for every finite translate. We propose a proof that the defect vanishes everywhere. We compare it on a rational grid with its translates far along a horosphere. Two consecutive orders of the translated expansion separate the angular derivatives by the Laplace equation. At the first order a divergence relation remains. Whittaker uniqueness and inversion then force vanishing. The proposed application uses the analytic properties of only finite-order twists, with no assumptions on the other twists.
+\end{abstract}
+
+\section{Statement}
+Let \(K\subset\C\) be an imaginary quadratic field, \(\OO\) its ring of integers and \(\A=\A_K\). We use the ordinary complex modulus and \(|z|_\C=|z|^2\). Write
+\[
+ a(t)=\mat t001,\quad n(x)=\mat 1x01,\quad
+ \opp(c)=\mat 10c1,\quad w=\mat 01{-1}0.
+\]
+Fix the global trace character with \(\psi_\infty(z)=\exp(2\pi\im(z+\bar z))\). Use the restricted tensor product \(\Pi\) of generic irreducible admissible representations of \(\GL_2(K_v)\) with automorphic central character. Assume the finite components are unitarizable. At infinity take an irreducible spherical principal series with trivial central character, induced by \((|\cdot|_\C^{\nu/2},|\cdot|_\C^{-\nu/2})\) in normalized induction. The case \(\nu=0\) is sufficient for the finite-image application. Fix the spherical Whittaker function with
+\[
+ W_\infty(a(z))=|z|\bk_\nu(4\pi|z|).
+\]
+For a finite Whittaker vector \(V\), set \(W=W_\infty V\) and
+\(U_W(g)=\sum_{\alpha\in K^\times}W(a(\alpha)g)\).
+Write \(gV\) for the right translate by a finite matrix \(g\), in particular for the finite part of a rational matrix. Thus \(g(hV)=(gh)V\). The sum is invariant under left translation by the rational upper triangular group \(B(K)\), by reindexing, the global additive character and the central character.
+
+\begin{thm}[Proposed geometric implication]\label{thm:geom}
+Suppose that for all finite vectors \(V\) and all \(y>0\)
+\[
+ U_W(a(y)_\infty)=U_W(w a(y)_\infty),
+\]
+where the Weyl element on the right is rational, acting at every place. Then \(U_W(g)=U_W(wg)\) for every \(g\). These expansions realize \(\Pi\) in the cuspidal spectrum.
+\end{thm}
+
+\begin{cor}[Proposed finite-order criterion]\label{thm:main}
+Assume that the completed twists by all finite-order Hecke characters and their duals converge absolutely in a right half-plane, continue to entire functions bounded in finite vertical strips and satisfy the standard functional equations with the prescribed local factors. Then \(\Pi\) is cuspidal automorphic. In particular, for an irreducible two-dimensional finite-image Galois representation of \(K\) it suffices that its finite-order twists have entire completions.
+\end{cor}
+
+We give the axis deduction and the cuspidality argument at the end. The body of the argument proves Theorem~\ref{thm:geom}. No converse theorem for general character twists occurs in the deduction.
+
+
+\section{The defect and an exact displaced identity}
+We identify the quotient by the archimedean center and maximal compact with
+\(\mathbb H^3=\{(z,y)\mid z\in\C,\ y>0\}\), represented by \(n(z)a(y)\). In these coordinates \(w\) acts as
+\[
+ \IotaW(z,y)=\left(-\frac{\bar z}{|z|^2+y^2},\frac{y}{|z|^2+y^2}\right).
+\]
+Put
+\[
+ F_V(z,y)=U_W((n(z)a(y))_\infty),\qquad
+ D_V(z,y)=F_V(z,y)-F_{wV}(\IotaW(z,y)).
+\]
+We have \(D_V(0,y)=0\) for every \(V\) by hypothesis. The central character and \(\IotaW^2=1\) give
+\begin{equation}\label{eq:cov}
+ D_{wV}=-D_V\circ\IotaW,\qquad
+ D_{a(s)V}(z,y)=D_V(z/s,y/|s|)\quad(s\in K^\times).
+\end{equation}
+In the second formula use \(w a(s)=(s I_2)a(1/s)w\) and triviality of the finite central character on rational scalars.
+
+Use the Wirtinger derivatives \(\dd=\dd_z\), \(\db=\dd_{\bar z}\). The equation satisfied by each of \(F_V,D_V\) is
+\begin{equation}\label{eq:lap}
+ \Lin f=0,\quad \Lin=L_y+4y^2\dd\db,\qquad
+ L_y=(y\dd_y-1)^2-\nu^2 .
+\end{equation}
+This follows from the Bessel equation term by term in
+\begin{equation}\label{eq:exp}
+ F_V(z,y)=\sum_{\alpha\in K^\times} V(a(\alpha))
+ \psi_\infty(\alpha z)\,|\alpha|y\bk_\nu(4\pi|\alpha|y)
+\end{equation}
+and invariance of the hyperbolic Laplacian under \(\IotaW\). These functions are real analytic by elliptic regularity, or directly by exponential decay on small complex neighborhoods of a compact set in the three real variables.
+
+\begin{lem}[Displacement]\label{lem:move}
+For any \(C\in K^\times\) put
+\[
+ p=\frac{C y^2}{|C|^2+y^2},\qquad h=\frac{y|C|^2}{|C|^2+y^2}.
+\]
+Then
+\begin{equation}\label{eq:move}
+ D_V(p-C,h)=D_{n(C)V}(p,h).
+\end{equation}
+\end{lem}
+\begin{proof}
+Left invariance by \(n(C)\) gives the equality of the \(F\) terms. For the other terms observe that
+\[
+ \IotaW(p,h)=(-1/C,1/y),\qquad
+ \IotaW(p-C,h)=(1/C,y/|C|^2).
+\]
+The axis assumption implies
+\begin{equation}\label{eq:lower}
+ F_{\opp(-C)B}(-1/C,s)=F_B(1/C,1/(|C|^2s))
+\end{equation}
+for every finite vector \(B\). Indeed
+\(\opp(C)=\mat{-1/C}{-1}0{-C}w n(1/C)\).
+Apply this on the left to the adelic point with infinite component \(n(-1/C)a(s)\) and finite component \(\opp(-C)\). The last upper unipotent places the infinite component on the axis. Apply the hypothesis with the resulting finite component absorbed into the vector and then use left \(B(K)\)-invariance. The transformed infinite component is
+\((-Cs)I_2\,n(1/C)a(1/(C^2s))w\).
+Sphericity and the trivial infinite central character give \eqref{eq:lower}. Now take \(B=wV\), \(s=1/y\) and use \(\opp(-C)w=w n(C)\).
+\end{proof}
+
+Choose an integral ideal \(I\ne0\) with \(n(\widehat I)V=V\). For \(c\in I\) of large modulus, \(z\in K\) in a fixed compact set, set \(C=c-z\). With \(p,h\) as above define
+\[
+ T_c(z,y)=D_V(z-c,y),\qquad P_c(z,y)=(z+p,h),\qquad f_c=T_c\circ P_c .
+\]
+All three functions or maps are defined smoothly for complex \(z\) near that compact set. Equation~\eqref{eq:move} becomes
+\begin{equation}\label{eq:grid}
+ f_c(z,y)= D_{n(-z)V}(p,h)\qquad(z\in K).
+\end{equation}
+The vector on the right depends on the grid point but is independent of \(c\). The distinction is essential to interpolation.
+
+
+\section{Polynomial control and interpolation}
+All \(C^j\) bounds below are local on \(\mathbb H^3\). The exponents of the large parameters in the next lemma can be chosen independently of \(j\).
+
+\begin{lem}\label{lem:poly}
+For fixed \(V\), there are \(b,B\geq0\) such that
+\[
+ \|T_c\|_{C^j}+\|f_c\|_{C^j}\ll_j (1+|c|)^b,\qquad
+ \|D_{n(-z)V}\|_{C^j}\ll_j q^B
+ \quad\left(q\in\Z_{\geq1},\quad z\in q^{-1}\OO\right).
+\]
+The derivatives in the second bound act on the three arguments of the function with the vector held fixed.
+\end{lem}
+\begin{proof}
+First, the expansion \eqref{eq:exp} for a fixed finite vector is supported on a fractional ideal and has coefficients bounded by a fixed polynomial in \(|\alpha|\). Here and below one can sum over finitely many pure tensors. At a finite place, the diagonal function has a fixed open group of unit invariance. Fourier inversion on the finite quotient of the units reduces the assertion to shell averages against unit characters. Their local zeta integrals are Laurent polynomials times rational local factors. The coefficients vanish below a fixed valuation and are bounded exponentially in the valuation above it. At the unramified places with the normalized spherical vector, the bound at valuation \(k\geq0\) can be taken as \(k+1\), since the normalized Satake parameters have modulus at most \(q_v^{1/2}\) by unitarity. The value for \(k<0\) vanishes there. The product is polynomial in the norm of the ideal after a fixed denominator is cleared.
+
+The Bessel function in \eqref{eq:exp} and every fixed number of Euler derivatives have the same polynomial bound at zero, allowing any small additional loss to cover logarithms. They decay exponentially at infinity. Lattice counting now gives, for some \(b_0\) independent of \(j,k\),
+\begin{equation}\label{eq:growth}
+ |\dd_{\rm hor}^{\,j}(y\dd_y)^k F_V(z,y)|\ll_{j,k} y^{-b_0-j}
+ \quad (0<y\leq1)
+\end{equation}
+uniformly in \(z\). Here the horizontal derivatives are arbitrary real coordinate derivatives. In the sum factor out \(y^{-j}\) and absorb \((|\alpha|y)^j\) in the large-argument bound. All derivatives decay rapidly at large height. This proves local convergence, also after differentiation.
+
+In \(\IotaW(z-c,y)\) the height is comparable to \(|c|^{-2}\), all positive-order derivatives of the horizontal variable are \(\bigo_j(|c|^{-2})\), and all positive-order derivatives of the log height are bounded on a fixed compact set. The chain rule and \eqref{eq:growth} give the first bound for \(T_c\). The maps \(P_c\) are bounded with all derivatives locally, giving the same assertion for \(f_c\).
+
+For the second bound apply finite Iwasawa decomposition to \(g_f=n(-z)\) or \(w n(-z)\). Write
+\(g_f=\zeta n(u)a(t)k\) with \(\zeta\) central and \(k\) integral invertible. At each place the bottom row has maximum norm between \(1\) and \(|q|_v^{-1}\), so \(0\leq v(t)\leq 2v(q)\) by the determinant. The possible \(kV\) form a finite set by smoothness. At \(a(\alpha)\) the resulting coefficient is, up to factors of absolute value one, \((kV)(a(\alpha t))\). Its support is contained in \(q^{-2}\ad\) for a fixed fractional ideal \(\ad\), and its size is polynomial in \(q,1+|\alpha|\) by the same local estimates. On compact height intervals the small-argument losses are polynomial in \(q\), because \(|\alpha|\gg q^{-2}\) on this lattice away from zero. The number of points in a disk of radius \(R\) is \(\ll q^4(1+R)^2\). Horizontal differentiation costs powers of \(|\alpha|\), absorbed for large \(|\alpha|\) in the exponential. The exponents of \(q\) therefore do not increase with the order of differentiation. Composing with \(\IotaW\) on the given compact set finishes the proof.
+\end{proof}
+
+
+\begin{lem}[Dyadic interpolation]\label{lem:dyadic}
+Let \(g_t\) be smooth complex-valued functions, defined on each compact subset of \(\mathbb H^3\) for all sufficiently large dyadic integers \(t=2^j\). Suppose \(\|g_t\|_{C^k}\ll_k t^D\) for one exponent \(D\) and every \(k\). Suppose on the grids \(z\in q^{-1}\OO\), for every positive integer \(q\),
+\[
+ |\dd_y^k(g_t(z,y)-g_{2t}(z,y))|\ll_k q^B/t .
+\]
+The bounds may depend on the compact set. Then \(g_t\) converges locally with all derivatives to a smooth function.
+\end{lem}
+\begin{proof}
+Work on a compact box and take bounds on a slightly larger one. Use the coordinates of a fixed \(\Z\)-basis of \(\OO\). Let \(G=\dd_y^k(g_t-g_{2t})\), let \(\gamma\) be a horizontal multi-index and set \(j=|\gamma|\). Take any integer \(L>j\). Around each point choose \(L\) consecutive grid nodes in each horizontal coordinate, starting with the grid point just below the corresponding coordinate. Taylor expand \(G\) in the two variables at the given point through total degree \(L-1\). Each remainder at these nodes is \(\bigo_{L,k}(t^D q^{-L})\). Rescale horizontal distances by \(q\). In each rescaled coordinate the nodes have the form \(0,1,\ldots,L-1\) translated by a number in \([-1,0]\). The two one-dimensional interpolation matrices have uniformly bounded inverses by compactness. Tensor interpolation bounds every coefficient of the rescaled polynomial. Thus
+\[
+ |\dd_{\rm hor}^{\gamma}G|\ll_{L,k}
+ q^{B+j}/t+t^D q^{j-L}.
+\]
+Take \(q=\lfloor t^\delta\rfloor\), with \(0<\delta<1/(2(B+j+1))\), and then \(L\) so large that \(D+\delta(j-L)<-1/2\). This gives a summable \(\bigo(t^{-1/2})\) along the dyadic sequence. The estimates for every derivative give the claimed smooth convergence.
+\end{proof}
+
+\section{Two consecutive orders at horizontal infinity}
+We induct on \(m\geq1\), supposing that every horizontal derivative of order less than \(m\) of \(D_V\) vanishes at \((0,y)\) for all \(y,V\). The case \(m=1\) starts with the axis hypothesis. By \eqref{eq:lap} all mixed derivatives of orders \(m,m+1\) at the axis vanish as well. Indeed one \(\dd\db\) can be replaced by \(-L_y/(4y^2)\), acting on a derivative of order at most \(m-1\).
+
+For rational \(z\) write
+\begin{align*}
+ A_{i,V}(z,y)&=\frac{y^{2i}}{i!}\dd^i D_{n(-z)V}(0,y),\\
+ B_{i,V}(z,y)&=\frac{y^{2i}}{i!}\db^i D_{n(-z)V}(0,y).
+\end{align*}
+Here \(\dd,\db\) differentiate the horizontal argument of the function on the right. Write \(A=A_{m,V}\), \(B=B_{m,V}\) when no confusion can arise.
+
+Fix \(d\in I\setminus\{0\}\), and put \(c=td\). Locally, with all derivatives in the three real variables,
+\[
+ p=\frac{y^2}{t\bar d}+\frac{y^2\bar z}{t^2\bar d^2}+\bigo(t^{-3}),\qquad
+ h=y+\bigo(t^{-2}).
+\]
+Taylor expand \eqref{eq:grid} at zero in the horizontal variable. On each grid \(q^{-1}\OO\) this gives
+\begin{align}
+ f_{td}(z,y)&= t^{-m}a_d(z,y)+t^{-m-1}b_d(z,y)
+                  +\bigo(q^{B_0}t^{-m-2}),\label{eq:tay}\\
+ a_d&=\bar d^{-m} A+d^{-m}B,\notag\\
+ b_d&=\bar d^{-m-1}(m\bar z A+A_{m+1,V})
+       +d^{-m-1}(mz B+B_{m+1,V}).\notag
+\end{align}
+The error has the same order after any fixed number of \(y\)-derivatives by Lemma~\ref{lem:poly}. Only \(y\)-derivatives are taken on the grid. All appearances of \(h-y\) cost two orders, since the lower derivatives vanish identically in height.
+
+Apply Lemma~\ref{lem:dyadic} to \(t^m f_{td}\). Its adjacent dyadic difference satisfies the hypothesis by \eqref{eq:tay} and the polynomial bound for \(b_d\). The limit is the smooth extension of \(a_d\), by pointwise convergence on the dense rational set. Apply the same lemma to \(t^{m+1}(f_{td}-t^{-m}a_d)\), now using this extension. Its limit is the smooth extension of \(b_d\). Thus \eqref{eq:tay} holds off the grid with error \(o(t^{-m-1})\) locally in every \(C^k\) norm. Taking two directions that separate the two powers in \(a_d\), and then two for \(b_d\), gives smooth extensions of \(A,B,A_{m+1,V},B_{m+1,V}\). Such directions exist since directions of nonzero elements of a full lattice are dense in the circle. The extensions of the four functions retain their respective periods from finite translations by \(I\).
+
+
+We must return from the displaced values to actual translates before using the eigenvalue equation. Inverting \(P_{td}\) to first order gives
+\begin{equation}\label{eq:shift}
+ T_{td}=t^{-m}a_d+
+ t^{-m-1}\left[b_d-y^2\left(\bar d^{-1}\dd+d^{-1}\db\right)a_d\right]
+ +o(t^{-m-1}).
+\end{equation}
+Indeed \(P_{td}\) differs from the identity by \((t^{-1}y^2/\bar d,0)+\bigo(t^{-2})\) with all derivatives. Its inverse exists on each fixed compact set for large \(t\), by solving for the preimage in a slightly larger neighborhood by contraction. Differentiating the inverse identity gives the expansion with all derivatives. This proves \eqref{eq:shift}.
+
+Since \(\Lin T_{td}=0\), the two successive coefficients in \eqref{eq:shift} are killed by \(\Lin\). Separating the directions in the leading coefficient gives
+\[
+ \Lin A=\Lin B=0.
+\]
+Multiply the next coefficient by \(|d|^{m+1}\). Its pure powers have angular frequencies \(m+1,-m-1\). The cross terms are
+\[
+ -y^2\left(
+   (d/|d|)^{m-1}\db A + (d/|d|)^{1-m}\dd B
+ \right).
+\]
+Independence of the distinct frequencies on a dense set gives
+\begin{align}
+ \Lin(y^2\db A)=\Lin(y^2\dd B)=0 &\qquad(m\geq2),\label{eq:high}\\
+ \Lin(y^2(\db A+\dd B))=0 &\qquad(m=1).\label{eq:first}
+\end{align}
+If \(H\) denotes \(\db A\), \(\dd B\) or their sum as applicable, then \(\Lin H=0\) also. Subtraction gives
+\[
+ 0=\Lin(y^2H)-y^2\Lin H=4y^3\dd_y H.
+\]
+Consequently \(H\) is independent of \(y\), hence horizontally harmonic by the equation for all \(y\). Its horizontal periods and its zero mean as a derivative force it to vanish. We have proved
+\begin{equation}\label{eq:div}
+ \begin{cases}
+  \db A=\dd B=0 & (m\geq2),\\
+  \db A+\dd B=0 & (m=1).
+ \end{cases}
+\end{equation}
+
+\section{The two first-order modes}
+For this section \(m=1\). Write \(A_V=A_{1,V}\), \(B_V=B_{1,V}\) and
+\[
+ H_V=\db A_V=-\dd B_V .
+\]
+This family is linear in \(V\), has zero mean for every height and satisfies \(\Lin H_V=0\). For \(u\in K\) and \(s\in K^\times\) it obeys
+\begin{equation}\label{eq:trans}
+ H_{n(u)V}(z,y)=H_V(z-u,y),\qquad
+ H_{a(s)V}(z,y)=H_V(z/s,y/|s|).
+\end{equation}
+For the latter, \eqref{eq:cov} gives \(A_{a(s)V}(z,y)=\bar s A_V(z/s,y/|s|)\) on rational points, hence everywhere. The factor cancels on applying \(\db\).
+
+\begin{lem}\label{lem:scalar}
+There is a single complex number \(\kappa\) with \(H_V=\kappa F_V\) for every finite vector \(V\).
+\end{lem}
+\begin{proof}
+For \(\alpha\in K^\times\) take the coefficient of \(\psi_\infty(\alpha z)\) by normalized integration modulo a common lattice of periods of \(H_V\) and the character. This is independent of passing to a smaller lattice, so gives a linear functional on all finite vectors. By \eqref{eq:trans} it transforms under \(n(u)\) by \(\psi_\infty(-\alpha u)=\psi_f(\alpha u)\) for rational \(u\). Smoothness at the finite places and density of \(K\) in \(\A_f\) give this for all \(u\in\A_f\). By local Whittaker uniqueness it must equal
+\[
+ C_\alpha(y) V(a(\alpha)).
+\]
+Indeed fix all but one component of a pure tensor and apply local uniqueness, then enlarge the finite set of places where the tensor differs from its reference vectors. The scalars agree on overlaps by testing a vector with nonzero evaluation. The diagonal identity in \eqref{eq:trans} implies \(C_{\alpha s}(y/|s|)=C_\alpha(y)\). Thus \(C_\alpha(y)=C_1(|\alpha|y)\).
+
+
+It remains to exclude the growing solution of the Bessel equation. The coefficient at \(1\) satisfies
+\[
+ \big((y\dd_y-1)^2-\nu^2-(4\pi y)^2\big)C_1(y)=0 .
+\]
+Besides \(y\bk_\nu(4\pi y)\), an independent solution grows like a nonzero constant times \(y^{1/2}e^{4\pi y}\). We can exclude it using a single height and a single inert prime. Take a rational prime \(p\) inert in \(K\) away from the finitely many bad places. Choose \(V\) spherical at the good places, and with diagonal restriction \({\bf1}_{\OO_v^\times}\) at every bad finite place, possible by the local Kirillov model. Write \(h_j=V(a(p^j))\). Here \(h_0=1\), and at the sole prime above \(p\), of size \(Q=p^2\), the spherical formula gives
+\[
+ h_j=Q^{-j/2}\sum_{b=0}^j \alpha_1^b\alpha_2^{j-b}
+\]
+with nonzero Satake roots \(\alpha_1,\alpha_2\). The other local evaluations are one. The recurrence on successive pairs has an invertible constant matrix. Iterating its inverse gives \(\max(|h_j|,|h_{j+1}|)\geq c^{-j-1}\) with some \(c>1\). Yet \(C_1(p^j)h_j\) is a Fourier coefficient of the fixed smooth periodic function \(H_V(\cdot,1)\), hence is bounded. Exponential growth in \(p^j\) is impossible. Therefore
+\(C_1(y)=\kappa y\bk_\nu(4\pi y)\).
+The characters of a lattice quotient of \(\C\) by a nonzero integral ideal have frequencies in \(K\) for the chosen trace pairing. Both constant terms vanish. Fourier uniqueness and \eqref{eq:exp} prove the lemma.
+\end{proof}
+
+At the axis the derivative of inversion and \eqref{eq:cov} give
+\begin{equation}\label{eq:ab}
+ A_V(0,y)=y^2 B_{wV}(0,1/y)
+ = y^2\dd F_V(0,y)+\db F_{wV}(0,1/y).
+\end{equation}
+In particular the sign between the last two terms is positive. The operator \(L_y\) commutes with \(g(y)\mapsto y^2g(1/y)\), as \(y\dd_y-1\) anticommutes with this map. By Lemma~\ref{lem:scalar} and \eqref{eq:lap},
+\[
+ L_y A_V=-4\kappa y^2\dd F_V,\qquad
+ L_y B_{wV}=4\kappa y^2\db F_{wV}.
+\]
+Apply \(L_y\) to the first equality in \eqref{eq:ab}. It follows that
+\[
+ -4\kappa y^2\dd F_V(0,y)=4\kappa\db F_{wV}(0,1/y),
+ \quad\text{so}\quad \kappa A_V(0,y)=0 .
+\]
+If \(\kappa\ne0\), translation by \(n(-z)\) for rational \(z\) gives \(A_V(z,y)=0\) on a dense set for every \(V\). Thus \(H_V=0\) for every \(V\), contradicting the nonzero Whittaker coefficient of some \(F_V\). We conclude \(\kappa=0\). This proves \(\db A=\dd B=0\) also when \(m=1\).
+
+\section{Completing the induction and the converse}
+For every \(m\), the periodic holomorphic function \(A(\cdot,y)\) and antiholomorphic function \(B(\cdot,y)\) are constant in the horizontal variable. Their values at zero therefore define linear functionals on the finite representation invariant by \(n(K)\), hence by \(n(\A_f)\) by smoothness. Inversion exchanges them. More precisely the leading horizontal part of \eqref{eq:cov}, using the induction hypothesis, gives
+\[
+ A_{m,wV}(0,y)=(-1)^{m+1} y^{2m} B_{m,V}(0,1/y),
+\]
+and the reverse identity with \(A,B\) interchanged. Thus both functionals are also invariant by the lower unipotents. They vanish. At even one finite place the quotient by differences under \(\mathrm{SL}_2(K_v)\) is zero. Indeed the span of these differences is stable by \(\GL_2(K_v)\) by normality, and is nonzero by genericity, so equals the irreducible local space. The two unipotent subgroups generate \(\mathrm{SL}_2(K_v)\). Apply this to each pure tensor.
+
+This closes the induction. All horizontal derivatives vanish on the axis at every height. For fixed \(y\), real analyticity in the two horizontal variables gives \(D_V(\cdot,y)=0\) on the connected plane.
+
+
+Every finite group element can be absorbed in \(V\), and at infinity the center and the maximal compact do not affect the values. Consequently \(U_W\) is invariant by the rational Weyl element, and hence by the rational group by Bruhat decomposition. Its constant term along the upper unipotent vanishes by the expansion. Its Whittaker coefficient for \(\psi\) recovers \(W\) by integration over \(K\backslash\A\) with total volume one. In particular the construction is nonzero. The growth bounds and rapid decay at large height hold uniformly on each of the finitely many finite-level cusp regions, by absorbing their fixed finite representatives into \(V\). Thus these are square-integrable cusp forms modulo center. Right translations at the finite places and the archimedean Lie algebra and maximal compact generate the given irreducible module from the spherical archimedean vector and the finite vectors. The expansion intertwines these actions by termwise differentiation on compacta. This proves the asserted realization.
+
+\subsection*{Obtaining the axis from finite-order twists}
+For completeness consider the integral
+\[
+ Z(s,W,\chi)=\int_{\A^\times} W(a(t))\chi(t)|t|_\A^{s-1/2}\dmu t .
+\]
+On a right half-plane it unfolds the transform of \(U_W(a(t))\) on \(K^\times\backslash\A^\times\). The transform of \(U_W(w a(t))\) on a left half-plane is \(Z(1-s,\wh,\chi^{-1})\) with \(\wh(g)=W(w\,{}^t g^{-1})\), by inverting the idele. Absolute convergence follows from the local estimates of Lemma~\ref{lem:poly} and the corresponding estimates for the dual. Both functions on the idele classes are right invariant by the archimedean circle. The two transforms therefore vanish identically in their half-planes for any unitary \(\chi\) nontrivial on that circle. Every remaining unitary Hecke character is a finite-order one times an imaginary norm power. Indeed, after removing the power its archimedean component is trivial. Its restriction to finite units has open kernel and it factors through a finite ray class group.
+
+For the latter characters, shift \(s\) to reduce to a finite-order twist. The spherical archimedean zeta integral is a nonzero constant times the prescribed local factor by the Mellin formula for \(\bk_\nu\), and the finite integrals normalized by their factors are Laurent polynomials equal to one almost everywhere. The normalized local functional equations \cite[(2.5)]{ak} and the assumed global equation give
+\[
+ Z(s,W,\chi)= Z(1-s,\wh,\chi^{-1})
+\]
+as entire functions bounded in vertical strips. The sign of the trace character here is opposite to that in \cite{ak}. Replacing the additive character by its inverse is the global change by \(-1\), whose local scaling factors multiply to one. Mellin uniqueness with a contour shift, for instance \cite[Lemma~3.1]{ak}, gives equality of the functions on the idele classes. This proves the axis hypothesis and the first assertion of Corollary~\ref{thm:main}.
+
+For an irreducible finite-image parameter \(\rho\), take the local Langlands components. They are unitary generic, and \(\nu=0\) at infinity. The central character is the Hecke character of the determinant. Every finite-order twist is again irreducible of finite image, and the dual case follows from \(\rho^\vee\simeq\rho\otimes\det(\rho)^{-1}\). Artin formalism and Brauer induction give the functional equations, with the local normalizations of local Langlands, and express each completion as a quotient of finite-order meromorphic functions in the sense of growth. If entire, it is of finite order by the characteristic inequality. Stirling's formula on a line of absolute convergence, the functional equation on a far left line and Phragm\'en--Lindel\"of in between give the strip bounds. Thus only the finite-order holomorphy input is required. The recent report \cite[Theorem~1.1]{liu} would provide this input. Its correctness is external to the present argument.
+
+\subsection*{Status}
+The main points for independent review are the uniformity in Lemma~\ref{lem:poly}, passage from two grid coefficients to \eqref{eq:shift}, the first-order signs in \eqref{eq:ab}, and the use of Whittaker uniqueness in Lemma~\ref{lem:scalar}. The machine checks for the separate angular Mellin proof do not establish this argument.
+
+\begin{thebibliography}{9}
+\small
+\bibitem{ak}
+S.~Agarwal and M.~Krishnamurthy,
+\href{https://arxiv.org/abs/2611.02217}{\emph{A converse theorem for \(\GL(2)\) over global fields without root numbers}},
+preprint, 2026. See \S2 and Lemma~3.1.
+\bibitem{jl}
+H.~Jacquet and R.~P. Langlands,
+\emph{Automorphic Forms on \(\GL(2)\)}, Lecture Notes in Mathematics 114, Springer, 1970.
+\bibitem{liu}
+B.~Liu,
+\href{https://arxiv.org/abs/2612.28560}{\emph{Two alternative proofs of Artin holomorphy and the extended Riemann hypothesis, with applications}},
+preprint, 2026.
+\bibitem{popa}
+A.~A. Popa,
+\href{https://www.imar.ro/~apopa/whitform.pdf}{\emph{Whittaker newforms for local representations of \(\GL(2)\)}}, see the complex case.
+\end{thebibliography}
+\end{document}

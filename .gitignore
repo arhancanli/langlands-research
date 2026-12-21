@@ -1,0 +1,12 @@
+.lake/
+.lean-path-local
+*.olean*
+*.ilean
+*.ir
+*.log
+*.aux
+*.out
+*.py[co]
+__pycache__/
+.venv/
+.DS_Store

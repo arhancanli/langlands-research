@@ -1,0 +1,25 @@
+Lean (version 4.35.0, arm64-apple-darwin24.6.0, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)
+56a005855ea17e0b0958f73ec801ae140b0a1679
+Replaying 47634 declarations from an empty kernel at trust level 0
+Axioms [Classical.choice, Quot.sound, propext]
+PASS QV.Period.fixed_rate_push
+PASS QV.Period.choose_factor
+PASS QV.Period.reach_domain
+PASS QV.Moment.kernel_int
+PASS QV.Moment.moment_formula
+PASS QV.Moment.moment_ne
+PASS QV.Moment.mean_integral
+PASS QV.Moment.phase_norm
+PASS QV.Moment.scaled
+PASS QV.Moment.truncation
+PASS QV.Moment.alternating
+PASS QV.Moment.freq_re
+PASS QV.Moment.spin_mean
+PASS QV.Moment.split_phase
+PASS QV.Moment.orthogonal
+PASS QV.Moment.weighted
+PASS QV.Moment.parity_bound
+PASS QV.Moment.param_pos
+PASS QV.Moment.phase_cont
+PASS QV.Moment.parity_cont
+PASS QV.Moment.project

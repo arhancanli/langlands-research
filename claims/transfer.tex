@@ -1,0 +1,458 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=29mm,top=27mm,bottom=27mm,headheight=14pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs,xcolor,fancyhdr,microtype,enumitem}
+\definecolor{ink}{HTML}{172940}
+\definecolor{teal}{HTML}{086A68}
+\usepackage[colorlinks=true,linkcolor=teal,urlcolor=teal,citecolor=teal,pdftitle={Regularity across a split prime},pdfauthor={Research draft}]{hyperref}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\footnotesize\color{teal}\textsc{Langlands research}\enspace / \enspace Global reciprocity}
+\fancyhead[R]{\footnotesize\color{ink}Review draft \enspace 21 December 2026}
+\fancyfoot[L]{\footnotesize\color{ink}Regularity across a split prime}
+\fancyfoot[R]{\footnotesize\color{ink}\thepage}
+\renewcommand{\headrulewidth}{0.35pt}
+\setlength{\parskip}{3pt}
+\setlength{\parindent}{1em}
+\setlist{itemsep=3pt,topsep=4pt,leftmargin=1.6em}
+\setlength{\emergencystretch}{1.8em}
+\allowdisplaybreaks[2]
+\newtheorem{thm}{Theorem}
+\newtheorem{lem}[thm]{Lemma}
+\newtheorem{cor}[thm]{Corollary}
+\newtheorem{prop}[thm]{Proposition}
+\newcommand{\A}{\mathbb A}
+\newcommand{\C}{\mathbb C}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\OO}{\mathcal O}
+\newcommand{\GL}{\mathrm{GL}}
+\newcommand{\im}{\mathrm{i}}
+\newcommand{\dmu}{\,d^\times\!}
+\newcommand{\rh}{\operatorname{Re}}
+\newcommand{\inv}{^{-1}}
+\newcommand{\defeq}{\mathrel{\mathop:}=}
+\newcommand{\opp}{\overline n}
+\newcommand{\ad}{\mathfrak a}
+\newcommand{\ve}{\varepsilon}
+\newcommand{\wh}{\widetilde W}
+\newcommand{\mat}[4]{\left(\begin{smallmatrix}#1&#2\\#3&#4\end{smallmatrix}\right)}
+\newcommand{\bigo}{\mathrm{O}}
+\newcommand{\bk}{\mathrm K}
+\newcommand{\authnote}[1]{{\small\noindent\color{teal}#1\par}}
+
+\newcommand{\D}{\mathcal D}
+\newcommand{\dd}{\partial}
+\newcommand{\db}{\bar\partial}
+\newcommand{\Lin}{\mathcal L}
+\newcommand{\Fin}{K_\infty}
+\newcommand{\mS}{\mathcal S}
+\newcommand{\vol}{\operatorname{vol}}
+\begin{document}
+
+\newcommand{\ee}{\mathrm e}
+\newcommand{\sgn}{\operatorname{sgn}}
+\newcommand{\Res}{\operatorname{Res}}
+\newcommand{\N}{\mathcal N}
+\newcommand{\MC}{\mathcal C}
+\newcommand{\MF}{\mathcal F}
+\newcommand{\ME}{\mathcal E}
+\newcommand{\MH}{\mathcal H}
+\newcommand{\tr}{\operatorname{Tr}}
+\newcommand{\ds}{\displaystyle}
+
+\newcommand{\Op}{\mathcal P}
+\newcommand{\hh}{\mathbb H}
+
+\newcommand{\bp}{\mathfrak p}
+\newcommand{\vp}{v_{\bp}}
+\newcommand{\np}{\overline n}
+\newcommand{\rad}{\varpi}
+\newcommand{\rr}{\mathfrak r}
+\newcommand{\U}{\mathcal U}
+\newcommand{\W}{\mathcal W}
+\newcommand{\ZC}{\mathcal Z}
+\newcommand{\ff}{\mathbb F}
+\newcommand{\Lc}{\mathcal L}
+
+
+{\noindent\Large\bfseries\color{ink}Regularity across a split prime\par}
+{\noindent\large\color{ink}An angular contour argument for spherical data over a real quadratic field\par}
+\smallskip
+\authnote{Research draft, 21 December 2026. A conditional propagation result. No assumption of simultaneous discreteness of the pole sets inside the contour.}
+
+\begin{abstract}
+We compare the presence of poles for an unramified local vector and the nontrivial residue characters at an auxiliary split prime. Assume the averaged Weyl identities, meromorphy and local area bounds. Around any contour in the common regular region accessible from absolute convergence, holomorphy throughout its interior for one of the families implies the same for every other family. The unit frequencies and both signs are taken together in each family. We allow arbitrary clusters of poles inside the contour. The main step extracts ordinary contour moments by Fourier inversion on a shifted line. Translations of a finite field and a nonvanishing Euler polynomial then give the comparison.
+\end{abstract}
+
+\section{Data and result}
+Let \(K\) be a real quadratic field with embeddings \(x_1,x_2\), \(\OO\) its ring of integers, \(\N x=|x_1 x_2|\), and \(\hh=\{\rh w>0\}\). Use the trace character positive at infinity and write \(\ee(t)=e^{2\pi\im t}\). Set
+\[
+ a(t)=\mat t001,\quad n(x)=\mat1x01,\quad
+ \np(x)=\mat10x1,\quad w_*=\mat01{-1}0.
+\]
+A matrix acting on a vector signifies right translation, with the usual multiplication order. Use the spherical principal series induced from \((1,1)\) at both real places, and finite generic data with automorphic central character as in \cite{period}. Take a factorizable finite Whittaker vector \(V\) fixed by the principal congruence subgroup of level \(M\OO\), \(M\in\Z_{>0}\).
+
+Fix a totally positive \(b\) generating a positive power of a prime ideal above a split rational prime. Choose a different split prime ideal
+\[
+   \bp=(\rad),\qquad \N\rad=p,\qquad
+   p\text{ odd},\quad \rad\gg0,\quad \rad\equiv1\bmod M\OO
+\]
+outside the primes of \(Mb\) and the exceptional local factors. Here \(\gg0\) means totally positive. Such choices are available by narrow ray classes and the prime ideal theorem in ray classes \cite[pp.~7--8]{ray}, since higher-degree primes have density zero. At \(\bp\) require the normalized spherical vector \(S\), with Satake parameters \(\xi_1,\xi_2\) of modulus one, \(A=\xi_1+\xi_2\) and \(\omega=\xi_1\xi_2\). Let \(V[Z]\) denote replacement of \(S\) by \(Z\). The character of the local additive group is unramified at this prime.
+
+Choose one totally positive unit and set
+\begin{equation}\label{eq:epsilon}
+ \varepsilon=(\lambda,\lambda^{-1}),\quad
+ \lambda>1,\quad \varepsilon\equiv1\bmod M^2 b\bp,\quad
+ r=\vp(\varepsilon-1)\ge1,\quad \ell=\log\lambda .
+\end{equation}
+Any positive power meeting these conditions works. No assumption is made that \(r=1\). At \(\bp\) write
+\begin{align}\label{eq:local}
+ B_0&=\omega\, a(\rad^{-2}) S,\qquad
+ B_z=n(x/\rad) S\quad (z\in\ff_p^\times,\ x\bmod\bp=z^{-1}),\nonumber\\
+ Y_z&=V[a(\rad^{1-r}) B_z]\quad(z\in\ff_p),\qquad
+ Y_\rho=\sum_{z\in\ff_p^\times}\rho(z)Y_z
+                 \quad(\rho\ne1).
+\end{align}
+The last label denotes a nontrivial multiplicative character of \(\ff_p^\times\). These vectors have the indicated nontrivial local unit characters under diagonal action. We keep the original \(V\) as well.
+
+For a vector \(X\) write \(b_\alpha(X)=\N(\alpha)^{1/2}X(a(\alpha))\) at the finite places. Use the frequencies
+\[
+ y_k=\frac{2\pi k}{p\ell},\qquad k\in\Z .
+\]
+For \(k\equiv l\bmod p\) and \(\sigma,\tau=\pm1\), define the family
+\begin{equation}\label{eq:L}
+ \Lc_{kl}^{\sigma,\tau}(X;w)=
+ \sum_{\substack{[\alpha]\bmod\varepsilon\\
+   (\operatorname{sgn}\alpha_1,\operatorname{sgn}\alpha_2)=(\sigma,\tau)}}
+ b_\alpha(X)\N(\alpha)^{-w}|\alpha_1|^{-\im y_k}|\alpha_2|^{-\im y_l}.
+\end{equation}
+Here \(\alpha\in K^\times\). Each vector used in \eqref{eq:L} is fixed by \(a(\varepsilon)\). Thus the index condition gives invariance on each orbit. The common shifts of the frequencies keep track of vertical translates of the same functions. A pole somewhere in the family refers to some choice of the two indices and the two signs.
+
+\subsection*{Analytic inputs}
+\begin{enumerate}[label=(\roman*)]
+\item Assume \(|b_\alpha(X)|\ll_{\delta,X}\N(\alpha)^\delta\) for every \(\delta>0\) and every fixed smooth finite vector in use. Assume the averaged Weyl identity \eqref{eq:axis} below for the finite vectors and all their translates.
+\item For \(V\) and \(Y_z\), suppose \eqref{eq:L} is meromorphic in \(\hh\), holomorphic on the diagonal \(k=l\), and satisfies for each compact \(K_0\subset\hh\)
+\begin{equation}\label{eq:log}
+  \int_{K_0}\log^+|\Lc_{kl}^{\sigma,\tau}(X;w)|\,dA(w)
+       \ll_{X,K_0}\log(2+|k|+|l|).
+\end{equation}
+\end{enumerate}
+The sums converge absolutely on \(\rh w>1\) by the coefficient bound and the orbit count. As in \cite[\S4]{moments}, for finite-image data the meromorphy and area estimates use a finite character expansion, Brauer induction and the functional equations for Hecke factors. Use \(\varepsilon^p\) for that expansion. Each orbit in \eqref{eq:L} splits into \(p\) orbits for \(\varepsilon^p\) with equal summands. This change only introduces a scalar. The diagonal and averaged identity are finite-order inputs. The implications below take (i) and (ii) as hypotheses.
+
+Let \(U\) be the component containing \(\rh w>1\) of the complement in \(\hh\) of the closure of all poles of \eqref{eq:L} for \(V,Y_z\). Let \(\Gamma\) be a positively oriented piecewise smooth simple closed curve in \(U\), bounding a domain \(B\) with \(\overline B\subset\{0<\rh w<1\}\).
+
+\begin{thm}\label{thm:main}
+Under these hypotheses the following are equivalent.
+\begin{enumerate}[label=(\alph*)]
+ \item Every function in \eqref{eq:L} for \(V\) is holomorphic in \(B\).
+ \item For some nontrivial \(\rho\), every function for \(Y_\rho\) is holomorphic in \(B\).
+ \item For every \(z\in\ff_p\), every function for \(Y_z\) is holomorphic in \(B\).
+\end{enumerate}
+Consequently if the family for \(V\) has a pole in \(B\), each of the \(p-2\) nontrivial character families has a pole in \(B\). The pole need not have the same two indices. If every sufficiently small circle about a fixed point satisfies the hypotheses and the family for \(V\) has a pole at that point, so does each nontrivial character family.
+\end{thm}
+In the last assertion every punctured point near the center is on one of those circles and belongs to \(U\). There is no assumption about the orders of coincident poles. We will also see that the union of pole sets defining \(U\) can equivalently be taken over \(V\) and the \(Y_\rho\)'s within the open strip.
+
+
+\section{The local translation and Euler calculation}
+Define \(\W\) as the span of the \(Y_z\). All its elements are fixed by \(n(M\widehat\OO)\) and \(a(\varepsilon)\). At \(\bp\) this follows from \eqref{eq:local}, since \(\varepsilon\equiv1\bmod\bp\), \(n(\OO_\bp)\) fixes \(B_0\) and all \(B_z\), and moving \(n(x)\) past \(a(\rad^{1-r})\) multiplies \(x\) by \(\rad^{r-1}\). For \(u\in\ff_p\), let \(T_u\) be the action at \(\bp\) of \(\np(c)\) with \(c\in\rad^r\OO_\bp\), \(c/\rad^r\equiv u\bmod\bp\).
+
+\begin{lem}\label{lem:permutation}
+On \(\W\) one has \(T_uY_z=Y_{z+u}\). The result is independent of the lift of \(u\).
+\end{lem}
+\begin{proof}
+Commuting the lower translation past \(a(\rad^{1-r})\) replaces \(c\) by \(c'=\rad^{1-r}c\) with \(c'/\rad\equiv u\). For \(z\ne0\) let \(x\) be as in \eqref{eq:local} and put \(h=1+c'x/\rad\). If \(h\) is a unit,
+\[
+ \np(c')n(x/\rad)=n(x/(\rad h))\,(hI_2)a(h^{-2})\np(c'/h).
+\]
+The last three factors fix \(S\). Since \(x/h\) reduces to \(1/(z+u)\), the result is \(B_{z+u}\). If \(h\in\bp\), then \(c'\) has valuation one and
+\[
+ \np(c')n(x/\rad)=
+ n(1/c')\,(c'I_2)a(c'^{-2})\mat0{-1}1{h/c'}.
+\]
+The final matrix is integral invertible. Moving the upper translation through the diagonal yields \(n(c')\) on the right, fixing \(S\). The remaining factor gives \(B_0\), using the unramified central character at the uniformizer. Finally \(B_0\) is fixed for \(c'\in\bp^2\). For \(u\ne0\), the inverse translation sends \(B_u\) to \(B_0\), proving the formula at zero.
+\end{proof}
+
+Write \(H=(p-1)^{-1}\sum_{z\ne0}Y_z\), and for fixed \(k,l\) put
+\begin{equation}\label{eq:X}
+    Z=p^{-w}\rad_1^{-\im y_k}\rad_2^{-\im y_l},
+    \qquad E(Z)=(1-\xi_1 Z)(1-\xi_2 Z).
+\end{equation}
+Suppress \(k,l,\sigma,\tau,w\) in \(\Lc\) when these are fixed.
+\begin{lem}\label{lem:euler}
+We have
+\begin{align}
+ \Lc(Y_0)&=p^{(r-1)/2}Z^{r-1}\omega p Z^2\Lc(V),\label{eq:Y0}\\
+ \Lc(H)&=p^{(r-1)/2}Z^{r-1}
+              \left(1-\frac{p}{p-1}E(Z)\right)\Lc(V),\label{eq:H}\\
+ \Lc(Y_0-H)&=p^{(r-1)/2}Z^{r-1}\frac{E(pZ)}{p-1}\Lc(V).\label{eq:euler}
+\end{align}
+The multiplier in \eqref{eq:euler} has no zero in the open strip.
+\end{lem}
+\begin{proof}
+The scaling by \(a(\rad^{-j})\) at \(\bp\) for \(j\ge0\) contributes \(p^{j/2}Z^j\) by writing \(\alpha=\rad^j\beta\). The other finite components are unchanged because \(\rad\equiv1\bmod M\OO\) and \(\rad\) is a unit away from \(\bp\). Both signs are preserved. This proves \eqref{eq:Y0}.
+
+Before the common scaling, averaging the translates \(n(x/\rad)S\) over nonzero residues multiplies the diagonal Whittaker value at valuation zero by \(-1/(p-1)\), by additive orthogonality. At positive valuations it leaves the value unchanged. At negative valuations the spherical value is zero. In \(\Lc(V)\) the part with \(\vp(\alpha)=0\) equals \(E(Z)\Lc(V)\). Indeed write \(\alpha=\rad^j\beta\) with \(\vp(\beta)=0\). The local spherical formula for \(j\ge0\) gives
+\[
+ p^{j/2} S(a(\rad^j))=\sum_{h=0}^j \xi_1^h\xi_2^{j-h}.
+\]
+Summing these coefficients against \(Z^j\) gives \(E(Z)^{-1}\) in the half-plane of absolute convergence. This proves \eqref{eq:H}. Subtract and use \(\omega=\xi_1\xi_2\) to obtain \eqref{eq:euler}, then continue meromorphically. Since \(|pZ|=p^{1-\rh w}>1\) in the strip and both parameters have modulus one, the last assertion follows.
+\end{proof}
+
+By finite multiplicative Fourier inversion the \(Y_z\), \(z\ne0\), are combinations of \(H\) and the \(Y_\rho\). Thus Lemma~\ref{lem:euler} gives the asserted equality of the unions of pole sets. It does not give equivalence for one character at a time. For that we prove that the subspace
+\[
+ \ZC=\{X\in\W:\ \text{every }\Lc_{kl}^{\sigma,\tau}(X;\cdot)
+                         \text{ is holomorphic on } B\}
+\]
+is invariant under every \(T_u\).
+
+\section{Recognizing a prescribed translation on a progression}
+For clarity the input in (i) is written here. Define
+\begin{align*}
+ F_X(x;y)&=\sqrt{y_1y_2}\sum_{\alpha\in K^\times}
+    b_\alpha(X)\ee(\alpha_1x_1+\alpha_2x_2)
+        \prod_{i=1}^2\bk_0(2\pi|\alpha_i|y_i),\\
+ h(t)&=(e^t,e^{-t}).
+\end{align*}
+For every finite vector \(X\) and every totally positive unit \(\gamma\) with \(\gamma_1>1,\ a(\gamma)X=X\), require
+\begin{equation}\label{eq:axis}
+ \int_0^{\log\gamma_1}F_X(0;yh(t))\,dt
+     =\int_0^{\log\gamma_1} F_{w_* X}(0;y^{-1}h(t))\,dt .
+\end{equation}
+This is the average obtained from the finite-order functional equations for the spherical data, as explained in \cite[\S1]{period}. We do not assume the corresponding equality for each \(t\).
+
+Fix \(d=M\) or \(Mb\), \(\eta=\pm1\), and \(u\in\ff_p\). Let
+\[
+ \kappa=(\varepsilon-1)/\rad^r\bmod\bp\in\ff_p^\times,\qquad
+ a\equiv u\eta d/\kappa\bmod\bp,\quad 0\le a<p .
+\]
+The integer \(a\) exists since the prime has degree one. As an index \(a\) denotes this residue, while \(a(t)\) denotes a diagonal matrix. For \(n\equiv a\bmod p\), \(n>0\), one has
+\begin{equation}\label{eq:two}
+  \np\left(\frac{\varepsilon^n-1}{\eta d}\right)X
+       =\np\left(\frac{1-\varepsilon^{-n}}{\eta d}\right)X=T_uX
+                            \qquad(X\in\W).
+\end{equation}
+Indeed at \(\bp\) both numerators divided by \(\rad^r\) reduce to \(n\kappa\), by the binomial formula and \(2r\ge r+1\). Elsewhere both lower translations fix the components by \eqref{eq:epsilon}. Crucially the progression changes when \(d\) or the sign changes, while \(T_uX\) is kept fixed.
+
+Put \(D=\N d\), \(t_n=\lambda^{-n}\), and
+\[
+ \Phi(Y)=\int_0^\infty\bk_0(2\pi x)\bk_0(2\pi Y/x)\dmu x,\qquad
+ \widehat\Phi(s)=\frac{\Gamma(s/2)^4}{16\pi^{2s}}.
+\]
+For \(Z_0=X\) or \(T_uX\) and \(\nu=\pm1\) set
+\[
+ A_n^\nu(\alpha d)=\sum_{j=0}^{n-1}
+       \ee\left(\nu\operatorname{Tr}\frac{\alpha d\varepsilon^j}{\varepsilon^n-1}\right),
+ \qquad P_n^\nu(Z_0,Y)=
+     \sqrt{Y}\sum_{[\alpha]} b_\alpha(Z_0)A_n^\nu(\alpha d)\Phi(Y\N\alpha).
+\]
+All these vectors are fixed by upper translations of level \(M\) and by \(a(\varepsilon)\). In particular their support is in the trace dual of \(M\OO\), so the phases are \(n\)-periodic in \(j\). The calculation in \cite[\S2]{moving} gives
+\begin{equation}\label{eq:fe}
+ P_n^{-\eta}(X,Y)=P_n^\eta\left(T_uX,
+                  \frac{t_n^2D^2}{(1-t_n)^4Y}\right)
+                         \qquad(n>0,\ n\equiv a\bmod p).
+\end{equation}
+In detail, put \(c=(\varepsilon^n-1)/(\eta d)\) and apply \eqref{eq:axis} to \(n(1/c)X\) over the period \(n\ell\). This vector is fixed by \(a(\varepsilon^n)\) because \(n(\eta d)X=X\). Using
+\[
+ w_*n(1/c)=\mat{-1/c}{-1}0{-c}^{-1}\np(c)
+\]
+and rational upper triangular invariance, move the upper triangular factor to infinity. The two horizontal arguments are \(-1/c,1/c\), and the two products of heights are \(Y,1/(\N(c)^2Y)\), with \(\N(c)=(1-t_n)^2/(t_n D)\). Equation~\eqref{eq:two} identifies the vector on the right. Unfolding into the \(n\) residue classes gives \eqref{eq:fe}.
+
+
+\section{The joint function on one progression}
+For \(\xi=\pm1\) write \(G_\xi(z)=(2\pi)^{-z}\Gamma(z)e^{\im\xi\pi z/2}\). Define the spectral sum
+\begin{align}
+ C_{a,d}^\nu(Z_0;w,z)
+   =\sum_{\sigma,\tau}\sum_{k\equiv l\ (p)}
+ & \ee(ka/p)d_1^{-\im y_k}d_2^{-\im y_l}
+     \Lc_{kl}^{\sigma,\tau}(Z_0;w)\nonumber\\
+ &{}\cdot G_{\nu\sigma}(z+\im y_k)
+                  G_{-\nu\tau}(z+\im y_l).\label{eq:C}
+\end{align}
+The displayed sum is over all \(k,l\in\Z\) obeying the congruence. Let \(q=\lambda^p>1\), and for a nonnegative integer \(J\) set
+\begin{align}
+ Q_J(w,t)&=\prod_{j=0}^J
+    (1-q^{-t+j})^2(1-q^{2w+t-1+j})^2,\label{eq:Q}\\
+ I_J^\nu(Z_0;w,v)&=\int_{\rh t=J+3/4}
+ Q_J(w,t)\widehat\Phi(w+t) C_{a,d}^\nu(Z_0;w,-t)
+             v^{1/2-w-t}\frac{dt}{2\pi\im} .\label{eq:I}
+\end{align}
+The dependence on \(a,d\) is implicit in \(I\). We orient vertical lines upward.
+
+\begin{prop}\label{prop:joint}
+For each \(J\) and \(v>0\) the difference
+\begin{equation}\label{eq:joint}
+ I_J^\eta(T_uX;w,v)-I_J^{-\eta}(X;w,1/v)
+\end{equation}
+defined initially on \(\rh w>1\) continues holomorphically to \(\hh\).
+\end{prop}
+\begin{proof}
+Here are details of the restriction to a progression in the unit-orbit calculation. For all integers \(n\) define
+\[
+ E_n^\nu(Z_0,v)=\sqrt{t_nDv}\sum_{\alpha\in K^\times}b_\alpha(Z_0)
+        (\ee(\nu\alpha_1d_1)-1)(\ee(-\nu\alpha_2 d_2t_n)-1)
+                      \Phi(t_n Dv\N\alpha).
+\]
+The sum now runs over elements. It is absolute by the geometric decay at the two ends of each orbit and rapid decay of \(\Phi\) for large argument. Write
+\[
+ Z_n(v)=E_n^\eta(T_uX,v)-E_n^{-\eta}(X,1/v),\quad
+ R f_n(v)=f_{n+p}(qv),\quad S' f_n(v)=f_{n+p}(v/q).
+\]
+Then
+\begin{equation}\label{eq:mixed}
+ \sum_{n\equiv a\ (p)} t_n^{w-1/2}
+             \big((1-R)(1-S')Z\big)_n(v)
+\end{equation}
+is holomorphic on \(\hh\).
+
+To check this, for \(A_0=\alpha d\) in a given term put
+\[
+ b_j^\nu=\ee(\nu(A_0)_1\lambda^j)-1
+        =\ee(-\nu(A_0)_2\lambda^{-j})-1.
+\]
+The equality follows from the integral trace. The adjacent-pair bound of \cite[\S3]{period} reads
+\[
+ A_n^\nu(A_0)=n+\sum_{j\in\Z} b_j^\nu+
+        \sum_{j\in\Z}b_j^\nu b_{j+n}^\nu
+       +O_\lambda((1+n)\N A_0\,t_n^2)\quad(n>0).
+\]
+For a short justification, along each residue class of \(j\bmod n\) the product of \(1+b_j^\nu\) equals the phase, by summing geometric series at the two ends. Expand by the first and last selected positions. The product of intervening factors has modulus one. After centering the sequence one has \(|b_j^\nu|\ll_\lambda\sqrt{\N A_0}\lambda^{-|j-j_0|}\) for some integer \(j_0\). A separation \(hn\) therefore costs \(O_\lambda((1+hn)\N A_0\, t_n^h)\) after summing all positions. Sum over \(h\ge2\).
+
+Insert this expansion in \eqref{eq:fe}, with the left height \(t_nD/v\). The adjacent terms give the two \(E\)'s after replacing the right height by \(t_nDv\). In the original phase sum that replacement costs \(O_\delta((1+n)t_n^{1/2-\delta})\) by the log-height change \(O(t_n)\), \(|A_n^\nu|\le n\), and the orbit count \(O(1+X')\) to norm \(X'\). The same bound holds for the summed adjacent-pair error, since the sum with one extra norm factor at height \(Y\asymp t_n\) is \(O_\delta(Y^{-3/2-\delta})\) including \(\sqrt Y\). These estimates use rapid decay of \(\Phi\) and its first Euler derivative at infinity and the bounds \(O_\delta(Y^{-\delta})\) at zero. The constant \(n\) multiplies a period integral with no horizontal translation, rapidly decreasing by \eqref{eq:axis} as the height tends to zero. The remaining single terms depend only on \(t_n v\) or \(t_n/v\) because the vectors are fixed throughout the progression. The two shifts kill them. This proves normal convergence in \eqref{eq:mixed} for the positive end. The negative end is rapid by \(\Phi\).
+
+For \(\rh w>1\) the two sums before differencing are separately convergent. For fixed \(\alpha\) the sum of the two absolute increments over an orbit is bounded in product by the estimate
+\[
+ \sum_j\min(2,2\pi x\lambda^j)\min(2,2\pi y\lambda^{-j})
+       \ll_\lambda \min(1,xy)(1+|\log(xy)|),\qquad x,y>0,
+\]
+by splitting at the two thresholds. This gives the assertion by the same orbit count. Mellin transformation of the first sum in \(v\), with weight \(v^{s-1/2}\dmu v\), gives
+\[
+ \frac{D^{1/2-w}}{p\ell^2}\widehat\Phi(s)
+     C_{a,d}^\eta(T_uX;w,w-s)
+       \qquad (1/2<\rh(s-w)<1).
+\]
+Indeed set \(z=w-s\) and write \(\alpha\varepsilon^j\) for the orbit elements. The other exponential has index \(h=-n-j\), with \(j+h\equiv-a\bmod p\). The two sums of absolute values prior to imposing this congruence are bounded separately using
+\(\sum_j\lambda^{j\rh z}\min(2,2\pi x\lambda^j)\ll x^{-\rh z}\)
+for \(-1<\rh z<0\). The remaining norm sum has absolute exponent \(\rh w\).
+
+On the progression \(j\equiv i\bmod p\) the periodization of the first increment gives
+\[
+ \sum_{j\equiv i\ (p)}\lambda^{jz}(\ee(\xi x\lambda^j)-1)
+       =\frac{x^{-z}}{p\ell}\sum_{k\in\Z}
+       G_\xi(z+\im y_k)x^{-\im y_k}\ee(-ki/p)
+\]
+for \(x>0,\ -1<\rh z<-1/2\), by the absolutely convergent Fourier series in \(\log x\) as in \cite[\S5]{period}. Multiply the analogous second formula and sum \(i\) with \(h\equiv-a-i\). The phase sum is \(p\,\ee(ka/p)\) if \(k\equiv l\bmod p\) and zero otherwise. This also explains the same factor on the two orientations in \eqref{eq:C}. The second term in \(Z_n\) has the other vector, opposite phase and reciprocal variable.
+
+In the summed expression \(R,S'\) act by \(q^{w-1/2}\) times the two height shifts \(v\mapsto qv,v/q\). On \(v^{1/2-s}\) the eigenvalues are \(q^{w-s},q^{w+s-1}\); on the reciprocal power they interchange. Put \(t=s-w\). Multiply the operator in \eqref{eq:mixed} by one further copy of its two factors and the squared factors with \(1\le j\le J\) from \eqref{eq:Q}, realized by the same shifts. These are finite combinations of holomorphic functions. Mellin inversion starts on \(\rh t=3/4\). Move to \(\rh t=J+3/4\) on each side in its own variable. The only poles crossed are at \(t=j+\im y_k\) or \(j+\im y_l\) for \(1\le j\le J\), all killed to order two. The shifts can be made term by term, by Stirling decay of \(\widehat\Phi\) and absolute summability on both lines. Removing the nonzero prefactor gives \eqref{eq:joint}.
+\end{proof}
+
+
+\section{Ordinary contour moments}
+We now prove the key inclusion
+\begin{equation}\label{eq:stable}
+                 T_u\ZC\subseteq\ZC\qquad(u\in\ff_p).
+\end{equation}
+Fix \(X\in\ZC\), write \(Y=T_uX\), and choose the progression separately for each \(d,\eta\) as in \eqref{eq:two}. Take a compact path in \(U\) from the right half-plane of absolute convergence to \(\Gamma\). On a small neighborhood of the path and \(\Gamma\) the coefficients of \(X,Y\) satisfy
+\begin{equation}\label{eq:bound}
+   |\Lc_{kl}^{\sigma,\tau}|\le C(1+|k|+|l|)^{\beta}
+\end{equation}
+with a finite exponent \(\beta\ge0\). The same bound holds for \(X\) on a neighborhood of the whole closed interior. Indeed \eqref{eq:log} holds for every fixed finite linear combination by the triangle inequality for \(\log^+\) up to a constant. Use subharmonicity of \(\log^+|\Lc|\) on a common neighborhood of regularity and apply the area mean inequality on discs of a fixed small radius. The neighborhood for \(X\) exists by the definition of \(\ZC\) and the regularity near the boundary.
+
+Choose \(J>\beta+4\). On \(t=J+3/4+\im T\) the factors \(G\) in \eqref{eq:C} are bounded by
+\[
+ C_J(1+|T-y_k|)^{-J-5/4}
+      \le C'_{J,p,\ell}(1+|T|)^{J+5/4}(1+|k|)^{-J-5/4}
+\]
+and similarly for \(l\). The gamma product \(\widehat\Phi(w+t)\) contributes exponential decay in \(|T|\) up to a polynomial on each compact. The filter is bounded there on the fixed line. Thus \eqref{eq:I} converges normally on the specified neighborhoods. By Proposition~\ref{prop:joint} and the identity theorem along the path, \(I_J^\eta(Y;w,v)\) on \(\Gamma\) is the restriction of a holomorphic function on a neighborhood of the closed interior. This follows by adding the holomorphic term for \(X\) to the continued difference.
+
+For any \(g\) holomorphic on a neighborhood of the closed interior,
+\begin{align*}
+   0&=\oint_\Gamma g(w)v^{w-1/2} I_J^\eta(Y;w,v)\,dw\\
+      &=\int_{\rh t=J+3/4}v^{-t}\!
+         \oint_\Gamma g(w)Q_J(w,t)\widehat\Phi(w+t)
+            C_{a,d}^\eta(Y;w,-t)\,dw\,\frac{dt}{2\pi\im}.
+\end{align*}
+All interchanges use the preceding bounds on the curve. The power outside \(I_J\) cancels the dependence of the height exponent on the contour variable. Fourier uniqueness in \(\log v\) gives zero for the inner integral at every \(t\) on the line, by continuity and integrability. For each such fixed \(t\), the product \(Q_J(w,t)\widehat\Phi(w+t)\) is holomorphic and nonzero throughout the closed interior. In fact \(\rh(-t+j)<0\) and \(\rh(2w+t-1+j)>0\) for \(0\le j\le J\), and \(\rh(w+t)>0\). We may divide the test function by the product. Thus
+\begin{equation}\label{eq:zero}
+                 \oint_\Gamma g(w)C_{a,d}^\eta(Y;w,-t)\,dw=0
+                          \qquad(\rh t=J+3/4).
+\end{equation}
+No Mellin estimates on values inside the contour were needed for \(Y\).
+
+\subsection*{Taking residues in the other variable}
+Put
+\[
+ A_{kl}^{\sigma,\tau}=\oint_\Gamma g(w)\Lc_{kl}^{\sigma,\tau}(Y;w)\,dw,\qquad
+ A_{kl}^{d,\sigma,\tau}=d_1^{-\im y_k}d_2^{-\im y_l}A_{kl}^{\sigma,\tau}.
+\]
+The array grows at most polynomially. Its diagonal is zero by (ii). Consequently \eqref{eq:zero}, with \(z=-t\), says
+\begin{equation}\label{eq:arr}
+  \sum_{\sigma,\tau}\sum_{k\equiv l\ (p)}
+       \ee(ka/p)A_{kl}^{d,\sigma,\tau}
+        G_{\eta\sigma}(z+\im y_k)G_{-\eta\tau}(z+\im y_l)=0
+\end{equation}
+as a meromorphic identity on \(\rh z<-J\). Indeed away from poles the series converges locally normally there. Near each potential pole one index in each coordinate may have to be separated before applying the same bound. Use the identity theorem from the vertical line in \eqref{eq:zero}.
+
+Fix \(k\in\Z\). For \(j\in p\Z\setminus\{0\}\) write
+\[
+ X_{\sigma,\tau}^d(j)=A_{k,k+j}^{d,\sigma,\tau}
+                          +A_{k+j,k}^{d,-\tau,-\sigma},\qquad
+ P_m(y)=\prod_{h=1}^m\frac{h}{h-\im y}.
+\]
+At \(z=-m-\im y_k\), integer \(m>J\), a row and column meet. Their phase in \eqref{eq:arr} is the same nonzero number \(\ee(ka/p)\), since \(j\in p\Z\). Divide it out. Multiplication of the residue by \((m!)^2/(2\pi)^{2m}\) gives
+\begin{align}
+  0&=\sum_{j\in p\Z\setminus\{0\}} P_m(y_j)c_j,\quad m\equiv h_0\bmod2,
+       \nonumber\\
+ c_j&=\sum_{\sigma,\tau}(\sigma\tau)^{h_0}
+             G_{-\eta\tau}(\im y_j)X_{\sigma,\tau}^d(j).\label{eq:row}
+\end{align}
+Here \(h_0\in\{0,1\}\) is fixed. As in \cite[\S4]{poles}, gamma recurrence gives the residue \((2\pi\im\xi)^m/m!\) for \(G_\xi\) at \(-m\) and the value \((2\pi\im\xi)^m G_\xi(\im y)P_m(y)/m!\) at \(-m+\im y,\ y\ne0\). Reindexing the signs by \((-\tau,-\sigma)\) in the column yields the indicated exchange.
+
+Every \(c_j\) must vanish. To see this directly for polynomial growth, take integers \(m\) of the indicated parity with \(\log m-x\) tending to zero modulo \(p\ell\), for any prescribed \(x\). Rounding \(e^{x+n p\ell}\) suffices. For fixed real \(y\),
+\[
+    m^{-\im y}P_m(y)
+       =\int_0^m(1-t/m)^{m-1}t^{-\im y}\,dt
+                      \longrightarrow\Gamma(1-\im y).
+\]
+Use the beta integral and the majorant \(e^{-t/2}\) for \(m\ge2\). For every fixed \(b_0\le m\) the product formula gives \(|P_m(y)|\le b_0!|y|^{-b_0}\) for \(y\ne0\). Take \(b_0\) large relative to the polynomial growth. Dominated convergence in \eqref{eq:row} gives
+\[
+               \sum_j c_j\Gamma(1-\im y_j)e^{\im y_j x}=0
+                         \qquad(x\in\R).
+\]
+Fourier uniqueness and nonvanishing of gamma prove the assertion.
+
+Taking sums and differences of the two parities isolates each \(\sigma\tau=\delta\). The two phase choices give a system in \(X_{\delta,1}^d(j),X_{-\delta,-1}^d(j)\) with determinant
+\[
+ G_-(\im y_j)^2-G_+(\im y_j)^2
+      =(2\pi)^{-2\im y_j}\Gamma(\im y_j)^2
+                  (e^{\pi y_j}-e^{-\pi y_j})\ne0.
+\]
+So each \(X_{\sigma,\tau}^d(j)\) is zero. Passing from \(d=M\) to \(Mb\) leaves \(Y\) fixed and multiplies the two entries in \(X\) by
+\(b_1^{-\im y_k}b_2^{-\im y_{k+j}}\) and
+\(b_1^{-\im y_{k+j}}b_2^{-\im y_k}\).
+Equality would imply \((b_1/b_2)^j=\lambda^{pn}\) for some integer \(n\), impossible since \(b/\bar b\) has nonzero valuation above the chosen split prime. Hence all \(A_{kl}^{\sigma,\tau}\) vanish.
+
+Thus for each fixed entry \(\Lc(Y;w)\) its integral against every \(g\) vanishes. Each such meromorphic function has only finitely many poles on the closed interior and none on \(\Gamma\). For a pole of order \(a_0\) at \(w_0\), take as \(g\) the product of \((w-w_0)^{a_0-1}\) and the factors at all other poles raised to their full orders. Its integral against that function would be a nonzero multiple of the leading coefficient by the residue theorem. This contradiction proves \eqref{eq:stable}. At no point do we count poles across the full family in the interior.
+
+\section{Conclusion}
+If \(V\) has the regularity in Theorem~\ref{thm:main}(a), then \(Y_0\in\ZC\) by \eqref{eq:Y0}. Translation by every \(u\) gives \(Y_u\in\ZC\), proving (c). Linear combination gives (b). Conversely suppose \(Y_\rho\in\ZC\) for a single nontrivial character. By \eqref{eq:stable},
+\[
+ \sum_{u\ne0}\rho(-u)^{-1} T_u Y_\rho
+               =(p-1)Y_0-\sum_{z\ne0}Y_z=(p-1)(Y_0-H)
+                      \ \in\ZC .
+\]
+Indeed at \(z=0\) every coefficient is one, and at \(z\ne0\) the factors are \(\rho(1-z/u)\) with the convention \(\rho(0)=0\). As \(u\) ranges over the nonzero elements the arguments run through all elements other than one. Orthogonality gives \(-1\). This is a vector identity and requires no independence of the \(Y_z\). Now \eqref{eq:euler} gives (a). This proves the theorem.
+
+\subsection*{What is unresolved}
+A nontrivial \(Y_\rho\) requires a nontrivial local unit character in the finite character expansion of \eqref{eq:L}. Taken together, all pole locations for those ramified families may accumulate along a set separating the proposed contour from absolute convergence. The argument requires the contour in the accessible regular region. Even when the contour is available, it does not bound the indices of the poles supplied for the different characters. Thus the result forces further simultaneous obstructions or the failure of the contour condition. A proof excluding both is still needed.
+
+\begin{thebibliography}{9}
+\small
+\bibitem{period} \emph{Real quadratic orbits and the missing twists}, working manuscript, \texttt{period.pdf}.
+\bibitem{moving} \emph{Finite translations on a real quadratic unit orbit}, working manuscript, \texttt{moving.pdf}.
+\bibitem{moments} \emph{Exponential bounds suffice for the residue argument}, working manuscript, \texttt{moments.pdf}.
+\bibitem{poles} \emph{A pole forces unbounded unit frequencies}, working manuscript, \texttt{poles.pdf}.
+\bibitem{ray} A.~V.~Sutherland, \href{https://live.ocw.mit.edu/courses/18-785-number-theory-i-fall-2021/mit18_785f21_lec28.pdf\#page=7}{Global class field theory and the Chebotarev density theorem}, MIT 18.785, Lecture 28 (2021).
+\end{thebibliography}
+\end{document}

@@ -1,0 +1,47 @@
+Lean (version 4.35.0, arm64-apple-darwin24.6.0, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)
+56a005855ea17e0b0958f73ec801ae140b0a1679
+'QV.Tree.Geometry.product' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QV.Tree.Geometry.realizes' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QV.Tree.Geometry.presentation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QV.Dual.transform' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QV.Tree.Geometry.satake_sphere' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QV.Tree.Geometry.satake_generator' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QV.Tree.Geometry.characterization' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QV.Tree.Geometry.all_characters' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QV.Tree.Geometry.same_character' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QV.Tree.Geometry.euler_polynomial' depends on axioms: [propext, Classical.choice, Quot.sound]
+Replaying 12304 declarations from an empty kernel at trust level 0
+Axioms [Classical.choice, Quot.sound, propext]
+PASS QV.Tree.Geometry.product
+PASS QV.Tree.Geometry.realizes
+PASS QV.Tree.Geometry.faithful
+PASS QV.Tree.Geometry.generated
+PASS QV.Dual.all_fixed
+PASS QV.Dual.parameters
+PASS QV.Dual.separates
+PASS QV.Tree.Geometry.satake_sphere
+PASS QV.Tree.Geometry.satake_generator
+PASS QV.Tree.Geometry.characterization
+PASS QV.Tree.Geometry.all_characters
+PASS QV.Tree.Geometry.same_character
+PASS QV.Tree.Geometry.euler_polynomial
+Replaying 2421 declarations from an empty kernel at trust level 0
+Axioms [Classical.choice, Quot.sound, propext]
+PASS QV.Orders.Adjoint.excess
+PASS QV.Orders.Adjoint.pole_iff
+PASS QV.Orders.Adjoint.forced
+PASS QV.Orders.Adjoint.minimum
+PASS QV.Orders.Adjoint.sharp
+PASS QV.Orders.Adjoint.filtered
+PASS QV.Orders.Spin.forced
+PASS QV.Orders.Spin.simple_obstruction
+PASS QV.Orders.Spin.no_six_obstruction
+PASS p 2 depth 4 product entries 138 and reject missing root correction
+PASS p 3 depth 4 product entries 483 and reject missing root correction
+PASS p 5 depth 4 product entries 2811 and reject missing root correction
+PASS p 7 depth 4 product entries 9603 and reject missing root correction
+PASS all 60 elements, seven monomial rows, both degree-12 characters
+polynomial discriminant 268684727248076769842884 index squared relative to field discriminant 1951^4 18544447684
+PASS five real roots [(-27, -26), (-4, -3), (-1, 0), (1, 2), (29, 30)]
+PASS 3043 admissible pole vectors in [-5,5]^5
+PASS good reduction witnesses {'5': (3, []), '3+1+1': (13, [3, 4])}

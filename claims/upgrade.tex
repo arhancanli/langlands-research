@@ -1,0 +1,216 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=29mm,top=27mm,bottom=27mm,headheight=14pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs,xcolor,fancyhdr,microtype,enumitem}
+\definecolor{ink}{HTML}{172940}
+\definecolor{teal}{HTML}{086A68}
+\usepackage[colorlinks=true,linkcolor=teal,urlcolor=teal,citecolor=teal,pdftitle={Recovering local Artin parameters},pdfauthor={Research draft}]{hyperref}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\footnotesize\color{teal}\textsc{Langlands research}\enspace / \enspace Global reciprocity}
+\fancyhead[R]{\footnotesize\color{ink}Review draft \enspace 21 December 2026}
+\fancyfoot[L]{\footnotesize\color{ink}Recovering local Artin parameters}
+\fancyfoot[R]{\footnotesize\color{ink}\thepage}
+\renewcommand{\headrulewidth}{0.35pt}
+\setlength{\parskip}{3pt}
+\setlength{\parindent}{1em}
+\setlist{itemsep=3pt,topsep=4pt,leftmargin=1.6em}
+\setlength{\emergencystretch}{1.8em}
+\allowdisplaybreaks[2]
+\newtheorem{thm}{Theorem}
+\newtheorem{lem}[thm]{Lemma}
+\newtheorem{cor}[thm]{Corollary}
+\newtheorem{prop}[thm]{Proposition}
+\newcommand{\A}{\mathbb A}
+\newcommand{\C}{\mathbb C}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\OO}{\mathcal O}
+\newcommand{\GL}{\mathrm{GL}}
+\newcommand{\im}{\mathrm{i}}
+\newcommand{\dmu}{\,d^\times\!}
+\newcommand{\rh}{\operatorname{Re}}
+\newcommand{\inv}{^{-1}}
+\newcommand{\defeq}{\mathrel{\mathop:}=}
+\newcommand{\opp}{\overline n}
+\newcommand{\ad}{\mathfrak a}
+\newcommand{\ve}{\varepsilon}
+\newcommand{\wh}{\widetilde W}
+\newcommand{\mat}[4]{\left(\begin{smallmatrix}#1&#2\\#3&#4\end{smallmatrix}\right)}
+\newcommand{\bigo}{\mathrm{O}}
+\newcommand{\bk}{\mathrm K}
+\newcommand{\authnote}[1]{{\small\noindent\color{teal}#1\par}}
+
+\newcommand{\Gal}{\operatorname{Gal}}
+\newcommand{\Tr}{\operatorname{tr}}
+\newcommand{\Ind}{\operatorname{Ind}}
+\newcommand{\Res}{\operatorname{Res}}
+\newcommand{\imrep}{\operatorname{im}}
+\newcommand{\F}{\mathbb F}
+\newcommand{\SL}{\mathrm{SL}}
+\newcommand{\PGL}{\mathrm{PGL}}
+\newcommand{\Sp}{\mathrm{Sp}}
+\begin{document}
+{\noindent\Large\bfseries\color{ink}Recovering local Artin parameters\par}
+{\noindent\large\color{ink}Low ranks over arbitrary number fields and a criterion in every rank\par}
+\smallskip
+\authnote{Proof draft. The reductions use external transfer and converse theorems. No independent review or priority claim.}
+
+\begin{abstract}
+Given an isobaric match outside finitely many places, one can test by characters through cyclic towers. This forces finite local image inside the prescribed quotient and settles every abelian-by-nilpotent decomposition group. For a second argument we globalize the local converse tests themselves. In degree three the primitive test has an affine projective image. The quaternion step can be realized by two orthogonal vectors in a quaternion algebra. The resulting global test retains the discrete component required by the adjoint lifting theorem. We spell out the consequences, including the distinction between constructing a match and determining its omitted factors.
+\end{abstract}
+
+\section{Statement and inputs}
+Let \(F\) be any number field. Write \(G_F\) for its absolute Galois group, and let \(\rho:G_F\to\GL_n(\C)\) be continuous of finite image. Suppose \(\Pi\) is an isobaric sum of unitary cuspidal representations over \(F\) with unramified Euler polynomials equal to those of \(\rho\) outside a finite set. Use compatible reciprocity and local Langlands conventions throughout. Let \(D_v\) be the image of a decomposition group under \(\rho\). At a finite place use Frobenius-semisimple parameters, including the auxiliary \(\SL_2\).
+
+\begin{thm}\label{main}
+Under these hypotheses the following conclusions hold.
+\begin{enumerate}[label=\textup{(\roman*)}]
+\item At each infinite place the parameters agree. At each finite place the parameter of \(\Pi_v\) factors through \(D_v\) with trivial monodromy.
+\item At a finite place the parameters agree if \(D_v\) has an abelian normal subgroup with nilpotent quotient. This includes all tame places. More generally it suffices that every irreducible character of \(D_v\) be induced from a linear character of a subnormal subgroup.
+\item At all places they agree for \(n\le5\). With the discrete-place adjoint lifting of Gan and the ternary argument of Goel they agree for \(n\le7\). For \(v\nmid 2\) finite the latter bound extends to \(n\le9\).
+\end{enumerate}
+\end{thm}
+
+The field in this theorem need have no reality or polarization property. For totally real and CM base fields Goel's Theorem D(1) in \cite{solv} already gives the all-rank conclusion. For \(n=2\) see Martin--Ramakrishnan, Proposition 1.5 of \cite{mr}, and for \(n=2,3\) see Goel, Lemma 2.1 of \cite{groups}. We give details to isolate the dependencies on the field and the local test. There is no assumption about zeros in the critical strip. A weak match, even of a reducible representation, is a hypothesis here.
+
+We use the following established inputs in the normalizations of \cite[\S\S2.3--2.5]{groups}. Prime cyclic base change of unitary isobaric sums is compatible with local restriction at every place, and prime cyclic automorphic induction is compatible with induction. The standard and Rankin--Selberg functional equations have the local Langlands factors, including the local constants. For finite-image representations use Artin formalism, Brauer induction and Hecke functional equations. All comparisons below are identities of meromorphic functions. A local component of a unitary cusp is a sum on the parameter side of tempered blocks with real norm exponents strictly between \(-1/2\) and \(1/2\). Thus the standard factors, also after unitary twists, have no poles on \(\rh s\ge1/2\). Central characters agree by degree-one multiplicity one. We use Grunwald--Wang \cite[Theorem~2.2]{wang} for finitely many prescribed local characters of finite order, allowing the global order to enlarge. When the global exponent \(2,3\) or \(4\) is specified there is no special case.
+
+\section{Restricting to the correct finite group}
+For a finite-order character twist, take the quotient of the completed functions of the two candidates. It reduces to an exponential times a finite product of quotients of standard local factors. The quotient and its reciprocal are holomorphic on \(\rh s\ge1/2\). The same is true for the duals. Reflection therefore shows there is no divisor anywhere. In particular
+\begin{equation}\label{count}
+ \sum_{v\ {\rm omitted}}\operatorname{pole}_0 L_v(s,\Pi_v\otimes\chi_v)
+ =\sum_{v\ {\rm omitted}}\operatorname{pole}_0 L_v(s,\rho_v\otimes\chi_v).
+\end{equation}
+Here omit all infinite places and finitely many finite ones covering the discrepancies. At a matching finite place the parameters stay equal after any twist. This argument applies without change over every tower of prime cyclic extensions by base change.
+
+First pass to a totally imaginary quadratic extension, or retain the field if already totally imaginary. Take trivial twists at infinity and twists sufficiently ramified at all omitted finite places to kill both lists of inertia invariants. Each complex Artin place contributes \(n\). A character of \(\C^\times\) in the other parameter contributes
+\(\Gamma_\C(s+|m|/2+b+\im t)\), with \(m\in\Z\), \(|b|<1/2\), \(t\in\R\). Its pole count is at most one, with equality only at \(m=b=t=0\). Thus all these parameters are trivial. Downstairs this solves the complex places and gives a list of trivial and sign characters at each real place. Compare \eqref{count} for trivial infinity type and for sign at a single real place. The change at that place is the number of sign characters minus the number of trivial ones. The rank gives their sum. This recovers all infinite parameters.
+
+Now fix a finite place \(v\). On any cyclic tower and at any place \(w\) above \(v\), impose an arbitrary finite character there and sufficiently ramified characters at the other omitted finite places. By \eqref{count} the pole counts at \(w\) agree. One may also compare the entire local divisors. In the Weil--Deligne model this pole count is the algebraic multiplicity of eigenvalue one for Frobenius on \((\ker N)^{I_w}\) after the twist. If the Artin parameter is trivial and the twist there trivial, this multiplicity is \(n\). Hence \(N=0\), inertia acts trivially and semisimple Frobenius is the identity.
+
+For precision about the towers, the local kernel defines a finite Galois extension \(K/F_v\) with group \(D=D_v\). This group is solvable by the wild inertia, tame inertia and residue filtration. If \(H\le D\) is subnormal, refine a chain from \(D\) to \(H\) into normal steps of prime index. The corresponding tower ending in \(K^H\) can be realized as a tower of completions of a global cyclic tower. Indeed a local cyclic step of prime degree is cut out by a character of that prime order, which globalizes with the same order at the chosen place and with global exponent that prime. The choice of a completion and its identification is continued at each step. This construction imposes no Galois condition over the original global field on the top of the tower.
+
+Apply this first with \(H=1\). Triviality on \(K\) forces the original parameter to factor through \(D\), proving (i). Denote the resulting representation by \(U\), and write \(R\) for the original Artin representation on \(D\). For every subnormal \(H\) and linear character \(\lambda\) of \(H\) the same argument with \(\lambda^{-1}\) gives
+\begin{equation}\label{lin}
+ \langle U|_H,\lambda\rangle_H=\langle R|_H,\lambda\rangle_H .
+\end{equation}
+Indeed the pole count is now the dimension of the fixed space since the image is finite. Frobenius reciprocity proves the last criterion of (ii).
+
+\subsection{Detection by a single coset}
+There is a useful elementwise criterion. Fix \(g\in D\). Suppose \(H\le D\) is subnormal, contains \(g\), and the coset \(g[H,H]\) lies in one \(D\)-conjugacy class. Then \(\Tr U(g)=\Tr R(g)\). Indeed \eqref{lin} and Fourier inversion on \(H^{\rm ab}\) give equality of trace sums on that coset. Both traces are constant there.
+
+For an abelian \(A\triangleleft D\) with \(D/A\) nilpotent, take \(H=A\langle g\rangle\). It is subnormal since all subgroups of a finite nilpotent group are subnormal. The map
+\[
+ a\longmapsto aga^{-1}g^{-1}
+\]
+is a homomorphism on \(A\) whose image is normal in \(H\) and whose quotient in \(H\) is abelian. Its image is exactly \([H,H]\). Thus \(g[H,H]\) is already covered by conjugating by \(A\). This proves (ii). At a tame place inertia is cyclic and the quotient by inertia is cyclic.
+
+\section{From global tests to the local converse theorem}
+For a finite place \(v\) put \(k=F_v\). Call a test of degree \(j\) an irreducible finite-image representation \(\sigma\) of \(G_k\). We need a finite-image global representation \(\Sigma\) of the same degree restricting to \(\sigma\), with a weak unitary isobaric match \(\tau\) over \(F\) whose local parameter at \(v\) is \(\sigma\). We construct these tests in increasing degree. In particular the use of the result for \(\tau\) will always be at an already established rank.
+
+\begin{lem}\label{tests}
+If such tests are available for all \(1\le j\le h\), then \(U=R\) up to equivalence at \(v\) for \(n\le 2h+1\).
+\end{lem}
+\begin{proof}
+Compare \(\Pi\times(\tau\otimes\chi)\) and \(\rho\otimes\Sigma\otimes\chi\), using global finite-order \(\chi\) trivial at \(v\) and sufficiently ramified at every other finite discrepancy. Outside those discrepancies and \(v\) the parameters agree, including at infinity by (i) for both weak matches. At another finite discrepancy the two tensor parameters have finite image by (i), equal dimension and equal determinant. Their local gamma factors therefore coincide after sufficiently deep twisting, by Deligne's stability formula \cite{del}. In this use of the formula all monodromy has already disappeared. The underlying local additive character comes from one fixed nontrivial character of \(F\backslash\A_F\).
+
+Taking the ratio of global functional equations, or equivalently writing both equations with the same finite list of omitted factors, gives
+\begin{equation}\label{gamma}
+ \gamma(s,U\otimes\sigma,\psi_v)=\gamma(s,R\otimes\sigma,\psi_v).
+\end{equation}
+There is no need to divide by a value at a possible pole. The partial functions cancel as nonzero meromorphic functions. All finite-image parameters are tempered. Their local representations on \(\GL_n\) are generic with the same central character.
+
+An irreducible smooth Weil representation has finite inertia image. A power of Frobenius centralizes this image and hence acts by a scalar. An unramified complex twist makes that power act trivially, giving a finite-image test. Such twists translate \(s\) in \eqref{gamma}. For generic tests with nontrivial monodromy use multiplicativity of Rankin--Selberg gamma factors over the supercuspidal support, including the usual shifts within a segment. Consequently all the tests in the Jacquet--Liu local converse theorem \cite[Theorem~1.3]{jl} agree. This proves the lemma, with rank one already given by the central character.
+\end{proof}
+
+The same proof gives a useful supplement in arbitrary rank. We may perform the comparison over the cyclic tower realizing \(H\) and use a globalized test lifting the dual of any irreducible of \(H\) of dimension \(\le h\). To recover its multiplicity, use pole counting at \(s=0\) for the two tensor products. All local shifts are zero in the tempered finite-image description. The local factors on the reflected side are regular and nonzero at \(s=1\). Thus these multiplicities agree on \emph{every} subnormal \(H\), including \(H=D\). In particular, in the induction criterion of (ii) one may use any tested degree on the inducing subgroup. One can also remove all common constituents from both sides of \eqref{gamma} by multiplicativity. If the residual common rank is at most \(2h+1\), the same determinant and local converse proof applies.
+
+\subsection{Degrees one and two}
+The character case is Grunwald--Wang and class field theory. It already proves the claim in ranks at most three. For an imprimitive binary test, globalize the quadratic inducing field and then the inducing character at its unique completion above \(v\). Global induction is irreducible since the prescribed local induction is. Prime cyclic automorphic induction supplies the match.
+
+A primitive binary local test has projective group tetrahedral or octahedral, by solvability and the finite subgroups of \(\PGL_2(\C)\). Realize its projective extension by a quartic with the given local splitting field, using the faithful transitive degree-four action. Approximate the polynomial over \(F\) closely enough to preserve the local algebra by Krasner's lemma. The global splitting group is in \(S_4\), containing the prescribed decomposition group. The projective embedding at \(v\) extends to \(S_4\) up to conjugacy. In the tetrahedral case one can see this using the normal Klein four, whose projective normalizer is the octahedral group and induces all automorphisms of \(A_4\). In the octahedral case the decomposition group already equals the global one.
+
+Tate's projective lifting theorem \cite[Theorem~5.4]{cm} gives a continuous finite-image linear lift. Correct the scalar discrepancy at \(v\) by a global finite character. Langlands--Tunnell supplies a weak match for this solvable binary test and the case already proved in rank two determines its component at \(v\). Lemma~\ref{tests} now proves the assertion through rank five, independently of ternary transfer.
+
+\section{Ternary tests}
+For an imprimitive ternary test choose its inducing cubic extension and a character there. An irreducible local cubic polynomial can be approximated over \(F\), giving a cubic field with the specified single completion. Globalize its character. The induction matches by cubic automorphic induction of characters, including the nonnormal case \cite[\S2.5]{groups}. Equivalently, the character tests in the \(\GL_3\) converse theorem are the Hecke functions of that character times the norm pullback. No test can be a norm power since this would make the inducing character extend to the base, contradicting local irreducibility. The induction constants for a trace-compatible additive character have product one.
+
+\subsection{The primitive projective group}
+Let \(G\subset\PGL_3(\C)\) be the projective image of a primitive ternary local test. It is finite solvable. A minimal nontrivial normal subgroup \(V\) is elementary abelian. Commutators of lifts give a \(G\)-invariant alternating pairing into the scalar cube roots of unity. If this pairing vanished, simultaneous eigenspaces of the commuting lifts would be permuted transitively. A single eigenspace would give a scalar subgroup and more than one would contradict primitivity. Hence the pairing is nondegenerate by minimality and \(V\) is a 3-group. The distinct projective lifts are linearly independent in the matrix algebra, as conjugation by \(V\) acts on them with distinct characters. This gives \(|V|=9\) and a basis of the whole matrix algebra. The projective centralizer of \(V\) is \(V\) itself, since the scalar commutators of a centralizing lift can be cancelled using the pairing, after which the lift commutes with the basis.
+
+Thus \(S=G/V\) acts faithfully and irreducibly on \(V\) in \(\SL_2(\F_3)\). The wild image is nontrivial. Otherwise there is a cyclic normal subgroup with cyclic quotient, and its intersection with \(V\) would be an invariant line. A nontrivial normal wild subgroup disjoint from \(V\) would centralize \(V\). Hence the residue characteristic is three and the wild image contains \(V\). An irreducible subgroup \(S\) has no nontrivial normal 3-subgroup, by taking fixed vectors. Thus the wild image equals \(V\), and \(S\) is cyclic-by-cyclic.
+
+A generator of a cyclic normal subgroup of \(S\) with cyclic quotient has order prime to three. If it is scalar then \(S\) is abelian and irreducibility embeds it into the norm-one torus of \(\F_9\), giving \(C_4\). Otherwise the subgroup is a nonsplit torus of order four, whose normalizer in \(\SL_2(\F_3)\) is \(Q_8\). For instance the centralizer has four elements and inversion is effected by field conjugation times a scalar of norm \(-1\), with square \(-I\). The possibilities are
+\begin{equation}\label{groups}
+ G=V\rtimes S,\qquad S=C_4\quad\text{or}\quad Q_8.
+\end{equation}
+For splitting, a lift of the central element \(-I\) of \(S\) squares into \(V\) and fixes its square, hence has order two. The set of all such lifts is a single \(V\)-orbit with trivial stabilizers because multiplication by two is invertible on \(V\). The centralizer of one lift therefore maps isomorphically to \(S\).
+
+\subsection{Globalizing the complement}
+In the cyclic case the prescribed quotient map \(G_k\to C_4\) extends to \(G_F\) by Grunwald--Wang. In the quaternion case we detail the argument, since lifting two arbitrary quadratic characters globally could add a Brauer obstruction.
+
+\begin{lem}\label{quat}
+Each surjection \(G_k\to Q_8\) at a finite place is the restriction of a surjection \(G_F\to Q_8\), for a fixed embedding of the decomposition group.
+\end{lem}
+\begin{proof}
+Write \(a,b\in k^\times/k^{\times2}\) for the two characters of the quotient in the ordered basis corresponding to \(\mathbf i,\mathbf j\). The obstruction in \(\operatorname{Br}(k)[2]\) is
+\begin{equation}\label{quatclass}
+ (a,a)+(a,b)+(b,b)=(-a,-b)+(-1,-1).
+\end{equation}
+Indeed the section \((x,y)\mapsto\mathbf i^x\mathbf j^y\) has central sign exponent \(xx'+yx'+yy'\) on a pair of arguments. Use Kummer theory, symmetry of the quaternion symbol and \((a,a)=(a,-1)\). By the given lift the obstruction vanishes. Thus the local Hamilton algebra \((-1,-1)_k\) contains two orthogonal pure quaternions \(u,v\) with squares \(-a,-b\) for chosen representatives. This uses that quaternion algebras of the same Brauer class are isomorphic. The pure subspace is the trace-zero subspace, with the ordinary three-variable dot product in the Hamilton basis, also in the split case.
+
+Approximate \(u,v\) by pure quaternions \(x,y\) in \((-1,-1)_F\). Take
+\[
+ y'=y-\frac{x\cdot y}{x\cdot x}x,\qquad A=x\cdot x,\qquad B=y'\cdot y'.
+\]
+The two norms stay nonzero with the prescribed local square classes since those classes are open. The anticommuting pair \(x,y'\) realizes the isomorphism \((-A,-B)_F\simeq(-1,-1)_F\). Thus the obstruction \eqref{quatclass} for \(A,B\) vanishes over \(F\), giving a lift. Its restriction differs from the desired map by a central quadratic character, which extends by square-class approximation. Multiply by that character. The result is automatically surjective by the local image.
+\end{proof}
+
+\subsection{Globalizing the plane and obtaining its cusp}
+Let \(M/F\) be the complement extension constructed above, with group \(S\) and a unique completion above \(v\). Write the prescribed local map as \((c_v,\theta_v)\) in \eqref{groups}, where \(c_v\) is a 1-cocycle for the action through \(\theta_v\). We claim that
+\[
+ H^1(F,V)\longrightarrow H^1(k,V)
+\quad\text{is onto}.
+\]
+Indeed \(V\) is a summand of a finite sum of regular \(\F_3[S]\)-modules since \(3\nmid |S|\). For the regular module, Shapiro's lemma identifies the map with restriction of cubic characters from \(M\) to its completion, which is onto by Grunwald--Wang. Here the decomposition group is all of \(S\), so there is just one summand locally. Project to \(V\). Choose a global cocycle and subtract a coboundary to match the actual local cocycle. Combining with the complement gives a global map onto \(G\) with the prescribed local image. Compose with the given projective embedding, apply Tate's lifting theorem and correct by a finite character as before.
+
+The projective field has a finite decomposition group containing \(V\), so Goel's Lemma 6.1 \cite{groups} applies. We recall the argument in this special case to make clear where the discrete component enters. Let \(P\) be the projective field, and take a chain
+\[
+ 1=S_0\triangleleft S_1\triangleleft\cdots\triangleleft S_t=S
+ \quad\text{of steps of index two},\qquad
+ F_i=P^{V\rtimes S_i}.
+\]
+Over \(F_0=M\) the linear representation is irreducible by the matrix basis above. The preimage of a line of the plane has commuting lifts with three distinct weight lines permuted transitively by the plane. This realizes induction along a cyclic cubic, giving a cusp. The local representation at the chosen completion is likewise irreducible.
+
+At each quadratic step \(F_{i-1}/F_i\) the upper cusp is invariant by multiplicity one. Choose a cuspidal descent with the prescribed determinant, possible uniquely since the degree is odd. Its central character has finite order. At the specified place the parameter remains irreducible because it restricts over \(M\) to the original irreducible parameter. This gives the finite discrete component required in Gan's Theorem 1.2. Theorems 1.2 and 1.3 of \cite{gan} now supply the unitary isobaric weak adjoint of the descent.
+
+To identify that adjoint at good places observe that every nonidentity element of \(S\) acts freely on nonzero plane weights. Over \(F_i\) the finite adjoint is a sum of orbit inductions of those weights. Their automorphic matches are cuspidal by successive cyclic induction since at each step the two conjugate orbits are distinct. Over \(F_{i-1}\) every pair of upper constituents is exchanged by the quadratic action, with no invariant constituent. The base change of the weak adjoint equals this upper sum by strong multiplicity one. Each pair therefore comes from its unique cyclic induction, identifying the weak adjoint over \(F_i\).
+
+At a good nonsplit place the desired projective element is conjugate into \(S_i\) and has order \(d=2\) or \(4\), since \(1-s\) is invertible on \(V\) for \(s\ne1\). The endomorphism trace is one by the action on the matrix basis. Thus both trace moduli are one, using the square spectra to see all roots are unitary. Divide the two spectra by the same scalar of modulus one making the desired one a list of \(d\)-th roots of unity. The identical squares give the same property for the descent. For \(d=2\) the trace constraint leaves one or two negatives and determinant fixes the choice. For \(d=4\) the squares fix the real and imaginary counts. A Gaussian integer of modulus one lies on one axis, determined by the odd count. Reversing its sign changes one root and the determinant. This proves equality at the good places. Split places follow from the preceding step. The rank-three result of Lemma~\ref{tests} with \(h=1\) gives all places for that step. This completes the induction and globalizes each ternary test. The lemma with \(h=3\) proves the assertion through rank seven.
+
+\section{Odd residue characteristic}
+Suppose the residue characteristic \(p\) is odd. A primitive irreducible test of degree four cannot occur. Indeed its restriction to the normal wild image must be isotypic by primitivity. Each irreducible of that \(p\)-group has degree a power of \(p\) dividing four and hence degree one. The wild image acts by scalars. Now the inertia image modulo scalars is cyclic, so its lifts commute. Again primitivity implies inertia acts by scalars. The projective image would be cyclic, which is impossible in an irreducible of degree greater than one.
+
+An imprimitive four is induced from a binary over a quadratic or a line over a quartic. In the quartic case the transitive permutation group is a 2-group. Indeed the other two transitive possibilities, \(A_4\) and \(S_4\), have no nontrivial normal odd \(p\)-subgroup and cannot have cyclic inertia with cyclic quotient. Thus the point stabilizer is reached by a chain of two index-two steps. By transitivity of induction the test again arises from an irreducible binary over a quadratic. Globalize that quadratic, then the binary test over it as above, then apply cyclic induction. Irreducibility at \(v\) ensures the conjugates are distinct. The rank-four match is strong by the rank-five case of the theorem. Lemma~\ref{tests} with \(h=4\) proves the last assertion of Theorem~\ref{main}.
+
+\section{Scope and boundary}
+For a concrete consequence, if an \(S_5\)-extension of any number field has weak isobaric matches for all ordinary irreducibles, then it has the full local correspondence for each of them. The dimensions are \(1,1,4,4,5,5,6\). The two ranks four and five need only binary tests. If the six is obtained by quadratic induction from a matched three over the sign field, prime cyclic compatibility treats that six directly. The same observation covers the ordinary \(A_5\) list.
+
+For larger ranks the character criterion continues to operate regardless of the global group or rank. The argument for the odd-prime extension breaks down for primitive dyadic fours. Globalizing only the projective parameter of such a test, or matching it up to signs that vary with the prime, would leave discrepancies in infinitely many Euler factors of the Rankin--Selberg comparison. No such substitution is made here.
+
+\subsection*{Machine verification}
+The separate Lean development through \texttt{RecoveryIso.lean} proves the finite-group implication for an abelian normal subgroup with nilpotent quotient. Starting from equality of dimensions of the twisted fixed spaces, it gives an actual representation isomorphism. The proof uses Fourier inversion on the abelianization, the cyclic preimage calculation and induction on the kernel of an intertwiner. The latter argument also proves the general finite-group character criterion over \(\C\). The extension in \texttt{RecoveryIndex.lean} allows bounded induction degrees, as explained in the companion paper on permutation groups. The global hypotheses, algebraic number theory and analytic transfer theorems are outside these checks.
+
+\begin{thebibliography}{9}\small
+\bibitem{cm} F. Calegari and B. Mazur, \href{https://math.uchicago.edu/~fcale/papers/calmazur2.pdf}{Nearly ordinary Galois deformations over arbitrary number fields}, Theorem 5.4.
+\bibitem{del} P. Deligne and G. Henniart, \href{https://publications.ias.edu/sites/default/files/Number43.pdf}{Sur la variation, par torsion, des constantes locales d'\'equations fonctionnelles de fonctions \(L\)}, Invent. Math. 64 (1981).
+\bibitem{gan} W. T. Gan, \href{https://arxiv.org/abs/2512.08307v3}{Triality and adjoint lifting for GL3}, v3, Theorems 1.2 and 1.3.
+\bibitem{groups} D. Goel, \href{https://hexagonmath.org/pdf/2612.02011v1}{Finite group rules break the base-change barrier in Artin's (1923) conjecture}, preprint, 14 December 2026. See \S\S2.3--2.6 and Lemma 6.1.
+\bibitem{solv} D. Goel, \href{https://hexagonmath.org/pdf/2612.02004v1}{Langlands base change breaks the normality barrier in solvable extensions}, preprint, 14 December 2026. See \S6.
+\bibitem{jl} H. Jacquet and B. Liu, \href{https://arxiv.org/abs/1601.03656}{On the local converse theorem for \(p\)-adic \(\GL_n\)}, Theorem 1.3.
+\bibitem{mr} K. Martin and D. Ramakrishnan, \href{https://kimballmartin.github.io/papers/comparing-artin.pdf}{A comparison of automorphic and Artin \(L\)-series of \(\GL(2)\)-type agreeing at degree one primes}, Proposition 1.5.
+\bibitem{wang} S. Wang, \href{https://arxiv.org/abs/1401.0389}{Grunwald--Wang theorem, an effective version}, Theorem 2.2.
+\end{thebibliography}
+\end{document}

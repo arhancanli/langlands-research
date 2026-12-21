@@ -1,0 +1,5 @@
+PASS 90 supported matrices, 30 killed by a central commutator
+PASS 60 order-four generators with either line giving the square root
+PASS 180 choices at orders six and ten fail the equality as required
+PASS {'minimal ordinary four': 4, 'minimal plane': 18, 'minimal spin four': 4, 'ordinary': 6316, 'spin': 1741} 38544 dimension-sensitive inequalities
+PASS 120 pole sizes and 14640 equality vectors for the plane order

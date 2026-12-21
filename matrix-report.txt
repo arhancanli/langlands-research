@@ -1,0 +1,61 @@
+Lean (version 4.35.0, arm64-apple-darwin24.6.0, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)
+56a005855ea17e0b0958f73ec801ae140b0a1679
+'QV.Tree.Geometry.product' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QV.Tree.Geometry.realizes' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QV.Tree.Geometry.presentation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QV.Dual.transform' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QV.Tree.Geometry.satake_sphere' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QV.Tree.Geometry.satake_generator' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QV.Tree.Geometry.characterization' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QV.Tree.Geometry.all_characters' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QV.Tree.Geometry.same_character' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QV.Tree.Geometry.euler_polynomial' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QV.BT.Discrete.disp_inv' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QV.BT.Discrete.stabilizer' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QV.BT.Discrete.cartan' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QV.BT.Discrete.double_coset' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QV.BT.Discrete.pairs' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QV.BT.Discrete.Digits.covers' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QV.BT.Discrete.Digits.spherical_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QV.BT.Qp.all_operators' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QV.BT.Qp.generator' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QV.BT.Discrete.faithful' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QV.BT.Discrete.Digits.projective_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QV.BT.Discrete.iwasawa' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QV.BT.Discrete.height_translate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QV.BT.Discrete.Digits.kernel_image' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QV.BT.Discrete.Digits.convolution' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QV.BT.Qp.satake_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QV.BT.Qp.pgl_characterization' depends on axioms: [propext, Classical.choice, Quot.sound]
+Replaying 50768 declarations from an empty kernel at trust level 0
+Axioms [Classical.choice, Quot.sound, propext]
+PASS QV.BT.Discrete.disp_mul
+PASS QV.BT.Discrete.disp_inv
+PASS QV.BT.Discrete.stabilizer
+PASS QV.BT.Discrete.cartan
+PASS QV.BT.Discrete.double_coset
+PASS QV.BT.Discrete.scalar_trivial
+PASS QV.BT.Discrete.dist_triangle
+PASS QV.BT.Discrete.pairs
+PASS QV.BT.Discrete.Digits.covers
+PASS QV.BT.Discrete.Digits.injective
+PASS QV.BT.Discrete.Digits.inward
+PASS QV.BT.Discrete.Digits.spherical_iff
+PASS QV.BT.Qp.reduction
+PASS QV.BT.Qp.degree
+PASS QV.BT.Qp.all_operators
+PASS QV.BT.Qp.generator
+PASS QV.BT.Discrete.action_kernel
+PASS QV.BT.Discrete.faithful
+PASS QV.BT.Discrete.Digits.projective_iff
+PASS QV.BT.Discrete.iwasawa
+PASS QV.BT.Discrete.height_translate
+PASS QV.BT.Discrete.height_bounds
+PASS QV.BT.Discrete.Digits.kernel_injective
+PASS QV.BT.Discrete.Digits.kernel_image
+PASS QV.BT.Discrete.Digits.convolution
+PASS QV.BT.Discrete.Digits.wave_eigen
+PASS QV.BT.Discrete.Digits.normalized
+PASS QV.BT.Discrete.Digits.satake_integral
+PASS QV.BT.Qp.satake_sum
+PASS QV.BT.Qp.pgl_characterization

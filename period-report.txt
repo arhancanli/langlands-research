@@ -1,0 +1,43 @@
+Lean (version 4.35.0, arm64-apple-darwin24.6.0, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)
+56a005855ea17e0b0958f73ec801ae140b0a1679
+Replaying 47290 declarations from an empty kernel at trust level 0
+Axioms [Classical.choice, Quot.sound, propext]
+PASS QV.Period.three_bound
+PASS QV.Period.combine_rates
+PASS QV.Period.find_inner_exponent
+PASS QV.Period.propagate
+PASS QV.Period.Rate.mono
+PASS QV.Period.Fast.mono
+PASS QV.Period.open_good
+PASS QV.Period.closed_good
+PASS QV.Period.propagate_domain
+PASS QV.Period.uniform_fast
+PASS QV.Period.analytic_limit
+PASS QV.Period.Ratios.ne
+PASS QV.Period.blend_const
+PASS QV.Period.blend_sub
+PASS QV.Period.blend_add
+PASS QV.Period.blend_mode
+PASS QV.Period.blend_kill
+PASS QV.Period.blend_polynomial
+PASS QV.Period.blend_holo
+PASS QV.Period.blend_estimate
+PASS QV.Period.Rate.weaken
+PASS QV.Period.Rate.difference
+PASS QV.Period.Rate.accel
+PASS QV.Period.rate_of_tail
+PASS QV.Period.accelerated_fast
+PASS QV.Period.accelerated_growth
+PASS QV.Period.exp_decay_zero
+PASS QV.Period.continuation_from_expansion
+PASS QV.Period.window_holo
+PASS QV.Period.window_growth
+PASS QV.Period.residue_transfer
+PASS QV.Period.separate
+PASS QV.Period.signs
+PASS QV.Period.two_numerators
+PASS QV.Period.endpoint_cancel
+PASS QV.Period.endpoints_bound
+PASS QV.Period.series_majorant
+PASS QV.Period.series_holo
+PASS QV.Period.shift_series

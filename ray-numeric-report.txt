@@ -1,0 +1,8 @@
+ordinary class number one, pivot and deletion tests: 512 moduli, h=2073600000, h*=911328244
+ratio Euler values and derivatives: 6480 signed pairs, max discrepancy 7e-40
+Q(sqrt(5)), f=(29), 25 primitive characters, 12 non-norm
+  balanced ideal count 388 through norm 899, asymmetric error 2.48e-16, Hurwitz error 1.14e-15, wrong-sign control 0.85
+  finite M=16, m=4, |mean|=0.73592828, second=0.61695920, ratio=0.87783834
+Q(sqrt(5)), f=(41), 39 primitive characters, 20 non-norm
+  balanced ideal count 548 through norm 1271, asymmetric error 6.75e-16, Hurwitz error 1.23e-15, wrong-sign control 1.05
+  finite M=22, m=4, |mean|=0.76636883, second=0.73272386, ratio=0.80155869

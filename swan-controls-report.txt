@@ -1,0 +1,4 @@
+monodromy cancellation and normalized formula 540
+summand multisets 54027 test signatures 49991 two possible final labels 4036
+F8 tame GL3, trace [1, 0, 0, 1, 0, 1, 1] Gauss factors (0, 2, 2, 0, 2, 0) (-2, -2, -2, 0, -2, 0) product 8; swapping cancels
+two-equation labels 4 places 7 roots; repeated roots, hidden swap and forbidden-order controls passed

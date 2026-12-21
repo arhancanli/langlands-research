@@ -1,0 +1,40 @@
+Unit orbit with lambda + 1/lambda = 6, v = 0.84, 104 digits
+D*N =         28    abs error 2.8899        scaled 18.67778
+D*N =        448    abs error 1.8084        scaled 114.02891
+D*N =       7168    abs error 1.0446        scaled 758.04143
+D*N =     114688    abs error 0.62481       scaled 5664.69723
+D*N =    1835008    abs error 0.34544       scaled 41100.72643
+D*N =   29360128    abs error 0.027908      scaled 45032.34471
+D*N =  469762048    abs error 0.0053265     scaled 119335.96256
+D*N = 7516192768    abs error 0.00094318    scaled 298610.95826
+D*N = 120259084288    abs error 7.2754e-5     scaled 330001.29599
+D*N = 1924145348608    abs error 1.138e-6      scaled 74769.27971
+D*N = 30786325577728    abs error 4.0778e-7     scaled 391603.48508
+D*N = 492581209243648    abs error 5.1751e-9     scaled 73187.09799
+Max scaled coefficient error 551206.3
+Largest ratios to the computed majorants, pair and total 0.00616683 0.00322875
+Comparison of complex-ray Laplace integration with Mellin inversion
+v=0.84   four comparisons, largest absolute discrepancy 1.28413e-14
+v=10   four comparisons, largest absolute discrepancy 5.36258e-15
+v=78   four comparisons, largest absolute discrepancy 1.39645e-15
+v=210   four comparisons, largest absolute discrepancy 1.10328e-15
+Under-resolved 1024-square real grid error, v=.84, constant mode 0.00310747
+Direct lattice samples on the sign-projected kernel, k=1, l=-1
+v=0.84 mod 1 T= 15      723 samples  error 0.29233  reversed phase 0.16149
+v=0.84 mod 1 T= 60    11564 samples  error 0.0011659  reversed phase 0.15005
+v=0.84 mod 1 T=180   104068 samples  error 0.0022871  reversed phase 0.1504
+v=0.84 mod 1 T=360   416271 samples  error 0.0001122  reversed phase 0.15017
+v=0.84 mod 3 T= 15       80 samples  error 0.80337  reversed phase 0.66415
+v=0.84 mod 3 T= 60     1285 samples  error 0.027623  reversed phase 0.13482
+v=0.84 mod 3 T=180    11562 samples  error 0.021387  reversed phase 0.15483
+v=0.84 mod 3 T=360    46254 samples  error 0.00033848  reversed phase 0.15012
+v=210 mod 1 T= 15      723 samples  error 3.3685e-05  reversed phase 0.0025827
+v=210 mod 1 T= 60    11564 samples  error 5.2448e-09  reversed phase 0.0025551
+v=210 mod 1 T=180   104068 samples  error 3.558e-11  reversed phase 0.0025551
+v=210 mod 1 T=360   416271 samples  error 1.8741e-12  reversed phase 0.0025551
+v=210 mod 3 T= 15       80 samples  error 0.00059927  reversed phase 0.0021859
+v=210 mod 3 T= 60     1285 samples  error 4.3691e-06  reversed phase 0.0025517
+v=210 mod 3 T=180    11562 samples  error 1.9452e-08  reversed phase 0.0025551
+v=210 mod 3 T=360    46254 samples  error 2.2472e-10  reversed phase 0.0025551
+Numerical controls passed. The coarse real-grid result is not an accuracy test.
+The computations do not test continuation in w.

@@ -1,0 +1,7 @@
+PASS S4 x S3 order 144 subgroups 372 subgroup-element pairs 3812 indices [(1, 2772), (3, 1040)]
+PASS S3 wreath S2 order 72 subgroups 112 subgroup-element pairs 826 indices [(1, 826)]
+PASS AGL(1,5) x S2 order 40 subgroups 40 subgroup-element pairs 258 indices [(1, 258)]
+PASS AGL(1,7) order 42 subgroups 26 subgroup-element pairs 162 indices [(1, 162)]
+PASS four ambient models 550 subgroups with repeats, 5058 pairs
+PASS negative control S4 tested subgroups 7 maximum index 1 nonmatching elements 12
+PASS negative control AΓL(1,8) tested subgroups 18 maximum index 4 nonmatching elements 112

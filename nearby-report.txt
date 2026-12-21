@@ -1,0 +1,52 @@
+Lean (version 4.35.0, arm64-apple-darwin24.6.0, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)
+56a005855ea17e0b0958f73ec801ae140b0a1679
+Replaying 27484 declarations from an empty kernel at trust level 0
+Axioms [Classical.choice, Quot.sound, propext]
+PASS QV.Nearby.floor_bound
+PASS QV.Nearby.lower_small
+PASS QV.Nearby.upper_small
+PASS QV.Nearby.lower_h_one
+PASS QV.Nearby.upper_h_one
+PASS QV.Nearby.range_lower
+PASS QV.Nearby.range_upper
+PASS QV.Nearby.lower_index
+PASS QV.Nearby.upper_index
+PASS QV.Nearby.remove_multiples
+PASS QV.Nearby.lower_coefficient
+PASS QV.Nearby.upper_coefficient
+PASS QV.Nearby.exclude_one
+PASS QV.Nearby.lower_selection
+PASS QV.Nearby.upper_selection
+PASS QV.Nearby.perturbation_length
+PASS QV.Nearby.trace_invisible
+PASS QV.Nearby.product_field
+PASS QV.Nearby.omitted_product
+PASS QV.Nearby.omitted_coefficient
+PASS QV.Nearby.first_change_coeff
+PASS QV.Nearby.root_reduce
+PASS QV.Nearby.root_unique
+PASS QV.Nearby.root_weight
+PASS QV.Nearby.leading_residue
+PASS QV.Nearby.leading_nonzero
+PASS QV.Nearby.product_linear
+PASS QV.Nearby.change_polynomial
+PASS QV.Nearby.units_product
+PASS QV.Nearby.unit_nodes
+PASS QV.Nearby.matrix_recover
+PASS QV.Nearby.submodule_recover
+PASS QV.Nearby.distinguish_node
+PASS QV.Nearby.response_sum
+PASS QV.Nearby.diff_mem
+PASS QV.Nearby.response_top
+PASS QV.Nearby.diff_power
+PASS QV.Nearby.mixed_low
+PASS QV.Nearby.mixed_top
+PASS QV.Nearby.shifted_top
+PASS QV.Nearby.extract_shift
+PASS QV.Nearby.extract_scale
+PASS QV.Nearby.card_bound
+PASS QV.Nearby.large_order_generator
+PASS QV.Nearby.common_basis
+PASS QV.Nearby.common_span
+PASS QV.Nearby.detect_scale
+PASS QV.Nearby.detect_shift
