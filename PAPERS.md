@@ -2,6 +2,14 @@
 
 These are unrefereed drafts. The Lean links list selected statements. Several articles share an argument or verification guide. External theorems and the passage from the written argument to the formal hypotheses need separate scrutiny.
 
+## Global function fields
+
+The first question is ellipticity of cuspidal parameters at arbitrary level. The differential argument is conditional on an identification of the actual automorphic module with the required geometric structure.
+
+| Manuscript | Pages | Source | Review | Lean |
+|---|---:|---|---|---|
+| [A differential criterion for ellipticity](claims/pure.pdf) | 10 | [TeX](claims/pure.tex) | [Guide](claims/20261221-pure.md) | [Theorems](pure.roots) |
+
 ## Local converse theorems
 
 The papers study depth restrictions for supercuspidal twists. The local field arguments and comparisons with Langlands parameters remain open to review.

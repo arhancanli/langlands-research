@@ -1,0 +1,337 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=29mm,top=27mm,bottom=27mm,headheight=14pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs,xcolor,fancyhdr,microtype,enumitem}
+\definecolor{ink}{HTML}{172940}
+\definecolor{teal}{HTML}{086A68}
+\usepackage[colorlinks=true,linkcolor=teal,urlcolor=teal,citecolor=teal,pdftitle={A differential criterion for ellipticity},pdfauthor={Research draft}]{hyperref}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\footnotesize\color{teal}\textsc{Langlands research}\enspace / \enspace Global function fields}
+\fancyhead[R]{\footnotesize\color{ink}Review draft \enspace 21 December 2026}
+\fancyfoot[L]{\footnotesize\color{ink}A differential criterion for ellipticity}
+\fancyfoot[R]{\footnotesize\color{ink}\thepage}
+\renewcommand{\headrulewidth}{0.35pt}
+\setlength{\parskip}{3pt}
+\setlength{\parindent}{1em}
+\setlist{itemsep=3pt,topsep=4pt,leftmargin=1.6em}
+\setlength{\emergencystretch}{1.8em}
+\allowdisplaybreaks[2]
+\newtheorem{thm}{Theorem}
+\newtheorem{lem}[thm]{Lemma}
+\newtheorem{cor}[thm]{Corollary}
+\newtheorem{prop}[thm]{Proposition}
+\newcommand{\A}{\mathbb A}
+\newcommand{\C}{\mathbb C}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\OO}{\mathcal O}
+\newcommand{\GL}{\mathrm{GL}}
+\newcommand{\authnote}[1]{{\small\noindent\color{teal}#1\par}}
+\newcommand{\F}{\mathbb F}
+\newcommand{\SL}{\mathrm{SL}}
+
+\newcommand{\jj}{\mathfrak j}
+\newcommand{\ttt}{\mathfrak t}
+\newcommand{\DD}{\mathcal D}
+\newcommand{\mm}{\mathfrak m}
+\newcommand{\Exc}{\operatorname{Exc}}
+\newcommand{\Hom}{\operatorname{Hom}}
+\newcommand{\Lie}{\operatorname{Lie}}
+\newcommand{\Spec}{\operatorname{Spec}}
+\newcommand{\Ad}{\operatorname{Ad}}
+\newcommand{\Sym}{\operatorname{Sym}}
+\newcommand{\Frob}{\operatorname{Fr}}
+\newcommand{\DF}{\mathcal F}
+\newcommand{\Y}{\mathcal Y}
+\newcommand{\LL}{\check G}
+\newcommand{\QC}{\operatorname{QCoh}}
+\newcommand{\Der}{\operatorname{D}^{\mathrm{der}}}
+\newcommand{\GLie}{\check{\mathfrak g}}
+\begin{document}
+\begin{center}
+{\Large\bfseries\color{ink}A differential criterion for ellipticity\par}
+\medskip
+{\small\color{teal}Pure excursion parameters at arbitrary finite level}
+\end{center}
+\authnote{Research draft, 21 December 2026. The application to ramified functions is conditional on the local input in Section~\ref{sec:input}. Independent verification is pending.}
+
+\begin{abstract}
+Near a pure semisimple parameter on an open curve, the arithmetic stack admits a smooth chart with the adjoint representation of the parameter centralizer as slice. We show that a sheaf with a flat connection on this stack, with finite sections over the excursion algebra, has completed sections of the form $(k[[\ttt]]\otimes E)^\Delta$ for a Cartan space $\ttt$, a finite linear group $\Delta$ and a finite-dimensional representation $E$. The proof uses quantum Hamiltonian reduction, including at singular points of the coarse quotient. In particular, a nonzero finite-dimensional submodule forces a finite parameter centralizer. We apply this criterion conditionally to the weight-zero case of ellipticity for ramified cusp forms.
+\end{abstract}
+
+\section{The ramified input and the conclusion}\label{sec:input}
+
+Let $U$ be a smooth geometrically connected curve over $\F_q$, with smooth completion $X$. Put $k=\overline{\Q}_\ell$, $\ell\nmid q$, and take $G$ split connected semisimple with dual group $\LL$ over $k$. Write
+\[
+ \Y=\mathrm{LS}^{\mathrm{arithm}}_{\LL}(U),\qquad
+ A=\Exc(U,\LL),\qquad Y=\Spec A.
+\]
+Work componentwise with the arithmetic fixed points of the stack of local systems with restricted variation as in \cite[Sections 3--4]{GLiR}. We can also bound wild ramification. On each component the stack is a quotient of a derived affine by a reductive group. Its functions are classical. Its classical truncation has good moduli space $Y$.
+
+Let $\sigma$ be a semisimple Weil parameter with reductive Zariski closure and let $y\in Y(k)$ be its point. We call it \emph{pure} here if $\Ad\sigma$ on $\GLie=\Lie\LL$ is punctually pure of weight zero. One fixed complex realization suffices. Write
+\[
+ J=Z_{\LL}(\sigma),\qquad \jj=\Lie J,\qquad
+ \ttt=\Lie T,\qquad \Delta=\operatorname{im}\big(N_J(T)\to\GL(\ttt)\big),
+\]
+where $T$ is a maximal torus of $J^\circ$. The geometric group has normal Zariski closure inside a reductive group, hence its closure is also reductive. The centralizer $J$ is reductive, possibly disconnected, and $\Delta$ is finite. In this setting ellipticity means that $J$ is finite.
+
+\begin{thm}\label{th:local}
+Let $\sigma$ be pure. On the inverse image of a neighborhood of $y$ suppose a quasi-coherent sheaf $\DF$ on the stack has the structure of a left $\DD$-module. It suffices on a smooth quotient chart to have a flat connection strongly equivariant for the chart group. Suppose its sections $M$ are finite over the coarse base near $y$. There is an identification of completed rings and an isomorphism of completed modules
+\begin{equation}\label{eq:model}
+ \widehat{A}_y \simeq k[[\ttt]]^\Delta,\qquad
+ \widehat M_y \simeq (k[[\ttt]]\otimes_k E)^\Delta
+\end{equation}
+for a finite-dimensional $\Delta$-representation $E$. In particular $\widehat M_y$ is torsion-free and is maximal Cohen--Macaulay if nonzero. If a nonzero finite-dimensional submodule of $M$ is supported at $y$, then $J$ is finite.
+\end{thm}
+
+Here $k[[\ttt]]$ denotes completion of the polynomial ring on $\ttt$ at the origin. The statement also applies to one cohomology sheaf of a complex of $\DD$-modules under the same finiteness condition.
+
+\subsection*{The input from shtukas}
+Let $D$ be a finite level on $X$ with support the complement of $U$, and set
+\[
+ C_D=C_c\big(G(\F_q(X))\backslash G(\A)/K_D,k\big),
+\]
+where $K_D$ is the full congruence subgroup. We distinguish the following input from all the consequences proved here.
+
+\smallskip
+\noindent\textbf{Hypothesis $\mathsf{D}_y$.}
+On the inverse image of an affine neighborhood of $y$ in $Y$, the full module $C_D$ localized to that neighborhood is the degree-zero cohomology of global sections of a complex whose restriction to the smooth locus comes from a left $\DD$-module complex on the stack. The identification intertwines functions on the parameter stack with the excursion action, including the usual unramified Hecke operators. An identification after a common pointed \'etale neighborhood of the coarse bases suffices.
+\smallskip
+
+This is a local version of the structure suggested in \cite[Section 0.7.4]{GLR}. There the object is called $\mathrm{Drinf}$ and the structure is a derived $\DD$-module in the sense of \cite[Definition 4.2.9]{Be}. On a smooth open the ordinary and derived notions agree. We use only the smooth open constructed below. An identification of the full compactly supported space is essential. Passing to a cuspidal summand before acquiring a connection would require a separate compatibility argument.
+
+\begin{cor}\label{cor:cusp}
+Let $\sigma$ be the pure semisimple excursion parameter of a nonzero cusp eigenfunction at level $D$. Under $\mathsf{D}_y$, $\sigma$ is elliptic. Thus $\sigma$ with the trivial Arthur $\SL_2$ is an elliptic enhancement in this case.
+\end{cor}
+
+\begin{proof}
+The space $C_D$ is finite over a spherical Hecke algebra at a single place in $U$ by \cite[Proposition 1 and Theorem 2]{Xue}. Its action comes from the coarse base, so the same generators suffice over that base. On the smooth neighborhood in Lemma~\ref{lem:slice}, global sections are exact on quasi-coherent sheaves by reductivity and affineness of the quotient presentation. In particular we can take the degree-zero cohomology sheaf of the complex in $\mathsf{D}_y$. The required finiteness survives localization and \'etale base change.
+
+The excursion eigenline is supported at $y$. For clarity, the discrete excursion functions surject onto the bounded arithmetic excursion algebra by restriction, using the closed immersion of the classical framed parameter scheme and exactness of reductive invariants, as in \cite[Sections 0.1.3 and 4.2]{GLiR}. Equivalently one can require the eigenline for the arithmetic action in $\mathsf{D}_y$. A nonzero vector on the line survives flat local base change and completion. Apply Theorem~\ref{th:local}. In the weight-zero case the given Weil parameter already supplies the commuting part of the enhancement. For a continuous Galois parameter with semisimple closure, purity in the adjoint gives the weight-zero absolute values in any algebraic representation of $\LL$ by finiteness of the center.
+\end{proof}
+
+The unramified result of \cite{GLR} goes further. It addresses nonzero Arthur orbits as well. For ramified level, \cite{OE} constructs a commuting pair assuming a finite-level decomposition and explicitly leaves ellipticity open. The argument here does not need the finite-level decomposition for a parameter already known to be pure. Conversely, knowing a commuting pair by itself supplies no connection as in $\mathsf{D}_y$. We have not constructed this connection on ramified shtuka cohomology. We record precise tests for that outstanding input below.
+
+\section{The local stack at a pure parameter}
+
+\begin{lem}\label{lem:slice}
+There is a neighborhood of $y$ whose inverse image in $\Y$ is smooth and classical. After a pointed \'etale change of the coarse base, this stack is the pullback of
+\[
+ [\jj/J]\longrightarrow \jj/\!/J \simeq \ttt/\!/\Delta
+\]
+near the origin. The closed point represented by $\sigma$ corresponds to zero.
+\end{lem}
+\begin{proof}
+Use geometric Frobenius $F$ and write $V=\Ad\sigma$. The tangent complex at $\sigma$ is
+\begin{equation}\label{eq:tangent}
+ \operatorname{Fib}\left(R\Gamma(U_{\overline{\F}_q},V)
+ \xrightarrow{\,F-1\,}R\Gamma(U_{\overline{\F}_q},V)\right)[1].
+\end{equation}
+This is the tangent formula for restricted variation followed by taking the derived fixed points, cf.\ \cite[Sections 21.2 and 24.5.1]{AGK}. For an open curve the geometric tangent calculation uses ordinary cochains. Indeed derivations of a tensor functor into a square-zero extension, with base representation $V$ in the adjoint, are governed by the global sections of its infinitesimal automorphisms shifted by one. Equivalently the dual of compactly supported cochains with dualizing twist in the cotangent formula gives ordinary cochains by Verdier duality. Bounding the wild part introduces no infinitesimal directions or equations at a point satisfying the bound. The omitted higher wild subgroups are pro-$p$ and their continuous actions trivial modulo nilpotents have trivial infinitesimal lifts into $\ell$-adic vector groups for $p\ne\ell$. One can instead use the full component of the unrestricted arithmetic stack.
+
+The weights on $H^i(U_{\overline{\F}_q},V)$ for $i>0$ are at least $i$ by Weil II \cite[Th\'eor\`eme 3.3.1]{Del}, using duality and the compactly supported bound. So $F-1$ is invertible in those degrees. On $V^{\pi_1^{\rm geom}}$ Frobenius acts semisimply. Indeed the representation there factors algebraically through a reductive quotient of the arithmetic closure by the geometric closure, with dense cyclic subgroup. This quotient is diagonalizable. The kernel and cokernel of $F-1$ are therefore both canonically $\jj$ as $J$-modules. The tangent complex has infinitesimal automorphisms $\jj$ in degree $-1$, tangent representation $\jj$ in degree zero and no obstruction in any positive degree.
+
+The arithmetic stack is locally of finite presentation with perfect cotangent complex. The tangent computation implies smoothness at the closed orbit. The complementary closed locus has closed image under the good moduli morphism. If it met the fiber of $y$, it would contain the unique closed orbit in the fiber. Thus one can shrink the coarse base to obtain the asserted smooth classical neighborhood.
+
+
+The smooth-point slice theorem \cite[Theorem 1.2]{AHR} now applies to the point with stabilizer $J$. The normal representation is $H^0$ of \eqref{eq:tangent}, i.e.\ the adjoint representation on $\jj$. Choose the affine \'etale neighborhood given there. The map from the common chart to the original stack is representable, separated, \'etale and stabilizer preserving at the chosen closed point. By \cite[Proposition 4.13]{AHR} after shrinking on the coarse source this map too is the base change of an \'etale map on good moduli spaces. This last property is important for sections of sheaves which need not be coherent upstairs. Chevalley restriction for $J^\circ$ identifies
+\[
+ k[\jj]^J=\big(k[\ttt]^{W}\big)^{J/J^\circ}=k[\ttt]^\Delta,\qquad
+ W=N_{J^\circ}(T)/T .
+\]
+Indeed every component meets $N_J(T)$ by conjugacy of maximal tori, and choices in a component act the same way on the $W$-invariants.
+\end{proof}
+
+\section{Differentiating sections}
+
+For a vector space $V$ write $D(V)$ for its Weyl algebra. For $a\in\jj$ let $\mu_a$ be the vector field from the infinitesimal adjoint action on $\jj$.
+
+\begin{lem}\label{lem:rad}
+In the chart of Lemma~\ref{lem:slice}, sections of a strongly equivariant left $\DD$-module admit an action of $D(\ttt)^\Delta$ extending the multiplication action of $k[\ttt]^\Delta$.
+\end{lem}
+
+\begin{proof}
+Let $B$ be the affine \'etale algebra over $R=k[\ttt]^\Delta$ defining the common coarse chart. Work upstairs on the affine scheme
+\[
+ P=\jj\times_{\Spec R}\Spec B.
+\]
+It is \'etale over $\jj$, so polynomial differential operators on $\jj$ lift canonically to $P$. The lifts are compatible with $J$ because the construction is functorial in the \'etale map. Let $N$ denote the module of sections upstairs. Strong equivariance means that the operator $\mu_a$ acts on $N$ by the derivative of the algebraic group action, with consistent signs. It kills $N^J$, which is the space of sections on the stack chart. Consequently $N^J$ is a module over
+\[
+ \left(D(\jj)\big/D(\jj)\mu(\jj)\right)^J .
+\]
+This is a ring on the invariants. Exactness of invariants allows invariant lifts, and such lifts normalize the left ideal. By Harish-Chandra and Levasseur--Stafford, in the formulation of \cite[Theorem 4.4]{Et}, the reduction for $J^\circ$ is
+\[
+ \left(D(\jj)\big/D(\jj)\mu(\jj)\right)^{J^\circ}
+       \simeq D(\ttt)^W.
+\]
+For the kernel see also \cite[Theorem 1.1]{LS}. These characteristic-zero identities may be transported from $\C$ by a field isomorphism. The radial parts map is defined by testing on invariant functions on the regular semisimple locus and conjugating by a product of positive roots. An element of $N_J(T)$ changes that product by a scalar, which cancels under conjugation. Hence the map is equivariant for the component action, and is restriction on polynomial functions. Taking the remaining invariants gives $D(\ttt)^\Delta$ with the indicated action.
+\end{proof}
+
+\begin{lem}\label{lem:formal}
+Let a finite group $\Delta$ act linearly on a vector space $V$ over $k$. Let $R=k[V]^\Delta$ and let $B$ be \'etale over $R$ with marked point over the origin and residue field $k$. Suppose a finite $B$-module $M'$ carries an action of $D(V)^\Delta$ agreeing on $R$ with its multiplication action. Assume the lifts of operators of order $d$ act by operators of order at most $d$ relative to $k$ on the $B$-module, in the iterated commutator sense. Then, with completion at the marked point,
+\[
+ \widehat{M'}\simeq (k[[V]]\otimes E)^\Delta
+\]
+over $\widehat B=\widehat R$, for a finite-dimensional representation $E$ of $\Delta$.
+\end{lem}
+
+\begin{proof}
+Write $S=k[[V]]$. The completion of $k[V]$ over the origin in $\Spec R$ is $S$ because the quotient is finite and the fiber has just one geometric point. Thus $\widehat R=S^\Delta$. Let $D_S$ denote the ring of finite-order operators with coefficients in $S$, with its usual filtration by order.
+
+First $\widehat{M'}$ carries an action of $D_S^\Delta$. Indeed an operator of order $d$ takes the $(j+d)$-th power of the marked ideal times $M'$ into its $j$-th power times $M'$. This follows by commuting past a product of generators. At each fixed bound $d$, the module of polynomial operators of order at most $d$ is finite over $R$. Its completion on the left, followed by taking invariants, is $(D_S^{\le d})^\Delta$, by the polynomial normal form and averaging. The extended actions are obtained by taking limits of operators in that bounded filtration piece. Multiplication is continuous at fixed orders by the same commutator estimate, or directly by the Leibniz formula for the coefficients. So these actions respect multiplication. The equality of the two completed local rings identifies the extended $S^\Delta$-action with the given one.
+
+Form the crossed product $Q=D_S\rtimes\Delta$, and let $e$ be the averaging idempotent. By direct multiplication $eQe=D_S^\Delta e$. Put
+\[
+ N=Qe\otimes_{eQe}\widehat{M'}.
+\]
+We have $N^\Delta=eN\simeq\widehat{M'}$ by the idempotent identity. This argument does not require an equivalence of module categories.
+
+We check that $N$ is finite over $S$. At the associated graded level $Qe$ identifies with $S\otimes\Sym V$ as a right module over $(S\otimes\Sym V)^\Delta$. Indeed averaging commutes with the filtration quotients. This module is finite since $S$ is finite over $S^\Delta$ and the polynomial algebra $\Sym V$ is finite over its invariants. Choose finitely many homogeneous generators and lift them to $P_i\in Qe$. By filtered induction an element of order $\le d$ is a sum of $P_i$ with right coefficients in $eQe$ with the sum of the two orders $\le d$ in each term.
+
+Take $\widehat R$-generators $m_j$ of $\widehat{M'}$. Then the $P_i\otimes m_j$ span $N$ over $\widehat R$ on the left. To see this, use induction on the order of $P_i$ to treat $P_i\otimes m$ for arbitrary $m$. On writing $m=\sum f_jm_j$ one commutes $f_j\in\widehat R$ to the left of $P_i$. The commutator has strictly smaller order, so the filtered spanning statement reduces the errors to terms already treated, with the right coefficients absorbed into $m_j$. This proves finiteness, including over $S$.
+
+Finally $N$ is a finite module on the formal affine space with a flat connection and a compatible finite group action. Here is an explicit trivialization. Choose linear coordinates $x_i$ and write $\partial_i$ for the commuting derivatives. The convergent operator
+\[
+ h(v)=\sum_{\alpha\in\Z_{\ge0}^{\dim V}}
+    \frac{(-x)^\alpha}{\alpha!}\,\partial^\alpha v
+\]
+has horizontal image. It is the identity modulo the maximal ideal on each vector and kills each $x_iN$ by the Leibniz rule. Thus reduction identifies horizontal sections with $E=N/(x)N$. This identification is $\Delta$-equivariant by uniqueness. The Taylor formula
+\[
+ v=\sum_\alpha\frac{x^\alpha}{\alpha!}\,h(\partial^\alpha v)
+\]
+follows by collecting terms of each total multi-index and using binomial cancellation. The formulas are valid even before freeness is known, since $N$ is finite and complete and the derivatives lower the ideal filtration by at most their order. They and the coefficient functionals $h\partial^\alpha/\alpha!$ give $N\simeq S\otimes E$. Taking $\Delta$-invariants proves the lemma.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{th:local}]
+Pass to the common affine \'etale chart in Lemma~\ref{lem:slice}. Flat base change for sections over the good quotient is immediate from the quotient presentation and reductive invariants. In Lemma~\ref{lem:rad} each polynomial operator representing an element of the reduction acts with finite order on the chart, since it is an ordinary differential operator on $P$. We explain below why the order bound in Lemma~\ref{lem:formal} holds as well.
+
+
+For an operator $P_0\in D(\ttt)^\Delta$ of order $\le d$, commutators of length $d+1$ with $R$ vanish in the algebra. Put $I_B=\ker(B\otimes_k B\to B)$ and let $I_R$ be the ideal in $B\otimes_k B$ generated by the corresponding differences for $R$. The two-sided action on endomorphisms uses multiplication on the output and on the input. Since $\Omega_{B/R}=0$ we have $I_B=I_R+I_B^2$, hence $I_B=I_R+I_B^h$ for all $h\ge 1$. Thus $I_B^{d+1}\subset I_R^{d+1}+I_B^h$. The first summand kills the action of $P_0$ by the commutator relation. The second does so for $h$ sufficiently large by the finite-order lift just established. This proves the order bound without needing a filtered inverse to the radial parts map.
+
+Lemma~\ref{lem:formal} gives \eqref{eq:model}, since the completions agree at the marked points. The right hand side embeds in a finite free module over the power series domain. It is torsion-free over its invariant subring. A system of parameters of that subring is one in the finite integral extension $k[[\ttt]]$ and hence is a regular sequence there. Averaging makes \eqref{eq:model} a direct summand over the subring. This proves the depth assertion for a nonzero module. If $\dim\ttt>0$, a nonzero element of the maximal ideal of the invariant ring acts injectively, whereas some power of it kills any finite-length submodule. Such a submodule therefore forces $\dim\ttt=0$. A reductive group of rank zero is finite.
+\end{proof}
+
+\section{A weaker operator input and an extension}
+
+\begin{prop}\label{prop:finite}
+Suppose that $J$ has positive rank. Assume only that the local module of functions on the common pointed chart is finite over $B$ and admits the operators of $D(\ttt)^\Delta$ with their multiplication laws and prescribed action of $R$. Here one may instead use the completed module, requiring just the action of the polynomial invariant operators. There can be no nonzero submodule of finite length at the marked point, provided the subspace killed by powers of the origin ideal of $R$ is finite-dimensional over $k$.
+\end{prop}
+\begin{proof}
+If a vector is killed by $\mm^b$ for $\mm\subset R$ the origin ideal, an operator of order $d$ sends it to a vector killed by $\mm^{b+d}$. Commute the factors in $\mm$ past the operator in a product of $b+d$ factors. Each commutator lowers the order. Thus the finite-dimensional subspace in the statement is a module for $D(\ttt)^\Delta$. The extra finiteness is automatic on the completed finite module, since the increasing kernels stabilize and all powers of the maximal ideal have finite codimension.
+
+There are no nonzero finite-dimensional modules for $D(\ttt)^\Delta$ in positive rank. Indeed, as in Lemma~\ref{lem:formal}, $D(\ttt)\rtimes\Delta$ times the averaging idempotent is finite as a right module over the invariant algebra, by the order filtration. Induction along this bimodule preserves finite dimension and detects nonzero modules by applying the idempotent. Restriction to the Weyl algebra then gives a contradiction by taking traces of $[\partial_1,x_1]=1$.
+\end{proof}
+
+A single relation sometimes suffices. For example, if $\Delta$ fixes a nonzero direction $v$ on $\ttt$, take a $\Delta$-fixed linear form $z$ with $z(v)=1$ by averaging. A lift $P$ of differentiation along $v$ to the module with $[P,z]=1$ and $[P,f]$ given by multiplication by $\partial_v f$ for $f\in R$ would already prove the exclusion. The hypotheses are substantive. The direct sum of $R$ and its residue field, with diagonal multiplication, has the same support as $R$ and even agrees with $R$ away from the origin in positive dimension. It contains an eigenline. No argument from the set of coarse parameters alone can verify the differential identities.
+
+\begin{cor}\label{cor:outside}
+Theorem~\ref{th:local} holds without purity if $\sigma$ is semisimple with reductive closure and
+\begin{equation}\label{eq:nonres}
+ 1\notin\operatorname{Spec}(F\mid H^i(U_{\overline{\F}_q},\Ad\sigma))
+ \quad\text{for }i>0.
+\end{equation}
+Under $\mathsf{D}_y$ a cuspidal parameter with positive-dimensional centralizer must therefore have a fixed eigenvalue in some such degree. When $U$ is affine only degree one matters.
+\end{cor}
+\begin{proof}
+The only use of the positive-degree weight estimate was to deduce \eqref{eq:nonres}. The vanishing in degree two for the open affine curve follows by duality from vanishing of compactly supported sections of a lisse sheaf.
+\end{proof}
+
+To see which cases remain, suppose an enhancement has the form
+$\sigma(w)=\tau(w)h(q^{\deg w/2})$ with $\Ad\tau$ pure of weight zero, $h$ the diagonal cocharacter of the commuting $\SL_2$, and $V_j$ the $h$-weight-$j$ space on $\GLie$ with the $\tau$-action. Fix the square root throughout. In degree $i$ the exceptional equality in \eqref{eq:nonres} requires an eigenvalue $q^{-j/2}$ on $H^i(U_{\overline{\F}_q},V_j)$. Thus $j\le -i$. When the curve is proper and the sheaves are lisse, equality $j=-i$ is necessary. For an open curve the boundary matters. For example take $U=\mathbb G_m$, trivial $\tau$ and the identity $\SL_2\to\SL_2$. The weight $-2$ line contributes an eigenvalue one since $H^1(\overline{\mathbb G}_m,k)=k(-1)$. The commuting pair has finite centralizer whereas the specialized Weil parameter has torus centralizer. This is an example of spectral data only. There is no assertion of cuspidal occurrence. It illustrates the need to distinguish the two centralizers.
+
+\section{A finite list of relations at one good place}\label{sec:order}
+
+We give an explicit bound on the order of the operators used to exclude a cuspidal eigenvector. It is useful if only some of the differential operators can be transported to functions. All assertions about Weyl algebras in this section are algebraic. Transport to a ramified automorphic module is an additional requirement.
+
+\begin{lem}\label{lem:orbit}
+Let a finite group $\Delta$ act linearly on $V$ and put $S=k[[V]]$. Choose $v\ne 0$ and a linear form $\lambda$ fixed by its stabilizer $H$, with $(\lambda-g\lambda)(v)\ne0$ for $g\notin H$. Put $m=|\Delta v|$. Suppose $p\in S^\Delta$ has initial homogeneous term $p_d$ of degree $d>0$ with $p_d(v)\ne 0$. Then there are finite lists in $D_S^\Delta$ with
+\begin{equation}\label{eq:order}
+ 1=\sum_i A_i\,p\,B_i,\qquad
+ \operatorname{ord} A_i+\operatorname{ord} B_i\le (d+1)m-1 .
+\end{equation}
+One may take at most $m\,2^{m-1}(dm+1)$ terms.
+\end{lem}
+\begin{proof}
+In $D_S\rtimes\Delta$ let $e,e_H$ be the two averaging idempotents. Put $\partial=\partial_v$ and $c=m-1$. Starting with $e$, apply for every $\beta\in\Delta\lambda-\{\lambda\}$ the operation $a\mapsto a\lambda-\beta a$. On a summand $f g$ with $f$ a polynomial and $g\in\Delta$, it multiplies the coefficient by $g\lambda-\beta$. The result is
+\[
+ m^{-1} F e_H,\qquad F=\prod_{\beta\ne\lambda}(\lambda-\beta).
+\]
+It is a sum of at most $2^c$ terms of the form $a e b$ with polynomial $a,b$. As $H$ fixes $v$, $\partial$ commutes with $e_H$. Apply $(\operatorname{ad}\partial)^c$. Since $F(v)\ne0$, division by $c!F(v)/m$ gives
+\begin{equation}\label{eq:spread}
+ e_H=\sum_i P_i e Q_i,\qquad \operatorname{ord}P_i+\operatorname{ord}Q_i\le c.
+\end{equation}
+There are at most $(c+1)2^c$ summands, by the binomial commutator formula, in which no commutation of $e$ with $\partial$ is used.
+
+For $\operatorname{ord}Q\le c$, one has $Qp^m=pQ'$ with $\operatorname{ord}Q'\le\operatorname{ord}Q$. Indeed, in normal form at most $c$ of the $m$ factors are hit by a derivative. Hence
+\[
+ e_H p^m=\sum_i P_i e p e Q'_i .
+\]
+Apply $(\operatorname{ad}\partial)^{dm}$ and sandwich by $e$. On the left we get multiplication in $e(D_S\rtimes\Delta)e$ by the average of $\partial^{dm}(p^m)$ since $e e_H=e$. Its constant term is $(dm)!\,p_d(v)^m$, a unit scalar. On the right every term is, up to a scalar,
+\[
+ (e\partial^a P_i e)\,(e p e)\,(e Q'_i\partial^{dm-a}e).
+\]
+Identifying the corner with $D_S^\Delta$ does not increase the orders. Multiply on the left by the inverse of the unit. This proves both bounds.
+\end{proof}
+
+In the Cartan case $\Delta$ preserves the rational structure of cocharacters. We may take any nonzero integral cocharacter $v$ and $\lambda$ its metric dual for a rational positive definite $\Delta$-invariant form. Indeed $\lambda(v)-(g\lambda)(v)$ then equals half the squared length of $v-gv$. For instance the permutation group on the trace-zero Cartan of $\mathrm{SL}_n$ admits $v=(n-1,-1,\ldots,-1)$ with $m=n$.
+
+\begin{lem}\label{lem:quadratic}
+Suppose a positive-dimensional torus $T$ centralizes $\sigma$. Fix a good place $x$ of degree $a>0$. For a finite subgroup $\Delta$ acting on $T$ by conjugation in the centralizer, there is a spherical Hecke function with Satake transform $f$ for which
+\[
+ p(z)= f\big(\sigma(\Frob_x)\exp(az)\big),\qquad z\in\ttt^\wedge_0,
+\]
+is $\Delta$-invariant and has initial degree two, with quadratic term nonzero on every nonzero cocharacter.
+\end{lem}
+\begin{proof}
+The semisimple part $s$ of $\sigma(\Frob_x)$ and $T$ belong to a common maximal torus of $\LL$. Indeed $s$ belongs to the connected Levi centralizing $T$. The commuting unipotent part does not affect a class function. On the maximal torus impose zero constant and linear terms and prescribe as quadratic term in logarithmic coordinates a Weyl-invariant rational positive definite form on the cocharacter space. This jet is fixed by the stabilizer of $s$ in the Weyl group. Transport to the finite orbit of $s$, interpolate the jets modulo cubes of the distinct maximal ideals by the Chinese remainder theorem, and average. Chevalley restriction and the spherical Satake isomorphism give $f$. On $\ttt$ the quadratic term is the restricted form times $a^2$. Invariance follows by conjugation.
+\end{proof}
+
+For pure $\sigma$ the formal Cartan description in Theorem~\ref{th:local} may be taken with precisely this evaluation map. Here are details to specify the coordinates. The geometric semisimple locus with Weil structure is the twisted conjugation quotient of the geometric centralizer $J_g$ by itself, by \cite[Section 3.7]{GLiR}. It computes all coarse functions. Use $\sigma$ to give the origin and let $\theta$ be its Frobenius action on $J_g$. Map $J$ to the twisted quotient by multiplying the given Frobenius by $j\in J$. At the identity the normal map is
+\[
+ \jj\longrightarrow \Lie J_g/(\theta-1)\Lie J_g.
+\]
+It is an isomorphism since $\theta$ acts semisimply there. The stabilizers are identical. Equivalently, the morphism $[J/J]\to\Y$ at this point identifies the tangent complexes by \eqref{eq:tangent}. This is a representable map locally at the point, induced on framed spaces by inclusion of the subgroup and twisting by degree. On the smooth locus it is \'etale there. One can use the ordinary Luna lemma for the map from the induced $J_g$-variety $J_g\times^J J$ to the twisted component of $J_g$. It is \'etale along the closed orbit by the displayed derivative. This yields the claimed coarse identification. Finally one can pass from $J$ to $\jj$ using a $J$-equivariant \'etale coordinate at the identity obtained by projecting a faithful matrix representation, minus its value at the identity, onto the tangent subspace. The formal exponential changes this coordinate by an equivariant formal automorphism. On invariants it induces an automorphism of the completed quotient ring, since homogeneous polynomial invariants are finitely generated. Thus the indicated Cartan coordinates really are available. Alternatively a change with identity linear term does not affect the quadratic term of the function in Lemma~\ref{lem:quadratic}.
+
+\begin{prop}\label{prop:finitecriterion}
+Let $T_0$ be the operator obtained from Lemma~\ref{lem:quadratic} on $C_D$. Suppose that on a flat scalar extension of the module retaining an eigenvector at $\sigma$, one has endomorphisms $A_i,B_i$ satisfying just
+\begin{equation}\label{eq:transport}
+ \sum_i A_i T_0 B_i=1,\qquad
+ (\operatorname{ad} T_0)^{3m} B_i=0.
+\end{equation}
+Then such an eigenvector cannot exist. Here flat extension means over a commutative algebra acting on $C_D$ and containing $T_0$. The same assertion holds on the original module.
+\end{prop}
+
+\begin{proof}
+Over a complex realization the operator $T_0$ is normal on compactly supported automorphic functions for the Petersson inner product. Its adjoint is in the same commutative spherical algebra. Thus $\ker T_0=\ker T_0^*$, which intersects $\operatorname{im}T_0$ trivially, and $\ker T_0^a=\ker T_0$ for every $a\ge 1$. This uses no boundedness of derivatives. The equality of kernels is algebraic and survives flat extension. If $T_0 u=0$ then $(\operatorname{ad}T_0)^j B_i$ on $u$ equals $T_0^j B_i u$. It follows that $T_0B_i u=0$ for each $i$. The first relation gives $u=0$. Lemma~\ref{lem:quadratic} gives $T_0u=0$ on any vector at the proposed eigencharacter.
+\end{proof}
+
+Under $\mathsf D_y$ in the smooth case the proof of Theorem~\ref{th:local} supplies the action of $D_S^\Delta$ on the completion. Lemma~\ref{lem:orbit} gives \eqref{eq:transport} there. No inverse of the Hecke operator is used to construct the relations in the Weyl algebra. Outside the smooth case one can still form \eqref{eq:order} on the torus of a candidate nonelliptic \emph{enhancement}. This operation alone does not transfer it to functions. In particular restriction of a module to the torus need not be flat, so the kernel equality used in the proof must be justified separately if one makes such a restriction.
+
+\section{Scope and verification questions}
+
+The result is local in the coarse space. A proof of $\mathsf D_y$ might be replaced by the action in Proposition~\ref{prop:finite}. The following distinctions are important in testing either approach.
+
+\begin{enumerate}
+\item An action on a Frobenius trace in a category of sheaves requires a comparison with the actual space of functions with level. A comparison just of its support or its values at closed points does not transport differential operators.
+\item The structure of a quasi-coherent sheaf encoding excursion operators, as in the construction discussed in \cite[Section 6]{LZ}, supplies multiplication. It gives no commutator relation by itself. A flat connection on the atlas must also be strongly equivariant. Without the infinitesimal identity, the left ideal in Lemma~\ref{lem:rad} need not annihilate invariant vectors.
+\item The smoothness test is at a closed orbit. The use of a saturated neighborhood and of \'etale maps induced from the coarse base ensures that no sections over other points of its fiber have been discarded.
+\item Even with the input, additional work is necessary when \eqref{eq:nonres} fails. An argument for nonzero Arthur orbits should detect the centralizer of the full commuting pair. Directly imposing a smooth slice for the specialized Weil parameter would miss this distinction.
+\end{enumerate}
+
+
+\begin{thebibliography}{99}\small
+\bibitem{AGK} D. Arinkin, D. Gaitsgory, D. Kazhdan, S. Raskin, N. Rozenblyum and Y. Varshavsky, \href{https://arxiv.org/abs/2010.01906}{The stack of local systems with restricted variation and geometric Langlands theory with nilpotent singular support}. See also Proposition 2.2.2(b) and (1.19) for the general cotangent calculation.
+\bibitem{AHR} J. Alper, J. Hall and D. Rydh, \href{https://arxiv.org/abs/1504.06467}{A Luna \'etale slice theorem for algebraic stacks}. Theorem 1.2 and Proposition 4.13.
+\bibitem{Be} D. Beraldo, \href{https://arxiv.org/abs/1709.07867}{The center of the categorified ring of differential operators}. Section 4.
+\bibitem{Del} P. Deligne, \href{https://www.numdam.org/item/PMIHES_1980__52__137_0/}{La conjecture de Weil II}. Th\'eor\`eme 3.3.1.
+\bibitem{Et} P. Etingof, \href{https://math.mit.edu/~etingof/zlecnew.pdf\#page=27}{Lectures on Calogero--Moser systems}. Theorem 4.4.
+\bibitem{GLR} D. Gaitsgory, V. Lafforgue and S. Raskin, \href{https://arxiv.org/abs/2612.29494}{The unramified Arthur--Ramanujan conjecture}, 17 December 2026. Sections 0.7.4 and 2.3.
+\bibitem{GLiR} D. Gaitsgory, K. Lin and W. Reeves, \href{https://arxiv.org/abs/2602.11343}{On the excursion algebra}. Sections 3.6--3.7, Lemma 4.2.3 and Theorem 4.4.2.
+\bibitem{LZ} V. Lafforgue and X. Zhu, \href{https://arxiv.org/abs/1811.07976}{D\'ecomposition au-dessus des param\`etres de Langlands elliptiques}.
+\bibitem{LS} T. Levasseur and J. T. Stafford, \href{https://www.numdam.org/item/ASENS_1996_4_29_3_385_0/}{The kernel of an homomorphism of Harish-Chandra}. Theorem 1.1.
+\bibitem{OE} OpenAI, \href{https://github.com/openai/math/blob/main/preprints/Global-Arthur-Enhancements-of-Cuspidal-Excursion-Parameters-October-5-2026/manuscript.pdf}{Global Arthur Enhancements of Cuspidal Excursion Parameters}. Theorems 1.1--1.2. Conditional on the specified spectral decomposition.
+\bibitem{Xue} C. Xue, \href{https://arxiv.org/abs/1811.09513}{Finiteness of cohomology groups of stacks of shtukas as modules over Hecke algebras, and applications}. Proposition 1 and Theorem 2.
+\end{thebibliography}
+\end{document}

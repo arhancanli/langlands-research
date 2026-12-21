@@ -233,6 +233,13 @@ v=210 mod 3 T=180    11562 samples  error 1.9452e-08  reversed phase 0.0025551
 v=210 mod 3 T=360    46254 samples  error 2.2472e-10  reversed phase 0.0025551
 Numerical controls passed. The coarse real-grid result is not an accuracy test.
 The computations do not test continuation in w.
+## check_pure.py
+S 1 group order 1 orbit 1 tests 5 terms 11 exact divisions 11 wrong sign detected 0
+S 2 group order 2 orbit 2 tests 5 terms 52 exact divisions 26 wrong sign detected 3
+S 3 group order 6 orbit 3 tests 6 terms 135 exact divisions 45 wrong sign detected 4
+S 4 group order 24 orbit 4 tests 6 terms 240 exact divisions 60 wrong sign detected 1
+S 5 group order 120 orbit 5 tests 6 terms 375 exact divisions 75 wrong sign detected 1
+Rejected all 80 finite truncations of the Weyl relation
 ## check_quintics.py
 PASS ascending (1, -4, 0, 0, 0, 1) disc -259019 real roots 3 5 at 3, 2+3 at 13 quadratic (7, 7)
 PASS ascending (-1, -1, 0, 0, 0, 1) disc 2869 real roots 1 5 at 3, 2+3 at 2 quadratic (1, 1)

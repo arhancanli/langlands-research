@@ -1,0 +1,6 @@
+S 1 group order 1 orbit 1 tests 5 terms 11 exact divisions 11 wrong sign detected 0
+S 2 group order 2 orbit 2 tests 5 terms 52 exact divisions 26 wrong sign detected 3
+S 3 group order 6 orbit 3 tests 6 terms 135 exact divisions 45 wrong sign detected 4
+S 4 group order 24 orbit 4 tests 6 terms 240 exact divisions 60 wrong sign detected 1
+S 5 group order 120 orbit 5 tests 6 terms 375 exact divisions 75 wrong sign detected 1
+Rejected all 80 finite truncations of the Weyl relation

@@ -8,6 +8,7 @@ Research drafts, Lean 4 proofs and reproducible calculations on local converse t
 
 | Question | Manuscript | Evidence and open steps |
 |---|---|---|
+| Can a pure cuspidal parameter have infinite centralizer? | [A differential criterion](claims/pure.pdf) | [Ramified hypothesis and review](claims/20261221-pure.md) |
 | How deep must the twists be in the local converse theorem? | [An explicit rank-three obstruction](claims/breaks.pdf) and [the proposed classification for $p>n$](claims/cutoff.pdf) | [Example](claims/20261221-breaks.md) · [Classification](claims/20261221-cutoff.md) |
 | Can one use a single depth when rank and Swan conductor are coprime? | [Single-depth twists](claims/nearby.pdf) | [Review guide](claims/20261221-nearby.md) |
 | Can a global converse theorem prescribe where twists are spherical? | [Half-rank twists](claims/flags.pdf) | [Restricted projections and remaining input](claims/20261221-flags.md) |
@@ -15,6 +16,8 @@ Research drafts, Lean 4 proofs and reproducible calculations on local converse t
 | What is missing over real quadratic fields? | [Unit frequencies](claims/period.pdf) and [vertical accumulation](claims/mesh.pdf) | [Remaining analytic obstruction](claims/20261221-mesh.md) |
 | Can a short interval of noisy traces detect a fixed vector? | [Power-sum criterion](ARTHUR.md) | [Conditional theorem](ArthurCounts.lean) · [Replay](arthur-report.txt) |
 | What does the formalized spherical calculation say? | [The projective tree and Satake transform](LOCAL.md) | [Lean declarations](matrix.roots) · [Replay](matrix-report.txt) |
+
+The [ellipticity paper](claims/pure.pdf) concerns split semisimple groups over global function fields at arbitrary finite level. It shows how a local differential structure would rule out pure cuspidal parameters with infinite centralizer. **Hypothesis D remains open here.** The application needs a comparison with the excursion action on actual compactly supported functions. [Gaitsgory, Lafforgue and Raskin, §0.7.4](https://arxiv.org/pdf/2612.29494#page=15) discuss the ramified setting. The paper also gives a finite list of operator identities sufficient for the contradiction.
 
 The proposed local classification gives a concrete test case. For two supercuspidals of $\mathrm{GL}_n$ of the same depth $d$ and central character, take $p>n$ and twists through rank $\lfloor n/2\rfloor$. Put $b=nd$. The paper predicts that depth at most $d$ suffices unless $b$ is invertible modulo $n$ and its least positive inverse $i$ exceeds $n/2$. In that case it proposes the sharp cutoff $d+1/(n(n-i))$. For $n=3$ and $d=2/3$ the two cutoffs are $2/3$ and $1$. The [rank-three review guide](claims/20261221-breaks.md) starts with the comparison of epsilon factors.
 
@@ -29,7 +32,7 @@ lake exe cache get
 python3 -I verify.py -j 2
 ```
 
-The [combined Lean report](lean-report.txt) records 1,179 selected theorems and 80,669 distinct declarations in their dependency closure, replayed together.
+The [combined Lean report](lean-report.txt) records 1,214 selected theorems and 80,748 distinct declarations in their dependency closure, replayed together.
 
 
 The [combined Python output](python-report.txt) records the numerical and exact examples. Run `shasum -a 256 -c SHA256SUMS` from the project root to check the research files against this snapshot.

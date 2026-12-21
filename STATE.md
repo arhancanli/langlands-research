@@ -1,8 +1,10 @@
-# Langlands status, 21 December 2026, 13:21 Dubai
+# Langlands status, 21 December 2026, 14:23 Dubai
 
 These notes distinguish research proposals from formally replayed results. See [the research scope](PROGRAM.md) and the [arithmetic literature updates](GLOBAL.md).
 
 ## New candidates for review
+
+* [Pure parameters at finite level](claims/20261221-pure.md) gives a conditional route to ellipticity in the global Arthur conjecture. On the smooth slice, an equivariant differential module with finite pushforward would have torsion-free completed sections. The identification for ramified automorphic functions remains an input. The alternative in Proposition 10 needs only finitely many operators for a single good place. The manuscript explains why resonance in ordinary cohomology obstructs this slice argument. The [35 selected theorems](pure-report.txt) cover algebraic parts of the reduction.
 
 [Depth cutoff in all ranks below p](claims/20261221-cutoff.md) supersedes the earlier working argument. The [17-page draft](claims/cutoff.pdf) proposes a classification for Luo–Stevens Conjecture 1.3 in both characteristics for p > n. Depth d suffices except when nd is invertible mod n with inverse i greater than n/2. In that case the proposed sharp bound is d + 1/(n(n−i)). Forty Lean roots passed in 10,466 declarations. Exact sums tested 110 specified perturbations with several interacting blocks. The guide records which steps still need independent checking.
 
