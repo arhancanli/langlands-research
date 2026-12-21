@@ -1,0 +1,4 @@
+Jordan partitions 1596 strict comparable pairs 146852
+raising-stable coordinate subspaces 156017
+signed chamber configurations 44 vertices 77940 connected components 5281
+two-direction equalities 10944

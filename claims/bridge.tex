@@ -1,0 +1,394 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=29mm,top=27mm,bottom=27mm,headheight=14pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs,xcolor,fancyhdr,microtype,enumitem}
+\definecolor{ink}{HTML}{172940}
+\definecolor{teal}{HTML}{086A68}
+\usepackage[colorlinks=true,linkcolor=teal,urlcolor=teal,citecolor=teal,pdftitle={Spherical spectrum from translations},pdfauthor={Research draft}]{hyperref}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\footnotesize\color{teal}\textsc{Langlands research}\enspace / \enspace Spectral decomposition}
+\fancyhead[R]{\footnotesize\color{ink}Review draft \enspace 21 December 2026}
+\fancyfoot[L]{\footnotesize\color{ink}Spherical spectrum from translations}
+\fancyfoot[R]{\footnotesize\color{ink}\thepage}
+\renewcommand{\headrulewidth}{0.35pt}
+\setlength{\parskip}{3pt}
+\setlength{\parindent}{1em}
+\setlist{itemsep=3pt,topsep=4pt,leftmargin=1.6em}
+\setlength{\emergencystretch}{1.8em}
+\allowdisplaybreaks[2]
+\newtheorem{thm}{Theorem}
+\newtheorem{lem}[thm]{Lemma}
+\newtheorem{cor}[thm]{Corollary}
+\newtheorem{prop}[thm]{Proposition}
+\newcommand{\A}{\mathbb A}
+\newcommand{\C}{\mathbb C}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\OO}{\mathcal O}
+\newcommand{\GL}{\mathrm{GL}}
+\newcommand{\authnote}[1]{{\small\noindent\color{teal}#1\par}}
+\newcommand{\F}{\mathbb F}
+\newcommand{\SL}{\mathrm{SL}}
+\newcommand{\SO}{\mathrm{SO}}
+\newcommand{\Sp}{\mathrm{Sp}}
+\newcommand{\cusp}{\mathrm{cusp}}
+\newcommand{\disc}{\mathrm{disc}}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\LL}{\mathcal L}
+\newcommand{\bC}{\mathcal C}
+\newcommand{\U}{\mathbb U}
+\newcommand{\Spec}{\operatorname{Spec}}
+\newcommand{\Hom}{\operatorname{Hom}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\rank}{\operatorname{rk}}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\cO}{\mathcal O}
+\newcommand{\inv}{^{-1}}
+\newcommand{\mt}{\mathfrak m}
+\newcommand{\Frob}{\operatorname{Frob}}
+\newcommand{\ch}{\operatorname{ch}}
+\newcommand{\Tr}{\operatorname{tr}}
+\newcommand{\vol}{\operatorname{vol}}
+\newcommand{\wh}{\widehat}
+\begin{document}
+\begin{center}
+{\Large\bfseries\color{ink}Spherical spectrum from translations\par}
+\medskip
+{\small\color{teal}Compact induction data and the comparison of orbit filtrations}
+\end{center}
+\authnote{Research draft for independent review, 21 December 2026. The application to the geometric filtration requires an additional vanishing statement.}
+
+\begin{abstract}
+We study the joint spectrum of the spherical Hecke operators on split symplectic and odd special orthogonal groups over a function field. We give a proof of an upper bound on the spectral measure and multiplicity by translating compact packets. A uniform Bessel estimate on a closed chamber rules out an exponent of positive real part. On its boundary it also rules out any fixed multiplicative relation among the surviving unitary coordinates. This last observation lets us detect the discrete spectrum of a Levi subgroup inside a continuous family, even for parameters with coincident exponents. For the reverse inclusion of supports we use translates of truncated eigenvectors. We apply the argument to give a sufficient condition for the comparison conjectures of Gaitsgory, Lafforgue and Raskin. In that application we specify the discrete input and isolate the required geometric test on maximal parabolics.
+\end{abstract}
+
+\section{The analytic statement}
+Let $X/\F_q$ be a smooth projective geometrically connected curve of odd characteristic, $F$ its function field and $\A$ its adeles. Let $G$ be split $\SO_{2n+1}$ or $\Sp_{2n}$. Write $G_j$ for the group of the same family in rank $j$, with $G_0=1$. For any Levi $D$, including $G$, put
+\[
+ [D]=D(F)\backslash D(\A)/D(\OO),\quad
+ C_D=C_c([D],\C),\quad \LL_D=L^2([D]),\quad \HH_D=\bigotimes'_v\HH_{D,v}.
+\]
+Use quotient measure and hyperspecial volume one. Use the Hecke character on tests throughout. Thus the transpose acts by this character on a linear functional. The difference between a character and its transpose matters on general linear factors.
+
+A \emph{discrete datum} on $D$ is a joint spherical eigencharacter on the space square integrable modulo a full lattice of split central translations, with a unitary character of that lattice. Take its multiplicity on that space. We take all such data up to unitary degree twists. Equivalently one can use the spectrum with a fixed unitary central character and integrate the degree character, retaining the finite identifications. For example one can use the lattice at one fixed place $x$. The lattice translates the degrees through a subgroup of finite index. Every lattice character is the restriction of a unitary degree twist, by taking roots. For a given joint Hecke character the lattice character is prescribed by the central Hecke operators.
+
+Fix an association class of
+\[
+ D=\GL_{N_1}\times\cdots\times\GL_{N_k}\times G_j,\qquad
+ \psi=(\psi_1,\ldots,\psi_k,\psi_0).
+\]
+Its unitary family consists of the restrictions to $\HH_G$ by normalized Satake of $\psi$ varied by the $k$ unitary degree twists. The allowed identifications are permutations of the blocks with their sizes, dualizing individual blocks, and degree self-twists. We use normalized induction and the unit circle $\U\subset\C^\times$. An image of Haar measure means the pushforward from $\U^k$, including the point mass if $k=0$.
+
+\begin{thm}\label{thm:analytic}
+The joint spectral measure class of $\LL_G$ is absolutely continuous with respect to the sum of the images of Haar measure for these discrete data. One can use any strictly positive summable weights in such a sum. At almost every spectral character, the multiplicity is at most the multiplicity of its discrete datum. Distinct families have disjoint generic parts. The topological support contains the entire image of each family.
+
+More precisely, at almost every character the spectral evaluation on $C_G$ is detected by compact induction from the indicated Levi at a chosen lift of the character. Pulled back to that lift, each of its scalar coordinates is a discrete functional on $D$.
+\end{thm}
+
+Here the topology is the simultaneous Hecke topology, with disjoint generic parts understood after removal of sets null for the corresponding parameter measures. We will explain how to distinguish embedded lower dimensional families. The measure and support conclusions alone do not imply equivalence of the measures. We do not need that strengthening.
+
+The spectral decomposition by Eisenstein series has a long history \cite{MW,BL}. Our interest in a direct argument is in the last assertion, and in a test on packet relations that can also be applied to an algebraically defined functional. We use rational Eisenstein series for the relations, the square-integrability criterion, and general linear cuspidal multiplicity one. We do not use a classification of the discrete spectrum to prove Theorem~\ref{thm:analytic}.
+
+\section{Translating compact functions}
+For $P=MU$ standard, let $\delta_P$ be the modulus and take
+\[
+ (\Theta_P b)(g)=\sum_{\gamma\in P(F)\backslash G(F)}
+            \delta_P(m(\gamma g))^{1/2} b(m(\gamma g)),\qquad b\in C_M,
+\]
+where $m$ is the Levi coordinate of an Iwasawa decomposition. This is the compact pseudo-Eisenstein map. It is $\HH_G$-linear for normalized Satake. The normalizations give induction in stages. In the coordinates of \cite{chambers} we have absorbed the modulus in the map. On the source put
+\[
+ \Lambda_M=X_*(Z(M)^\circ),\quad z_c=c(\varpi_x^{-1}),\quad
+ (X^c b)(m)= b(z_c^{-1}m)
+\]
+with support of the idele at $x$. Call $c$ dominant when all roots of $U$ pair nonnegatively with $c$. In the standard signed coordinates this means
+$c_1\ge\cdots\ge c_r\ge0$. The rays are prefixes $c=(1,\ldots,1,0,\ldots,0)$. These translations are unitary on $\LL_M$.
+
+\begin{lem}[Bessel estimate]\label{lem:bessel}
+For every $b\in C_M$ there is $B_b<\infty$ such that for all finitely supported coefficients on the dominant lattice
+\[
+ \left\|\sum_{c} u_c\Theta_P X^c b\right\|^2_{\LL_G}
+                 \le B_b\sum_c |u_c|^2.
+\]
+For $c$ sufficiently deep in the open chamber, the map $\Theta_P X^c$ on a fixed finite set of source supports is isometric up to one fixed positive factor, independent of the supports.
+\end{lem}
+\begin{proof}
+It suffices to bound uniformly, for each target bundle, the total number of terms indexed by both a reduction and a translate. Here are details that include translations on walls. Use the vector bundle in the defining representation with its form. A rational reduction contributing to the sum is an isotropic flag, extended by saturation over the curve. Indeed the generic flag extends uniquely by properness. Equivalently, at each place use an integral basis adapted to the flag, possible for a split self-dual lattice in odd characteristic. The remaining blocks are the dual quotients in reverse order, and the middle block has its induced form. The Levi coordinate gives exactly these bundles. It suffices to count the underlying subbundles, since the flag determines the reduction.
+
+Fix one point in the finite support of $b$. The successive quotients of the full self-dual flag are fixed vector bundles tensored with $\OO_X(l_i x)$, where the integers $l_i$ are
+\[
+ c_1,\ldots,c_r,\quad 0,\quad -c_r,\ldots,-c_1,
+\]
+omitting an absent middle block. This sign follows from the lattice $\varpi_x^{-c_i}\OO_x$. Choose a bound $A$ on the absolute values of all Harder--Narasimhan slopes of the finitely many initial bundles. If $(l_i-l_{i+1})\deg(x)>2A$, the subbundle at this cut is forced by the Harder--Narasimhan filtration of the target. Indeed every slope above the cut is strictly greater than every slope below it. The inequalities for extensions follow from the minimum and maximum slope bounds, and the filtrations of the two sides then concatenate.
+
+Partition into consecutive groups at all these large gaps. The pattern of cuts and the differences inside each group have finitely many possibilities. For a fixed pattern, each large cut is prescribed at its given rank. Each group has known total degree as a subquotient of the target. Subtracting the fixed initial degrees determines the weighted sum of its $l_i$ and thus all of them, since their differences are fixed. After a common line twist in that group, its successive quotients now come from a finite list. The intervening filtered bundles up to isomorphism are finite in number by successive extensions, since the extension groups are finite over the finite field. For any one fixed middle bundle there are uniformly boundedly many actual flags, by finiteness of its automorphism group and the finite list of possible middle bundles after twisting. This proves the uniform bound. With every gap large, the whole flag is forced for a given translate, even for a finite union of source supports by using a common $A$.
+
+Pointwise Cauchy--Schwarz with this bound, followed by unfolding the sum of squares, proves the inequality. The latter integral for a single $c$ is a fixed positive measure factor times $\|b\|^2$, since the measure in the Levi variable contains $\delta_P^{-1}$. With at most one term the equality statement follows.
+\end{proof}
+
+\subsection{A lower bound on the support}\label{sec:lower}
+Let a unitary twist of a discrete datum on $M$ be given. Use its eigenvector on the quotient by a full central lattice for the Hilbert action, using complex conjugation to pass from the bilinear transpose convention if needed. There are simultaneous approximate eigenvectors in $C_M$ for every finite list of Hecke operators with the prescribed characters. To see this, extend the vector by its unitary translation law and cut it off on large boxes of lattice translates of a fundamental domain taken in degree coordinates. Each box has squared mass proportional to its cardinality. A fixed operator has bounded degree displacement and bounded norm. The error is controlled by the norm of the input on a boundary layer of bounded width, since in the interior one has the exact eigenrelation. After normalization this tends to zero. Truncate also within the box in $\LL_M$ to get compact functions. Equivalently for a transpose eigenform $f$, the functional $b\mapsto\int bf$ is represented for the Hermitian pairing by $\bar f$. The eigenvalues for the corresponding approximate vectors are the prescribed test characters, by normality.
+
+Now translate each compact approximation so far into the chamber that Lemma~\ref{lem:bessel} gives the equality simultaneously for it and for all the required Satake translates. Central translations commute with those operators. Equivariance gives approximate eigenvectors on $G$. By the spectral theorem this puts the entire induced family in the joint support. This argument alone gives no point mass at a specified point of a continuous family.
+
+\section{What survives in a spectral fiber}\label{sec:measure}
+The Hecke algebra is countably generated by bounded commuting normal operators. Use the spectral theorem with a finite representative measure $\mu$ of maximal type and fiber maps
+\[
+ T_y:C_G\longrightarrow E_y .
+\]
+By this we mean evaluation of the transforms of a countable basis, extended linearly on a common set of full measure. Include all Hecke relations on the basis. The values span densely in almost every fiber by density and separability. We use the following finiteness facts.
+
+\begin{lem}\label{lem:finite}
+For each $M$, $C_M$ is finite over $A=\HH_{G,x}$ via Satake. All the spaces $E_y$ are finite dimensional almost everywhere. The Hecke actions on $C_M$ factor through algebras finite over $A$.
+\end{lem}
+\begin{proof}
+Use compact cuspidal packets and their surjectivity \cite[Equation (9.3)]{BL} for $M$. For each cuspidal source $N$, its degree cutoffs are finite free over the central translations at $x$, by finite dimensionality on representatives of the finitely many degree cosets. This applies also to the general linear factors with center. The translations are Levi Hecke operators, and $\HH_{N,x}$ is finite over $A$ by the inclusion of Weyl invariants on one torus. See also \cite[Lemma 2]{chambers}. Take the finite sum of sources. The endomorphism module of a finite module over the Noetherian ring $A$ is finite. For $G$ the map $T_y$ factors through the corresponding ordinary Hecke fiber.
+\end{proof}
+
+In particular $T_y\Theta_P$ factors through the finite vector space $C_M/\mt_{y,x} C_M$, where $\mt_{y,x}$ is the ideal in $A$. We take simultaneous generalized eigenspaces for the central translations there and write $t$ for a character of $\Lambda_M$. We say such a space is seen if its image is nonzero.
+
+\begin{lem}[Unitary directions]\label{lem:unit}
+Almost everywhere, for every seen $t$ and every dominant $c$,
+\[
+ |t(c)|\le 1 .
+\]
+On the part where $|t(c)|=1$ the map kills the image of $X^c-t(c)$ on that generalized space. For any list $c_1,\ldots,c_s$ of linearly independent dominant lattice vectors the distribution of
+\[
+ (t(c_1),\ldots,t(c_s))
+\]
+on the seen part where all these values are unitary is absolutely continuous with respect to Haar measure on $\U^s$. These assertions hold for each measurable choice of a branch, simultaneously on the finitely many sheets.
+\end{lem}
+\begin{proof}
+Choose finitely many $A$-generators $b_i$ of $C_M$. The finite fibers, their matrices and their simultaneous primary decompositions have Borel choices of bases. For instance use a finite presentation, partition by nonzero minors, order the roots of the finitely many characteristic polynomials by real then imaginary part, and solve the kernel equations for powers up to the number of generators. Lift a chosen generalized basis vector $v_y$ as $\sum_i a_i(y)b_i$. Work on a measurable piece with the $a_i$ bounded, using a countable exhaustion. Put $S_y=T_y\Theta_P$. For every finitely supported $(u_c)$ in the cone, Lemma~\ref{lem:bessel} and Cauchy--Schwarz give
+\begin{equation}\label{eq:measure}
+ \int_{\rm piece}\Big\|\sum_c u_c S_y(X^c v_y)\Big\|^2\,d\mu(y)
+        \le B\sum_c|u_c|^2 .
+\end{equation}
+In particular take just the term at $mc$, $m\ge0$. At each point the value is $t(c)^m$ times a vector polynomial in $m$ whose binomial coefficients are the images of the successive nilpotent powers of $t(c)^{-1} X^c-1$ on $v_y$. Fatou's lemma rules out a nonzero polynomial when $|t(c)|>1$ and every nonconstant one when $|t(c)|=1$. Apply this to each basis vector. The assertions hold on a common full measure set because the directions are countable.
+
+On the unitary part use \eqref{eq:measure} for $\sum_i m_i c_i$ with $m_i\ge0$. These vectors are distinct, and all the nilpotent terms die after applying $S_y$. Thus the pushforward of $\|S_y v_y\|^2\,d\mu$ is bounded against squared absolute values of analytic polynomials by $B$ times Haar measure. Multiplication by one monomial makes a given trigonometric polynomial analytic without changing its absolute value on the torus. Uniform approximation of continuous functions gives domination of measures. Exhaust the pieces and take the union where at least one basis image is nonzero.
+\end{proof}
+
+In particular a seen ray has strictly smaller modulus than one if its value is in any prescribed countable set. Also, two independent dominant directions cannot both be unitary with a fixed nontrivial monomial relation, even if each value separately is continuously distributed.
+
+\section{Reordering the cuspidal packets}\label{sec:reorder}
+We give details of the algebra used with Lemma~\ref{lem:unit}. They also specify the exact test for a functional which is given by other means.
+
+\subsection{A countable field}
+Choose a countable algebraically closed subfield $K_0\subset\C$ containing $q^{1/2}$ and the following constants. Use fixed representatives of the spherical cuspidal data of all Levi subgroups modulo degree twists. Include the local Satake eigenvalues of these representatives at all places, and the constants in the rational rank-one intertwining scalars and the finite twist identifications. There are only finitely many representative lines required, allowing a choice of basis for multiplicities. Indeed one can prescribe the central lattice character to be trivial and use finite dimensionality of the cusp space on that quotient. All countable enlargements made below are fixed before discarding null sets.
+
+Write $B=\C^\times/K_0^\times$ additively. This group is uniquely divisible, as every root of an element of $K_0$ belongs to $K_0$. A local Satake multiset at $v$ in the standard dual representation is partitioned by
+\[
+        \xi\longmapsto [\xi]/\deg(v)\quad\hbox{in } B .
+\]
+We call this the class of $\xi$. The multiset for $G$ has opposite classes in pairs with a remaining part of class zero. The extra eigenvalue $1$ in the odd-dimensional dual belongs to this last part.
+
+For a cuspidal Levi packet with factors $\GL_{r_i}$ take the twist variable $z_i$ so that a determinant degree $d$ in its normalized eigenfunction contributes $z_i^d$. A block of standard Satake eigenvalues is then multiplied by $z_i^{-\deg v}$, and the translation on that block has eigenvalue
+\begin{equation}\label{eq:tag}
+ t_i=\gamma_i z_i^{r_i\deg x},\qquad \gamma_i\in K_0^\times .
+\end{equation}
+For the central cocharacter $c$ of that block, $X^c$ takes a test to its translate in the argument by $c(\varpi_x)$. In the bilinear pairing, its transpose translates the argument of the eigenfunction by $c(\varpi_x^{-1})$. Thus the determinant of the Satake block of the eigenfunction at $x$ is $t_i^{-1}$, with $c(\varpi_x)$ corresponding to the determinant. All statements about membership in $K_0$ or absolute values use this common convention.
+
+Every character in the support of the compact module arises at an actual point of one of these cuspidal families. Indeed the surjection by packets is Hecke linear. Before its kernel is taken, the cutoffs on a fixed family are given by Laurent polynomials in the twist variables with the degree self-twist identifications. This follows by periodizing with a fixed unitary central lattice character and Fourier inversion on the finite degree quotient, as in \cite[Section 3]{chambers}. The Hecke action is multiplication by the Satake functions. The Laurent ring is finite over $A$ since the eigenvalues at $x$ are constant multiples of the indicated powers and are roots of the standard characteristic polynomial (and likewise for inverses). Nakayama's lemma or the finite support of the specialized Laurent module gives the assertion.
+
+Thus the nonzero classes of any such $y$ have the form $\pm a_1,\ldots,\pm a_k$ and the sizes $N_i$ are independent of the place. Choose one sign in each pair and an order. Put
+\[
+ D=\prod_{i=1}^k \GL_{N_i}\times G_j,\qquad
+ Q\text{ the standard parabolic with this Levi}.
+\]
+At every place take the entries in class $a_i$ for the $i$th general linear block and the class-zero entries for $G_j$. They give a single Hecke character $\psi_y$ on $D$. The construction is Borel, including the choices, by working with a finite list of eigenvalues at $x$ and testing equality up to the countable group $K_0^\times$. In defining classes at other places one compares powers. At each $y$ all the full cuspidal lifts give the same multisets because they give the same local polynomials.
+\subsection{The comparison of fibers}
+For clarity, a multiset on a general linear factor in this discussion always gives the Satake character on the eigenfunction paired with the test. We denote the corresponding character on tests by $\psi_y$, so the operator taking the argument to its product with the uniformizer has the inverse eigenvalue on tests. For $G$ inversion preserves the multiset.
+
+Write $C_G(y)=C_G/\mt_y C_G$ for the simultaneous Hecke fiber, and similarly for $D$. The finite vector space $C_D/\mt_y C_D$ splits into its primary summands under $\HH_D$. We use the summand at $\psi_y$ and call the operation of selecting it the projection to the chosen lift.
+
+\begin{lem}\label{lem:surj}
+The summand at the chosen lift is $C_D(\psi_y)$. On it $\Theta_Q$ gives a surjection
+\begin{equation}\label{eq:aligned}
+           C_D(\psi_y)\longrightarrow C_G(y).
+\end{equation}
+Moreover, after a cuspidal source is specialized at $y$ and at a given lift of its twist parameters, the following operations preserve its image subspace in $C_G(y)$.
+\begin{enumerate}
+\item Pass one block across a block of a different non-opposite class.
+\item Reverse an entire nonzero class, changing all signs and reversing the order of its blocks, provided the blocks of that class have been oriented alike.
+\item Gather all blocks of each pair of nonzero classes and orient them alike, keeping their internal order in the resulting orientation.
+\end{enumerate}
+In the last operation the internal order is the one obtained by restricting the chamber to the differences of the oriented coordinates.
+\end{lem}
+\begin{proof}
+At each place the inclusion of invariant rings for the two Weyl groups has isomorphic completions at the indicated points. In fact complete first on the common torus at the orbit, obtaining a product of completed local rings, and take invariants. Only the stabilizer at a single point then matters. It is the same for the two groups, since all permutations of equal entries and all possible inversions pairing inverse entries preserve the indicated grouping. In particular no entry outside the zero class can be its own inverse. This proves that the local Hecke action on the chosen primary summand is scalar at every place. The whole Hecke action is generated by these actions. This proves the first assertion.
+
+Here are details about changing chambers in a finite fiber. Start with a cuspidal inducing family and a fixed lift $z_*$. At the level of rational tests by Eisenstein series the packet images are generated by
+\[
+             a_{\mathfrak c}(z)\,p(z)
+\]
+with arbitrary Laurent coefficients, averaged over the finite normalizer of the family using the intertwining action. Here $a_{\mathfrak c}$ is the scalar for passing from a fixed reference chamber to $\mathfrak c$. One uses the same vector on the final factor, even if it lies in a multiple cusp space. This is the rational model of \cite[Sections 2--3]{chambers}, also for the symplectic group by \cite[Section on split symplectic groups]{discrete}. We recall why the part of the model used here works. Pair a degree cutoff with the Eisenstein family and unfold. Its cuspidal constant term is the sum of the transported vectors times intertwining scalars. Different association classes give zero, and changing the reference family multiplies by a common rational scalar after change of variables. On a general linear degree slice orthogonality is computed by Fourier averaging on the finite quotient of degrees by central shifts. Thus the self-twists are included in the average, with the scalar by which each one transports the source vector. In particular if some degrees give zero the corresponding monomials already average to zero. These rational tests separate compact images: expanding a vanishing pairing in the convergence region annihilates every shifted compact packet by Laurent uniqueness, and such packets span \cite[Section 9]{BL}. This argument needs only rationality, functional equations and the cuspidal constant term.
+
+Clear a common denominator and complete at $y$ using the finite Hecke image. This is exact on the finite modules involved, and the completed Laurent source is a product at the lifts. One may alternatively complete first over $A$ and select the full character by the finite Hecke algebra. A single chamber and lift contributes the average of its principal submodule over the stabilizer there, transported to the other points of its orbit. Arbitrary coefficients at that lift are allowed before averaging. In particular a crossing whose scalar is a unit in the completed ring preserves this image, including all derivatives. This remains so in the ordinary fiber at $y$. This reasoning compares the submodules before passing to a fiber, avoiding division of specialized intertwiners.
+
+For a difference or sum wall a change in order or sign uses a rational function of $z_i/z_j$ or $z_i z_j$ with nonzero roots and poles in $K_0^\times$. A one-block wall uses a rational function of $z_i$, allowing powers. This follows from the rank-one global integral, or by using invariance under twists extending across the larger Levi. The only walls that can fail to give units are therefore internal to the zero part or differences within each uniformly oriented nonzero class.
+
+For precision, orient every block in a pair by the chosen sign of the class, and work with signed real chamber coordinates in these orientations. The hyperplanes that have just been retained divide the space into the product of the zero-class signed chambers and ordinary order chambers for each nonzero class. Each such region is convex. Connect any two full chambers in it by a generic segment. All the crossings give units. In particular one can put each nonzero group first, with all signs positive in that orientation and in its induced order, then place the zero-class blocks with their original chamber. One can also translate a group through zero so as to reverse the signs and reverse the order in the new orientation, keeping its difference chamber fixed. These are exactly the stated operations.
+
+The resulting grouped chamber refines $Q$. By induction in stages its packet factors through $C_D$, at the chosen lift by the description of its Satake data. Since the original images span $C_G(y)$, this proves \eqref{eq:aligned}.
+\end{proof}
+\section{Proof of Theorem~\ref{thm:analytic}}\label{sec:proof}
+
+\subsection{Countability and the choice of constants}
+At fixed central lattice character there are at most countably many joint discrete Hecke characters by separability and normality. Enlarge $K_0$ to include the eigenvalues at every place for representatives with trivial central lattice character, for all Levis. In particular the eigenvalues of each remaining semisimple discrete datum belong to $K_0$. This enlargement does not require knowing the characters explicitly.
+
+\subsection{Which exponents a functional can see}
+Work on the common full measure set of Lemma~\ref{lem:unit}. The images of the specialized cuspidal packets considered in Lemma~\ref{lem:surj} lie in the images of the generalized translation spaces in Lemma~\ref{lem:unit}. Indeed the lift fixes the monomials \eqref{eq:tag}, and on the finite specialized Laurent source their differences from the indicated values are nilpotent. This observation applies after each change of chamber, with the new monomials.
+
+Fix a full chamber and a lift having nonzero image under $T_y$. By Lemma~\ref{lem:surj} we can put a whole nonzero class first. Write $u$ for the prefix at its end and $t(u)$ for its translation value. Putting the opposite class first by the reversal there gives the inverse value. Consequently $|t(u)|=1$. Doing this for every group shows that the central character at the chosen lift in $D$ is unitary on its central lattice.
+
+Within the same first group take any proper nonempty prefix $w$. Its value has modulus at most one. If it has modulus one, then
+\[
+             t(w)^{N_i}/t(u)^{N'}\in K_0^\times ,
+\]
+where $N'$ is the dimension in the prefix. Indeed all block eigenvalues at $x$ have the same class. This contradicts Lemma~\ref{lem:unit} off a null set, since $w,u$ are independent and a countable union of level sets for a nonconstant torus monomial is Haar null. Hence $|t(w)|<1$. Finally put just the initial segment of the zero-class signed chamber first, by moving the other groups past it. The prefix value belongs to $K_0^\times$, so the same strict inequality holds for every nonempty such prefix.
+
+\subsection{Restriction to the chosen lift}
+Compose a coordinate of $T_y$ with \eqref{eq:aligned}. This is a functional on $C_D$ annihilated by $\mt_{\psi_y}$. It is represented by a function on $[D]$ by point-mass testing. The function is automorphic. Namely every cuspidal constant term has finite translation span since its pairing with compact cuspidal packets factors through the finite one-place Hecke quotient of the corresponding source. This is the difference-operator characterization \cite[Section 9.1]{BL}, as in \cite[Theorem 1]{chambers}. The same argument applies to products with a central lattice character. Every cuspidal exponent is detected by these tests by unfolding. One may test the separate degree cutoffs, since they span the cuspidal source and different generalized translation characters split in the finite quotient. Periodizing on the split center for a prescribed character or testing before periodization gives the same exponents.
+
+Each such source for $D$ maps to $G$ by the refined parabolic. All its lifts for $\psi_y$ have the prescribed block classes and signed remainder. The preceding paragraph on exponents therefore imposes strict negativity of every actual normalized cuspidal exponent on each proper prefix in a general linear factor and on every nonempty prefix in the final factor. In a general linear factor the sum is zero by the unitary central character. Subtracting the central component of the direction leaves its real value unchanged. These are precisely the strict inequalities modulo the split center in Langlands' criterion \cite[Section I.4.11]{MW}. Thus the functional belongs to the discrete part for $D$. Since \eqref{eq:aligned} is onto, the multiplicity bound follows. This proof includes $D=G$.
+
+\subsection{Measure}
+All the group-ending prefixes in a single grouped chamber are independent and unitary. By Lemma~\ref{lem:unit} their joint distribution on the seen set is absolutely continuous. Passing to successive ratios preserves Haar measure and gives the translation values for the centers of the individual factors. Alternatively apply the lemma directly to $\Theta_Q$ on the chosen lift, seen by surjectivity. The discrete characters, up to unitary degree twists, form a countable list by the first paragraph. On each such family the map from the unitary parameters to those central values is, up to constants, a product of the power maps of degrees $N_i\deg x$. These are finite covers. The set of central values allowing a parameter in a given Haar null set is therefore null. This proves the asserted absolute continuity, including the case of the empty product.
+
+For Haar-almost all parameters in each given family, all the twist classes are nonzero and distinct even up to signs. Indeed the exceptions give countably many monomial equations. The grouping then recovers the family itself and the point up to the stated identifications. One can use the Borel sets where this recovery gives the specified discrete datum. For measurability, the finite choices of roots for the central values give a countable list of candidate lifts which can be checked at the countably many places. Even when a smaller family is contained in a larger one, it lies outside the recovered generic part of that larger family. Together with Section~\ref{sec:lower} this finishes the proof. \qed
+\section{Arthur systems and the canonical filtration}\label{sec:arthur}
+
+\subsection{Inputs for the application}
+Let $L$ be the dual group, respectively $\Sp_{2n}$ or $\SO_{2n+1}$. Use an identification $\overline{\Q}_\ell\simeq\C$, $\ell\nmid q$, the positive square root and $\nu(\Frob_v)=q_v=q^{\deg v}$ for geometric Frobenius. Call a semisimple Weil system unitary in weight if every Frobenius eigenvalue in the defining representation has modulus one for this identification. A unitary Arthur system is a semisimple pair $(\tau,\phi)$ with $\tau$ unitary in weight, $\phi:\SL_2\to L$ algebraic and commuting with $\tau$. Write
+\[
+ y=\tau\,\phi(\diag(\nu^{1/2},\nu^{-1/2})),\qquad
+ e=d\phi\left(\begin{smallmatrix}0&1\\0&0\end{smallmatrix}\right),\qquad O=Le .
+\]
+In the defining representation this gives strings
+$R[d]=\bigoplus_{i=0}^{d-1}R\nu^{(1-d+2i)/2}$ for unitary-in-weight irreducible $R$. An elliptic pair has finite simultaneous centralizer, modulo the connected center when working in a Levi. In the classical factor this means a sum of distinct irreducible pairs of the required form sign. In a general linear factor it means one irreducible pair.
+
+We will use the following input explicitly.
+\begin{quote}
+$\mathrm{Disc}$. On each $G_j$, $0\le j\le n$, the entire spherical discrete list consists of one line for each elliptic unitary Arthur system.
+\end{quote}
+The corresponding general linear statement modulo the center is the residual spectrum theorem of M\oe glin and Waldspurger \cite{Speh} together with \cite{LL}. A spherical constituent requires spherical inducing data by exactness of taking compact invariants and Iwasawa decomposition. For $\mathrm{Disc}$ a proposed derivation is \cite{discrete} using \cite{formula,strings,chambers}. We keep the input visible to separate the comparison argument from that derivation. In the geometric application assume the hypotheses for the full unramified trace comparison in \cite{GR,full,GLR}. This includes the characteristic and group restrictions in \cite[Section 0.1.9]{GR} and \cite[Hypotheses 1.1--1.2, regime A]{full}.
+
+\begin{cor}\label{cor:decomp}
+Under $\mathrm{Disc}$ the entire joint spherical spectrum is the union of the unitary Arthur families. It has multiplicity one almost everywhere and decomposes orthogonally by the single orbit $O$ read at any one place. This gives Conjecture 3.1.7 of \cite{gen} in these cases.
+\end{cor}
+\begin{proof}
+A semisimple pair in the defining representation decomposes by its inequivalent irreducible pairs. A non-self-dual pair and its dual split off in hyperbolic pairs. For a self-dual pair the form on the multiplicity space is alternating or symmetric, as determined by the two signs. A symplectic multiplicity space splits completely into hyperbolic planes, and an orthogonal one leaves at most one line. This gives general linear factors paired with their duals and an elliptic remainder, precisely the induction from an elliptic system in a Levi. Determinant one on the odd orthogonal representation is inherited by the remainder. In odd dimension all the required orthogonal conjugations may be made special orthogonal by multiplying by $-1$ if needed. Thus the families in Theorem~\ref{thm:analytic} are exactly the stated ones.
+
+For a fixed rank there are only finitely many such families. General linear cusp systems are finite up to twist at bounded rank by the fixed lattice argument, and a self-dual irreducible system has only finitely many self-dual twists by its determinant. These assertions use purity after constant twist and \cite{LL}. Hence the union is compact. At each place the logarithms of the absolute values, doubled in base $q_v$, give the weights of $\phi$. Subtracting multiplicities two steps apart recovers the lengths with their dimensions, hence the Jordan partition and the classical orbit. Equivalently use \cite[Lemma 3.1.3]{gen}. This proves separation by disjoint compact sets. Apply Theorem~\ref{thm:analytic} and the spectral theorem.
+\end{proof}
+
+\subsection{The algebraic lines}
+For a lower set $Y$ of orbits in the closure order, write $F_Y\subset C_G$ for the filtration by singular support in \cite{gen,GLR}, extended to $\C$. We recall the facts needed about it. It is an exact filtration by lower sets, with
+\[
+ M_O=F_{\overline O}/F_{\overline O\setminus O}.
+\]
+Thus $F_{Y_1\cap Y_2}=F_{Y_1}\cap F_{Y_2}$ and $F_{Y_1\cup Y_2}=F_{Y_1}+F_{Y_2}$. One can see this by taking successive orbit quotients in either order. The localizations by support identify the quotient for adding a minimal missing orbit with its own orbit category, and all orbit traces lie in degree zero \cite[Theorems 1.2.6 and 1.2.9]{GLR}. In particular all such sequences on traces are short exact.
+
+By \cite[Corollary 1.4.8, Lemma 2.3.3 and Section 2.4]{GLR}, $M_O$ is the space of sections of a line bundle over the reduced affine arithmetic quotient for $H_e=Z_L(\phi)$. A point is a semisimple Weil system $\tau'$ in $H_e$, with no restriction on its weights. Its Hecke action is the specialization by the displayed formula for $y$ with $\tau'$ in place of $\tau$. This quotient maps finitely to the Satake quotient at $x$. In particular all these modules are finite over $A$.
+
+\begin{lem}[Separation at a unitary point]\label{lem:energy}
+Take $y$ from a unitary pair of orbit $O$. Among all orbit modules $M_{O'}$ with $O'\ge O$, only $M_O$ can contain $y$ in its support. There is just one point over the simultaneous character $y$ there. Writing
+\[
+        Y^-_O=\{O': O'\not\ge O\},
+\]
+there is a nonzero Hecke eigenfunctional
+\[
+       \lambda_y:C_G\longrightarrow (M_O)_{\rm line,y}
+\]
+obtained by passing to $C_G/F_{Y^-_O}$, localizing at $y$ and evaluating at the indicated point. On $F_{\overline O}$ it is ordinary evaluation of the orbit section.
+\end{lem}
+\begin{proof}
+If an additional point occurs, it has the same standard Frobenius multisets. Each string of length $d$ at $x$ contributes to the sum of squares of doubled logarithms of moduli, per eigenvalue of its Weil label,
+\[
+   \sum_{i=0}^{d-1}(b+1-d+2i)^2
+            = d b^2+\frac{d^3-d}{3},
+\]
+where $b$ is the doubled logarithm of the initial label before applying the $\SL_2$ weights. In fact the partition contribution equals
+\[
+   2\sum_{r\ge 1} r\,\rank(e^r),
+   \qquad \frac{d^3-d}{3}=2\sum_{r=1}^{d-1}r(d-r).
+\]
+All ranks can only increase on passing to a larger orbit in the closure order, and together they recover the partition by taking differences. For $O$ all centers $b$ vanish. Thus equality forces the same partition and all centers zero. In the groups in question the partition determines the orbit. Purity after a constant twist implies the same vanishing at all places.
+
+The standard semisimple Weil system is determined by these multisets \cite[Theorem 4.4.2(b)]{Exc}. For each unitary-in-weight irreducible label separately, subtracting weight multiplicities two steps apart recovers the centered strings. Uniqueness of the forms on the multiplicity spaces gives conjugacy of pairs, hence the same point in the arithmetic quotient. Now localize the quotient filtration at $y$, using the finite Hecke image to do so. All higher pieces vanish. The remaining $M_O$ maps onto the line by evaluation since its base is affine. This uses no assertion of reducedness of the scheme-theoretic Hecke fiber.
+\end{proof}
+\begin{lem}\label{lem:density}
+The unitary pairs are Zariski dense in the arithmetic quotient for $H_e$.
+\end{lem}
+\begin{proof}
+Start at any closed point. In its standard representation every non-unitary-in-weight irreducible pair occurs with the dual. On the two summands multiply the Weil action by opposite degree characters so as to make both unitary in weight. This is possible by purity after twist. The multiplications take place in a torus of the simultaneous centralizer and preserve the form. Vary their parameters algebraically. The resulting map to the quotient is algebraic, for it varies only the Frobenius in the twisted conjugation presentation \cite[Section 1.3.2]{GLR}. A product of circles of fixed positive radii is Zariski dense in this torus. Thus the unitary locus has the given point in its closure. The same argument covers a point needing no adjustment.
+\end{proof}
+
+\section{A single test on maximal parabolics}\label{sec:comparison}
+
+For a maximal parabolic $P$ stabilizing an isotropic subspace of dimension $r$, denote by $c$ the central cocharacter of the $\GL_r$ factor with weight one on that subspace. Use the functionals $\lambda_y$ of Lemma~\ref{lem:energy}. Consider the following assertion.
+\begin{quote}
+$\mathrm{Flag}$. On $C_M/\mt_y C_M$ the functional $\lambda_y\Theta_P$ kills the generalized $X^c$-space at $t$ if $|t|\ge1$, except possibly when $|t|=1$ and there exists a dimension $r$ isotropic subspace $W$ invariant under the full pair $(\tau,\phi)$ such that
+\[
+              t^{-1}=\det(y(\Frob_x)|_W).
+\]
+\end{quote}
+It is enough to impose this for twists with classes independent over $\Q$ modulo $K_0^\times$ in each unitary family from an elliptic Levi datum. For zero-dimensional families it is imposed at the point itself. The identity uses the prefix on the transposed eigenfunction as in \eqref{eq:tag}. Taking the inverse in the unitary exception or allowing a fixed factor from $K_0^\times$ gives the same implication below, since the proof uses only the possible classes up to sign.
+
+\begin{thm}[Comparison criterion]\label{thm:compare}
+Use the geometric inputs of Section~\ref{sec:arthur}. Assume $\mathrm{Disc}$ and $\mathrm{Flag}$. For every lower set $Y$ one has
+\[
+ F_Y=C_G\cap\bigoplus_{O\in Y}\LL_{G,O},\qquad
+ \overline{F_Y}^{\,\LL_G}=\bigoplus_{O\in Y}\LL_{G,O}.
+\]
+The natural map from $M_O$ to $\LL_{G,O}$ by orthogonal projection is injective with dense image. Its restriction to the locally Hecke-finite part is an isomorphism onto the discrete part of $\LL_{G,O}$. These are the comparison assertions of \cite[Conjectures 3.3.2, 3.3.3 and 3.3.9]{gen} after extension to $\C$.
+\end{thm}
+
+\begin{proof}
+For almost every spectral $y$, Theorem~\ref{thm:analytic} recovers the discrete datum on $D$ and permits us to assume the indicated independence of the classes. This excludes countably many monomial relations. At such a point the standard representation of the full pair consists of the elliptic remainder and one irreducible hyperbolic pair per nonzero group. The members of those pairs are inequivalent to one another and to any part of the remainder, by their classes. Every invariant isotropic subspace is a sum of entire members of the hyperbolic pairs with at most one member of each pair. In fact all the simple summands are inequivalent and the self-dual summands are nondegenerate. The only possible determinant classes, divided by $\deg x$, are therefore
+\begin{equation}\label{eq:det}
+        \sum_{i=1}^k \epsilon_i N_i a_i,\qquad
+        \epsilon_i\in\{-1,0,1\},
+\end{equation}
+with at least one nonzero sign for a nonempty step.
+
+Apply the argument of Section~\ref{sec:proof} to the algebraic functional $\lambda_y$ in place of a coordinate of $T_y$. Every prefix test used there is available from a maximal parabolic. Indeed induction factors through this parabolic, and central translation for the prefix commutes with the inner induction, since it translates by the center of the larger Levi. This passes generalized spaces to generalized spaces and respects the full Hecke ideal. The central value for each whole nonzero group is already unitary. For a proper prefix of dimension $N'$ in the first such group, the class of its inverse translation value divided by $\deg x$ is $N'a_i$. This cannot be \eqref{eq:det}. For a nonempty prefix of the zero part moved to the front, the class is zero and it again cannot be \eqref{eq:det}. In both cases $\mathrm{Flag}$ forces strict negativity on every seen exponent. Changes of chambers are allowed by Lemma~\ref{lem:surj} for any linear functional.
+
+It follows that $\lambda_y$ restricted by \eqref{eq:aligned} belongs to the discrete functional space on $D$. The same is true for the analytic evaluation. That space has dimension one by the discrete input and general linear multiplicity one. Both functionals are nonzero and \eqref{eq:aligned} is surjective. Thus on $C_G$ their kernels agree almost everywhere. This proves the essential identification of the two maps.
+
+If $O\notin Y$, then $F_Y\subset F_{Y^-_O}$, proving one inclusion in the intersection assertion. Conversely let $b\notin F_Y$ and take the smallest lower set $U$ with $b\in F_U$. It has a maximal member $O$ outside $Y$. The component of $b$ in $F_U/F_{U\setminus O}\simeq M_O$ is nonzero. By Lemma~\ref{lem:density} and reducedness there is a unitary point at which it is nonzero. At the corresponding $y$ this is $\lambda_y(b)$, since $U\setminus O\subset Y^-_O$. The closed vanishing locus of this section maps to a closed subset of the simultaneous Hecke spectrum by finiteness. This subset misses $y$ by Lemma~\ref{lem:energy}. In an open neighborhood of $y$ on the orbit spectrum the evaluation stays nonzero. That neighborhood has positive measure by Section~\ref{sec:lower}, Corollary~\ref{cor:decomp} and separation of the compact orbit spectra. Hence the projection of $b$ to $\LL_{G,O}$ is nonzero.
+
+For density, the closure of $F_Y$ is reducing because $F_Y$ is stable under the Hecke algebra including adjoints. On each included orbit its image is nonzero at almost every fiber, by surjectivity of evaluation of $M_O$ on its line and equality of kernels. One can use a countable basis of $F_{\overline O}$ here. Since the fibers are lines, the spectral theorem gives the claimed closure. The assertion for $M_O$ follows by taking $Y=\overline O$ and its boundary. Finally the algebraic locally finite part consists of one line per elliptic pair \cite[Proposition 2.3.2 and Corollary 2.5.5]{GLR}. These lines map injectively to the corresponding discrete eigenlines. All such lines are accounted for by $\mathrm{Disc}$.
+\end{proof}
+\begin{cor}[Descent]\label{cor:desc}
+Suppose the inputs of Theorem~\ref{thm:compare} hold for the given filtration for every coefficient identification and every auxiliary prime in question. Then the filtration is defined over $\Q$ and independent of the auxiliary prime, as in \cite[Conjecture 2.7.3]{gen}.
+\end{cor}
+\begin{proof}
+The right side of the intersection formula is specified on the complex Hilbert space by the absolute-value orbit sets at one place. It is the same subspace for every identification. Thus all automorphisms of $\C$ fixing $\Q$ preserve that complex subspace of compact functions, by composing the identification with the automorphism. Intersect with any finite set of point supports. The unique reduced row echelon basis is fixed, hence rational. These finite support intersections exhaust the filtration, and scalar extension is faithful. This gives both assertions.
+\end{proof}
+
+\section{Scope and checks}
+The analytic proof uses no geometric comparison. The second part isolates an implication with a precise test for the actual geometric filtration. A numerical agreement of the two discrete lists would only give one of its inputs. In particular, imposing the test on ordinary eigenvectors of the source in place of the generalized spaces would leave an unproved step. The simultaneous fiber and the projection to its chosen primary summand are also essential.
+
+For example, in a group of three general linear coordinates with observed unitary prefix values $u_1,u_2$ at dimensions one and three of the same nonzero class, $u_1^3/u_2$ belongs to $K_0^\times$. For $0\le j\le m$ the monomials $u_1^{3j}u_2^{m-j}$ are all proportional on a fixed such level set. Their coefficients can be chosen of modulus one to add with absolute value $m+1$, while the squared coefficient norm is just $m+1$. This is the two-direction obstruction of Lemma~\ref{lem:unit}. The argument still works with a transcendental common phase.
+
+The accompanying checks concern the finite calculations with powers, flags and directions. They do not verify the cited analytic theorems, the Hilbert space argument or the geometric inputs.
+
+\begin{thebibliography}{99}
+\bibitem{BL} J. Bernstein and E. Lapid, \href{https://arxiv.org/abs/1911.02342}{On the meromorphic continuation of Eisenstein series}, Sections 6, 8 and 9.
+\bibitem{MW} C. M\oe glin and J.-L. Waldspurger, \href{https://www.cambridge.org/core/books/spectral-decomposition-and-eisenstein-series/C93EDD4830D758305FF2E71E0A8D06CB}{Spectral Decomposition and Eisenstein Series}, Cambridge Tracts in Mathematics 113, 1995.
+\bibitem{Speh} C. M\oe glin and J.-L. Waldspurger, \href{https://doi.org/10.24033/asens.1595}{Le spectre r\'esiduel de $\GL(n)$}, Ann. Sci. \'ENS 22 (1989), 605--674, including Part IV.
+\bibitem{LL} L. Lafforgue, \href{https://doi.org/10.1007/s002220100174}{Chtoucas de Drinfeld et correspondance de Langlands}, Invent. Math. 147 (2002), 1--241.
+\bibitem{Exc} D. Gaitsgory, K. Lin and W. Reeves, \href{https://arxiv.org/abs/2602.11343}{On the excursion algebra}, 2026.
+\bibitem{gen} D. Gaitsgory, V. Lafforgue and S. Raskin, \href{https://arxiv.org/abs/2603.26925}{Tempered vs generic automorphic functions and the canonical filtration on automorphic functions}, 2026.
+\bibitem{GLR} D. Gaitsgory, V. Lafforgue and S. Raskin, \href{https://arxiv.org/abs/2612.29494}{The unramified Arthur--Ramanujan conjecture}, 2026.
+\bibitem{GR} D. Gaitsgory and S. Raskin, \href{https://arxiv.org/abs/2508.02237}{Geometric Langlands in positive characteristic from characteristic zero}, 2026.
+\bibitem{full} OpenAI, \href{https://github.com/openai/math/blob/main/preprints/The-Restricted-Geometric-Langlands-Equivalence-in-Positive-Characteristic-September-24-2026/paper.pdf}{The restricted geometric Langlands equivalence in positive characteristic}, 2026.
+\bibitem{chambers} Companion research draft, \href{https://github.com/arhancanli/langlands-research/blob/5edf143/claims/chambers.pdf}{Square integrability from cusp packets}, 2026.
+\bibitem{discrete} Companion research draft, \href{https://github.com/arhancanli/langlands-research/blob/e1b4ab2/claims/discrete.pdf}{The spherical discrete spectrum in all ranks}, 2026.
+\bibitem{formula} Companion research draft, \href{https://github.com/arhancanli/langlands-research/blob/4d402af/claims/formula.pdf}{A local formula for spherical cusp multiplicity}, 2026.
+\bibitem{strings} Companion research draft, \href{https://github.com/arhancanli/langlands-research/blob/d6f2e65/claims/strings.pdf}{Consecutive strings and the spherical cusp spectrum}, 2026.
+\end{thebibliography}
+\end{document}

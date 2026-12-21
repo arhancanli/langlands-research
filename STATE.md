@@ -1,8 +1,10 @@
-# Langlands status, 21 December 2026, 21:53 Dubai
+# Langlands status, 21 December 2026, 22:32 Dubai
 
 These notes distinguish research proposals from formally replayed results. See [the research scope](PROGRAM.md) and the [arithmetic literature updates](GLOBAL.md).
 
 ## New candidates for review
+
+[Spherical spectrum from translations](claims/20261221-bridge.md) proposes a direct bound on measure and multiplicity for the joint spherical spectrum using translates in closed chambers. It gives a comparison criterion for the singular support filtration and the Hilbert space. The criterion needs a vanishing statement on maximal parabolics in addition to the discrete and geometric inputs.
 
 [The spherical discrete spectrum in all ranks](claims/20261221-discrete.md) proposes a full multiplicity calculation for split odd orthogonal and symplectic groups, conditional on the lower-rank spherical cusp rule for the residual part. The proof of the finite identity includes repeated labels and exclusion of nonelliptic systems. It uses an auxiliary complex with a cubic potential and a transfer on flags. The flag construction, identifications of relations, and geometric cusp input need independent review.
 
