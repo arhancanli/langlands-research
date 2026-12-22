@@ -1,8 +1,10 @@
-# Langlands status, 22 December 2026, 15:59 Dubai
+# Langlands status, 22 December 2026, 16:15 Dubai
 
 These notes distinguish research proposals from formally replayed results. See [the research scope](PROGRAM.md) and the [arithmetic literature updates](GLOBAL.md).
 
 ## New candidates for review
+
+[Hecke-lisse Langlands at every good prime](claims/20261222-good.md) proposes full restricted geometric Langlands for the Hecke-lisse category at every good prime, including all type A groups in every characteristic. It gives a separate trace comparison with shtukas at all primes. In the excess dimension range the identification with the geometric nilpotent category remains open.
 
 [Restricted geometric Langlands at good primes](claims/20261222-restricted.md) proposes the full restricted equivalence at all good primes with smooth centre over an arbitrary algebraically closed field. In all characteristics it proposes localization onto the Hecke-lisse category and Hecke detection for ind-objects. The equivalence uses half dimension of the coadjoint cone.
 

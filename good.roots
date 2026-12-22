@@ -1,0 +1,16 @@
+QV.Good.poly_solve
+QV.Good.dependence
+QV.Good.AS_step
+QV.Good.AS_iterate
+QV.Good.AS_orbit
+QV.Good.AS_initial
+QV.Good.artin_schreier_surjective
+QV.Good.defect_eq
+QV.Good.defect_ker
+QV.Good.defect_cocycle
+QV.Good.corrected_mul
+QV.Good.corrected_lift
+QV.Good.unit_switch
+QV.Good.unit_scalar
+QV.Good.unit_nz
+QV.Good.unit_bijective

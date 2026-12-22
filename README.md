@@ -6,6 +6,8 @@ Research drafts, Lean 4 proofs and reproducible calculations on local converse t
 
 ## Main results under review
 
+[Hecke-lisse Langlands at every good prime](claims/20261222-good.md) proposes full restricted geometric Langlands for the Hecke-lisse category at every good prime, including all type A groups in every characteristic. It gives a separate trace comparison with shtukas at all primes. In the excess dimension range the identification with the geometric nilpotent category remains open.
+
 [Restricted geometric Langlands at good primes](claims/20261222-restricted.md) proposes the full restricted equivalence at all good primes with smooth centre over an arbitrary algebraically closed field. In all characteristics it proposes localization onto the Hecke-lisse category and Hecke detection for ind-objects. The equivalence uses half dimension of the coadjoint cone.
 
 [Dimension of the global nilpotent cone](claims/20261222-excess.md) proposes that in genus at least two the coadjoint cone is half-dimensional exactly in good characteristic with smooth centre. A separate criterion at the principal point and explicit excess bounds distinguish failures of the usual Whittaker test.
@@ -50,6 +52,7 @@ For split odd orthogonal and symplectic groups, the [all-ranks draft](claims/dis
 
 | Question | Manuscript | Evidence and open steps |
 |---|---|---|
+| What if the prime divides the order of the centre? | [Central extensions and shtuka traces](claims/good.pdf) | [Review guide](claims/20261222-good.md) |
 | Can the restricted equivalence be proved with just a dimension bound? | [Restricted equivalence and specialization](claims/restricted.pdf) | [Review guide](claims/20261222-restricted.md) |
 | When is the global nilpotent cone half-dimensional? | [Global nilpotent cone and principal excess](claims/excess.pdf) | [Review guide](claims/20261222-excess.md) |
 | Can a finite set of Hecke transforms detect nilpotent singular support in every characteristic? | [Hecke detection and the Laumon assertion](claims/index.pdf) | [Review guide](claims/20261222-index.md) |
@@ -108,7 +111,7 @@ lake exe cache get
 python3 -I verify.py -j 2
 ```
 
-The [combined Lean report](lean-report.txt) records 2,081 selected theorems and 85,046 distinct declarations in their dependency closure, replayed together.
+The [combined Lean report](lean-report.txt) records 2,097 selected theorems and 85,067 distinct declarations in their dependency closure, replayed together.
 
 
 The [combined Python output](python-report.txt) records the numerical and exact examples. Run `shasum -a 256 -c SHA256SUMS` from the project root to check the research files against this snapshot.

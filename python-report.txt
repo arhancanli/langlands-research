@@ -211,6 +211,14 @@ SO4 all subgroups of T[n] for 1 <= n <= 36 total 2574 [('single', 2565), ('two l
 G2 exterior square and both connected root kernels passed
 interpolation and simultaneous power trace recurrence passed 352 terms
 negative controls passed for cusp, missing square, split doublet
+## check_good.py
+characteristic 2 cyclic recurrences 62 max quotient degree 32
+characteristic 3 cyclic recurrences 39 max quotient degree 27
+characteristic 5 cyclic recurrences 30 max quotient degree 25
+characteristic 7 cyclic recurrences 56 max quotient degree 49
+kernel order 2 sections on S3 64 nonsplit lifts 0
+kernel order 3 sections on S3 729 nonsplit lifts 0
+kernel order 4 sections on S3 4096 nonsplit lifts 0
 ## check_grid.py
 Q(zeta_8) exact displacement and trace tests 144
 Extraneous T-shift fails 144 matrix tests and 141 Fourier sign tests

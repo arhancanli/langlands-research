@@ -1,0 +1,748 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=29mm,top=27mm,bottom=27mm,headheight=14pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs,xcolor,fancyhdr,microtype,enumitem}
+\definecolor{ink}{HTML}{172940}
+\definecolor{teal}{HTML}{086A68}
+\usepackage[colorlinks=true,linkcolor=teal,urlcolor=teal,citecolor=teal,pdftitle={Hecke-lisse Langlands at every good prime},pdfauthor={Research draft}]{hyperref}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\footnotesize\color{teal}\textsc{Langlands research}\enspace / \enspace Geometric Langlands}
+\fancyhead[R]{\footnotesize\color{ink}Review draft \enspace 22 December 2026}
+\fancyfoot[L]{\footnotesize\color{ink}Hecke-lisse Langlands at every good prime}
+\fancyfoot[R]{\footnotesize\color{ink}\thepage}
+\renewcommand{\headrulewidth}{0.35pt}
+\setlength{\parskip}{3pt}
+\setlength{\parindent}{1em}
+\setlist{itemsep=3pt,topsep=4pt,leftmargin=1.6em}
+\setlength{\emergencystretch}{1.8em}
+\allowdisplaybreaks[2]
+\newtheorem{thm}{Theorem}
+\newtheorem{lem}[thm]{Lemma}
+\newtheorem{cor}[thm]{Corollary}
+\newtheorem{prop}[thm]{Proposition}
+\newcommand{\A}{\mathbb A}
+\newcommand{\C}{\mathbb C}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\OO}{\mathcal O}
+\newcommand{\GL}{\mathrm{GL}}
+\newcommand{\authnote}[1]{{\small\noindent\color{teal}#1\par}}
+\newcommand{\F}{\mathbb F}
+\newcommand{\SL}{\mathrm{SL}}
+\newcommand{\SO}{\mathrm{SO}}
+\newcommand{\Sp}{\mathrm{Sp}}
+\newcommand{\cusp}{\mathrm{cusp}}
+\newcommand{\disc}{\mathrm{disc}}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\LL}{\mathcal L}
+\newcommand{\bC}{\mathcal C}
+\newcommand{\U}{\mathbb U}
+\newcommand{\Spec}{\operatorname{Spec}}
+\newcommand{\Hom}{\operatorname{Hom}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\rank}{\operatorname{rk}}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\cO}{\mathcal O}
+\newcommand{\inv}{^{-1}}
+\newcommand{\mt}{\mathfrak m}
+\newcommand{\Frob}{\operatorname{Frob}}
+\newcommand{\ch}{\operatorname{ch}}
+\newcommand{\Tr}{\operatorname{tr}}
+\newcommand{\vol}{\operatorname{vol}}
+\newcommand{\wh}{\widehat}
+
+\newcommand{\Bun}{\operatorname{Bun}}
+\newcommand{\Nil}{\operatorname{Nilp}}
+\newcommand{\cB}{\mathcal B}
+\newcommand{\cN}{\mathcal N}
+\newcommand{\cF}{\mathcal F}
+\newcommand{\cL}{\mathcal L}
+\newcommand{\cH}{\mathcal H}
+\newcommand{\Shv}{\operatorname{Shv}}
+\newcommand{\ICoh}{\operatorname{IndCoh}}
+\newcommand{\QCoh}{\operatorname{QCoh}}
+\newcommand{\QL}{\operatorname{QLisse}}
+\newcommand{\Pic}{\operatorname{Pic}}
+\newcommand{\Rep}{\operatorname{Rep}}
+\newcommand{\ad}{\mathrm{ad}}
+\newcommand{\Aut}{\operatorname{Aut}}
+\newcommand{\LS}{\operatorname{LS}^{\rm restr}}
+\newcommand{\PGL}{\mathrm{PGL}}
+\newcommand{\id}{\operatorname{id}}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\im}{\operatorname{im}}
+\newcommand{\Ran}{\operatorname{Ran}}
+\newcommand{\Mir}{\operatorname{Mir}}
+\newcommand{\CT}{\operatorname{CT}}
+\newcommand{\Eis}{\operatorname{Eis}}
+\newcommand{\co}{\mathrm{co}}
+\newcommand{\et}{\mathrm{\acute et}}
+\newcommand{\ev}{\operatorname{ev}}
+\newcommand{\Sht}{\operatorname{Sht}}
+\newcommand{\Vect}{\operatorname{Vect}}
+\newcommand{\Loc}{\operatorname{Loc}}
+\newcommand{\Gr}{\operatorname{Gr}}
+\begin{document}
+\begin{center}
+{\Large\bfseries\color{ink}Hecke-lisse Langlands at every good prime\par}
+\medskip
+{\small\color{teal}Central extensions, detection by constant terms and traces with legs}
+\end{center}
+\authnote{Research draft for independent review, 22 December 2026.}
+
+\begin{abstract}
+We propose a proof of restricted geometric Langlands in its
+Hecke-lisse formulation for all connected reductive groups
+at good primes. There is no condition on either lattice of
+the root datum. Thus all type A groups are included at every
+prime. We replace the group by one with smooth centre without
+changing the derived group. The covering obstruction on the
+spectral side is killed by Artin--Schreier theory. On the
+automorphic side we prove nonvanishing on the trivial
+determinant fibre by Hecke modifications and central twists.
+A separate argument detects the entire reducible part by
+constant terms. With the Hecke-lisse category the trace
+comparison with shtukas is obtained in every characteristic.
+The proof depends on the specialization theorem in a
+companion draft.
+\end{abstract}
+
+\section{Results}
+Let $X$ be a smooth projective connected curve over an
+algebraically closed field $k$ of characteristic $p>0$,
+$G/k$ connected reductive, $E=\overline{\Q}_\ell$ with
+$\ell\ne p$ and $\wh G/E$ the dual group. Write
+\[
+  A_G=\Shv(\Bun_G(X)),\quad
+  C_G=A_G^{\mathrm{Hecke\text{-}lisse}},\quad
+  Y_G=\LS_{\wh G}(X).
+\]
+These are the ind-constructible category, the full subcategory
+defined by
+\[
+                  H_V B\in A_G\otimes\QL(X)
+\]
+for every moving Hecke functor, and the restricted spectral
+prestack of \cite{A}. The subcategory equals $A_G^{\rm spec}$
+for the integrated Hecke action, as recalled in \cite{Rest}.
+The category $\ICoh_{\Nil}(Y_G)$ uses spectral nilpotent
+support in the sense of \cite[Section 21]{A}.
+
+\begin{thm}\label{main}
+If $p$ is good for $G$, there is a $\QCoh(Y_G)$-linear
+equivalence
+\begin{equation}\label{eq}
+             C_G\simeq\ICoh_{\Nil}(Y_G)
+\end{equation}
+with the projected vacuum normalization.
+Every parameter $\sigma\in Y_G(E)$ admits a nonzero
+Hecke eigenobject with the tensor and fusion compatibilities.
+\end{thm}
+
+In particular one can take $G=\SL_n$ even if $p\mid n$.
+Goodness means that for each simple factor one excludes
+$2$ for B, C and D, $2,3$ for $G_2,F_4,E_6,E_7$, and
+$2,3,5$ for $E_8$. Type A has no bad prime.
+We impose no finite-field descent on $X$ for this theorem.
+
+\begin{thm}\label{shtuka}
+Let $X,G$ be the geometric base changes of $X_0,G_0$
+over $\F_q$, $G_0$ split, and $k=\overline{\F}_q$.
+In every characteristic the trace of geometric Frobenius
+pushforward with integrated Hecke insertions on $C_G$ is
+the shtuka functor of \cite[Theorem 0.3.10]{C},
+as a functor on $\Rep(\wh G)_{\Ran}$. In particular
+\[
+       \Tr(\Frob_*, C_G)\simeq
+                  \operatorname{Funct}_c(\Bun_{G_0}(\F_q), E).
+\]
+If $p$ is good this gives
+\begin{equation}\label{trace}
+       \operatorname{Funct}_c(\Bun_{G_0}(\F_q), E)
+       \simeq
+       \Gamma_{\ICoh}(Y_G^{\Frob},\omega_{Y_G^{\Frob}})
+\end{equation}
+on the whole derived fixed point stack, with the excursion
+action.
+\end{thm}
+
+\subsection*{Which formulation is meant}
+The geometric nilpotent category and the Hecke-lisse category
+agree under the dimension hypothesis of \cite{Rest}.
+When the centre is nonsmooth, the geometric coadjoint cone
+can have excess dimension as in \cite{Dim}. In that situation
+our assertion is for $C_G$. We do not infer the converse to
+$C_G\subset\Shv_{\Nil}(\Bun_G)$ from a horizontal singular
+support estimate. Also the first assertion of
+Theorem~\ref{shtuka} compares two automorphic constructions
+at a bad prime. It does not on its own compute the trace on
+the spectral stack at such a prime.
+
+\section{A central extension}
+Write $Z=Z(G)$. Split its character group as a free part,
+a finite prime-to-$p$ part and a finite $p$-primary part.
+Dually choose a factor $D$ of $Z$ of $p$-power order with
+$Z/D$ smooth. Choose a closed immersion $D\hookrightarrow T$
+into a split torus. Put
+\[
+     H=(G\times T)/D,\quad Q=T/D,\qquad
+     d\longmapsto(d,d^{-1})
+\]
+for the antidiagonal quotient. These are group schemes.
+In particular the construction does not use the cardinality
+of $D(k)$. We have
+\[
+  1\longrightarrow G\xrightarrow{i} H\xrightarrow{\nu} Q
+                    \longrightarrow 1,\qquad
+  G\times T\xrightarrow{\pi}H .
+\]
+The kernel of the first map to $Q$ is $G$ by faithfully
+flat descent. The characters of $Z(H)$ are those pairs
+of characters of $Z$ and $T$ agreeing on $D$. Thus the
+$p$-primary torsion is zero, since $X^*(T)$ is free and
+$D$ carries all the $p$-primary torsion of $X^*(Z)$.
+Here $Z(H)=(Z\times T)/D$, as also follows by taking
+the kernel of $H\to G_{\ad}$. The root groups and their
+commutators are unchanged by $i$, and $H$ is connected
+reductive with the same simple types.
+
+Choose compatible maximal tori. On cocharacter lattices,
+$\pi$ is injective with finite cokernel of $p$-power order.
+The lattice for $G$ is the kernel of the map for $\nu$, which
+is onto since its torus kernel is smooth connected. The dual
+maps therefore give a central isogeny
+\begin{equation}\label{isog}
+       \wh\pi:\wh H\longrightarrow\wh G\times\wh T
+\end{equation}
+with constant finite central kernel $B$ of $p$-power order,
+and the first projection $\wh i:\wh H\to\wh G$. The root
+datum of $H$ in this construction retains the derived group.
+For instance with $G=\SL_p$ and $T=\mathbb G_m$, the maps
+may be taken to be the usual inclusion in $\GL_p$ and
+the determinant.
+
+\subsection{Lifting a parameter}
+\begin{lem}\label{lifting}
+Every $\sigma\in Y_G(E)$ lifts to a $\tau\in Y_H(E)$
+whose image under \eqref{isog} is $(\sigma,1)$.
+\end{lem}
+\begin{proof}
+Use a geometric base point and realize $\sigma$ as a continuous
+representation of $\Gamma=\pi_1^{\et}(X)$, as in the
+point description in \cite[Sections 1--3]{A}. The finite
+central covering \eqref{isog} is étale over the coefficient
+field. Over the pullback along $(\sigma,1)$ it admits a
+continuous set-theoretic section $s$. Indeed work over a finite
+coefficient extension defining the representation, use local
+inverses of étale maps after enlarging that extension near a
+point of the compact image, and take a finite clopen refinement
+on $\Gamma$ and a common coefficient field. The defect
+\[
+                     s(x)s(y)s(xy)^{-1}
+\]
+is a continuous cocycle with values in the trivial module $B$.
+
+We have $H^2_{\rm cont}(\Gamma,B)=0$. To see it, first
+$H^2_{\et}(X,\Z/p)=0$ by the Artin--Schreier sequence
+since $H^2(X,\cO)=0$ and $1-F$ is surjective on
+$H^1(X,\cO)$ for the Frobenius-semilinear map $F$
+\cite[Tag 0A3P]{Stacks}. This gives vanishing for $B$ by
+successive short exact sequences. The map from continuous
+group cohomology in degree two into étale cohomology is
+injective. In detail a class is represented at a finite
+Galois cover $X'\to X$. If the class on $X$ is zero, the
+low-degree Hochschild--Serre sequence makes its representative
+the transgression of an invariant class in $H^1_{\et}(X',B)$.
+That class dies after a further finite étale cover. Pass to
+a connected Galois refinement over $X$ and use naturality of
+transgression. This proves injectivity without any asphericity
+assumption on $X$.
+
+For an elementary proof of the semilinear assertion take a
+vector $v$ and write $F^n v$ in the span of $F^j v$, $j<n$,
+using stabilization of the span. Work modulo the additive
+image of $1-F$. For $j<n$ one has
+\[
+   (at)F^jv\equiv (at)^{p^{n-j}}F^nv .
+\]
+Thus for a polynomial $P$ over $k$ one has
+$tF^nv\equiv P(t)^pF^nv$. The polynomial $t-P(t)^p-1$
+has derivative one, hence a root. It follows that
+$F^nv\equiv0$, and then $v\equiv0$. One uses the additive
+quotient only after multiplying the original linear relation
+by $t$. The quotient need not be a $k$-vector space.
+
+The cocycle is now a coboundary $b(x)b(y)b(xy)^{-1}$.
+Then $\tau(x)=b(x)^{-1}s(x)$ is a continuous lift, with
+coefficients in a finite extension.
+\end{proof}
+
+\section{Restriction to the trivial quotient bundle}
+\begin{prop}\label{restrict}
+Let $M$ be a nonzero ind-constructible Hecke eigenobject on
+$\Bun_H$ with eigenvalue $\tau$. Then
+\[
+              i^* M\in\Shv(\Bun_G)
+\]
+is a nonzero eigenobject with eigenvalue $\wh i\circ\tau$.
+Here $i$ also denotes the map of bundle stacks.
+\end{prop}
+
+\subsection{Hecke compatibility}
+The stack $\Bun_G$ is the fibre of $\Bun_H\to\Bun_Q$
+at the trivial bundle with its specified identification.
+For a representation $V$ of $\wh G$, the highest weights
+of $V$ regarded as a representation of $\wh H$ via $\wh i$
+have zero image in $X_*(Q)$. In every corresponding bounded
+modification of $H$-bundles the induced rational isomorphism
+of $Q$-bundles extends across the leg. On geometric points
+this follows from relative position, also for smaller positions,
+as the coroots have zero image in $Q$.
+
+Here are details on families and the kernel. Choose a torus
+section of $H\to Q$ by splitting on cocharacters. On a formal
+disc, the fibre at the identity of $\Gr_H\to\Gr_Q$ identifies
+with $\Gr_G$. A loop with integral quotient can be corrected
+on the right by the section of that integral loop, uniquely
+modulo integral $G$-loops. The argument works after faithfully
+flat local trivialization on the base, also along a union of
+graphs. The bounded loci under consideration factor through
+this fibre after taking reductions. Indeed on a reduced
+bounded chart the two maps to the separated torus
+Grassmannian agree on all geometric points and hence agree.
+Reducing avoids assuming the whole torus Grassmannian is
+reduced. Étale sheaves and these proper direct images are
+insensitive to the reduction.
+
+The reduced Schubert varieties here agree. For example the
+orbit of a label in the smaller torus has the same underlying
+orbit for both groups, since the additional integral torus
+commutes with the labelled loop, and closures give the
+assertion. Equivalently compare the dominance order and the
+common root subgroups. The same description applies to the
+twisted spaces over an output bundle with its quotient
+trivialization. In the Hecke correspondence the extended
+quotient isomorphism transports that trivialization to the
+input, and the result is the $G$-correspondence. With the
+ordinary pullback convention for the input, the relative
+Satake sheaf is obtained from the local Grassmannian by
+descent. Its restriction is the indicated $G$ Satake sheaf,
+as both are the same intersection complex on the bounded
+local model with the same normalization. Indeed the root
+pairings with the labels and the dimensions of the Schubert
+cells coincide. This is compatible with the pinned dual
+map. Convolution of these labels stays inside the identified
+fibres, and the cohomology fibre functor and torus weight
+functors are the same there. In fusion one has the product
+identification on the disjoint locus and its middle extension
+on the global Schubert varieties. These canonical
+identifications preserve permutations, convolution, units
+and fusion. See \cite[Sections 3 and 5]{Zhu} for these
+constructions.
+
+Proper base change now gives
+\[
+      H_{V,G}(i^*M)\simeq
+      (i\times\id_X)^* H_{\wh i^*V,H}(M)
+\]
+with the same comparisons for multiple legs. Here
+$\wh i^*V$ denotes inflation along $\wh i$.
+This proves the eigenrelation, including its coherent version.
+
+\subsection{Nonvanishing}
+We spell out why no boundedness assumption is needed.
+On an equidimensional smooth chart of finite type an object
+of the ind-constructible category is zero if all its ordinary
+geometric stalks are zero, allowing arbitrary geometric points.
+Indeed otherwise take the largest dimension $d$ of a support
+of a constructible perverse subobject of any perverse cohomology.
+Take a geometric generic point of a $d$-dimensional component
+of such a support. On constructible perverse sheaves supported
+in dimension at most $d$ the stalk there is concentrated in
+degree $-d$, so it is exact after shift. This follows by
+restriction to a smooth dense stratum of any component
+containing that point. It remains exact by filtered colimits
+on the corresponding ind-heart. The chosen subobject gives
+a nonzero stalk. This detects a nonzero stalk of the complex
+because ordinary stalk has finite perverse amplitude on a
+finite type chart and the indicated perverse cohomology
+spectral sequence has just one stalk degree. Existence of
+some nonzero perverse cohomology uses completeness on the
+scheme chart. This argument does not test just closed points
+over the original field.
+
+Choose a geometric stalk of $M$ which is nonzero and let
+$r\in X_*(Q)$ be the degree of its quotient bundle. A
+modification of relative position $\lambda$ changes this
+degree by $\nu_*\lambda$, up to the fixed input convention.
+All lower positions give the same change. Choose a lift of
+the sign of $r$ that gives input degree zero at output degree
+$r$, and make it dominant by the Weyl group, which acts
+trivially on the quotient. At the chosen output and a fixed
+leg the Hecke transform for this irreducible label is nonzero
+by the eigenrelation, since the eigenvalue has nonzero fibre.
+If $M$ vanished over quotient degree zero, the proper
+transform would instead vanish there. Consequently there is
+a geometric point $\mathcal E$ of quotient degree zero at
+which $M$ has nonzero stalk.
+
+Enlarge the algebraically closed residue field if needed.
+The map $\Bun_T^0\to\Bun_Q^0$ is surjective on geometric
+isomorphism classes. On copies of the Jacobian this is a
+matrix isogeny, by Smith normal form and surjectivity of
+multiplication by a positive integer on an abelian variety,
+including in characteristic dividing the integer. Thus we
+can tensor $\mathcal E$ by a central $T$-bundle to make
+its $Q$-bundle trivial. Such a tensor operation is a finite
+sequence of central modifications, by representing line
+bundles by divisors. Each of these modifications has a
+one-point Grassmannian orbit and corresponds to a
+one-dimensional representation. Its eigenrelation preserves
+nonvanishing of the stalk. This works at geometric points
+over the enlarged field by base change of the eigenrelation.
+Choose a trivialization of the resulting quotient. This gives
+a point of $\Bun_G$ detecting $i^* M$ and finishes the proof
+of Proposition~\ref{restrict}.
+\hfill$\square$
+
+\begin{cor}\label{exists}
+For $p$ good and every $\sigma\in Y_G(E)$ there is a nonzero
+object in the spectral component of $\sigma$ in $C_G$, with
+coherent Hecke eigenvalue $\sigma$.
+\end{cor}
+\begin{proof}
+The group $H$ is good at $p$ and has smooth centre.
+Apply \cite[Theorem 1 and Corollary 4]{Rest} to $H$, then
+Lemma~\ref{lifting} and Proposition~\ref{restrict}.
+For the last component assertion, the eigenstructure defines
+a $\Rep(\wh G)_{\Ran}$-linear functor out of $\Vect$ with
+the action through evaluation at $\sigma$, by
+\cite[Section 15.1--2]{A}. Its value is Hecke-lisse. Since
+both actions factor through $\QCoh(Y_G)$, it is linear there
+as well by \cite[Corollary 12.8.4(b)]{A}. The structure
+idempotent of the component therefore acts by the identity.
+\end{proof}
+
+\section{From eigenobjects to equivalence}
+We use an implication valid in every characteristic.
+Given a smooth complete mixed characteristic lifting family
+as in \cite[Section 3.1]{GR}, with geometric generic field
+$K$, let $D_G$ be the direct factor of the generic nilpotent
+category over $Y_G\subset Y_{G,K}$. Thus
+\[
+  D_G\simeq\ICoh_{\Nil}(Y_G)
+\]
+by the characteristic zero result. Let $S_G:D_G\to C_G$ be
+geometric specialization. By \cite[Theorem 5]{Rest} it is a
+$\QCoh(Y_G)$-linear localization with continuous fully faithful
+right adjoint, and the ambient special spectral inclusion
+preserves compactness. The theorem quoted here is independent
+of the half-dimension input in the later conservativity
+argument of that paper.
+
+\begin{thm}\label{test}
+Consider $G$ and all its Levis, with the same lifting family.
+Suppose that for each such group $M$, every irreducible
+$\wh M$-local system on $X$ has nonzero spectral component
+in $C_M$. Then $S_G$ is an equivalence.
+\end{thm}
+
+\subsection{Irreducible components}
+We mean a component $Z$ corresponding to an irreducible
+local system, with irreducibility defined by exclusion of
+proper parabolics. On $Z$ the spectral embedding
+\[
+                     \QCoh(Z)\to\ICoh_{\Nil}(Z)
+\]
+is an equivalence. There is a single isomorphism class
+$\sigma$ of geometric coefficient points over $E$, by
+\cite[Corollary 3.7.5]{A}. The following argument is the
+localization test of \cite[Section 3.2.8]{GR}. We give the
+details at the derived point since testing only functions
+on a reduced stack would lose information.
+
+The right adjoint of the restriction of $S_G$ is linear
+by continuity and semi-rigidity, as in \cite[Section 1.1.8]{GR}.
+The monad on $\QCoh(Z)$ is thus tensor product with an algebra
+$R$. Multiplication is an equivalence by full faithfulness of
+the right adjoint. After pullback to $\sigma$ its cohomology
+is a graded vector space with invertible multiplication, by
+Künneth over $E$. If nonzero it has unit $u\ne0$ and
+$u\otimes v=v\otimes u$ for all $v$ since both tensors
+multiply to $v$. Contract by a functional taking $u$ to
+one. Thus $E\to\sigma^*R$ is an equivalence in this case.
+
+Pullback to $\sigma$ detects zero on $\QCoh(Z)$. To see
+this, use the regular thickenings of
+\cite[Section 21.1]{A} and \cite[Section 1.6.1]{GR}.
+On each the reduction is the residual classifying stack,
+whose atlas is the point. Indeed the reduced rigidified
+finite type space has a single orbit and the coefficient
+field has characteristic zero. Restriction to the reduction
+is conservative even on unbounded objects. Smooth locally
+the derived ring is bounded in cohomological degrees and the
+nilradical of its degree-zero ring is nilpotent. Its finite
+Postnikov filtration, refined by powers of that ideal, builds
+the ring from modules for the reduced quotient. If derived
+tensor with this quotient is zero, so is derived tensor with
+each such module and then with the ring. Passage to the
+limit over thickenings gives detection. Consequently either
+$R=0$, in which case the target of the localization is zero,
+or the unit $\cO_Z\to R$ is an equivalence. The nonzero
+hypothesis gives the second alternative.
+
+\subsection{Reducible components}
+Proceed by induction on semisimple rank. For a torus there
+are only components of the first kind. Suppose $D\in D_G$
+has $\Psi_G D=0$ and is supported on the reducible part,
+as we can now assume. For every proper parabolic with Levi
+$M$, consider the corresponding ambient generic constant
+term $\CT_{*,K}$, the right adjoint to the normalized
+$\Eis_{!,K}$, with dual shifts understood. Let
+$P_{M,K,k}$ denote the ambient generic projector to $D_M$.
+Then
+\begin{equation}\label{CT}
+ \Psi_M P_{M,K,k}\CT_{*,K}D
+    \simeq P_{M,k}\CT_{*,k}\Psi_G D=0 .
+\end{equation}
+Here one combines the projector exchange and ambient constant
+term exchange in \cite[Proposition 4.3.3 and Remark 7.4.3]{GR}.
+The latter follows by the argument of Proposition 7.4.2
+there, using the $*$ description for generic extension
+and the opposite $!$ description for special restriction.
+One may work degree by degree on the Levi stack.
+Keeping the projector in \eqref{CT} avoids needing the
+unprojected special constant term to take values in a
+particular support category.
+
+By induction $P_{M,K,k}\CT_{*,K}D=0$. The projector on the
+generic fibre is right adjoint to inclusion, by
+\cite[Proposition 17.2.3]{A}, the characteristic zero
+compactness theorem and direct-factor projection. Thus $D$
+is right orthogonal to $\Eis_{!,K}(D_M)$ for every proper
+parabolic. These images generate the reducible part in
+question. Here we use the characteristic zero spectral
+generation and Eisenstein comparison in
+\cite[Sections 2.2.9, 3.2.10--11 and Theorem 1.4.6]{GR}.
+For clarity, when projecting the generic generation statement
+to $D_G$, one can discard the other components for $M$.
+On a component with semisimple point $\tau_M$ the image
+has semisimple point given by composition with
+$\wh M\to\wh G$, by \cite[Sections 3.6--7]{A} and the
+spectral parabolic correspondence. The composition is
+semisimple since the coefficient field has characteristic
+zero and the Zariski closure is reductive. It factors through
+the specialization quotient of the fundamental group
+precisely if $\tau_M$ does, by injectivity of the Levi
+embedding. The same statement is invariant under conjugacy.
+Thus the projected generation uses exactly the allowed
+summands. It follows that $D=0$. This proves conservativity,
+and hence Theorem~\ref{test}.
+\hfill$\square$
+
+\subsection{Proof of Theorem~\ref{main}}
+Goodness is inherited by Levis. Apply
+Corollary~\ref{exists} to each of them. Theorem~\ref{test}
+gives the equivalence
+\[
+         L:C_G\xrightarrow{S_G^{-1}}D_G
+                      \xrightarrow{\ \sim\ }\ICoh_{\Nil}(Y_G).
+\]
+In particular the kernel under discussion is zero on all
+objects, including objects which are not compact.
+
+The normalization and independence of the lift follow as in
+\cite[Section 3.4.3]{GR}. In detail let
+$u:\QCoh(Y_G)\hookrightarrow \ICoh_{\Nil}(Y_G)$ be the
+spectral embedding. The inverse equivalence on $u$ is the
+action on the projected vacuum $P_{G,k}\operatorname{Poinc}_!^{\rm Vac}$,
+by the ambient vacuum specialization of
+\cite[Theorem 4.4.2 and Section 4.4.3]{GR} using its second
+proof. The argument uses the exchange for the spectral
+projector, which makes sense on the ambient stack also for
+nonsmooth centre. Thus $u^R L$ is specified as the right
+adjoint to this action. The equivalence $L$ sends compacts
+to eventually coconnective objects. On these objects $u^R$
+is fully faithful in the comparison of
+\cite[Sections 1.3 and 3.3.4]{GR}. This determines $L$ on
+compacts with its comparison, and hence everywhere by
+continuity. Equivalently this is the uniqueness argument
+of Corollary 1.3.6 there, applied to $C_G$. In particular,
+over a finite field the Frobenius comparison of the coarse
+functor from the projected vacuum lifts uniquely, with the
+same normalizations as in \cite[Section 1.5]{GR}.
+\hfill$\square$
+
+\section{Automorphic trace without a dimension hypothesis}
+We give the proof of Theorem~\ref{shtuka}. The main point
+is to verify the tensor membership needed for the calculation
+of \cite[Section 4]{C} when the geometric coadjoint cone can
+have excess dimension.
+
+For this section abbreviate $A=A_G$, $C=C_G$, $P=P_{G,k}$,
+$\cB=\Bun_G(X)$ and let $R\in\Rep(\wh G)_{\Ran}$ denote
+Beilinson's projector, so $H_R=P$. Write
+\[
+  U=(\Delta_{\cB})^{\rm fine}_*\omega_{\cB}
+        \in\Shv(\cB\times\cB)_{\co,2},\qquad
+  W=(\Delta_{\cB})_! E_{\cB}
+        \in\Shv(\cB\times\cB).
+\]
+Use the $\co$ convention in the second factor for the
+argument of $U$. The object $W$ is the pseudo-diagonal.
+All statements of tensor membership below refer to essential
+images under fully faithful exterior product. The inclusions
+of $C$ after tensoring are split by the projector, and also
+have continuous right adjoints by \cite[Theorem 5]{Rest}.
+
+\begin{prop}\label{pseudo}
+The object $(P\boxtimes\id)W$ belongs to $C\otimes C$.
+With evaluation
+\[
+               (D_1,D_2)\longmapsto
+                  R\Gamma_c(\cB,D_1\otimes^*D_2)
+\]
+it is the coevaluation of a self-duality of $C$.
+\end{prop}
+\begin{proof}
+The calculation giving equation $TT^R\simeq P$ in
+\cite[Section 3]{Rest} gives the stronger assertion
+\begin{equation}\label{kernel}
+               (P\boxtimes\id)U\ \in C\otimes A^{\co}.
+\end{equation}
+Indeed before passage to endofunctors it identifies this
+kernel with the exterior product of the image of the generic
+coevaluation under $T\otimes(T^R)^\vee$, and $T$ lands in $C$.
+The ambient miraculous kernel $\Mir_{\cB}$ on the second
+factor sends $U$ to $W$ by
+\cite[Section 3.3.2 and Appendix C.4]{B}. This identity is
+composition with the fine diagonal. Its use requires no
+invertibility on a support subcategory. Applying it to
+\eqref{kernel} and commuting past the first factor puts
+$(P\boxtimes\id)W$ in $C\otimes A$.
+
+The kernel symmetry
+\[
+           (P\boxtimes\id)W\simeq(\id\boxtimes P)W
+\]
+is the transposition computation of
+\cite[Proposition 3.1.4]{B}. It uses the two projections of
+the Hecke correspondence and $R^\tau\simeq R$ for the dual
+involution, before any support restriction. Thus this same
+object belongs to $A\otimes C$. Applying both commuting
+projectors gives membership in $C\otimes C$. The triangle
+identities follow from \cite[proof of Theorem 3.2.2]{B}.
+In one contraction pull $P$ outside the integration in the
+other variable. The unprojected diagonal with compactly
+supported integration and ordinary tensor returns the input.
+The remaining projector acts as the identity on $C$. The
+symmetric presentation gives the other contraction. This
+is a calculation with the geometric kernel first, requiring
+tensor membership only for the projected object.
+\end{proof}
+
+\subsection{Passage to shtukas}
+Frobenius pullback and pushforward preserve $C$ because
+they transport the multi-leg Hecke action and the lisse
+condition by the corresponding equivalences. With the
+above evaluation the dual of pushforward is pullback,
+as in \cite[Lemma 4.4.4]{C}, by invariance of compactly
+supported cohomology under Frobenius. Inserting $H_V$
+on the other factor of the coevaluation in
+Proposition~\ref{pseudo} and taking this trace gives
+\[
+             \Tr(H_V\Frob_*,C)\simeq\Sht(V\star R).
+\]
+Indeed contraction takes the ordinary restriction of the
+integral kernel to the Frobenius graph followed by compactly
+supported cohomology. The kernel of the composite insertion
+is obtained from the pseudo-diagonal by the projector and
+then $H_V$, by the convolution computation of
+\cite[Sections 1.5 and 4.4]{C}. All these operations are
+natural on the Ran category. The two inputs in Section 4.3
+there are exactly membership and duality just proved.
+
+Finally \cite[Theorem 3.1.3 and Corollary 3.1.4]{C} factor
+the shtuka functor through $\Loc$ and Corollary 2.4.9 there
+gives $\Loc(R)\simeq\cO_{Y_G}$. These statements concern
+the shtuka sheaves and localization on the curve. They do
+not use a dimension bound on the cotangent stack of bundles.
+Thus $\Sht(V\star R)\simeq\Sht(V)$, proving the first assertion.
+Taking the unit gives the compactly supported functions.
+This proof uses the functor comparison through Section 4
+of \cite{C}. It makes no assertion identifying an independently
+defined local-term map in the generality of that paper's
+Sections 5--6.
+
+When $p$ is good, transport the Frobenius trace by
+Theorem~\ref{main} and use \cite[Sections 6.4.12--13]{BLR}
+with \cite[Section 1.5]{GR}. This proves \eqref{trace}.
+In this formula $\omega$ is the ind-coherent dualizing
+object, with ind-coherent global sections as in
+\cite[Corollary 8.2]{Full}. Compatibility with excursions
+uses the whole functor identity. The operations at auxiliary
+legs, their fusion and the parameter action are transported
+by the Ran-linear comparison, just as in
+\cite[Sections 0.2 and 1.5]{GR}.
+\hfill$\square$
+
+\section*{Limits and independent checks}
+At a bad prime the proposed localization from \cite{Rest}
+could still have a kernel. Theorem~\ref{test} isolates the
+irreducible nonvanishing question, including for the proper
+Levis. At every good prime the central-extension argument
+supplies nonvanishing. Theorem~\ref{main} neither requires
+nor proves half dimension when the centre is nonsmooth.
+The eigenobjects are in the ind-constructible category. The
+statement does not prescribe a Weil structure or perversity
+for each of them.
+
+The file \texttt{GoodAS.lean} proves the semilinear
+surjectivity lemma for any vector space with the ascending
+chain condition over an algebraically closed field of
+characteristic $p$. The files \texttt{GoodLift.lean} and
+\texttt{GoodFiber.lean} prove the central cochain calculation
+and the linear algebra of the irreducible localization test.
+These results and the finite calculations in
+\texttt{check\_good.py} leave the geometric and categorical
+arguments for independent review.
+
+\begingroup\small
+\begin{thebibliography}{99}
+\bibitem{A} D. Arinkin, D. Gaitsgory, D. Kazhdan, S. Raskin,
+N. Rozenblyum and Y. Varshavsky,
+\href{https://arxiv.org/abs/2010.01906v2}{The stack of local
+systems with restricted variation and geometric Langlands theory
+with nilpotent singular support}.
+\bibitem{B} Same authors,
+\href{https://arxiv.org/abs/2012.07665v2}{Duality for automorphic
+sheaves with nilpotent singular support}.
+\bibitem{C} Same authors,
+\href{https://arxiv.org/abs/2102.07906v2}{Automorphic functions
+as the trace of Frobenius}.
+\bibitem{BLR} D. Beraldo, K. Lin and W. Reeves,
+\href{https://arxiv.org/abs/2410.10692v2}{Coherent sheaves,
+sheared D-modules, and Hochschild cochains}.
+\bibitem{GR} D. Gaitsgory and S. Raskin,
+\href{https://arxiv.org/abs/2508.02237v1}{Geometric Langlands
+in positive characteristic from characteristic zero}.
+\bibitem{Full} OpenAI,
+\href{https://github.com/openai/math/blob/25d68c071b4859f800ddbe07a3d51f37830104d2/preprints/The-Restricted-Geometric-Langlands-Equivalence-in-Positive-Characteristic-September-24-2026/paper.pdf}{The restricted geometric Langlands
+equivalence in positive characteristic}, 24 September 2026.
+\bibitem{Stacks} The Stacks Project authors,
+\href{https://stacks.math.columbia.edu/tag/0A3P}{The Stacks
+Project, Tag 0A3P}.
+\bibitem{Zhu} X. Zhu,
+\href{https://arxiv.org/abs/1603.05593}{An introduction to affine
+Grassmannians and the geometric Satake equivalence}.
+\bibitem{Dim} Companion draft,
+\href{https://github.com/arhancanli/langlands-research/blob/05bc489/claims/excess.pdf}{Dimension of the global nilpotent cone},
+22 December 2026.
+\bibitem{Rest} Companion draft,
+\href{https://github.com/arhancanli/langlands-research/blob/ac7c269/claims/restricted.pdf}{Restricted geometric Langlands at good primes},
+22 December 2026.
+\end{thebibliography}
+\endgroup
+\end{document}

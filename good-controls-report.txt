@@ -1,0 +1,7 @@
+characteristic 2 cyclic recurrences 62 max quotient degree 32
+characteristic 3 cyclic recurrences 39 max quotient degree 27
+characteristic 5 cyclic recurrences 30 max quotient degree 25
+characteristic 7 cyclic recurrences 56 max quotient degree 49
+kernel order 2 sections on S3 64 nonsplit lifts 0
+kernel order 3 sections on S3 729 nonsplit lifts 0
+kernel order 4 sections on S3 4096 nonsplit lifts 0
