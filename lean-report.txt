@@ -1,7 +1,7 @@
 Lean (version 4.35.0, arm64-apple-darwin24.6.0, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)
 56a005855ea17e0b0958f73ec801ae140b0a1679
-Compiled 548 source modules, selected 2485 theorems
-Replaying 86637 declarations from an empty kernel at trust level 0
+Compiled 558 source modules, selected 2537 theorems
+Replaying 86754 declarations from an empty kernel at trust level 0
 Axioms [Classical.choice, Quot.sound, propext]
 PASS QV.Angular.ClassData.rapid
 PASS QV.Angular.Classes.abs_conv
@@ -297,6 +297,58 @@ PASS QV.Chamber.on_kernel
 PASS QV.Chamber.same_class
 PASS QV.Chamber.specialization_iff
 PASS QV.Chamber.subtract_value
+PASS QV.Cofinite.all_singles
+PASS QV.Cofinite.better
+PASS QV.Cofinite.both_axes
+PASS QV.Cofinite.central_sign
+PASS QV.Cofinite.character_terms
+PASS QV.Cofinite.cheaper
+PASS QV.Cofinite.cheaper_flip
+PASS QV.Cofinite.col_at
+PASS QV.Cofinite.col_closed
+PASS QV.Cofinite.determinant_test
+PASS QV.Cofinite.distinct_mixed
+PASS QV.Cofinite.dual_bound
+PASS QV.Cofinite.dual_regular
+PASS QV.Cofinite.duplicated
+PASS QV.Cofinite.endpoint_pairing
+PASS QV.Cofinite.exchange
+PASS QV.Cofinite.first_block
+PASS QV.Cofinite.high
+PASS QV.Cofinite.initialSum_inc
+PASS QV.Cofinite.isolate
+PASS QV.Cofinite.isolate_single
+PASS QV.Cofinite.left_full
+PASS QV.Cofinite.low
+PASS QV.Cofinite.mem_leftAxis
+PASS QV.Cofinite.minmax
+PASS QV.Cofinite.move_col
+PASS QV.Cofinite.move_row
+PASS QV.Cofinite.needed_pole
+PASS QV.Cofinite.no_contact
+PASS QV.Cofinite.nonzero_mixed
+PASS QV.Cofinite.opposite_mixed
+PASS QV.Cofinite.pair_complements
+PASS QV.Cofinite.pick
+PASS QV.Cofinite.pole_rank_five
+PASS QV.Cofinite.pole_rank_four
+PASS QV.Cofinite.product_irred
+PASS QV.Cofinite.quadratic_irred
+PASS QV.Cofinite.reflected
+PASS QV.Cofinite.reflected_mixed
+PASS QV.Cofinite.regular
+PASS QV.Cofinite.reindex
+PASS QV.Cofinite.replace_planes
+PASS QV.Cofinite.row_at
+PASS QV.Cofinite.row_closed
+PASS QV.Cofinite.scalar_products
+PASS QV.Cofinite.second_block
+PASS QV.Cofinite.separated
+PASS QV.Cofinite.squared_test
+PASS QV.Cofinite.summed_strict
+PASS QV.Cofinite.symmetric_expansion
+PASS QV.Cofinite.twist_exponents
+PASS QV.Cofinite.two_planes
 PASS QV.Cube.abs_card
 PASS QV.Cube.all_contribute
 PASS QV.Cube.average_phase

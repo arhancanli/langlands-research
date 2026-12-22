@@ -15,6 +15,8 @@ The prescription paper treats arbitrary fixed number fields and function fields.
 
 ## Number fields
 
+[Irreducibility outside finitely many primes](claims/cofinite.pdf) proposes a cofinite theorem in rank four without a duality assumption and in rank five under ordinary essential self-duality. It uses a four-dimensional constituent at a single coefficient prime to rule out a double exterior-square pole or a standard pole. The CM comparison uses a recent preprint on crystalline components. The exceptional set is not explicit.
+
 [The exterior-square test in rank five](claims/wedge.pdf) proposes an exterior-square pole obstruction for asymmetric quartets and a first-moment obstruction when the remaining labels can be rearranged in disjoint four-term blocks. The symmetric block criterion is proved in Lean, including the five short negative certificates. The proposed arithmetic conclusions require independent review.
 
 [Symmetric powers in rank three](claims/triangle.pdf) gives a formally checked tiling criterion and proposes full local transfers for eligible regular products of binary and ternary powers. The proof uses two inductions to exchange local monodromy partitions. The transfers would imply bounds at every finite place by a trace estimate using subproducts.
@@ -35,6 +37,7 @@ The prescription paper treats arbitrary fixed number fields and function fields.
 
 | Manuscript | Pages | Source | Review | Lean |
 |---|---:|---|---|---|
+| [Irreducibility outside finitely many primes](claims/cofinite.pdf) | 12 | [TeX](claims/cofinite.tex) | [Guide](claims/20261223-cofinite.md) | [Theorems](cofinite.roots) |
 | [The exterior-square test in rank five](claims/wedge.pdf) | 18 | [TeX](claims/wedge.tex) | [Guide](claims/20261223-wedge.md) | [Theorems](wedge.roots) |
 | [Symmetric powers in rank three](claims/triangle.pdf) | 18 | [TeX](claims/triangle.tex) | [Guide](claims/20261223-triangle.md) | [Theorems](triangle.roots) |
 | [Galois base change in rank three](claims/tower.pdf) | 15 | [TeX](claims/tower.tex) | [Guide](claims/20261223-tower.md) | [Theorems](tower.roots) |

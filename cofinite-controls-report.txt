@@ -1,0 +1,9 @@
+Two-plane determinant identity: 34 Laurent terms on each side
+Line identity and both determinant roots checked symbolically
+Opposite assignments: 15519 strict comparisons
+Repeated-order negative control: 4080 equalities
+Mixed quartet test: 10100 centered pairs of planes
+Orbit spans over F_2: 15 nonzero vectors
+Orbit spans over F_3: 80 nonzero vectors
+Orbit spans over F_5: 624 nonzero vectors
+Negative controls for missing inertia and characteristic two passed
