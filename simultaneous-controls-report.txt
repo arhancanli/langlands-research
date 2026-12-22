@@ -1,0 +1,6 @@
+Moment recurrences checked 924 longest initial gap 28
+First-index, self-adjointness and eventual-detection controls passed
+Torsion and free shift controls 35568
+Triangular Hecke model 702 cyclic witnesses, 6 at central value zero, no joint eigenvector
+Weil-Deligne and diagonal power ranks 1573 pairs, 935 disagreements if the Arthur term is dropped
+Recovered complete shifted block lists 7314

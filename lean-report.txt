@@ -1,7 +1,7 @@
 Lean (version 4.35.0, arm64-apple-darwin24.6.0, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)
 56a005855ea17e0b0958f73ec801ae140b0a1679
-Compiled 391 source modules, selected 1844 theorems
-Replaying 84498 declarations from an empty kernel at trust level 0
+Compiled 403 source modules, selected 1886 theorems
+Replaying 84610 declarations from an empty kernel at trust level 0
 Axioms [Classical.choice, Quot.sound, propext]
 PASS QV.Angular.ClassData.rapid
 PASS QV.Angular.Classes.abs_conv
@@ -1515,6 +1515,48 @@ PASS QV.Rigidity.transport_apply
 PASS QV.Rigidity.transport_sub
 PASS QV.Rigidity.variation_kernel
 PASS QV.Rigidity.variation_transport
+PASS QV.Simul.character_zero
+PASS QV.Simul.clear_equation
+PASS QV.Simul.clear_tail
+PASS QV.Simul.common_detection
+PASS QV.Simul.detect_excludes_boundary
+PASS QV.Simul.either_piece
+PASS QV.Simul.exclude_closed
+PASS QV.Simul.finite_recurrence
+PASS QV.Simul.finite_window_injection
+PASS QV.Simul.frequent_detection
+PASS QV.Simul.from_subquotient
+PASS QV.Simul.ideal_range
+PASS QV.Simul.ideal_test_zero
+PASS QV.Simul.joint_character
+PASS QV.Simul.joint_specialization
+PASS QV.Simul.joint_subquotient
+PASS QV.Simul.localization_obstruction
+PASS QV.Simul.minimal_present
+PASS QV.Simul.orthogonal_stable
+PASS QV.Simul.output_recurrence
+PASS QV.Simul.power_return
+PASS QV.Simul.present_nontrivial
+PASS QV.Simul.proper_image
+PASS QV.Simul.recurrence_agree
+PASS QV.Simul.recurrence_post
+PASS QV.Simul.recurrence_translate
+PASS QV.Simul.repeated_detection
+PASS QV.Simul.scalar_character
+PASS QV.Simul.scalar_minimal
+PASS QV.Simul.scalar_on_cyclic
+PASS QV.Simul.select_joint_scalar
+PASS QV.Simul.shift_pow
+PASS QV.Simul.shift_seed
+PASS QV.Simul.silent_closed
+PASS QV.Simul.silent_stable
+PASS QV.Simul.square_return
+PASS QV.Simul.tail_detection
+PASS QV.Simul.tail_null
+PASS QV.Simul.test_obstruction
+PASS QV.Simul.vector_nilpotent
+PASS QV.Simul.witness_kernel
+PASS QV.Simul.witness_subquotient
 PASS QV.Sparse.adelic_reduction
 PASS QV.Sparse.all_indices
 PASS QV.Sparse.block_bounds

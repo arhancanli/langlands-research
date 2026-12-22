@@ -6,6 +6,8 @@ Research drafts, Lean 4 proofs and reproducible calculations on local converse t
 
 ## Main results under review
 
+[Global Arthur parameters at ramified places](claims/20261222-simultaneous.md) proposes a simultaneous excursion specialization for each irreducible representation in the full automorphic Hilbert support of any split connected reductive group over a global function field. It gives a local monodromy bound and transfer to general linear groups with all semisimple local values specified.
+
 [The automorphic spectrum in split type A](claims/20261222-typea.md) proposes a full Hilbert decomposition for all split type A groups over global function fields, including arbitrary central quotients and levels. It gives a support rule at exceptional parameters and a separate argument for realizing automorphic forms.
 
 [Finiteness of global packet multiplicities](claims/20261222-rigidity.md) proposes finiteness of Lapid's global multiplicity in every degree over every global field, including nonalgebraic number field cusps. A bound depending only on the degree is proposed for global function fields and for the specified regular classes over CM and totally real fields. The [general number field uniform bound](claims/rigidity.pdf#page=2) remains open in this argument.
@@ -34,6 +36,7 @@ For split odd orthogonal and symplectic groups, the [all-ranks draft](claims/dis
 
 | Question | Manuscript | Evidence and open steps |
 |---|---|---|
+| Can one global parameter match the given representation at every place? | [Parameters at ramified places](claims/simultaneous.pdf) | [Review guide](claims/20261222-simultaneous.md) |
 | How do continuous Arthur families restrict through central quotients? | [Split type A at all levels](claims/typea.pdf) | [Review guide](claims/20261222-typea.md) |
 | How many cusps can have the same adjoint data almost everywhere? | [Finiteness and uniform bounds](claims/rigidity.pdf) | [Review guide](claims/20261222-rigidity.md) |
 | Which exact cuspidal multiplicities occur over a fixed global field? | [Exact multiplicities over global fields](claims/multiplicities.pdf) | [Review guide](claims/20261222-multiplicities.md) |
@@ -84,7 +87,7 @@ lake exe cache get
 python3 -I verify.py -j 2
 ```
 
-The [combined Lean report](lean-report.txt) records 1,844 selected theorems and 84,498 distinct declarations in their dependency closure, replayed together.
+The [combined Lean report](lean-report.txt) records 1,886 selected theorems and 84,610 distinct declarations in their dependency closure, replayed together.
 
 
 The [combined Python output](python-report.txt) records the numerical and exact examples. Run `shasum -a 256 -c SHA256SUMS` from the project root to check the research files against this snapshot.

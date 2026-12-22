@@ -1,8 +1,10 @@
-# Langlands status, 22 December 2026, 12:24 Dubai
+# Langlands status, 22 December 2026, 13:00 Dubai
 
 These notes distinguish research proposals from formally replayed results. See [the research scope](PROGRAM.md) and the [arithmetic literature updates](GLOBAL.md).
 
 ## New candidates for review
+
+[Global Arthur parameters at ramified places](claims/20261222-simultaneous.md) proposes a simultaneous excursion specialization for each irreducible representation in the full automorphic Hilbert support of any split connected reductive group over a global function field. It gives a local monodromy bound and transfer to general linear groups with all semisimple local values specified.
 
 [The automorphic spectrum in split type A](claims/20261222-typea.md) proposes a full Hilbert decomposition for all split type A groups over global function fields, including arbitrary central quotients and levels. It gives a support rule at exceptional parameters and a separate argument for realizing automorphic forms.
 
