@@ -15,6 +15,8 @@ The prescription paper treats arbitrary fixed number fields and function fields.
 
 ## Number fields
 
+[Irreducibility at every prime for polarizable regular algebraic cuspidal representations](claims/polar.pdf) proposes independence of tensor commutant dimensions under finite restriction. The proof uses a common cohomological tensor power and a compact-group integral. It isolates an all-prime comparison input and an extra integral theorem for reduction.
+
 [Irreducibility outside finitely many primes](claims/cofinite.pdf) proposes a cofinite theorem in rank four without a duality assumption and in rank five under ordinary essential self-duality. It uses a four-dimensional constituent at a single coefficient prime to rule out a double exterior-square pole or a standard pole. The CM comparison uses a recent preprint on crystalline components. The exceptional set is not explicit.
 
 [The exterior-square test in rank five](claims/wedge.pdf) proposes an exterior-square pole obstruction for asymmetric quartets and a first-moment obstruction when the remaining labels can be rearranged in disjoint four-term blocks. The symmetric block criterion is proved in Lean, including the five short negative certificates. The proposed arithmetic conclusions require independent review.
@@ -37,6 +39,7 @@ The prescription paper treats arbitrary fixed number fields and function fields.
 
 | Manuscript | Pages | Source | Review | Lean |
 |---|---:|---|---|---|
+| [Irreducibility at every prime for polarizable regular algebraic cuspidal representations](claims/polar.pdf) | 14 | [TeX](claims/polar.tex) | [Guide](claims/20261223-polar.md) | [Theorems](polar.roots) |
 | [Irreducibility outside finitely many primes](claims/cofinite.pdf) | 12 | [TeX](claims/cofinite.tex) | [Guide](claims/20261223-cofinite.md) | [Theorems](cofinite.roots) |
 | [The exterior-square test in rank five](claims/wedge.pdf) | 18 | [TeX](claims/wedge.tex) | [Guide](claims/20261223-wedge.md) | [Theorems](wedge.roots) |
 | [Symmetric powers in rank three](claims/triangle.pdf) | 18 | [TeX](claims/triangle.tex) | [Guide](claims/20261223-triangle.md) | [Theorems](triangle.roots) |

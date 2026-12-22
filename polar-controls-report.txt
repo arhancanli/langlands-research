@@ -1,0 +1,7 @@
+PASS positive power sums recover six distinct nonzero roots' coefficients
+PASS zero and coincident roots give the predicted losses of rank
+PASS dihedral commutants 1, 2, 4 and tensor moments through exponent five
+PASS a quadratic self-twist witnesses the loss on restriction
+PASS solvable group of order 24, four scalar classes and orbit size six
+PASS reducible upper triangular example with scalar commutant
+PASS index two multiplies the test degree from six to twelve

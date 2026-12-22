@@ -1,7 +1,7 @@
 Lean (version 4.35.0, arm64-apple-darwin24.6.0, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)
 56a005855ea17e0b0958f73ec801ae140b0a1679
-Compiled 558 source modules, selected 2537 theorems
-Replaying 86754 declarations from an empty kernel at trust level 0
+Compiled 566 source modules, selected 2563 theorems
+Replaying 86910 declarations from an empty kernel at trust level 0
 Axioms [Classical.choice, Quot.sound, propext]
 PASS QV.Angular.ClassData.rapid
 PASS QV.Angular.Classes.abs_conv
@@ -1562,6 +1562,32 @@ PASS QV.Plancherel.separate_lifts
 PASS QV.Plancherel.separate_points
 PASS QV.Plancherel.spans_rank
 PASS QV.Plancherel.weight_support
+PASS QV.Polar.ad_character
+PASS QV.Polar.character_integral
+PASS QV.Polar.coset_detection
+PASS QV.Polar.drop_root
+PASS QV.Polar.end_dimension_transfer
+PASS QV.Polar.end_moment
+PASS QV.Polar.eval_haarMap
+PASS QV.Polar.fixed_retraction
+PASS QV.Polar.haarMap_proj
+PASS QV.Polar.haar_fixed_lift
+PASS QV.Polar.haar_schur
+PASS QV.Polar.haar_trace
+PASS QV.Polar.lift_of_split
+PASS QV.Polar.of_continuous
+PASS QV.Polar.product_degree
+PASS QV.Polar.recover_degree
+PASS QV.Polar.remove_power
+PASS QV.Polar.scalar_invariants
+PASS QV.Polar.simple_of_ad
+PASS QV.Polar.simple_of_semisimple_ad
+PASS QV.Polar.square_dimension_transfer
+PASS QV.Polar.tensor_square_test
+PASS QV.Polar.tensor_test
+PASS QV.Polar.twist_invertible
+PASS QV.Polar.twist_order
+PASS QV.Polar.weights_unique
 PASS QV.Pole.beta_rigid
 PASS QV.Pole.log_window
 PASS QV.Pole.one_entry

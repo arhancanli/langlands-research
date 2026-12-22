@@ -6,6 +6,8 @@ Research drafts, Lean 4 proofs and reproducible calculations on local converse t
 
 ## Main results under review
 
+[Irreducibility at every prime for polarizable regular algebraic cuspidal representations](claims/20261223-polar.md) proposes all-prime characteristic-zero irreducibility in every rank for polarizable regular algebraic cusps over totally real and CM fields. The residual argument covers all sufficiently large primes over a family of solvable extensions. Both deductions rely on recent comparison results identified in the guide.
+
 [Irreducibility outside finitely many primes](claims/20261223-cofinite.md) proposes characteristic-zero irreducibility for all sufficiently large coefficient primes in rank four and in ordinarily essentially self-dual rank five over totally real and CM fields. It tests a single four-dimensional constituent at the prime where the split occurs. The exceptional set remains uncontrolled.
 
 [The exterior-square test in rank five](claims/20261223-wedge.md) proposes two exclusions for a line in rank five. One uses a pole of the exterior square. The other uses first moments and a block test. Lean proves the exact test for symmetric quartets. Consecutive centered fives remain outside both arguments.
@@ -86,6 +88,7 @@ For split odd orthogonal and symplectic groups, the [all-ranks draft](claims/dis
 
 | Question | Manuscript | Evidence and open steps |
 |---|---|---|
+| Can irreducibility at one prime imply it at every prime? | [All primes for polarizable cusps](claims/polar.pdf) | [Review guide](claims/20261223-polar.md) |
 | Can the exceptional coefficient primes be reduced to a finite set? | [A single-prime argument in ranks four and five](claims/cofinite.pdf) | [Review guide](claims/20261223-cofinite.md) |
 | Which rank-five cusps could still have a line? | [A pole test and an exact block criterion](claims/wedge.pdf) | [Review guide](claims/20261223-wedge.md) |
 | Which ternary symmetric powers pass the weight test, and what would a lift give at a ramified place? | [Ternary powers and tensor transfers](claims/triangle.pdf) | [Review guide](claims/20261223-triangle.md) |
@@ -162,7 +165,7 @@ lake exe cache get
 python3 -I verify.py -j 2
 ```
 
-The [combined Lean report](lean-report.txt) records 2,537 selected theorems and 86,754 distinct declarations in their dependency closure, replayed together.
+The [combined Lean report](lean-report.txt) records 2,563 selected theorems and 86,910 distinct declarations in their dependency closure, replayed together.
 
 
 The [combined Python output](python-report.txt) records the numerical and exact examples. Run `shasum -a 256 -c SHA256SUMS` from the project root to check the research files against this snapshot.

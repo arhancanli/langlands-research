@@ -1,0 +1,465 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=29mm,top=27mm,bottom=27mm,headheight=14pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs,xcolor,fancyhdr,microtype,enumitem}
+\definecolor{ink}{HTML}{172940}
+\definecolor{teal}{HTML}{086A68}
+\usepackage[colorlinks=true,linkcolor=teal,urlcolor=teal,citecolor=teal,pdftitle={Irreducibility at every prime for polarizable regular algebraic cuspidal representations},pdfauthor={Research draft}]{hyperref}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\footnotesize\color{teal}\textsc{Langlands research}\enspace / \enspace Number fields}
+\fancyhead[R]{\footnotesize\color{ink}Review draft \enspace 23 December 2026}
+\fancyfoot[L]{\footnotesize\color{ink}Irreducibility at every prime}
+\fancyfoot[R]{\footnotesize\color{ink}\thepage}
+\renewcommand{\headrulewidth}{0.35pt}
+\setlength{\parskip}{3pt}
+\setlength{\parindent}{1em}
+\setlist{itemsep=3pt,topsep=4pt,leftmargin=1.6em}
+\setlength{\emergencystretch}{1.8em}
+\allowdisplaybreaks[2]
+\newtheorem{thm}{Theorem}
+\newtheorem{lem}[thm]{Lemma}
+\newtheorem{cor}[thm]{Corollary}
+\newtheorem{prop}[thm]{Proposition}
+\newcommand{\A}{\mathbb A}
+\newcommand{\C}{\mathbb C}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\OO}{\mathcal O}
+\newcommand{\GL}{\mathrm{GL}}
+\newcommand{\authnote}[1]{{\small\noindent\color{teal}#1\par}}
+\newcommand{\F}{\mathbb F}
+\newcommand{\SL}{\mathrm{SL}}
+\newcommand{\SO}{\mathrm{SO}}
+\newcommand{\Sp}{\mathrm{Sp}}
+\newcommand{\cusp}{\mathrm{cusp}}
+\newcommand{\disc}{\mathrm{disc}}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\LL}{\mathcal L}
+\newcommand{\bC}{\mathcal C}
+\newcommand{\U}{\mathbb U}
+\newcommand{\Spec}{\operatorname{Spec}}
+\newcommand{\Hom}{\operatorname{Hom}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\rank}{\operatorname{rk}}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\cO}{\mathcal O}
+\newcommand{\inv}{^{-1}}
+\newcommand{\mt}{\mathfrak m}
+\newcommand{\Frob}{\operatorname{Frob}}
+\newcommand{\ch}{\operatorname{ch}}
+\newcommand{\Tr}{\operatorname{tr}}
+\newcommand{\vol}{\operatorname{vol}}
+\newcommand{\wh}{\widehat}
+\begin{document}
+\begin{center}
+{\Large\bfseries\color{ink}Irreducibility at every prime for polarizable\\[3pt]regular algebraic cuspidal representations\par}
+\medskip
+{\small\color{teal}Recovering the commutant from one cohomological tensor power}
+\end{center}
+\authnote{Research draft for independent review, 23 December 2026. The main deduction uses a recent all-prime comparison in Betti coordinates. Section~\ref{external} records its exact content and source. The residual result uses a further integral input.}
+
+\begin{abstract}
+A tensor square of a representation contains enough information to detect its irreducibility, even when the algebraic monodromy group is disconnected. We use this observation to pass from one prime of irreducibility to every prime for polarizable regular algebraic cusps on general linear groups over totally real and CM fields. In odd rank we use Shin's multiplicity spaces. In even rank we use Caraiani's square. A projector constructed at one prime suffices in either parity. We also propose independence of all the tensor commutant dimensions after arbitrary fixed finite restriction, and absolute residual irreducibility over the cyclotomic field at all sufficiently large primes. The latter argument handles arbitrary stable lattices.
+\end{abstract}
+
+\newcommand{\End}{\operatorname{End}}
+\newcommand{\Gal}{\operatorname{Gal}}
+\newcommand{\ssm}{\mathrm{ss}}
+\newcommand{\olQ}{\overline{\Q}}
+\newcommand{\olF}{\overline{\F}}
+\newcommand{\MT}{\mathrm{MT}}
+\newcommand{\ur}{\mathrm{ur}}
+\newcommand{\rk}{\operatorname{rank}}
+\newcommand{\Nm}{\operatorname{N}}
+\newcommand{\BC}{\mathrm{BC}}
+\newcommand{\et}{\mathrm{\acute et}}
+\newcommand{\V}{\mathcal V}
+
+\section{Statements and status}\label{statements}
+
+Write $G_K$ for the absolute Galois group of a number field $K$. Take a totally real or imaginary CM field $K$ and a regular algebraic cuspidal automorphic representation $\pi$ of $\GL_n(\A_K)$. Assume $\pi$ is polarizable in the sense of \cite[\S2.1]{BLGGT}. Thus we have an algebraic Hecke character $\chi$ of the maximal totally real field $K^+$, with uniform sign at infinity, such that
+\[
+                 \pi^c\simeq\pi^\vee\otimes(\chi\circ \Nm_{K/K^+}).
+\]
+Here $c$ is the identity in the totally real case and twists use the determinant. For $\iota:\olQ_\ell\simeq\C$ write $r_{\ell,\iota}$ for the semisimple attachment. At a good place $v\nmid\ell$ use geometric Frobenius and the local parameter of $\pi_v|\det|_v^{(1-n)/2}$. All commutants below are taken over algebraically closed coefficient fields.
+
+\begin{thm}\label{all}
+With the comparison of \S\ref{external}, the following statements hold.
+\begin{enumerate}
+\item For every prime $\ell$ and every $\iota$, $r_{\ell,\iota}$ is absolutely irreducible.
+\item For every finite extension $D/K$ and every integer $a\ge1$ the number
+\[
+              b_a(D)=\dim\End_{G_D}\big(r_{\ell,\iota}^{\otimes a}\big)
+\]
+is independent of $(\ell,\iota)$. Here $D$ need have no designated signature and need not be Galois.
+\end{enumerate}
+\end{thm}
+
+\begin{thm}\label{res}
+Use in addition the integral result specified in \S\ref{int}. For every sufficiently large rational prime $\ell$, every $\iota$ and every stable lattice in a finite field of definition, reduction of $r_{\ell,\iota}$ stays absolutely irreducible on $G_{K(\zeta_\ell)}$. The same assertion holds with $D$ in place of $K$ whenever $b_1(D)=1$, with the exceptional set allowed to depend on $D$.
+
+More generally, for fixed $D$ and $a$, at all sufficiently large $\ell$ the tensor power $\overline r_{\ell,\iota}^{\otimes a}$ over $\olF_\ell$ is semisimple on $G_D$ and its commutant has dimension $b_a(D)$.
+\end{thm}
+
+The first result would extend the positive-density irreducibility theorem of Patrikis and Taylor to every prime. Their result \cite[Thm.~1.7]{PT} supplies the starting irreducible member in every rank. The residual conclusion strengthens the density quantifier and requires more comparison. Neither theorem asserts a bound on the exceptional primes in reduction. In particular irreducibility in characteristic zero at $\ell=2$ does not imply irreducibility modulo two.
+
+\paragraph{Where the argument goes beyond existing automorphy input.}
+The arithmetic proof is proposed, and the recent comparison results still need independent scrutiny. We make the dependence on them explicit so that the deductions can be assessed separately. In particular, the paper does not assume a conjecture identifying an automorphic motive, a general Hodge projector, a connected algebraic Galois image, or a Sato--Tate law. We use just one automorphic cohomology calculation in characteristic zero. The elementary compact-group implication is proved in Lean with the hypotheses described in \S\ref{formal}.
+
+\paragraph{The main calculation.}
+Suppose one has found a fixed group acting on a space which, at each prime, is a character twist of $b$ copies of $r^{\otimes 2}$. On a joint maximal compact subgroup the absolute trace of the space is $b|\Tr r|^2$. Integrating it and dividing by $b$ recovers $\dim\End(r)$, counting the actions of all components. This avoids any choice of square root of the character on individual components. The main work is to produce the fixed group, handle the automorphic multiplicities correctly and make sure that passage to a larger field has preserved the desired commutant.
+
+
+\section{The comparison used in characteristic zero}\label{external}
+
+\begin{quote}
+\textbf{Comparison C.} For a smooth projective scheme $X$ of pure dimension over a number field $L\subset\C$ and $j\ge0$, put $B=H^j(X(\C),\Q)$. In the usual Betti--étale comparison coordinates there is a single algebraic subgroup $H\subset\GL(B)$ over $\Q$ such that for every $\ell$
+\[
+      \overline{\rho_{X,j,\ell}(G_L)}^{\,\mathrm{Zar}}
+                       = H_{\Q_\ell}\quad\text{in }\GL(B\otimes\Q_\ell).
+\]
+Use the geometric fibre and include all its components.
+\end{quote}
+
+We use this assertion with the \emph{full} group. Replacing it with a comparison of the ranks or formal characters of the identity components would leave a gap. A finite extension which kills all components can destroy irreducibility.
+
+\paragraph{Source and exact specialization.}
+Our input is the native monodromy assertion of \cite{OA}, with the geometric interpretation described by Barez \cite[\S2]{Ba} and also used in \cite[Prop.~1.2]{Go}. Here is the source check in detail, to identify a substantial external dependency which could otherwise be hard to locate. All file references below are relative to the \texttt{Transcendence} directory at the revision in \cite{OA}. These are internal declarations in a large release. We have inspected the statements and comparison definitions. We have not rebuilt that release, audited its entire proof chain, or established the semantic identification by a second formalization.
+
+\begin{enumerate}\raggedright
+\item In \nolinkurl{Proofs/PeriodComparison.lean}, lines 557--561, take
+\nolinkurl{G.ComparisonTheorem.assembled}. In \nolinkurl{MumfordTate/G/ComparisonTheorem.lean}, the conclusions give \texttt{ComparisonAt} for a geometric system. By \texttt{G/BaseDefs.lean}, lines 29--31 under \texttt{MumfordTate}, the variable base runs over embedded number fields.
+\item Use the single cell on $X$ in degree $j$. The frame existence statement in \nolinkurl{MumfordTate/Realization/Frames.lean}, lines 53--66, and \texttt{applicability.cell} give geometricity. In that directory \texttt{Actual.lean}, lines 27--54 and 85--118, identifies the matrices by the Galois pullbacks on a lift of the chosen Betti basis. The subgroup fixing the number field appears in \texttt{Arith/Galois.lean}, lines 83--114.
+\item For the identification of the lift, \texttt{Geo/Betti/Wrapper.lean} gives the ordinary Betti complex in the singleton case. The étale tower in \texttt{Deep/Et/Adic.lean}, lines 594--622, uses the groups with coefficients $\Z/\ell^m$ and their reduction maps. The comparison in \texttt{Deep/Artin/BET.lean}, lines 35--88, uses agreement on those finite reductions for integral classes, then rationalizes. See \nolinkurl{Proofs/GeometricPeriodFields.lean}, lines 692--709, for the assembled comparison and \nolinkurl{MumfordTate/Realization/EtTrans.lean}, lines 29--66, for the lift after geometric base change. Thus the basis is fixed on the Betti side before varying $\ell$.
+\item Project the conclusions to \texttt{native.monodromy} in \nolinkurl{MumfordTate/G/NativeDefs.lean}, lines 59--63. For each $\ell$ and \emph{each} polynomial over $\Q_\ell$ in the entries of a matrix and its inverse, vanishing on every arithmetic matrix is equivalent to membership in the extension of the same rational ideal. See \nolinkurl{Groups/Group/Relations.lean}, lines 25--28 and 50--60. In particular the cofinite quantifier in the distinct Frobenius assertion is irrelevant here.
+\end{enumerate}
+
+After imposing the inverse-matrix relations this is equality of the ideals defining the closures in $\GL(B)$. The subgroup identities for the rational ideal descend by faithful flatness. This gives precisely C. Equivalently, applying the source assertion just over $\Q$ in the top degree of smooth affine schemes would suffice by \cite[Thm.~A]{Ba}. No mixed weight or period conclusion is needed in our characteristic-zero argument. We give the deduction from C throughout so the reader can also use a different proof of that comparison.
+
+\section{Three transfer lemmas}
+
+\subsection{A single projector}
+
+By a correspondence on a smooth projective $X/L$ of pure dimension $s$ we mean a $\C$-linear combination of cycles of codimension $s$ on $X\times_L X$. We permit compositions, which give correspondences by the usual product and pushforward. Choose $\iota$ at each coefficient prime to read the coefficients, and view étale cohomology over $\C$ by this scalar identification. A projector in degree $j$ means that the action in that degree is idempotent. No equality of cycles modulo rational equivalence is required.
+
+\begin{lem}\label{transport}
+Suppose $e$ is a correspondence over $L$ acting as a projector on $H^j$ at one coefficient choice. Then it projects onto one fixed subspace $W\subset B_\C$ at every coefficient choice. At all good places away from the two coefficient characteristics the traces of geometric Frobenius on that image agree for any two choices, after excluding a fixed finite set of places.
+\end{lem}
+
+\begin{proof}
+Betti--étale comparison for cycle classes and pullbacks and pushforwards identifies the action with a single matrix on $B_\C$. It commutes with $G_L$ because the correspondences are defined over $L$.
+
+Spread $X$ and the finitely many cycles in $e$ out away from finitely many primes, taking a smooth proper model and using specialization of cycle classes. For a remaining $v$ of norm $q$, write $\Phi$ for geometric Frobenius. For each $m>0$ the alternating trace
+\[
+                 \sum_i(-1)^i\Tr(e\Phi^m\mid H^i)
+\]
+is independent of the coefficient choice. Indeed it is the intersection number given by the Lefschetz trace formula for correspondences on the special fibre, with the $q^m$-power Frobenius graph taken in the pullback convention. This also follows immediately by K\"unneth and the dual basis expression for the diagonal. The independence is after applying the chosen embeddings to the coefficients, so arbitrary complex linear combinations cause no issue.
+
+The eigenvalues of $\Phi$ on $H^i$ are nonzero of absolute value $q^{i/2}$ by the Weil conjectures \cite{Weil}. On the generalized eigenspace for $z$, the trace of $e\Phi^m$ is $z^m$ times the trace of $e$ there. Indeed the nilpotent part commutes with $e$ and contributes only nilpotent products. Subtract the two alternating traces, indexed by the union of the distinct eigenvalues. The coefficients of $z^m$ all vanish by the Vandermonde determinant, using $m=1,\ldots,r$ for $r$ distinct eigenvalues. The absolute value determines $i$, so this gives equality in each degree. In degree $j$ the trace is the trace on the image of $e$. This proof places no condition on the actions in the other degrees.
+\end{proof}
+
+The consequence we will use is as follows. Suppose the semisimplified image at one choice is
+\begin{equation}\label{power}
+           W_\ell^{\ssm}\simeq
+             \big(\eta_\ell\otimes V_\ell^{\otimes d}\big)^{\oplus b},
+             \qquad b,d\ge1,
+\end{equation}
+where $V_\ell$ is a semisimple compatible system and $\eta_\ell$ a compatible character. Compatibility of traces at good places is understood after the corresponding $\iota$. By the lemma this holds at every choice. In fact the good traces of the right side are $b\eta_\ell(\Phi)(\Tr V_\ell(\Phi))^d$. Compare them at the new prime and use Chebotarev and Brauer--Nesbitt \emph{over that coefficient field}. Semisimplicity of the right side follows from reductivity of the joint algebraic image in characteristic zero. No continuity of an abstract isomorphism $\olQ_\ell\simeq\C$ is used.
+
+
+\subsection{A common compact group}
+
+\begin{lem}\label{compact}
+Suppose \eqref{power} holds in one degree of a fixed smooth projective scheme with a fixed projector as above. Under comparison C for the scheme over $L$, for every $a\ge1$ the dimension
+\[
+                         \dim\End_{G_L}(V_\ell^{\otimes a})
+\]
+is independent of the coefficient choice. In particular absolute irreducibility of $V_\ell$ is independent of that choice.
+\end{lem}
+
+\begin{proof}
+Fix two choices indexed by $i=1,2$ and transport the linear algebra to $\C$. In these coordinates, comparison C gives the same algebraic group $H_\C$ on $B_\C$ for both. The image $W$ is stable under this group by density. Semisimplify $W$ as an $H_\C$-module. This gives its Galois semisimplification for either choice because stability of subspaces is Zariski closed. Let $J$ be the image of $H_\C$ on this one semisimplification. It is the Zariski closure on that space at both primes.
+
+For choice $i$ let $A_i$ be the algebraic image obtained by taking the Zariski closure on
+\[
+                     V_i\oplus\eta_i\oplus W^{\ssm}.
+\]
+Both $A_i$ project onto $J$ since images of maps of algebraic groups are closed. Each $A_i$ is reductive in the sense of having trivial connected unipotent radical, by semisimplicity of the displayed representation. Form the complex algebraic group
+\[
+                        P=A_1\times_J A_2 .
+\]
+It maps onto each $A_i$. Its connected unipotent radical maps into those of both factors and hence is trivial. Choose a maximal compact subgroup $U$ of $P(\C)$. It is Zariski dense, including on the components, by the compact form theorem for complex reductive groups \cite[Ch.~XVII, \S5]{Ho}. We are using the complex topology on this algebraic group. No assertion of analytic density of any Galois image is involved.
+
+On $P$ both identities of traces in \eqref{power} hold by Zariski density in the respective factors. The left hand sides agree by the definition of the fibre product. For $u\in U$ the two twisting characters have modulus one, since they are continuous characters of a compact group. Thus
+\[
+     b|\Tr V_1(u)|^d = |\Tr W^{\ssm}(u)| = b|\Tr V_2(u)|^d .
+\]
+This implies equality of the two absolute traces, including at zeros. With Haar probability $du$,
+\[
+   \dim\End_{G_L}(V_i^{\otimes a}) =
+     \dim\End_U(V_i^{\otimes a}) =
+        \int_U |\Tr V_i(u)|^{2a}\,du .
+\]
+Indeed the centralizers agree by density and surjectivity. Averaging conjugation on the endomorphisms projects onto the fixed space, and the integrand is its character after making the representation unitary. This proves the moment assertion. In characteristic zero a nonzero semisimple representation over an algebraically closed field is irreducible exactly when its commutant has dimension one.
+\end{proof}
+
+The same proof works after a fixed finite extension of $L$ by using the scheme after base change and comparison C over that extension. Restrictions of semisimple representations to finite-index subgroups remain semisimple. For example, first pass to the normal core and apply Clifford theory, then average splittings over the remaining finite quotient.
+
+\subsection{Restriction without a change of image}
+
+\begin{lem}\label{avoid}
+Fix finitely many representations $\tau$ of $G_K$ in characteristic zero, and finitely many extensions $D/K$ including $K$. There is a finite normal extension $M/\Q$ containing these fields such that whenever $F/K$ is finite and disjoint from $M$ over $K$, for each of the chosen pairs
+\[
+              \overline{\tau(G_{DF})}^{\,\mathrm{Zar}}
+                   =\overline{\tau(G_D)}^{\,\mathrm{Zar}}.
+\]
+Here the representations are continuous over finite extensions of their respective local coefficient fields.
+\end{lem}
+
+\begin{proof}
+For each pair include in $M$ the finite extension of $D$ cut out by the component group of the indicated image on $G_D$. The component map has open kernel since its finitely many fibres are closed. We have $DF$ disjoint from $M$ over $D$ by degrees, so $G_{DF}$ still meets every component. Its image has finite index in the old image and hence its closure contains the full identity component. The asserted equality follows.
+\end{proof}
+
+\section{Preparing the automorphic data}\label{prep}
+
+For $n=1$ the results are immediate, so take $n\ge2$. Fix any finite normal field $M/\Q$ containing $K$ and the component field over $K$ of one absolutely irreducible reference member $r_0$ given by \cite[Thm.~1.7]{PT}. We may enlarge $M$ arbitrarily before starting. All fields below are in a fixed algebraic closure of $\Q$.
+
+We construct a tower of quadratic steps from $K$ to $F$ such that $F$ and $M$ are linearly disjoint over $K$. Every partial base change of $\pi$ in this tower stays cuspidal. In fact at each stage the restriction of $r_0$ is irreducible by Lemma~\ref{avoid} with $D=K$, and so is its restriction to the next stage. A failure of cuspidality would give a self-twist by the nontrivial quadratic character of that step by cyclic base change \cite[Ch.~III]{AC}. The same self-twist holds on the restriction of $r_0$ by good comparison and Chebotarev. An intertwiner would be scalar on the next subgroup by Schur's lemma, impossible for a nontrivial self-twist. This argument also works after twisting a cusp by a character.
+
+\subsection{Removing the multiplier}
+
+If $K$ is totally real first extend to an imaginary CM field $T$ by adjoining an imaginary quadratic field disjoint from $M$. Otherwise put $T=K$. Write $\pi_T$ for the resulting cusp. Its conjugate-duality multiplier is the norm pullback of a Hecke character of $T^+$, again denoted by $\chi$. This follows from cyclic base change and strong multiplicity one in the totally real case.
+
+For clarity we explain the character extension. The absolute power of an algebraic character of a totally real field is parallel by the unit theorem. Change $\chi$ by the character of $T/T^+$ if necessary, which leaves its norm pullback unchanged. Since its sign is uniform we may arrange that $\chi^{-1}$ has archimedean restrictions $x\mapsto x^m$ with one $m\in\Z$. There exists an algebraic Hecke character $\theta$ of $T$ restricting to $\chi^{-1}$ on $\A_{T^+}^\times$. At one complex embedding of each pair prescribe $z\mapsto z^m$.
+
+Here are details of the extension. On $\A_{T^+}^\times T_\infty^\times T^\times$ the prescription is consistent. Indeed an element of $T^\times$ whose finite coordinates all come from $T^+$ is fixed by $c$. Choose an open compact $U$ of the finite ideles of $T$ sufficiently small that $U\cap\A_{T^+,f}^\times$ is in the kernel of the finite part of $\chi^{-1}$. Shrink it so that $u/u^c$ for $u\in U$ cannot equal a nontrivial root of unity of $T$. If $u=a_f t$ with $a_f\in\A_{T^+,f}^\times$ and $t\in T^\times$, then $t/t^c=u/u^c$ is a unit of absolute value one at all infinity places, hence a root of unity. Thus $t\in (T^+)^\times$ and the prescription is trivial on this intersection. Give $U$ trivial character. We have a continuous character on an open subgroup, which extends since $\C^\times$ is divisible. The prescribed infinity type makes it algebraic. Consequently
+\[
+      \theta\theta^c=\chi^{-1}\circ\Nm_{T/T^+},\qquad
+      \Pi_T=\pi_T\otimes\theta,\qquad \Pi_T^c\simeq\Pi_T^\vee .
+\]
+This regular algebraic cusp is unitary and cohomological. Unitarity follows by comparing the real norm powers in the duality. We use here the usual cohomological criterion for regular algebraic cuspidal representations, as in \cite[\S2.1]{BLGGT}.
+
+
+\subsection{A disjoint tower with the required splitting}
+
+Fix one rational prime $\ell_*$ where $T$, the cusp and the twisting data are unramified. We will only need to realize a cohomological summand at this one prime. Put $S_0$ equal to a finite set of rational primes containing $2,\ell_*$ and all primes of ramification of these data. Choose an imaginary quadratic field $E$ split at $S_0$, ramified at a new prime outside the ramification of the normal closure of $MT$. This is possible by weak approximation on square classes. Set
+\[
+               F'=TE,\qquad F_1=(F')^+ .
+\]
+Then $F'=F_1E$, $[F_1:\Q]=[T:\Q]\ge 2$ and $F'$ is disjoint from $M$ over $K$. The extension $F'/F_1$ is split above $S_0$ and unramified at every finite place. Indeed, at a prime ramified in $E$ the inertia acts trivially on $T$ and thus cannot contain complex conjugation. At the other primes outside $S_0$ both fields are unramified.
+
+We require a totally real quadratic extension $F_2/F_1$. At each place over $S_0$ require splitting. At places over primes ramified in $E$, prescribe the unramified quadratic extension if $F'/F_1$ is inert and splitting otherwise. In either case $F'/F_1$ will become split there after base change. We explain how to ensure the remaining new ramification is harmless.
+
+Choose a totally positive $x\in F_1^\times$ which is a unit in the specified local square classes by weak approximation. Use a narrow ray modulus on the specified places with exponents large enough that principal units of these depths are squares there. The ideal $(x)$ is prime to the modulus and has trivial Artin image in $F'/F_1$, since the extension is unramified at finite places and $x$ is totally positive. Choose a prime $\mathfrak q$ of absolute residue degree one in its narrow ray class, away from all specified places and the rational ramification of $MF'$. This follows by Chebotarev in the ray class field, since primes of higher absolute residue degree have density zero. Then $\mathfrak q$ splits in $F'/F_1$. As $F'=F_1 E$ and the completion of $F_1$ there is $\Q_q$ for $q$ below $\mathfrak q$, $q$ splits in $E$.
+
+Write $\mathfrak q=(x')$ with $x'/x$ totally positive and congruent to one for this modulus. Take
+\[
+                        F_2=F_1(\sqrt{x'}),\qquad F=F' F_2 .
+\]
+The quadratic step is ramified at $\mathfrak q$, and is unramified at all other finite places by the prescriptions at two and the parity of the remaining valuations. In particular $F/F'$ is quadratic, split above $\ell_*$ and disjoint from $MF'$ over $F'$ by ramification. Also $F^+=F_2$ and $F$ is linearly disjoint from $M$ over $K$. Every place of $F_2$ over a rational prime ramified in $F$ or under ramification of the base changed cusp splits in $F$. This includes \emph{all} places over the new rational prime $q$, since $q$ splits in $E$.
+
+Let $\Pi'$ and $\Pi$ denote the base changes of $\Pi_T$ to $F'$ and $F$. Both are regular algebraic conjugate self-dual cusps. Above $\ell_*$ the unramified local representations have Iwahori invariants and every place of $F'$ there splits in $F$. The field choice also gives the splitting condition at $\ell_*$ required for the auxiliary character of $E$.
+
+\section{The cohomological power}\label{coh}
+
+\begin{prop}\label{realize}
+For the above $F$ there are a smooth projective scheme $X/F$ of pure dimension, a degree $j$, a finite complex linear combination $e$ of degree-preserving algebraic correspondences over $F$ acting idempotently in degree $j$, integers $b\ge1$ and $d$ with
+\[
+                   d=1\quad(n\text{ odd}),\qquad
+                   d=2\quad(n\text{ even}),
+\]
+and a compatible character $\eta$ over $F$, such that for every coefficient choice
+\[
+      \left(e H^j_{\et}(X_{\overline F},\olQ_\ell)\right)^{\ssm}
+           \simeq
+      \left(\eta_\ell\otimes (r_{\ell,\iota}|_{G_F})^{\otimes d}\right)^{\oplus b}.
+\]
+In this formula apply $\iota^{-1}$ to the coefficients of $e$.
+\end{prop}
+
+\begin{proof}
+Fix an identification at $\ell_*$. We describe first the exact multiplicity spaces used at that prime. In both cases denote the unitary similitude group by $G$, its finite adelic group by $G_f$ and the coefficient system on its Shimura tower by $\mathcal L_\xi$. Write
+\[
+     H^i(\mathrm{Sh},\mathcal L_\xi)
+        =\bigoplus_\sigma \sigma\otimes R_\xi^i(\sigma)
+\]
+for the finite-adelic decomposition in the direct limit. Here $\sigma$ runs through irreducible smooth representations of $G_f$. We use the semisimple automorphic action on this cohomology. We will select a finite list $\Sigma$ of distinct $\sigma$ and take $\bigoplus_{\sigma\in\Sigma} R_\xi^i(\sigma)$ with each space occurring once. Use the auxiliary algebraic character of $E$ in the respective construction, and denote the associated multiplicity constant by $C_G>0$.
+
+\paragraph{Odd rank.}
+Use $\Pi$ over $F$ in the stable case of \cite[\S7.1, Prop.~7.4]{Shin}. The splitting hypotheses were checked above. The extra weight inequality there applies only to the even rank construction, which we do not use. Take the coefficient data in that proof, in particular the auxiliary character from Lemma~7.2. Take $i=n-1$ and the set of finite representations defined immediately before (6.23) of \cite{Shin}, using the indicated base changes both outside and inside the finite set. Formula (6.23), Corollary~6.5 and the proof of Corollary~6.8 give, after semisimplification, $C_G$ copies of the attachment of $\Pi$ up to the one auxiliary character. In fact the definition of $R^0_\ell$ there removes this character from the multiplicity sum divided by $C_G$. The stable case in Proposition~7.4 identifies the resulting representation. In this parity $(-1)^{n-1}=1$.
+
+\paragraph{Even rank.}
+Use \cite[\S2, Prop.~2.2]{Cara2}, with $L=T$, the chosen $F',F$ and cusp $\Pi_T$. Choose a place above $\ell_*$ as in that section. The two embeddings giving signature $(1,n-1)$ are interchanged by $\Gal(F/F')$. The reflex field is $F'$. Restrict the action to $G_F$, as in the statement of the proposition. The auxiliary character and coefficient data are from Lemma~2.1 there. Choose the finite set as in Proposition~2.2, adding a split good prime as needed. The splitting required for it follows from the tower and that lemma. Take $i=2n-2$. The proof after equation (4) describes the multiplicity sum by the two finite-adelic base change conditions and nonvanishing, and gives concentration in this degree. It yields in the Galois Grothendieck group
+\[
+       \left[\bigoplus_{\sigma\in\Sigma} R_\xi^{2n-2}(\sigma)|_{G_F}\right]
+       = C_G \left[\left(r_{\ell_*,\iota_*}(\Pi')|_{G_F}\right)^{\otimes 2}
+                                      \otimes\eta_{\rm aux}\right] .
+\]
+Here $\eta_{\rm aux}$ is the restriction of the class field character of the auxiliary Hecke character in that formula. The square occurs on $G_F$. We make no descent assertion about it on $G_{F'}$. This step is why a tensor power rather than the representation itself is used.
+
+In both formulas the lists with nonzero middle cohomology are finite, also seen from the finite dimension and positivity of the multiplicity sum. By good local compatibility and cyclic base change, the attachment of the base changed cusp over the relevant field is the restriction of $r_{\ell_*,\iota_*}$ twisted by the character for $\theta$, pulled back there. The identification follows by Chebotarev. The product of the $d$-th power of that twist with the auxiliary line has compatible realizations at every prime by class field theory.
+
+
+\paragraph{Selecting each multiplicity space once.}
+Choose one sufficiently small compact open $U\subset G_f$ with $\sigma^U\ne0$ for every desired $\sigma$. This is possible by smoothness and finiteness. At level $U$, taking invariants in the direct limit recovers the finite-level cohomology by descent along the finite level covers with characteristic-zero coefficients. The relevant degree is finite-dimensional. The nonzero $\sigma^U$ are simple and pairwise inequivalent for the $U$-biinvariant Hecke algebra. This is the idempotent-corner correspondence for simple smooth modules, with the idempotent given by averaging over $U$. In particular the image of this algebra on the sum of one copy of each such simple space is
+\[
+                        \prod_{\sigma:\,\sigma^U\ne0}\End(\sigma^U),
+\]
+where the product is restricted to the finitely many representations present in this degree. Indeed the image is finite dimensional and acts faithfully on this semisimple sum, so its radical vanishes and the assertion follows from split semisimple algebra theory. Choose a Hecke operator giving a rank-one projection on each of the selected factors and zero on the others. Its image on cohomology gives precisely the required direct sum. A projector onto the whole collection of isotypic pieces would generally introduce factors $\dim\sigma^U$.
+
+\paragraph{Realization by correspondences.}
+Use a neat level and base change the variety and correspondences to $F$ in the even case. The Shimura varieties here are smooth projective. The signatures have at least one definite archimedean place, giving anisotropy modulo center and compactness, and the PEL models are quasi-projective. For even rank there are two indefinite places among $[F_2:\Q]\ge4$. For odd rank there is one. Use the fibre power $X=A_U^{m_\xi}$ of the universal abelian scheme over this variety, with power zero interpreted as the base. It is again smooth projective, of pure dimension. Take $j=i+m_\xi$. The coefficient construction identifies
+\[
+ H^i(\mathrm{Sh}_U,\mathcal L_\xi)
+           \simeq a_\xi H^j_{\et}(X_{\overline F},\olQ_{\ell_*})(t_\xi)
+\]
+equivariantly. See \cite[\S\S2.1--2.2]{Cara}, \cite[\S2]{Cara2} and the PEL construction in \cite{Shin}. The projector uses permutations, endomorphisms of the universal family and polynomials in multiplication maps. One may correct an idempotent on the graded terms of a filtration to one on the whole space by a polynomial congruent to zero modulo $x^h$ and one modulo $(x-1)^h$ for its filtration length $h$. This remains a correspondence.
+
+Each double coset in the Hecke operator acts by passage to a common smaller level, the universal quasi-isogeny and trace back down. These are algebraic correspondences over the reflex field. A quasi-isogeny here can be cleared of denominators and the multiplication-map factor inverted on the relevant cohomology by a polynomial in its action. Scalar degree normalizations are harmless. Thus, after applying $a_\xi$ on both sides and undoing the Tate twist, the desired projection is given by a finite linear combination of algebraic correspondences over $F$. Transport its coefficients to $\C$ by $\iota_*$. Idempotence is required only as an operator in degree $j$. Absorb the inverse Tate twist in $\eta$ and put $b=C_G$. Lemma~\ref{transport} and the argument following it now give the proposition at every coefficient choice. In particular we never have to match choices of finite-adelic packets made at different primes.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{all}]
+Fix $D$ and two coefficient choices. Enlarge $M$ in \S\ref{prep} using Lemma~\ref{avoid} for these two choices over $D$, keeping the reference over $K$. Take the tower and apply Proposition~\ref{realize}. Base change its scheme and projector to $DF$. The restrictions of the two representations to $G_{DF}$ have equal tensor commutant dimensions by Lemma~\ref{compact}. Restriction from $D$ to $DF$ changes neither algebraic image for the chosen pair, hence neither commutant. This gives the second assertion. For $D=K$ and $a=1$ compare any choice to the reference of \cite[Thm.~1.7]{PT}. Its commutant has dimension one. The first assertion follows by semisimplicity.
+\end{proof}
+
+\section{An integral argument}\label{int}
+
+We prove a uniform strengthening of the first assertion of Theorem~\ref{res}. In particular we allow the auxiliary extensions to vary with the residue characteristic.
+
+\begin{thm}\label{vary}
+Under the inputs of Theorem~\ref{res}, fix $D/K$ with $b_1(D)=1$. There is a finite Galois extension $N/D$ with the following property. For every fixed $h\ge1$, outside a finite set of rational primes depending on the system, $D$ and $h$, every residual member stays absolutely irreducible over every Galois extension $A/D$ linearly disjoint from $N/D$ whose Galois group has a solvable subgroup of index at most $h$. This includes the entire family of disjoint solvable Galois extensions, with no degree or derived length bound.
+\end{thm}
+
+We can take $A$ infinite with a closed subgroup as stated. For finite subextensions of such an $A$ the conclusion follows as well.
+
+\subsection{From residual equations to matrix units}
+
+Choose a single $F$ as above, using $M$ large enough to preserve the algebraic image of one chosen member over $D$. Put $L=DF$. By Theorem~\ref{all},
+\begin{equation}\label{same}
+                    b_a(L)=b_a(D) \qquad(a\ge1)
+\end{equation}
+at every prime, since we have this equality for the chosen member. Use $X$ from Proposition~\ref{realize} over $L$ and write $B,H$ for its rational space and full group in degree $j$ over $L$.
+
+\paragraph{Integral input.}
+Apply \cite[Props.~1.2 and 2.1]{Go} to this pure cohomology with the torsion-free Betti lattice. We use the following assertions of that recent preprint. After a single finite extension, the common connected algebraic group is the Mumford--Tate group, hence reductive by polarizability. For each fixed $s$, the equations of degree at most $s$ of the reduced image in the matrix and inverse matrix entries equal the reductions of the integral equations of that group, for all sufficiently large primes. We require the assertions over one fixed extension only. We have not verified the proofs of the integral input independently.
+
+Enlarge to a finite Galois extension $N/D$ containing $L$ and the extension just described. This is permitted in the cited propositions, or follows for the equation assertion by the finite-index argument below. Over $N$ the common algebraic image is $H^\circ$ since it is connected and has finite index in $H$. The full $H$ is therefore reductive up to components and the cohomology is semisimple. In particular the semisimplification in Proposition~\ref{realize} can now be omitted over $L$. The Betti lattice is stable over $L$ by integral comparison. With finitely many primes inverted, take models of $H^\circ\subset H$ smooth with geometrically connected identity component and finite étale component group. Such models follow by spreading out the characteristic-zero groups, their coset decomposition over a splitting field and the group laws. In particular the identity component has geometrically integral fibres.
+
+\begin{lem}\label{bounded}
+For fixed integers $a,c\ge1$, for all sufficiently large $\ell$ and every subgroup $J\subset G_L$ of index at most $c$ mapping onto $\Gal(N/L)$, the following holds. In
+\[
+                       U_a=\End(B^{\otimes a})
+\]
+with conjugation action, take any $J$-subrepresentation after scalar extension to $\olQ_\ell$. For any $J$-stable lattice in it over a finite local coefficient extension, reduction over $\olF_\ell$ is semisimple and the dimension of the invariant space is unchanged.
+\end{lem}
+
+\begin{proof}
+Fix $s=2a$. All polynomial tests can be made over $\olF_\ell$ since the kernel of an evaluation matrix commutes with scalar extension. Let $J_0=J\cap G_N$. For a polynomial $f$ of degree at most $s$ vanishing on the residual image of $J_0$, multiply its translates
+\[
+                     \prod_{t} f(t^{-1}g,g^{-1}t)
+\]
+where $t$ denotes the image of a left coset representative for $G_N/J_0$. The product has degree at most $sc$ and vanishes on the image of $G_N$. By the integral input it vanishes on the entire geometric identity component in the special fibre. Its coordinate ring is a domain, so one factor vanishes identically. Translation back proves the same for $f$. If $f$ vanishes on $J$, apply this argument after translating by elements of $J$. They meet all components because $J$ maps onto $\Gal(N/L)$ and $G_N$ maps into the identity component. For detail, the component map over the local integers specializes bijectively on geometric components by finite étaleness. The characteristic-zero image meets each component by density, and its matrices and inverses are integral. This proves the degree-$s$ test for all of $H$ in the special fibre.
+
+Let $\mathcal A\subset\End(U_a)$ be the rational algebra spanned geometrically by $H$ acting on $U_a$, that is, the smallest rational linear subspace containing the action after extension of scalars. It is an algebra by the group law and is semisimple by complete reducibility and faithfulness on $U_a$. Over a fixed number field it becomes a product of full matrix algebras acting in their usual modules with multiplicities. One block corresponds to the trivial representation, present since the identity endomorphism is fixed.
+
+Here is the integral detail for this algebra. Over the splitting field choose matrix units and a basis giving that decomposition. Invert finitely many primes so the changes of basis in both directions are integral, the equations for membership in the resulting matrix algebra hold on the group model and the trivial block acts by the identity for every group element. Choose finitely many geometric group points spanning the algebra in characteristic zero, enlarging the number field to contain them. After further localization these points extend integrally and a nonvanishing maximal minor stays invertible. Thus the span on each geometric special fibre is exactly the reduction of the same product of matrix algebras.
+
+The entries on $U_a$ have degree at most $2a$ in the matrix and inverse entries on $B$. By the degree test, any linear functional on the operator space annihilating the image of $J$ modulo $\ell$ annihilates this full product. Hence the reduced span is the full product. Extending the local coefficient field as necessary, Nakayama's lemma gives equality of the integral span of $J$ with the product of matrix orders. This assertion concerns the acting operators and is independent of the lattice later chosen in a subrepresentation.
+
+In particular every such lattice is stable under the matrix units, being stable under the integral span of $J$. The central block idempotents split it, and the units in each block identify it with a sum of standard free column modules. Reduction is semisimple and the multiplicities persist. The trivial block is the only one with fixed vectors in either characteristic. Indeed the span on the entire space is the full product, so a different block cannot become isomorphic to the trivial one. This proves the lemma.
+\end{proof}
+
+
+\subsection{Applying the lemma to arbitrary lattices}
+
+Let $V=r_{\ell,\iota}|_{G_L}$. The space $\End(V^{\otimes a})$ embeds equivariantly in $U_a$ after scalar extension. Indeed split off one copy of $\eta_\ell\otimes V^{\otimes d}$ in $B$ and use the identity on the extra $d-1$ factors of each copy of $V^{\otimes d}$. The character cancels on endomorphisms. Extend by zero on an invariant complement. This embedding is needed only in characteristic zero. In particular its denominators need not be bounded as $\ell$ and $\iota$ vary.
+
+For any $J$ of Lemma~\ref{bounded}, the characteristic-zero image on $B$ has closure $H$ after scalar extension. This follows from finite index, the connected image closure on $G_N$ and the component surjectivity. Thus the dimension of the invariants in the embedded endomorphism space is $b_a(L)$. Apply the lemma to the endomorphism lattice obtained from the chosen tensor lattice of $V$. We conclude that on $J$
+\[
+         \End(\overline V^{\otimes a})\text{ is semisimple},\qquad
+         \dim\End_{J}(\overline V^{\otimes a})=b_a(L).
+\]
+Here the bar denotes the actual reduction extended to the algebraic closure.
+
+For any finite-dimensional representation $Y$ over a field, semisimplicity of $\End(Y)$ for conjugation implies semisimplicity of $Y$. Given an invariant subspace $T$, the equivariant restriction $\Hom(Y,T)\to\End(T)$ is surjective and its source is a submodule of $\End(Y)$. It thus admits an equivariant section. Lifting the identity gives an equivariant retraction to $T$. Hence $\overline V^{\otimes a}$ is semisimple on $J$.
+
+Taking $J=G_L$ gives the tensor conclusion there. Semisimplicity descends to $G_D$ by averaging a retraction over the $[L:D]$ cosets, excluding the primes dividing this fixed index. The dimension of the commutant over $G_D$ is at most $b_a(L)$ by restriction and at least $b_a(D)$ by reduction of the saturated invariant sublattice of the endomorphism lattice. These bounds coincide by \eqref{same}. This proves the general tensor assertion in Theorem~\ref{res}.
+
+\subsection{A uniform bound for solvable images}
+
+\begin{lem}\label{line}
+If a finite solvable group acts linearly on a nonzero $m$-dimensional space over an algebraically closed field of any characteristic, some subgroup of index at most $(m!)^3$ preserves a line.
+\end{lem}
+
+\begin{proof}
+We induct on $m$, passing to the finite image $\Delta$. For $m=1$ this is immediate. Suppose an abelian normal subgroup acts by some nonscalar operators. Take a nonzero simultaneous eigenspace, which exists by commutativity. It is proper. Its translates are simultaneous eigenspaces for the same subgroup and distinct ones are in direct sum. Its stabilizer has index at most $m$. Induct on the eigenspace. This argument works even for unipotent elements.
+
+Otherwise all abelian normal subgroups are scalar. If the action is scalar we are done. Let $R$ be the last nonscalar term in the derived series of $\Delta$. Then $[R,R]$ is scalar, and $Z(R)$ is scalar since it is abelian and characteristic in $R$. For each $x\in R$ the matrix $x$ itself is a simultaneous eigenvector for conjugation by $R$ on the matrix space, with character $r\mapsto rxr^{-1}x^{-1}$. Two characters agree exactly when the corresponding elements differ by $Z(R)$. Eigenvectors for distinct characters are linearly independent, so $|R/Z(R)|\le m^2$.
+
+Choose $x\in R$ nonscalar. Its conjugates under $\Delta$ lie in those $\le m^2$ scalar classes and have the same determinant. There are at most $m$ scalar multiples of any invertible matrix with specified nonzero determinant, also in positive characteristic. Thus the centralizer in $\Delta$ has index at most $m^3$. It preserves a nonzero proper eigenspace of $x$. Apply induction to this eigenspace. In either case the total index is at most $m^3((m-1)!)^3$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{vary}]
+Take $N$ as above. Apply the bounded-index result with $a=1$ and
+\[
+                              c=nh\,((n^2)!)^3 .
+\]
+Exclude also $\ell\le n$. Then $\overline V$ is irreducible on \emph{every} $J$ considered there, since the commutant dimension is one and the reduction is semisimple.
+
+Put $I=G_{AL}\triangleleft G_L$. It maps onto $\Gal(N/L)$ by disjointness. Suppose the restriction to $I$ is reducible. It is semisimple by Clifford theory, since $\overline V$ is irreducible on $G_L$ and the residual image is finite. Thus its commutant has dimension greater than one. Its trace-zero part
+\[
+                      Z=\{u\in\End_I(\overline V):\Tr u=0\}
+\]
+is nonzero, contains no nonzero scalar and is acted on by $G_L/I$ through a finite quotient. This quotient has a solvable subgroup of index at most $h$. Applying Lemma~\ref{line} and pulling back, we obtain $I\subset J'\subset G_L$ of index at most $h((n^2)!)^3$ in $G_L$ and $0\ne u\in Z$ such that
+\[
+               \overline V(g)u\overline V(g)^{-1}=\alpha(g)u
+                             \qquad(g\in J')
+\]
+for a character $\alpha$ trivial on $I$. Since $J'$ contains $I$, it still maps onto the required fixed quotient. Hence $\overline V|_{J'}$ is irreducible. The kernel of $u$ is stable under $J'$, so $u$ is invertible. Taking determinants gives $\alpha^n=1$. It follows that $\ker\alpha$ contains $I$ and has index at most $c$ in $G_L$. The same bounded-index result makes its commutant scalar, contrary to the choice of $u$. This proves irreducibility on $G_{AL}$ and hence on $G_A$.
+\end{proof}
+
+\begin{proof}[Completion of Theorem~\ref{res}]
+For rational primes $\ell$ unramified in the normal closure of $N$ over $\Q$, the cyclotomic extension $\Q(\zeta_\ell)$ is disjoint from that normal closure by total ramification at $\ell$. Consequently $D(\zeta_\ell)$ is disjoint from $N$ over $D$. Apply Theorem~\ref{vary} with $h=1$. Theorem~\ref{all} supplies $b_1(K)=1$.
+\end{proof}
+
+
+\section{A consequence in ranks four and five}
+
+\begin{cor}\label{trfour}
+Use comparison C and \cite[Thm.~B, \S\S5.1 and 6.1]{G5}. Over a totally real field every regular algebraic cuspidal representation of $\GL_4$ has absolutely irreducible attachments for every coefficient choice. The same holds for regular algebraic cusps of $\GL_5$ admitting an ordinary essential self-duality.
+\end{cor}
+
+\begin{proof}
+For the five, normalize by the algebraic twist in \cite[\S5.1]{G5} to a self-dual cusp of determinant one. Over a totally real field this cusp is polarizable with trivial multiplier. Theorem~\ref{all} applies and twisting back preserves irreducibility. If a four had a reducible member, \cite[Thm.~B(2)]{G5} would supply a regular self-dual cuspidal five over the same field with a reducible member. In the normalization of \cite[(6.1)]{G5}, the exterior square divided by the common plane determinant has at least two trivial lines, one from each plane. Removing one trivial line makes the five still reducible, contradicting the first argument.
+\end{proof}
+
+This would settle the totally real part of \cite[Question~9.1]{G5}. Over an imaginary CM field ordinary duality need not give conjugate duality. Theorem~\ref{all} covers the polarizable cases there. The argument also does not furnish a first member of irreducibility for nonpolarizable systems in the setting of \cite[Question~9.2]{G5}.
+
+\section{Verification scope}\label{formal}
+
+The accompanying \texttt{Polar} sources contain the following formal deductions in Lean. Their inputs are explicit in the theorem statements.
+\begin{itemize}
+\item \texttt{haarMap\_proj}, \texttt{character\_integral}, \texttt{ad\_character} and \texttt{end\_moment} give the fixed-space calculation from a left-invariant probability measure with integrable coefficients and the character identity for inverses. The statements \texttt{tensor\_test} and \texttt{tensor\_square\_test} transfer irreducibility from equality of the weighted powers on a common group, including zero traces.
+\item \texttt{recover\_degree} gives the separation step for finite power sums. The assignment of a degree to eigenvalues uses purity in the manuscript.
+\item \texttt{simple\_of\_semisimple\_ad} proves the irreducibility test using a semisimple conjugation module and a one-dimensional fixed space. The lemmas \texttt{coset\_detection} and \texttt{twist\_order} address the polynomial and determinant steps in the integral argument.
+\end{itemize}
+The construction of the common compact group, its analytic inputs, the arithmetic comparisons, the automorphic and cohomological arguments, integral spreading, and Lemma~\ref{line} are mathematical arguments or external inputs outside these formal proofs. In particular the kernel audit of the accompanying files does not verify the global theorems. The separate finite examples test these distinctions.
+
+\small
+\begin{thebibliography}{BLGGT}
+\bibitem[AC]{AC} J. Arthur and L. Clozel, \emph{Simple algebras, base change, and the advanced theory of the trace formula}, Annals of Mathematics Studies 120 (1989).
+\bibitem[BLGGT]{BLGGT} T. Barnet-Lamb, T. Gee, D. Geraghty and R. Taylor, \href{https://arxiv.org/abs/1010.2561v4}{Potential automorphy and change of weight}, Ann. of Math. 179 (2014), 501--609.
+\bibitem[Ba]{Ba} S. Barez, \href{https://hexagonmath.org/pdf/2612.04513v1}{Mixed Mumford--Tate comparison at every prime from affine monodromy over $\Q$}, preprint (19 December 2026).
+\bibitem[Ca1]{Cara} A. Caraiani, \href{https://arxiv.org/abs/1010.2188v1}{Local-global compatibility and the action of monodromy on nearby cycles}, version 1 (2010).
+\bibitem[Ca2]{Cara2} A. Caraiani, \href{https://arxiv.org/abs/1202.4683v1}{Monodromy and local-global compatibility for $l=p$}, version 1 (2012).
+\bibitem[G5]{G5} D. Goel, \href{https://hexagonmath.org/pdf/2612.02014v1}{Rank-3 automorphic Galois representations are irreducible, breaking the rank-4 and rank-5 barrier}, manuscript (14 December 2026).
+\bibitem[Go]{Go} D. Goel, \href{https://hexagonmath.org/pdf/2612.05194v1}{Integral Mumford--Tate conjecture proven for mixed motives}, preprint (20 December 2026).
+\bibitem[Ho]{Ho} G. Hochschild, \emph{The Structure of Lie Groups}, Holden-Day (1965).
+\bibitem[OA]{OA} OpenAI, \href{https://github.com/openai/math/tree/d8a83e95f2784780115951f4e26343f0de305676/lean/OAI/NumberTheory/Transcendence}{Transcendence library, Lean source}, revision \texttt{d8a83e95f278}. See \S\ref{external} for the exact use of the geometric comparison.
+\bibitem[PT]{PT} S. Patrikis and R. Taylor, \href{https://arxiv.org/abs/1307.1640}{Automorphy and irreducibility of some $l$-adic representations}, Compos. Math. 151 (2015), 207--229.
+\bibitem[Shin]{Shin} S. W. Shin, \href{https://math.berkeley.edu/~swshin/StableGal.pdf}{Galois representations arising from some compact Shimura varieties}, Ann. of Math. 173 (2011), 1645--1741. Numbering follows the linked manuscript.
+\bibitem[Weil]{Weil} P. Deligne, \emph{La conjecture de Weil. I}, Publ. Math. IHÉS 43 (1974), 273--307.
+\end{thebibliography}
+\end{document}

@@ -1,8 +1,10 @@
-# Langlands status, 23 December 2026, 02:35 Dubai
+# Langlands status, 23 December 2026, 03:26 Dubai
 
 These notes distinguish research proposals from formally replayed results. See [the research scope](PROGRAM.md) and the [arithmetic literature updates](GLOBAL.md).
 
 ## New candidates for review
+
+[Irreducibility at every prime for polarizable regular algebraic cuspidal representations](claims/20261223-polar.md) proposes all-prime characteristic-zero irreducibility in every rank for polarizable regular algebraic cusps over totally real and CM fields. The residual argument covers all sufficiently large primes over a family of solvable extensions. Both deductions rely on recent comparison results identified in the guide.
 
 [Irreducibility outside finitely many primes](claims/20261223-cofinite.md) proposes characteristic-zero irreducibility for all sufficiently large coefficient primes in rank four and in ordinarily essentially self-dual rank five over totally real and CM fields. It tests a single four-dimensional constituent at the prime where the split occurs. The exceptional set remains uncontrolled.
 
