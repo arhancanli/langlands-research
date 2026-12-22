@@ -1,0 +1,4 @@
+q 2 conjugations 32 Frobenius systems 4 supersingular and ordinary point counts 3 4
+q 4 conjugations 1024 Frobenius systems 16 supersingular and ordinary point counts 9 8
+q 8 conjugations 32768 Frobenius systems 64 supersingular and ordinary point counts 9 4
+P1 endomorphism bundle splitting tests 19607

@@ -499,6 +499,11 @@ PASS AGL(1,7) order 42 subgroups 26 subgroup-element pairs 162 indices [(1, 162)
 PASS four ambient models 550 subgroups with repeats, 5058 pairs
 PASS negative control S4 tested subgroups 7 maximum index 1 nonmatching elements 12
 PASS negative control AΓL(1,8) tested subgroups 18 maximum index 4 nonmatching elements 112
+## check_restricted.py
+q 2 conjugations 32 Frobenius systems 4 supersingular and ordinary point counts 3 4
+q 4 conjugations 1024 Frobenius systems 16 supersingular and ordinary point counts 9 8
+q 8 conjugations 32768 Frobenius systems 64 supersingular and ordinary point counts 9 4
+P1 endomorphism bundle splitting tests 19607
 ## check_rigidity.py
 Monodromy  12308 arrow systems, 243 divisors, up to 2401 systems for one divisor
 Infinity  9163 Hermitian profiles, 1390 polynomials, 712 integral adjustments

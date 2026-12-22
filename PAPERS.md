@@ -15,6 +15,8 @@ The prescription paper treats arbitrary fixed number fields and function fields.
 
 ## Global function fields
 
+[Restricted geometric Langlands at good primes](claims/restricted.pdf) proposes the full equivalence at good primes with smooth centre. An ambient compactness criterion and the projected diagonal give a proposed localization in all characteristics. The proof of conservativity uses a dimension bound and a finite slice.
+
 [Dimension of the global nilpotent cone](claims/excess.pdf) gives a proposed criterion in terms of good primes and smoothness of the centre, with a second criterion for the principal point. It gives dimension lower bounds in the excluded cases via the weights of reduced coadjoint orbits.
 
 [Hecke detection in every characteristic](claims/index.pdf) proposes the constructible nilpotent singular support criterion for connected reductive groups via minuscule and quasi-minuscule modifications. It includes the Laumon assertion for constructible Hecke eigensheaves and a relative specialization criterion.
@@ -49,6 +51,7 @@ The principal component draft treats the whole rational function field case in s
 
 | Manuscript | Pages | Source | Review | Lean |
 |---|---:|---|---|---|
+| [Restricted geometric Langlands at good primes](claims/restricted.pdf) | 14 | [TeX](claims/restricted.tex) | [Guide](claims/20261222-restricted.md) | [Theorems](restricted.roots) |
 | [Dimension of the global nilpotent cone](claims/excess.pdf) | 9 | [TeX](claims/excess.tex) | [Guide](claims/20261222-excess.md) | [Theorems](excess.roots) |
 | [Hecke detection in every characteristic](claims/index.pdf) | 13 | [TeX](claims/index.tex) | [Guide](claims/20261222-index.md) | [Theorems](index.roots) |
 | [Short roots in characteristic three](claims/short.pdf) | 11 | [TeX](claims/short.tex) | [Guide](claims/20261222-short.md) | [Theorems](short.roots) |

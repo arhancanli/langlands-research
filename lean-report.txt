@@ -1,7 +1,7 @@
 Lean (version 4.35.0, arm64-apple-darwin24.6.0, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)
 56a005855ea17e0b0958f73ec801ae140b0a1679
-Compiled 440 source modules, selected 2063 theorems
-Replaying 85013 declarations from an empty kernel at trust level 0
+Compiled 444 source modules, selected 2081 theorems
+Replaying 85046 declarations from an empty kernel at trust level 0
 Axioms [Classical.choice, Quot.sound, propext]
 PASS QV.Angular.ClassData.rapid
 PASS QV.Angular.Classes.abs_conv
@@ -1557,6 +1557,24 @@ PASS QV.Recovery.tested_traces
 PASS QV.Recovery.tests_zero
 PASS QV.Recovery.twisted_trace
 PASS QV.Recovery.zero_iso
+PASS QV.Restricted.balanced
+PASS QV.Restricted.central_split
+PASS QV.Restricted.central_transport
+PASS QV.Restricted.compose_move
+PASS QV.Restricted.conjugacy_scalar
+PASS QV.Restricted.coordinates
+PASS QV.Restricted.counit_from_diagonal
+PASS QV.Restricted.jump
+PASS QV.Restricted.levi
+PASS QV.Restricted.nilpotent_solutions
+PASS QV.Restricted.obstruction
+PASS QV.Restricted.quotient_conjugation
+PASS QV.Restricted.quotient_counit
+PASS QV.Restricted.rr
+PASS QV.Restricted.rr_list
+PASS QV.Restricted.solution_coset
+PASS QV.Restricted.square_root_one
+PASS QV.Restricted.sublattice
 PASS QV.Rigidity.angular_units
 PASS QV.Rigidity.basis_entry
 PASS QV.Rigidity.choose_angular

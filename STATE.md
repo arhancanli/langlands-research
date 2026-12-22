@@ -1,8 +1,10 @@
-# Langlands status, 22 December 2026, 15:38 Dubai
+# Langlands status, 22 December 2026, 15:59 Dubai
 
 These notes distinguish research proposals from formally replayed results. See [the research scope](PROGRAM.md) and the [arithmetic literature updates](GLOBAL.md).
 
 ## New candidates for review
+
+[Restricted geometric Langlands at good primes](claims/20261222-restricted.md) proposes the full restricted equivalence at all good primes with smooth centre over an arbitrary algebraically closed field. In all characteristics it proposes localization onto the Hecke-lisse category and Hecke detection for ind-objects. The equivalence uses half dimension of the coadjoint cone.
 
 [Dimension of the global nilpotent cone](claims/20261222-excess.md) proposes that in genus at least two the coadjoint cone is half-dimensional exactly in good characteristic with smooth centre. A separate criterion at the principal point and explicit excess bounds distinguish failures of the usual Whittaker test.
 
