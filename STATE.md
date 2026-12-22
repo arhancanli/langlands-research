@@ -1,8 +1,10 @@
-# Langlands status, 23 December 2026, 00:18 Dubai
+# Langlands status, 23 December 2026, 00:55 Dubai
 
 These notes distinguish research proposals from formally replayed results. See [the research scope](PROGRAM.md) and the [arithmetic literature updates](GLOBAL.md).
 
 ## New candidates for review
+
+[Galois base change in rank three](claims/20261223-tower.md) proposes full local transfers of ternary cusps and specified binary symmetric powers over imaginary CM fields after a single odd-degree step. The later extension can be any Galois CM extension of the enlarged base, with arbitrary ramification. The initial step remains in the statement.
 
 [Potential automorphy for ternary systems](claims/20261223-tiled.md) proposes simultaneous potential automorphy for regular ternary systems with reciprocal good roots over imaginary CM fields. For cuspidality one irreducible member suffices. Theorem 3 would exclude the plane and triple partition for regular algebraic cuspidal fives at every coefficient prime. The line and four case remains open.
 

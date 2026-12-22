@@ -1,0 +1,9 @@
+Cubic discriminants compared with repeated roots 4353
+Matrix units recovered by averaging over the tetrahedral group 9
+Simultaneous simple spectra on a diagonal grid 1004 of 1009
+Binary symmetric spectra 2320
+Paired cyclic fibres with zero-sum markers, blocks per side 312
+Corrected determinants of cyclic shifts 840
+Two-primary lifts over cyclic quotients 500
+Unitary string decompositions recovered 5455
+Negative controls passed for a reducible group, unsigned cycles and closed endpoints

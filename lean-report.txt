@@ -1,7 +1,7 @@
 Lean (version 4.35.0, arm64-apple-darwin24.6.0, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)
 56a005855ea17e0b0958f73ec801ae140b0a1679
-Compiled 512 source modules, selected 2349 theorems
-Replaying 85725 declarations from an empty kernel at trust level 0
+Compiled 520 source modules, selected 2375 theorems
+Replaying 86121 declarations from an empty kernel at trust level 0
 Axioms [Classical.choice, Quot.sound, propext]
 PASS QV.Angular.ClassData.rapid
 PASS QV.Angular.Classes.abs_conv
@@ -2131,6 +2131,32 @@ PASS QV.Tiled.order_from_restriction
 PASS QV.Tiled.paired_scalars
 PASS QV.Tiled.strict_average
 PASS QV.Tiled.transfer_one
+PASS QV.Tower3.both_units
+PASS QV.Tower3.cancel_common
+PASS QV.Tower3.centered
+PASS QV.Tower3.common_choice
+PASS QV.Tower3.conjugate_square
+PASS QV.Tower3.conjugation_trivial
+PASS QV.Tower3.degree_four
+PASS QV.Tower3.double_and_triple
+PASS QV.Tower3.double_equation
+PASS QV.Tower3.double_relation
+PASS QV.Tower3.involution_lift
+PASS QV.Tower3.involution_scalar
+PASS QV.Tower3.nonvanishing
+PASS QV.Tower3.partial_solution
+PASS QV.Tower3.power_separation
+PASS QV.Tower3.repeated_vanishes
+PASS QV.Tower3.scalar_power
+PASS QV.Tower3.simultaneous
+PASS QV.Tower3.symmetric_weights
+PASS QV.Tower3.trace_rigid
+PASS QV.Tower3.trace_witness
+PASS QV.Tower3.translated_solution
+PASS QV.Tower3.triple_relation
+PASS QV.Tower3.twist_descent
+PASS QV.Tower3.two_fibres
+PASS QV.Tower3.unit_constant
 PASS QV.Transfer.beta_eq
 PASS QV.Transfer.beta_le
 PASS QV.Transfer.beta_limit
