@@ -212,6 +212,11 @@ p=5, H=2, r=1, independent coordinates=500
 p=5, H=3, r=2, independent coordinates=12500
 {'cosets': 298, 'imprimitive': 298, 'coeffs': 21242, 'sign': 10, 'covariance': 6, 'numerators': 176, 'Euler': 180}
 Exact finite controls passed
+## check_micro.py
+1024 power maps including purely inseparable cases
+64 split quadratic forms and all counts of nonpositive coordinate pairs
+8 nodes detect omission of the zero-fibre term
+256 inertia chains including nontrivial unipotent monodromy
 ## check_moments.py
 lambda 2.61803 geometric factor 0.6792851
  120  first  20  max error     490.3   raw weight norm   0.874   wrong 491.6

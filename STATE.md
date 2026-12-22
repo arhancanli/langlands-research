@@ -1,8 +1,10 @@
-# Langlands status, 22 December 2026, 14:26 Dubai
+# Langlands status, 22 December 2026, 14:38 Dubai
 
 These notes distinguish research proposals from formally replayed results. See [the research scope](PROGRAM.md) and the [arithmetic literature updates](GLOBAL.md).
 
 ## New candidates for review
+
+[Homogeneous vanishing cycles](claims/20261222-micro.md) proposes a comparison of the full graded vanishing stalk and a two-fibre trace formula for every positive weight, including weights divisible by the residue characteristic. The chart and acyclicity assumptions are stated separately.
 
 [Colliding Hecke modifications](claims/20261222-fusion.md) proposes automorphic realization of all elliptic parameters for split E6 at 5, E7 at 5 and 7, and E8 at 7, with reductive and central character consequences. The argument uses a moving eigenline or a collision of points and the separate wild lifting draft.
 

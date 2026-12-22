@@ -1,0 +1,4 @@
+1024 power maps including purely inseparable cases
+64 split quadratic forms and all counts of nonpositive coordinate pairs
+8 nodes detect omission of the zero-fibre term
+256 inertia chains including nontrivial unipotent monodromy

@@ -1,0 +1,485 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=29mm,top=27mm,bottom=27mm,headheight=14pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs,xcolor,fancyhdr,microtype,enumitem}
+\definecolor{ink}{HTML}{172940}
+\definecolor{teal}{HTML}{086A68}
+\usepackage[colorlinks=true,linkcolor=teal,urlcolor=teal,citecolor=teal,pdftitle={Homogeneous vanishing cycles},pdfauthor={Research draft}]{hyperref}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\footnotesize\color{teal}\textsc{Langlands research}\enspace / \enspace Geometric methods}
+\fancyhead[R]{\footnotesize\color{ink}Review draft \enspace 22 December 2026}
+\fancyfoot[L]{\footnotesize\color{ink}Homogeneous vanishing cycles}
+\fancyfoot[R]{\footnotesize\color{ink}\thepage}
+\renewcommand{\headrulewidth}{0.35pt}
+\setlength{\parskip}{3pt}
+\setlength{\parindent}{1em}
+\setlist{itemsep=3pt,topsep=4pt,leftmargin=1.6em}
+\setlength{\emergencystretch}{1.8em}
+\allowdisplaybreaks[2]
+\newtheorem{thm}{Theorem}
+\newtheorem{lem}[thm]{Lemma}
+\newtheorem{cor}[thm]{Corollary}
+\newtheorem{prop}[thm]{Proposition}
+\newcommand{\A}{\mathbb A}
+\newcommand{\C}{\mathbb C}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\OO}{\mathcal O}
+\newcommand{\GL}{\mathrm{GL}}
+\newcommand{\authnote}[1]{{\small\noindent\color{teal}#1\par}}
+\newcommand{\F}{\mathbb F}
+\newcommand{\SL}{\mathrm{SL}}
+\newcommand{\SO}{\mathrm{SO}}
+\newcommand{\Sp}{\mathrm{Sp}}
+\newcommand{\cusp}{\mathrm{cusp}}
+\newcommand{\disc}{\mathrm{disc}}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\LL}{\mathcal L}
+\newcommand{\bC}{\mathcal C}
+\newcommand{\U}{\mathbb U}
+\newcommand{\Spec}{\operatorname{Spec}}
+\newcommand{\Hom}{\operatorname{Hom}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\rank}{\operatorname{rk}}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\cO}{\mathcal O}
+\newcommand{\inv}{^{-1}}
+\newcommand{\mt}{\mathfrak m}
+\newcommand{\Frob}{\operatorname{Frob}}
+\newcommand{\ch}{\operatorname{ch}}
+\newcommand{\Tr}{\operatorname{tr}}
+\newcommand{\vol}{\operatorname{vol}}
+\newcommand{\wh}{\widehat}
+
+\newcommand{\Gm}{\mathbb G_m}
+\newcommand{\Str}{\operatorname{Str}}
+\newcommand{\Hyp}{\operatorname{Hyp}}
+\newcommand{\Cyc}{\mathcal V}
+\newcommand{\eF}{\overline{\Q}_\ell}
+\newcommand{\cP}{\mathcal P}
+\newcommand{\cL}{\mathcal L}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\loc}{\mathrm{loc}}
+\newcommand{\id}{\mathrm{id}}
+\newcommand{\End}{\operatorname{End}}
+\begin{document}
+\begin{center}
+{\Large\bfseries\color{ink}Homogeneous vanishing cycles\par}
+\medskip
+{\small\color{teal}Full comparison and a rational trace formula in every characteristic}
+\end{center}
+\authnote{Research draft for independent review, 22 December 2026.}
+
+\begin{abstract}
+We propose a version of the vanishing-cycle comparison in Hu's
+geometric construction that works for every positive integral
+weight, even when the residue characteristic divides the weight.
+After forgetting the inertia action we compare the entire graded
+microstalk. A cyclic auxiliary variable isolates one copy of the
+original functor. Over a finite field the supertrace of a compatible
+Frobenius lift is the difference of the sums of stalk traces on the
+attracting parts of the zero and unit fibres. The comparison and
+the trace calculation use different group actions. The auxiliary
+character in the comparison can be chosen geometrically even over
+the field of two elements.
+\end{abstract}
+
+\section{Two statements}
+Fix a prime $\ell$ invertible on the base, and work with bounded
+constructible $\eF$-complexes. Write $w$ for a positive integer.
+Let $Y$ carry a $\Gm$-action, let $x$ be a fixed section and let
+$f:Y\to\A^1$ satisfy $f(ax)=0$ on the section and
+$f(ay)=a^wf(y)$ on $Y$. Strong equivariance of $P$ on $Y$
+means an identification of its pullbacks by the action and the
+projection, compatible with multiplication and the identity.
+Our normalization at a geometric fibre $b$ is
+\[
+   \Cyc_b(P)=(R\Phi_{f_b}P_b)_{x_b}[-1],\qquad
+   \mu_b^i(P)=H^i\Cyc_b(P).
+\]
+Thus $\Cyc$ is the fibre of the specialization map from the
+ordinary stalk to the nearby stalk. The two assertions below are
+motivated by \cite[\S10]{Hu}. We keep the two local acyclicity
+assumptions of that construction. ULA denotes universal local
+acyclicity.
+
+\begin{thm}[Comparison]\label{comparison}
+Let $S$ be the spectrum of an absolutely integrally closed valuation
+ring, $Y/S$ separated of finite presentation, $f:Y\to\A^1_S$
+as above and $x:S\to Y$ a fixed section in the zero fibre.
+Suppose that $P$ is strongly equivariant, ULA over $S$, and ULA
+for $f$ off $x(S)$. For a specialization $s\leftarrow\eta$ of
+geometric points of $S$, there are isomorphisms of graded vector
+spaces
+\[
+                         \mu_s^\bullet(P)\simeq\mu_\eta^\bullet(P)
+\]
+natural in $P$ and compatible with shifts. The comparison uses
+choices over the geometric points. We make no claim that it is
+the original specialization map on the invariant part, or that it
+intertwines the two inertia actions or chosen Frobenius lifts.
+\end{thm}
+
+For the second assertion take smooth affine $Y$ over $\F_q$,
+an action, a smooth homogeneous function $f$ and a fixed rational
+point $x$ as above, all over $\F_q$. Write
+\[
+ Y_x^+=\{y\in Y:\lim_{a\to0}ay=x\},\qquad
+ T_j(P)=\sum_{\substack{y\in Y_x^+(\F_q)\\ f(y)=j}}
+                   \Str(\Frob_q;P_y)\quad (j=0,1).
+\]
+The limit means extension of the orbit map to the affine line with
+that value at zero. Supertraces are alternating sums of traces
+on cohomology, and Frobenius on cohomology is geometric.
+
+\begin{thm}[Trace on the full microstalk]\label{trace}
+Suppose $P$ is a strongly equivariant Weil complex, with equivariance
+compatible with its Weil structure. Suppose the vanishing cycles
+of $f$ along the zero fibre are supported at $x$. Use a lift of
+geometric Frobenius through the base change $t=u^w$ at zero.
+Then
+\begin{equation}\label{traceeq}
+                  \Str(\Frob_q;\Cyc(P))=T_0(P)-T_1(P).
+\end{equation}
+In particular a nonzero supertrace forces a rational point of
+nonzero stalk supertrace in one of those two parts of the attractor.
+\end{thm}
+
+The condition on a lift refers to its image from the local Galois
+group of the $u$-line. The purely inseparable part of $u^w$ induces
+an equivalence of étale sites. A lift exists since this cover has
+residue degree one at zero. We prove independence of the lift
+within that group. Neither a rational root of unity of prescribed
+order nor a lower bound on $q$ is needed.
+
+\section{Tameness at a fixed point}
+We record the inertia statement used twice below. Work first over
+an algebraically closed field, with no smoothness requirement on
+$Y$. Form
+\[
+       Y'=Y\times_{\A^1_t}\A^1_u,\qquad
+       P'=\operatorname{pr}_Y^*P,\qquad
+       a(y,u)=(ay,au),\qquad t=u^w.
+\]
+The geometric nearby and vanishing stalks of $u$ at $(x,0)$
+identify with the original ones after restricting inertia.
+Indeed the geometric generic fibre is obtained by choosing the
+compatible geometric point over the new trait. At the closed point
+the finite local base change has just one point over $x$ and
+strict localization is the corresponding local factor. This is
+the base change of nearby cycles for a finite extension of traits.
+In positive characteristic one may first remove the purely
+inseparable part by topological invariance.
+
+\begin{lem}\label{tame}
+The inertia of the $u$-line acts trivially on the cohomology of
+the nearby stalk at $(x,0)$ and unipotently on the cohomology of
+$\Cyc(P)$. The original vanishing stalk has tame inertia.
+\end{lem}
+\begin{proof}
+Apply Verdier's normalization \cite[\S7, Proposition 7.1(a)]{Verdier}
+to the function $\lambda u$ on $Y'\times\Gm$, with the complex
+pulled back from $Y'$. The resulting nearby cycles are monodromic
+in $\lambda$, with trivial wild inertia and tame action opposite
+to the canonical monodromy. By $(y',\lambda)\mapsto(\lambda y',\lambda)$,
+smooth base change and strong equivariance, they are the pullback
+of the nearby cycles of $u$ by the action. Along the fixed point
+times $\Gm$ this is constant, hence the action on cohomology at
+that point is trivial. Here the change of coordinates makes the
+nearby cycles the full pullback. A bare restriction of Verdier's
+family at $\lambda=1$ without equivariance would only see the
+wild invariants.
+
+The ordinary stalk has trivial inertia. The specialization triangle
+therefore gives each cohomology group of $\Cyc$ a filtration
+of length at most two with trivial-inertia subquotients after
+restriction. In residue characteristic $p>0$, a pro-$p$ group
+acting unipotently in characteristic zero over an $\ell$-adic
+field with $\ell\ne p$ acts trivially. For instance average on
+finite quotients of a stable lattice modulo powers of its
+uniformizer to see exactness of wild invariants. The separable
+part of $u^w$ is tame, so the original wild inertia also acts
+trivially.
+\end{proof}
+
+\section{An auxiliary cover}
+Take $m>1$ invertible on $S$ and prime to $w$ and $\ell$. For
+example take $1+wp\ell$ for residue characteristic $p>0$, replacing
+$p$ by $1$ in residue characteristic zero. Make the construction
+\begin{equation}\label{aux}
+    \widetilde Y=Y\times\A^1_z,\quad
+    g=f+z^m,\quad \widetilde P=\operatorname{pr}_Y^*P[1],\quad
+    a(y,z)=(a^m y,a^w z).
+\end{equation}
+The new function has weight $wm$. The subgroup $\mu_m$ preserves
+$g$, acts trivially on $Y$ and acts on $z$ through the automorphism
+$\zeta\mapsto\zeta^w$. Fix a nontrivial character $\chi$ of
+this group over the geometric base. The roots of unity may be
+chosen compatibly under specialization because $m$ is a unit and
+the valuation ring is absolutely integrally closed.
+
+\begin{lem}\label{stable}
+The two ULA conditions hold for \eqref{aux} with section $(x,0)$.
+For each degree, the comparison of the $\chi$-parts of its
+microstalks over $s$ and $\eta$ is an isomorphism.
+\end{lem}
+\begin{proof}
+The total ULA condition follows by smooth pullback. For the
+second one, over $z\ne0$ use the étale map $(y,z)\mapsto(y,g)$
+to the product with the target line. Where $y$ is off the
+section, use ULA over the product of the $f$-line with the
+$z$-line, followed by the smooth map $(t,z)\mapsto t+z^m$.
+
+Write $\widetilde Z=g^{-1}(0)$ and $\widetilde x=(x,0)$.
+We use the successive-specialization triangle
+\cite[Lemmas 10.2--10.3]{Hu} for $g,\widetilde P$,
+\begin{equation}\label{triangle}
+ D[-1]\longrightarrow\Cyc_s(\widetilde P)
+   \longrightarrow\Cyc_\eta(\widetilde P)\longrightarrow D ,
+\quad
+ D=\operatorname{Cone}\left(
+  \widetilde P_{\widetilde x_s}\longrightarrow
+  (R\Psi_{\widetilde Z/S}\widetilde P|_{\widetilde Z_\eta})_{\widetilde x_s}
+                    \right).
+\end{equation}
+We recall its range of validity since $2$ is inverted in the
+surrounding setup there. These two lemmas use only the two ULA
+conditions, the section and invertibility of $\ell$. The locus
+of failure of ULA over the line is contained in the section and
+is finite over its image. At finite coefficient level this gives
+the successive-specialization triangles by \cite[Proposition 1.8
+and Corollary 1.10]{Saito}. The reductions in those two lemmas
+of \cite{Hu} use a ULA lattice and uniqueness over a valuation
+ring from \cite{HS}, descent of ULA to a noetherian model and
+uniform cohomological bounds to pass to rational coefficients.
+None of these reductions uses the weight or an involution. In
+particular this use of \eqref{triangle} precedes taking any
+eigenspace.
+
+The maps in \eqref{triangle} respect $\mu_m$. The action on the
+cohomology of $D$ is trivial. Indeed $\widetilde Z$ is stable
+under the whole scaling action in \eqref{aux}. The extension to
+the valuation ring of the generic complex on $\widetilde Z$
+given by nearby specialization is strongly equivariant. To see
+this, both the action and the projection are smooth, their
+pullbacks of the ULA extension are ULA, and the isomorphism and
+its compatibilities on the generic fibre extend by full faithfulness
+\cite[Theorem 4.1]{HS}. The action on the ordinary stalk and on
+the nearby stalk at the fixed point is thus trivial on cohomology,
+since the connected group acts by a locally constant family there.
+Taking the $\chi$-part of the triangle defining $D$ gives zero,
+as character projection is exact over $\eF$. Projecting
+\eqref{triangle} proves the assertion.
+\end{proof}
+
+\begin{lem}\label{cancel}
+For either geometric fibre there is an isomorphism
+\[
+           H^i\Cyc_b(\widetilde P)_\chi
+                 \simeq \mu_b^i(P)\otimes L_{b,\chi},
+\]
+natural in $P$ and compatible with shifts, for a one-dimensional
+space $L_{b,\chi}$ independent of $P$.
+\end{lem}
+\begin{proof}
+The nearby points of $z^m$ form a regular orbit of $\mu_m$.
+The vanishing cohomology of the constant sheaf is concentrated
+in degree zero and is the permutation space modulo the constants.
+Every nontrivial character occurs once, also for the action by
+the $w$th power. This gives the line $L_{b,\chi}$.
+
+By Lemma~\ref{tame} the vanishing cycles of the other factor at
+the chosen point are tame as well. Apply the Thom--Sebastiani
+isomorphism \cite[Theorem 4.5, (4.5.2) and Remark 4.11(a)]{Ill}.
+It is natural for the automorphisms of the two inputs, in particular
+for the auxiliary action. With the one factor concentrated in
+degree zero, on cohomology this is local convolution in degree one
+with that factor. Indeed on tame sheaves this convolution has
+only that degree, giving the assertion for a bounded complex by
+truncation. After choices over an algebraically closed field,
+the local convolution in degree one is isomorphic as a bifunctor
+to tensor product \cite[Proposition 5.18, Corollaries 5.25--5.26
+and Remark 5.27]{Ill}. This isomorphism can be taken compatible
+with maps of the inputs, including the deck action. One sees
+the coefficient compatibility from the projective system of
+kernel trivializations there. The degree gained in convolution
+is cancelled by $[1]$ in \eqref{aux}. Projecting onto $\chi$
+proves the formula.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{comparison}]
+Apply Lemma~\ref{stable}, use Lemma~\ref{cancel} at both ends and
+choose a generator of each line. These choices are made once for
+the functor. The isomorphisms on cohomology are natural for maps
+of complexes and commute with the degree identifications from
+shift. Equivalently use the convolution with the fixed shifted
+auxiliary factor, which is exact on the tame heart. This yields
+the full comparison. No scalar endomorphism assumption on the
+original functor is needed here.
+\end{proof}
+
+\paragraph{What happens over $\F_2$.}
+For $w=2$ one can use $m=3$ when $\ell\ne3$ and another odd
+$m$ otherwise. The two nontrivial geometric characters for
+$m=3$ are interchanged by Frobenius over $\F_2$. This prevents
+using a trace on an individual auxiliary eigenspace over that
+field. In Theorem~\ref{trace} we return to $Y,f,P$ before
+taking any arithmetic trace.
+
+\section{Hyperbolic restriction with the ordinary stalk retained}
+We work over $\F_q$. Return to $Y'$ of Section 2, with $u$ of
+weight one. Smoothness of $f$ implies smoothness of $Y'$ even
+when $p\mid w$. Let $Z=(u=0)$ with inclusion $i$ and let $j$
+be the complementary open immersion. Put $Q=j^*P'$.
+Write $\Hyp_X$ for compactly supported cohomology of the
+attractor of $x$ in $X$, with the given coefficients pulled
+back there. The fixed loci of $Y'$ and $Z$ agree. We take the
+stalk at $x$ of hyperbolic restriction on that fixed locus.
+
+\begin{lem}\label{br}
+There is a Frobenius-compatible isomorphism
+\[
+              \Hyp_Z i^*Rj_* Q \simeq \Hyp_{Y'} j_! Q[1].
+\]
+\end{lem}
+\begin{proof}
+This is the argument of \cite[(10.3)]{Hu}. The repeller of $Y'$
+is contained in $Z$ since the coordinate $u$ has positive weight.
+The localization triangle gives $i^*Rj_*Q\simeq i^!j_!Q[1]$.
+Use the hyperbolic localization theorem
+\cite{Braden,Richarz} on $Z$ to replace the attractive functor
+by the repelling one. On a repeller the functor uses extraordinary
+pullback followed by ordinary direct image. Thus by composition
+of extraordinary pullbacks the repelling functor applied to
+$i^!j_!Q[1]$ equals the one on $Y'$ applied to $j_!Q[1]$.
+Apply hyperbolic localization on $Y'$ and take the stalk. The
+complexes used for the two comparisons are equivariant.
+\end{proof}
+
+\begin{lem}\label{inertia}
+Let $I$ be inertia on the $u$-line. If $M$ is a bounded complex
+of finite-dimensional local Weil representations whose cohomology
+has unipotent inertia, then
+\[
+     \Str(\Frob_q;R\Gamma(I,M))=(1-q)\Str(\Frob_q;M).
+\]
+The right hand side is independent of the lift in the local
+Weil group of this line.
+\end{lem}
+\begin{proof}
+By truncation and trace additivity it suffices to consider a
+single representation. Filter by successive inertia invariants
+in the remaining quotient. Unipotence makes this exhaustive,
+and normality of inertia makes the filtration Frobenius stable.
+On each graded piece $V$ with trivial inertia, cohomology of
+$I$ is $V$ and $V(-1)$ in degrees zero and one, with no other
+terms. The geometric Frobenius trace in the second is $q$ times
+that in the first. The statement follows by additivity. This
+also proves independence of the lift since inertia acts trivially
+on the graded pieces.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{trace}]
+We use the standard identity
+$i^*Rj_*Q=R\Gamma(I,R\Psi_u P')$. Apply the inertia cohomology
+functor to the triangle
+\[
+  R\Phi_u P'[-1]\longrightarrow i^*P'\longrightarrow R\Psi_u P'
+                   \longrightarrow R\Phi_u P'.
+\]
+The vanishing term is supported at $x$, so its hyperbolic
+restriction after inertia cohomology is
+$R\Gamma(I,\Cyc(P))$. This follows directly since it is a
+complex supported at a point. On the ordinary term inertia is
+trivial. Its two inertia cohomology sheaves for each cohomology
+sheaf are that sheaf and its twist $(-1)$. Consequently the
+supertrace after $\Hyp_Z$ on this term is $(1-q)T_0(P)$ by
+the compactly supported trace formula. These two computations
+only need interchange with point support and with a trivial
+action. Equivalently one can use \cite[Lemma 10.6]{Hu}.
+By Lemmas~\ref{tame} and \ref{inertia}, the supertrace on the
+left of Lemma~\ref{br} is therefore
+\[
+                 (1-q)\big(T_0(P)-\Str(\Frob_q;\Cyc(P))\big).
+\]
+On the right the attractor away from $Z$ is the product of
+$\Gm$ and the attracting part of $u=1$. The isomorphism is
+$(a,y)\mapsto(ay,a)$ in the original coordinates. Its inverse
+uses $a=u$ and $a^{-1}$ in the original action on $Y$. Strong
+equivariance makes the coefficients constant in that first
+factor, compatibly with Frobenius. The fibre at $u=1$ is the
+attracting part of $f=1$ in $Y$. The supertrace after the
+shift in Lemma~\ref{br} is thus $-(q-1)T_1(P)$. Equating the
+two answers and dividing by $1-q$ proves \eqref{traceeq}.
+\end{proof}
+
+\paragraph{Two checks on the formula.}
+For $f(t)=t^a$ on the line with its usual action and constant
+coefficients, the nearby points are indexed by the roots of unity
+of order the prime-to-$p$ part of $a$. The normalized trace is
+$1-\gcd(a,q-1)$, also the difference of the two point counts.
+For $f(X,Y)=XY$ with both weights one, the answer is
+$(2q-1)-(q-1)=q$, as for the Tate line of a split node.
+The zero-fibre term is essential. These models can be put
+literally under the smooth-function hypothesis by using a new
+coordinate of weight $w$ on the product with a line, taking that
+projection as the function, and using the direct image of the
+constant sheaf by the closed graph embedding. Proper compatibility
+of vanishing cycles gives the same calculation.
+
+\section{Application to a family with scalar endomorphisms}
+Let $\mathcal A$ be a linear triangulated category, $B$ an object
+with $\End(B)=\eF$ and
+$\Gamma^i(P)=\Hom(B,P[i])$. Suppose an exact family of strongly
+equivariant complexes indexed by $P\in\mathcal A$ satisfies the
+hypotheses of Theorem~\ref{comparison} and has a generic graded
+microstalk functor isomorphic to $\Gamma^\bullet$ tensored by a
+fixed graded line. We allow a sequence of specializations. Suppose
+the final fibre descends with its chart, function and section to
+$\F_q$ as in Theorem~\ref{trace}. Suppose also that its microstalk
+and $\Gamma^\bullet$ have Frobenius covariance with respect to
+the same shift-compatible autoequivalence of $\mathcal A$.
+
+\begin{cor}\label{family}
+For a Frobenius-equipped coefficient $P$ with nonzero alternating
+trace on $\Gamma^\bullet(P)$, using the specified Frobenius
+convention, the corresponding complex has nonzero stalk trace
+at some rational point in the two attracting fibres of
+Theorem~\ref{trace}.
+\end{cor}
+\begin{proof}
+Compose the comparisons and the given generic isomorphism and
+choose a basis in the graded line. Transport the Frobenius
+covariance on the special microstalk using the lift of
+Theorem~\ref{trace}. Its ratio with the given covariance on
+$\Gamma^\bullet$ is a natural degree-zero automorphism commuting
+with shifts. As in \cite[Lemma 6.7]{Hu}, Yoneda in degree zero
+and compatibility with shifts make it a single nonzero scalar
+in every degree. The supertrace is changed by that scalar and
+a possible sign from the graded shift. Apply Theorem~\ref{trace}.
+\end{proof}
+
+In \cite{Hu} one takes $B$ to be the structure sheaf of the
+derived fibre used for the coefficient category. The corollary
+replaces the sign and trace steps of Proposition 10.9 there
+provided the required chart and ULA hypotheses are available.
+Constructing the characteristic-two chart and verifying ULA
+in bad characteristic are separate geometric problems. No
+automorphic existence assertion in bad characteristic follows
+from the trace calculation alone.
+
+\begingroup\small
+\begin{thebibliography}{99}
+\setlength{\itemsep}{2pt}
+\bibitem{Hu} B. Hu, \href{https://hexagonmath.org/pdf/2611.00399v1}{Automorphic realization of Langlands parameters for split groups over global function fields, II. The geometric construction}, preprint, 12 November 2026.
+\bibitem{Verdier} J.-L. Verdier, \href{https://www.numdam.org/item/AST_1983__101-102__332_0.pdf}{Spécialisation de faisceaux et monodromie modérée}, Astérisque 101--102 (1983), 332--364.
+\bibitem{Saito} T. Saito, \href{https://arxiv.org/abs/1510.03018v1}{The characteristic cycle and the singular support of a constructible sheaf}, version 1.
+\bibitem{HS} D. Hansen and P. Scholze, \href{https://arxiv.org/abs/2109.06766}{Relative perversity}, Commun. Amer. Math. Soc. 3 (2023), 631--668.
+\bibitem{Ill} L. Illusie, with an appendix by W. Zheng, \href{https://arxiv.org/abs/1604.07004}{Around the Thom--Sebastiani theorem}, especially Sections 4 and 5.
+\bibitem{Braden} T. Braden, \href{https://arxiv.org/abs/math/0202251}{Hyperbolic localization of intersection cohomology}, Transform. Groups 8 (2003), 209--216.
+\bibitem{Richarz} T. Richarz, \href{https://arxiv.org/abs/1611.01669}{Spaces with $\Gm$-action, hyperbolic localization and nearby cycles}, Theorem 2.6.
+\end{thebibliography}
+\endgroup
+\end{document}
