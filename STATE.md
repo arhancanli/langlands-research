@@ -1,8 +1,10 @@
-# Langlands status, 22 December 2026, 21:32 Dubai
+# Langlands status, 22 December 2026, 22:49 Dubai
 
 These notes distinguish research proposals from formally replayed results. See [the research scope](PROGRAM.md) and the [arithmetic literature updates](GLOBAL.md).
 
 ## New candidates for review
+
+[Potential automorphy by integral specialization](claims/20261222-rim.md) proposes a cuspidal realization in the original rank after a finite CM extension, simultaneously for finite lists. The proof assumes separated labels, normalized determinant and reciprocal roots, and independent special linear groups for each system and its ground conjugate.
 
 [Frobenius moments from automorphic tensor products](claims/20261222-sieve.md) proposes first and second trace moments without a polarization assumption for pure systems with strong irreducibility and gaps at least the rank. A first moment argument would exclude the non-essentially-self-dual 1 + 4 split in rank five when the four has gaps of at least four.
 

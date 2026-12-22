@@ -1,7 +1,7 @@
 Lean (version 4.35.0, arm64-apple-darwin24.6.0, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)
 56a005855ea17e0b0958f73ec801ae140b0a1679
-Compiled 491 source modules, selected 2273 theorems
-Replaying 85568 declarations from an empty kernel at trust level 0
+Compiled 498 source modules, selected 2297 theorems
+Replaying 85612 declarations from an empty kernel at trust level 0
 Axioms [Classical.choice, Quot.sound, propext]
 PASS QV.Angular.ClassData.rapid
 PASS QV.Angular.Classes.abs_conv
@@ -1740,6 +1740,30 @@ PASS QV.Rigidity.transport_apply
 PASS QV.Rigidity.transport_sub
 PASS QV.Rigidity.variation_kernel
 PASS QV.Rigidity.variation_transport
+PASS QV.Rim.average_reply
+PASS QV.Rim.fill_group
+PASS QV.Rim.interval_energy
+PASS QV.Rim.keep_derived
+PASS QV.Rim.keep_signs
+PASS QV.Rim.kill_one
+PASS QV.Rim.kill_two
+PASS QV.Rim.map_delta
+PASS QV.Rim.negative_game
+PASS QV.Rim.nonzero_persists
+PASS QV.Rim.normal_projected
+PASS QV.Rim.normalizer_bound
+PASS QV.Rim.one_place
+PASS QV.Rim.probability_constant
+PASS QV.Rim.product_bound
+PASS QV.Rim.row_from_diagonal
+PASS QV.Rim.separated_branch
+PASS QV.Rim.signs_move_branches
+PASS QV.Rim.simple_bound
+PASS QV.Rim.small_index
+PASS QV.Rim.swap_transport
+PASS QV.Rim.transfer_finite
+PASS QV.Rim.transitive_on_branches
+PASS QV.Rim.transport_product
 PASS QV.Short.annihilator_projection
 PASS QV.Short.cubic_rescaling
 PASS QV.Short.descend_kernel

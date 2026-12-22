@@ -570,6 +570,12 @@ Matrix algebra 2 by 2  2 generators, centralizer 2, extra inner directions 3, ta
 Matrix algebra 3 by 3  1 generators, centralizer 35, extra inner directions 4, tangent dimension 39
 Matrix algebra 3 by 3  2 generators, centralizer 7, extra inner directions 8, tangent dimension 15
 Matrix algebra 3 by 3  2 generators, centralizer 2, extra inner directions 8, tangent dimension 10
+## check_rim.py
+Dwork list and Hodge checks 851 including ranks 3 through 75
+Branch orbit sizes for fixed, correlated and independent signs [2880, 5760, 11520] of 11520
+Direct rank-three convolution over F_169 agrees at 167 points with 166 nonzero reductions
+Green matrix threshold and omitted-orbit failure in 25 dimensions
+Monodromy permutation checks and nonzero extra-slot failure passed
 ## check_s5.py
 PASS (2, 1, 1, 1) 10 (1, ((-3, 48), (1, 0), (5, 80)))
 PASS (3, 2) 20 (1, ((-1, 8), (1, 0), (3, 24)))
