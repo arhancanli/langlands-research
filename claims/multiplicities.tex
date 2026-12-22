@@ -1,0 +1,493 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=29mm,top=27mm,bottom=27mm,headheight=14pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs,xcolor,fancyhdr,microtype,enumitem}
+\definecolor{ink}{HTML}{172940}
+\definecolor{teal}{HTML}{086A68}
+\usepackage[colorlinks=true,linkcolor=teal,urlcolor=teal,citecolor=teal,pdftitle={Prescribing cuspidal multiplicities},pdfauthor={Research draft}]{hyperref}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\footnotesize\color{teal}\textsc{Langlands research}\enspace / \enspace Special linear groups}
+\fancyhead[R]{\footnotesize\color{ink}Review draft \enspace 22 December 2026}
+\fancyfoot[L]{\footnotesize\color{ink}Prescribing cuspidal multiplicities}
+\fancyfoot[R]{\footnotesize\color{ink}\thepage}
+\renewcommand{\headrulewidth}{0.35pt}
+\setlength{\parskip}{3pt}
+\setlength{\parindent}{1em}
+\setlist{itemsep=3pt,topsep=4pt,leftmargin=1.6em}
+\setlength{\emergencystretch}{1.8em}
+\allowdisplaybreaks[2]
+\newtheorem{thm}{Theorem}
+\newtheorem{lem}[thm]{Lemma}
+\newtheorem{cor}[thm]{Corollary}
+\newtheorem{prop}[thm]{Proposition}
+\newcommand{\A}{\mathbb A}
+\newcommand{\C}{\mathbb C}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\OO}{\mathcal O}
+\newcommand{\GL}{\mathrm{GL}}
+\newcommand{\authnote}[1]{{\small\noindent\color{teal}#1\par}}
+\newcommand{\F}{\mathbb F}
+\newcommand{\SL}{\mathrm{SL}}
+\newcommand{\SO}{\mathrm{SO}}
+\newcommand{\Sp}{\mathrm{Sp}}
+\newcommand{\cusp}{\mathrm{cusp}}
+\newcommand{\disc}{\mathrm{disc}}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\LL}{\mathcal L}
+\newcommand{\bC}{\mathcal C}
+\newcommand{\U}{\mathbb U}
+\newcommand{\Spec}{\operatorname{Spec}}
+\newcommand{\Hom}{\operatorname{Hom}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\rank}{\operatorname{rk}}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\cO}{\mathcal O}
+\newcommand{\inv}{^{-1}}
+\newcommand{\mt}{\mathfrak m}
+\newcommand{\Frob}{\operatorname{Frob}}
+\newcommand{\ch}{\operatorname{ch}}
+\newcommand{\Tr}{\operatorname{tr}}
+\newcommand{\vol}{\operatorname{vol}}
+\newcommand{\wh}{\widehat}
+\newcommand{\Gal}{\operatorname{Gal}}
+\newcommand{\PGL}{\mathrm{PGL}}
+\newcommand{\End}{\operatorname{End}}
+\newcommand{\BC}{\operatorname{BC}}
+\newcommand{\Ind}{\operatorname{Ind}}
+\newcommand{\Alt}{\operatorname{Alt}}
+\newcommand{\im}{\operatorname{im}}
+\newcommand{\rad}{\operatorname{rad}}
+\newcommand{\PP}{\mathcal P}
+\newcommand{\DD}{\mathcal D}
+\newcommand{\KK}{\mathcal K}
+\newcommand{\TT}{\mathbb T}
+\newcommand{\Nm}{\operatorname{N}}
+\newcommand{\LLC}{\operatorname{rec}}
+\newcommand{\ad}{\operatorname{Ad}}
+\newcommand{\id}{\operatorname{id}}
+\newcommand{\Loc}{\operatorname{loc}}
+\begin{document}
+\begin{center}
+{\Large\bfseries\color{ink}Prescribing cuspidal multiplicities for $\SL_n$\par}
+\medskip
+{\small\color{teal}Maximal self twists, norm obstructions and Whittaker coefficients}
+\end{center}
+\authnote{Proof draft for independent review, 22 December 2026. The finite counting theorems have separate Lean proofs. The automorphic and arithmetic arguments require mathematical review.}
+
+\begin{abstract}
+Fix any global field. We give a construction intended to realize every integer from $1$ to $n$ as the exact cuspidal multiplicity of a globally generic tempered representation of $\SL_n$ when $n=2^k\ge4$. A single choice of almost all spherical components suffices for the whole interval from $1$ to $n/2$. We classify the general linear cusps with $n^2$ self twists and count everywhere compatible classes by perfect alternating pairings with prescribed local restrictions. On their common generic constituent, rational Whittaker periods give a selection of columns of the character table of the obstruction to the Hasse norm principle. We also give a simultaneous construction for all odd multiplicities below $n$, and a sharp parity obstruction for elementary abelian quotients.
+\end{abstract}
+
+\section{Statements}
+Take $n\ge2$ unless stated otherwise. Let $F$ be a number field or a function field in one variable over a finite field. Write $J_F=\A_F^\times$, $C_F=J_F/F^\times$, $G=\GL_n$, $H=\SL_n$ and $[H]=H(F)\backslash H(\A_F)$. Representations are in unitary normalization. Define
+\[
+ m(\pi)=\dim\Hom_{H(\A_F)}\bigl(\pi,L^2_{\cusp}([H])\bigr).
+\]
+This counts all copies of a single irreducible representation in the cusp space. Say that $\pi$ is globally generic if at least one such realization has a nonzero global Whittaker coefficient. Fix a nontrivial additive character $\psi$ of $\A_F/F$ and use $\psi_U(u)=\psi(\sum_i u_{i,i+1})$ on the upper unitriangular subgroup $U$. We can use this same datum throughout. A weak family has fixed local isomorphism classes outside a finite set.
+
+\begin{thm}[Exact prescription]\label{main}
+For each $k\ge2$, set $n=2^k$. Over every fixed $F$ the following hold for globally $\psi_U$-generic, everywhere tempered cuspidal representations of $H(\A_F)$.
+\begin{enumerate}[label=\textup{(\roman*)}]
+\item Every integer $1\le t\le n$ occurs as $m(\pi)$.
+\item Within a single weak family there are representations with $m(\pi)$ equal to each of $1,2,\ldots,n/2$.
+\item Within another single weak family every odd integer from $1$ to $n-1$ occurs.
+\end{enumerate}
+In each assertion one may prescribe a finite set of places where the local representation is the $\psi_U$-generic constituent of the restriction of normalized principal series with all inducing characters trivial. One may include all infinite places. There are infinitely many choices of the weak class. The projective parameters in each construction are ramified at no more than $4k^2+2k$ places, and at most $4k^2+2$ in \textup{(ii)}.
+\end{thm}
+
+In particular every positive integer occurs, with $n\le 2t$ for $t\ge2$ and $n=4$ available for $t=1$. The upper endpoint $n$ in (i) is no proposed general bound. Already $\SL_4$ has an example here with multiplicity $28$. The simultaneous interval in (ii) is optimal among the elementary abelian families considered here that contain both parities.
+
+Here is the underlying classification. For a unitary general linear cusp $\Pi$ let
+\[
+ X(\Pi)=\{\chi\in\wh{C_F}:\Pi\otimes(\chi\circ\det)\simeq\Pi\}.
+\]
+Two such cusps are \emph{strongly equivalent} if related by a single automorphic twist, \emph{everywhere equivalent} if locally related by a twist at every place, and \emph{weakly equivalent} if locally related by a twist almost everywhere. In the latter two definitions the local characters need have no common automorphic origin.
+
+For a finite abelian extension $E/F$ with group $A$ write $A_v\subset A$ for its decomposition groups. Write $\Alt(A)$ for alternating bicharacters $A\times A\to\TT$ with $\TT$ the unit circle, $\PP(A)$ for those with zero radical, and
+\[
+ \KK=\ker\left(\Alt(A)\longrightarrow\prod_v\Alt(A_v)\right),
+ \qquad \PP_b=\PP(A)\cap b\KK .
+\]
+We use multiplicative notation for pairings except over $\F_2$, where $s\mapsto(-1)^s$ identifies the two conventions.
+
+\begin{thm}[Maximal self twists]\label{class}
+One has $|X(\Pi)|\le n^2$. Strong classes attaining equality are parametrized by pairs $(E,b)$ with $E/F$ abelian of degree $n^2$ and $b\in\PP(A)$. Here $E$ is a subfield of a fixed separable closure and $A$ is its actual Galois group. There is no quotient by the automorphism group of $A$.
+\begin{enumerate}[label=\textup{(\alph*)}]
+\item The entire weak class consists of the pairings in $\PP(A)$ for that $E$. The everywhere class of $b$ consists of $\PP_b$.
+\item All these cusps are tempered and, up to twist, come from finite Galois representations matching at every place. The projective image is $A$ and the commutator pairing of its lifts is $b$.
+\item Every irreducible automorphic constituent of the restriction of the cusp for $b$ has
+\begin{equation}\label{m}
+                    m(\pi)=|\PP_b|.
+\end{equation}
+In particular this holds for the unique generic constituent for our fixed datum. In this assertion restriction means the image under restriction of automorphic functions.
+\end{enumerate}
+\end{thm}
+
+The formula for Whittaker coefficients in Theorem~\ref{periods} gives an explicit inverse that separates the copies in \eqref{m}. The difference between $|\PP(A)|$ and $|\PP_b|$ is essential. The first counts strong classes indistinguishable almost everywhere, including classes that cannot contribute to $\pi$.
+
+\paragraph{Context.}
+Blasius \cite{Bla} constructed higher multiplicities by Heisenberg groups. Lapid treated the strong and weak relations and computed the weak count for nilpotent inductions \cite[Theorem 6]{Lap}, see also \cite{Lap2}. See \cite[\S9]{AM} for these results and their relation to the restriction theorem of Hiraga and Saito \cite{HS}. We give the base change argument for the extremal case, vary local conditions within the weak class and study the individual multiplicities and their Whittaker periods. We make no priority claim. The number field input concerns established cyclic base change and automorphic induction. We do not assume global reciprocity for general number field cusps.
+
+\section{Pairings and scalar restriction}
+
+For a finite abelian $A$ and $b\in\Alt(A)$ let $R=\rad b$. The quotient $A/R$ admits an orthogonal decomposition into hyperbolic pairs of cyclic groups. Indeed choose a vector of largest order $d$ in the quotient. Its pairing character has order $d$, so a second vector pairs with it by a primitive $d$-th root of unity. The pair spans a direct summand of type $(\Z/d)^2$. Matching pairings with the two generators gives a projection onto that summand, and induction applies to its perpendicular. In particular $|A/R|=r^2$ and there is a subgroup $L=L^\perp$ of index $r$ in $A$.
+
+\begin{lem}\label{finite}
+For each such $b$ there is an irreducible projective representation of $A$ of dimension $r$ with commutator pairing $b$. It factors faithfully through $A/R$ and is unique up to projective conjugacy. Every nonidentity element of $A/R$ has trace zero in any lift. If its order is $d$, the projective eigenvalues are all the $d$-th roots of unity with equal multiplicities.
+\end{lem}
+\begin{proof}
+On each hyperbolic pair use the cyclic shift and the diagonal matrix with successive powers of the primitive root, ordered so their commutator has the desired sign. Take tensor products and inflate to $A$. Conjugation by one lift multiplies another by the commutator scalar. This forces the trace assertion, which holds for any realization. The $r^2$ representative matrices of the quotient are linearly independent by the trace pairing with their inverses. They span the full matrix algebra, proving irreducibility. Applying the trace assertion to all nontrivial powers of an element after rescaling its lift to have $d$-th power one gives the eigenvalue assertion by finite Fourier inversion.
+
+In any irreducible realization $R$ acts by scalars by Schur's lemma. For a cyclic basis of $A/R$, rescale the matrices of the generators to have the indicated orders. The relations are now completely specified by the commutators. The algebra they present has dimension at most $r^2$ by ordering words. The constructed model identifies it with the full matrix algebra, giving uniqueness.
+\end{proof}
+
+Fix $E/F$ with group $A$. Write $W_F$ for the Weil group and use class field theory in compatible conventions at every place. In particular $W_E$ is normal of index $|A|$ in $W_F$, $W_E^{\rm ab}=C_E$, and restriction of characters corresponds to norm pullback. We use conjugation and the local maps of \cite[\S1, especially (1.6)]{Tate}.
+
+\begin{lem}\label{trans}
+For an $A$-invariant unitary character $\theta$ of $C_E$ put
+\[
+ c_\theta(s,t)=\theta([\dot s,\dot t]),\qquad
+ [x,y]=xyx^{-1}y^{-1},\qquad \dot s,\dot t\in W_F
+\]
+with dots denoting lifts. This gives an exact sequence
+\begin{equation}\label{transseq}
+ \wh C_F \xrightarrow{\Nm^*} (\wh C_E)^A
+     \xrightarrow{c}\Alt(A)\longrightarrow 1 .
+\end{equation}
+Every pairing has a finite order preimage. Locally the same kernel assertion holds with $A_v$ and the local Weil groups, and localization restricts the pairing.
+\end{lem}
+\begin{proof}
+Invariance kills $[W_F,W_E]$, giving well-defined bilinearity and alternation. For $c_\theta=1$ the character kills all commutators in $W_F$ and extends to $W_F$. Indeed the quotient by its kernel is abelian and a circle-valued character on the open subgroup extends algebraically by divisibility, hence continuously. This also proves the local statement. The maps from local Weil groups give the claimed compatibility.
+
+For surjectivity compose the representation in Lemma~\ref{finite} with the Galois quotient and lift to a linear Galois representation $\rho_b$ using Tate's vanishing of $H^2(G_F,\C^\times_{\rm disc})$ recalled in \cite[p.~1]{Rajan}. Here $G_F$ is the absolute Galois group. This use of continuous cochains with discrete values gives finite image by compactness. Restriction to $G_E$ is scalar with a character $\theta_b$ satisfying $c_{\theta_b}=b$.
+\end{proof}
+
+The finite lift $\rho_b$ is induced from a character over $E^L$. Indeed over that field all matrices commute and have finite order. Choose an eigencharacter. Frobenius reciprocity and equality of the dimensions $[A:L]=r$ give the assertion. In any chain from $E^L$ to $F$ all intermediate inductions are irreducible by induction in stages.
+
+\begin{prop}\label{auto}
+There is a unitary cuspidal $\Pi_b$ of $\GL_r(\A_F)$ corresponding at every place to $\rho_b$, with all monodromy operators zero.
+\end{prop}
+\begin{proof}
+In function fields use \cite[Theorems VI.9--10, VII.3 and Corollary VII.5]{LL}, after choosing an auxiliary prime distinct from the characteristic and identifying the algebraic closure of the coefficient field with $\C$.
+
+In number fields use cyclic automorphic induction along a prime-degree tower \cite[III, Theorems 4.2 and 6.2]{AC}. At each step the conjugate representations of the inducing group are distinct by irreducibility of the induction. Their automorphic images remain distinct by the almost everywhere matching and Chebotarev for finite representations. Thus each induction is cuspidal. This proves matching at almost all places.
+
+For completeness, to recover the bad places, base change to $E$ along a cyclic tower. The result is the isobaric sum of $r$ copies of $\theta_b$ by comparison at good places and strong multiplicity one. At each place the local parameter restricts to that scalar representation of $W_{E_w}$ with zero monodromy, by strong cyclic base change \cite[III, Theorem 5.1]{AC} and its local Langlands interpretation \cite[\S1.2.2]{Har}. At infinity use ordinary archimedean base change. Thus the local monodromy is zero and the linear representation has finite image, since restriction to a finite index subgroup has finite image.
+
+All characters of $A/R$ are self twists of $\rho_b$ by Lemma~\ref{finite} and its trace property. Consequently they are self twists of $\Pi_b$ by strong multiplicity one. In the case $R=0$ this forces the trace of each local representation to vanish off $W_{E_w}$, as every nonzero element of $A_v$ is detected by a character of $A$. On $W_{E_w}$ the traces agree with those of $\rho_b$. Finite character theory gives equality at this place. In the general case apply exactly this argument with $E^R/F$ and $A/R$ from the start, since $\rho_b$ is scalar on $G_{E^R}$. This proves the asserted strong matching.
+\end{proof}
+
+\section{Why there are no extra lifts}
+We give two arguments, according to the field. They classify all cusps at the upper bound without assuming they are already known to have finite projective parameters.
+
+\begin{lem}\label{norm}
+Over a number field, for $E/F$ finite abelian, with $A=\Gal(E/F)$, the formal inner product making unitary cusp classes of all degrees orthonormal satisfies
+\begin{equation}\label{adj}
+ \langle\BC_{E/F}P,\BC_{E/F}Q\rangle
+   =\sum_{\chi\in\wh A}\langle P,Q\otimes\chi\rangle .
+\end{equation}
+Here $P,Q$ are finite sums of unitary cusps, base change is additive and the twists act through determinants.
+\end{lem}
+\begin{proof}
+In prime degree the alternatives in \cite[III, Theorem 4.2]{AC} give this directly. A cusp either stays cuspidal, with all its distinct twists by the cyclic character group forming its fiber, or splits into a full orbit of distinct cusps, in which case it is fixed by that twisting group and is the unique cusp descending the orbit. Two such orbits sharing a member coincide. This proves the formula on basis elements. In a tower with intermediate field $K$ every character of $\Gal(E/K)$ extends to $A$, and its extensions form one coset of $\wh{\Gal(K/F)}$. Base change commutes with those twists by the unramified comparison. Iteration now gives \eqref{adj}, with no extra factor.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{class}, bound and equality case]
+Every self twist has order dividing $n$ by the central character. First take a finite subgroup of self twists and let $E/F$ be its class field, so the subgroup is $\wh A$.
+
+Over number fields \eqref{adj} shows that the squared norm of $\BC\Pi$ is $|A|$. Its sum of constituent multiplicities is at most $n$, so $|A|\le n^2$. This suffices for the bound on the full group since every finitely generated subgroup is finite. At equality, $\BC\Pi$ consists of $n$ copies of a single character $\theta$ of $C_E$. It is $A$-invariant by the good-place description. Write $b=c_\theta$ and choose a finite lift as above. By \eqref{transseq} we can twist $\Pi$ by an automorphic character to arrange $\theta=\theta_b$. This uses no finite order assumption on the initial central character.
+
+For this new representative $\BC\Pi_b$ is $r$ copies of $\theta_b$ by Proposition~\ref{auto}, where $r^2=|A/\rad b|$. Consequently
+\[
+  0<nr=\langle\BC\Pi,\BC\Pi_b\rangle
+       =\sum_{\chi\in\wh A}\langle\Pi,\Pi_b\otimes\chi\rangle .
+\]
+This forces $r=n$ and hence $b$ perfect, and identifies the strong class. Conversely each perfect $b$ gives all $n^2$ self twists. The pairing of the scalar base change is unchanged by automorphic twists. This proves uniqueness.
+
+Over function fields first twist to make the central character finite, by taking an $n$-th root of its inverse on a degree generator. The degree zero class group is compact profinite and every continuous circle-valued character on it has finite image. Use \cite{LL} to obtain the irreducible $\ell$-adic Galois representation $\rho$. Each self twist gives a distinct character line in $\End(\rho)$ by Schur's lemma and compatibility with finite order twisting. This gives the bound. At equality those lines span, and $G_E$ acts trivially on the endomorphisms. Hence the projective representation factors through $A$ and is faithful there. Lemma~\ref{finite} now identifies the pairing and representation. A scalar ratio of two linear realizations with finite determinant has finite order and gives a global character. The converse follows from the same finite character argument as in Proposition~\ref{auto}. This also gives uniqueness over function fields.
+\end{proof}
+
+\begin{proof}[Weak and everywhere equivalence]
+Weak equivalence preserves the full self twist group by strong multiplicity one, since all local twisting characters commute. Thus it preserves $E$. Conversely for fixed $E$ the projective eigenvalues at each common good place depend only on the order of Frobenius in $A$, by Lemma~\ref{finite}. This gives precisely one weak class.
+
+At $v$, projective conjugacy requires equality of the pairings on $A_v$. Conversely suppose $b'$ agrees with $b$ there. By the local kernel statement of Lemma~\ref{trans}, the ratio $\theta_{b'}/\theta_b$ over $E_w$ extends to a character $\lambda_v$ of $W_{F_v}$. This character has finite order since its restriction to a finite index subgroup does. The representations $\rho_b\otimes\lambda_v$ and $\rho_{b'}$ agree on $W_{E_w}$ and both have trace zero outside it, giving equivalence. At good places choose unramified extensions, using an ordinary root on a Frobenius generator. By Proposition~\ref{auto} this proves the everywhere assertion and temperedness. The same trace and scalar tests give
+\begin{equation}\label{localx}
+ X(\Pi_{b,v})=\wh{A_v}\quad\text{inside the character group of }F_v^\times.
+\end{equation}
+In particular every local self twist extends to a global self twist in these families.
+\end{proof}
+
+\begin{cor}[Strong transfers within the equality case]\label{tensor}
+For a finite list of cusps attaining the bound, of possibly different degrees, any finite dimensional algebraic representation of the product of their complex general linear dual groups gives an isobaric transfer matching at every place. Each cuspidal summand again attains the bound in its degree. The same holds using a representation of the product of the projective dual groups on their special linear packets.
+\end{cor}
+\begin{proof}
+Use the Weil lifts just constructed and decompose the algebraic representation into irreducibles. The central characters of the latter separate off the scalar Hecke twists. What remains is a representation with finite image, scalar over the compositum of the abelian fields since the center acts by scalars on each algebraic irreducible. Each irreducible finite summand therefore has abelian projective image with a perfect pairing on that image. Proposition~\ref{auto} and twisting give the required transfer with the specified local parameters. If the dual representation descends through the projective quotient, scalar choices disappear. For example the full endomorphism transfer for one cusp is the sum of all characters of $A$, each once.
+\end{proof}
+
+\section{Counting actual copies}
+
+We give details of the passage from local twisting to \eqref{m}. It is important to know both that a class can contribute and that it cannot contribute twice. In number fields we use the cuspidal restriction theorem of Hiraga and Saito \cite[Theorem 1.6]{HS}, in the form recalled in \cite[\S\S5A, 9A]{AM}. It gives the number of strong classes in the everywhere class for each occurring constituent. The preceding classification proves \eqref{m} in this case. We include the function field argument to handle characteristic dividing $n$ and to keep this calculation independent of any residual spectrum formula.
+
+\begin{lem}\label{locres}
+The local restriction of a general linear unitary cusp component to $H(F_v)$ is multiplicity free. Its summands are the simultaneous character spaces for the local self twists acting in the Whittaker model by
+\[
+                   (T_\xi W)(g)=\xi(\det g)W(g).
+\]
+The space with trivial label is the unique $\psi_{U,v}$-generic one. Two such restrictions with a common summand arise from local twists.
+\end{lem}
+\begin{proof}
+We recall the argument, cf.~\cite[\S4]{LS}. Local general linear cusp components are generic. Whittaker uniqueness realizes the operators above, and they give a genuine group action. They are unitary since they intertwine irreducible unitaries up to a unitary character and have finite order. The self twist group is finite. One can see this at the level of local parameters, where each character contributes a different line to the finite dimensional endomorphism space. In the family at hand this is explicit in \eqref{localx}.
+
+On the bounded commutant of $H(F_v)$, conjugation factors through the compact abelian $F_v^\times/F_v^{\times n}$. The power image is closed by compactness on nonarchimedean units and discreteness of valuations. At infinity the quotient is finite. Fourier projections, taken in matrix coefficients, have range zero or a single line by Schur's lemma, and the nonzero lines are exactly those of the $T_\xi$. They exhaust the commutant by Fourier uniqueness. In particular these finitely many distinct eigenoperators are independent. Their algebra is the full group algebra of the self twists, proving the multiplicity and label assertions by orthogonal projection. Evaluation at one in the Whittaker model is fixed, and the generic assertion follows by uniqueness. Here one uses smooth restrictions, equivalently the usual local generic restriction result of \cite[\S4]{LS}. In the nonarchimedean case averaging the dense smooth vectors in a summand over any compact open of $H$ fills its fixed space by admissibility.
+
+For a shared constituent the ratio of the general linear central characters kills $\mu_n(F_v)$. It therefore admits an $n$-th root in the group of continuous characters. Define that root first on $n$-th powers by sending $z^n$ to the ratio at $z$. The power map is a quotient map onto its image. Extend the character from the closed group by character extension. Twist to equalize central characters. On the nonzero space of bounded $H$-intertwiners the two general linear actions, one inverted, again give the compact quotient action. A nonzero Fourier component gives the required equivalence up to a character. The converse is immediate.
+\end{proof}
+
+The restricted tensor product of the trivial labels occurs: at almost all places the additive character has conductor $\OO_v$ and the spherical Whittaker vector is normalized to have value one at the identity. The global Whittaker integral is nonzero on this product. Indeed on the general linear cusp it factors into local Whittaker functionals, and projecting onto these labels at the remaining finitely many places preserves a nonzero value. Restricting to $[H]$ preserves this value since the unipotent groups agree. Thus there is a common globally generic constituent for all lifts in the everywhere class. In the restricted tensor product of the local restrictions there is just one copy of each tuple, with the spherical reference constituent at almost all places. This follows by expanding finite tensors in the local orthogonal sums.
+
+\begin{prop}\label{ff}
+In a global function field each strong class of general linear cusps contributes one copy of precisely the tuples on which multiplication by all global self twists is trivial. The cuspidal restriction images are orthogonal for different strong classes and span the special linear cusp space.
+\end{prop}
+\begin{proof}
+Choose an idele $a$ of degree one, using the exact constant field and the greatest common divisor of place degrees. Work on
+\[
+ Y=G(F)\backslash G(\A_F)/\langle aI_n\rangle,
+ \qquad C=C_F/\langle a^n\rangle.
+\]
+The determinant maps $Y$ to the compact profinite $C$. The identity fiber is $[H]$ since a rational determinant cannot have the nonzero degree of a nontrivial power of $a^n$. Normalize the measure by disintegration with probability Haar measure on $C$ and quotient measure on this fiber. For $d(t)=\diag(t,1,\ldots,1)$, the fibers are parametrized by $h d(t)$ using representatives, with changes by rational conjugations preserving volume by the product formula.
+
+For compact open $K\subset H(\A_F)$ take an open subgroup $V$ of the product of local units small enough to inject in $C$ and with $d(V)$ normalizing $K$. The only possible kernel on units consists of constants, and normalization follows by compactness and openness of $K$. Then $K d(V)$ is compact open in $G(\A_F)$. A $K$-fixed cusp form extends to the cell over $V$ by constancy in the $V$ coordinate and to zero elsewhere. The extension is $K d(V)$-fixed and cuspidal. The standard radicals in the two groups agree, the determinant is fixed in each constant term and rational determinant representatives can be taken diagonal, normalizing each such radical. The same reasoning proves cuspidality under restriction.
+
+Write $M_\chi$ for multiplication by $\chi(\det g)$ and $R$ for restriction. For any two smooth level vectors on $Y$, Fourier inversion gives
+\begin{equation}\label{RF}
+ \langle Rf,Rg\rangle_{[H]}=\sum_{\chi\in\wh C}\langle M_\chi f,g\rangle_Y .
+\end{equation}
+Indeed choose a common $V$ as above fixing both vectors through $d(V)$. Only characters of $C/V$ can contribute, and their sum equals $[C:V]$ times the indicator of the identity cell. This also shows boundedness of restriction on that fixed level. Thus expanding the cusp extension in the general linear cuspidal spectrum, keeping its level, exhausts the special linear cusp space after restriction.
+
+All general linear summands on $Y$ have finite central character and any cusp class may be so presented by a twist on the degree generator. General linear cuspidal multiplicity one identifies $M_\chi\Pi$ with the unique twisted summand. A character relating two summands on $Y$ is trivial on $a^n$ by their central characters. Equation \eqref{RF} therefore gives orthogonality between distinct strong classes. The restrictions from a single strong class agree since $RM_\chi=R$. On an individual $\Pi$,
+\[
+                 R^*R=\sum_{\chi\in X(\Pi)}M_\chi
+                   =|X(\Pi)|\,P_{X(\Pi)}
+\]
+where $P_{X(\Pi)}$ is projection onto the invariants. In particular restriction extends boundedly on this summand and has closed image. In the factored global Whittaker model $M_\chi$ acts exactly by $\bigotimes_v T_{\chi_v}$, since taking the Whittaker integral commutes with multiplication by $\chi(\det g)$. This proves the assertion on tuples.
+\end{proof}
+
+For two everywhere equivalent cusps the local character spaces in Lemma~\ref{locres} agree under the local twist identification. This is immediate from multiplication by the twisting character in the Whittaker models. In our weak class the global self twist group is always $\wh A$ and the maps to the local groups are always restriction to $A_v$. It follows that the product of the tuple labels on each global self twist is the same for every lift in the everywhere class. Thus if one contributes, all contribute. Conversely, a contributing class must be everywhere equivalent by Lemma~\ref{locres}. This finishes Theorem~\ref{class}.
+
+\section{Separating the copies by rational Whittaker coefficients}
+Let
+\[
+ \DD=F^\times\cap\Nm_{E/F}J_E,\qquad
+ B=\DD/\Nm_{E/F}E^\times .
+\]
+Here the intersection takes place in $J_F$. The finite group $B$ measures the failure of the Hasse norm principle. We give the precise duality needed for the periods so that the conventions can be checked.
+
+\begin{lem}\label{knot}
+There is a perfect pairing of $\KK$ with $B$. For $c\in\KK$ choose $\theta$ as in \eqref{transseq} with $c_\theta=c$. Choose local characters $\lambda_v$ such that
+\[
+       \theta_w=\lambda_v\circ\Nm_{E_w/F_v}\quad(w\mid v)
+\]
+unramified almost everywhere, forming a character $\lambda$ of $J_F$. The character of $B$ associated to $c$ is $\epsilon_c(a)=\lambda(a)$ for $a\in\DD$.
+\end{lem}
+\begin{proof}
+The local condition is possible by Lemma~\ref{trans} and $A$-invariance. At almost every place we can take an unramified root on the valuation group. The choice of extensions does not affect $\lambda$ on $\Nm J_E$ and $\lambda$ is trivial on $\Nm E^\times$. Changing $\theta$ multiplies it by a norm pullback of a global character, which likewise causes no change. The construction is multiplicative.
+
+For injectivity suppose $\lambda$ kills $\DD$. Its restriction to $\Nm J_E$ then defines a character on the image of this group in $C_F$. This is an open subgroup, by openness of local norms and surjectivity on units at finite unramified places. The character descends continuously by the open quotient map and extends to $C_F$ by divisibility. Its norm pullback equals $\theta$, whence $c=1$.
+
+For the reverse assertion the map
+\[
+  \ker(C_E\longrightarrow C_F)\longrightarrow B,\qquad
+                  [y]\longmapsto [\Nm y]
+\]
+is surjective. It is continuous with discrete target, since $F^\times$ is discrete in $J_F$ and one can take local representatives in $J_E$. The source is compact as a closed subgroup of the norm-one idele class group, so $B$ is finite. Pull any character of $B$ back to this kernel and extend to a continuous unitary character $\theta$ of $C_E$ by Pontryagin character extension. For $s\in A$, the class of $s(y)y^{-1}$ maps to one in $B$ for all $y\in J_E$. This proves $A$-invariance. The character also kills every idele of norm one. It therefore factors on $J_E$ through a character of $\Nm J_E$, continuously by openness onto that image. Extend this character to $J_F$. Its local factors give the displayed norm equations, so $c_\theta$ vanishes on every $A_v$ by Lemma~\ref{trans}. The resulting character on $B$ is the prescribed one.
+\end{proof}
+
+Fix a perfect $b$. Realize $\pi$ as the generic summand in the abstract restriction of $\Pi_b$. For each $b'\in\PP_b$ choose a twisting character $\lambda_{b'}$ on $J_F$ relating $\Pi_b$ to $\Pi_{b'}$. Take $\lambda_b=1$. These are adelic characters and may fail to be automorphic. Write
+\[
+ \Lambda_a(\varphi)=\int_{U(F)\backslash U(\A_F)}
+           \varphi(u)\overline{\psi_U(d(a)u d(a)^{-1})}\,du
+ \qquad (a\in F^\times).
+\]
+
+\begin{thm}[Whittaker inversion]\label{periods}
+There is a basis $j_{b'}$, $b'\in\PP_b$, of the multiplicity space of $\pi$, with $j_{b'}$ obtained by restricting the cusp for $b'$, such that, as functionals on smooth vectors,
+\begin{equation}\label{period}
+ \Lambda_a j_{b'}=
+ \begin{cases}
+ \epsilon_{b'b^{-1}}([a])\,\Lambda_a j_b & a\in\DD,\\
+ 0 & a\notin\DD .
+ \end{cases}
+\end{equation}
+For $a\in\DD$ the common reference functional is nonzero. Thus these periods give precisely the columns indexed by $\PP_b b^{-1}$ in the character table of $B$. In particular, for $j=\sum z_{b'}j_{b'}$,
+\begin{equation}\label{inv}
+ z_{b'}=\frac{1}{|B|}\sum_{x\in B}
+     \overline{\epsilon_{b'b^{-1}}(x)}
+      \frac{\Lambda_{a_x} j(f_x)}{\Lambda_{a_x}j_b(f_x)}
+\end{equation}
+for any representatives $a_x$ and smooth vectors $f_x$ with the denominators nonzero.
+\end{thm}
+
+\begin{proof}
+Choose an isomorphism $T$ with
+\[
+       \Pi_{b'}(g)T=\lambda_{b'}(\det g)T\Pi_b(g).
+\]
+Use the global Whittaker functionals at the identity to normalize $T$ so that $W_{Tf}(1)=W_f(1)$ for all $f$. This uses uniqueness on the general linear representation, obtained from local uniqueness and the factored global integral. For $b'=b$ use the identity. Write $j_{b'}=RT|_\pi$. For rational $a$, conjugating the unipotent integral by $d(a)$ preserves measure by the product formula. Left invariance under rational points gives
+\[
+            \Lambda_a j_{b'}(f)=W_{Tf}(d(a))
+                =\lambda_{b'}(a)\, W_f(d(a)).
+\]
+On $W_{E_w}$ the local parameters are scalar, so this character has the norm pullback $\theta_{b'}/\theta_b$ there. Lemma~\ref{knot} proves the first line of \eqref{period}.
+
+By \eqref{localx} and local class field theory $d(a)$ preserves the generic summand at every place exactly for $a\in\DD$. For such $a$ it acts there invertibly, so the nonzero Whittaker functional at the identity remains nonzero after translation. Otherwise a local self twist acts on the translated summand by a nontrivial scalar, forcing the value to vanish. This proves the second line. Distinct $b'$ give distinct characters by Lemma~\ref{knot}. Orthogonality proves linear independence of the maps $j_{b'}$ and \eqref{inv}. Their number is the full multiplicity by \eqref{m}.
+\end{proof}
+
+At a single fixed character the period on the multiplicity space has rank one. Formula \eqref{inv} varies the rational character and allows the test vector to vary with it. It requires no claim that one fixed vector works for every denominator.
+
+\section{Which local systems of equations occur?}
+
+The dual of $\Alt(A)$ is the exterior square $\bigwedge^2 A$ over $\Z$. If $D\subset\bigwedge^2 A$ write $D^\perp$ for its annihilator in $\Alt(A)$. We can characterize all the possible systems in Theorem~\ref{class}, including for groups of nonprime exponent.
+
+\begin{thm}[Realization of local tests]\label{real}
+For any fixed global field and any finite abelian $A$, the subgroups $\KK$ that arise, with the Galois group identified with $A$, are exactly
+\begin{equation}\label{wedge}
+             D^\perp,\qquad
+       D=\langle s_i\wedge t_i:1\le i\le h\rangle\subset\bigwedge^2 A .
+\end{equation}
+For $A\ne 0$ one can use infinitely many mutually linearly disjoint extensions, split at a prescribed finite set, with ramification supported on at most $2(r+h)$ finite places for each extension, where $r$ is the number of cyclic factors in an invariant factor presentation of $A$. In function fields one can take the extensions geometric. In particular the possible lists of nonempty fiber sizes $|\PP_b|$, one entry per everywhere class within a maximal weak class for $A$, are independent of the ground field.
+\end{thm}
+
+Necessity follows by taking all pairs in the finitely many noncyclic decomposition groups. We prove sufficiency with an auxiliary character construction.
+
+\begin{lem}\label{two}
+Let $S$ contain the infinite places and, for number fields, all primes dividing $d>1$. Given any infinite set of finite places outside $S$ where the residue fields contain the roots of unity of order the prime-to-residue-characteristic part of $d$, there are two such places $v,w$ and a character of $C_F$ of order $d$, trivial on $F_s^\times$ for $s\in S$, unramified away from $v,w$ and surjective onto $\mu_d(\C)$ on both unit groups.
+\end{lem}
+\begin{proof}
+At each candidate place choose a character $\ell_v:F_v^\times\to\mu_d(\C)$ surjective on units, trivial on a uniformizer. Use the residue group for the prime-to-characteristic part. In equal characteristic $p$ with $p^a\Vert d$, $a>0$, the principal units modulo $1+\mt_v^{p^{a-1}+1}$ have exponent $p^a$ and the class of $1+\varpi_v$ has this order, by taking $p$-powers. This finite abelian group has a cyclic quotient of that order. Combine the characters using the splitting of residue units and principal units.
+
+The group
+\[
+ L_S(d)=\{f\in F^\times:\operatorname{ord}_u f\equiv0\bmod d
+                    \text{ for all }u\notin S\}/F^{\times d}
+\]
+is finite. Dividing the outside divisor by $d$ maps to the $d$-torsion in the $S$-class group, with kernel from $S$-units modulo powers. These are finite by the unit and class group theorems, or the finite degree-zero Picard group and the divisor description over a finite field. Choose $v,w$ with the same character on $L_S(d)$ by pigeonhole.
+
+On $J=\prod_{s\in S}F_s^\times\times\prod_{u\notin S}\OO_u^\times$ take $\ell_v/\ell_w$ on the indicated components. This is trivial on $J\cap F^\times J_F^d$ by the choice on $L_S(d)$. It gives a continuous character on the image of $J$ in $C_F/C_F^d$. Indeed $J/J^d$ is compact, and the target quotient is Hausdorff and compact by splitting off the absolute norm or degree from $C_F$ and using compactness of its norm-one subgroup. The image is therefore closed. Extend by character extension for locally compact abelian groups. The resulting character has order dividing $d$ by construction and exactly $d$ by the unit images. This works also when the power image in local units is not open.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{real}]
+Let $e$ be the exponent of $A$. Enlarge the prescribed set by the infinite places and all primes dividing $e$ in number fields. Write $F'$ for the cyclotomic extension adjoining the roots of unity of order $e$ in characteristic zero, or its prime-to-characteristic part in positive characteristic. This extension is unramified outside the enlarged set.
+
+Build a homomorphism $G_F\to A$ by addition of characters along specified elements of $A$, starting at zero. At each step all earlier ramified places are added to the set of required splitting of the \emph{new} character. We maintain that inertia at the introduced places generates the old image. In particular the extension cut out so far is disjoint from $F'$, since any common subextension is killed by those inertia groups. Thus for every element of the old image there are infinitely many fresh places with that Frobenius and split in $F'$, by Chebotarev. Over a function field the degrees may run in the required progression. The old extension is geometric by the same inertia argument.
+
+First take each cyclic basis generator $s$ in turn. Use Lemma~\ref{two} with $d$ its order and candidates having old Frobenius zero and split in $F'$. Identify the new character group of values with $\langle s\rangle$ and add that character. At its two ramified places the decomposition group is exactly $\langle s\rangle$ and inertia gives this group. Earlier ramified local maps are unchanged. This gives a surjection with only cyclic decomposition groups.
+
+Now for each nonzero test $s_i\wedge t_i$ repeat the operation along $s_i$, with old Frobenius $t_i$ and splitting in $F'$. At each new place inertia gives $\langle s_i\rangle$ and a Frobenius lift adds $t_i$ modulo that subgroup. Thus the decomposition group is precisely $\langle s_i,t_i\rangle$. The earlier inertia images still generate $A$, and at every remaining place the decomposition group is cyclic. The test imposed at these two places is exactly the single value of the pairing on $s_i\wedge t_i$. This proves \eqref{wedge} and the ramification bound. Including all earlier ramification in the prescribed set when beginning a new extension gives disjointness from their whole compositum, again by generation by fresh inertia.
+\end{proof}
+
+This realizes the entire list of fiber sizes at once. The construction prescribes which coordinates of a pairing must agree, and the choice of a perfect $b$ within the weak family supplies the values of those coordinates. No global lifting theorem for an arbitrary nonabelian embedding problem is needed beyond the scalar lifting in Lemma~\ref{trans}.
+
+\section{Prescribing the number of perfect completions}
+Take $A=\F_2^{2k}$ with ordered basis $u_1,\ldots,u_k,v_1,\ldots,v_k$. A test on two basis vectors fixes one off-diagonal position of the alternating matrix and its reflection. Fix the two diagonal blocks to be zero, giving the matrices
+\begin{equation}\label{block}
+       B(M)=\begin{pmatrix}0&M\\M^{\rm t}&0\end{pmatrix},
+                       \qquad M\in\operatorname{Mat}_k(\F_2).
+\end{equation}
+They are perfect exactly when $M$ is invertible. Hence a box obtained by independently fixing any entries of $M$ and freely varying the others is an actual system of local tests. If it contains even one invertible matrix, choose one as reference and its entire invertible locus is the fiber in \eqref{m}.
+
+\begin{lem}\label{arrows}
+In size $k\ge1$ the following counts of invertible matrices can be obtained by varying fixed values while keeping the same free positions.
+\begin{enumerate}[label=\textup{(\alph*)}]
+\item With only the $k-1$ superdiagonal positions free, every count from $0$ through $2^{k-1}$.
+\item With those positions and the bottom entry of the first column free, every odd count from $1$ through $2^k-1$.
+\end{enumerate}
+\end{lem}
+\begin{proof}
+Take column one equal to $(b_1,\ldots,b_k)^{\rm t}$, the diagonal after the first entry equal to one, superdiagonal entries $x_1,\ldots,x_{k-1}$, and other entries zero. The determinant is
+\[
+             b_1+x_1b_2+x_1x_2b_3+\cdots+x_1\cdots x_{k-1}b_k
+\]
+by expanding in the first row, with all signs positive in $\F_2$. Write it as $b_1+x_1Q$, where $Q$ is the smaller determinant. If $Q$ equals one for $c$ assignments, then the larger count is $c$ when $b_1=0$ and the total number of larger assignments minus $c$ when $b_1=1$. Indeed $x_1=0$ makes the determinant constant and $x_1=1$ either preserves or complements $Q$. For (a) the size-one counts are $0,1$ and the two intervals meet at their common midpoint. For (b) the size-one count is $1$, and reflecting the smaller odd counts in the new midpoint gives exactly the missing larger odd counts.
+\end{proof}
+
+\begin{lem}\label{individual}
+For every $k\ge2$ each $1\le t\le2^k$ is the number of invertible matrices of some coordinate box in size $k$.
+\end{lem}
+\begin{proof}
+Lemma~\ref{arrows}(b) handles the odd values. For $k=2$ the matrices
+\[
+        \begin{pmatrix}1&x\\0&1\end{pmatrix},
+ \qquad \begin{pmatrix}1&x\\y&z\end{pmatrix}
+\]
+give counts two and four. In the second example each pair $x,y$ determines exactly one successful $z$. For an even count in larger size, realize $t/2$ in size $k-1$. Adjoin a last row $(0,\ldots,0,1)$, allow one free entry above the final one in the last column and fix the others to zero. The determinant is unchanged, doubling the count.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{main}]
+Apply Theorem~\ref{real} to the fixed positions above and use Theorem~\ref{class}. Every nonempty box of invertible completions supplies a reference pairing. In each part of Lemma~\ref{arrows} the test planes do not depend on the requested count, so a single $E$ works. At all places unramified in $E$ the projective parameters are unramified and elementwise conjugate for different $b$. In fact the local restrictions have the same generic constituent there by Lemma~\ref{locres}. At a split place the linear parameter is scalar and the restriction of the indicated principal series has a single summand by \eqref{localx}. The prescribed finite set is therefore as required.
+
+There are at most $\binom{2k}{2}$ tests, reduced by $k-1$ in (ii). Substitution in $2(2k+h)$ gives the stated bounds. Distinct $E$ give distinct weak classes even on $H$: a common local summand at almost every place would force weak equivalence on $G$ by Lemma~\ref{locres} and thus the same self twists. The projective ramification is exactly that of $E$, by faithfulness. This proves all assertions.
+\end{proof}
+
+\paragraph{Small examples.}
+For $k=2$ the free superdiagonal gives determinant $b_1+xb_2$, so that $(b_1,b_2)=(0,1)$ and $(1,0)$ give multiplicities one and two for the same $E$. Freeing $b_2$ as well gives one and three. With no tests whatsoever, all perfect alternating forms contribute to the same everywhere class. Their number for general $k$ is
+\[
+ \frac{|\GL_{2k}(\F_2)|}{|\Sp_{2k}(\F_2)|}
+       =2^{k(k-1)}\prod_{i=1}^k(2^{2i-1}-1),
+\]
+by the transitive change of basis action or by counting symplectic bases. This gives $28$ in size four and $13\,888$ in size eight.
+
+\begin{prop}[Sharp simultaneous obstruction]\label{parity}
+For any $E/F$ with $A=\F_2^{2k}$ let $j=\dim_{\F_2}\KK$. When $j>k$ every multiplicity in \eqref{m} is even. When $j=k$ their parities all agree. If both parities occur, every multiplicity is at most $2^{k-1}$. Any odd multiplicity is at most $2^k-1$.
+\end{prop}
+\begin{proof}
+Each coset is an affine family of alternating matrices with $2^j$ members, with invertibility indicator given by the determinant in $\F_2$. Expand the determinant as a sum over permutations. Each permutation and its inverse have the same contribution by symmetry, so only involutions matter. Fixed points contribute zero. A fixed-point-free involution gives a product of $k$ different paired entries, since a bit equals its square. Each entry is an affine function on the family. For $j>k$, the map to these $k$ entries takes equal values at two distinct inputs. Translation by their nonzero difference pairs all inputs without changing this product. Hence its sum is zero in $\F_2$.
+
+For $j=k$ sum over two parallel cosets. Together they form an affine family of dimension $k+1$ if distinct. Their combined sum is even, proving equality of parities. Both parities therefore force $j<k$, giving the first bound. An odd count requires $j\le k$, proving the second.
+\end{proof}
+
+The proof shows why simply counting the possible global forms is insufficient. The local decomposition groups select an affine fiber, and inversion of its Whittaker matrix retains precisely the columns indexed by its perfect elements.
+
+\subsection*{A four-row period calculation}
+Over the fixed ground field take $k=2$ with the two same-side tests and both cross-diagonal tests, and use
+\[
+                    M=\begin{pmatrix}1&x\\ y&1\end{pmatrix}.
+\]
+The two free coordinates identify $\KK$ with $\F_2^2$. Take $x=y=0$ for $b$. The determinant is $1+xy$, so the columns labelled $00,10,01$ occur and $11$ is absent. In the dual coordinates of Lemma~\ref{knot}, the normalized values in \eqref{inv} are
+\[
+\begin{array}{c|rrr|l}
+ [a]&00&10&01&\Lambda_a j/\Lambda_a j_b\\ \hline
+ 00 &1& 1& 1&z_{00}+z_{10}+z_{01}\\
+ 10 &1&-1& 1&z_{00}-z_{10}+z_{01}\\
+ 01 &1& 1&-1&z_{00}+z_{10}-z_{01}\\
+ 11 &1&-1&-1&z_{00}-z_{10}-z_{01}
+\end{array}
+\]
+The displayed ratios are ratios of proportional functionals, evaluated on any permissible test vector in each row. The four rows have a single relation, with signs $+,-,-,+$ coming from the omitted column. Changing the top left constant to zero, keeping the same $E$, leaves only $xy=1$ and gives multiplicity one. This is a change in the local packet within the fixed weak class.
+
+\paragraph{Scope and checks.}
+The formal files check the determinant calculation, realization of the intervals by independent entries, passage to \eqref{block}, and parity for arbitrary binary affine families. They include an inverse-permutation proof of Proposition~\ref{parity}. The formal statements concern matrices and counts. The remaining review includes the cyclic base change argument, the global restriction calculation, the norm pairing and the realization of local tests. The claimed transfers concern the maximal self twist class. No assertion about an upper bound of $n$ for unrestricted cuspidal multiplicity is intended.
+
+\clearpage
+\begingroup
+\small
+\begin{thebibliography}{99}
+\bibitem{AM} U.~K. Anandavardhanan and N. Matringe,
+\href{https://msp.org/ant/2023/17-1/ant-v17-n1-p02-s.pdf}{Distinction inside $L$-packets of $\SL(n)$}, Algebra \& Number Theory 17 (2023), \S\S5, 9.
+\bibitem{AC} J. Arthur and L. Clozel,
+\href{https://www.claymath.org/library/cw/arthur/pdf/30.pdf}{Simple Algebras, Base Change, and the Advanced Theory of the Trace Formula}, Annals of Math. Studies 120 (1989), Chapter III, Theorems 4.2, 5.1 and 6.2.
+\bibitem{Bla} D. Blasius, On multiplicities for $\SL(n)$, Israel J. Math. 88 (1994), 237--251.
+\bibitem{Har} M. Harris, \href{https://webusers.imj-prg.fr/~michael.harris/SatoTate/notes/GL\%28n\%29.pdf}{Automorphic representations of $\GL(n)$}, \S1.2.2, local base change.
+\bibitem{HS} K. Hiraga and H. Saito, On $L$-packets for inner forms of $\SL_n$, Mem. Amer. Math. Soc. 215 (2012), no.~1013.
+\bibitem{LS} J.-P. Labesse and J. Schwermer, \href{https://arxiv.org/abs/1812.03033}{Central morphisms and cuspidal automorphic representations}, \S\S4--5.
+\bibitem{LL} L. Lafforgue,
+\href{https://www.laurentlafforgue.org/math/fulltext.pdf}{Chtoucas de Drinfeld et correspondance de Langlands}, Invent. Math. 147 (2002), 1--241, also Appendix B on Whittaker functions.
+\bibitem{Lap} E.~M. Lapid, \href{https://ems.press/content/serial-article-files/25824?nt=1}{A note on the global Langlands conjecture}, Doc. Math. 3 (1998), 285--296.
+\bibitem{Lap2} E.~M. Lapid, Some results on multiplicities for $\SL(n)$, Israel J. Math. 112 (1999), 157--186.
+\bibitem{Rajan} C.~S. Rajan, \href{https://arxiv.org/abs/math/0209219}{On the vanishing of the measurable Schur cohomology groups of Weil groups}, introduction, for the discrete Galois vanishing theorem of Tate.
+\bibitem{Tate} J. Tate, \href{https://www.math.ias.edu/~goresky/pdf/3-01Tate.pdf}{Number theoretic background}, in Automorphic Forms, Representations and $L$-Functions, Proc. Sympos. Pure Math. 33, part 2 (1979), \S1.
+\end{thebibliography}
+\endgroup
+\end{document}

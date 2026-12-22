@@ -1,0 +1,9 @@
+F2^2  2 forms, 1 perfect, 2 masks, 3 fibers, 0 mixed masks
+  largest in mixed family 0, largest odd 1, 1 distinct nonzero counts
+F2^4  64 forms, 28 perfect, 64 masks, 729 fibers, 6 mixed masks
+  largest in mixed family 2, largest odd 3, 10 distinct nonzero counts
+F2^6  32768 forms, 13888 perfect, 32768 masks, 14348907 fibers, 60 mixed masks
+  largest in mixed family 4, largest odd 7, 141 distinct nonzero counts
+k=2..9  2048 requested counts, 612680 matrix assignments
+Cyclic pairs  3744 exact projective spectra, 342 restriction counts
+Walsh orthogonality through dimension 10, all 343 coefficient triples in the four-row test

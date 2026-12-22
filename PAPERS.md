@@ -2,6 +2,14 @@
 
 These are unrefereed drafts. The Lean links list selected statements. Several articles share an argument or verification guide. External theorems and the passage from the written argument to the formal hypotheses need separate scrutiny.
 
+## All global fields
+
+The prescription paper treats arbitrary fixed number fields and function fields. It separates the number of lifts agreeing almost everywhere from the multiplicity of a single representation. The worked example on page 13 recovers three copies from four Whittaker measurements.
+
+| Manuscript | Pages | Source | Review | Lean |
+|---|---:|---|---|---|
+| [Prescribing cuspidal multiplicities for special linear groups](claims/multiplicities.pdf) | 14 | [TeX](claims/multiplicities.tex) | [Guide](claims/20261222-multiplicities.md) | [Theorems](multiplicities.roots) |
+
 ## Global function fields
 
 The special linear packet draft proposes the discrete spectrum in every rank over every global function field. Local self twists determine the selection rule. The paper keeps separate the occurrences of one representation under different parameters and checks the spherical conductor sign.

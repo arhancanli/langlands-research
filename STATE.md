@@ -1,8 +1,10 @@
-# Langlands status, 22 December 2026, 10:52 Dubai
+# Langlands status, 22 December 2026, 11:22 Dubai
 
 These notes distinguish research proposals from formally replayed results. See [the research scope](PROGRAM.md) and the [arithmetic literature updates](GLOBAL.md).
 
 ## New candidates for review
+
+[Prescribing cuspidal multiplicities for special linear groups](claims/20261222-multiplicities.md) proposes every exact cuspidal multiplicity from $1$ to $n$ for $\mathrm{SL}_n$ over every global field when $n=2^k\ge4$. It classifies cusps with $n^2$ self twists, gives a Whittaker inversion formula and realizes the whole interval through $n/2$ with the same almost-everywhere data.
 
 [Discrete Arthur packets for special linear groups](claims/20261222-packets.md) proposes the full discrete multiplicity formula for split special linear groups over global function fields at arbitrary level, including residual representations. The proof uses determinant Fourier inversion and normalized self twists.
 

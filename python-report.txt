@@ -217,6 +217,16 @@ lambda 5.82843 geometric factor 0.8419829
  720  first  57  max error  5.965e-8   raw weight norm 0.98465   wrong 5.183
 1440  first 114  max error 5.648e-17   raw weight norm 0.99203   wrong 5.183
 48 parity tests passed. Frequencies include both signs, with six independent quadratures.
+## check_multiplicities.py
+F2^2  2 forms, 1 perfect, 2 masks, 3 fibers, 0 mixed masks
+  largest in mixed family 0, largest odd 1, 1 distinct nonzero counts
+F2^4  64 forms, 28 perfect, 64 masks, 729 fibers, 6 mixed masks
+  largest in mixed family 2, largest odd 3, 10 distinct nonzero counts
+F2^6  32768 forms, 13888 perfect, 32768 masks, 14348907 fibers, 60 mixed masks
+  largest in mixed family 4, largest odd 7, 141 distinct nonzero counts
+k=2..9  2048 requested counts, 612680 matrix assignments
+Cyclic pairs  3744 exact projective spectra, 342 restriction counts
+Walsh orthogonality through dimension 10, all 343 coefficient triples in the four-row test
 ## check_nearby.py
 p=5 n=3 b=2 m=1 t=1 H=3 tests=3 separated=5 full_unit_sums=15
 p=5 n=3 b=2 m=2 t=1/2 H=4 tests=3 separated=5 full_unit_sums=15
