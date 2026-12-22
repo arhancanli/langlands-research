@@ -569,3 +569,10 @@ translate -100000001 m 3 residue abs 0.01496339 cutoffs (8, 42, 84) errors ['1.0
 translate 1000000000000000000000001 m 3 residue abs 0.01496339 cutoffs (8, 42, 84) errors ['2.6643', '1.56777e-39', '1.04543e-57'] filter value error 1.61542e-56 log reciprocal 62.9411 wrong turn log cost 2.92433e+25 missing height log drift -331.572
 translate -1000000000000000000000001 m 2 residue abs 0.02742657 cutoffs (8, 42, 84) errors ['9.04946', '6.38133e-54', '9.78476e-56'] filter value error 3.44739e-55 log reciprocal 62.3409 wrong turn log cost 2.92433e+25 missing height log drift -221.048
 PASS
+## check_wild.py
+Residue degree checks 204 Frobenius iterates 432
+Failures after dropping the fixed-field hypothesis 856
+Equivariant substitution checks 385 faulty exponents detected 315
+Nested valuation lists, including splitting and repetitions 625
+Central extension identities 503 homomorphic lifts 51
+Involution in characteristic two, fixed dimension 1, module dimension 2

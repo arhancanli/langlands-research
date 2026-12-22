@@ -1,0 +1,455 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=29mm,top=27mm,bottom=27mm,headheight=14pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs,xcolor,fancyhdr,microtype,enumitem}
+\definecolor{ink}{HTML}{172940}
+\definecolor{teal}{HTML}{086A68}
+\usepackage[colorlinks=true,linkcolor=teal,urlcolor=teal,citecolor=teal,pdftitle={Lifting wild local systems},pdfauthor={Research draft}]{hyperref}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\footnotesize\color{teal}\textsc{Langlands research}\enspace / \enspace Arithmetic geometry}
+\fancyhead[R]{\footnotesize\color{ink}Review draft \enspace 22 December 2026}
+\fancyfoot[L]{\footnotesize\color{ink}Lifting wild local systems}
+\fancyfoot[R]{\footnotesize\color{ink}\thepage}
+\renewcommand{\headrulewidth}{0.35pt}
+\setlength{\parskip}{3pt}
+\setlength{\parindent}{1em}
+\setlist{itemsep=3pt,topsep=4pt,leftmargin=1.6em}
+\setlength{\emergencystretch}{1.8em}
+\allowdisplaybreaks[2]
+\newtheorem{thm}{Theorem}
+\newtheorem{lem}[thm]{Lemma}
+\newtheorem{cor}[thm]{Corollary}
+\newtheorem{prop}[thm]{Proposition}
+\newcommand{\A}{\mathbb A}
+\newcommand{\C}{\mathbb C}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\OO}{\mathcal O}
+\newcommand{\GL}{\mathrm{GL}}
+\newcommand{\authnote}[1]{{\small\noindent\color{teal}#1\par}}
+\newcommand{\F}{\mathbb F}
+\newcommand{\SL}{\mathrm{SL}}
+\newcommand{\SO}{\mathrm{SO}}
+\newcommand{\Sp}{\mathrm{Sp}}
+\newcommand{\cusp}{\mathrm{cusp}}
+\newcommand{\disc}{\mathrm{disc}}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\LL}{\mathcal L}
+\newcommand{\bC}{\mathcal C}
+\newcommand{\U}{\mathbb U}
+\newcommand{\Spec}{\operatorname{Spec}}
+\newcommand{\Hom}{\operatorname{Hom}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\rank}{\operatorname{rk}}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\cO}{\mathcal O}
+\newcommand{\inv}{^{-1}}
+\newcommand{\mt}{\mathfrak m}
+\newcommand{\Frob}{\operatorname{Frob}}
+\newcommand{\ch}{\operatorname{ch}}
+\newcommand{\Tr}{\operatorname{tr}}
+\newcommand{\vol}{\operatorname{vol}}
+\newcommand{\wh}{\widehat}
+
+\newcommand{\Br}{\operatorname{Br}}
+\newcommand{\Gal}{\operatorname{Gal}}
+\newcommand{\Aut}{\operatorname{Aut}}
+\newcommand{\res}{\operatorname{res}}
+
+\newcommand{\Frac}{\operatorname{Frac}}
+\newcommand{\Irr}{\operatorname{Irr}}
+\newcommand{\geo}{\mathrm{geom}}
+\newcommand{\nr}{\mathrm{nr}}
+\newcommand{\ver}{\mathrm v}
+\newcommand{\tr}{\mathrm t}
+\newcommand{\op}{\mathrm{op}}
+\newcommand{\fr}{\mathfrak}
+\newcommand{\cX}{\mathcal X}
+\newcommand{\cU}{\mathcal U}
+\newcommand{\cD}{\mathcal D}
+\newcommand{\cP}{\mathcal P}
+\newcommand{\spc}{\mathrm{sp}}
+\newcommand{\im}{\operatorname{im}}
+\newcommand{\ord}{\operatorname{ord}}
+\newcommand{\codim}{\operatorname{codim}}
+\newcommand{\wt}{\widetilde}
+\newcommand{\ad}{\mathrm{ad}}
+\newcommand{\pr}{\mathrm{pr}}
+\newcommand{\id}{\mathrm{id}}
+\begin{document}
+\begin{center}
+{\Large\bfseries\color{ink}Lifting wild local systems\par}
+\medskip
+{\small\color{teal}One branch divisor in mixed characteristic over the original finite field}
+\end{center}
+\authnote{Research draft for independent review, 22 December 2026.}
+
+\begin{abstract}
+We give a proposed arithmetic lifting theorem for a punctured curve over a finite field. Any profinite quotient of its fundamental group in which each wild inertia image is finite lifts to a homomorphism on one open of a prescribed smooth proper lift, after a totally ramified extension of the coefficient discrete valuation ring. The same divisor works for the entire quotient. The geometric generic image equals the original geometric image. We also treat all ranks up to a fixed bound and all coefficient characteristics different from the residue characteristic simultaneously under a bound on the last wild break. The main step kills degree-two embedding obstructions on a formal disc. A family of polynomials preserves a prescribed tame cover and eliminates horizontal Brauer residues in decreasing order of valuation. This addresses the wild lifting step of Hu's construction without a Weyl group condition.
+\end{abstract}
+
+\section{Statement and scope}
+Let $k_0=\F_q$ of characteristic $p$, let $X/k_0$ be a smooth projective geometrically connected curve, let $\Sigma$ be a finite set of closed points, and put $U=X\setminus\Sigma$. Fix a smooth proper lift $\cX/W(k_0)$ of $X$. Choose geometric base points and paths, using the same point for $U$ and the open of $\cX$ containing it. At $x\in\Sigma$, write $\cP_x$ for the wild inertia group of the local field $\kappa(x)((z))$ acting by the punctured disc map into $\pi_1(U)$. We use the group itself here, allowing a kernel in the map.
+
+\begin{thm}[One open for a profinite quotient]\label{main}
+Let $\sigma:\pi_1(U)\twoheadrightarrow Q$ be a continuous surjection to a profinite group with $\sigma(\cP_x)$ finite for each $x\in\Sigma$. Set $N=\sigma(\pi_1(U_{\bar k_0}))$. There exist a finite totally ramified extension $R/W(k_0)$ of complete discrete valuation rings, an effective Cartier divisor $\cD\subset\cX_R$ finite flat over $R$ with special support $\Sigma$, and a continuous homomorphism
+\begin{equation}\label{extension}
+       \wt\sigma:\pi_1(\cX_R\setminus\cD)\longrightarrow Q
+       \qquad\text{restricting to }\sigma .
+\end{equation}
+Put $L=\Frac R$. The image of $\pi_1((\cX_R\setminus\cD)_{\bar L})$ is exactly $N$. The quotient by $N$ is the original constant quotient via $\pi_1(\Spec R)=\Gal(\bar k_0/k_0)$. In particular the lift is surjective and works simultaneously for all finite quotients of $Q$.
+\end{thm}
+
+There is no bound on tame inertia, no commutativity condition on the finite wild inertia images, and no extension of the finite field. By restriction we obtain the conclusion for a continuous representation of $\pi_1(U)$ into a linear algebraic group over a finite extension of $\Q_\ell$ with $\ell\ne p$. Its compact image preserves a lattice in a faithful linear representation, and the congruence kernel is pro-$\ell$, so wild inertia has finite image. The same applies over $\overline{\Q}_\ell$. A compact matrix group there is contained in one finite extension by Baire category. Indeed the countably many finite extensions give closed subgroups covering it, so one such subgroup is open, and finitely many coset representatives suffice. More generally a profinite target can be replaced by the closed image. One can give the generic fibre of $\cD$ its reduced structure and take the schematic closure of that divisor in the regular surface. The result is again Cartier, finite flat, with the same open and special support. Smoothness of the covering curves over the divisor is outside the claim.
+
+\newpage
+\begin{thm}[Uniformity in rank and ramification]\label{uniform}
+Fix $n\ge1$ and finite upper bounds $B_x\ge0$ for $x\in\Sigma$. One can choose $R$, $\cD$, and a \emph{single homomorphism} \eqref{extension} to a common quotient so that every representation of $\pi_1(U)$ satisfying the conditions below lifts by composition.
+\begin{enumerate}
+\item It acts on a vector space of dimension at most $n$ over a field of characteristic different from $p$, including characteristic zero. Its kernel is closed and its wild inertia images are finite.
+\item At each $x$ it kills the upper ramification groups of index $u>B_x$.
+\end{enumerate}
+Here we give the image the quotient topology. For representations continuous into a Hausdorff topological linear group the lifted maps into that group are continuous. This includes $\ell$-adic local systems, finite field representations for $\ell\ne p$, and systems with a bound on the Swan conductor in place of $B_x$. The choice of open works across coefficient primes and semisimplicity is unnecessary. All upper groups are in the upper numbering over the original local field.
+\end{thm}
+For precision in this theorem, with a possibly abstract linear action we take the quotient of $\pi_1(U)$ by the closed kernel. The condition on wild inertia ensures the resulting local actions on the finite groups used below are continuous.
+
+\paragraph{Context.}
+Garuti's results on lifting covers, discussed for example in \cite[Introduction]{Pop}, motivate allowing singularities in the covering curve. Our starting point is the arithmetic problem in \cite[Theorem 7.1]{Hu}. There the hypothesis $p\nmid |W|$ on a Weyl group provides abelian wild images with prime-to-$p$ conjugation actions, permitting a single cohomology correction. Here the new difficulties are successive nonsplit embedding problems and actions with order divisible by $p$. The proof below does not use the asserted automorphy or the lifting theorem in \cite{Hu}. We use its strategy of lifting on discs and then patching. The geometric arguments later in that manuscript have additional hypotheses. In particular this paper makes no inference that the restriction on $p$ in its automorphy theorem has been removed.
+
+\paragraph{Outline.}
+A local lift need only be unramified at the vertical prime, with the correct residual action. We will be free to change the horizontal branch points before patching. The allowed changes reduce on the residual punctured disc to a power of the absolute Frobenius. They are invisible to its finite \'etale covers after the canonical identification. On the mixed-characteristic disc they have a different effect. At a chosen radius the residue equation becomes $Y^D-Y=c\ne0$. Its solutions force a residue degree divisible by $p$ and so kill an unramified $p$-character. Keeping the changes equivariant for a tame cover makes this calculation applicable to the successive obstruction modules.
+
+
+\section{The mixed-characteristic disc}\label{disc}
+We work with a finite extension $k/k_0$ and a finite totally ramified $R_0/W(k_0)$. Write $R$ for its unramified extension with residue field $k$ and $R_r$ for the further unramified extension of degree $r$ over $R$. Set
+\[
+ A_R=R[[z]],\qquad K=\Frac A_R,\qquad
+         K^\ver=\Frac\big(\wh{(A_R)_{(\varpi)}}\big),
+\]
+where $\varpi$ is a uniformizer. This last field is the vertical completion, with residue field $k((z))$. For a field $B$ write $G_B$ for its absolute Galois group. Base points fix the restriction and residue maps up to the usual conjugations. When we enlarge $R_0$ it is always by a finite totally ramified extension. Thus at every stage the ring called $R$ is the unramified extension with the same $k$.
+
+Fix $m\ge1$ prime to $p$. For $r\ge1$ let
+\[
+             K_{m,r}=\Frac R_r[[w]],\qquad w^m=z.
+\]
+This has degree $mr$ over $K$ by unramified constants and the order of vanishing at $z=0$. Its tensor product with $K^\ver$ is a field equal to $(K_{m,r})^\ver$. Indeed the residue extension $k_r((w))/k((z))$ is separable of degree $mr$ and the extensions at $\varpi$ are unramified. For $d$ such that $m\mid |k|^d-1$, $K_{m,d}/K$ is Galois with group
+\begin{equation}\label{Delta}
+             \Delta=C_m\rtimes C_d,\qquad
+          \Phi\zeta\Phi^{-1}=\zeta^{|k|}.
+\end{equation}
+Here $\Phi$ fixes $w$ and acts on constants by arithmetic Frobenius, and $\zeta$ multiplies $w$ by an $m$-th root of unity. The same description holds at the vertical completion. The union of these extensions, with compatible roots, gives a surjection $\tau:G_K\to T$ to the tame quotient
+\[
+              T=\wh\Z^{(p')}(1)\rtimes\Gal(\bar k/k)
+\]
+of $G_{k((z))}$. Its restriction to $G_{K^\ver}$ is the standard tame map via reduction.
+
+\paragraph{Allowed changes.}
+Fix finitely many such constant degrees. Increase $d$ to be a common multiple when necessary. Besides extending $R_0$, allow substitutions on a new copy of the disc with coordinates $w',z'=(w')^m$ of either of the forms
+\begin{align}
+   w&=(w')^D,                 & z&=(z')^D,\label{pow}\\
+   w&=(w')^D-a^{D-1}w',       & z&=z'\big((z')^{(D-1)/m}-a^{D-1}\big)^m.
+                                                        \label{scale}
+\end{align}
+Here $D>1$ is a power of $|k|^d$ with $D\equiv1\bmod m$, and $a$ is a nonzero element of positive valuation in the possibly enlarged $R_0$. The exponents may change at each step. On the base both maps are finite flat of degree $D$ before the constant extension factor. For instance the defining monic equation in $z'$ is distinguished over the complete local ring $R[[z]]$ and Weierstrass division gives the basis of powers of $z'$ below $D$. The corresponding statement holds in $w$.
+
+The change in $w$ commutes with the action in \eqref{Delta}, including the action on constants. After the base change in $z$, the corresponding extension of fields for $K_{m,d}$ is exactly the new standard $K'_{m,d}$ over $K'$. In fact the image of $w$ is $w'$ times a nonzero element of $K'$ and base extension of the unramified constants preserves their degree. The same assertion holds for $r\mid d$ and vertically. In particular a module inflated through \eqref{Delta} remains the same standard module after restriction. The infinite tame map after a change is understood as the composite of field restriction with the \emph{original} tame map. We need its standard description only on the fixed finite quotient.
+
+On the residue field of the vertical completion the changes induce $z\mapsto(z')^D$ and fix $k$. After renaming the variable this is a power of absolute Frobenius. The resulting pullback of a finite \'etale cover is canonically identified with that cover by relative Frobenius. In Galois terms the extension of this embedding to algebraic closures can be taken to be the same power map, commuting with every automorphism. Thus a prescribed residual representation is carried to itself with compatible base points. This holds on the whole inverse system. For the constant extensions the residue map is the identity.
+
+\begin{lem}[Preparing the constants]\label{constants}
+Let $L_0=\Frac R_0$ and let $M/L_0$ be a finite extension. There is a finite totally ramified extension $L_1/L_0$ such that $ML_1/L_1$ is unramified. One extension works for any finite list of $M$.
+\end{lem}
+\begin{proof}
+Replace the list by the Galois closure of its compositum. Take $b$ divisible by the order of $\Gal(M/L_0)$ and let $L_0^{(b)}$ be the unramified extension of degree $b$. The maximal unramified subextension in $M$ is contained in it. In $M L_0^{(b)}$ choose the automorphism given by a Frobenius lift on $M$ and the Frobenius generator on $L_0^{(b)}$. These agree on the intersection. Its order is $b$, and it acts faithfully on the residue field since its restriction to $L_0^{(b)}$ already has order $b$ and $M L_0^{(b)}$ has residue degree $b$. For the latter assertion use total ramification of $M$ over its maximal unramified subextension and unramified base change. Take the fixed field $L_1$ of the cyclic subgroup it generates. This field has residue degree one over $L_0$ and the extension above it is unramified.
+\end{proof}
+It would be insufficient to assume that a lift of Frobenius in the original finite group has order equal to the original residue degree. Adjoining the auxiliary unramified extension in the proof arranges the equality, and taking the fixed field leaves only a totally ramified change of base.
+
+
+\section{A Brauer calculation}\label{brauer}
+\begin{prop}[Killing the vertical kernel]\label{kill}
+For a finite list of classes
+\[
+     \beta_i\in\Br(K_{m,r_i})[p],\qquad r_i\mid d,\qquad
+                  \beta_i|_{(K_{m,r_i})^\ver}=0
+\]
+there is a finite sequence of the changes in Section~\ref{disc} after which all the classes are zero over the respective new fields. All constants needed in the substitutions are available by enlarging $R_0$ totally ramified.
+\end{prop}
+
+We explain first the local criterion used at the end. For $A=R_r[[w]]$ the primes of height one are the vertical prime and horizontal primes defined up to a unit by irreducible distinguished polynomials. Thus each horizontal prime can be represented by a root $b$ of strictly positive valuation, or by $b=0$, with residue field $\Frac(R_r)(b)$, a local field of characteristic zero. We use geometric roots, keeping their fields of definition. Only finitely many horizontal primes can ramify for any given Brauer class, since a central simple algebra spreads out as an Azumaya algebra on some principal open.
+
+\begin{lem}\label{pur}
+A Brauer class over $\Frac A$ which splits at the vertical completion and has zero residue at every horizontal prime is zero.
+\end{lem}
+\begin{proof}
+At each horizontal completion the residue exact sequence for a complete discrete valuation field with residue characteristic zero gives an unramified class. We use here the ordinary Brauer residue at the $w$-divisor, including on the $p$-part since $p$ is invertible in the horizontal residue field. At the vertical prime the class is split by hypothesis.
+
+For clarity, unramifiedness at the completion suffices to give a class over each height-one localization $B$ of $A$. Indeed take a central simple algebra over $\Frac B$ representing the class. After matrix amplification if needed its completion has an Azumaya order over $\wh B$. Choose a basis of this order and approximate the basis vectors by elements of the original algebra closely enough that they remain a $\wh B$-basis of the order. The $B$-lattice they span is an order since the structure constants and coordinates of the unit belong to $\Frac B\cap\wh B=B$. It is Azumaya by faithfully flat descent of the multiplication test. Amplification is harmless at each individual prime.
+
+Now use purity in the height-one intersection form \cite[Theorem 1.2]{Pur}. The class belongs to $\Br(A)$, which is zero as $A$ is a complete local ring with finite residue field. Indeed its Azumaya algebras split in the residue field and a matrix trivialization lifts by Hensel's lemma for the smooth isomorphism torsor. This avoids applying a prime-to-residue-characteristic formula at the vertical prime.
+\end{proof}
+
+For the horizontal primes we will use the functoriality
+\begin{equation}\label{residue}
+   \partial_{x}(\beta|_{K'})=
+        e(x/b)\,\res_{\kappa(x)/\kappa(b)}\partial_b(\beta),
+        \qquad
+        \partial_b(\beta)\in H^1(\kappa(b),\Q/\Z)[p] .
+\end{equation}
+Here $b$ and $x$ stand for the corresponding prime and one above it, $K'$ denotes the extension in question, and $\kappa(b)$ is a $p$-adic field. This is the usual formula for restriction in the complete DVR residue sequence. It also follows by writing the ramified part as an unramified character cupped with a uniformizer. The new valuation of that uniformizer gives the factor $e(x/b)$. If $\partial_b(\beta)$ is itself unramified as a character of the $p$-adic field $\kappa(b)$, then restriction multiplies its value on arithmetic Frobenius by the \emph{residue degree of $p$-adic fields} $\kappa(x)/\kappa(b)$. These are two different valuation steps.
+
+
+\begin{lem}[Removing one valuation]\label{one}
+Suppose all nonzero horizontal residues of the given classes are unramified characters of the horizontal residue fields and none is supported at $w=0$. Let $s$ be the largest valuation of their supporting roots, with a common normalization over $L_0$. After a change \eqref{scale} every residue over a root of valuation $s$ is zero. Every supporting root of valuation $t<s$ can give new supporting roots only at valuation $t/D$.
+\end{lem}
+\begin{proof}
+Before choosing $a$, bound the degrees over $k$ of the finite residue fields of all the horizontal fields of definition of the roots. We need a bound that survives a later totally ramified extension of $L_0$. For a root $b$ in the $r$-th constant disc, $r[\Frac(R_r)(b):\Frac(R_r)]$ is such a bound. Base extension can only decrease the degree over the new unramified constant field of index $r$, and $k$ is unchanged. Use a common bound $B$ including all conjugates and all the classes.
+
+Choose $D=|k|^n>1$ with $d\mid n$ and $n$ divisible by each positive integer through $B$, for instance $n=d B!$. In particular $D\equiv1\bmod m$. Next enlarge $R_0$ totally ramified to obtain an element $a$ in it of valuation $s/D$. This is possible by adjoining a suitable root of a uniformizer. With this order of choices, even after splitting the primes by this change of constants the $D$-th power map fixes each finite residue field attached to a supporting root.
+
+Consider any root $x$ above a chosen $b$ of valuation $s$. It satisfies
+\begin{equation}\label{radial}
+                 x^D-a^{D-1}x=b .
+\end{equation}
+If $v(x)<v(a)$, the left side has valuation $D v(x)<s$. If $v(x)>v(a)$, both terms have valuation greater than $s$. Thus $v(x)=v(a)$ and reduction gives
+\begin{equation}\label{translation}
+            y^D-y=c,\qquad y=\overline{x/a},\qquad
+                             c=\overline{b/a^D}\ne0 .
+\end{equation}
+Use the horizontal fields after the change of constants. Let $f$ be the degree of the extension of their finite residue fields on passing from $b$ to $x$. The $D$-power Frobenius fixes the lower field. Its $j$-th iterate sends $y$ to $y+jc$, by induction. Its $f$-th iterate fixes the upper field, hence $fc=0$ and $p\mid f$. By \eqref{residue} the new residue vanishes at every such prime. This includes the case of nontrivial horizontal ramification above $b$.
+
+For a root $b$ of valuation $t<s$, equation \eqref{radial} forces $v(x)<v(a)$ since otherwise both terms have valuation at least $s$. It then forces $v(x)=t/D$. This proves the second assertion, including when a single prime splits into many primes.
+\end{proof}
+
+\begin{proof}[Proof of Proposition~\ref{kill}]
+Use Lemma~\ref{constants} on a finite Galois extension containing all the horizontal fields of definition for the ramified primes and the finite cyclic extensions cutting out all their residue characters, including conjugates. After this totally ramified change of $L_0$ the characters are unramified over the new horizontal fields. Indeed their splitting fields are contained in an unramified extension of the new constants. Further restriction and multiplication in \eqref{residue} leave them unramified.
+
+First make a power substitution \eqref{pow}. At zero the ramification index is $D$, which is divisible by $p$, so the residue is killed. No other prime can lie above zero under this change. Each of the subsequent finite flat maps pulls a zero residue back to zero and leaves the class vertically split by restriction of completions. Since the maps are finite integral maps of these regular local rings, a height-one prime lies over a height-one prime. A horizontal prime cannot lie over the vertical prime. Thus only the preimages of the current finite list matter.
+
+Now repeat Lemma~\ref{one}. The number of \emph{distinct valuations} of the supporting roots decreases strictly at each step, even after a further extension of constants. The supporting list is eventually empty. Lemma~\ref{pur} applied on each of the final regular discs proves the proposition.
+\end{proof}
+
+\paragraph{Example.}
+If $p=2$ and $m=3$, the substitution of exponent $4$ descends from $w$ to $z$ by
+\[
+                  w=(w')^4-a^3w',\qquad z=z'(z'-a^3)^3 .
+\]
+At the selected valuation and for a lower finite residue field fixed by the fourth power map the equation $y^4-y=c\ne0$ forces even degree. The restriction on the lower residue field is essential. In $\F_{16}$ one may take $y$ outside $\F_4$ and put $c=y^4-y$. The equation then has a solution in the given lower field $\F_{16}$ itself. Choosing the exponent using all possible degrees, as in Lemma~\ref{one}, prevents this error.
+
+
+\section{Modules with a tame action}\label{tame}
+Take $R_0$ large enough to contain $\mu_p$, by a totally ramified cyclotomic extension starting from $W(k_0)$, before further enlargements. Fix an identification of the trivial module $\F_p$ with $\mu_p$ over $K$. We use continuous cohomology on finite discrete modules. For a field $E$, write $H^j(E,M)=H^j(G_E,M)$.
+
+\begin{prop}\label{coho}
+Let $M$ be a simple finite $\F_p[T]$-module with continuous action through \eqref{Delta}, viewed as a $G_K$-module via the standard finite quotient. Then
+\begin{enumerate}
+\item $H^1(K,M)\to H^1(K^\ver,M)$ is surjective.
+\item Each element of $\ker(H^2(K,M)\to H^2(K^\ver,M))$ becomes zero after finitely many of the changes of Section~\ref{disc}, keeping the given finite quotient standard. One sequence works for a finite list.
+\end{enumerate}
+\end{prop}
+The order of $\Delta$ can be divisible by $p$ through the order of Frobenius. This prevents a direct averaging argument over the whole splitting field.
+
+\begin{lem}\label{perm}
+Write $d=p^a e$, with $e$ prime to $p$, and let $S=\langle\Phi^e\rangle$ in $\Delta$. After extending scalars to a sufficiently large finite field $k'$ of characteristic $p$, the restriction of $M$ to $S$ is a direct sum of permutation modules over $k'$.
+\end{lem}
+\begin{proof}
+After scalar extension one has a sum of absolutely simple modules. Indeed the image algebra of the finite group algebra on $M$ is simple Artinian since it has a faithful simple module, hence a matrix algebra over a finite field. It splits as a product of matrix algebras over a sufficiently large finite extension. Include the $m$-th roots of unity as well.
+
+Consider an absolutely simple constituent over an algebraic closure. The cyclic subgroup $C_m$ acts diagonally. Frobenius permutes its eigenspaces transitively by simplicity. If a character has orbit length $l$, choose an eigenline for $\Phi^l$ on its eigenspace. Its translates under powers of $\Phi$ are lines in the $l$ eigenspaces, and their sum is stable under $\Delta$, so equals the constituent. Each eigenspace is a line. This argument involves finitely many scalars and lines, so one finite $k'$ suffices.
+
+On the set of these lines restrict the action to the $p$-group $S$. A line stabilizer acts on that line trivially since the only root of unity of $p$-power order in characteristic $p$ is one. Choose one nonzero vector in each orbit of lines and transport it around the orbit. The stabilizer observation makes this a well-defined permutation basis.
+\end{proof}
+
+\begin{proof}[Proof of Proposition~\ref{coho}]
+The index of $S$ is $me$, prime to $p$. Its fixed field in $K_{m,d}$ is $K_{m,e}$ since $S$ fixes $w$ and acts only on constants. A subgroup of $S$ has fixed field of the form $K_{m,r}$ for $e\mid r\mid d$. These are regular disc fields even when the intermediate extension of $K$ is not Galois.
+
+We spell out the descent. Finite extension of the coefficient field commutes with continuous cohomology, by taking a finite basis in the cochain complexes, and is faithfully flat. On $G_{K_{m,e}}$ apply Lemma~\ref{perm}. Each orbit module is induced from the trivial $k'$-module for $G_{K_{m,r}}$ for one of these $r$. By Shapiro's lemma its cohomology in each degree is
+\begin{equation}\label{shapiro}
+                H^j(K_{m,r},\F_p)\otimes_{\F_p} k' .
+\end{equation}
+The same holds for the vertical completions, and the vertical restriction maps on these descriptions are the ordinary ones. Indeed the extensions remain fields of full degree vertically, so the restricted coset set has the same orbit with the indicated stabilizer. The evaluation-at-identity formula for Shapiro, or the single double coset in the restriction formula, gives compatibility. This reasoning also applies after any allowed change, since the base-changed finite extension is the new standard extension of the same degree. We use the standard restriction, corestriction and induction identities in profinite group cohomology \cite{GC}.
+
+In degree one the map on \eqref{shapiro} is onto by Kummer theory. The smaller field is dense in its vertical completion, and the subgroup of $p$-th powers in the latter is open by Hensel's lemma in characteristic zero. Hence every power class has a representative in the smaller field. This gives surjectivity after restriction to $S$ and extension of scalars. Descend the coefficients by linear algebra. For a given class over $K^\ver$, restrict to $(K_{m,e})^\ver$, lift, corestrict to $K$, and divide by $me$. Vertical restriction commutes with this corestriction by the same full-degree assertion. The result has the desired vertical value.
+
+In degree two restrict to $S$ and extend coefficients. The components of a vertically trivial class give a finite list of vertically trivial Brauer $p$-classes on the fields $K_{m,r}$, by Kummer theory and \eqref{shapiro}. Proposition~\ref{kill} kills them simultaneously. By compatibility of the orbit descriptions with change of fields the original class over the new field vanishes after restriction to the new field fixed by $S$ and extension of scalars. Descend scalars, then use restriction followed by corestriction, equal to multiplication by $me$. This is injective. Both assertions follow.
+\end{proof}
+
+
+\section{The local lifting theorem}\label{local}
+We first recall the group extension involved. Let $F_z=k((z))$ and let $P_z$ be its wild inertia. Consider a continuous homomorphism $\rho:G_{F_z}\to Q$ to a profinite group with $P=\rho(P_z)$ finite. We can work with $Q_z=\im\rho$. Form
+\[
+            \mathcal E=Q_z\times_{Q_z/P} T ,
+            \qquad 1\longrightarrow P\longrightarrow\mathcal E
+                         \longrightarrow T\longrightarrow1 .
+\]
+The map $\alpha:G_{F_z}\to\mathcal E$ using $\rho$ and the tame map is onto. It maps onto $T$ and its image contains $P$.
+
+\begin{lem}\label{series}
+There is a chain $P=P_0\supset P_1\supset\cdots\supset P_b=1$ of closed $\mathcal E$-normal subgroups such that $M_i=P_i/P_{i+1}$ is elementary abelian, centralized by $P$, and simple as an $\F_p[T]$-module. The extension $\mathcal E\to T$ has a continuous homomorphic section.
+\end{lem}
+\begin{proof}
+The finite group $P$ is a $p$-group. In any nontrivial remaining quotient take the elements killed by $p$ in its center. They are a nonzero characteristic elementary abelian group on which conjugation factors through $T$. Choose a minimal nonzero invariant subspace and proceed in the quotient. Reading the resulting series from the other end gives the required chain.
+
+For each finite $p$-primary discrete $T$-module $M$ one has $H^2(T,M)=0$. Indeed the kernel of $T\to\Gal(\bar k/k)$ is pro-prime-to-$p$ and the quotient is procyclic of $p$-cohomological dimension one. Use Hochschild--Serre. Lift the identity of $T$ successively through the quotients $\mathcal E/P_i$. At each stage the pulled-back extension has abelian kernel $M_i$ and the obstruction in $H^2(T,M_i)$ vanishes. The cohomology description applies to continuous sections. A surjection of profinite groups with finite kernel admits a continuous set section by taking an open subgroup meeting the kernel trivially and finitely many cosets. This proves the section assertion.
+\end{proof}
+
+Fix one finite tame quotient $\Delta$ as in \eqref{Delta} through which all the actions on the $M_i$ factor. One can always do so by taking a common prime-to-$p$ inertia order and a multiple of the Frobenius orders which also fixes the chosen roots of unity. Choose the compatible local parameters for tame inertia. In particular no bound on the infinite tame part of $\rho$ is imposed by the finite quotient.
+
+\begin{thm}[Prescribed vertical homomorphism]\label{lift}
+After a finite totally ramified enlargement of $R_0$ there is a divisor $D_z$ on $\Spec R[[z]]$, finite flat over $R$ with special fibre supported at $z=0$, and a continuous homomorphism
+\begin{equation}\label{locmap}
+        \wt\rho:\pi_1(\Spec R[[z]]\setminus D_z)\longrightarrow Q_z
+\end{equation}
+whose restriction to $G_{K^\ver}$ equals $\rho$ via $G_{K^\ver}\to G_{F_z}$. This equality uses compatible base points. If a quotient of $\rho$ factors through $\Gal(\bar k/k)$, the same quotient of $\wt\rho$ is its extension through the unramified constants. The divisor can include $z=0$ and is independent of finite quotients of $Q_z$.
+\end{thm}
+\begin{proof}
+Start with $G_K\to T$ as in Section~\ref{disc}, taking $R_0$ as in Section~\ref{tame}. At stage $i$ we have a continuous map $f_i:G_K\to\mathcal E/P_i$ with vertical restriction the projection of $\alpha$ composed with the residual map. Its projection to the finite $\Delta$ is the standard one. Initially these assertions hold at $i=0$. The field $K$ here and below is the current disc field.
+
+Pull back
+\[
+    1\longrightarrow M_i\longrightarrow \mathcal E/P_{i+1}
+                        \longrightarrow\mathcal E/P_i\longrightarrow1
+\]
+along $f_i$. Its obstruction class lies in $H^2(K,M_i)$ since conjugation on $M_i$ factors through the specified finite tame quotient. It is zero vertically by the prescribed lift from $\alpha$. Proposition~\ref{coho} permits a sequence of allowed changes after which it is zero. Throughout these changes the projected map on the full tame quotient is pulled back along the field maps, while its composite to $\Delta$ remains standard by Section~\ref{disc}. The vertical prescription is still the original one via the residual Frobenius identifications.
+
+Over this new field choose a continuous homomorphic lift $g$ of the pulled-back $f_i$. Let $l$ be the desired vertical map at level $i+1$. The function
+\[
+       c(\gamma)=l(\gamma)g(\gamma)^{-1}\qquad(\gamma\in G_{K^\ver})
+\]
+is an $M_i$-valued crossed homomorphism for the pulled-back action, where $g(\gamma)$ denotes restriction. By the degree-one assertion of Proposition~\ref{coho}, its class lifts to $H^1(K,M_i)$. Choose a representative $u$. The difference vertically is a coboundary of one element of $M_i$. Adjust by this same coboundary on $G_K$ so that $u|_{G_{K^\ver}}=c$ as functions. Then
+\[
+                   f_{i+1}(\gamma)=u(\gamma)g(\gamma)
+\]
+is a homomorphism with the exact desired vertical value. This correction is made before passing to the next obstruction. Since the series is finite the procedure ends with a lift to $\mathcal E$ on one $G_K$. Projecting to $Q_z$ gives the desired field homomorphism.
+
+It remains to bound the horizontal support simultaneously for all quotients. Write $z_{\rm old}=F(z)$ for the composite substitution of the original variable into the last one. The tame map, being obtained from the original one, is unramified on the complement of $F(z)=0$ by its construction from unramified constants and roots of prime-to-$p$ orders. Use a section from Lemma~\ref{series} to compare our lift to the composite of this tame map with the section. Their difference is a crossed homomorphism into the finite $P$. Together with the action on $P$ it defines a finite homomorphism into $P\rtimes\Aut(P)$. Both maps being compared are unramified vertically, so this finite homomorphism is as well.
+
+Normalize $R[[z]]$ in the finite separable extension for the kernel of the finite homomorphism. The normalization is finite by excellence and free as a module. Indeed a finite normal domain of dimension two is Cohen--Macaulay at its maximal ideals here, and a system of parameters from the regular base is a system of parameters there. Auslander--Buchsbaum yields freeness. At the vertical prime the normalization is \'etale since the extension is unramified at the completion, with separable residue extensions. Its discriminant $\delta$ is therefore outside $(\varpi)$. The product $zF(z)\delta$ is nonzero modulo $\varpi$. By Weierstrass preparation it cuts out a finite flat divisor with the required special support. Outside it the finite homomorphism and the tame map both factor through the fundamental group. The original lift does too, by their product description. This proves \eqref{locmap}.
+
+Finally a constant quotient kills $P$ and the tame inertia of the residual map. Its lift is through the unramified constants, since the full tame map has been modified only by substitutions and totally ramified constant extensions. This proves the last assertion.
+\end{proof}
+
+\paragraph{Simultaneity at different closed points.}
+All changes of constants in this proof are made over the smaller $R_0$. For a finite list of residue fields $k/k_0$ one may process the punctures successively. At each later step pull earlier lifts back by the new totally ramified extension of constants. Their restrictions remain as prescribed. This avoids taking an uncontrolled compositum of totally ramified extensions, which could change the residue field.
+
+
+\section{Patching and the geometric image}\label{patch}
+\begin{proof}[Proof of Theorem~\ref{main}]
+Apply Theorem~\ref{lift} at all $x\in\Sigma$, with the corresponding embeddings into the global fundamental group understood up to the fixed paths. Write $R$ now for the final ring with residue field $k_0$, and $R_x$ for its unramified extension with residue field $\kappa(x)$. By smoothness the completed local ring at $x$ on $\cX_R$ has the form $R_x[[z]]$. At the overlap with the formal open along $U$ one uses the $\varpi$-adic completion of $R_x[[z]][1/z]$. This is the complete vertical DVR used above. Indeed its reduction is $\kappa(x)((z))$, and localizing at the vertical prime gives the same quotients modulo each power of $\varpi$ as inverting $z$.
+
+\paragraph{The common open.}
+Use formal patching for coherent modules on a proper curve over a complete DVR, in the form of \cite[Theorem 3.4]{Pries}. Patch the ideal of each local divisor with the unit ideal on the formal open along $U$. The ideals become unit ideals over the overlaps. The result is an invertible ideal in $\OO_{\cX_R}$. One can check injectivity and invertibility on the patches, or by faithful completion along the special fibre and properness. Its divisor $\cD$ has special support $\Sigma$. It is flat over $R$ by local flatness on the patches, and finite by properness and quasi-finiteness. For the latter, a positive dimensional generic fibre would specialize to a positive dimensional special fibre by properness. If $\Sigma$ is empty take the zero divisor.
+
+\paragraph{Finite quotients with fixed identifications.}
+Take a finite quotient $Q\twoheadrightarrow D$. On the formal open along $U$ lift the finite \'etale $D$-torsor specified on $U$ uniquely through each nilpotent thickening. On each completed disc take the normalization for the corresponding local finite \'etale algebra on the complement of its divisor. Here one includes all components of the $D$-torsor, even if the local map has smaller image. These finite algebras are free over the discs by the dimension-two argument in Theorem~\ref{lift}. Over the overlaps they are finite \'etale and agree with the first lift by the vertical identification. More explicitly, over the complete vertical DVR finite \'etale algebras are equivalent to finite \'etale algebras over the residue field. The chosen maps on the residual Galois groups identify the pointed torsors there, compatibly in the quotients.
+
+Patch the coherent algebras with group action by \cite[Theorem 3.4]{Pries}. The result $\mathcal B_D$ is finite locally free. It is a torsor over $\cX_R\setminus\cD$. To check this last assertion, take the kernel and cokernel of
+\[
+       \mathcal B_D\otimes\mathcal B_D\longrightarrow
+          \prod_{a\in D}\mathcal B_D,\qquad
+          b\otimes b'\longmapsto (b\,a(b'))_a
+\]
+and the module of relative differentials. Their restrictions to the formal open vanish and their disc restrictions are killed by powers of the local ideals of $\cD$. One power suffices for all discs for this $D$. By faithful patching the same power kills these modules globally, giving the desired assertion off $\cD$. This step matters since a generic branch point could otherwise have been invisible on the formal open alone.
+
+Transition maps for finite quotients patch as well. They are given on the disc normalizations by functoriality of integral closure in the finite algebras, on the formal open by the original maps, and agree on the overlaps by the same fixed identifications. Full faithfulness gives all composition identities. With the fibre over the original geometric base point identified, this produces \eqref{extension} on passing to the inverse limit, and proves surjectivity from its special restriction. For the constant quotient $Q/N$, the construction on every finite quotient gives the usual constant torsor by the last assertion of Theorem~\ref{lift}. Its normalization on a disc is already the constant finite \'etale algebra. Thus the geometric generic image is contained in $N$.
+
+\paragraph{The reverse containment.}
+We give the connectedness argument also used in \cite[proof of Theorem 7.1]{Hu}. Put $\cU=\cX_R\setminus\cD$. For each $D$ the corresponding cover $V\to\cU$ is connected since its restriction to $U$ is connected and every component of the finite \'etale cover meets $U$. It is normal and integral. Its generic fibre is a connected Galois cover of the geometrically connected $\cU_L$. Let $L'$ be the algebraic closure of $L$ in the function field of $V$. By the arithmetic fundamental group exact sequence the quotient of $D$ by the geometric generic image is the Galois group of $L'/L$. Indeed the fixed field of the geometric image is the maximal constant subcover on the generic fibre.
+
+A closed point of the special fibre of $V$ lifts by smoothness and completeness to a point over the ring of integers of a finite unramified extension of $L$. The integral elements of $L'$ over $R$ are regular functions on $V$ by normality. Evaluation embeds their ring into that unramified ring of integers, since after inverting $\varpi$ one obtains a unital homomorphism of fields. Therefore $L'/L$ is unramified. The quotient cover over $\cU$ is the corresponding constant extension, since both normalizations agree on the generic fibre. Its special restriction is constant. Hence the image of $N$ in $D$ lies in the geometric generic image. This holds in every finite quotient. Both images are closed in $Q$ by compactness, which proves equality.
+\end{proof}
+
+\begin{cor}[A universal quotient for specified wild kernels]\label{univ}
+For each $x$ prescribe an open normal subgroup $V_x\subset\cP_x$. Let $\Pi$ be the quotient of $\pi_1(U)$ by the closed normal subgroup generated by their images. The projection to $\Pi$ admits a lift as in Theorem~\ref{main} with the same geometric image. Consequently every continuous homomorphism killing all $V_x$ lifts by composition on this one open, compatibly with morphisms of targets.
+\end{cor}
+\begin{proof}
+Each wild image in $\Pi$ is a quotient of the corresponding finite group $\cP_x/V_x$. Apply Theorem~\ref{main}. The last assertion is the universal property of the quotient.
+\end{proof}
+
+
+\section{Bounding the wild kernels}\label{rank}
+We prove the uniform assertion locally. Use $F_z=k((z))$ as before. Write $G=G_{F_z}$ and $G^u$ for upper ramification groups at real indices $u>0$. Let $P_z$ denote wild inertia. Consider linear actions $\rho$ of $G$ in dimensions at most $n$ over arbitrary fields of characteristic different from $p$, with closed kernel, finite image $P$ on $P_z$, and $\rho(G^u)=1$ for $u>B$, for fixed $B\ge0$. Only the action of $P$ needs to be completely reducible, which follows automatically. As before we work with the profinite image and $\mathcal E=P\rtimes T$, using a splitting from Lemma~\ref{series}. The map $G\to\mathcal E$ is onto and its restriction to $P_z$ is the given map onto $P$.
+
+\begin{lem}[A bounded-index subgroup]\label{bounded}
+Put $J=n!$, $b_n=J^{J^{n+J}}$ and $c_n=J b_n$. There is an open subgroup $H\subset G$ of index at most $c_n$ containing every $G^u$ for $u>B$, and a continuous homomorphism $H\to A$ with $A$ finite abelian such that
+\[
+     \ker(\rho|_{P_z})\subset H,\qquad
+     \ker(\rho|_{P_z})=\ker(H\to A)\cap P_z .
+\]
+Moreover this homomorphism kills every $G^u$ for $u>B$.
+\end{lem}
+\begin{proof}
+Extend the linear coefficient field to an algebraic closure. A representation of a finite $p$-group in characteristic different from $p$ is monomial, in the sense that there is a basis of lines permuted by the group. We recall the induction in \cite[Theorem 3]{SerMon} to make the coefficient range clear. By Maschke it suffices to treat an irreducible, passing to its faithful quotient. If the group is nonabelian, a nonidentity central element modulo its center and the center generate an abelian normal subgroup which is not central. Its character spaces under a faithful irreducible are permuted transitively and there are at least two, since a scalar action would be central. Apply induction on group order to a character space for its proper stabilizer and transport a permuted basis of lines to the other spaces. For abelian groups the assertion follows by diagonalization.
+
+Thus there is a map $P\to S_n$ with abelian kernel in the diagonal torus. That finite abelian $p$-group is generated by at most $n$ elements, since its subgroup killed by $p$ has rank at most $n$. The quotient has order at most $J$, so $P$ is generated by at most $n+J$ elements. Consequently
+\[
+               A=\bigcap_{f:P\to S_n}\ker f
+\]
+is characteristic, abelian and of index at most $b_n$. Indeed there are at most $J^{n+J}$ homomorphisms and the product of their images bounds the index. These rough constants serve only to give uniformity.
+
+
+The action of $T$ on $A$ through the splitting permutes the characters appearing in the original representation restricted to $A$, since the splitting acts by conjugation through the given linear image. These characters separate points of $A$ by faithfulness. Thus an open subgroup $T_0$ of index at most $J$ centralizes $A$. Openness follows from continuity of the action on the finite group $A$. Take $H$ to be the inverse image of $A\times T_0$ in $G$ and use the projection to $A$. All the assertions now follow because $P_z$ maps into the first factor $P$ of $\mathcal E$, and $G^u$ for $u>B$ maps to one in $\mathcal E$.
+\end{proof}
+
+
+\begin{lem}\label{finitelocal}
+Only finitely many subgroups $\ker(\rho|_{P_z})$ occur for the specified $n$ and $B$.
+\end{lem}
+\begin{proof}
+Take $H$ as in Lemma~\ref{bounded} and let $H'$ be its normal core. Then $H'$ has index at most $D=c_n!$ and contains all $G^u$ with $u>B$ by normality of the latter. Let $E,E'$ be the fixed fields of $H,H'$ in a fixed separable closure. The Galois extension $E'/F_z$ has degree at most $D$ and no upper ramification above $B$. Its last nonnegative lower break, if present, is at most $DB$, since its inverse Herbrand function $\psi_{E'/F_z}(u)$ is at most $[E':F_z]u$ for $u\ge0$. The different formula therefore bounds the different exponent by $(\lfloor DB\rfloor+1)(D-1)$. We use the standard ramification identities of \cite[Chapters III--IV]{LF}.
+
+We include the finiteness step since in equal characteristic a bound on degree alone fails. There are only finitely many possible unramified parts. Over each such part take a uniformizer of the totally ramified extension, with monic Eisenstein polynomial of degree $j\le D$. The valuation of its polynomial discriminant is bounded by the different bound since the uniformizer generates the integer ring and the residue degree at this step is one. Monic Eisenstein polynomials of fixed degree over this local field with that discriminant bound form a compact set in coefficient space. In fact the Eisenstein conditions are closed there and the bounded valuation excludes a neighborhood of zero for the discriminant. Around any such polynomial the separable extension is constant up to isomorphism by Hensel's lemma and Krasner's lemma. One can lift a nearby polynomial at a chosen simple root in the original field and use equality of degrees. Compactness now gives finiteness, including the finitely many embeddings in the chosen separable closure. It follows that $E'$ and its subfield $E$ have only finitely many possibilities.
+
+For each such $E$, the map $G_E=H\to A$ of Lemma~\ref{bounded} kills $G_E^v$ for $v>DB$. Here is a check avoiding a normality assumption on $E/F_z$. The finite quotient $\Gal(E'/E)$ has no lower groups above $DB$ by the subgroup rule, hence no upper groups above $DB$. Thus $G_E^v$ for $v>DB$ is contained in $G_{E'}$ and equals $G_{E'}^{\psi_{E'/E}(v)}$ by the subgroup rule for upper numbering. The new index is at least $v$. For every $w>DB$ one has
+\[
+        G_{E'}^w\subset G^{\varphi_{E'/F_z}(w)},\qquad
+             \varphi_{E'/F_z}(w)\ge w/[E':F_z]>B .
+\]
+This proves the assertion.
+
+By local class field theory with its ramification filtration \cite[Chapter XV]{LF}, the restriction of this abelian map to $I_E$ factors through the image of
+\[
+        \OO_E^\times/(1+\fr m_E^a)
+             \quad\text{for any integer }a>DB .
+\]
+More precisely the map $I_E\to G_E^{\rm ab}$ identifies its image with the group of units by reciprocity, and quotient by the indicated principal units gives a fixed finite quotient of $I_E$. Since $P_z\cap H\subset I_E$, only finitely many kernels of the restrictions to $P_z\cap H$ occur. The kernel on $P_z$ is already contained in $H$, by Lemma~\ref{bounded}. The finiteness of $H$ among the possibilities now proves the lemma.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{uniform}]
+Apply Lemma~\ref{finitelocal} at every puncture. The intersection of all the wild kernels at $x$ is an open normal subgroup of $\cP_x$, because there are only finitely many distinct kernels and each has finite index and is closed. Use these subgroups in Corollary~\ref{univ}. This gives the required single lift. A Swan bound suffices because on any interval of positive upper indices where wild inertia acts nontrivially the codimension of invariants is at least one. Integrating these codimensions gives the Swan conductor, so the last positive break is bounded by it.
+\end{proof}
+
+\begin{cor}\label{integral}
+Let $\ell\ne p$ and let $\Lambda$ be a complete Noetherian local ring with finite residue field of characteristic $\ell$. Consider continuous actions on free $\Lambda$-modules of rank at most $n$ for which the reductions satisfy the bounds $B_x$ of Theorem~\ref{uniform}. All these actions lift on the same open as in that theorem. The actions on all their reductions lift compatibly.
+\end{cor}
+\begin{proof}
+The kernel of reduction in $\GL_n(\Lambda)$ is pro-$\ell$, by the filtration by powers of the maximal ideal. The image of a pro-$p$ group in this kernel is trivial. Thus the wild kernel is exactly that of the reduction. Apply Corollary~\ref{univ} for the same $V_x$ used in Theorem~\ref{uniform}. Reduction of a composite is its composite with reduction.
+\end{proof}
+
+\paragraph{What the common quotient buys.}
+For a reductive target one may fix a faithful embedding and impose the bounds in that embedding. The lift is obtained by composition with the original representation of the quotient. Thus invariant tensors, relations among different representations and the image in the original reductive target are retained. In particular the centralizer of the geometric image is unchanged. These assertions use the group homomorphism in Theorem~\ref{main}. Constructing separate lifts over unrelated opens for successive torsion coefficients would not give the same conclusion.
+
+
+\section{Checks and boundaries}
+\begin{enumerate}
+\item The proof permits horizontal branching on a larger divisor with the same special support. Forcing all new branch points to remain on one prescribed horizontal section would preclude the substitutions in \eqref{scale}. The covering curves above the divisor are allowed to have bad reduction.
+\item The exponent in \eqref{translation} must fix the relevant finite field \emph{before} adjoining $y$. It can be chosen even before adjoining $a$ because the required field degrees stay bounded under that totally ramified extension. A choice depending only on the order of tame inertia would not suffice.
+\item A prime-to-$p$ corestriction is used after passing to a Sylow subgroup in Section~\ref{tame}. For example $C_3\rtimes C_2$ acting in characteristic two with the involution inverting $C_3$ has a two-dimensional module in which the involution exchanges the two nontrivial weights. The regular permutation module for $C_2$ in characteristic two is not semisimple. Shapiro's lemma applies to the entire permutation module.
+\item The kernel bound in Section~\ref{rank} is for wild inertia. Unrestricted unramified degree characters already prevent any claim that there are only finitely many global representations. The common quotient in Corollary~\ref{univ} can be infinite.
+\item To apply the result to \cite{Hu}, take the compact image of the prescribed parameter. Theorem~\ref{main} supplies the lift in its Section 7.1, retaining the constant quotient and geometric image. In particular the argument does not require wild inertia to lie in tori. The transversality calculation in its Lemma 9.4 and the subsequent geometric nonvanishing argument are independent obligations. Neither an automorphic realization nor a global multiplicity formula follows from lifting alone.
+\end{enumerate}
+
+\begingroup\small
+\begin{thebibliography}{99}
+\setlength{\itemsep}{2pt}
+\bibitem{Hu} B. Hu, \href{https://hexagonmath.org/pdf/2611.00399v1}{Automorphic realization of Langlands parameters for split groups over global function fields, II. The geometric construction}, preprint, 12 November 2026, especially \S7.1 and Remark 12.5.
+\bibitem{Pop} F. Pop, \href{https://annals.math.princeton.edu/2014/180-1/p06}{The Oort conjecture on lifting covers of curves}, Ann. of Math. 180 (2014), 285--322.
+\bibitem{Pries} R. J. Pries, \href{https://www.math.colostate.edu/~pries/Preprints/00DecPreprints/00priesLum4.pdf}{Construction of covers with formal and rigid geometry}, Theorem 3.4.
+\bibitem{Pur} K. \v Cesnavi\v cius, \href{https://www.math.uni-bonn.de/people/kestutis/brauer-purity.pdf}{Purity for the Brauer group}, Theorems 1.1 and 1.2.
+\bibitem{GC} J.-P. Serre, \href{https://doi.org/10.1007/978-3-642-59141-9}{Galois Cohomology}, Springer, Chapter I.
+\bibitem{LF} J.-P. Serre, \href{https://doi.org/10.1007/978-1-4757-5673-9}{Local Fields}, Graduate Texts in Mathematics 67, Springer. See also R. Sharifi, \href{https://www.math.ucla.edu/~sharifi/notes/algnum-ch06.html}{Ramification theory} and \href{https://math.ucla.edu/~sharifi/notes/algnum-ch09.html}{Local class field theory}.
+\bibitem{SerMon} J.-P. Serre, \href{https://www.college-de-france.fr/media/jean-pierre-serre/UPL3821667391778701726_6___Bounds_for_the_orders.pdf}{Bounds for the orders of the finite subgroups of $G(k)$}, Group Representation Theory, EPFL Press, Theorem 3.
+\end{thebibliography}
+\endgroup
+\end{document}

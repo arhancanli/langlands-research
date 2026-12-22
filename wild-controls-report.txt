@@ -1,0 +1,6 @@
+Residue degree checks 204 Frobenius iterates 432
+Failures after dropping the fixed-field hypothesis 856
+Equivariant substitution checks 385 faulty exponents detected 315
+Nested valuation lists, including splitting and repetitions 625
+Central extension identities 503 homomorphic lifts 51
+Involution in characteristic two, fixed dimension 1, module dimension 2

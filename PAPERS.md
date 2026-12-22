@@ -15,6 +15,8 @@ The prescription paper treats arbitrary fixed number fields and function fields.
 
 ## Global function fields
 
+The lifting paper treats the arithmetic step in the ramified converse. It uses coordinate changes preserving a tame cover to remove the successive obstructions for nonabelian wild inertia. The geometric nonvanishing problem has separate characteristic restrictions.
+
 The ramified specialization draft asks for a single enhanced global character that recovers the given Hecke module. It uses a sequence of compact vectors in the spherical comparison and derives a local monodromy bound. Its transfer argument gives uniqueness for general linear targets and existence for split type A targets.
 
 The split type A paper treats discrete packets and continuous families in the same integral. It explains the extra twists that can arise at special parameters. Its specialization argument for automorphic subquotients applies more broadly to split connected reductive groups.
@@ -37,6 +39,7 @@ The principal component draft treats the whole rational function field case in s
 
 | Manuscript | Pages | Source | Review | Lean |
 |---|---:|---|---|---|
+| [Lifting wild local systems](claims/wild.pdf) | 14 | [TeX](claims/wild.tex) | [Guide](claims/20261222-wild.md) | [Theorems](wild.roots) |
 | [Global Arthur parameters at ramified places](claims/simultaneous.pdf) | 21 | [TeX](claims/simultaneous.tex) | [Guide](claims/20261222-simultaneous.md) | [Theorems](simultaneous.roots) |
 | [The automorphic spectrum in split type A](claims/typea.pdf) | 21 | [TeX](claims/typea.tex) | [Guide](claims/20261222-typea.md) | [Theorems](typea.roots) |
 | [Discrete Arthur packets for special linear groups](claims/packets.pdf) | 14 | [TeX](claims/packets.tex) | [Guide](claims/20261222-packets.md) | [Theorems](packets.roots) |
