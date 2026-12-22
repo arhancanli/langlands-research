@@ -1,7 +1,7 @@
 Lean (version 4.35.0, arm64-apple-darwin24.6.0, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)
 56a005855ea17e0b0958f73ec801ae140b0a1679
-Compiled 520 source modules, selected 2375 theorems
-Replaying 86121 declarations from an empty kernel at trust level 0
+Compiled 534 source modules, selected 2430 theorems
+Replaying 86393 declarations from an empty kernel at trust level 0
 Axioms [Classical.choice, Quot.sound, propext]
 PASS QV.Angular.ClassData.rapid
 PASS QV.Angular.Classes.abs_conv
@@ -2204,6 +2204,61 @@ PASS QV.Tree.Geometry.realizes
 PASS QV.Tree.Geometry.same_character
 PASS QV.Tree.Geometry.satake_generator
 PASS QV.Tree.Geometry.satake_sphere
+PASS QV.Triangle.above_threshold
+PASS QV.Triangle.adjacent
+PASS QV.Triangle.boundary_of_higher
+PASS QV.Triangle.boundary_of_start
+PASS QV.Triangle.box_unique
+PASS QV.Triangle.classification
+PASS QV.Triangle.clean_prefix
+PASS QV.Triangle.coordinate_injective
+PASS QV.Triangle.coordinate_onto
+PASS QV.Triangle.coordinates
+PASS QV.Triangle.criterion
+PASS QV.Triangle.disjoint_family
+PASS QV.Triangle.disjoint_union
+PASS QV.Triangle.equal_gaps
+PASS QV.Triangle.first_hit
+PASS QV.Triangle.fits_shrink
+PASS QV.Triangle.forced_back
+PASS QV.Triangle.forced_direct
+PASS QV.Triangle.from_strip
+PASS QV.Triangle.horizontal
+PASS QV.Triangle.immediately_below
+PASS QV.Triangle.large_ratio
+PASS QV.Triangle.last_forbidden
+PASS QV.Triangle.long_count
+PASS QV.Triangle.necessary
+PASS QV.Triangle.not_last
+PASS QV.Triangle.not_next
+PASS QV.Triangle.numerical
+PASS QV.Triangle.only_bottom
+PASS QV.Triangle.opposite
+PASS QV.Triangle.pack_length
+PASS QV.Triangle.positive_width
+PASS QV.Triangle.progression_length
+PASS QV.Triangle.projection
+PASS QV.Triangle.quotient
+PASS QV.Triangle.quotient_step
+PASS QV.Triangle.regular_range
+PASS QV.Triangle.row_unique
+PASS QV.Triangle.run
+PASS QV.Triangle.same_height
+PASS QV.Triangle.sections_apart
+PASS QV.Triangle.sections_cover
+PASS QV.Triangle.shifted_box
+PASS QV.Triangle.short_count
+PASS QV.Triangle.sufficient
+PASS QV.Triangle.threshold
+PASS QV.Triangle.tile_packed
+PASS QV.Triangle.tile_pair
+PASS QV.Triangle.tile_sections
+PASS QV.Triangle.tile_width
+PASS QV.Triangle.tiled_empty
+PASS QV.Triangle.translated
+PASS QV.Triangle.transport
+PASS QV.Triangle.vertical
+PASS QV.Triangle.widths
 PASS QV.Triples.cover_b
 PASS QV.Triples.cross_sign
 PASS QV.Triples.cusp_lower_bound

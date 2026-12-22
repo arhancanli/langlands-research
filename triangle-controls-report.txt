@@ -1,0 +1,9 @@
+Lists checked 1836
+Explicit interval tilings and occupied positions 741 574466
+Nontiling lists with distinct labels and reachable states 894 68017
+Repeated-label lists 201
+Products of progressions checked and admitting tilings 160524 153
+Degrees with boundary and tail arithmetic checked 298
+Ordered partition pairs with character and flip checked 6718
+Even ranks with both consecutive weight assignments checked 39
+Exponent constants checked 5/22 9/56 11/23

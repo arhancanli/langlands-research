@@ -15,6 +15,8 @@ The prescription paper treats arbitrary fixed number fields and function fields.
 
 ## Number fields
 
+[Symmetric powers in rank three](claims/triangle.pdf) gives a formally checked tiling criterion and proposes full local transfers for eligible regular products of binary and ternary powers. The proof uses two inductions to exchange local monodromy partitions. The transfers would imply bounds at every finite place by a trace estimate using subproducts.
+
 [Galois base change in rank three](claims/tower.pdf) proposes one odd-degree extension for a finite list of ternary cusps and binary symmetric powers over an imaginary CM field. It then treats every Galois CM extension of that base. The proof uses a trace test over the compositum of CM fields, a simultaneous discriminant calculation, and one cyclic orbit containing both orientations of a weight list.
 
 [Potential automorphy for ternary systems](claims/tiled.pdf) uses a tiling of a finite interval by triples and their reflections. Two embeddings exchange the halves of the interval, forcing strict inequalities between two polygons. The proposed proof depends on a recent crystalline component criterion. Section 8 treats a single irreducible member and arbitrary finite avoidance.
@@ -31,6 +33,7 @@ The prescription paper treats arbitrary fixed number fields and function fields.
 
 | Manuscript | Pages | Source | Review | Lean |
 |---|---:|---|---|---|
+| [Symmetric powers in rank three](claims/triangle.pdf) | 18 | [TeX](claims/triangle.tex) | [Guide](claims/20261223-triangle.md) | [Theorems](triangle.roots) |
 | [Galois base change in rank three](claims/tower.pdf) | 15 | [TeX](claims/tower.tex) | [Guide](claims/20261223-tower.md) | [Theorems](tower.roots) |
 | [Potential automorphy for ternary systems](claims/tiled.pdf) | 12 | [TeX](claims/tiled.tex) | [Guide](claims/20261223-tiled.md) | [Theorems](tiled.roots) |
 | [Potential automorphy with arbitrary determinant](claims/horizon.pdf) | 23 | [TeX](claims/horizon.tex) | [Guide](claims/20261222-horizon.md) | [Theorems](horizon.roots) |

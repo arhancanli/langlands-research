@@ -6,6 +6,8 @@ Research drafts, Lean 4 proofs and reproducible calculations on local converse t
 
 ## Main results under review
 
+[Symmetric powers in rank three](claims/20261223-triangle.md) proposes tensor transfers for products of symmetric powers over imaginary CM fields with an interval tiling at each embedding, uniformly over Galois extensions after one odd-degree step. The paper also proposes a positive-density monodromy comparison and exponent bounds, including 5/22 in the eligible ternary square case. Lean verifies the exact test on ternary weights. The global results remain under review.
+
 [Galois base change in rank three](claims/20261223-tower.md) proposes full local transfers of ternary cusps and specified binary symmetric powers over imaginary CM fields after a single odd-degree step. The later extension can be any Galois CM extension of the enlarged base, with arbitrary ramification. The initial step remains in the statement.
 
 [Potential automorphy for ternary systems](claims/20261223-tiled.md) proposes simultaneous potential automorphy for regular ternary systems with reciprocal good roots over imaginary CM fields. For cuspidality one irreducible member suffices. Theorem 3 would exclude the plane and triple partition for regular algebraic cuspidal fives at every coefficient prime. The line and four case remains open.
@@ -80,6 +82,7 @@ For split odd orthogonal and symplectic groups, the [all-ranks draft](claims/dis
 
 | Question | Manuscript | Evidence and open steps |
 |---|---|---|
+| Which ternary symmetric powers pass the weight test, and what would a lift give at a ramified place? | [Ternary powers and tensor transfers](claims/triangle.pdf) | [Review guide](claims/20261223-triangle.md) |
 | Which base changes can one odd-degree extension support? | [Uniform transfer after an odd-degree step](claims/tower.pdf) | [Review guide](claims/20261223-tower.md) |
 | When can a rank-three system be realized by a cusp over a larger CM field? | [Ternary systems and the rank-five partition](claims/tiled.pdf) | [Review guide](claims/20261223-tiled.md) |
 | Which rank-five cusps could have irreducible attachments at every prime? | [Rank-five irreducibility and potential automorphy](claims/horizon.pdf) | [Review guide](claims/20261222-horizon.md) |
@@ -153,7 +156,7 @@ lake exe cache get
 python3 -I verify.py -j 2
 ```
 
-The [combined Lean report](lean-report.txt) records 2,375 selected theorems and 86,121 distinct declarations in their dependency closure, replayed together.
+The [combined Lean report](lean-report.txt) records 2,430 selected theorems and 86,393 distinct declarations in their dependency closure, replayed together.
 
 
 The [combined Python output](python-report.txt) records the numerical and exact examples. Run `shasum -a 256 -c SHA256SUMS` from the project root to check the research files against this snapshot.
