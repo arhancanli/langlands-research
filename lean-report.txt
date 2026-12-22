@@ -1,7 +1,7 @@
 Lean (version 4.35.0, arm64-apple-darwin24.6.0, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)
 56a005855ea17e0b0958f73ec801ae140b0a1679
-Compiled 435 source modules, selected 2036 theorems
-Replaying 84968 declarations from an empty kernel at trust level 0
+Compiled 440 source modules, selected 2063 theorems
+Replaying 85013 declarations from an empty kernel at trust level 0
 Axioms [Classical.choice, Quot.sound, propext]
 PASS QV.Angular.ClassData.rapid
 PASS QV.Angular.Classes.abs_conv
@@ -573,6 +573,33 @@ PASS QV.Enhancement.generate
 PASS QV.Enhancement.kill_triangle
 PASS QV.Enhancement.square_shift
 PASS QV.Enhancement.survive
+PASS QV.Excess.E6_height_3
+PASS QV.Excess.E6_height_4
+PASS QV.Excess.E7_height_3
+PASS QV.Excess.E7_height_4
+PASS QV.Excess.E7_height_5
+PASS QV.Excess.E7_height_9
+PASS QV.Excess.E8_height_10
+PASS QV.Excess.E8_height_15
+PASS QV.Excess.E8_height_3
+PASS QV.Excess.E8_height_4
+PASS QV.Excess.E8_height_5
+PASS QV.Excess.E8_height_6
+PASS QV.Excess.E8_height_9
+PASS QV.Excess.F4_height_3
+PASS QV.Excess.F4_height_4
+PASS QV.Excess.G2_height_3
+PASS QV.Excess.chart_intersection
+PASS QV.Excess.fail_isolated
+PASS QV.Excess.highest_bound
+PASS QV.Excess.highest_strict
+PASS QV.Excess.mass_index
+PASS QV.Excess.mass_lower
+PASS QV.Excess.mass_total
+PASS QV.Excess.orbit_cut
+PASS QV.Excess.principal_bound
+PASS QV.Excess.principal_strict
+PASS QV.Excess.weight_surplus
 PASS QV.Exchange.bounded_image
 PASS QV.Exchange.central_lifts
 PASS QV.Exchange.centralizer

@@ -15,6 +15,8 @@ The prescription paper treats arbitrary fixed number fields and function fields.
 
 ## Global function fields
 
+[Dimension of the global nilpotent cone](claims/excess.pdf) gives a proposed criterion in terms of good primes and smoothness of the centre, with a second criterion for the principal point. It gives dimension lower bounds in the excluded cases via the weights of reduced coadjoint orbits.
+
 [Hecke detection in every characteristic](claims/index.pdf) proposes the constructible nilpotent singular support criterion for connected reductive groups via minuscule and quasi-minuscule modifications. It includes the Laumon assertion for constructible Hecke eigensheaves and a relative specialization criterion.
 
 [Short roots in characteristic three](claims/short.pdf) treats the realization problem for split G2 at a bad prime. The proposed proof uses a full-rank short-root subgroup, a three-point modification and a correction by long roots.
@@ -47,6 +49,7 @@ The principal component draft treats the whole rational function field case in s
 
 | Manuscript | Pages | Source | Review | Lean |
 |---|---:|---|---|---|
+| [Dimension of the global nilpotent cone](claims/excess.pdf) | 9 | [TeX](claims/excess.tex) | [Guide](claims/20261222-excess.md) | [Theorems](excess.roots) |
 | [Hecke detection in every characteristic](claims/index.pdf) | 13 | [TeX](claims/index.tex) | [Guide](claims/20261222-index.md) | [Theorems](index.roots) |
 | [Short roots in characteristic three](claims/short.pdf) | 11 | [TeX](claims/short.tex) | [Guide](claims/20261222-short.md) | [Theorems](short.roots) |
 | [Homogeneous vanishing cycles](claims/micro.pdf) | 6 | [TeX](claims/micro.tex) | [Guide](claims/20261222-micro.md) | [Theorems](micro.roots) |

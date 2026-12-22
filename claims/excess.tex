@@ -1,0 +1,764 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=29mm,top=27mm,bottom=27mm,headheight=14pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs,xcolor,fancyhdr,microtype,enumitem}
+\definecolor{ink}{HTML}{172940}
+\definecolor{teal}{HTML}{086A68}
+\usepackage[colorlinks=true,linkcolor=teal,urlcolor=teal,citecolor=teal,pdftitle={Dimension of the global nilpotent cone},pdfauthor={Research draft}]{hyperref}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\footnotesize\color{teal}\textsc{Langlands research}\enspace / \enspace Global geometry}
+\fancyhead[R]{\footnotesize\color{ink}Review draft \enspace 22 December 2026}
+\fancyfoot[L]{\footnotesize\color{ink}Dimension of the global nilpotent cone}
+\fancyfoot[R]{\footnotesize\color{ink}\thepage}
+\renewcommand{\headrulewidth}{0.35pt}
+\setlength{\parskip}{3pt}
+\setlength{\parindent}{1em}
+\setlist{itemsep=3pt,topsep=4pt,leftmargin=1.6em}
+\setlength{\emergencystretch}{1.8em}
+\allowdisplaybreaks[2]
+\newtheorem{thm}{Theorem}
+\newtheorem{lem}[thm]{Lemma}
+\newtheorem{cor}[thm]{Corollary}
+\newtheorem{prop}[thm]{Proposition}
+\newcommand{\A}{\mathbb A}
+\newcommand{\C}{\mathbb C}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\OO}{\mathcal O}
+\newcommand{\GL}{\mathrm{GL}}
+\newcommand{\authnote}[1]{{\small\noindent\color{teal}#1\par}}
+\newcommand{\F}{\mathbb F}
+\newcommand{\SL}{\mathrm{SL}}
+\newcommand{\SO}{\mathrm{SO}}
+\newcommand{\Sp}{\mathrm{Sp}}
+\newcommand{\cusp}{\mathrm{cusp}}
+\newcommand{\disc}{\mathrm{disc}}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\LL}{\mathcal L}
+\newcommand{\bC}{\mathcal C}
+\newcommand{\U}{\mathbb U}
+\newcommand{\Spec}{\operatorname{Spec}}
+\newcommand{\Hom}{\operatorname{Hom}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\rank}{\operatorname{rk}}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\cO}{\mathcal O}
+\newcommand{\inv}{^{-1}}
+\newcommand{\mt}{\mathfrak m}
+\newcommand{\Frob}{\operatorname{Frob}}
+\newcommand{\ch}{\operatorname{ch}}
+\newcommand{\Tr}{\operatorname{tr}}
+\newcommand{\vol}{\operatorname{vol}}
+\newcommand{\wh}{\widehat}
+
+\newcommand{\Bun}{\operatorname{Bun}}
+\newcommand{\Nil}{\operatorname{Nilp}}
+\newcommand{\ad}{\mathrm{ad}}
+\newcommand{\Lie}{\operatorname{Lie}}
+\newcommand{\cB}{\mathcal B}
+\newcommand{\cN}{\mathcal N}
+\newcommand{\cV}{\mathcal V}
+\newcommand{\cH}{\mathcal H}
+\newcommand{\Gm}{\mathbb G_m}
+\newcommand{\fg}{\mathfrak g}
+\newcommand{\ft}{\mathfrak t}
+\newcommand{\fb}{\mathfrak b}
+\newcommand{\fn}{\mathfrak n}
+\newcommand{\fu}{\mathfrak u}
+\newcommand{\fP}{\mathfrak p}
+\newcommand{\fs}{\mathfrak s}
+\newcommand{\wt}{\operatorname{wt}}
+\newcommand{\hgt}{\operatorname{ht}}
+\newcommand{\Ad}{\operatorname{Ad}}
+\newcommand{\Orb}{\mathcal O}
+\newcommand{\coker}{\operatorname{coker}}
+\newcommand{\PGL}{\mathrm{PGL}}
+\newcommand{\id}{\operatorname{id}}
+\newcommand{\im}{\operatorname{im}}
+\newcommand{\pr}{\operatorname{pr}}
+\newcommand{\rkss}{r_{\rm ss}}
+\begin{document}
+\begin{center}
+{\Large\bfseries\color{ink}Dimension of the global nilpotent cone\par}
+\medskip
+{\small\color{teal}Good primes, smooth centres and an excess from inseparable orbits}
+\end{center}
+\authnote{Research draft for independent review, 22 December 2026.}
+
+\begin{abstract}
+We propose a sharp criterion for the coadjoint global nilpotent
+cone to be half-dimensional. For a smooth projective connected
+curve of genus at least two the criterion is that the characteristic
+be good and the centre of the connected reductive group be smooth.
+We give quantitative lower bounds in all excluded cases.
+The proof uses the weights in the tangent space of a reduced
+orbit. An inseparable orbit map can move tangent weights upward
+without decreasing the dimension of the orbit. Riemann--Roch
+then produces actual excess dimension in spaces of sections.
+In type B at two and type $G_2$ at three the decisive orbit is
+smaller than the principal orbit. We also determine exactly
+when the canonical principal germ itself is half-dimensional.
+\end{abstract}
+
+\section{Two dimension questions}
+Let $X$ be a smooth projective connected curve of genus
+$g\ge2$ over an algebraically closed field $k$ of characteristic
+$p\ge0$. Let $G$ be connected reductive over $k$ and put
+$\cB=\Bun_G(X)$. A classical cotangent vector consists of a
+bundle $E$ and
+\[
+                \theta\in H^0(X,\fg_E^*\otimes\omega_X).
+\]
+Define $\Nil\subset T^*\cB$ by the condition that at the
+geometric generic point the value annihilates a Borel Lie
+algebra. It then has this property everywhere by properness
+of the flag variety. This is geometric coadjoint nilpotence.
+All dimensions concern the underlying reduced spaces.
+On a smooth chart $Y\to\cB$ write $\Nil_Y$ for the cotangent
+pullback. It is the image of $\Nil\times_{\cB}Y$ in $T^*Y$ by
+the closed embedding of the cotangent pullback of the stack.
+We call the cone half-dimensional if $\dim\Nil_Y\le\dim Y$
+on equidimensional charts of finite type. Its expected stack
+dimension is $(g-1)\dim G$.
+
+\begin{thm}\label{main}
+The following are equivalent.
+\begin{enumerate}
+\item The global nilpotent cone is half-dimensional.
+\item On every smooth equidimensional chart it is pure of
+dimension $\dim Y$.
+\item The characteristic is good for $G$ and the scheme
+$Z(G)$ is smooth.
+\end{enumerate}
+In the last condition characteristic zero is good. The excluded
+positive primes for goodness are
+\[
+\begin{array}{c|cccccc}
+\text{type}& A & B,C,D & G_2& F_4 & E_6,E_7 & E_8\\ \hline
+\text{bad primes}&\varnothing&2&2,3&2,3&2,3&2,3,5 .
+\end{array}
+\]
+Use the usual identifications in low rank.
+The centre condition says that $X^*(T)/\Z\Phi$ has no
+$p$-torsion in positive characteristic, where $\Phi$ denotes
+the roots of the maximal torus $T$.
+\end{thm}
+
+The positive implication uses the Faltings--Ginzburg argument
+in \cite[Appendix D]{AGK}. We use it in coadjoint form and
+handle the type A adjoint group by matrices, even if $p$ divides
+the matrix size. The opposite implication is a dimension lower
+bound. In particular it cannot follow merely from the failure
+of a separability hypothesis in an upper bound.
+
+\subsection{The principal point}
+Choose positive roots, a pinning, a theta characteristic
+$\kappa^2\simeq\omega_X$, and write $2\rho^\vee$ for the sum
+of the positive coroots. Such a square root exists also in
+characteristic two by divisibility on geometric points of the
+Jacobian. Put
+\[
+  E_*=(2\rho^\vee)(\kappa),\qquad
+  \xi_*=\sum_{\alpha\ {\rm simple}}e_\alpha^*,\qquad
+  \theta_*=\text{the resulting section of }
+                       \fg_{E_*}^*\otimes\omega_X .
+\]
+Here $e_\alpha^*$ evaluates to one on the pinned vector and to
+zero on the torus and all other root vectors. At the principal
+point the underlying field $\xi_*$ kills $\fb^-$, the negative
+Borel Lie algebra. For a torus use the zero field.
+
+Let $\fg_i$ denote the root spaces of height $i$ taken together,
+with $\fg_0=\ft$. For $j\ge1$ define
+\begin{equation}\label{rank}
+ b_j:\fg_j\longrightarrow\fg_{1-j}^*,
+       \qquad b_j(A)(B)=\xi_*([A,B]),
+       \qquad d_j=\dim\ker b_j,\quad d_*=\sum_{j\ge1}d_j .
+\end{equation}
+The number $d_1$ is the deficiency in rank of the simple roots
+on $\ft$. Thus $d_1=0$ precisely for a smooth centre.
+
+\begin{thm}\label{local}
+At the canonical point the local dimension of the global
+nilpotent cone on a smooth chart is at least
+\[
+                        \dim Y+2(g-1)d_* .
+\]
+When $d_*=0$ the reduced germ on a smooth chart is smooth
+Lagrangian. This vanishing is equivalent to smoothness of $Z(G)$
+and absence of the following type and prime pairs among the
+simple components listed below.
+\[
+\begin{array}{c|ccc}
+ & p=2 & p=3 & p=5\\ \hline
+ d_j>0\text{ for some }j\ge2&
+ C_{n\ge3},D_{n\ge4},G_2,F_4,E_6,E_7,E_8&
+ F_4,E_6,E_7,E_8&E_8 .
+\end{array}
+\]
+In particular $B_n$ at two and $G_2$ at three do not appear
+in this table. In those two cases a highest long root functional
+gives excess at least $2(g-1)$ somewhere in the global cone.
+\end{thm}
+
+The lower bounds also hold on a connected reduced projective
+Gorenstein curve of arithmetic genus $g\ge2$ equipped with
+a theta characteristic. This variant only concerns lower
+bounds at the specified points.
+
+\begin{cor}\label{obstruct}
+If $d_*>0$, the graph of a differential passing through the
+pulled-back principal covector on a smooth chart meets
+$\Nil_Y$ in local dimension at least $2(g-1)d_*$.
+The same holds after any further smooth stabilization and
+for the Gorenstein variant.
+\end{cor}
+\begin{proof}
+The graph in $T^*Y$ is locally cut out by $\dim Y$ equations.
+Apply the local dimension theorem and Theorem~\ref{local}.
+The stabilized space is another smooth chart.
+\end{proof}
+This concerns a test avoiding the \emph{whole} cone, as in
+\cite[Lemma 9.14]{Hu}. It places no lower bound on the
+singular support of any particular complex. In particular it
+does not disprove automorphic realization or the geometric
+Langlands correspondence.
+
+\section{Sections of a smooth orbit}
+We first explain how to obtain an excess from a single
+coadjoint orbit. Take $\xi\in\fg^*$ nilpotent, and let
+$\lambda:\Gm\to T$ be such that
+\[
+                       \lambda(t)\xi=t^{-2}\xi .
+\]
+Let $\Orb=G\cdot\xi$ with its reduced locally closed structure.
+It is smooth because $k$ is perfect and its smooth locus is
+nonempty and invariant under $G(k)$. It is stable by scalars
+by the displayed formula and surjectivity of squaring on
+$k$-points. Consider the action fixing $\xi$
+\[
+                         v\longmapsto t^2\lambda(t)v
+\]
+and write $w_i$ for its weights on $T_\xi\Orb$, repeated with
+multiplicity. The point of $T^*\cB$ defined by
+$E=\lambda(\kappa)$ and $\xi$ will be denoted by $x_\xi$.
+
+\begin{prop}\label{rr}
+The dimension on a smooth chart at any lift of $x_\xi$ is
+bounded below by
+\begin{equation}\label{rrbound}
+       \dim_{y} \Nil_Y\ \ge\ \dim_y Y+(g-1)\sum_i(w_i-1).
+\end{equation}
+\end{prop}
+\begin{proof}
+Over $X\times Y$ form the bundle of copies of $\Orb$ using
+the universal $G$-bundle and the scalar action for $\omega_X$.
+Its map to $X\times Y$ is smooth. Its space of sections along
+$X$ maps by a locally closed immersion to the space of all
+Higgs fields over $Y$. Indeed first require the equations of
+the orbit closure everywhere, then avoid the boundary everywhere
+by properness. For the first step, equations in a finite
+dimensional homogeneous $G$-stable generating subspace of the
+ideal give the vanishing of sections of vector bundles.
+These are closed conditions by the usual linear space
+representing relative sections. Equivalently use a projective
+embedding and the open of graphs in the relative Hilbert
+scheme. The map to the cone on the chart is induced by the
+cotangent inclusion, with no choice of Borel in this map.
+
+At the specified section the vertical tangent bundle $V$ is
+$\bigoplus_i\kappa^{w_i}$. For a prescribed infinitesimal
+deformation of the base point in $Y$ the space of first-order
+choices when unobstructed is a torsor for $H^0(X,V)$ and the
+obstruction is in $H^1(X,V)$. More generally for a small
+extension tensor these spaces with its kernel. This follows by
+lifting sections locally by smoothness and subtracting the
+lifts on overlaps. It works over the singular curves in the
+statement.
+
+Here are details that ensure a bound for the actual dimension.
+Use the completed local ring $A$ of $Y$ at the point. Present
+the completed local ring of sections as
+$R/I$, where $R=A[[z_1,\ldots,z_m]]$,
+$m=h^0(X,V)$, using a minimal set of relative variables.
+Thus there is no linear term in the $z_i$ alone in any relation.
+For sufficiently large $n$, the surjection
+\[
+ R/(\mt I+\mt^n)\longrightarrow R/(I+\mt^n)
+\]
+has kernel $I/\mt I$, where $\mt$ is the maximal ideal of $R$.
+This follows from Artin--Rees. The obstruction to lifting the
+tautological section gives an injection
+$(I/\mt I)^*\to H^1(X,V)$. In fact if a nonzero functional
+annihilated it, pushing out to its one-dimensional kernel
+quotient would give a lift. In this lift each $z_i$ could
+change only by a socle element and the images of $A$ are
+prescribed. Such changes do not affect any relation, by the
+absence of linear terms in the relative variables. But some
+relation has nonzero image under the chosen functional, a
+contradiction. Hence at most $h^1(X,V)$ equations are required.
+Smoothness of the chart and the local dimension theorem now
+give the bound $\dim_yY+\chi(X,V)$. Riemann--Roch and
+$\deg\kappa=g-1$ give \eqref{rrbound}.
+\end{proof}
+
+
+\section{A weight inequality}
+The following elementary estimate is useful when the orbit map
+is inseparable. Let $U$ be a unipotent group with coordinates
+in root groups of positive integral weights. Write $n_j$ for
+the number of coordinates of weight $j$. Assume the coordinates
+of weight at least $j$ alone parametrize a subgroup
+$U_{\ge j}$. Suppose $U$ acts on a vector space with a
+compatible scaling action fixing a point $\xi$. Thus scaling
+the element of $U$ and applying it to $\xi$ has the same
+effect as scaling the image. Assume that $U_\xi$ is
+zero-dimensional. We count the weights $a_i$ of the tangent
+space at $\xi$ of the reduced orbit $U\cdot\xi$. Assume all
+are positive. Let $e_j$ be the nullity on weight $j$ of the
+differential of $u\mapsto u\xi$ at $1$.
+
+\begin{lem}\label{weight}
+The count, including multiplicities, satisfies
+\[
+       \#\{i:a_i>j\}\ \ge\
+                \sum_{b>j}n_b+e_j\quad (j\ge1),\qquad
+       \sum_i a_i \ \ge\ \sum_j jn_j+\sum_j e_j .
+\]
+\end{lem}
+\begin{proof}
+The reduced orbit of $U_{\ge j}$ at $\xi$ is smooth of
+dimension $\sum_{b\ge j}n_b$ since the stabilizer has
+dimension zero. In the ambient vector space subtract $\xi$.
+The coordinates of weight below $j$ vanish identically on
+this smaller orbit. The coordinates of weight $j$ are linear
+in the root coordinates of weight $j$, by homogeneity.
+Their values lie in a fixed subspace of dimension $n_j-e_j$.
+These linear equations hold on the reduced orbit and therefore
+on its tangent space. At least
+$\sum_{b\ge j}n_b-(n_j-e_j)$ tangent directions of that
+orbit have weight above $j$. They inject into the tangent
+space of the full reduced $U$-orbit. This proves the first
+inequality. Add it over the positive thresholds and use
+$\#\{i\}=\dim U$ for the threshold zero.
+\end{proof}
+
+\subsection{Principal excess}
+Use $\lambda=2\rho^\vee$, $\xi=\xi_*$, and take $U$ to be
+the positive unipotent radical. All weights for the combined
+action are even, so in Lemma~\ref{weight} divide the weights
+on both spaces by two. This is an integer grading on the root
+coordinates and on the ambient vector space. The orbit
+polynomials respect it also when $p=2$. The weight on the
+coordinate dual to a root of height $b$ is $1-b$ and on the
+toral part it is $1$. The orbit difference $u\xi_*-\xi_*$
+has only positive weights since its polynomial expressions
+vanish at zero and the root coordinates have positive weights.
+
+The stabilizer in $U$ is zero-dimensional. To see this, the
+only Borel killed by $\xi_*$ is $B^-$ on geometric points.
+Otherwise, by the Bruhat decomposition some $B^-$ translate of
+$\xi_*$ would kill a Weyl translate of $\fb^-$ containing a
+positive simple root space. The simple coefficients remain
+nonzero under $B^-$. Hence the stabilizer normalizes $B^-$
+and intersects $U$ only at $1$ on geometric points.
+The nullities in Lemma~\ref{weight} are precisely $d_j$ of
+\eqref{rank}, since the derivative is the coadjoint bracket
+map up to sign.
+
+Let $N=|\Phi^+|$. The tangent to $U\cdot\xi_*$ in
+$T_{\xi_*}\Orb$ accounts for $N$ strictly positive weights
+$a_i$ in the divided grading. In the actual grading its
+contribution to the coefficient in \eqref{rrbound} is at least
+\[
+                  2\sum_{\alpha>0}\hgt(\alpha)+2d_*-N .
+\]
+Any further strictly positive weights in the divided grading
+give nonnegative contributions. The worst possible negative
+contribution comes from including \emph{all} ambient
+nonpositive weights, one $1-\hgt(\alpha)$ for each positive
+root. Their total in the actual grading, after subtracting
+one for each, is
+\[
+                          N-2\sum_{\alpha>0}\hgt(\alpha).
+\]
+Together these give the bound of Theorem~\ref{local}. This
+argument does not require that $\xi_*$ have dense orbit in
+the coadjoint nilpotent variety.
+
+\subsection{A smaller orbit}
+In one simple component let $\gamma$ be the highest long
+root. Work first with a simple group. Put
+\[
+                  \xi=e_\gamma^*,\qquad\lambda=\gamma^\vee .
+\]
+The weights in the ambient space are
+$2-\langle\alpha,\gamma^\vee\rangle$ on dual root coordinates
+and $2$ on toral coordinates. Only one weight is zero and all
+others are positive. Let $P^-$ be the nonpositive parabolic
+for $\lambda$ and take $U$ to be the unipotent radical of
+the opposite parabolic. The weights on $U$ are ones and a
+single two. Indeed
+$|\langle\alpha,\gamma^\vee\rangle|\le1$ off $\pm\gamma$.
+The line of $\xi$ is stabilized by $B^-$, and its stabilizer
+on geometric points equals $P^-$. This follows from Bruhat
+since the Weyl elements preserving the line are exactly those
+fixing $\gamma$. Again $U_\xi$ is zero-dimensional and the
+tangent weights of the reduced $U$-orbit are positive.
+Lemma~\ref{weight} gives
+\[
+                         \sum_i(a_i-1)\ge 1+e_1
+\]
+on that orbit. The rest of the ambient weights contribute
+at worst $-1$ in total.
+
+For $B_n$, $n\ge2$, write $\gamma=\varepsilon_1+\varepsilon_2$.
+The weight-one root spaces for $\varepsilon_1,\varepsilon_2$
+pair only with one another under $\xi([\, ,\,])$, and their
+bracket has coefficient $\pm2$. Thus $e_1\ge2$ in
+characteristic two. For $G_2$ compare \cite[Section 7.4]{Xue} and write $a,b$ for the short and
+long simple roots. Then $\gamma=3a+2b$ and the weight-one
+pair $a+b,2a+b$ has bracket coefficient $\pm3$, giving
+$e_1\ge2$ in characteristic three. These are the Chevalley
+root-string formulas. Proposition~\ref{rr} gives excess at
+least $2(g-1)$ in both cases. For a group with other simple
+factors the same orbit works, with the other root
+coefficients zero. Indeed the reduced orbit is the same one
+in the subspace annihilating the other components and any
+central directions. More precisely its vectors are generated
+from $e_\gamma^*$ by the selected root groups and torus,
+and the other root groups commute with these and fix
+$e_\gamma^*$. The ambient weight calculation still has just
+one zero weight.
+
+
+\section{When the principal point is smooth}
+Suppose $d_*=0$. The rank of the alternating form
+$\xi_*([\, ,\,])$ on $\fg$ is $2N$, since opposite blocks
+in \eqref{rank} pair heights $j,1-j$. The incidence variety
+\[
+               G\times^{B^-}(\fb^-)^\perp\longrightarrow\fg^*
+\]
+is smooth of dimension $2N$ on the source and maps onto the
+geometric nilpotent cone. Consequently the principal orbit
+is open in that cone, and the stabilizer $J$ is smooth,
+since its Lie dimension equals its dimension. Its Lie
+algebra lies in $\fb^-$ by the block ranks, and $\xi_*$
+kills it. Twisting by the principal grading gives a smooth
+group scheme $J_X$ on $X$.
+
+Every field in a neighbourhood of the indicated point in
+the global cone is in the principal orbit everywhere, by
+properness of $X$. The reduced germ here is the germ of
+torsors under $J_X$ at the trivial torsor. More explicitly
+a pair everywhere in the orbit gives the torsor of isomorphisms
+from the pinned pair, since the orbit map is smooth. Conversely
+twisting the pair by the torsor recovers it. This identifies
+the stacks with the orbit condition imposed as a locally
+closed condition. It suffices for the reduced germ since over
+a reduced parameter scheme the product with $X$ is reduced.
+The torsor stack is smooth at this point by vanishing of
+second cohomology of the Lie bundle on a curve.
+
+Write $n_j$ for the number of positive roots of height $j$.
+If $z=\dim Z(G)$, the Lie bundle of $J_X$ has weight-zero
+part of dimension $z$ and for $j\ge1$ it has $n_j-n_{j+1}$
+copies of $\omega_X^{-j}$. This follows by taking the opposite
+blocks to $b_{j+1}$. The resulting dimension of the stack is
+\[
+ -\chi(\Lie J_X)
+    =(g-1)\left(z+\sum_{j\ge1}(2j+1)(n_j-n_{j+1})\right)
+    =(g-1)\dim G .
+\]
+The tautological form vanishes on it. Indeed tangent vectors
+of the torsor stack are represented by classes of cocycles
+in the twisted stabilizer Lie algebra, and the tautological
+pairing with $\theta$ vanishes on those cocycles. Thus the
+symplectic form vanishes on the smooth pullback to every
+smooth chart. This proves the smooth Lagrangian assertion.
+This part is the coadjoint version of
+\cite[Proposition 9.12]{Hu}.
+
+\section{Evaluation of the root condition}\label{matrices}
+The first block of \eqref{rank} consists of the simple roots
+on $\ft$ up to signs. The exact sequence on characters of
+the torus and centre identifies its kernel dimension with
+the dimension of the space of linear dependencies after
+tensoring the inclusion $\Z\Phi\hookrightarrow X^*(T)$ with
+$k$. Smith normal form proves the assertion about smoothness
+of the centre. All higher blocks are independent of the
+isogeny type.
+
+Here are details for the higher blocks. For a positive root
+$x$ of height $j$ index its row by $x$, and index columns by
+positive roots $y$ of height $j-1$. An entry is zero unless
+$i=x-y$ is simple. In the other case its absolute integer
+value before reduction is
+\begin{equation}\label{entry}
+                    1+\max\{m\ge0:y+mx\in\Phi\}.
+\end{equation}
+Indeed the entry is the coefficient of $e_i$ in
+$[e_x,e_{-y}]$. Use integral Chevalley vectors paired by
+the usual positive root length normalizations. These
+computations can be made in characteristic zero before
+specializing the Chevalley basis. In particular the sign up
+to simultaneous row and column conventions is the sign
+of the coefficient of $e_x$ in $[e_i,e_y]$, by invariance
+of the form. No perfect pairing over $k$ is being used.
+
+\subsection{Unbounded ranks}
+In type A index each root by the first index of its interval
+and its height. Remove the last simple root from a row root
+to get a column with the same first index and unit entry.
+All other available columns have larger first index. Thus
+every matrix has a maximal minor of determinant $\pm1$.
+The same argument applies to $B_n$ using the chains
+\[
+ \varepsilon_i-\varepsilon_{i+1},\ldots,\varepsilon_i-\varepsilon_n,
+ \quad\varepsilon_i,\quad
+ \varepsilon_i+\varepsilon_n,\ldots,\varepsilon_i+\varepsilon_{i+1}.
+\]
+Read each chain in increasing height and omit the empty
+substrings. Subtracting a simple root either moves to the
+preceding member or raises the first index. In the former
+case \eqref{entry} is one, as a root with coefficient two
+on $\varepsilon_i$ is impossible.
+
+In $C_n$, $n\ge3$, the height-three row
+$x=\varepsilon_{n-2}+\varepsilon_n$ has the two possible
+columns $\varepsilon_{n-2}-\varepsilon_n$ and
+$\varepsilon_{n-1}+\varepsilon_n$. The former has entry
+of absolute value two. The latter is the only column of
+the row $2\varepsilon_{n-1}$, with unit entry. Thus there
+is a rank loss at two. In $D_n$ the height-two columns are
+the edges of the diagram and the height-three rows are the
+paths of length two. Each row has exactly two unit entries
+up to signs. There are $n-1$ edges and $n-1$ such paths.
+The all-ones column vector shows that the square matrix is
+singular at two. For $C_n,D_n$ away from two the prime is
+very good. A perfect invariant form and smooth regular
+nilpotent centralizer give full row ranks by the principal
+rank calculation, or use the injectivity in
+\cite[Lemma 3.1.2]{Ric} after identifying dual root spaces
+and reversing signs of roots.
+
+
+\subsection{Exceptional ranks}
+The following table lists all nonunit positive greatest common
+divisors of maximal minors. A pair $(j,c)$ denotes the row
+height $j$ and that divisor $c$. Omitted heights have divisor
+one. In every listed case the block is square and its absolute
+determinant is the prime shown. Thus the loss there is exactly
+one in that characteristic.
+\[
+\begin{array}{c|l}
+\text{type}& (j,c)\\ \hline
+G_2 &(3,2)\\
+F_4 &(3,2),(4,3)\\
+E_6 &(3,2),(4,3)\\
+E_7 &(3,2),(4,3),(5,2),(9,2)\\
+E_8 &(3,2),(4,3),(5,2),(6,5),(9,2),(10,3),(15,2)
+\end{array}
+\]
+
+We give a reproducible finite algorithm for the table. Number
+the nodes in $G_2$ with the short one first, in $F_4$ along
+the chain with the two long ones first. In $E_n$ take a
+trivalent vertex with arms of lengths $1,2,n-4$.
+Use $C_{ij}=\langle\alpha_i^\vee,\alpha_j\rangle$.
+\begin{enumerate}
+\item Start with the unit columns. Close under replacing a
+column $x$ by $x-(Cx)_i\alpha_i$ for each $i$. Keep the
+positive roots in increasing order of height, with
+lexicographic tie breaking. The counts are $6,24,36,63,120$.
+\item For every nonsimple positive root $x$ take the first
+simple $i$ for which $x-i$ is a root. Set the sign
+$\epsilon(i,x)$ of $[e_i,e_{x-i}]$ equal to $1$ by the choice
+of $e_x$. For any other descent $j$ use $-1$ at height two,
+and otherwise use
+\[
+              \epsilon(j,x)=
+                 \epsilon(j,x-i)\epsilon(i,x-j).
+\]
+To verify this rule, apply $e_{-j}$ to the defining bracket
+for $e_x$. The first term vanishes since $[e_{-j},e_i]=0$.
+Along a simple root string the corresponding raising and
+lowering coefficients have the same sign, by the rank-one
+representation calculation. Hence $x-i-j$ is a root in
+height greater than two and the formula follows. This uses
+opposite simple operators even for adjacent nodes.
+\item For each height form the matrix with entries
+$\epsilon(i,x)$ times \eqref{entry} when $i=x-y$ is simple,
+zero otherwise. For each subset of columns of size the row
+count, take the determinant using expansion along the first
+row, and take the gcd of the absolute values. These instructions
+give the displayed table by integer arithmetic.
+\end{enumerate}
+The accompanying script \texttt{check\_excess.py} implements
+this calculation and checks the signed rank-one recursions
+including magnitudes. For example $E_8$ in characteristic
+two loses one dimension at each of $3,5,9,15$, giving excess
+at least $8(g-1)$ at its principal point. The table together
+with the preceding arguments proves the classification in
+Theorem~\ref{local}.
+
+\section{The upper bound when the characteristic is good}
+Assume $p$ is good and $Z=Z(G)$ is smooth.
+The quotient $G\to G_{\ad}$ is smooth, and
+\[
+              \fg_{\ad}^*\lhook\joinrel\longrightarrow\fg^*
+\]
+identifies the source with the annihilator of $\Lie Z$.
+A nilpotent coadjoint field lies there and is nilpotent in the
+adjoint group. Indeed the Lie algebras of the Borels map
+surjectively to their counterparts. The adjoint group is a
+product of simple groups, each considered separately below.
+
+\begin{lem}\label{ratflag}
+Over an arbitrary extension field $L$ of $k$, a geometrically
+nilpotent coadjoint functional on the split group $G_L$
+annihilates the Lie algebra of a parabolic defined over $L$.
+\end{lem}
+\begin{proof}
+By the preceding reduction it suffices to do this for a
+simple adjoint factor. In type A,
+$\mathfrak{pgl}_n^*=\mathfrak{sl}_n$ by the trace pairing on
+all matrices. Annihilation of a Borel is strict triangularity
+in a suitable basis over the algebraic closure. The matrix
+is nilpotent, so a Jordan basis exists over $L$ itself,
+including when $p\mid n$.
+For the other factors good is very good. There is a perfect
+invariant form identifying the annihilator of a parabolic
+with its nilradical. Use the parabolic of
+\cite[Appendix D, especially D.2.6]{AGK}, which is defined
+over $L$ also for an imperfect extension. In characteristic
+zero the same rational parabolic property follows from
+Jacobson--Morozov. Take the product and then the inverse image
+in $G$.
+\end{proof}
+
+Apply \cite[Proposition D.1.5 and D.1.8]{AGK} with the union
+of the stacks $\Bun_P$ over standard parabolics mapping to
+$\Bun_G$. For clarity, the kernel of the cotangent pullback
+for $P$ imposes precisely annihilation of $\Lie P$ along
+the reduction by Serre duality. It maps into $\Nil$. Given
+a point over any field extension of $k$, after a separable
+extension of the constants one may trivialize the bundle at
+the generic point, as in \cite[D.1.8]{AGK}. Over the resulting
+function field use Lemma~\ref{ratflag}. The reduction extends
+over the smooth curve by properness of the parabolic flag
+bundle and the annihilation condition extends by closedness.
+This gives the separable lifting required in
+\cite[Proposition D.1.5]{AGK}. Hence the cone is isotropic
+on smooth charts and in particular half-dimensional.
+
+
+\subsection{Purity on charts}
+We give the lower bound at every point in this case.
+Let $Y$ have dimension $n$ and relative dimension $r$ over
+$\cB$ locally. The classical cotangent pullback is the locus
+in $T^*Y$ of covectors vanishing on the relative tangent
+bundle, by the cotangent sequence. There are at most $r-z$
+equations here. In fact the rank $z$ bundle of infinitesimal
+central automorphisms embeds in the relative tangent bundle
+and maps to zero in $TY$. This is the stabilizer term in the
+tangent sequence of the smooth atlas. The inclusion has
+constant fibre rank, so one can take the quotient locally.
+
+Next impose zero restriction to the central Lie algebra.
+There are $zg$ equations because the target is
+$\Lie(Z)^*\otimes H^0(X,\omega_X)$. We are left with the
+cotangent fields in the adjoint dual. On a simple type A
+factor use the characteristic polynomial of the traceless
+matrix, in degrees $2,\dots,n'$ for $\PGL_{n'}$.
+On the other factors use the perfect invariant form and
+the invariant polynomials from the Kostant section
+\cite[Lemma 3.1.2 and Theorem 3.2.2]{Ric}. Its hypotheses
+hold in very good characteristic.
+In both cases the zero fibre is the nilpotent variety.
+For example, for the Lie algebra quotient one can put the
+element into a Borel, contract the unipotent part by a
+cocharacter and use the identification of the quotient with
+the Cartan modulo the Weyl group. The fibre over zero on the
+Cartan consists just of zero.
+
+The number of scalar equations for a generator of degree
+$b\ge2$ is $h^0(X,\omega_X^b)=(2b-1)(g-1)$. For each factor
+the sum of $2b-1$ over these degrees is the dimension of the
+factor. This is immediate for matrices. For the Kostant
+section, the complement in the opposite Borel to the image
+of the bracket with the principal element has
+$n_j-n_{j+1}$ coordinates of height $-j$ for $j\ge1$ and
+none in height zero. This is the graded injectivity in
+\cite[Lemma 3.1.2]{Ric}. The contracting action of that
+section assigns degree $j+1$ to these coordinates after
+dividing the weights by two. Hence the sum follows by the
+same telescoping calculation as for the principal stabilizer.
+
+Consequently $\Nil_Y$ is cut out set-theoretically in $T^*Y$
+by at most
+\[
+       (r-z)+zg+(g-1)\dim G_{\ad}
+             =r+(g-1)\dim G=n
+\]
+equations. Thus every component has dimension at least $n$.
+Together with isotropy this gives purity. If the centre is
+nonsmooth the principal bound is strict. At every bad prime
+the principal bound or the smaller orbit bound is strict.
+This proves Theorem~\ref{main}.
+
+\section{Examples and scope}
+For $\PGL_n$ the global cone is pure half-dimensional in every
+characteristic. For $\SL_n$ in characteristic dividing $n$
+there is excess at least $2(g-1)$ at the principal point,
+since $d_1=1$. For a direct check in $\SL_2$ at two identify
+$\mathfrak{sl}_2^*$ with matrices modulo scalars. A matrix
+has a nilpotent scalar translate over $k$ precisely when its
+trace is zero. Indeed the characteristic polynomial then
+has a repeated root. Thus the cone in the fibre is the
+two-dimensional module of traceless matrices modulo scalars.
+It is the Frobenius twist of the standard module, as is seen
+from conjugation on the off-diagonal entries. Its associated
+bundle tensored with $\omega_X$ has Euler characteristic
+$2(g-1)$, giving the same excess by the space of sections.
+For $\PGL_2$ at two one must instead impose the determinant
+equation on actual traceless matrices.
+
+For the adjoint group of type $B_n$ at two, the principal
+germ is smooth Lagrangian, but the smaller orbit gives an
+oversized global cone. The same holds in type $G_2$ at
+three. In type $E_8$ there is no centre issue, and the
+principal bounds at $2,3,5$ give excesses at least
+$8(g-1),4(g-1),2(g-1)$ respectively.
+All assertions of excess are lower bounds. We have made
+no maximality claim about the chosen orbits.
+
+The proposed classification requires mathematical review.
+The finite matrix calculations and the formalized arithmetic
+of the dimension bounds are separate from the geometric
+arguments on sections, orbits and isotropy.
+
+\begingroup\small
+\begin{thebibliography}{9}
+\bibitem{AGK} D. Arinkin, D. Gaitsgory, D. Kazhdan,
+S. Raskin, N. Rozenblyum and Y. Varshavsky,
+\href{https://arxiv.org/abs/2010.01906v2}{The stack of local
+systems with restricted variation and geometric Langlands
+theory with nilpotent singular support}, Section 14 and Appendix D.
+\bibitem{Hu} B. Hu,
+\href{https://hexagonmath.org/pdf/2611.00399v1}{Automorphic
+realization of Langlands parameters for split groups over global
+function fields, II. The geometric construction}, November 2026,
+Section 9.
+\bibitem{Ric} S. Riche,
+\href{https://arxiv.org/abs/1411.3112v4}{Kostant section,
+universal centralizer, and a modular derived Satake equivalence},
+Sections 2 and 3.
+\bibitem{Xue} T. Xue,
+\href{https://arxiv.org/abs/1112.2399}{Nilpotent coadjoint
+orbits in small characteristic}, especially Sections 1 and 7.
+\end{thebibliography}
+\endgroup
+\end{document}

@@ -1,8 +1,10 @@
-# Langlands status, 22 December 2026, 15:12 Dubai
+# Langlands status, 22 December 2026, 15:38 Dubai
 
 These notes distinguish research proposals from formally replayed results. See [the research scope](PROGRAM.md) and the [arithmetic literature updates](GLOBAL.md).
 
 ## New candidates for review
+
+[Dimension of the global nilpotent cone](claims/20261222-excess.md) proposes that in genus at least two the coadjoint cone is half-dimensional exactly in good characteristic with smooth centre. A separate criterion at the principal point and explicit excess bounds distinguish failures of the usual Whittaker test.
 
 [Hecke detection in every characteristic](claims/20261222-index.md) proposes the constructible Hecke criterion and the Laumon consequence for connected reductive groups in all characteristics. A class with support at the diagonal detects entire families of modifications. The relative theorem applies to the nonnilpotent specialization step.
 

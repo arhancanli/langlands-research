@@ -1,0 +1,19 @@
+G2 positive 6 maximal minor gcds greater than 1 (j,gcd) [(2, 2)]
+ p 2 (j,loss) [(2, 1)] excess coefficient at least 2
+F4 positive 24 maximal minor gcds greater than 1 (j,gcd) [(2, 2), (3, 3)]
+ p 2 (j,loss) [(2, 1)] excess coefficient at least 2
+ p 3 (j,loss) [(3, 1)] excess coefficient at least 2
+E6 positive 36 maximal minor gcds greater than 1 (j,gcd) [(2, 2), (3, 3)]
+ p 2 (j,loss) [(2, 1)] excess coefficient at least 2
+ p 3 (j,loss) [(3, 1)] excess coefficient at least 2
+E7 positive 63 maximal minor gcds greater than 1 (j,gcd) [(2, 2), (3, 3), (4, 2), (8, 2)]
+ p 2 (j,loss) [(2, 1), (4, 1), (8, 1)] excess coefficient at least 6
+ p 3 (j,loss) [(3, 1)] excess coefficient at least 2
+E8 positive 120 maximal minor gcds greater than 1 (j,gcd) [(2, 2), (3, 3), (4, 2), (5, 5), (8, 2), (9, 3), (14, 2)]
+ p 2 (j,loss) [(2, 1), (4, 1), (8, 1), (14, 1)] excess coefficient at least 8
+ p 3 (j,loss) [(3, 1), (9, 1)] excess coefficient at least 4
+ p 5 (j,loss) [(5, 1)] excess coefficient at least 2
+A ranks 2 to 11, total rank losses at 2 [0, 0, 0, 0, 0, 0, 0, 0, 0, 0]
+B ranks 2 to 11, total rank losses at 2 [0, 0, 0, 0, 0, 0, 0, 0, 0, 0]
+C ranks 3 to 11, total rank losses at 2 [1, 1, 2, 2, 3, 3, 4, 4, 5]
+D ranks 4 to 11, total rank losses at 2 [1, 1, 2, 2, 3, 3, 4, 4]
