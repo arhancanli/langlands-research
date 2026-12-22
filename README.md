@@ -6,6 +6,8 @@ Research drafts, Lean 4 proofs and reproducible calculations on local converse t
 
 ## Main results under review
 
+[Short roots in characteristic three](claims/20261222-short.md) proposes cuspidal realization of every semisimple elliptic parameter for split G2 over a global function field in characteristic 3. A coadjoint test uses the short-root PGL3 and corrects the matrix calculation along two long roots.
+
 [Homogeneous vanishing cycles](claims/20261222-micro.md) proposes a comparison of the full graded vanishing stalk and a two-fibre trace formula for every positive weight, including weights divisible by the residue characteristic. The chart and acyclicity assumptions are stated separately.
 
 [Colliding Hecke modifications](claims/20261222-fusion.md) proposes automorphic realization of all elliptic parameters for split E6 at 5, E7 at 5 and 7, and E8 at 7, with reductive and central character consequences. The argument uses a moving eigenline or a collision of points and the separate wild lifting draft.
@@ -42,6 +44,7 @@ For split odd orthogonal and symplectic groups, the [all-ranks draft](claims/dis
 
 | Question | Manuscript | Evidence and open steps |
 |---|---|---|
+| Can split G2 parameters be realized in characteristic 3? | [Coadjoint realization test for split G2](claims/short.pdf) | [Review guide](claims/20261222-short.md) |
 | Can the microstalk comparison and trace work at every prime? | [Comparison and trace for arbitrary positive weight](claims/micro.pdf) | [Review guide](claims/20261222-micro.md) |
 | Where can small-characteristic realization be extended? | [Four exceptional group and prime pairs](claims/fusion.pdf) | [Review guide](claims/20261222-fusion.md) |
 | Can ramified parameters lift to characteristic zero on one open? | [Lifting wild local systems](claims/wild.pdf) | [Review guide](claims/20261222-wild.md) |
@@ -96,7 +99,7 @@ lake exe cache get
 python3 -I verify.py -j 2
 ```
 
-The [combined Lean report](lean-report.txt) records 2,006 selected theorems and 84,905 distinct declarations in their dependency closure, replayed together.
+The [combined Lean report](lean-report.txt) records 2,022 selected theorems and 84,952 distinct declarations in their dependency closure, replayed together.
 
 
 The [combined Python output](python-report.txt) records the numerical and exact examples. Run `shasum -a 256 -c SHA256SUMS` from the project root to check the research files against this snapshot.

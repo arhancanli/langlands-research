@@ -1,8 +1,10 @@
-# Langlands status, 22 December 2026, 14:38 Dubai
+# Langlands status, 22 December 2026, 14:46 Dubai
 
 These notes distinguish research proposals from formally replayed results. See [the research scope](PROGRAM.md) and the [arithmetic literature updates](GLOBAL.md).
 
 ## New candidates for review
+
+[Short roots in characteristic three](claims/20261222-short.md) proposes cuspidal realization of every semisimple elliptic parameter for split G2 over a global function field in characteristic 3. A coadjoint test uses the short-root PGL3 and corrects the matrix calculation along two long roots.
 
 [Homogeneous vanishing cycles](claims/20261222-micro.md) proposes a comparison of the full graded vanishing stalk and a two-fibre trace formula for every positive weight, including weights divisible by the residue characteristic. The chart and acyclicity assumptions are stated separately.
 
