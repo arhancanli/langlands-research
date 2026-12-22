@@ -1,8 +1,10 @@
-# Langlands status, 22 December 2026, 16:57 Dubai
+# Langlands status, 22 December 2026, 17:30 Dubai
 
 These notes distinguish research proposals from formally replayed results. See [the research scope](PROGRAM.md) and the [arithmetic literature updates](GLOBAL.md).
 
 ## New candidates for review
+
+[First jets of nilpotent Hecke directions](claims/20261222-firstjet.md) proposes a moving Hecke test and principal flag descent in six bad-prime cases. For SL2 at two it gives a singular support characterization using flags over the function field.
 
 [Excursion operators in the unramified spectrum](claims/20261222-direct.md) proposes a Plancherel description for split connected reductive groups with each unitary central character and a simultaneous diagonalization of the geometric excursion action in measurable coordinates. It retains the geometric occurrence condition at bad primes.
 

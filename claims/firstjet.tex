@@ -1,0 +1,997 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=29mm,top=27mm,bottom=27mm,headheight=14pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs,xcolor,fancyhdr,microtype,enumitem}
+\definecolor{ink}{HTML}{172940}
+\definecolor{teal}{HTML}{086A68}
+\usepackage[colorlinks=true,linkcolor=teal,urlcolor=teal,citecolor=teal,pdftitle={First jets of nilpotent Hecke directions},pdfauthor={Research draft}]{hyperref}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\footnotesize\color{teal}\textsc{Langlands research}\enspace / \enspace Geometric Langlands}
+\fancyhead[R]{\footnotesize\color{ink}Review draft \enspace 22 December 2026}
+\fancyfoot[L]{\footnotesize\color{ink}First jets of nilpotent Hecke directions}
+\fancyfoot[R]{\footnotesize\color{ink}\thepage}
+\renewcommand{\headrulewidth}{0.35pt}
+\setlength{\parskip}{3pt}
+\setlength{\parindent}{1em}
+\setlist{itemsep=3pt,topsep=4pt,leftmargin=1.6em}
+\setlength{\emergencystretch}{1.8em}
+\allowdisplaybreaks[2]
+\newtheorem{thm}{Theorem}
+\newtheorem{lem}[thm]{Lemma}
+\newtheorem{cor}[thm]{Corollary}
+\newtheorem{prop}[thm]{Proposition}
+\newcommand{\A}{\mathbb A}
+\newcommand{\C}{\mathbb C}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\OO}{\mathcal O}
+\newcommand{\GL}{\mathrm{GL}}
+\newcommand{\authnote}[1]{{\small\noindent\color{teal}#1\par}}
+\newcommand{\F}{\mathbb F}
+\newcommand{\SL}{\mathrm{SL}}
+\newcommand{\SO}{\mathrm{SO}}
+\newcommand{\Sp}{\mathrm{Sp}}
+\newcommand{\cusp}{\mathrm{cusp}}
+\newcommand{\disc}{\mathrm{disc}}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\LL}{\mathcal L}
+\newcommand{\bC}{\mathcal C}
+\newcommand{\U}{\mathbb U}
+\newcommand{\Spec}{\operatorname{Spec}}
+\newcommand{\Hom}{\operatorname{Hom}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\rank}{\operatorname{rk}}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\inv}{^{-1}}
+\newcommand{\mt}{\mathfrak m}
+\newcommand{\Frob}{\operatorname{Frob}}
+\newcommand{\ch}{\operatorname{ch}}
+\newcommand{\Tr}{\operatorname{tr}}
+\newcommand{\vol}{\operatorname{vol}}
+\newcommand{\wh}{\widehat}
+
+\newcommand{\Bun}{\operatorname{Bun}}
+\newcommand{\Shv}{\operatorname{Shv}}
+\newcommand{\Ad}{\operatorname{Ad}}
+\newcommand{\IC}{\operatorname{IC}}
+\newcommand{\Gr}{\operatorname{Gr}}
+\newcommand{\Lie}{\operatorname{Lie}}
+\newcommand{\Specg}{\operatorname{Spec}}
+\newcommand{\id}{\operatorname{id}}
+\newcommand{\rk}{\operatorname{rk}}
+\newcommand{\nil}{\operatorname{Nilp}}
+\newcommand{\St}{\operatorname{SS}}
+\newcommand{\fg}{\mathfrak g}
+\newcommand{\fb}{\mathfrak b}
+\newcommand{\fu}{\mathfrak u}
+\newcommand{\ft}{\mathfrak t}
+\newcommand{\htg}{\operatorname{ht}}
+\newcommand{\cB}{\mathcal B}
+\newcommand{\cD}{\mathcal D}
+\newcommand{\cF}{\mathcal F}
+\newcommand{\cN}{\mathcal N}
+\newcommand{\Ga}{\mathbb G_a}
+\newcommand{\Gm}{\mathbb G_m}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\QL}{\operatorname{QLisse}}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\res}{\operatorname{res}}
+\newcommand{\Frobq}{\operatorname{Fr}}
+\begin{document}
+\begin{center}
+{\Large\bfseries\color{ink}First jets of nilpotent Hecke directions\par}
+\medskip
+{\small\color{teal}The exceptional divisor of a moving modification and descent of flags}
+\end{center}
+\authnote{Research draft for independent review, 22 December 2026.}
+
+\begin{abstract}
+At a principal coadjoint value on a curve the derivative of a
+Higgs field defines a scalar up to a unit, using the lowest
+long root line of its unique flag. We propose a vanishing
+theorem for the moving quasi-minuscule Hecke functor when
+this scalar is nonzero. The entire contribution from the
+exceptional divisor is accounted for by the summands of the
+resolution supported at the identity. We deduce a necessary
+condition on Hecke-lisse singular support and on the defects
+of specialization in the lifting method. In six simple
+types at specific bad primes the test forces the principal
+flag to descend to the function field. We also treat
+$\SL_2$ in characteristic two, including a singular support
+description of its Hecke-lisse category.
+\end{abstract}
+
+\section{The test}
+Let $k$ be algebraically closed of characteristic $p>0$ and
+use $E=\overline{\Q}_\ell$, $\ell\ne p$. Let $G$ be split
+connected reductive with irreducible root system. We may use
+one factor of a product. On a smooth projective connected
+curve $X$ write $\cB=\Bun_G(X)$. On a smooth finite type chart
+$Y$ of $\cB$ take a function $f$ vanishing at $y$, with
+$d f_y$ pulled back from a coadjoint field
+\[
+                \theta\in H^0(X,\fg_{\mathcal E}^*
+                                      \otimes\omega_X)
+\]
+on the underlying bundle. All assertions about points may
+be made after algebraically closed field extension.
+At a smooth point $u$ take a coordinate $t$ and a frame.
+Write
+\[
+                  \theta=(\xi_0+t\xi_1+\cdots)\,dt .
+\]
+Fix a positive system and write $\gamma$ for its highest long
+root, $B^-$ for the opposite Borel. Call $\xi_0$ principal
+if it annihilates a conjugate of $\fb^-$ and, in that frame,
+is nonzero on every positive simple root vector.
+
+There is a unique such Borel and no other annihilated Borel.
+Indeed $B^-$ preserves the condition on the simple
+coefficients. By Bruhat decomposition it suffices to rule out
+a nontrivial Weyl translate of $\fb^-$, and it contains
+a positive simple root space. In a frame for the annihilated
+Borel put
+\begin{equation}\label{test}
+                              J=\xi_1(e_{-\gamma}).
+\end{equation}
+Only its vanishing matters. The line is $B^-$-stable and
+$\xi_0$ kills both the line and $[\fg,e_{-\gamma}]$,
+which is contained in $\fb^-$. These facts give independence
+of frame to first order and of the coordinate. We take the
+derivative in any integral frame at the point, with no
+requirement of a flag over the formal disc.
+
+Let $V$ be the irreducible representation of the dual group
+with highest weight $\gamma^\vee$. The moving Hecke functor is
+$H_V$, and $\Phi_f$ denotes vanishing cycles, with any fixed
+perverse shift. On the output chart times the curve, $f$
+continues to denote its pullback. In particular the curve
+coordinate is free.
+
+\begin{thm}\label{moving}
+Suppose $\xi_0$ is principal and $J\ne0$. For every
+locally bounded constructible input $M$ on the bundle stack,
+\[
+                    (\Phi_f H_V M)_{(y,u)}=0 .
+\]
+The same assertion holds for ind-objects with continuous
+vanishing cycles. The curve may have singularities away from
+the leg, or the bundles may carry level away from the leg,
+provided the stack is smooth with the usual local Hecke
+correspondence and residue description of the displayed
+cotangent vector.
+\end{thm}
+
+\begin{cor}\label{necessary}
+On a smooth projective curve no singular direction of a
+Hecke-lisse object can have a principal value with $J\ne0$.
+Here Hecke-lisse means that every moving transform belongs
+to $\Shv(\cB)\otimes\QL(X)$ in the sense of \cite{A}.
+\end{cor}
+
+There is a version of Theorem~\ref{moving} for specialization
+of a hypersurface in a family, stated in Section~\ref{spec}.
+For the following applications distinguish nilpotence over
+the algebraic closure of $k(X)$ from annihilating a Borel
+defined over $k(X)$.
+
+\begin{thm}\label{descent}
+Suppose the centre is smooth and the type and characteristic
+occur in the following table.
+\[
+\begin{array}{c|cccccc}
+       & C_3&D_4&G_2&F_4&E_6&E_8\\ \hline
+ p     &2&2&2&3&3&5
+\end{array}
+\]
+If a singular direction of a Hecke-lisse object is
+geometrically principal at the generic point, its unique flag
+is defined over the function field. The same conclusion holds
+for $\SL_2$ at two without the smooth centre condition.
+\end{thm}
+
+The flag assertion concerns the open principal locus. It
+does not bound the dimension of the residual space of torsors
+with such a flag. The distinction is important at bad primes.
+
+\section{A hyperplane section of the flag variety}\label{secflag}
+Write $P$ for the parabolic with roots of nonpositive
+pairing with $\gamma^\vee$, $Z=G/P$ and $z_0=P/P$. Let $L$
+be the number of long roots, of either sign together, and
+$l$ the number of long simple roots. On $Z$ set
+\[
+       D_\xi=\{gP:\xi(\Ad(g)e_{-\gamma})=0\}.
+\]
+This uses the root line bundle and makes sense even when
+the map to projective Lie algebra is inseparable. We take
+$\xi=\xi_0$ in the frame of \eqref{test}.
+
+\begin{lem}\label{section}
+The section defining $D_\xi$ is smooth at all its zeros
+except $z_0$, in the sense of nonvanishing differential.
+It has zero differential at $z_0$. The sum of the Betti
+numbers of $D_\xi$ is $L-l$, all in even degrees.
+\end{lem}
+\begin{proof}
+At a critical zero the covector kills
+$\Ad(g)\fu_P$. Indeed the roots of pairing $-1$
+are obtained by bracketing $e_{-\gamma}$ with the
+corresponding roots of pairing $1$ and the coefficients
+are units. For each such bracket this follows from the
+root string since the sum of $\gamma$ and the root of
+pairing $1$ is not a root. The line itself accounts for
+pairing $-2$. The converse at $z_0$ was checked above.
+
+A parabolic with nilradical killed by a nilpotent covector
+admits a refinement to an annihilated Borel. To see this,
+contract the covector to its Levi restriction by a central
+cocharacter of the Levi with that parabolic. The limit exists
+by the annihilation condition. It is nilpotent by closedness
+of the image of Borel incidence. The proper variety of
+annihilated Borels for the limit has a fixed point for the
+cocharacter, by taking a limit in this variety. Such a Borel
+contains the cocharacter and cuts out a Borel in the Levi.
+Extend this latter Borel by the original radical.
+Uniqueness of the annihilated Borel for $\xi$ now gives
+$gP=z_0$.
+
+For the cohomology use the negative Borel cells labelled by
+the long roots $\beta=w(-\gamma)$. They are affine spaces
+with the usual ordered negative root coordinates. The
+corresponding vector has leading term $e_\beta$ up to a unit,
+followed by terms of lower height. A negative cell is wholly
+included, and a simple positive cell wholly excluded. If
+$\beta$ is positive nonsimple choose a simple $\alpha$
+with $\delta=\beta-\alpha$ a positive root. Then $-\delta$
+is a cell coordinate since
+$\langle\delta,\beta^\vee\rangle>0$. Its coefficient in the
+simple component at $\alpha$ is a unit times that coordinate,
+because $\beta+\delta$ is not a root and the root vector
+is Chevalley normalized. Any other lowering together with
+this coordinate lands below height one. Thus the equation
+is linear in this coordinate with nonzero constant slope,
+even if $\xi$ has arbitrary higher components. This cuts
+out an affine space of codimension one.
+
+Intersecting a closed Bruhat filtration with $D_\xi$
+gives an affine paving after reduction. Compactly supported
+cohomology and properness give the assertion, also for
+nonreduced sections.
+\end{proof}
+
+\section{Accounting for the resolution}\label{resolve}
+Use the resolution of the quasi-minuscule modification by the
+projective line bundle over $Z$ in \cite[Sections 7--8]{NP}.
+Write $a$ for the output, $b$ for the input, $u$ for the
+moving leg. We use the same letters for their lifts to the
+resolution. It is proper over the output with leg. It is
+smooth over either end with leg. For the latter assertion
+one can also use the opposite resolution. In coordinates
+near the exceptional section the description below verifies
+smoothness directly by solving for the input or the output
+bundle using the inverse gluing. For the sheaf calculation
+on the top orbit we need only the usual smoothness there.
+
+Write $T$ for the transform with the constant resolution
+kernel, shifted by the relative dimension $d=2\langle\rho,
+\gamma^\vee\rangle$, omitting Tate twists. Then
+\begin{equation}\label{split}
+           TM\simeq H_V M\ \oplus\ (M\boxtimes E_X)\otimes A,
+        \qquad \sum_i\dim H^i(A)=L-l .
+\end{equation}
+For a local calculation this can be read in a frame
+neighbourhood with a coordinate. Here the unit kernel is on
+the identity modification. Indeed the decomposition theorem
+on the bounded local Grassmannian gives the top intersection
+complex once and all other summands at the identity.
+Total cohomology of the resolution has dimension $2L$ by the
+projective bundle formula. The top intersection complex
+has total dimension $L+l$ by Satake. Its representation has
+the short roots of the dual as its nonzero weights, of
+multiplicity one, and zero with multiplicity $l$, as in
+\cite[Section 10]{NP}. Alternatively the zero stalk
+calculation in \cite[Lemma 8.1]{NP} gives the same
+subtraction using the primitive part of the cohomology of
+$Z$. This proves \eqref{split}. To use a local splitting,
+trivialize the output disc to sufficiently high jet order
+over the output chart with the moving leg. The needed torsor
+is smooth. The splitting can be pulled to an étale
+neighbourhood of the chosen point. Tensor there on the
+proper correspondence by the input complex before direct
+image. No global choice of splitting is required.
+
+\subsection{The top orbit}
+We check that vanishing cycles of $f\circ a$ with coefficients
+from the input have no contribution here. Write the output
+modification in an output frame as
+\[
+                     g=g_0 x_\gamma(-vt)t^{\gamma^\vee}.
+\]
+In the fibre tangent at fixed input and leg the output
+deformation pairs with $\theta$ by residue on
+\[
+        \Ad(g)\fg[[t]]/
+              \big(\Ad(g)\fg[[t]]\cap\fg[[t]]\big).
+\]
+The simple poles are on $\Ad(g_0)\fu_P$, and there is one
+more generator
+\[
+        t^{-2}\Ad(g_0)(e_{-\gamma}-vt\,d\gamma^\vee
+                                      -v^2t^2 e_\gamma)
+\]
+with compatible signs. These expressions follow by conjugating
+the simple pole generators and applying the rank one
+formula to the double pole. See also \cite[Section 5]{Index}. Directions arising from the output
+chart over the bundle do not change the pairing.
+For the derivative to vanish on this fibre one must have
+\[
+ \xi_0(\Ad(g_0)\fu_P)=0,\qquad
+ \xi_1(\Ad(g_0)e_{-\gamma})=
+                 v\,\xi_0(\Ad(g_0)d\gamma^\vee).
+\]
+The first condition forces the flag to be $z_0$ by the
+refinement in Lemma~\ref{section}. Take the pinned
+representative, changing $v$ if needed. The right hand
+side is zero, and the left hand side is nonzero. Thus
+the pair consisting of $b$ and $f\circ a$ is smooth here,
+even with the leg retained on the base. Smooth local
+acyclicity with pulled-back coefficients proves the
+assertion.
+
+\subsection{The boundary}
+On the exceptional section the two bundles coincide. In the
+normal line coordinate $s$ at this section the modification
+in a flag frame is given by
+\[
+                      x_{-\gamma}(s/t).
+\]
+This is the second chart of the resolution. Indeed for $s$
+invertible the rank one matrix identity gives a representative
+$x_\gamma(t/s)t^{\gamma^\vee}$ up to signs and a right
+integral loop. The map at $s=0$ is the identity.
+Conjugation by the flag representative supplies the other
+charts. The inverse gluing has $-s$ in the input frame.
+In particular we can use a smooth chart with the input as
+the first coordinate and the flag and normal parameter
+varying smoothly. More explicitly, in a neighbourhood of the
+exceptional section choose the flag by a local section of
+$G\to Z$. Varying input with this gluing defines the output,
+and gauge changes between input and output frames are
+invertible at $s=0$. Equivalently use $(a,u,z,s)$ as
+coordinates initially on the output chart. Replace $a$ by
+a lift $b'$ of $b$ to the same chart, agreeing with $a$
+along $s=0$. Such a lift exists étale locally by smoothness,
+with the indicated isomorphism on the section. The change
+to $(b',u,z,s)$ is étale there since on $s=0$ it is the
+identity.
+
+In these coordinates write
+\begin{equation}\label{normal}
+                  f(a)= f(b')+s\,h(b',u,z,s).
+\end{equation}
+Over the particular input $y$, on $s=0$, $h$ is, up to an
+invertible factor, the section
+\[
+          (u',gP)\longmapsto
+               \langle\theta(u'),\Ad(g)e_{-\gamma}\rangle
+\]
+in a local differential frame. This again follows from the
+simple pole formula, using descent of $d f_y$. The formula
+holds with $u'$ varying, since the input remains $y$ and
+its derivative is paired with the same field.
+Consequently the zero set on the given flag fibre is
+$D_\xi$. Off it the map to input and value of the function
+is smooth. On it $h$ can replace a flag coordinate or the
+leg as a smooth coordinate, keeping $b'$ and $s$ fixed.
+Indeed use Lemma~\ref{section} away from $z_0$ and
+\eqref{test} at $z_0$. This last use of the leg is essential.
+
+\begin{lem}\label{normallem}
+On the exceptional fibre the vanishing cycles of $f(a)$
+with coefficients $b^*M$, before the resolution shift,
+are supported on $D_\xi$. Their restriction to $D_\xi$
+is the constant complex with value
+$(\Phi_f M)_y[-2](-1)$.
+\end{lem}
+\begin{proof}
+At a zero we have the product model
+$f(b')+s r$ with $r=h$ and additional smooth variables.
+In this model the Gysin map from $s=0$ induces the asserted
+isomorphism on the critical locus. To verify it, take the
+graph of the value $\tau$ and compactify the two variables
+by the family
+\[
+           s r+(f(b')-\tau)w^2=0\subset\PP^2_{[s:r:w]} .
+\]
+Over the product of the input chart and the $\tau$-line
+this is the blowup of a projective line bundle along
+the copy of $f(b')=\tau$ at a section. For example take
+the ratio $[s:w]$, extending at $s=w=0$ by the equation
+in the chart $r=1$. Where $w=1$ the equation is the
+blowup chart $f-\tau=-sr$ and where $r=1$ the other
+chart has $s=-(f-\tau)w^2$. The exceptional divisor
+is $s=f-\tau=0$.
+
+By the blowup formula, after proper direct image the
+projective bundle terms are locally acyclic over $\tau$
+with the given pulled-back coefficients. The remaining
+term is the Gysin image of the graph term shifted by
+$[-2](-1)$. This formula with coefficients follows by
+projection formula from the constant-coefficient blowup
+formula. On the compactification the vanishing cycles
+are zero off $s=r=0$ in the affine chart, by smoothness
+over input and value. Proper compatibility therefore
+computes exactly the desired local map. The same
+argument applies with the additional smooth variables.
+The Gysin morphism is the one from the exceptional divisor
+of the modification in \eqref{normal}. Its source uses the
+common input and output there. Hence it is defined across
+flag charts, proving constancy, without gluing independently
+chosen pointwise isomorphisms.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{moving}]
+Put $b(D)=\sum_i\dim_E H^i(D)$. Proper compatibility,
+Lemma~\ref{normallem} and Lemma~\ref{section} give
+\[
+         b\big((\Phi_f TM)_{(y,u)}\big)
+                              =(L-l)b\big((\Phi_f M)_y\big).
+\]
+The second summand of \eqref{split} alone gives this
+dimension, by smooth pullback in the leg. The first
+therefore has zero vanishing cycles at the point.
+All dimensions used here are finite.
+
+For an ind-object one can bound the input stack over the
+chosen quasi-compact output neighbourhood and bounded
+Hecke correspondence. On the resulting stack use compact
+generation and the fact that compact objects are bounded
+constructible locally on finite type charts
+\cite[Appendix F.2]{A}. Equivalently restrict the input to
+this finite type open in the argument above. All functors
+in the assertion are continuous with the indicated
+vanishing-cycle convention, so the zero conclusion passes
+to colimits. No infinite-dimensional cancellation was used.
+\end{proof}
+
+\section{From a moving transform to a support bound}
+\begin{proof}[Proof of Corollary~\ref{necessary}]
+For $M$ Hecke-lisse we can now restrict the conclusion
+of Theorem~\ref{moving} to the fixed-leg transform,
+\begin{equation}\label{fixed}
+                     (\Phi_f H_{V,u}M)_y=0 .
+\end{equation}
+Indeed the exchange map between the two tests is an
+isomorphism on exterior products with lisse leg factor, by
+smooth pullback and the tensor rule. It remains so by
+continuity on the image with quasi-lisse leg factor, using
+the lisse approximation of \cite[Section 14.2 and
+Remark 14.3.9]{A}. More explicitly, for a quasi-lisse
+complex one can first truncate. A bounded such complex
+is built from filtered colimits of lisse sheaves by
+extensions. On finite type charts the vanishing cycles
+of a function and restriction to a fibre have bounded
+cohomological amplitude. For bounded input on the other
+factor this proves the comparison on each cohomology
+degree by truncation, and then one takes colimits in the
+other factor. In particular this argument does not replace
+quasi-lissity by merely horizontal singular support.
+
+Given a Hecke-lisse object $\cF$ apply \eqref{fixed} to
+$M=H_{V^\vee,u}\cF$. This object is again Hecke-lisse
+by the integrated Hecke action, or by interchanging the
+two Hecke insertions using fusion and restricting the
+second leg. The fixed-leg composition contains $\cF$
+as a summand by the unit in $V\otimes V^\vee$. We obtain
+\begin{equation}\label{onF}
+                           (\Phi_f\cF)_y=0.
+\end{equation}
+
+Here are details for passing to singular support. Use an
+irreducible component of the singular support of a constructible
+perverse subobject of some perverse cohomology on the chart,
+as in \cite[Appendix E]{A}. Suppose it contains a direction
+as in the statement. Nilpotence of all the directions follows
+from the Hecke estimate of \cite[Theorem 3]{Rest}. In the
+nilpotent cone principal values are open, by properness of
+Borel incidence and the closed condition that a simple
+coefficient vanishes. On that open the nonvanishing condition
+on \eqref{test} is open too, using the same proper incidence
+and uniqueness of the flag. Use the specified leg and take
+the geometric generic point of the component. Only this
+component over the original field can contribute through
+that point since each constructible component is closed of
+the chart dimension. The support convention commutes with
+the field extension by finite subobjects.
+
+Choose $f$ at the new point with the prescribed differential
+and an isolated intersection with this component by
+\cite[Proposition H.2.4]{A}. The isolated summand of
+vanishing cycles detects the component by
+\cite[Corollary H.3.5]{A} and the rational-coefficient
+argument of \cite[Section 2]{Rest}. In brief, the finite
+perverse subobject contributes by effectivity and the
+Milnor formula. The isolated summand is exact in the
+perverse heart there and the other summand has zero stalk.
+This contradicts \eqref{onF}. The argument uses the
+singular support convention for ind-constructible objects
+even if the union of their supports is not closed.
+\end{proof}
+
+\section{Specializing a hypersurface}\label{spec}
+Work over a rank one absolutely integrally closed valuation
+ring with geometric generic and closed points $\eta,o$,
+as in \cite[Setup 9.1]{Hu}. Take the curve, group, smooth
+chart and function relatively and let $(y,u)$ be in the
+closed fibre. The leg lies in the relative smooth locus
+away from any level. For an object $N$ on a relative
+space $W$, write
+\[
+        \Delta_W(N)=\operatorname{Cone}
+                 (i^*N\to i^*Rj_*j^*N),
+\]
+where $i,j$ include the special and generic fibres. Denote
+by $\cD_f N$ the result on $W\cap V(f)$ after restriction
+to that hypersurface. Chart pullbacks are understood. The
+assertion concerns specialization across the base trait.
+It does not follow just from the ordinary vanishing cycles
+on one fibre.
+
+\begin{prop}\label{family}
+For $K$ locally bounded constructible and universally
+locally acyclic (ULA) over the valuation ring, under the
+closed-fibre hypotheses of Theorem~\ref{moving} one has
+\[
+                   (\cD_f H_V K)_{(y,u)}=0 .
+\]
+Here the relative Hecke kernel is the ULA extension of the
+generic Satake kernel. Suppose moreover that we have a
+family of such $K$ closed under the fixed dual insertion
+at a lifted leg, allowing direct summands and shifts, and
+that the moving transforms of these inputs are finite sums
+of exterior products with lisse leg factors. Then
+$(\cD_f K)_y=0$ for every member.
+\end{prop}
+
+\begin{proof}
+Use the proper resolution, now relative. The splitting
+\eqref{split} on the generic local model extends before
+tensoring by the input, by uniqueness of ULA extensions
+\cite[Theorem 4.1]{HS}. In detail the resolution kernel
+is ULA over the base by smoothness and proper direct image,
+the unit summands have the same property, and the
+idempotents therefore extend. Work on a chart in a
+relative coordinate and frame as before. The same
+argument applies to the top Satake summand.
+
+Apply proper compatibility of $\Delta$, smooth compatibility
+and the projection formula. The top contributes zero by
+smoothness of the hypersurface over the input at the
+points considered, and likewise off $D_\xi$ on the
+exceptional divisor. On $D_\xi$ repeat the proof of
+Lemma~\ref{normallem} with $\tau=0$ and coefficients $K$.
+In the compactified model the projective bundle terms
+give zero by ULA of $K$. The graph term gives
+$(\cD_f K)_y[-2](-1)$ by proper compatibility.
+Here $f$ is relatively smooth near the point since
+$d f_y\ne0$, so its zero section defines the regular
+centre used in the blowup formula. Equivalently pull
+the standard blowup back by this smooth map. Naturality
+of the Gysin map along $s=0$ again gives constancy over
+the whole hyperplane section. The comparison of total
+dimensions proves the first assertion exactly as over
+a field.
+
+In the second assertion a lift of the closed smooth leg
+exists by henselianity. On the specified exterior products
+the test with moving leg restricts to the test with fixed
+lifted leg, by smooth compatibility and the lisse tensor
+rule. Apply this to the transform of the dual insertion
+and use the unit summand. The splitting at the fixed leg
+is the relative one, obtained from generic convolution by
+ULA uniqueness, as in \cite[Sections 5--6 and 8]{Hu}.
+This proves the assertion.
+\end{proof}
+
+This form applies in particular to the ULA families with
+Hecke formula in \cite[Lemma 6.6, Lemma 8.5 and Theorem 8.8]{Hu}.
+One may take all the coefficient objects in that construction.
+The lisse factors there come from the parameter and the
+fixed insertion amounts to finite sums of the indicated
+coefficient changes.
+
+\section{When the derivative detects an inseparable flag}
+We give an argument over a field, using the full unipotent
+group and a truncated exponential only to order $p-1$.
+Write $h=1+\htg(\gamma)$, write $\fg_i$ for the height $i$
+piece with $\fg_0=\ft$, and take
+$\xi_*=\sum_{\alpha\ \mathrm{simple}}e_\alpha^*$.
+Set
+\[
+       b_i:\fg_i\longrightarrow\fg_{1-i}^*,
+       \qquad b_i(v)(w)=\xi_*([v,w]).
+\]
+Assume that for some integer $j>0$
+\begin{equation}\label{defect}
+          h=pj,\qquad b_i\text{ injective for all }i>0
+                                   \text{ except possibly }j .
+\end{equation}
+The case $j=1$ is allowed. The smoothness of the centre
+enters only in verifying injectivity of $b_1$ when $j>1$.
+
+\subsection{An arc in the positive unipotent group}
+Work over an algebraically closed field. Write $U$ for the
+positive unipotent radical with its ordered root coordinates
+of weights given by heights. These weights refer to the
+adjoint torus action, so there is no need to lift the
+grading cocharacter to $G$. If $v\in\ker b_j$, the entire
+infinitesimal action of $v$ on $\xi_*$ is zero by the grading.
+
+\begin{lem}\label{arc}
+For $v\ne0$ in this kernel there is a polynomial arc
+$g(z)$ in $U$ with derivative $v$ at the identity, whose
+height $i$ coordinates vanish unless $i=mj$ and then
+are constant multiples of $z^m$. There is a nonzero scalar
+$a$ with
+\[
+                     g(z)\xi_*=\xi_*+a z^p e_{-\gamma}^* .
+\]
+Here and below the group acts by the coadjoint action.
+\end{lem}
+\begin{proof}
+Use the invariant derivation $\partial_v$ on $k[U]$
+differentiating right multiplication at the identity
+in direction $v$ at each point. It lowers the weight
+by $j$. The truncated Taylor map
+\[
+        B\longmapsto\sum_{0\le m<p}
+              (\partial_v^m B)(1)\frac{z^m}{m!}
+                         \pmod {z^p}
+\]
+is an algebra homomorphism by Leibniz. Lift its values
+on the polynomial root coordinates by the polynomials
+of degree below $p$. This gives $g(z)$ of the asserted
+form since every root has height at most $pj-1$.
+Each coordinate of $g\xi_*$ is killed by $\partial_v$,
+as $v$ kills $\xi_*$. Hence the difference vanishes to
+order at least $p$. At the dual of a vector of height $b$
+the coordinate has weight $1-b\le h$, so the only
+possible nonconstant term left is the displayed one.
+If it too vanished, $g(z)$ would stabilize $\xi_*$.
+Every geometric stabilizer element preserves the unique
+annihilated Borel, hence lies in $B^-$. Since
+$U\cap B^-=1$ this contradicts the nonzero derivative.
+\end{proof}
+
+\begin{lem}\label{force}
+Let $\xi$ annihilate $\fb^-$ with simple part $\xi_*$.
+Suppose an arc $a(z)$ of $U$ starting at the identity has
+nonzero derivative, and that
+\[
+               a(z)\xi\big|_{\fb^-}=0\pmod {z^p}.
+\]
+Then the coefficient of $z^p$ in $(a(z)\xi)(e_{-\gamma})$
+is nonzero. The statement only needs a jet through order $p$.
+\end{lem}
+\begin{proof}
+Use ordered root coordinates as above. In an equation for
+evaluation at height $1-i\le0$, a term from the part of
+$\xi$ dual to height $r\ge1$ has polynomial weight
+$i+r-1$. The term linear in the coordinates of height $i$
+is, up to sign, $b_i$ on those coordinates. All other
+linear terms use greater heights.
+
+We claim that at order $m$, $1\le m<p$, the coordinates
+have height at most $mj$, and that at height $mj$ they
+agree with the arc of Lemma~\ref{arc} for the top part
+$v$ of the derivative. At order one solve the equations
+in descending order of height. All heights above $j$
+vanish by injectivity and the height $j$ coefficient is
+in $\ker b_j$. It is nonzero, since otherwise the same
+descending argument makes the derivative zero. This
+defines $v$.
+
+Assume the claim at all lower orders. The nonlinear
+monomials at order $m$ have height at most $mj$ by
+adding the bounds at lower orders. Descending through
+$i>mj$ again gives zero. At $i=mj$ a nonlinear term
+can only involve $r=1$ and lower order coordinates at
+their maximum heights. Thus those terms agree with
+the model of Lemma~\ref{arc}. For $m>1$ injectivity of
+$b_{mj}$ forces the same height $mj$ coefficient. There
+is no need to solve arbitrary inhomogeneous equations
+for the lower heights.
+
+Finally evaluate on $e_{-\gamma}$ at order $p$. The weight
+required is at least $h=pj$, beyond any single root.
+Only a nonlinear term can occur, and the same bounds
+again require $r=1$ and equality in every factor.
+Consequently the answer is exactly the nonzero coefficient
+of Lemma~\ref{arc}.
+\end{proof}
+
+\subsection{Descent on a curve}
+Let $K=k(X)$, or the function field of one component of a
+reduced curve with a dense smooth locus. Choose a separating
+parameter $t$. We can work in a rational frame after a finite
+separable extension. All conclusions about the unique flag
+descend through that extension since its residue field over
+the original field is purely inseparable. The existence of
+a separable frame follows from smoothness of the torsor.
+The derivative condition is unaffected by étale pullback.
+Write $\theta=\xi(t)\,dt$.
+
+\begin{prop}\label{curve}
+Suppose \eqref{defect} holds and $\theta$ is geometrically
+principal at the generic point. Its unique annihilated
+Borel is rational over $K$ if and only if $J=0$ at the
+geometric generic point. Equivalently the derivative test
+vanishes on a dense smooth open.
+\end{prop}
+\begin{proof}
+A rational flag extends over an open, and after taking a
+local frame for that flag the coefficient of $e_{-\gamma}^*$
+vanishes identically. This proves one direction.
+
+Otherwise let $n\ge1$ be minimal such that the flag is
+defined over $K^{1/p^n}$. Existence follows from uniqueness
+of the geometric point of the projective annihilator scheme.
+Put $w=t^{1/p^n}$. The extended function field is separable
+over $k(w)$, and we can take the Taylor homomorphism
+$w\mapsto w+z$ into the power series ring over that field.
+Indeed extend from $k(w)$ by formal étaleness at the
+separable generic point. The derivative of the flag is
+nonzero. If it vanished, all affine chart coordinates of
+the flag would lie in the kernel of this derivation, namely
+the $p$-th powers, contrary to minimality. For the kernel
+claim, a separating element is a $p$-basis here. The field
+has degree $p$ over its $p$-th powers by comparing degrees
+over $k(w)$ and $k(w^p)$, and $dw\ne0$.
+
+The series for the coefficients of $\xi(t)$ are constant
+modulo $z^p$. At order $p$ their variation is zero if
+$n>1$ and equals $\partial_t\xi$ if $n=1$, since
+$t$ moves to $t+z^{p^n}$. We use the chosen differential
+frame as a frame for coefficients, not its pullback as a
+differential under a purely inseparable morphism.
+After forming the series, take a \emph{constant} change of
+frame over an algebraic closure of the coefficient field to
+move the initial flag to $B^-$ and its simple coefficients
+to one. The simple characters allow this on geometric points.
+The changed series has the form
+$\xi+z^p\delta+O(z^{p+1})$.
+Its moving flag in the big cell is $a(z)^{-1}B^-$ for an
+arc of $U$ with nonzero derivative. The annihilation
+equations say
+\[
+               a(z)(\xi+z^p\delta+\cdots)\big|_{\fb^-}=0 .
+\]
+By Lemma~\ref{force}, $\delta(e_{-\gamma})\ne0$.
+Thus $n=1$ and \eqref{test} is nonzero. Nonvanishing
+persists on an open by the incidence argument above.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{descent}]
+Here are the inputs to \eqref{defect}. The entries record
+all positive height blocks with kernel, using a smooth
+centre in the first six columns.
+\[
+\begin{array}{c|rrrrrr|r}
+       &C_3&D_4&G_2&F_4&E_6&E_8&\SL_2\\ \hline
+ p     &2&2&2&3&3&5&2\\
+ h     &6&6&6&12&12&30&2\\
+ j     &3&3&3&4&4&6&1\\
+ \dim\ker b_j&1&1&1&1&1&1&1
+\end{array}
+\]
+For the first block use the simple characters on the Lie
+torus. For the others the row indexed by a positive root
+$x$ of height $i$ and column indexed by $y$ of height $i-1$
+has entry zero unless $x-y$ is simple. Otherwise the
+absolute value is $1+\max\{a\ge0:y+ax\text{ is a root}\}$.
+Use the signed Chevalley calculation in \cite[Section on
+evaluation of the root condition]{Dim}. For reproducibility
+the entire finite loop is to take the height matrices there
+for the six diagrams, reduce the entries modulo the displayed
+prime, and subtract the rank from the row count at each
+height. This gives the single deficient height in each
+column. At two signs are immaterial. For $\SL_2$ there
+is just the first block, multiplication by two.
+Apply Corollary~\ref{necessary} and
+Proposition~\ref{curve}, taking the function field over
+the residue field of the geometric chart point.
+\end{proof}
+
+\section{A sharp support condition in rank one}
+Take $G=\SL_2$, $p=2$. Define $\cN_{\rm rat}$ to consist
+of coadjoint fields annihilating a Borel over the function
+field, including the zero field. This is taken before
+algebraic closure of that function field. In defining the
+set on charts we still use geometric points for bundles.
+
+\begin{thm}\label{sl2}
+On every smooth connected projective curve over $k$,
+$\cN_{\rm rat}$ is a closed half-dimensional cone in the
+sense of a dimension upper bound on each smooth chart, and
+\[
+                \Shv(\cB)^{\rm Hecke\text{-}lisse}
+                         =\Shv_{\cN_{\rm rat}}(\cB).
+\]
+Thus the restricted equivalence of \cite[Theorem 1]{Good}
+for this group can be expressed with a coadjoint singular
+support condition.
+\end{thm}
+
+\subsection{The field test}
+For a determinant-trivialized rank two bundle $W$, the
+coadjoint bundle is $\operatorname{End}(W)/\OO$ by trace
+pairing. A geometrically nilpotent class is trace zero, so
+on the generic fibre in a frame it can be represented by
+\[
+                       \begin{pmatrix}0&b\\c&0\end{pmatrix}
+\]
+after subtracting a scalar and dividing by a rational
+differential. The annihilated flag line $[x:y]$ satisfies
+$c x^2+b y^2=0$, and a nonzero such class is principal.
+The flag is rational precisely if $bc$ is a square. At the
+unique geometric flag the first derivative of this equation,
+taken with the flag fixed, is zero precisely if
+\[
+                             b\,dc-c\,db=0.
+\]
+This is equivalent to $d(bc)=0$, or $bc$ a square.
+This recovers Proposition~\ref{curve} here. For instance
+$b=1,c=t$ for a separating parameter passes geometric
+nilpotence but fails this test at the generic point.
+
+\subsection{Closedness and dimension}
+A rationally nilpotent class has a unique nilpotent matrix
+lift over the function field, given locally by subtracting
+the repeated eigenvalue. It is regular on the whole curve
+as a field with twist $\omega_X$. Indeed for any regular
+local representative the repeated eigenvalue satisfies
+its monic characteristic equation and the local rings are
+integrally closed. Uniqueness gives gluing. Conversely a
+nilpotent matrix lift supplies its rational kernel line
+when nonzero.
+
+The image of the cone of these nilpotent matrix fields is
+closed on each chart. The map of the finite type linear
+spaces of sections is linear, and on the cone its kernel
+is the zero section since a nilpotent scalar is zero on
+geometric points. One can compactify the graph by adding a
+homogenizing coordinate $w$ to the source, imposing the
+cone equations and the equation that the linear map of the
+source vector equal $w$ times the target vector. There are
+no points at infinity. This proves properness over the target.
+For these descriptions work locally on the chart, embedding
+the spaces of sections into vector bundles by a sufficiently
+large effective twist, with linear equations for removal of
+the twist. The characteristic polynomial conditions are
+closed homogeneous equations.
+
+For a nonzero nilpotent lift the saturated kernel is a
+line bundle $B$ of some degree $a$, and the data are
+\[
+       0\to B\to W\to B^{-1}\to0,\qquad
+              0\ne s\in H^0(X,B^2\omega_X).
+\]
+Given the line with section, the extension stack has
+dimension $-\chi(B^2)=g-1-2a$.
+The divisor of $s$ has degree $m=2a+2g-2$. When $m\ge0$
+the stack of pairs $(B,s)$ has dimension at most $m$.
+Indeed the divisor gives a point of $\operatorname{Sym}^m X$,
+and the remaining choice is a square root with identification,
+with finitely many geometric classes and zero-dimensional
+stabilizer by the finite isogeny $[2]$ on the Jacobian.
+This does not require étaleness. Thus the total dimension
+is at most $3(g-1)$, the dimension of the bundle stack.
+Only finitely many degrees occur on a fixed finite type chart,
+by $m\ge0$ and boundedness of subline degrees in a bounded
+family. Forgetting the kernel reduction is representable
+and all the nonzero fields under consideration are covered.
+Adding the zero section proves the dimension assertion.
+
+\subsection{The two inclusions}
+Theorem~\ref{descent} gives the inclusion from left to
+right in Theorem~\ref{sl2}, since every nonzero geometrically
+nilpotent field here is generically principal. In the other
+direction the moving support estimate in
+\cite[Theorem 1 and final section]{Index} preserves the
+rational condition on the output. Indeed the two fields
+agree under the modification on the complement of the
+leg. Hence rationality of a flag for one field implies
+the same for the other. The leg covector is zero by the
+ordinary nilpotence argument there. In type $\SL_2$ the
+quasi-minuscule representation generates the representations
+of $\operatorname{PGL}_2$ by tensor powers and direct summands. The
+estimate applies to every transform via fixed-leg
+convolution with the same moving parameter. It applies
+to ind-objects by the finite amplitude argument of
+\cite[Section 2]{Rest}. Now the exterior product theorem
+\cite[Corollary E.4.7 and Theorem F.9.7]{A} applies to
+$\cN_{\rm rat}\times 0_X$ by the dimension just proved.
+It gives Hecke-lissity and finishes the proof.
+\hfill$\square$
+
+\subsection{A fibre where the two cones differ}
+Let $X$ be a supersingular elliptic curve at two.
+Let $W$ be a nonsplit extension of $\OO$ by $\OO$, with
+determinant trivialized. The fibre of $\cN_{\rm rat}$ at
+$W$ has dimension one. Indeed semistability forces $a\le0$
+above, and $m\ge0$ forces $a=0$. The only degree zero
+subline is the given $\OO$, by nonsplitting. The scalar
+of the nilpotent map from the quotient to this line is
+free.
+
+In contrast the geometrically nilpotent fibre has dimension
+two. In upper triangular frames with extension cocycle
+$a_{ij}$, use trace-zero representatives with diagonal zero.
+The lower entry $c$ is constant and the upper entries change
+by $a_{ij}^2c$ modulo scalars. Every $c$ occurs since
+Frobenius kills the extension class in $H^1(X,\OO)$,
+and one additional constant is free. This gives a strict
+difference of cones on an actual bundle. It does not
+automatically give a sheaf distinguishing the two support
+categories.
+
+\section*{Scope of verification}
+The test detects a failure of rationality in
+Theorem~\ref{descent}. Even for a rational flag one must
+still control deformations of the reduction and the field.
+In particular the theorem alone gives no bad-prime
+automorphic realization result for the exceptional groups.
+The numerical coincidence of the two terms in
+\eqref{split} after the test uses the geometry of the
+exceptional divisor. It would not suffice to discard the
+top orbit and ignore the divisor.
+
+The script \texttt{check\_firstjet.py} uses the signed
+matrices from \texttt{check\_excess.py}. It checks the
+listed ranks and compares the entire dimension polynomial
+of the shifted section cohomology with that of the
+identity summands for 48 root systems. It also checks the
+binary calculation over $\F_2$. The Lean modules
+\texttt{JetField}, \texttt{JetBasis} and \texttt{JetChange}
+prove field, derivative and change of frame steps in the
+rank one argument. The module \texttt{JetHeight} proves
+the monomial weight bounds and an order inequality in
+the descent argument. These checks leave the geometric
+proofs, including the comparison of vanishing cycles,
+for independent review.
+
+\begingroup\small
+\begin{thebibliography}{99}
+\bibitem{A} D. Arinkin, D. Gaitsgory, D. Kazhdan, S. Raskin,
+N. Rozenblyum and Y. Varshavsky,
+\href{https://arxiv.org/abs/2010.01906v2}{The stack of local
+systems with restricted variation and geometric Langlands
+theory with nilpotent singular support}.
+\bibitem{HS} D. Hansen and P. Scholze,
+\href{https://arxiv.org/abs/2109.06766}{Relative perversity}.
+\bibitem{Hu} B. Hu,
+\href{https://hexagonmath.org/pdf/2611.00399v1}{Automorphic
+realization of Langlands parameters for split groups over
+global function fields, II. The geometric construction},
+12 November 2026.
+\bibitem{NP} B. C. Ng\^o and P. Polo,
+\href{https://arxiv.org/abs/math/0005022}{R\'esolutions de
+Demazure affines et formule de Casselman--Shalika
+g\'eom\'etrique}.
+\bibitem{Index} Companion draft,
+\href{https://github.com/arhancanli/langlands-research/blob/7079b26/claims/index.pdf}{Hecke detection in every characteristic},
+22 December 2026.
+\bibitem{Dim} Companion draft,
+\href{https://github.com/arhancanli/langlands-research/blob/05bc489/claims/excess.pdf}{Dimension of the global nilpotent cone},
+22 December 2026.
+\bibitem{Rest} Companion draft,
+\href{https://github.com/arhancanli/langlands-research/blob/ac7c269/claims/restricted.pdf}{Restricted geometric Langlands at good primes},
+22 December 2026.
+\bibitem{Good} Companion draft,
+\href{https://github.com/arhancanli/langlands-research/blob/759bd5e/claims/good.pdf}{Hecke-lisse Langlands at every good prime},
+22 December 2026.
+\end{thebibliography}
+\endgroup
+\end{document}

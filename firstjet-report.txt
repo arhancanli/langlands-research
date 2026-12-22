@@ -1,0 +1,20 @@
+Lean (version 4.35.0, arm64-apple-darwin24.6.0, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)
+56a005855ea17e0b0958f73ec801ae140b0a1679
+Replaying 3099 declarations from an empty kernel at trust level 0
+Axioms [Classical.choice, Quot.sound, propext]
+PASS QV.Jet.flag_iff_square
+PASS QV.Jet.simultaneous_jet
+PASS QV.Jet.zero_derivative_iff_rational_flag
+PASS QV.Jet.detects_over_closure
+PASS QV.Jet.square_derivative
+PASS QV.Jet.kernel_of_basis
+PASS QV.Jet.differential_product
+PASS QV.Jet.nonsplit_example
+PASS QV.Jet.frame_derivative
+PASS QV.Jet.derivative_change
+PASS QV.Jet.derivative_scale
+PASS QV.Jet.jet_invariant
+PASS QV.Jet.total_height
+PASS QV.Jet.extremal_factors
+PASS QV.Jet.top_coefficient
+PASS QV.Jet.order_at_first_extension

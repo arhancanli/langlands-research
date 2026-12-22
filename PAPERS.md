@@ -15,6 +15,8 @@ The prescription paper treats arbitrary fixed number fields and function fields.
 
 ## Global function fields
 
+[First jets of nilpotent Hecke directions](claims/firstjet.pdf) compares the exceptional divisor of the moving quasi-minuscule resolution with its identity summands. It gives an obstruction to inseparable principal flags and a rational support condition for SL2 in characteristic two.
+
 [Excursion operators in the unramified spectrum](claims/direct.pdf) treats every central character individually. It proposes a discrete line for each retained elliptic pair modulo the centre and describes the closures of the geometric excursion operators. The common excursion coordinates can be nonorthogonal.
 
 [The Arthur filtration at every prime](claims/retained.pdf) extends the proposed compact and Hilbert comparison to all split connected reductive groups and all finite fields. The proof uses an ordinary local-term comparison on the Hecke-lisse category. Discrete multiplicities for semisimple groups use only retained components.
@@ -57,6 +59,7 @@ The principal component draft treats the whole rational function field case in s
 
 | Manuscript | Pages | Source | Review | Lean |
 |---|---:|---|---|---|
+| [First jets of nilpotent Hecke directions](claims/firstjet.pdf) | 12 | [TeX](claims/firstjet.tex) | [Guide](claims/20261222-firstjet.md) | [Theorems](firstjet.roots) |
 | [Excursion operators in the unramified spectrum](claims/direct.pdf) | 13 | [TeX](claims/direct.tex) | [Guide](claims/20261222-direct.md) | [Theorems](direct.roots) |
 | [The Arthur filtration at every prime](claims/retained.pdf) | 12 | [TeX](claims/retained.tex) | [Guide](claims/20261222-retained.md) | [Theorems](retained.roots) |
 | [Hecke-lisse Langlands at every good prime](claims/good.pdf) | 9 | [TeX](claims/good.tex) | [Guide](claims/20261222-good.md) | [Theorems](good.roots) |

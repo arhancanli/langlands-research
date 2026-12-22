@@ -179,6 +179,20 @@ rank 6 labels 5 successful replacements 44545 largest fibers [4, 6, 4, 1, 0, 0]
 867 Jordan tensors over Q, 136 strict drops. Commuting-only control rejected.
 8100 ordered pairs of strings, lengths 1 through 90.
 4095 nonempty systems, 3840 with multiplicities, 126 even orbits including zero.
+## check_firstjet.py
+G2 long 6 simple long 1 resolution dimension 6 section ranks (1, 1, 1, 1, 1)
+F4 long 24 simple long 2 resolution dimension 16 section ranks (1, 1, 1, 1, 2, 2, 2, 2, 2, 2, 2, 1, 1, 1, 1)
+E6 long 72 simple long 6 resolution dimension 22 section ranks (1, 1, 1, 2, 3, 3, 4, 5, 5, 5, 6, 5, 5, 5, 4, 3, 3, 2, 1, 1, 1)
+E7 long 126 simple long 7 resolution dimension 34 section ranks (1, 1, 1, 1, 2, 2, 3, 3, 4, 4, 5, 5, 6, 6, 6, 6, 7, 6, 6, 6, 6, 5, 5, 4, 4, 3, 3, 2, 2, 1, 1, 1, 1)
+E8 long 240 simple long 8 resolution dimension 58 section ranks (1, 1, 1, 1, 1, 1, 2, 2, 2, 2, 3, 3, 4, 4, 4, 4, 5, 5, 6, 6, 6, 6, 7, 7, 7, 7, 7, 7, 8, 7, 7, 7, 7, 7, 7, 6, 6, 6, 6, 5, 5, 4, 4, 4, 4, 3, 3, 2, 2, 2, 2, 1, 1, 1, 1, 1, 1)
+Entire shifted polynomial verified for 48 root systems
+C3 p 2 defect at 3 top weight 6
+D4 p 2 defect at 3 top weight 6
+G2 p 2 defect at 3 top weight 6
+F4 p 3 defect at 4 top weight 12
+E6 p 3 defect at 4 top weight 12
+E8 p 5 defect at 6 top weight 30
+SL2 jet, frame and scale tests 144
 ## check_flags.py
 controls: 208 unit and nonunit shears, 9 changes of character
 block exchanges: 1296 conjugations passed, failed column-only rule reproduced
