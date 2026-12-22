@@ -1,0 +1,1126 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=29mm,top=27mm,bottom=27mm,headheight=14pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs,xcolor,fancyhdr,microtype,enumitem}
+\definecolor{ink}{HTML}{172940}
+\definecolor{teal}{HTML}{086A68}
+\usepackage[colorlinks=true,linkcolor=teal,urlcolor=teal,citecolor=teal,pdftitle={Excursion operators in the unramified spectrum},pdfauthor={Research draft}]{hyperref}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\footnotesize\color{teal}\textsc{Langlands research}\enspace / \enspace Automorphic spectrum}
+\fancyhead[R]{\footnotesize\color{ink}Review draft \enspace 22 December 2026}
+\fancyfoot[L]{\footnotesize\color{ink}Excursion operators in the unramified spectrum}
+\fancyfoot[R]{\footnotesize\color{ink}\thepage}
+\renewcommand{\headrulewidth}{0.35pt}
+\setlength{\parskip}{3pt}
+\setlength{\parindent}{1em}
+\setlist{itemsep=3pt,topsep=4pt,leftmargin=1.6em}
+\setlength{\emergencystretch}{1.8em}
+\allowdisplaybreaks[2]
+\newtheorem{thm}{Theorem}
+\newtheorem{lem}[thm]{Lemma}
+\newtheorem{cor}[thm]{Corollary}
+\newtheorem{prop}[thm]{Proposition}
+\newcommand{\A}{\mathbb A}
+\newcommand{\C}{\mathbb C}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\OO}{\mathcal O}
+\newcommand{\GL}{\mathrm{GL}}
+\newcommand{\authnote}[1]{{\small\noindent\color{teal}#1\par}}
+\newcommand{\F}{\mathbb F}
+\newcommand{\SL}{\mathrm{SL}}
+\newcommand{\SO}{\mathrm{SO}}
+\newcommand{\Sp}{\mathrm{Sp}}
+\newcommand{\cusp}{\mathrm{cusp}}
+\newcommand{\disc}{\mathrm{disc}}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\LL}{\mathcal L}
+\newcommand{\bC}{\mathcal C}
+\newcommand{\U}{\mathbb U}
+\newcommand{\Spec}{\operatorname{Spec}}
+\newcommand{\Hom}{\operatorname{Hom}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\rank}{\operatorname{rk}}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\cO}{\mathcal O}
+\newcommand{\inv}{^{-1}}
+\newcommand{\mt}{\mathfrak m}
+\newcommand{\Frob}{\operatorname{Frob}}
+\newcommand{\ch}{\operatorname{ch}}
+\newcommand{\Tr}{\operatorname{tr}}
+\newcommand{\vol}{\operatorname{vol}}
+\newcommand{\wh}{\widehat}
+
+\newcommand{\Bun}{\operatorname{Bun}}
+\newcommand{\Nil}{\operatorname{Nilp}}
+\newcommand{\cB}{\mathcal B}
+\newcommand{\cN}{\mathcal N}
+\newcommand{\cF}{\mathcal F}
+\newcommand{\cL}{\mathcal L}
+\newcommand{\cH}{\mathcal H}
+\newcommand{\Shv}{\operatorname{Shv}}
+\newcommand{\ICoh}{\operatorname{IndCoh}}
+\newcommand{\QCoh}{\operatorname{QCoh}}
+\newcommand{\Rep}{\operatorname{Rep}}
+\newcommand{\Aut}{\operatorname{Aut}}
+\newcommand{\LS}{\operatorname{LS}^{\rm restr}}
+\newcommand{\id}{\operatorname{id}}
+\newcommand{\im}{\operatorname{im}}
+\newcommand{\gr}{\operatorname{gr}}
+\newcommand{\TV}{\mathrm{TV}}
+\newcommand{\Lie}{\operatorname{Lie}}
+\newcommand{\Exc}{\operatorname{Exc}}
+\newcommand{\ssm}{\mathrm{ss}}
+\newcommand{\Wt}{\mathbb T}
+\newcommand{\Ad}{\operatorname{Ad}}
+\newcommand{\et}{\mathrm{\acute et}}
+\newcommand{\diagop}{\operatorname{diag}}
+\newcommand{\pr}{\operatorname{pr}}
+\newcommand{\wt}{\widetilde}
+\newcommand{\Homc}{\operatorname{Hom}_{\rm cont}}
+\newcommand{\Stab}{\operatorname{Stab}}
+\newcommand{\Fix}{\operatorname{Fix}}
+\begin{document}
+\begin{center}
+{\Large\bfseries\color{ink}Excursion operators in the unramified spectrum\par}
+\medskip
+{\small\color{teal}Central characters, discrete lines and simultaneous spectral coordinates}
+\end{center}
+\authnote{Research draft for independent review, 22 December 2026.}
+
+\begin{abstract}
+We propose a description of the full spherical Hilbert space
+over a global function field, including the geometric excursion
+action on a common dense domain. We allow a split connected
+reductive group, any characteristic and any unramified
+unitary central character. On almost every spherical fibre
+the action is simultaneously diagonalizable, with one line
+for each contributing pure Arthur pair. We describe the
+closures as maximal multiplication operators by matrices
+and compute the discrete lines at each central character.
+The proof uses mixed matrix coefficients with insertions
+and Fourier disintegration along a central lattice. It
+keeps the geometric components that occur in the Hecke-lisse
+category. At good primes this is the entire parameter space
+by a companion draft.
+\end{abstract}
+
+\section{Statement}
+Let $X$ be a smooth projective geometrically connected curve
+over $\F_q$, $G$ split connected reductive and $L$ its dual.
+Fix $\ell\nmid q$ and $\iota:E=\overline{\Q}_\ell\simeq\C$.
+All places have hyperspecial level. Write $S$ for the set of
+bundle classes over $\F_q$, $U=\C_c(S)$, $\cH=L^2(S)$ with
+mass $1/|\Aut(b)|$ at $b$. We use the adelic description.
+The spherical operators $T_{v,D}$ are in normalized Satake
+coordinates with positive square roots. Take the right
+translation convention $R_z f(g)=f(gz)$ and Fourier inversion
+with positive characters in the eigenfunctions.
+
+Put $\Pi=\pi_1^{\et}(X_{\overline{\F}_q})$, and use
+geometric Frobenius of positive degree in the Weil group
+$W_X$. Write $Y=\LS_L(X_{\overline{\F}_q})$ and let $Z$ be
+the union of retained components of \cite[Theorem 1]{Rt}.
+On $U$ use the geometric action of the algebra
+\[
+      \cB=\Exc(X,L)\otimes_{E,\iota}\C
+         =\Gamma(Y^{\Frob},\cO)\otimes_{E,\iota}\C
+\]
+via the trace on $\ICoh_{\Nil}(Z)$, with the normalization
+of \cite[Sections 1.1 and 2.4]{New}. Spherical evaluations
+give the usual spherical operators. We specify the action
+this way throughout, including on the centre. We need no
+separate identification with other definitions of
+excursion operators.
+
+\subsection{Parameters}
+A point of $\Sigma$ is a conjugacy class of a commuting pair
+of maps
+\[
+   \tau:W_X\to L(E),\qquad
+   \phi:\SL_2\to L .
+\]
+Require $\tau$ continuous over a finite extension with
+reductive Zariski closure, $\tau|_\Pi$ in $Z$, and $\phi$
+algebraic. Require also that $\tau$ be $\iota$-pure of weight
+zero, meaning that the eigenvalues of all closed-point
+Frobenii have absolute value one in a faithful representation.
+Put $\lambda(t)=\phi(\diag(t,t^{-1}))$. For $s=(\tau,\phi)$
+define
+\begin{align}
+        a_s(w)&=\tau(w)\lambda(q^{\deg w/2}),\label{shift}\\
+        \beta(s)&=([a_s(F_v)]_{\ssm})_v .\label{spherical}
+\end{align}
+The subscript on the conjugacy class indicates Jordan
+semisimplification in $L$. The compact data are transported
+using $\iota$. The shifted parameter itself has reductive
+closure. Indeed it is an image of the closure of the graph
+with the degree character in a product with a torus. The
+unipotent radical of this graph closure projects trivially
+to both factors. Thus evaluating $b\in\cB$ at $a_s$ is defined.
+
+
+Let $\Lambda$ denote the discrete abelian group of central
+adeles modulo rational central elements and central integral
+adeles. Its action is by spherical operators, and
+$\beta(s)$ gives a unitary character $c(s)$ of $\Lambda$
+as proved below. Choose a free finite-index subgroup $\Xi$
+with injective degree. For a character $\omega\in\wh\Lambda$
+(unitary dual), take functions transforming by $\omega$,
+with norm on a fundamental domain for $\Xi$. Write
+$U_\omega$ for the compact-modulo-$\Xi$ space and
+$\cH_\omega$ for its Hilbert completion. A change of lattice
+only rescales the norm by an index ratio. We also allow the
+version prescribing just $\chi\in\wh\Xi$. The empty
+prescription means $U,\cH$ themselves, with the original norm.
+
+Use $\Sigma_\omega=c^{-1}(\omega)$ for the full prescription,
+and the analogous spaces in the other two cases. Equip them
+with the compact quotient measures $\mu_\omega$ of
+Sections~\ref{coords} and \ref{central}. Put
+$\nu_\omega=\beta_*\mu_\omega$. On almost every fibre at
+$y$ write $D_y$ for the points of $\beta^{-1}(y)$ of
+positive conditional mass. These are finite sets. All
+assertions below include the empty prescription unless
+qualified.
+
+\begin{thm}\label{main}
+For every prescribed character the following hold.
+\begin{enumerate}
+\item As a representation of the spherical operators there
+is a unitary equivalence
+\[
+       \cH_\omega\simeq L^2(\Sigma_\omega,\mu_\omega),
+       \qquad T_{v,D}\ \longleftrightarrow\
+                  \chi_D(\beta_v(s)).
+\]
+The spectrum is exactly $\beta(\Sigma_\omega)$.
+\item Every $b\in\cB$ acts on $U_\omega$ by descent.
+Its closure in $\cH_\omega$ is a decomposable operator
+on the maximal square-integrable domain for its matrix
+field. There are common measurable linear coordinates
+on almost every spherical fibre in which these matrices
+are
+\begin{equation}\label{diag}
+                       \diag(b(a_s))_{s\in D_y}.
+\end{equation}
+The unitary identification in part 1 concerns the spherical
+operators. The coordinates in part 2 may be nonorthogonal.
+\item For a full or finite-index central prescription the
+discrete spectrum consists of one line per $s\in\Sigma_\omega$
+such that
+\begin{equation}\label{ell}
+                   Z_L(\tau,\phi)/Z(L)\quad\text{is finite}.
+\end{equation}
+On this line the excursion eigenvalue is evaluation at $a_s$.
+All these lines for coincident spherical characters are
+counted with their full dimension. For the empty prescription
+replace \eqref{ell} by finiteness of $Z_L(\tau,\phi)$.
+\end{enumerate}
+\end{thm}
+
+The lines in part 3 are for the closures, which also act
+on residual vectors. The theorem applies to the full
+spectrum, with no assertion selecting cuspidal lines among
+the discrete ones. At every good prime $Z=Y$ by \cite{Good},
+including all split type A groups in every characteristic.
+At a bad prime it is the geometric occurrence condition
+in \cite{Rt} that remains. All such qualifications and the
+dependence on the proposed comparison in that draft are
+part of the statement.
+
+\begin{lem}\label{separate}
+The map from $\Sigma$ to semisimple Weil parameters
+$s\mapsto a_s$ is injective. Distinct points are separated
+by $\cB$.
+\end{lem}
+\begin{proof}
+Suppose two shifted parameters coincide after conjugation.
+At just one $v$, with degree $d$, the hyperbolic factor
+of $a_s(F_v)$ is $\lambda(q^{d/2})$. Indeed the two
+factors in \eqref{shift} commute. In a faithful representation
+the hyperbolic part acts by the absolute value of the
+eigenvalue on each generalized eigenspace, and purity gives
+precisely this operator. Hence both cocharacters agree on
+the powers of $q^{d/2}$, a Zariski dense subgroup, and
+therefore agree everywhere. Undoing the shift recovers
+$\tau$. In the reductive centralizer of $\tau$ the two
+triples with this cocharacter are conjugate by its
+weight-zero centralizer. The raising operator has open orbit
+in weight two since its bracket from weight zero is surjective
+by $\mathfrak{sl}_2$ theory. Once it and the diagonal are
+fixed the lowering operator is unique by injectivity on
+weight minus two. The last assertion now follows from the
+closed point description of \cite[Sections 3.7 and 4.2]{Exc}.
+\end{proof}
+
+In particular the joint eigenspaces of \eqref{diag} are
+one dimensional. Finitely many evaluations suffice even
+simultaneously, since $\cB$ is a finitely generated algebra
+by \cite[Theorem 4.4.2]{Exc}.
+
+
+\section{Compact quotients and finite tests}\label{coords}
+Here and below we use the arguments of \cite{Pl} on the
+retained components. We give the checks for reductive
+groups and specify the compatibility required of the
+measure calculations.
+
+\subsection{Twisted conjugacy}
+Choose $\rho$ in each Frobenius-stable retained semisimple
+geometric class and put $J=Z_L(\rho)$. Choose one triple
+$\phi$ for each stable $J$-orbit of nilpotents in $\Lie J$.
+This includes zero. Write $r=(\rho,J\phi)$ and
+\[
+        H_r=Z_J(\phi),\quad K_r\subset H_r(\C)
+\]
+for the resulting stabilizer and a maximal compact, including
+all components. Choose a pure Weil extension $F$ of $\rho$
+commuting with $\phi$ and normalizing $K_r$ by its degree-one
+transport. Let $\theta$ be this automorphism of $H_r$.
+The space for these data, denoted $\Sigma_r$, is
+\[
+             k\in K_r\quad\bmod\quad k\sim u k\theta(u)^{-1}.
+\]
+The point corresponds to the extension obtained by multiplying
+the degree-one transport of $F$ on the left by $k$.
+Give $\Sigma_r$ the quotient topology and the pushforward
+of probability Haar measure. Write $\mu$ for the sum of
+these measures on $\Sigma$.
+
+This parametrization, including existence and independence
+of choices, is \cite[Section 2]{Pl}. We recall the relevant
+details. The framed normalization in \cite[Lemma 3.6]{Rat}
+applies by \cite[Proposition 5]{Rt}, with purity in a
+faithful representation. It gives the transporter $t v_0$
+in cyclic frames, $t$ of compact power closure normalizing
+$K_r$, $v_0$ unipotent commuting with $J$ and $t$.
+A twisted extension from $j\in H_r$ has reductive Weil
+closure and is pure exactly when $jt$ has relatively
+compact powers. The test of reductivity uses the geometric
+closure $D=\overline{\rho(\Pi)}^{\rm Zar}$. The unipotent
+part of $jt$ lies in $H_r$ since its image modulo $H_r$
+in the group generated with $t$ is semisimple. A cyclic
+frame power of $v_0$ belongs to $D$ on a frame, by
+the connected normalizer argument of \cite[Lemma 2]{Pl}.
+Therefore any remaining unipotent part of $jt$ for a
+reductive extension would have a power in
+$D\cap J=Z(D)$, which is diagonalizable. This forces it
+to vanish. Conversely in its absence the quotient by
+$D$ is reductive and so is the Weil closure. Purity is
+the modulus-one test in the frames as there. Conjugation
+into $K_rt$ and uniqueness up to compact twisted conjugacy
+follow by polar decomposition. The only group conditions
+used are reductivity and the availability of the faithful
+frames. In particular $Z(D)$ need not be finite.
+
+There are finitely many $r$. The decomposition by geometric
+class on the trace is a direct sum, each retained fixed
+class contributing nontrivially on the zero orbit by
+\cite[Theorem 5.4]{Rat} as applied in \cite[Section 5]{Rt}.
+This sum is spherical-stable term by term. At a single
+place $v$, $U$ is finite over the Noetherian spherical algebra
+$\HH_v$ by \cite[Lemma 6]{Rt}. This proves the required
+finiteness since each $J$ has only finitely many nilpotent
+orbits. Likewise the algebra of all spherical operators
+on $U$ is finite over $\HH_v$, by embedding it in the
+endomorphism module. We can therefore fix a finite
+nonempty set $T$ of places generating this action, enlarging
+it at any step. The same generators work on central quotients
+by descent. We include the places supporting finitely many
+generators of $\Lambda$.
+
+\subsection{Families}
+By the compact twisted Weyl calculation of
+\cite[Lemma 4]{Pl}, the classes in each twisted component
+orbit are covered by a translated compact torus $S_r m$.
+There may be several such families for one $r$, and we
+temporarily suppress the finer index. The image measure
+is equivalent to pushforward of Haar measure from $S_r$.
+Here $m$ includes the twist, normalizes a maximal torus of
+$K_r^\circ$, preserves a chamber, and $S_r$ is the connected
+fixed torus. For a generic point, the identity component
+of the compact twisted centralizer is $S_r$. The full
+map from this torus to the space of twisted classes has
+finite fibres. In fact in a suitable maximal torus of $L$
+for each $v$ the spherical map is
+\begin{equation}\label{torus}
+             s\in S_r\longmapsto b_v s^{\deg v}
+                   \quad\bmod\text{ the Weyl group},
+\end{equation}
+where $b_v$ is the shifted semisimple value at the reference
+point $m$. This follows since $S_r$ commutes with its Weil
+extension and its triple. Even one place has finite fibres.
+In particular $\beta$ is continuous with finite fibres
+from a compact metrizable space. The map $s\mapsto b(a_s)$
+is continuous as well, by the twisted regular functions on
+$J$ described next.
+
+
+\section{An excursion insertion on a component}\label{insertion}
+Fix $\rho$ and a Weil identification
+$\alpha:f\rho\to\rho$, where $f$ denotes Frobenius
+pullback on the spectral stack. Use
+$\theta_\rho(j)=\alpha f(j)\alpha^{-1}$.
+On this geometric component the functions in $\cB$ are
+the regular functions
+\begin{equation}\label{tw}
+             b(j\alpha),\quad j\in J,\qquad
+       b(u j\theta_\rho(u)^{-1}\alpha)=b(j\alpha)
+\end{equation}
+by \cite[Theorem 3.7.2 and Corollary 3.7.3]{Exc}.
+In particular it suffices to compute on semisimple
+geometric restrictions, even though the full arithmetic
+stack can have derived structure.
+
+The functions \eqref{tw} are spanned by
+\begin{equation}\label{twtr}
+                 \Tr(D(j)T_D),\qquad
+      T_D D(u)=D(\theta_\rho(u))T_D
+\end{equation}
+for irreducible algebraic representations $D$ of $J$
+with invertible intertwiners. Indeed algebraic matrix
+coefficients span the coordinate ring of a reductive
+group, including a disconnected one. The twisted invariant
+coefficients on a simple summand are as displayed by
+Schur's lemma. In taking invariants one can use any finite
+sum of coefficient spaces containing the given function,
+since left and right translation preserve each such
+space. The algebraic assertion over $E$ transports by
+scalar extension.
+
+Write $\Phi$ for Frobenius on the relevant categories, so
+on ind-coherent sheaves it is $f^!$. Let $M,N$ be compact
+spectral inputs with Weil structures in the two conventions
+of \cite[Section 6.1]{Rat}. Thus the arrows are
+$\Phi M\to M$ and $N\to\Phi N$. The first is transported
+to a vector in the automorphic category by its
+nonstandard duality. Write $f_N$ and $g_M$ for the resulting
+compact functions, so
+\[
+        [f_N,g_M]=\sum_{x\in S}f_N(x)g_M(x)/|\Aut(x)|.
+\]
+We use $h_M=\overline{g_M}$ in the second Hilbert variable.
+
+\begin{lem}\label{tensor}
+On the component of $\rho$, an insertion \eqref{twtr}
+is computed by tensoring $N$ by the constant equivariant
+bundle $D$ with transport $T_D$ in the quadratic model
+of \cite[Theorem 3.4]{Rat}. Every $b\in\cB$ acting on $U$
+has an adjoint on $U$ for the Hilbert pairing.
+\end{lem}
+\begin{proof}
+The model is a quotient by $J$ with linear Frobenius,
+including the formal completion along the invariant null
+fibre. Its projection to $BJ$ is equivariant for Frobenius
+and $\theta_\rho$. Thus we have a vector bundle $V$ and
+a map $B:V\to f^*V$ for which the composite of $B_\rho$
+with $V(\alpha)$ is $T_D$. In particular the trace at
+the fixed point with identification $j\alpha$ is
+\eqref{twtr}.
+
+We justify the tensor rule since a vector bundle on a
+formal stack need not be compact. Tensoring by $V$ preserves
+compactness, having continuous right adjoint tensor by
+$V^\vee$. Here is a compact representative calculation
+on the chosen component. Take $K$ to be the finite
+equivariant Koszul complex on a Frobenius-stable generating
+space $P$ of positive-degree invariant equations as in
+\cite[Lemma 5.1]{Rat}. It is compact in $\QCoh$ of the
+formal component. In the quotient presentation this is
+the perfect Koszul object with ordinary support in the
+invariant null fibre. Explicitly its derived zero stage
+is affine modulo $J$ and its inclusion is a finite Koszul
+immersion. Pushforward of the unit is compact by relative
+duality for this regular derived immersion, whose
+exceptional pullback is continuous, and exactness of
+$J$-invariants on the stage. Equivalently use the
+supported perfect model at zero singular support in
+\cite[Sections 4.1 and 5.1]{Rat}. Thus $K\otimes V$
+is compact as well.
+
+On taking the fixed-point trace of $K\otimes V$ in
+$\QCoh$, its function is $\kappa$ times \eqref{twtr},
+where $\kappa=\det(1-F_P)\ne0$ for the coefficient transport
+on $P$. Indeed on the residual class all equations vanish
+and the exterior factors have trivial $J$-action. This
+uses the pointwise evaluation of the $\QCoh$ trace as in
+\cite[Sections 1.4.7 and 1.5.11]{GLR}. One can first
+restrict to a Frobenius-stable regular stage in
+Theorem 1.4.3 there and then to a fixed point, since these
+pullbacks preserve compacts and the stage has the same
+fixed stack. Equality on these residual points suffices
+by \eqref{tw}. Nonvanishing follows from the strict
+weights of positive-degree invariant equations in
+\cite[Lemma 5.1]{Rat}.
+
+
+The trace action takes the compact class of $K\otimes V$
+and the compact class of $N$ to that of $K\otimes V\otimes N$
+by functoriality under the module action. The exterior
+filtration of this last complex multiplies the class of
+$V\otimes N$ by the same $\kappa$. Here $V\otimes N$
+is compact before using the filtration. Cancelling gives
+the first assertion.
+
+For the second, move $V$ across the Hom evaluation
+\[
+       \operatorname{RHom}(M,V\otimes N)
+           \simeq\operatorname{RHom}(V^\vee\otimes M,N).
+\]
+The inverse-transport rule for Hom of \cite[Equation
+(6.3)]{Rat} is respected by dualizing $B$ in the first
+variable, from $f^*V^\vee$ to $V^\vee$. Hence the transpose
+of this insertion takes the test $g_M$ to the compact
+test for $V^\vee\otimes M$ with that structure. The same
+construction gives zero on unrelated geometric components.
+These tests span $U$ by \cite[Proposition 5]{Rt} and
+\cite[Theorem 5.4]{Rat}. Nondegeneracy of the bilinear
+pairing makes the transpose well defined on relations.
+Conjugating it on the two sides gives the required
+Hilbert adjoint on $U$, denoted $b^\dagger$. This does
+not identify $b^\dagger$ with an element of $\cB$.
+\end{proof}
+
+\subsection{Mixed measures with arbitrary insertions}
+Use the fixed set $T$ from Section~\ref{coords} and the
+projection-valued spectral measure $E_T$ for these places.
+The spherical algebra acts by commuting bounded normal
+operators and their adjoints. Write $\beta_T$ for the
+projection of $\beta$ to $T$. For an ambient orbit $O$
+let $P_O$ be the Hilbert projection given at any single
+place by \cite[Theorem 2]{Rt}. Write $O(r)$ for the orbit
+of $\phi$ in the parameter $r$.
+
+\begin{prop}\label{mixed}
+For compact inputs $f,h\in U$ there are continuous complex
+functions $d_{f,h,r}$ on $\Sigma_r$, chosen independently
+of $b$, such that
+\begin{equation}\label{all}
+  (E_T(\cdot)P_O b f,h)=
+       \sum_{O(r)=O}(\beta_T)_*
+                \left(b(a_s)d_{f,h,r}(s)\,d\mu_r(s)\right).
+\end{equation}
+For each $r$ there are countable lists of compact inputs
+$f_{rP}, h_{rQ}$ such that for pairs from these lists
+projected to their common orbit the measures are zero
+between different $r$. For a matching $r$ the sole density
+besides $b(a_s)$ can be taken as
+\begin{equation}\label{mixedtop}
+        p_r(s)c_P(\wt s)\overline{c_Q(\wt s)},\qquad
+                p_r(s)\ne0.
+\end{equation}
+Here $\wt s$ is any lift through a finite central cover
+described in \cite[Section 4]{Pl}. The product is independent
+of lift. For every finite set of distinct points and any
+choice of their lifts, the $c_P$ span all functions on the
+list. The same holds for the $c_Q$.
+\end{prop}
+\begin{proof}
+First take $f=f_N,h=h_M$ on one geometric component.
+The uninserted computation is the sum over stable $J$-orbits
+of the supported Hom character in \cite[Proposition 6.4]{Rat},
+with the hypotheses checked in \cite[Section 5]{Rt}.
+At the several cycles of $T$ use simultaneous frames.
+The quadratic model uses the product of the frame groups,
+one closed frame orbit with stabilizer $J$, and the
+permutation of the frames given by Frobenius. The proof for
+one cycle uses only those properties, finiteness of the
+permutation and purity after returning to a frame. The
+tensor product of the cyclic insertion traces gives
+$\prod_{v\in T}\chi_{D_v}(\beta_v(s))$. This is the
+argument of \cite[Proposition 8]{Pl}. The characters on
+the compact stabilizers converge uniformly by the
+normal and base estimates in \cite[Lemma 6.3]{Rat}.
+They descend to continuous functions on the twisted
+quotient. Testing moments against finite tensor products
+of ordinary Satake characters determines these measures,
+by the self-adjoint character algebra and uniform density
+as in \cite[Proposition 5]{Rt}.
+
+Now use \eqref{twtr}. In the calculation of the supported
+Hom with $V\otimes N$, the new factor is constant on the
+quadratic presentation. It tensors the Hom complex before
+averaging. In the unipotent group cochains the differential
+can change, but the terms are the exterior factors tensored
+with the coefficient complex. The alternating character
+therefore multiplies by the trace on $D$ before the compact
+average. One can perform all calculations on the finite
+layers of the normal filtration, and on the bounded weight
+portions in the base direction, then use uniform absolute
+convergence. An extra finite-dimensional factor only
+changes the constant in those estimates.
+
+
+In the inverse Hom convention the transport on the new
+factor is $V(\alpha)B_\rho=T_D$. Indeed the arrow into
+$f^*V$ is followed by the return along $\alpha$.
+On the orbit of $e$ change $\alpha$ to the chosen
+triple-preserving extension by the same $J$-translation
+as in the frames. This changes $T_D$ on the left by the
+corresponding $D$-matrix. The adjustment fixing $e$ is
+then $\lambda(\sqrt q)$ by \cite[Section 4.2]{Rat}.
+The trace of the added factor is exactly the twisted
+character at $k\lambda(\sqrt q)$ times that transport,
+meaning $\Tr(D(k\lambda(\sqrt q))T_D)$ with the adjusted
+reference extension. If using the lifted grading, an
+additional sign on weight $i$ is $(-1)^i$. It is absorbed
+by $k\mapsto\lambda(-1)k$. This is the \emph{same} change
+on all inserted factors, including each of the geometric
+factors in each spherical cycle. It preserves Haar measure,
+since $\lambda(-1)$ is a central fixed element of $H_r$.
+Performing the change in all densities gives precisely
+$b(a_s)$ in the normalization \eqref{shift}. This proves
+\eqref{all}. For arbitrary compact functions choose finite
+expansions on the two lists of Weil classes once and for all.
+
+For \eqref{mixedtop} choose the compact lifts of the simple
+orbit coefficients on the two sides in
+\cite[Propositions 4.4 and 5.3]{Rat}. At the chosen
+ambient orbit projection only the top terms survive
+by strict dimension drop on the boundary. Different
+geometric classes have zero Hom and different top
+$J$-orbits in the same ambient orbit cannot meet in
+the top contribution. The density on a matching orbit is
+the universal nonvanishing factor of \cite[Lemma 6.5]{Rat}
+times the character on the Clifford-module Hom.
+The latter has the asserted form and finite interpolation
+by \cite[Lemma 5 and Proposition 6]{Pl}. To check the use
+of those arguments here, the Clifford space is the
+degree-one cohomology of the triple weight $-1$ piece
+of $\Lie L$. This piece receives no summand from
+$\Lie Z(L)$. The commutator needed for twisted character
+interpolation is thus the one from the semisimple Lie
+algebra, with actions factoring through $L_{\rm ad}$.
+The symplectic system is unramified on the complete curve,
+so the sign argument of \cite[Theorem 1.4.3 and Section 8]{New}
+applies also to these automorphisms. In particular the
+central kernel of the lifting group acts freely on the
+twisted classes upstairs. Restriction to that central
+character and twisted averaging of ordinary matrix
+coefficients then give all values on a finite list of
+lifts. No finiteness of $Z(L)$ is needed.
+\end{proof}
+
+\subsection{Identification of all central characters}
+For the moment prescribe no character. The case $b=1$ in
+\eqref{all} shows that the projection-valued measure for
+$T$ is absolutely continuous with respect to
+$(\beta_T)_*\mu$, since $U$ is dense. Conversely, if a
+Borel set has zero spectral projection, the mixed measures
+of \eqref{mixedtop} vanish on all its subsets.
+Disintegrate the parameter measure over $\beta_T$.
+On each finite fibre of positive conditional masses
+$w_s$, the matrix of densities on the two lists is
+\begin{equation}\label{matrix}
+             C\diag\big(p_r(s)w_s\big)C^*,
+\end{equation}
+with rows given by evaluation of $c_P$ and zeros on other
+pieces. The two lists are indexed by the same labels and
+the lifts in the product cancel. At a fixed fibre one may
+take an arbitrary lift for each point, since rank is
+unchanged. By interpolation some finite submatrix has
+rank the number of columns. Countability of the lists
+allows these identities simultaneously off a null set.
+This proves equivalence of measure classes. The argument
+applies to every enlargement of $T$.
+
+In particular every polynomial identity among spherical
+operators holds on all parameters, by continuity and
+full support. This also shows $\beta_T$ and $\beta$ have
+identical fibres since $T$ generates the full action.
+For any central adele the local translation operators are
+ordinary spherical operators, invertible with adjoint
+inverse. Their product acts trivially for rational central
+elements and central integral elements. The same relations
+on every parameter give the character $c(s)$ promised in
+Section 1. Its coordinates are continuous. The triple shift
+is invisible to central translations, which correspond
+to one-dimensional representations of $L$.
+
+
+\section{All central fibres}\label{central}
+The reduced connected central torus maps isogenously to
+the abelianization of $G$. The valuations of rational
+characters, summed with degree weights, give the map
+\[
+        \delta:\Lambda\to\Hom(X^*(G),\Z).
+\]
+It has finite kernel and cokernel. The degree-zero class
+group of a curve over a finite field is finite, and the
+finite multiplicative factors of the split centre have
+only integral local points. One can use the lattice
+$\Xi$ of \cite[Lemma 6]{Rt} supported at one place.
+
+Put $\Wt=Z(L)^\circ_{\rm cpt}$. This compact torus is
+identified with the degree twists via the torus dual to
+$G/G_{\rm der}$. On parameters it acts by
+\[
+                t\cdot(\tau,\phi)=(t^{\deg}\tau,\phi).
+\]
+On spherical coordinates this multiplies the value at
+$v$ by $t^{\deg v}$. It preserves $r$ and the quotient
+measure, since on $K_r$ it is ordinary multiplication by
+a central compact element. Pairing with $\delta$ gives
+an isogeny of compact tori
+\[
+     \eta:\Wt\longrightarrow\wh\Xi,\qquad
+      c_\Xi(t s)=\eta(t)c_\Xi(s),
+           \qquad c_\Xi=c|_\Xi
+\]
+where the last notation denotes restriction of the
+characters, not a restriction of the parameter domain.
+A convention reversing right translation reverses the
+degree twist as well.
+
+\begin{lem}\label{slice}
+For every $\chi\in\wh\Xi$ put
+\begin{equation}\label{mu}
+ \int H\,d\mu_\chi=
+ \int_\Sigma
+   \frac{1}{|\ker\eta|}
+   \sum_{\eta(t)=\chi c_\Xi(s)^{-1}}H(t s)\,d\mu(s).
+\end{equation}
+These are full support measures on the fibres
+$\Sigma_\chi$ and disintegrate $\mu$ over Haar probability
+on $\wh\Xi$. For every continuous $H$ on $\Sigma$ the
+integral depends continuously on $\chi$. For a full
+central character $\omega$ over $\chi$, take
+$\mu_\omega=\mu_\chi|_{\Sigma_\omega}$.
+\end{lem}
+\begin{proof}
+The isogeny is a finite covering. Local sections show
+joint continuity of the finite average in $(s,\chi)$,
+and compactness gives continuity of the integral.
+For a relatively open neighborhood in a fibre, take a
+nonnegative continuous test supported in an ambient open
+and positive at a point of the neighborhood. In the
+average for this point one of the roots is the identity.
+The average is therefore positive on an open set of
+positive $\mu$-measure. This proves full support. Integrating
+in $\chi$ simply averages $H(t s)$ in $t$ by Haar probability.
+Invariance of $\mu$ proves disintegration. The full character
+fibres in a $\chi$ fibre are clopen, since $\Lambda/\Xi$
+is finite.
+\end{proof}
+
+\subsection{On the function side}
+Let
+\[
+       q_\chi f(g)=\sum_{\xi\in\Xi}\chi(\xi)^{-1}f(g\xi).
+\]
+It maps $U$ onto $U_\chi$ and intertwines spherical
+operators. Its kernel is generated by
+$(R_\xi-\chi(\xi))f$, by the free lattice action and a
+choice of representatives. Both $b$ and $b^\dagger$ commute
+with the translations, since $b$ commutes with spherical
+operators and this algebra is closed under Hilbert adjoints.
+So both descend. For representatives of finitely many orbits
+the functions $q_\chi f$ are finite Fourier sums and the
+orbit masses are constant along translates.
+
+For any spherical polynomial $P$ in the chosen generators
+and their adjoints, the function
+\[
+       \chi\longmapsto
+       (P q_\chi b f,q_\chi h)_\chi
+\]
+is continuous. Parseval gives its integral as $(P b f,h)$.
+After multiplying by a character of $\wh\Xi$ the integral
+is given by the corresponding extra translation on $f$.
+This proves, in particular, that $b^\dagger$ descends
+as the adjoint on the compact domain for every $\chi$.
+Here equality of Fourier coefficients of continuous
+functions gives equality everywhere. It also proves the
+analogue of \eqref{all} for every $\chi$, with
+$q_\chi f,q_\chi h$ and with $\mu_r$ replaced by
+$\mu_\chi|_{\Sigma_r}$. Indeed on the right continuity
+comes from Lemma~\ref{slice}, and the extra translation
+is multiplication by $c_\Xi(s)(\xi)$, exactly the same
+Fourier test. To include $P_O$ in this argument one can
+first sum over the orbits and then use the disjoint compact
+sets at one place.
+
+
+For clarity, the operators on each $\cH_\chi$ are bounded
+normal spherical operators, by convolution with compact
+support on the unitary quotient. Equality of all polynomial
+moments is equality of measures on the union of its compact
+spectrum and the compact parameter image, by conjugation
+stability and separation. Density of compact vectors then
+puts the spectrum in that image, and cutoff by an orbit
+is a spectral projection on that spectrum. Finally for a
+full character over $\chi$ the orthogonal projection is
+\[
+      \frac{1}{[\Lambda:\Xi]}\sum_{z\in\Lambda/\Xi}
+                   \omega(z)^{-1}R_z
+\]
+using any lifts in the summands. Its scalar value is
+the corresponding characteristic function of the
+parameter fibre. Let $q_\omega$ denote the composite of
+$q_\chi$ with this projection. Thus \eqref{all} holds
+with $q_\omega f,q_\omega h,\mu_\omega$ and the
+\emph{same} continuous densities defined on the original
+pieces, evaluated on this fibre. It also holds with
+$\omega$ replaced by $\chi$. This conclusion is for each
+character, with no exceptional set. No assertion of
+pointwise continuity in the spherical spectral variable
+was needed.
+
+\section{Totality and the matrix field}
+We use $q_\omega$ for any of the three cases, with the
+identity in the unprescribed case.
+
+\begin{lem}\label{total}
+Both projected lists
+\[
+      P_O q_\omega f_{rP},\qquad P_O q_\omega h_{rQ},
+                       \qquad O(r)=O,
+\]
+have dense spherical span in $P_O\cH_\omega$. Moreover
+the spherical fibre dimensions are essentially bounded.
+\end{lem}
+\begin{proof}
+The compact space $U_\omega$ is finite over $\HH_v$
+by surjectivity of $q_\omega$ and \cite[Lemma 6]{Rt}.
+Thus a direct integral over a finite measure of maximal
+type has almost all its fibres spanned by the images
+of finitely many generators, with the dimension bounded
+by their number.
+
+The two approximations of \cite[Lemma 9]{Pl} hold on
+the original parameter space with uniform errors
+\emph{before pushforward}. More precisely take a compact
+input from one geometric component, on either the covariant
+or the opposite list of all Weil classes. For each stable
+$J e$ of ambient type $O$, act on the input by the dual
+of the order $m$ thickening of the closure of $J e$
+on the covariant side, or the ordinary thickening on the
+opposite side. These are perfect operations on the
+curved models. In both cases the paired Hom has the same
+dual-thickening factor by tensor-Hom adjunction. For every
+fixed opposite test the difference on the top orbit between
+this and the full supported character is bounded uniformly
+on the compact stabilizer by a constant times
+\[
+            \sum_{n\ge m}\binom{n+c-1}{c-1}q^{-n},
+        \qquad c=\dim(\Lie J/[\Lie J,e]).
+\]
+There is no tail for $c=0$ and $m\ge1$. The estimate includes
+the central variables by \cite[Sections 5 and 7]{Rt}.
+All smaller ambient types disappear after $P_O$.
+The projected approximants are in the linear span of
+the corresponding top list by orbit trace spanning on
+the covariant and opposite categories in
+\cite[Sections 5.2--3]{Rat}. On the opposite side this
+means that any difference supported below the desired
+orbit pairs to zero there against every input. It follows
+from the common-support formula and remains true
+after $q_\omega$ by Section~\ref{central}.
+
+Applying the conditional formula now keeps these errors
+uniformly small in total variation, since \eqref{mu}
+averages and the conditional masses are bounded by
+$\mu(\Sigma)$. In using this fact we take the unexpanded
+thickening classes for their character calculations. We
+use the expression as linear combinations of top classes
+only for membership of their projections in the stated
+span. This avoids any need for uniform bounds on the
+coefficients of those linear combinations.
+For the second list take complex conjugates of the
+paired scalar measures to reverse the two Hilbert inputs.
+
+Test against the finite list of generators in the first
+paragraph. Total variation convergence gives $L^1$
+convergence of the scalar products in the direct integral,
+and then almost everywhere convergence on a common
+subsequence. Where the generators span, the scalar products
+determine convergence of the vectors since the fibres are
+finite dimensional. Doing this for a finite generating set
+on the approximated side shows that each list spans almost
+every fibre. Thus the closed spherical span is the whole
+summand.
+\end{proof}
+
+
+\subsection{Recovering the common coordinates}
+The proof of equivalence of measure classes using
+\eqref{matrix} now works for $\mu_\omega$ and $q_\omega$
+on the two lists. Hence take $\nu_\omega$ as the base
+measure for a spectral representation, using $\beta_T$
+to identify its image with the full joint spectrum.
+The image is the whole spectrum by compactness, continuity
+and full support.
+
+Take the densities of the measures for the two projected
+lists with respect to $\nu_\omega$. Almost everywhere the
+uninserted matrix is at once \eqref{matrix}, with the
+new conditional weights, and the matrix of scalar products
+between two spanning lists in the Hilbert fibre $V_y$.
+Fix a fibre where these assertions hold and suppress $y$.
+Write $\mathcal I$ for finite formal linear combinations
+of the first list and $\mathcal J$ for the space of
+sequences indexed by the second. Let
+\[
+ u:\mathcal I\to V_y,\qquad v:V_y\to\mathcal J
+\]
+send combinations to the corresponding vectors and take
+scalar products against the second list respectively.
+The Hilbert pairing is linear in the first variable.
+By Lemma~\ref{total}, $u$ is onto and $v$ injective.
+Let $A:\mathcal I\to\C^{D_y}$ evaluate the $c_P$, with
+zeros on unrelated components, and let
+$B:\C^{D_y}\to\mathcal J$ be the map using the nonzero
+weights $p_r(s)w_s$ and the conjugated test evaluations.
+By interpolation $A$ is onto and $B$ injective. Thus
+\begin{equation}\label{uv}
+                             vu=BA
+\end{equation}
+gives $\ker u=\ker A$, hence a linear isomorphism
+$J_y:V_y\to\C^{D_y}$ specified by $J_y u=A$.
+The dimensions agree on almost every fibre. By disintegration
+of $L^2(\Sigma_\omega,\mu_\omega)$ and measurable
+orthonormal bases this proves part 1 of Theorem~\ref{main}.
+This argument for the unitary equivalence uses the dimensions,
+without assuming $J_y$ is isometric.
+
+We explain how to recover an operator on the fibre.
+Choose a countable vector space basis of $U_\omega$,
+enlarging the list of sections with the two lists used above.
+Include the images of this basis under generators of $\cB$
+and their adjoints on $U_\omega$. Work with representatives
+respecting all elementary linear combinations on this
+countable list, by expanding them in the basis. For an algebra
+generator $b$ we have pointwise, almost everywhere,
+\begin{equation}\label{adj}
+                  ((b f)_y,h_y)=(f_y,(b^\dagger h)_y).
+\end{equation}
+Indeed the two scalar spectral measures are equal by
+moving $b$ across the pairing after multiplying by any
+spherical polynomial. This uses commutation on the
+compact domain and uniqueness from the moments. We may impose
+the equalities on all pairs of basis vectors simultaneously
+and hence on their entire span at the given point. Since
+the test sections span the fibre, every relation on
+the $f_y$ is a relation on the $(b f)_y$.
+This gives a well-defined matrix $T_b(y)$ with
+$(b f)_y=T_b(y)f_y$. The same reasoning works on all
+orbit projections by restriction of the spectral measure.
+The field is measurable, by selection of the first basis
+from a spanning list and inversion of a finite matrix on
+the measurable sets of fixed choices.
+
+For the inserted matrix, Proposition~\ref{mixed} and
+Section~\ref{central} give
+\[
+     v T_b(y)u=B\,\diag(b(a_s))_{s\in D_y}\,A .
+\]
+By \eqref{uv} we have $v=B J_y$. Injectivity on the left
+and surjectivity on the right give \eqref{diag}. This proves
+simultaneous diagonalization for the generators and
+therefore for every element of $\cB$, with one exceptional
+null set. All coordinate choices can be made measurably.
+Indeed a continuous finite-to-one map of compact metric
+spaces admits Borel enumeration of the fibres. To see
+this, use a countable collection of compact balls whose
+interiors form a base. For each ball, the locus of fibres
+meeting it in exactly one point is Borel. Nonemptiness
+is closed, and meeting it in at least two points is the
+countable union of the closed conditions of having a
+pair with distance at least $1/n$. The unique point on
+that locus is Borel by testing membership in compact
+subsets of the ball. Every point of a finite fibre is
+obtained in this way. Delete repeats in enumeration order.
+Use the conditional weights
+to keep their positive subset. Lifts to the finite
+central class cover can be selected in the same manner,
+and solving $J_y u=A$ only uses the selected finite basis.
+
+\subsection{The graph of an insertion}
+On the maximal domain of square-integrable fields $z$
+with $T_b z$ square-integrable the matrix multiplication
+operator is closed. This follows by extracting a common
+pointwise convergent subsequence of both components of a
+sequence converging in the product Hilbert space, then
+using continuity of each finite matrix. It extends the
+operator on $U_\omega$. To prove equality with its closure,
+let $(z,T_b z)$ be orthogonal to the graph on that compact
+domain. Testing with every spherical polynomial multiple
+of a compact $f$ gives vanishing of the measure with density
+\[
+                   (z_y,f_y)+(T_b(y)z_y,T_b(y)f_y).
+\]
+The density is integrable by Cauchy--Schwarz, and polynomials
+are uniformly dense in continuous functions on the compact
+joint spectrum. Apply this to a countable spanning list of
+sections. On almost every fibre the resulting functional
+vanishes on a spanning set, hence on $z_y$ itself.
+It follows that $\|z_y\|^2+\|T_b(y)z_y\|^2=0$.
+This proves graph density and part 2. In particular the
+same compact domain is a core for every insertion. The
+same argument with a finite sum of graph terms gives
+simultaneous approximation for any finite list.
+
+
+\section{Which lines are discrete?}
+First consider the action of $\Wt$ on $\Sigma$. Every
+stabilizer is finite since it lies in $\ker\eta$. Also
+\begin{equation}\label{mass}
+          \mu_\chi(\{s\})>0\quad\Longleftrightarrow\quad
+                      \mu(\Wt s)>0\qquad(s\in\Sigma_\chi).
+\end{equation}
+In \eqref{mu} the integrand for a singleton is zero outside
+$\Wt s$ and at least $1/|\ker\eta|$ on that orbit. The same
+criterion holds after restricting to a full character
+fibre containing $s$.
+
+Work in $K_r$ and write $k$ for a representative of $s$.
+The inverse image of $\Wt s$ in this group is one orbit
+for $\Wt\times K_r$ acting by
+\[
+                    (t,u)k=t u k\theta(u)^{-1}.
+\]
+Its stabilizer projects into the finite stabilizer in $\Wt$,
+so has dimension the dimension of the twisted centralizer
+$K_r^{\Ad(k)\theta}$. The latter is a compact form of
+$Z_L(\tau,\phi)$ by the construction in Section~\ref{coords}.
+The orbit is a closed submanifold. Its Haar measure is
+positive exactly when it has full dimension, that is, when
+\[
+             \dim Z_L(\tau,\phi)=\dim \Wt
+\]
+using complex dimension on the left and real dimension on
+the right. This is \eqref{ell}. Without fixing a character
+the same argument uses the orbit of $K_r$ alone and gives
+finiteness of $Z_L(\tau,\phi)$ instead.
+
+A spherical atom comes only from parameter atoms because
+every fibre is finite. Conversely each parameter atom gives
+a spherical atom, with its contribution present in
+$D_y$. An almost everywhere statement for $\nu_\omega$
+holds at every one of its atoms. Thus \eqref{diag} and
+Lemma~\ref{separate} give exactly the stated joint lines,
+all in the domains of the closed operators. These are
+discrete automorphic multiplicities at the specified level.
+Indeed by spherical Satake and restricted tensor products
+a joint spherical character specifies one irreducible
+spherical restricted tensor product. The invariant line
+is one dimensional in each copy. Equivalently, a spherical
+eigenvector generates a copy by its positive-definite
+matrix coefficient, determined on each double coset by
+the eigenvalue and volume. Orthogonal eigenvectors for
+the same character generate orthogonal copies by that
+same double coset calculation. This proves part 3.
+\hfill$\square$
+
+\subsection{A compact-domain consequence}
+The common local finiteness space in $U_\omega$ for the
+spherical operators is finite dimensional. Indeed this is
+true already at one place by finite generation and the
+Noetherian argument of \cite[Section 5]{Pr}. It is stable
+under $\cB$, which commutes with those operators. Its
+vectors are in the discrete summand and its action of
+$\cB$ splits into a subset of the lines of part 3, since
+the joint matrices have simple characters. In particular
+there are no nontrivial generalized eigenspaces on this
+compact locally finite space. This argument does not require
+that every discrete line have compact support modulo $\Xi$.
+
+\subsection{A criterion for boundedness}
+The matrices need not be represented in orthonormal
+coordinates by the calculation above. With $G_y$ the Gram
+matrix of the inverse images under $J_y$ of the coordinate
+basis and $D_b(y)$ the diagonal in \eqref{diag}, a necessary
+and sufficient condition for boundedness with norm at most
+$M$ is
+\[
+                 D_b(y)^*G_yD_b(y)\le M^2G_y
+                       \qquad\text{almost everywhere}.
+\]
+Sufficiency follows by integration. Necessity follows by
+testing on measurable sections over any failure set. One
+may take a rational complex vector in the selected coordinates
+on a fixed dimension stratum, and restrict to a subset of
+finite positive measure with bounded input and output norms.
+Part 2 supplies the full graph domain needed in this argument.
+Normality of all bounded generators would in particular
+force orthogonality of the distinct joint lines. We do not
+obtain such a bound or orthogonality from the eigenvalues.
+
+
+\section{Checks and open issues}
+\paragraph{A split torus.}
+For $G=\mathbb G_m$ the space of bundles is $\operatorname{Pic}(X)$ and
+all point masses are equal. Fixing a degree-one translation
+leaves the finite degree-zero class group. Fixing a full
+character leaves a line. On the parameter side the only
+triple is trivial and its joint centralizer is the entire
+dual torus. Thus the unprescribed measure has no atoms and
+every point of a prescribed fibre is atomic. More generally
+fixing a degree-$d$ translation introduces all $d$ roots
+in \eqref{mu}, in agreement with ordinary Fourier analysis.
+The finite translation subgroup in degree zero must also
+be prescribed to obtain the one-line assertion for a full
+character.
+
+\paragraph{Why the conditional masses matter.}
+When an atom of a finite-to-one image also lies on the image
+of a positive-dimensional family with nonatomic measure,
+the latter contributes zero conditional mass at that atom.
+The dimension counts only positive weights in
+\eqref{matrix}. Counting all points in the set-theoretic
+fibre would give a wrong answer. Likewise the rank calculation
+uses both lists of tests. Cancellation in a single scalar
+matrix coefficient does not detect absence of a parameter.
+
+\paragraph{Status.}
+The results rely on \cite{Rt,Pl} and their geometric inputs.
+Particularly important checks are the Frobenius-equivariant
+retraction and tensor rule of Section~\ref{insertion}, the
+two compact spanning arguments, and the uniform estimate
+before disintegration. The paper concerns the geometric
+action on the trace at hyperspecial level. Rationality of
+that entire action, comparison with ramified decompositions
+and full geometric occurrence in bad characteristic remain
+separate problems.
+
+The accompanying Lean files prove algebraic recovery of
+common coordinates, descent to linear operators from a
+separating adjoint pairing, simple diagonal lines, the
+continuous extension step from scalar measure identities
+and the pointwise graph-totality argument. The finite
+computations in \texttt{check\_direct.py} test the
+normalizations and failure modes. Neither check establishes
+the geometric or direct integral inputs.
+
+\begingroup\small
+\begin{thebibliography}{99}
+\bibitem{Exc} D. Gaitsgory, K. Lin and W. Reeves,
+\href{https://arxiv.org/abs/2602.11343}{On the excursion algebra}.
+\bibitem{GLR} D. Gaitsgory, V. Lafforgue and S. Raskin,
+\href{https://arxiv.org/abs/2603.26925}{Tempered vs generic
+automorphic functions and the canonical filtration on
+automorphic functions}.
+\bibitem{New} Same authors,
+\href{https://arxiv.org/abs/2612.29494}{The unramified
+Arthur--Ramanujan conjecture}.
+\bibitem{Rat} OpenAI,
+\href{https://github.com/openai/math/blob/25d68c071b4859f800ddbe07a3d51f37830104d2/preprints/Rationality-of-the-Canonical-Unramified-Arthur-Filtration-September-24-2026/paper.pdf}{Rationality of the canonical unramified
+Arthur filtration}, 24 September 2026.
+\bibitem{Pr} Companion draft,
+\href{https://github.com/arhancanli/langlands-research/blob/a2a10be/claims/projection.pdf}{The compact Arthur filtration and spectral projections},
+22 December 2026.
+\bibitem{Pl} Companion draft,
+\href{https://github.com/arhancanli/langlands-research/blob/0ee49ee/claims/plancherel.pdf}{Joint spherical multiplicities from Arthur parameters},
+22 December 2026.
+\bibitem{Good} Companion draft,
+\href{https://github.com/arhancanli/langlands-research/blob/759bd5e/claims/good.pdf}{Hecke-lisse Langlands at every good prime},
+22 December 2026.
+\bibitem{Rt} Companion draft,
+\href{https://github.com/arhancanli/langlands-research/blob/d9fc2c3/claims/retained.pdf}{The Arthur filtration at every prime},
+22 December 2026.
+\end{thebibliography}
+\endgroup
+\end{document}

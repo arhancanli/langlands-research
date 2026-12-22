@@ -1,0 +1,3 @@
+Central Fourier pairs 9071 fibres 643 missing normalizations detected 4677
+Simultaneous coordinate identities 900 non-normal examples 675 norm lower bounds 200
+Atom and grid collisions 1710

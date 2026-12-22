@@ -109,6 +109,10 @@ Hecke jets max relative 1.29e-14, wrong phase 1.85
 Fricke jets max relative 2.3e-15
 angular Mellin relative 3.02e-12, quadrature estimate 2.6e-13
 lower translates max 6.23e-14, local polynomial 7.57e-16, wrong dual phase 0.222
+## check_direct.py
+Central Fourier pairs 9071 fibres 643 missing normalizations detected 4677
+Simultaneous coordinate identities 900 non-normal examples 675 norm lower bounds 200
+Atom and grid collisions 1710
 ## check_discrete.py
 Exhaustive finite grids: {'systems': 24747, 'elliptic': 136, 'classes': 25532, 'symmetries': 16146, 'changed': 521}
 Odd orthogonal dual: {'systems': 82623, 'elliptic': 21, 'classes': 83395, 'symmetries': 28991, 'changed': 80}

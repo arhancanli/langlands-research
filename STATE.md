@@ -1,8 +1,10 @@
-# Langlands status, 22 December 2026, 16:39 Dubai
+# Langlands status, 22 December 2026, 16:57 Dubai
 
 These notes distinguish research proposals from formally replayed results. See [the research scope](PROGRAM.md) and the [arithmetic literature updates](GLOBAL.md).
 
 ## New candidates for review
+
+[Excursion operators in the unramified spectrum](claims/20261222-direct.md) proposes a Plancherel description for split connected reductive groups with each unitary central character and a simultaneous diagonalization of the geometric excursion action in measurable coordinates. It retains the geometric occurrence condition at bad primes.
 
 [The Arthur filtration at every prime](claims/20261222-retained.md) proposes rationality, compact intersection and density for the spectral Arthur filtration at every prime for split connected reductive groups. It gives the discrete comparison for semisimple groups. At bad primes the multiplicity count retains an occurrence condition.
 
