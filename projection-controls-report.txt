@@ -1,0 +1,5 @@
+Normal characters checked on 424 signed multisets including rank zero
+Inverse-weight negative controls passed for four rank-one examples
+Twisted indicators checked at 1584 subset-element pairs for C4, S3 and D8
+Non-invariant singleton negative control passed
+Degenerating two-vector frame verified for 128 cutoffs

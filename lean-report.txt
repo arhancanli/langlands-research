@@ -1,7 +1,7 @@
 Lean (version 4.35.0, arm64-apple-darwin24.6.0, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)
 56a005855ea17e0b0958f73ec801ae140b0a1679
-Compiled 327 source modules, selected 1512 theorems
-Replaying 83320 declarations from an empty kernel at trust level 0
+Compiled 332 source modules, selected 1537 theorems
+Replaying 83426 declarations from an empty kernel at trust level 0
 Axioms [Classical.choice, Quot.sound, propext]
 PASS QV.Angular.ClassData.rapid
 PASS QV.Angular.Classes.abs_conv
@@ -1124,6 +1124,31 @@ PASS QV.Probe.summable_coeff
 PASS QV.Probe.translate_weight
 PASS QV.Probe.weight_pos
 PASS QV.Probe.weighted_coeff
+PASS QV.Projection.atom_in_range
+PASS QV.Projection.atom_surjective
+PASS QV.Projection.convolution_abs
+PASS QV.Projection.convolution_mass
+PASS QV.Projection.cut_convergence
+PASS QV.Projection.cut_integral
+PASS QV.Projection.cut_measurable
+PASS QV.Projection.cut_sq
+PASS QV.Projection.dominating_sum
+PASS QV.Projection.dual_thickening_uniform
+PASS QV.Projection.entry_fixed
+PASS QV.Projection.finite_of_local
+PASS QV.Projection.frame_density
+PASS QV.Projection.frame_embedding
+PASS QV.Projection.frame_subsequence
+PASS QV.Projection.indicator_count
+PASS QV.Projection.indicator_trace
+PASS QV.Projection.intertwines
+PASS QV.Projection.normal_bound
+PASS QV.Projection.normal_mass
+PASS QV.Projection.normalized_bound
+PASS QV.Projection.normalized_mass
+PASS QV.Projection.translate_bijective
+PASS QV.Projection.trimmed_sequence
+PASS QV.Projection.twisted_trace
 PASS QV.Pure.act_comm
 PASS QV.Pure.at_top
 PASS QV.Pure.bracket_at_zero

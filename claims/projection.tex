@@ -1,0 +1,382 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=29mm,top=27mm,bottom=27mm,headheight=14pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs,xcolor,fancyhdr,microtype,enumitem}
+\definecolor{ink}{HTML}{172940}
+\definecolor{teal}{HTML}{086A68}
+\usepackage[colorlinks=true,linkcolor=teal,urlcolor=teal,citecolor=teal,pdftitle={The compact Arthur filtration and spectral projections},pdfauthor={Research draft}]{hyperref}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\footnotesize\color{teal}\textsc{Langlands research}\enspace / \enspace Unramified comparison}
+\fancyhead[R]{\footnotesize\color{ink}Review draft \enspace 22 December 2026}
+\fancyfoot[L]{\footnotesize\color{ink}The compact Arthur filtration and spectral projections}
+\fancyfoot[R]{\footnotesize\color{ink}\thepage}
+\renewcommand{\headrulewidth}{0.35pt}
+\setlength{\parskip}{3pt}
+\setlength{\parindent}{1em}
+\setlist{itemsep=3pt,topsep=4pt,leftmargin=1.6em}
+\setlength{\emergencystretch}{1.8em}
+\allowdisplaybreaks[2]
+\newtheorem{thm}{Theorem}
+\newtheorem{lem}[thm]{Lemma}
+\newtheorem{cor}[thm]{Corollary}
+\newtheorem{prop}[thm]{Proposition}
+\newcommand{\A}{\mathbb A}
+\newcommand{\C}{\mathbb C}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\OO}{\mathcal O}
+\newcommand{\GL}{\mathrm{GL}}
+\newcommand{\authnote}[1]{{\small\noindent\color{teal}#1\par}}
+\newcommand{\F}{\mathbb F}
+\newcommand{\SL}{\mathrm{SL}}
+\newcommand{\SO}{\mathrm{SO}}
+\newcommand{\Sp}{\mathrm{Sp}}
+\newcommand{\cusp}{\mathrm{cusp}}
+\newcommand{\disc}{\mathrm{disc}}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\LL}{\mathcal L}
+\newcommand{\bC}{\mathcal C}
+\newcommand{\U}{\mathbb U}
+\newcommand{\Spec}{\operatorname{Spec}}
+\newcommand{\Hom}{\operatorname{Hom}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\rank}{\operatorname{rk}}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\cO}{\mathcal O}
+\newcommand{\inv}{^{-1}}
+\newcommand{\mt}{\mathfrak m}
+\newcommand{\Frob}{\operatorname{Frob}}
+\newcommand{\ch}{\operatorname{ch}}
+\newcommand{\Tr}{\operatorname{tr}}
+\newcommand{\vol}{\operatorname{vol}}
+\newcommand{\wh}{\widehat}
+\newcommand{\Nil}{\mathcal N}
+\newcommand{\suppo}{\operatorname{Supp}}
+\newcommand{\im}{\operatorname{im}}
+\newcommand{\cH}{\mathcal H}
+\newcommand{\Sym}{\operatorname{Sym}}
+\newcommand{\RHom}{R\mathcal Hom}
+\newcommand{\Lie}{\operatorname{Lie}}
+\newcommand{\wt}{\widetilde}
+\newcommand{\gr}{\operatorname{gr}}
+\newcommand{\lf}{\mathrm{lf}}
+\newcommand{\red}{\mathrm{red}}
+\newcommand{\ad}{\mathrm{ad}}
+\newcommand{\TV}{\mathrm{TV}}
+\newcommand{\rk}{\operatorname{rk}}
+\begin{document}
+\begin{center}
+{\Large\bfseries\color{ink}The compact Arthur filtration and spectral projections\par}
+\medskip
+{\small\color{teal}Unramified automorphic functions on curves over finite fields}
+\end{center}
+\authnote{Research draft for independent review, 22 December 2026. The proof relies on the recent preprint \cite{Rat}, including its construction of measures.}
+
+\begin{abstract}
+We propose a comparison of the canonical filtration of compact automorphic functions with the orthogonal decomposition by Arthur orbits. We work with split connected semisimple groups under the characteristic conditions of restricted geometric Langlands. The bilinear measures in the rationality theorem of OpenAI give the compact intersection. To prove density, we act on a curved representative by the duals of infinitesimal neighborhoods of a nilpotent orbit closure. Their normal characters tend to one. Convergence of the resulting matrix coefficients in total variation suffices, by finite generation at one place. Finally a twisted character of a finite component group selects the atomic part of an orbit coefficient. This gives a proposed inverse on the discrete spectrum to the map of Gaitsgory, Lafforgue and Raskin.
+\end{abstract}
+
+\section{Statements}
+
+Let $X/\F_q$ be a smooth projective geometrically connected curve. Write $G$ for a split connected semisimple group and $L$ for its complex Langlands dual. Assume \cite[Assumption 1.1]{Rat}. In brief, over $\overline{\F}_q$ one requires an invariant nondegenerate symmetric form on $\Lie G$ remaining nondegenerate on all Levi Lie centers, Chevalley restriction for the Lie algebra of each Levi, Levi scheme centralizers of semisimple Lie elements, and containment of nilpotent Lie elements in parabolic radicals over every extension field as specified there. The comparison concerns everywhere hyperspecial level. It allows any genus.
+
+Let $S$ be the set of isomorphism classes in $\operatorname{Bun}_G(\F_q)$. Put
+\[
+    A=\C_c(S),\qquad
+    \cH=L^2(S),\qquad
+    [f,g]=\sum_{b\in S}\frac{f(b)g(b)}{|\operatorname{Aut}(b)|},
+    \qquad (f,g)=[f,\overline g].
+\]
+We use the same measure in $\cH$. For $Y$ a lower set in the closure order of nilpotent $L$-orbits in $\Lie L$, write $F_Y\subset A$ for the canonical filtration of \cite[Sections 2.3 and 2.7]{GLR}. It is obtained from the trace of Frobenius on the category with the specified singular support, with coefficients transported by $\overline{\Q}_\ell\simeq\C$, $\ell\nmid q$. We identify $Y$ with its union of orbits. The rationality and coefficient independence of these spaces are results of \cite[Theorem 1.2 and Section 7]{Rat}.
+
+At a closed point $v$, write $r=q^{\deg v}$. For an orbit $O$, let $\phi:\SL_2\to L$ be a triple for a representative and put
+\begin{equation}\label{eq:sets}
+ B_{v,O}=\left\{\left[\phi(\diag(\sqrt r,1/\sqrt r))k\right]:
+ k\in Z_L(\phi)_{\rm cpt}\right\},\qquad B_{v,Y}=\bigcup_{O\subset Y} B_{v,O}
+\end{equation}
+in the space $L/\!/L$ of semisimple classes. We include all components of a maximal compact subgroup and use positive square roots for normalized Satake. Write $B_v$ for the union over all orbits. Let $\HH_v$ be the spherical Hecke algebra. For $D$ an algebraic representation of $L$, denote the corresponding operator by $T_D$ at the chosen place. We regard its eigenvalue function as the character $\chi_D$.
+
+\newpage
+\begin{thm}[Proposed comparison]\label{thm:main}
+With the assumptions above, the following hold.
+\begin{enumerate}
+\item The space $\cH$ is the orthogonal direct sum of spaces $\cH_O$ characterized by the condition that the spectrum at every $v$ on $\cH_O$ is contained in $B_{v,O}$.
+\item For every $Y$, with $\cH_Y=\bigoplus_{O\subset Y}\cH_O$,
+\begin{equation}\label{eq:intersect}
+             A\cap\cH_Y=F_Y,\qquad
+             \overline{F_Y}^{\,\cH}=\cH_Y.
+\end{equation}
+In particular projection to $\cH_O$ induces an injection with dense image
+\[
+             \pi_O:\gr_O A=F_{\overline O}/F_{\overline O\setminus O}
+                         \longrightarrow\cH_O .
+\]
+\item The same map identifies the locally Hecke-finite part of $\gr_O A$ with the discrete spectrum in $\cH_O$. In fact projection to any one-place atom carries $\pi_O(\gr_O A)$ into itself.
+\end{enumerate}
+\end{thm}
+
+These are the comparisons in \cite[Conjectures 3.1.7, 3.3.2, 3.3.3 and 3.3.9]{GLR} in the scope stated above. The argument uses no conjectural list of cuspidal or residual representations. Its principal input is \cite{Rat}, in particular the local models, the construction of the measures in Section 6 and the support criterion there. We do not require the removal of the prime on the union of geometric components in that reference.
+
+\subsection*{How the proof works}
+For a single $v$ the support criterion identifies the intersection in \eqref{eq:intersect}. The converse approximation problem is distinct. A dense test space can have zero intersection with one of two orthogonal summands. We construct approximations whose matrix measures converge on the required summand, against all compact tests at once. The norm of the approximations outside that summand is irrelevant. This gives density at each $v$, hence independence of the summands from $v$. For a discrete value we construct a compact lift on the orbit quotient itself.
+
+\section{Reading the measures in the Hilbert space}
+Fix $v$, and in this section omit it from the $B$'s. By \cite[Theorem 6.1]{Rat}, for every $f,g\in A$ there is a finite complex measure $\nu_{f,g}$ on $B$ with
+\begin{equation}\label{eq:detector}
+        [T_D f,g]=\int_B\chi_D\,d\nu_{f,g},\qquad
+        f\in F_Y\ \Longleftrightarrow\
+        \supp\nu_{f,g}\subset B_Y\quad\text{for all }g\in A.
+\end{equation}
+Here and below the support criterion for $f$ quantifies over the second input. The measure is bilinear in the inputs. At this stage we do not assume any positivity of the measures.
+
+\begin{lem}\label{lem:identify}
+The spectral measure $E_v$ of $\HH_v$ on $\cH$ is supported on $B$ and
+\[
+                  \nu_{f,g}(\cdot)=(E_v(\cdot) f,\overline g).
+\]
+Consequently $F_Y=A\cap E_v(B_Y)\cH$ and $F_Y$ is $\HH_v$-stable.
+\end{lem}
+\begin{proof}
+Use bounded right convolution on the automorphic quotient. The operators commute, their adjoints belong to the same algebra and $T_D^*=T_{D^\vee}$. The spectral theorem gives a compact joint spectrum $K$ in $L/\!/L$, using finitely many algebra generators. At every point of $K$ one has $\overline{\chi_D}=\chi_{D^\vee}$. This is also true on $B$. Indeed the compact factor in \eqref{eq:sets} commutes with the positive diagonal factor, and an element of the triple inverts the latter while preserving the former. The sets $B_O$ are compact and disjoint by \cite[Lemma 3.1.3]{GLR} or \cite[Lemma 7.1]{Rat}.
+
+The character algebra contains constants and separates points. On the compact union $K\cup B$ it is closed under complex conjugation, so it is uniformly dense by Stone--Weierstrass. Extend both measures by zero to this union. Equality of character integrals implies equality of the measures. Since $A$ and $\overline A$ are dense, the projection outside $B$ is zero. For a vector in $A$, testing against $\overline g$ for all $g\in A$ now gives the intersection assertion. Stability follows since convolution preserves compact support and commutes with $E_v$.
+\end{proof}
+
+We use a finite multiplicity consequence of \cite[Proposition 1]{Xue}. The space $A$ is finite as a module over $\HH_v$ at each one place. The split semisimple case takes the central lattice to be trivial. The result transports from a finite extension of $\Q_\ell$ to $\C$ in the point basis. The same finite generation holds over the rational Hecke algebra for rational compact functions, by faithful scalar extension. For the latter observation take the finitely many point functions occurring in generators after extension and descend surjectivity. The algebra $\HH_v$ is Noetherian by Satake.
+
+\begin{lem}[Convergence of finitely many tests]\label{lem:frame}
+Let $D_0\subset B$ be both open and closed in $B$ and put $P=E_v(D_0)$. Suppose $U\subset A$ is a linear $\HH_v$-submodule. Choose $\HH_v$-generators $h_1,\ldots,h_m$ for $A$. For $f\in A$, suppose some sequence $u_n\in U$ satisfies
+\begin{equation}\label{eq:tv}
+   \left\|(\nu_{u_n,\overline{h_i}}-\nu_{f,\overline{h_i}})|_{D_0}\right\|_{\TV}
+                      \longrightarrow 0\qquad (1\le i\le m).
+\end{equation}
+Then $Pf\in\overline{P U}^{\,\cH}\subset\overline U^{\,\cH}$.
+\end{lem}
+\begin{proof}
+The second inclusion holds by uniform approximation of $\mathbf1_{D_0}$ on $B$ by characters. Realize $\cH$ over a finite measure of maximal type as a direct integral of Hilbert spaces $E(t)$ with scalar action of $\HH_v$. We may take the sum of the scalar measures of the $h_i$, since their polynomial translates span densely. Almost everywhere the fields $h_i(t)$ span $E(t)$. Indeed their finite span is closed in each fiber and has measurable orthogonal projection by Gram--Schmidt on the finitely many rank strata. Its orthogonal complement is orthogonal to the dense polynomial span. In particular the dimensions are at most $m$.
+
+By Lemma~\ref{lem:identify}, \eqref{eq:tv} is convergence in $L^1(D_0)$ of each of the scalar products against $h_i(t)$. Pass to a subsequence converging almost everywhere for this finite list. At such a $t$ the linear map taking a vector to its list of scalar products is injective with continuous inverse on its image. Thus $u_n(t)\to f(t)$ along the subsequence on $D_0$. There is no need for a uniform bound on the inverses.
+
+Relabel the subsequence and put $D_n=\{t\in D_0:\|u_n(t)-f(t)\|\le 1\}$. The closed space $\overline{PU}$ is reducing for the Hecke algebra, so it contains $E_v(D_n)u_n$ for every $n$. Almost everywhere on $D_0$ the cutoff eventually retains the vector. The squared error there is bounded by $1+\|f(t)\|^2$, since it is at most one on $D_n$ and equals $\|f(t)\|^2$ elsewhere. Dominated convergence gives $E_v(D_n)u_n\to Pf$ in Hilbert norm.
+\end{proof}
+
+\section{The orbit contributions used below}\label{sec:input}
+We recall the precise features of the construction in \cite{Rat}. They involve a second orbit decomposition, usually finer than the one in \eqref{eq:sets}.
+
+\begin{enumerate}
+\item For the trace under consideration, $A$ is spanned by compact Weil classes $f_N$ on single Frobenius-stable geometric components. The opposite inputs $g_M$ span the entire space of compact tests as well. In this notation duality has already been applied in forming $g_M$. Components on different sides of the Hom calculation must agree for a nonzero pairing. These statements and their supported versions are \cite[Theorem 5.4 and Lemma 6.2]{Rat}. We do not identify the opposite duality with complex conjugation.
+\item Fix the component and a pure Weil lift of its geometric semisimple system $\sigma$. Use $J=\operatorname{Aut}(\sigma)\subset L$, $\mathfrak j=\Lie J$ and $V=H^1(\overline X,(\Lie L)_\sigma)$. In the model of \cite[Theorem 3.4 and Lemmas 4.1--4.2]{Rat} the objects are represented by coherent graded factorizations on $V\times\mathfrak j$ with a quadratic potential in the $V$-variable $x$, linear in the $\mathfrak j$-variable $z$. Coordinates on $\mathfrak j$ have degree two. Keep the ordinary support condition over the invariant base of $V$ imposed by that model. The singular support bound corresponding to $F_Y$ is the condition of vanishing off $z\in Y\cap\mathfrak j$ in the factorization category.
+\item There are finitely many nilpotent $J$-orbits $C$ in $\mathfrak j$. Each that is stable under the transporter gives a summand of $\nu_{f_N,g_M}$. Write $C=J\cdot e$, $O=L\cdot e$, $J_e=J^e$, $L_e=Z_J(\phi_e)$ for a triple in $J^\circ$ at $e$, $K_e\subset L_e$ for the normalized maximal compact subgroup including all components, and
+\[
+                         W_e=\mathfrak j/[\mathfrak j,e]
+\]
+for the normal tangent space. We have $J_e=L_e\ltimes U_e$ with unipotent radical $U_e$. Then the summand is
+\begin{equation}\label{eq:orbitmeasure}
+         (\beta_e)_*\big(a_{M,N,e}(k)\,dk\big),\qquad
+                    \beta_e:K_e\longrightarrow B_O ,
+\end{equation}
+where $dk$ is Haar probability. The function $a_{M,N,e}$ is an absolutely convergent alternating character, continuous on the compact group. It is computed before averaging over $K_e$. Nonfixed strata give zero. A support bound on either input restricts the sum to strata in that bound. These are \cite[Lemma 6.3, Equations (6.8)--(6.11) and Proposition 6.4]{Rat}. In particular the formula applies also when the stratum lies in the boundary of the support of an input.
+\end{enumerate}
+
+Here are the conventions for characters in \eqref{eq:orbitmeasure}. Write $\tau_e$ for the triple-adjusted inverse transport of \cite[Sections 3.3--3.4, 4.2 and 6.3]{Rat}. On a graded equivariant fiber, use $k\tau_e$ with the sign of the lifted degree. Equivalently insert the parity operator $\epsilon$ for that degree into each trace. Ordinary complex shifts contribute their usual Euler signs. For an $h$-weight $i$ of $W_e$ under the triple, the lifted degree before a resolution shift is $i-2$ and the absolute weight is $i-2$, in units $q^{1/2}$. All $i\le0$, since the quotient by the raising operator consists of lowest weights. In particular all eigenvalues of
+\begin{equation}\label{eq:T}
+                  T_e(k)=\epsilon\,k\tau_e|_{W_e}
+\end{equation}
+have modulus at most $q^{-1}$, uniformly in $k$, by \cite[Lemma 3.6 and Equation (4.4)]{Rat}. The parity operator in this formula accounts for alternating signs. Polynomial powers of normal coordinates are ordinary symmetric powers even when a lifted degree is odd.
+
+\section{Approximating an orbit by duals of thickenings}\label{sec:thick}
+For one stable $C=J e$, let $\mathcal I$ be the ideal of the reduced closure $\overline C$ in $\mathfrak j$, and write
+\[
+        D_m=R\mathcal Hom_{\mathfrak j}
+                      (\OO_{\mathfrak j}/\mathcal I^m,\OO_{\mathfrak j}),
+                \qquad m\ge1.
+\]
+The dual is taken in the smooth ambient affine space. It is essential here that it is the dual. With $\operatorname{pr}_z$ the second projection define
+\begin{equation}\label{eq:thick}
+          N_m=N\otimes^{\mathbf L}\operatorname{pr}_z^* D_m.
+\end{equation}
+
+\begin{lem}\label{lem:truncate}
+The object $N_m$ gives a compact Weil class with $f_{N_m}\in F_{\overline O}$. For every opposite compact Weil class $M$ on this component the contribution of $C$ to its pairing with $N_m$ is the truncation at normal orders $0,\ldots,m-1$ in \cite[Equation (6.5)]{Rat} for the original pair $M,N$. In particular
+\begin{equation}\label{eq:uniform}
+     a_{M,N_m,e}(k)=a_{M,N,e}(k)\,
+       \det(1-T_e(k))\sum_{j=0}^{m-1}\Tr\big(\Sym^j T_e(k)\big)
+               \ \longrightarrow\ a_{M,N,e}(k)
+\end{equation}
+uniformly on $K_e$. No other orbit of $J$ in $\overline C$ contributes on $B_O$.
+\end{lem}
+
+\begin{proof}
+The closure is a cone, since nonzero scaling of $e$ is realized by the triple. The ideal and its powers are equivariant for $J$, the grading, and the geometric motion defining the Weil structure, since this motion preserves $C$. Here after transport to $\C$ the actions on the linear data are ordinary linear maps. The dual carries the induced transported structure. The normalizing change by $J$ does not change this ideal.
+
+The structure sheaf of the thickening is perfect on $\mathfrak j$. One may work with a finite equivariant resolution. In more detail, the powers are homogeneous for the polynomial grading. To start a resolution take all the finite-dimensional homogeneous generator spaces through a generating degree and repeat on the syzygies. These spaces are preserved by the linear data, including the transporter. Stop with a projective syzygy by regularity of the polynomial ring. The last projective term has its induced equivariance. Use degrees twice the polynomial degrees together with the ordinary resolution shifts. Thus dualization and tensoring here use bounded ordinary perfect complexes before folding the grading. In particular no truncation in the category of curved objects is being used.
+
+The ordinary tensor complex has differential squaring to zero. It acts on graded factorizations as in \cite[Lemma 4.2]{Rat}; it preserves coherence and the ordinary support condition in $x$, and makes the tensor product vanish off $z\in\overline C$. This proves the assertion on the class.
+
+Remove $\overline C\setminus C$ from $\mathfrak j$, and call the resulting open $U$. The immersion $i:C\hookrightarrow U$ is regular. Write $H$ for the differential Hom from $M$ to $N$, keeping the $V$-variables implicit. On this open the Hom for \eqref{eq:thick} is
+\begin{equation}\label{eq:hom}
+    H\otimes^{\mathbf L}D_m
+          \simeq R\mathcal Hom_{\OO_U}(\OO_U/\mathcal I^m,H).
+\end{equation}
+This follows on locally free representatives by the finite resolution just described. Every displayed operation is compatible with the transport on Hom, which uses the inverse motion in \cite[Lemma 3.5]{Rat}. In particular taking the dual in \eqref{eq:thick} does not change which Frobenius is being traced.
+
+The complex \eqref{eq:hom} is already supported on $C$. Applying the local-cohomology projector with that support to it gives the complex itself. This follows also from the triangle for restriction to $U\setminus C$, where it vanishes. Its finite filtration by the ideal powers has successive terms
+\begin{equation}\label{eq:symmetric}
+       i_*\big(Li^*H\otimes\Sym^j W\otimes\det W[-c]\big),
+                   \quad 0\le j<m .
+\end{equation}
+Here $W$ is the normal bundle and $c=\rk W$. Indeed the layers of the thickening are $\Sym^j W^\vee$ on $C$, and duality for $i$ supplies the determinant and shift in \eqref{eq:symmetric}. This is exactly the finite stage of the supported calculation for $H$. The remaining operations, including the stabilizer cochains, are those of \cite[Lemma 6.3]{Rat}. For the induction from $J_e$ one may compute the unipotent cochains by the finite Lie cochain complex before averaging over $K_e$. Alternating characters multiply by the character of the added normal factor on the cochain terms, even if the unipotent differential changes.
+
+For clarity, the common alternating character from the restricted Hom, determinant shift and stabilizer cochains is independent of $j$. The dependence in \eqref{eq:symmetric} is multiplication by $\Tr(\Sym^j T_e(k))$. This follows by tracing a homogeneous monomial, where the lifted sign is the product of the lifted signs of its factors. For $c>0$ its character in absolute value is bounded by
+\[
+                   {j+c-1\choose c-1}q^{-j}.
+\]
+For $c=0$ only the constant term remains. Absolute convergence of the restricted character with the determinant and cochains follows from the same $x$-degree estimate as \cite[Equation (6.7)]{Rat}. The entire sum in $j$ is $\det(1-T_e(k))^{-1}$, proving \eqref{eq:uniform}. This also checks the sign by derived restriction. Dualizing the Koszul resolution of the reduced immersion gives exterior normal tangent powers with alternating shifts, contributing $\det(1-T_e(k))$ on restriction. Using the undualized conormal powers in the infinite sum would reverse the bound.
+
+Finally any $J$-orbit on the proper boundary has strictly smaller ambient $L$-orbit dimension by \cite[Lemma 6.7]{Rat}. Its contribution cannot meet $B_O$.
+\end{proof}
+
+\begin{prop}\label{prop:dense}
+At a fixed place $v$, projection of $F_{\overline O}$ to $E_v(B_{v,O})\cH$ has dense image. For every lower set $Y$,
+\begin{equation}\label{eq:close}
+                    \overline{F_Y}^{\,\cH}=E_v(B_{v,Y})\cH .
+\end{equation}
+\end{prop}
+\begin{proof}
+It suffices to approximate the projection of one class $f_N$. In its component sum \eqref{eq:thick} over the stable $J$-orbits in $\mathfrak j$ with ambient $L$-orbit $O$, using a separate ideal for each. Call the sum of their functions $u_m$. It lies in $F_{\overline O}$. An empty sum is allowed.
+
+For any fixed $g\in A$ use the opposite spanning of Section~\ref{sec:input}. For each term $g_M$ on the correct component, restrict the measure to $B_{v,O}$. By the last assertion of Lemma~\ref{lem:truncate} only the desired stratum for each thickening contributes. Its measure converges in total variation by \eqref{eq:uniform}, since Haar measure is finite and pushforward does not increase that norm. Other components give zero. Thus
+\[
+             \|(\nu_{u_m,g}-\nu_{f_N,g})|_{B_{v,O}}\|_{\TV}\to0 .
+\]
+This argument does not require different $\beta_e$ to have different images or even finite fibers. Apply Lemma~\ref{lem:frame} with $U=F_{\overline O}$. This proves density and puts the entire projected summand in $\overline{F_{\overline O}}$. Sum over the orbits in $Y$ for one inclusion in \eqref{eq:close}. The reverse inclusion is Lemma~\ref{lem:identify}.
+\end{proof}
+
+\begin{proof}[Proof of parts 1 and 2 of Theorem~\ref{thm:main}]
+Both sides of \eqref{eq:close} are closed subspaces and the left hand side is independent of $v$. Taking the orthogonal difference for $\overline O$ and its boundary gives
+\[
+      E_v(B_{v,O})\cH
+        =\overline{F_{\overline O}}\ominus
+                       \overline{F_{\overline O\setminus O}}
+        =:\cH_O
+\]
+simultaneously at all closed points. The sets are disjoint and exhaust the spectrum in the sense of Lemma~\ref{lem:identify}, giving existence and uniqueness of the decomposition. The same lemma gives the asserted compact intersection for every $Y$. In particular the kernel on $F_{\overline O}$ of projection to $\cH_O$ is precisely $F_{\overline O\setminus O}$. Proposition~\ref{prop:dense} proves the remaining density claim.
+\end{proof}
+
+\section{Selecting a point mass}\label{sec:atom}
+Fix $v$ once again. The preceding approximation only addresses density. To get the assertion about discrete vectors, we must see why projection onto an atom of the local spectrum is already possible within the compact orbit quotient.
+
+\begin{lem}\label{lem:components}
+For $b\in B_{v,O}$ and a contributing stratum $C=J e$ with $L\cdot e=O$, the indicator of $\beta_e^{-1}(b)$ agrees almost everywhere with a function of $\Pi_e=\pi_0(L_e)$. This function is invariant for the twisted conjugation action
+\[
+               a\longmapsto u a\theta(u)^{-1},
+\]
+where $\theta$ is the automorphism on components induced by the transporter in \eqref{eq:orbitmeasure}.
+\end{lem}
+\begin{proof}
+The characters of $\beta_e(k)$ are real analytic on each connected component of $K_e$. Indeed the frame formula of \cite[Lemma 3.6 and Equations (6.9)--(6.10)]{Rat} computes each by a trace of a product of fixed transports and representation matrices in $k$. Passing to semisimple parts leaves these traces unchanged. The sign and inversion conventions retain real analyticity. Conjugating the total transport $k\tau_e$ by $u\in K_e$ changes the frames by simultaneous change of basis. It preserves the character values. Thus the map is invariant under the corresponding twisted conjugations.
+
+A nonconstant real analytic function on a connected component takes a specified value on a Haar-null set. This follows in analytic charts from the real analytic zero-set theorem \cite{Zero}, using a nonconstant real or imaginary part. Take finitely many representation characters separating the semisimple classes. Each component lying over $b$ up to a positive measure subset therefore lies wholly over $b$. The component groups for $K_e$ and $L_e$ agree. The union of components on which the map is identically $b$ has the required invariance.
+\end{proof}
+
+\begin{lem}\label{lem:finite}
+Let $\Pi$ be a finite group, $\theta$ an automorphism and $D\subset\Pi$ invariant under $\theta$-twisted conjugation. Its indicator is a finite complex linear combination of functions
+\[
+                a\longmapsto \Tr(\rho(a)T),\qquad
+          T\rho(u)T^{-1}=\rho(\theta(u)).
+\]
+One can take the left regular representation and finite-order operators $T$.
+\end{lem}
+\begin{proof}
+For $d\in D$ put $T_d e_g=e_{\theta(g)d^{-1}}$ on the basis indexed by $\Pi$. This permutation has the stated intertwining property. Then
+\[
+      \frac{1}{|\Pi|}\sum_{d\in D}\Tr(\rho(a)T_d)
+      =\frac{1}{|\Pi|}\#\{g:g^{-1}a\theta(g)\in D\}
+      =\mathbf1_D(a).
+\]
+\end{proof}
+
+\begin{prop}\label{prop:atomic}
+For $b\in B_{v,O}$ the local spectral projection $E_v(\{b\})$ sends $\pi_O(\gr_O A)$ into itself.
+\end{prop}
+\begin{proof}
+We specify the generators used here. By \cite[Propositions 4.4 and 5.3 and Theorem 5.4]{Rat}, the supported input classes are spanned by compact lifts of orbit coefficients on stable $J$-orbits, as the component and the stratum vary. In the quotient for $O$, only strata with ambient orbit $O$ need be considered. Indeed the other lifts in the support bound $\overline O$ have ambient support in its proper boundary. Fix one remaining lift $N_P$ with label $P$ at $C=J e$. On the open where $C$ is closed and its proper boundary has been removed, it is represented by the pushforward from the orbit of the coefficient construction in \cite[Equation (4.6)]{Rat}, with the invariant-base Koszul factor when used.
+
+Let $R$ be a representation of $\Pi_e$ with an operator $T$ as in Lemma~\ref{lem:finite}. Inflate it to $L_e$ and trivially across $U_e$. Use it in lifted degree zero. The lift with coefficient $P\otimes R$ is available by \cite[Proposition 4.4 and Lemma 5.1]{Rat}. Choose its cyclic structure with transport $T$ in the convention of \eqref{eq:orbitmeasure}. If one gives the forward identification instead of the inverse action on Hom, one uses its inverse. Denote this input by $N_{P\otimes R}$.
+
+For every opposite test $M$, on the top stratum one has
+\begin{equation}\label{eq:mult}
+       a_{M,N_{P\otimes R},e}(k)
+            =\Tr(\rho([k])T)\,a_{M,N_P,e}(k),
+\end{equation}
+where $[k]\in\Pi_e$. To verify this for an unrestricted test, work in the open just described. The covariant object is supported on $C$ there, so its Hom from $M$ already computes the supported Hom. Take a locally free representative of the test, restrict it to the source of the pushforward, and compute Hom into the orbit coefficient. The added factor is pulled back from the stabilizer representation, so tensors this Hom by $R$. It passes through the unipotent cochains unchanged since $U_e$ acts trivially. Its character therefore multiplies the alternating character before compact averaging. The grading here is the lifted one, with original parity fixed by the action of $\lambda_e(-1)$ as in \cite[Equation (4.5)]{Rat}. Thus the new coefficient contributes an ordinary trace. The invariant-base complexes can be chosen identically on both lifts, including any common rescaling. This proves \eqref{eq:mult} independently of the extensions on the removed boundary.
+
+Take the linear combination $u\in F_{\overline O}$ supplied by Lemmas~\ref{lem:components} and \ref{lem:finite}. Using \eqref{eq:mult} and \eqref{eq:orbitmeasure}, we get for every $g\in A$
+\[
+           \nu_{u,g}|_{B_{v,O}}
+                    =\mathbf1_{\{b\}}\nu_{f_{N_P},g}.
+\]
+There is only one top $J$-orbit in this lift, by the strict drop on the boundary. Lemma~\ref{lem:identify} and density of the tests imply
+\[
+        E_v(B_{v,O})u = E_v(\{b\}) f_{N_P}.
+\]
+The generators span, which proves the claim.
+\end{proof}
+
+\begin{proof}[Proof of part 3 of Theorem~\ref{thm:main}]
+For one $v$ the subspace of $\gr_O A$ consisting of $\HH_v$-locally finite vectors is finite dimensional. Indeed $\gr_O A$ is finite over the Noetherian algebra $\HH_v$, so this submodule has finitely many generators, each generating a finite-dimensional space. It is preserved by the commuting spherical algebras at the other places. It is consequently the common locally finite subspace. Its rational form is the one used in \cite[Section 3.3.6]{GLR}. To see base change directly, this finite-dimensional subspace is invariant under $\operatorname{Aut}(\C/\Q)$ in the rational quotient basis, by the intrinsic local finiteness condition. It lies in a finite coordinate space, and uniqueness of reduced row echelon form gives a rational basis. Rational vectors in it are locally finite over $\Q$ by extension of rank.
+
+By injectivity and equivariance, the image of this finite-dimensional space lies in the Hilbert discrete spectrum. Conversely $E_v(\{b\})\cH_O$ is finite dimensional by the generator argument in Lemma~\ref{lem:frame}. Proposition~\ref{prop:atomic} puts a dense linear subspace of it in the projected compact quotient, hence the whole space. Every preimage there is locally finite by injectivity. This holds for every $b$, so the sum of these eigenspaces is finite dimensional. The spectral theorem on each finite-dimensional invariant space shows that this sum contains every locally Hecke-finite vector in $\cH_O$ and exhausts the discrete part. This proves the isomorphism.
+\end{proof}
+
+\section{The discrete multiplicity consequence}
+We spell out the distinction between a parameter and its simultaneous Satake values. For this section add the full-support input \cite[Theorem 1.4, regime A]{Full} and the orbit results of \cite{New}. Work in the common characteristic range of these references and \cite{Rat}, with a fixed coefficient identification.
+
+\begin{cor}\label{cor:mult}
+For an orbit $O$ let $H=Z_L(\phi)$, including its components. The everywhere unramified discrete space $\cH_O\cap\cH_{\disc}$, as a module over all spherical algebras, is the direct sum of one line for each conjugacy class of semisimple elliptic pairs
+\[
+                         (\tau,\phi):\operatorname{Weil}(X)\times\SL_2\to L
+\]
+of type $O$. Here the Weil part is continuous over $\overline{\Q}_\ell$ before transport to $\C$, the second part is algebraic and ellipticity means that the joint centralizer is finite. On that line the class at $v$ is
+\[
+        \left[\tau(\Frob_v)\phi(\diag(\sqrt{q_v},1/\sqrt{q_v}))\right]_{\rm ss}.
+\]
+The dimension at a simultaneous spherical character counts all such pairs giving that character, with no additional factor.
+\end{cor}
+
+\begin{proof}
+By \cite[Corollary 2.5.5, Remarks 2.3.5 and 2.5.7]{New}, the locally finite part of $\gr_O A$ consists of the fibers of a line bundle at the elliptic points of the arithmetic coarse space for $H$. The identification uses full support as explained in \cite[Remark 1.1.2]{New}. Ellipticity is exactly the condition stated, and the Weil parts are pure of weight zero by \cite[Proposition 2.1.6]{New}. The spherical action is the indicated shift by \cite[Section 2.3]{New}. Apply Theorem~\ref{thm:main}, part 3. The projection is spherical-equivariant at every place, since the projections for different places commute. A sum of identical characters retains its full dimension.
+\end{proof}
+
+The direct sum description uses the lines transported from the compact quotient. It does not assert simultaneous Satake separation of global parameters. It gives a count for the discrete spectrum, without determining which of these lines occur cuspidally. For the latter subspace the compatibility of its orbit decomposition with $F_Y$ is already in \cite[Corollary 7.5]{Rat}; it also follows from \eqref{eq:intersect} and local finiteness of the cusp space.
+
+\section{Three checks on the proof}
+
+\paragraph{Which dual?}
+For one normal eigenvalue $t$, the first-order multiplier on restriction is $1-t$, and the order $m$ multiplier is $1-t^m$. The inverse in the local-cohomology sum is $(1-t)^{-1}$. For a degree-two coordinate with transport $q$, the normal eigenvalue is $q^{-1}$. Reversing it replaces a convergent multiplier by $1-q^m$. A lifted odd degree changes the sign of $t$, including in the powers $t^j$, without turning a polynomial algebra into an exterior algebra.
+
+\paragraph{Why use a cutoff?}
+Give the positive integers mass $2^{-n}$ at $n$, with fiber $\C^2$. Let $h_1(n)=(1,0)$, $h_2(n)=(1,2^{-n})$, $f=h_1$ and $u_n=f+2^n\mathbf1_{\{n\}}(0,1)$. The two $L^1$ errors in the scalar products are $0$ and $2^{-n}$, while $\|u_n-f\|_2^2=2^n$. The cutoff of Lemma~\ref{lem:frame} gives squared error $2^{-n}$. This explains why the convergence used in Proposition~\ref{prop:dense} suffices even if no bound for the full norm has been proved.
+
+\paragraph{An atom on a disconnected group.}
+In $\Pi=\Z/4\Z$ take $\theta(g)=-g$. The twisted classes are the even and odd cosets. For $D=\{0,2\}$ and $a$ even each of the two permutations $g\mapsto a-g-d$ has two fixed points. For $a$ odd both have none. The trace sum divided by four selects exactly the even components. Selecting a single one of the two even elements would violate twisted invariance.
+
+\subsection*{Points for independent verification}
+The paper relies on the trace and supported character calculations of \cite{Rat}. Its support criterion alone would leave the density and surjectivity questions. In Lemma~\ref{lem:truncate} the main issue is whether the chosen Weil and grading conventions make the Hom into the dual thickening the finite stage of the supported calculation. For Proposition~\ref{prop:atomic}, one must check that tensoring the orbit coefficient gives \eqref{eq:mult} against arbitrary opposite inputs and that the extension choices affect only smaller orbits. Lemma~\ref{lem:frame} avoids assuming that convergence against compact tests gives boundedness in Hilbert norm. The proof concerns the actual compact quotient even when distinct parameters and distinct geometric components map to one local class.
+
+\begin{thebibliography}{99}
+\bibitem{GLR} D. Gaitsgory, V. Lafforgue and S. Raskin,
+\href{https://arxiv.org/abs/2603.26925}{Tempered vs generic automorphic functions and the canonical filtration on automorphic functions}, 2026.
+\bibitem{New} D. Gaitsgory, V. Lafforgue and S. Raskin,
+\href{https://arxiv.org/abs/2612.29494}{The unramified Arthur--Ramanujan conjecture}, 2026.
+\bibitem{Zero} B. Mityagin, \href{https://arxiv.org/abs/1512.07276}{The zero set of a real analytic function}.
+\bibitem{Rat} OpenAI,
+\href{https://github.com/openai/math/blob/25d68c071b4859f800ddbe07a3d51f37830104d2/preprints/Rationality-of-the-Canonical-Unramified-Arthur-Filtration-September-24-2026/paper.pdf}{Rationality of the Canonical Unramified Arthur Filtration}, 24 September 2026, in particular Sections 4--7.
+\bibitem{Full} OpenAI,
+\href{https://github.com/openai/math/blob/25d68c071b4859f800ddbe07a3d51f37830104d2/preprints/The-Restricted-Geometric-Langlands-Equivalence-in-Positive-Characteristic-September-24-2026/paper.pdf}{The Restricted Geometric Langlands Equivalence in Positive Characteristic}, 24 September 2026.
+\bibitem{Xue} C. Xue,
+\href{https://epiga.episciences.org/6572}{Finiteness of cohomology groups of stacks of shtukas as modules over Hecke algebras, and applications}, \'Epijournal de G\'eom\'etrie Alg\'ebrique 4 (2020), Article 6.
+\end{thebibliography}
+\end{document}

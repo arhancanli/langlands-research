@@ -6,6 +6,8 @@ Research drafts, Lean 4 proofs and reproducible calculations on local converse t
 
 ## Main results under review
 
+[The compact Arthur filtration and spectral projections](claims/20261222-projection.md) proposes the comparison of compact automorphic functions with the Hilbert spectrum in every genus, for split semisimple groups at hyperspecial level under the cited characteristic hypotheses. Its [main theorem](claims/projection.pdf#page=2) addresses the compact intersection, density and discrete quotient together. The [multiplicity consequence](claims/projection.pdf#page=9) counts elliptic parameters even when they have identical spherical values. Both the geometric inputs and the new steps require independent review.
+
 For split semisimple groups over function fields, **which parameters give cusp forms at every place with no ramification?** The [proposed test](claims/formula.pdf) compares a determinant with a polynomial built from Frobenius fixed vectors. It predicts exactly one line for each passing global parameter. The argument on the parameter space is separate from the comparison that transfers the result to automorphic functions. The [review guide](claims/20261221-formula.md) identifies the hypotheses and the steps most likely to change the conclusion.
 
 For split odd orthogonal and symplectic groups, the [all-ranks draft](claims/discrete.pdf) asks how many square-integrable eigenfunctions share a given spherical character. Under the proposed cusp rule, the answer is one for each elliptic Arthur parameter and zero elsewhere. The residual part uses only the lower-rank cusp input. The argument includes repeated labels. Its [review guide](claims/20261221-discrete.md) explains the remaining geometric and analytic checks.
@@ -14,6 +16,7 @@ For split odd orthogonal and symplectic groups, the [all-ranks draft](claims/dis
 
 | Question | Manuscript | Evidence and open steps |
 |---|---|---|
+| Which compact functions span each spectral sum on curves of arbitrary genus? | [Orbit closures and discrete projections](claims/projection.pdf) | [Review guide](claims/20261222-projection.md) |
 | Which compact functions lie in each spectral sum over the rational function field? | [All split semisimple types](claims/principal.pdf) | [Hypotheses and localization](claims/20261221-principal.md) |
 | Which compact functions project to the specified Arthur summands for GLₙ and PGLₙ? | [Compact Hecke fibers and the Arthur filtration](claims/cyclic.pdf) | [Inputs and exact tests](claims/20261221-cyclic.md) |
 | Which induced characters survive the orbit quotient? | [Flags in the trace of Eisenstein series](claims/flagtrace.pdf) | [Geometric inputs and tests](claims/20261221-flagtrace.md) |
@@ -54,7 +57,7 @@ lake exe cache get
 python3 -I verify.py -j 2
 ```
 
-The [combined Lean report](lean-report.txt) records 1,512 selected theorems and 83,320 distinct declarations in their dependency closure, replayed together.
+The [combined Lean report](lean-report.txt) records 1,537 selected theorems and 83,426 distinct declarations in their dependency closure, replayed together.
 
 
 The [combined Python output](python-report.txt) records the numerical and exact examples. Run `shasum -a 256 -c SHA256SUMS` from the project root to check the research files against this snapshot.

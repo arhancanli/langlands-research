@@ -1,8 +1,10 @@
-# Langlands status, 21 December 2026, 23:40 Dubai
+# Langlands status, 22 December 2026, 08:37 Dubai
 
 These notes distinguish research proposals from formally replayed results. See [the research scope](PROGRAM.md) and the [arithmetic literature updates](GLOBAL.md).
 
 ## New candidates for review
+
+[The compact Arthur filtration and spectral projections](claims/20261222-projection.md) proposes the comparison of compact automorphic functions with the Hilbert spectrum in every genus, for split semisimple groups at hyperspecial level under the cited characteristic hypotheses. Its [main theorem](claims/projection.pdf#page=2) addresses the compact intersection, density and discrete quotient together. The [multiplicity consequence](claims/projection.pdf#page=9) counts elliptic parameters even when they have identical spherical values. Both the geometric inputs and the new steps require independent review.
 
 [The principal component and the rational function field](claims/20261221-principal.md) proposes the comparison of the compact orbit filtration with the Hilbert spectrum in every split semisimple type over the projective line, under the cited geometric hypotheses. In positive genus the argument treats the component with trivial geometric semisimplification. It gives a determinant test, a localized description by vanishing ideals and the regular quotient in every genus.
 

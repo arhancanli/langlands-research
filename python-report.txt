@@ -335,6 +335,12 @@ v=210 mod 3 T=180    11562 samples  error 1.9452e-08  reversed phase 0.0025551
 v=210 mod 3 T=360    46254 samples  error 2.2472e-10  reversed phase 0.0025551
 Numerical controls passed. The coarse real-grid result is not an accuracy test.
 The computations do not test continuation in w.
+## check_projection.py
+Normal characters checked on 424 signed multisets including rank zero
+Inverse-weight negative controls passed for four rank-one examples
+Twisted indicators checked at 1584 subset-element pairs for C4, S3 and D8
+Non-invariant singleton negative control passed
+Degenerating two-vector frame verified for 128 cutoffs
 ## check_pure.py
 S 1 group order 1 orbit 1 tests 5 terms 11 exact divisions 11 wrong sign detected 0
 S 2 group order 2 orbit 2 tests 5 terms 52 exact divisions 26 wrong sign detected 3
