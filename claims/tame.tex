@@ -1,0 +1,1331 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=29mm,top=27mm,bottom=27mm,headheight=14pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs,xcolor,fancyhdr,microtype,enumitem}
+\definecolor{ink}{HTML}{172940}
+\definecolor{teal}{HTML}{086A68}
+\usepackage[colorlinks=true,linkcolor=teal,urlcolor=teal,citecolor=teal,pdftitle={Tame parameters and the choice of hyperspecial vertex},pdfauthor={Research draft}]{hyperref}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\footnotesize\color{teal}\textsc{Langlands research}\enspace / \enspace Global function fields}
+\fancyhead[R]{\footnotesize\color{ink}Review draft \enspace 22 December 2026}
+\fancyfoot[L]{\footnotesize\color{ink}Tame parameters and the choice of hyperspecial vertex}
+\fancyfoot[R]{\footnotesize\color{ink}\thepage}
+\renewcommand{\headrulewidth}{0.35pt}
+\setlength{\parskip}{3pt}
+\setlength{\parindent}{1em}
+\setlist{itemsep=3pt,topsep=4pt,leftmargin=1.6em}
+\setlength{\emergencystretch}{1.8em}
+\allowdisplaybreaks[2]
+\newtheorem{thm}{Theorem}
+\newtheorem{lem}[thm]{Lemma}
+\newtheorem{cor}[thm]{Corollary}
+\newtheorem{prop}[thm]{Proposition}
+\newcommand{\A}{\mathbb A}
+\newcommand{\C}{\mathbb C}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\OO}{\mathcal O}
+\newcommand{\GL}{\mathrm{GL}}
+\newcommand{\authnote}[1]{{\small\noindent\color{teal}#1\par}}
+\newcommand{\F}{\mathbb F}
+\newcommand{\SL}{\mathrm{SL}}
+\newcommand{\SO}{\mathrm{SO}}
+\newcommand{\Sp}{\mathrm{Sp}}
+\newcommand{\cusp}{\mathrm{cusp}}
+\newcommand{\disc}{\mathrm{disc}}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\LL}{\mathcal L}
+\newcommand{\bC}{\mathcal C}
+\newcommand{\U}{\mathbb U}
+\newcommand{\Spec}{\operatorname{Spec}}
+\newcommand{\Hom}{\operatorname{Hom}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\rank}{\operatorname{rk}}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\cO}{\mathcal O}
+\newcommand{\inv}{^{-1}}
+\newcommand{\mt}{\mathfrak m}
+\newcommand{\Frob}{\operatorname{Frob}}
+\newcommand{\ch}{\operatorname{ch}}
+\newcommand{\Tr}{\operatorname{tr}}
+\newcommand{\vol}{\operatorname{vol}}
+\newcommand{\wh}{\widehat}
+\newcommand{\Bun}{\operatorname{Bun}}
+\newcommand{\der}{\mathrm{der}}
+\newcommand{\ad}{\mathrm{ad}}
+\newcommand{\scsc}{\mathrm{sc}}
+\newcommand{\Pic}{\operatorname{Pic}}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\Gm}{\mathbb G_m}
+\newcommand{\fg}{\mathfrak g}
+\newcommand{\cE}{\mathcal E}
+\newcommand{\Perf}{\operatorname{Perf}}
+\newcommand{\Str}{\operatorname{Str}}
+\newcommand{\cX}{\mathcal X}
+\newcommand{\cD}{\mathcal D}
+\newcommand{\cF}{\mathcal F}
+\newcommand{\cL}{\mathcal L}
+\newcommand{\im}{\operatorname{im}}
+\newcommand{\Gal}{\operatorname{Gal}}
+\newcommand{\PGL}{\mathrm{PGL}}
+\newcommand{\Fr}{\operatorname{Fr}}
+\begin{document}
+\begin{center}
+{\Large\bfseries\color{ink}Tame parameters and the choice of hyperspecial vertex\par}
+\medskip
+{\small\color{teal}A ramification criterion over the original field of constants}
+\end{center}
+\authnote{Proposed proof for independent review, 22 December 2026.}
+
+\begin{abstract}
+At a marked place of a global function field, take first congruence
+at the vertex obtained from the standard one by the half sum of
+positive coroots in the adjoint group. We propose that this level
+realizes every tame semisimple parameter for split groups in the
+range below. We allow arbitrary wild ramification at a disjoint
+set, without adding level elsewhere. Ordinary second congruence
+suffices at the tame places. An explicit parameter for
+$\SL_2$ over $\F_2(t)$ shows why ordinary first congruence cannot
+always suffice. The proof uses a group with torus centre, the
+regular coefficient of a projected centralizer, and the torus
+bundle of the principal coadjoint field on the original component.
+\end{abstract}
+
+\section{The criterion}
+Let $X/\F_q$ be a smooth projective geometrically connected curve,
+$F=\F_q(X)$, $p=\operatorname{char}F$, $E=\overline{\Q}_\ell$ with
+$\ell\ne p$. Use the normalizations and space of automorphic
+forms $\mathcal A_{\rm cont}$ of Hu \cite[Sections 3, 5--6]{A},
+including the function action of excursions. Fix a split pinned
+connected reductive group $G$. For $v$ a closed point write
+\[
+ K_{v,0}=G(\OO_v),\qquad
+ K_{v,n}=\ker\big(G(\OO_v)\to G(\OO_v/\mt_v^n)\big)\quad(n>0).
+\]
+Let $\rho^\vee$ be the cocharacter of the adjoint torus taking
+value one on all simple roots. With $\varpi_v$ a uniformizer put
+\[
+ L_v=\operatorname{Ad}\big(\rho^\vee(\varpi_v^{-1})\big)K_{v,1}.
+\]
+It is independent of the uniformizer. The conjugating element
+may fail to come from $G(F_v)$. In particular, the condition
+of having $L_v$-fixed vectors can differ from the condition
+of having $K_{v,1}$-fixed vectors.
+
+Write $\Sigma=T\sqcup W$ for a finite \emph{nonempty} set of
+closed points, either part possibly empty. At $W$ allow arbitrary
+finite level. An occurrence means a nonzero joint eigenfunction
+for all Galois tuples with the specified parameter. Thus for
+every excursion datum $(I,f,\gamma)$ the eigenvalue is
+$f((\sigma(\gamma_i))_{i\in I})$. We use continuous
+semisimple $E$-valued parameters, with reductive Zariski
+closure and ramified at finitely many places.
+
+\begin{thm}\label{main}
+For a parameter $\sigma:\Gal(F^{\rm sep}/F)\to\wh G(E)$ consider
+the following conditions.
+\begin{enumerate}[label=(\roman*)]
+\item It is unramified off $\Sigma$ and tame at $T$.
+\item It occurs on $G$, with $K_{v,0}$-invariance off $\Sigma$
+and $L_v$-invariance at $T$.
+\item It occurs with $K_{v,0}$-invariance off $\Sigma$ and
+first congruence invariance at some hyperspecial vertex at each
+$v\in T$.
+\end{enumerate}
+We propose their equivalence when the simple factors of the
+derived group of a minimal dual Levi for $\sigma$, read on the
+\emph{automorphic} side, satisfy
+\begin{center}
+\begin{tabular}{ll}
+\toprule
+Type & Allowed characteristic\\\midrule
+$A,B,C_2$ & all\\
+$C_{n\ge3},D,G_2$ & $p>2$\\
+$F_4,E_6,E_7$ & $p>3$\\
+$E_8$ & $p>5$\\
+\bottomrule
+\end{tabular}
+\end{center}
+The implications (ii)$\Rightarrow$(iii)$\Rightarrow$(i)
+have no restriction on the characteristic.
+The form in (ii) can be taken cuspidal for elliptic $\sigma$,
+and noncuspidal otherwise. Here ellipticity means finite
+centralizer modulo the centre of $\wh G$.
+\end{thm}
+
+A minimal dual Levi is a Levi subgroup $\wh M$ minimal among
+those containing the image up to conjugacy. The parameter there
+is elliptic \cite[Proposition 11.1]{A}. For a torus there is
+no condition in the table.
+
+\begin{cor}\label{second}
+Under the hypotheses for (i)$\Rightarrow$(ii), ordinary second
+congruence suffices at every place of $T$, keeping the assertion
+elsewhere and the cusp or noncusp conclusion. If $\rho^\vee$
+lifts to $G$, ordinary first congruence suffices.
+\end{cor}
+\begin{proof}
+Every coset of the coroot lattice in the adjoint cocharacters
+has a representative $\mu$ satisfying $|\langle\alpha,\mu\rangle|
+\le1$ for all roots. Indeed translate into the closed fundamental
+alcove by the affine Weyl group on each simple factor. The Weyl
+action preserves the coset. Use such a representative of
+$\rho^\vee$. The difference of the cocharacters lifts to $G$,
+so a right translation changes the vertex to the one given
+by $\mu$. The root subgroup valuations then change by at most
+one. The torus congruence is unchanged. These checks suffice
+by the open big cell at the identity over $\OO_v$, which
+factors every principal congruence element into the corresponding
+root and torus subgroups. Right translations commute with
+excursions at the tower of levels. Use $\rho^\vee$ directly
+for the last assertion.
+\end{proof}
+
+\paragraph{Relation to other work.}
+Hu \cite{A,Hu,HuIII} constructs automorphic forms over $F$
+at some finite level. We use substantial parts of that proof.
+The issue here is to keep the original set of places, with a
+specific level at the tame ones. The argument with a larger
+group is needed even in type A. Merely finding a rational
+point of nonzero trace for that group leaves open the question
+whether it is in the image of the desired restriction map.
+The example in Section~\ref{example} shows this matters.
+We specify the geometric inputs from our companion drafts
+where they enter. They are also proposed proofs.
+
+\section{The local input and necessity}
+
+We include the argument for arbitrary residue degree and
+possibly nonsmooth centre. Only semisimplified local parameters
+are used. A continuous representation of a local Weil group
+on an $\ell$-adic vector space is trivial on wild inertia if
+its semisimplification is. Indeed the wild image is finite and
+taking invariants under this finite image is exact. For group
+parameters apply a faithful linear representation. Passage to a
+Levi projection in the semisimplification gives the same linear
+semisimplification, by a filtration for the contracting
+cocharacter.
+
+\begin{lem}\label{local}
+Let $J$ be split connected reductive over a local field
+$k((t))$ with $k$ finite. If an irreducible smooth representation
+has fixed vectors under the first congruence subgroup at a
+hyperspecial vertex, its Fargues--Scholze semisimple parameter
+is trivial on wild inertia.
+\end{lem}
+\begin{proof}
+Place the vertex in the standard apartment by conjugation.
+It is given by an integral adjoint coweight $\nu$,
+since all roots take integral values at a hyperspecial point.
+In a supercuspidal support, the supercuspidal representation of
+the Levi still has such fixed vectors. Indeed invariants are
+exact for the compact subgroup, and in the inducing
+representation use Iwasawa with the translated hyperspecial
+subgroup. Its first congruence subgroup is normal in it, and
+its parabolic part projects onto the translated first
+congruence of the Levi. A nonzero function has a nonzero
+value there, in the compact picture. Apply compatibility with
+parabolic induction \cite[Theorem I.9.6]{FS}.
+
+For the supercuspidal case make the central character on the
+radical finite by an unramified twist, possible by the isogeny
+of the radical onto the torus quotient. Globalize over $k(t)$,
+with prescribed local representation at $t=0$, using the
+Poincaré series argument in \cite[proof of Theorem 7.4]{LH}.
+Here the group is split, so we take the same split group on
+the projective line over $k$. A finite local character of the
+split radical extends to a finite order idele class character.
+For each coordinate require its local kernel, impose a deep
+level at another point to exclude nontrivial constants, then
+kill a degree lattice supported away from zero. On the
+resulting finite class group the specified character of the
+local image extends by divisibility of $E^\times$.
+The cusp summand has a global parameter, restricting after
+semisimplification to the prescribed local one by
+\cite[Theorem 6.18]{LH}. More precisely, take a nonzero
+projection to an excursion summand in the cuspidal isotypic
+space. The projections commute with the adelic action.
+
+It suffices to prove wild triviality for the global parameter
+with ordinary first congruence at this rational point. Indeed
+conjugate the automorphic functions by $\nu(t)$ in the rational
+adjoint group to move the vertex. This preserves cuspidality
+and the central lattice. At almost all places it preserves
+each spherical double coset by Cartan decomposition and the
+root coordinates. A nonzero excursion projection after this
+operation has the same Satake classes there. Under a faithful
+linear representation the two global parameters are semisimple
+and isomorphic by Chebotarev and character theory. This
+argument needs only wild triviality of the original parameter.
+
+For connected smooth centre use Salmon
+\cite[Theorem 1.1 and Corollary 6.11]{Sal} at the rational point,
+taking any nonzero isotypic projection for $J(k)$.
+An eigenvector may be taken in the simultaneous generalized
+eigenspace since it is finite dimensional at fixed level and
+central lattice. To remove the centre condition embed the
+scheme centre into a split torus $R$ and put
+\[
+      J^+=(J\times R)/Z(J)
+\]
+with inverse embedding on the second factor.
+Its centre is $R$ and its quotient by $J$ is a split torus
+$B$. We explain why this preserves the level needed here.
+
+Extend a cusp form on $J$ by zero from $J(\mathbb A)$
+to $J^+(F)J(\mathbb A)K^+$ modulo left and right invariance,
+and by zero off that set, here writing $F=k(t)$.
+Choose ordinary first congruence at zero, and elsewhere
+levels with intersection fixing the original form. The
+projection of $K^+$ meets $B(F)$ only in $1$ because the
+entries must be constants equal to $1$ at zero. Thus the
+extension is well defined. It is cuspidal since the unipotent
+radicals are unchanged, and it has compact support modulo
+the original central lattice. Sum its translates over a
+lattice in $R(\mathbb A)$ mapping by degree injectively to a
+full lattice for $B$. Such a lattice is obtained by lifting
+multiples of cocharacters. Together with the old lattice
+this gives a full central lattice. On restriction only the
+identity translate contributes. These are the steps of
+\cite[Lemma 10.6]{A}, allowing a lattice already on $J$.
+By \cite[Lemma 10.1]{A} some cuspidal excursion summand on
+$J^+$ restricts with the given parameter on $J$.
+Apply the connected-centre case and project the parameter.
+This proves the lemma.
+\end{proof}
+
+\begin{proof}[Proof of necessity in Theorem~\ref{main}]
+Apply \cite[Lemma 8.3]{A} to the eigenfunction. Its orbit
+under the spherical Hecke algebra at a place outside the level
+is finite dimensional with unit Satake parameters by
+continuity on the profinite group. A cuspidal slice on a
+standard Levi gives the same parameter after dual inclusion,
+since all excursion relations are preserved. For level control
+take the slice on the product of the chosen hyperspecial
+subgroups at $T$ and the standard ones outside $\Sigma$.
+We can first move the vertices into the standard apartments
+by ordinary right translations. In Iwasawa decomposition
+the levels at these places are normal in the chosen maximal
+compacts, so the slice has the indicated Levi level. The later
+operations of that proof take place at an unramified place
+by the spherical algebra, by unramified twist and by
+excursion projection. They preserve these invariances. Use
+the lattice-invariant cuspidal summand before undoing the
+unramified twist. Choose an irreducible constituent with
+the required vectors in that summand.
+By \cite[Theorem 6.18]{LH} and Lemma~\ref{local} the cuspidal
+parameter is tame at $T$. Off $\Sigma$ use the unramified
+construction of the global cuspidal parameter at hyperspecial
+level, which gives trivial inertia itself. Neither the
+unramified twist nor dual inclusion changes the conclusions.
+\end{proof}
+
+\section{A central lift preserving tame places}
+We first prove sufficiency for a split semisimple simply
+connected group $S$ and an elliptic parameter. We can suppose
+$S$ nontrivial. Let $\tau$ be the parameter composed with the
+Chevalley involution, to account for transposition later.
+Embed $Z(S)$ in a split torus $R$ and form
+\[
+  H=(S\times R)/Z(S),\quad Q=H/S,\qquad
+  1\longrightarrow\wh Q\longrightarrow\wh H
+                 \xrightarrow{\beta}\wh S\longrightarrow1 .
+\]
+Use again the inverse embedding into $R$.
+Then $Z(H)=R$, $\wh Q=Z(\wh H)$ is a torus, and
+$\wh H_{\der}\to\wh S$ is a finite central isogeny.
+In particular the height-one cocharacter has an
+integral lift $\lambda$ to $H$ by the exact sequence of
+split tori with kernel $R$. No assertion of smoothness
+of $Z(S)$ is needed.
+
+\begin{lem}\label{lift}
+There is a continuous lift $\widetilde\tau$ of $\tau$ to
+$\wh H(E)$, unramified off $\Sigma$ and tame at $T$.
+Its image modulo $\wh H_{\der}$ is finite.
+\end{lem}
+\begin{proof}
+Write $U=X-\Sigma$. Let $B$ be the geometric fundamental
+group of $U$ with wild inertia at $T$ killed, and $a$ an
+arithmetic Frobenius lift in its arithmetic counterpart.
+Then
+\begin{equation}\label{coh}
+ H^2(B,N)=0,\qquad
+ a-1:H^1(B,\Q/\Z)\longrightarrow H^1(B,\Q/\Z)
+                         \ \text{is onto}
+\end{equation}
+for finite constant abelian $N$, using continuous cohomology
+with discrete coefficients.
+For the first assertion away from $p$ inflate to the full
+affine curve group. Inflation is injective, since the
+kernel is generated by conjugates of pro-$p$ groups.
+Use affine vanishing. At $p$ use prime-to-$p$ root stacks
+at $T$ over $\bar X-W$. Their geometric groups limit to $B$
+and their $\F_p$ cohomology is that of the coarse curve by
+the tame local charts. Degree two vanishes by Artin--Schreier,
+including on the proper curve where Frobenius minus one
+is surjective on $H^1(\bar X,\OO)$ over the algebraically
+closed field. Degree-two group cohomology injects into
+étale cohomology by the low-degree cover sequence, since
+finite degree-one torsors are trivialized at finite stages.
+Pass to the limit and use devissage as in
+\cite[section on change of group]{Mirror}.
+
+Here is a uniform argument for the second assertion.
+At a prime $r\ne p$, or at $p$ with $W$ empty, the group
+$A=H^1(B,\Q_r/\Z_r)$ is divisible by the first assertion
+and has finite torsion of each order. At $p$ with $W$
+empty all the characters come from the proper curve.
+The fixed subgroup is finite. Indeed invariant characters
+extend with Frobenius value one by the splitting over
+$\wh\Z$ given by $a$. By class field theory these characters
+on the geometric group factor through the finite degree-zero
+ray class group with reduced modulus $\Sigma$, since they
+are tame everywhere. For $f=a-1$ let $m=|\ker f|$ on $A$.
+Given $x\in A$ write $x=my$. Choose a finite torsion layer
+containing $y$ and $\ker f$. On this layer the cokernel has
+order $m$, so $x$ belongs to the image, as claimed.
+At $p$ with $W$ nonempty, degree-one characters come from
+$\bar X-W$. The arithmetic affine curve $X-W$ has
+$H^2_{\rm et}(X-W,\Z/p^n)=0$ by Artin--Schreier and
+devissage. Hochschild--Serre over the finite field gives
+vanishing of the required coinvariants already for each
+finite coefficient group.
+
+Lift the geometric homomorphism through $\wh H_{\der}$
+by the first assertion. Its finite central obstruction is
+continuous, using local analytic sections of the isogeny
+on a compact image and a finite clopen partition.
+Choose a lift $g$ of $\tau(a)$ in $\wh H_{\der}$. The failure
+of the geometric lift $r$ to intertwine conjugation by $a$
+with conjugation by $g$ is a character $\delta$ into the
+finite central kernel,
+\[
+           gr(b)g^{-1}=\delta(b)r(aba^{-1}) .
+\]
+By the second assertion choose a finite character $\eta$
+into the torsion of $\wh Q$ with
+$\eta(aba^{-1})=\eta(b)\delta(b)$. Now $\eta r$ intertwines.
+The powers of $g$ are relatively compact by finiteness of
+the isogeny and compactness downstairs, working over a
+finite coefficient extension containing the matrices.
+Thus the powers extend to $\wh\Z$, giving the required
+continuous lift. Modulo the derived group only the finite
+correction remains.
+\end{proof}
+
+\section{Keeping the divisor on the first component}\label{curve}
+The local systems in what follows have values in the compact
+image of $\widetilde\tau$. We describe the variation on
+\cite[Sections 7--8]{Hu}. Its purpose is to separate the
+branch locus of a covering from the gluing locus of two curves.
+
+Apply the lifting theorem \cite[Theorem 1]{Wild} over a
+totally ramified extension $R_0$ of the Witt ring of $\F_q$,
+using a smooth proper lift $\cX$ of $X$. Such a lift exists by
+unobstructed deformation of curves and an ample bundle.
+Write $L_0=\operatorname{Frac}R_0$ and $L=\bar L_0$,
+with a chosen arithmetic Frobenius lift $\phi$ on $L$.
+We have a finite flat horizontal divisor $\cD$ with reduced
+generic fibre, special support precisely $\Sigma$, and
+multiplicities one at every point of $T$. Indeed, in the
+disc construction of \cite{Wild} the tame quotient at a
+point of $T$ lifts over the disc with just the parameter
+zero removed, by the ordinary tame Kummer coverings.
+There is no wild embedding step on this disc. Use that
+choice during gluing, independently of the discs above
+$W$. This also follows for the entirely tame case by
+lifting the finite torsors on the proper prime-to-$p$
+root stacks. Denote the special divisor by $D$.
+If needed add distinct horizontal points over $W$ so
+that $2g_X-2+\deg D\ge0$. Such points in a smooth formal
+disc are obtained by varying a parameter of positive
+valuation and taking the residue conjugates. When $W$
+is empty, the only remaining negative case has $X$
+of genus zero and a single geometric puncture. The tame
+geometric group is trivial by Riemann--Hurwitz. A semisimple
+parameter with cyclically generated Zariski closure in
+$\wh S$ cannot then be elliptic.
+
+Choose an odd $d>1$ prime to $p$ by
+\cite[Lemma 7.6]{Hu} for the horizontal inertia classes.
+The hypothesis there holds by the Frobenius relation on
+the generic punctured discs. In particular a power of
+inertia is unipotent, since the finite set of eigenvalues
+is stable under the relevant power of $q$. In the
+nontrivial unipotent part, conjugation by an appropriate
+$\ell$-adic power of a power of the tangential Frobenius
+scales its logarithm by $-1/d$. On the semisimple part
+one takes $d\equiv-1$ modulo its order.
+
+Take an arbitrarily ample line bundle $\cL$ and a section
+\[
+                  s\in H^0(\cX,\cL^d)
+\]
+with divisor $\cD+\cD'$ where $\cD'$ is finite étale and
+disjoint from $\cD$. For example first fix a relatively
+very ample bundle and take large powers. On the closed
+curve impose on the section the first nonzero term at
+each point of $\Sigma$ at exactly the order in $D$.
+Bertini with Taylor conditions \cite[Theorem 1.2]{Poo}
+gives simple other zeros for sufficiently large degrees
+divisible by $d$. Divide by the section of $D$, lift the
+result as a section of $\cL^d(-\cD)$ by Serre vanishing,
+and multiply back. Form the finite flat cover $Y$ given by
+$w^d=s$ in the line bundle. Its generic fibre is smooth.
+Both fibres are geometrically integral by a simple extra
+zero and Eisenstein. At $\cD$ identify its closed subscheme
+$w=0$ there with $\cD$ on the first component. Form
+\[
+                  C_0=\cX\cup_{\cD} Y .
+\]
+Do \emph{no} gluing at $\cD'$. The union can be formed
+by the fibre product of finite algebras over $\cX$.
+Near $\cD$ it has the single equation
+$w(w^d-s)=0$. Away from $\cD$ there is a disjoint union.
+The algebra sequence with quotient $\OO_{\cD}$ gives
+flatness and compatibility with reduction. This is a
+proper family of reduced Gorenstein curves, nodal over
+$L_0$. The relative dualizing line satisfies
+\begin{equation}\label{dual}
+   \omega_{C_0}|_{\cX}=\omega_{\cX/R_0}(\cD).
+\end{equation}
+This is adjunction for the displayed equation, and
+the analogous formula on $Y$ adds the gluing divisor
+cut out there by $w$. Its degree on $Y$ is positive
+by taking the extra divisor large, using
+$\omega_Y=h^*(\omega_{\cX/R_0}\otimes\cL^{d-1})$
+for $h:Y\to\cX$. Consequently every negative power
+of the dualizing line has no sections on a geometric
+fibre. In degree zero on the first component use
+vanishing on the second and the nonempty intersection.
+
+\subsection{Smoothing and reversing the inertia}
+At the generic nodes over $L_0$ trivialize the line over
+the respective residue fields. Use $s$ as parameter on
+the first branch and $w$ on the second, so the map on
+the parameters is exactly $s=w^d$. Choose a smoothing
+over $R_0[[e]]$ whose generic first-order directions at
+these nodes, in the indicated parameters, are a common
+nonzero scalar $b\in R_0$. Here the generic directions
+refer to the base change of the central fibre to $L_0$.
+
+For justification, $C_0/R_0$ is a local complete
+intersection curve smooth off a locus finite over the
+base. The relative cotangent complex has dual in degrees
+zero and one with degree-one cohomology supported on
+that finite locus. Thus the obstruction group in degree
+two vanishes, and degree one maps onto the space of
+local smoothing directions. The latter commutes with
+inverting the uniformizer. Clear denominators in the
+tuple of ones. Lift successively through $e^n$, including
+an ample line bundle since $H^2(\OO)=0$, and algebraize
+by proper existence. Over $L_0$ the nodal deformation
+has local form $uv=be$ after a change of variables
+preserving the two chosen tangents. Indeed the formal
+node has one smoothing parameter with leading term
+$be$ and the further unit can be absorbed in one
+variable. The generic fibre is smooth by properness
+and this local description.
+
+Work over the rank-two base of \cite[Lemma 8.1]{Hu}, using
+$\epsilon=be$ in the Puiseux field with coefficients in $L$.
+Let $\phi$ fix the chosen roots of $\epsilon$. The pullback
+of the lifted parameter by $h$ is unramified at all the
+extra branch points. At each glued pair the inverse
+of the inertia on the second branch is the $-d$ power
+of that on the first. Identify the fibres by the correction
+of \cite[Lemma 7.6]{Hu}. The choices are permuted by $\phi$,
+since the correction commutes with the corresponding
+power of tangential Frobenius. Now
+\cite[Propositions 7.9--7.10]{Hu} apply. In detail, for
+each finite quotient take roots of $\epsilon$ of order
+divisible by the inertia orders and insert at the nodes
+the balanced quotient charts with opposite cyclic actions.
+The corrected identifications glue the finite torsors
+over the residual gerbes. They extend by proper existence
+and étale invariance over thickenings, compatibly for
+divisible orders. On the smooth open they give ordinary
+local systems. Connected components of the finite covers
+retain geometric connectedness on the smooth generic
+fibre by the connectedness argument in step 6 of that
+proposition. This argument only uses the local node
+model, the data on its branches and properness.
+
+Write $\xi$ for the resulting parameter on the geometric
+smooth proper generic curve $C$, and $M$ for its geometric
+algebraic monodromy group. By the inclusions on finite
+quotients and the lifting theorem,
+\[
+     M_{\rm geom}(\widetilde\tau)\subset M
+           \subset M_{\rm ar}(\widetilde\tau).
+\]
+The outer quotient is finite cyclic by
+\cite[Lemma 4.4]{A} applied after projection to $\wh S$,
+and finiteness of the torus character of the lift.
+Indeed the kernel of the projection on arithmetic
+monodromy is finite, and the outer quotient is
+topologically generated in the Zariski sense by
+Frobenius. Thus $M$ is reductive, normalized by $g$,
+and together with $g$ generates the arithmetic group.
+One may fix the base paths on the first component
+throughout.
+
+The local system extends to the smooth open on the
+rank-two base by \cite[Lemma 8.2]{Hu}, using the given
+systems on the mixed characteristic component families.
+For the extra divisor $D_{\rm aux}$ of that paper choose
+a closed smooth point on the second component over
+$U$ and lift as in \cite[Lemma 8.3]{Hu}. Its adjoint
+Frobenius is pure of weight zero by
+\cite[Theorem 4.8]{A} for $\tau$, with trivial action
+on the additional central directions. The open for
+Hecke legs still contains all of $U$ on the original
+component of the special curve.
+
+\section{A rational trace with specified quotient}\label{trace}
+The following strengthened output of the trace calculation
+will be used. Write $C_s$ for the special curve and
+$\lambda_Q$ for the image of $\lambda$ in $Q$.
+
+\begin{prop}\label{rational}
+There is an additive family on $\Bun_H(C_s)$, with the
+Hecke and Frobenius structures of \cite[Section 11.1]{Hu}
+for labels inflated from $\wh S$, and coefficient group
+\[
+      Z=\beta(Z_*),\qquad Z_*=C_{\wh H}(M).
+\]
+Here the legs in question are on $U$ in the first component,
+and the projected local system is $\tau$. The trace for
+the regular representation of $\pi_0Z$ is nonzero at some
+$\F_q$-bundle $\cE$ with
+\begin{equation}\label{det}
+         (\cE|_X)_Q\simeq\lambda_Q(\omega_X(D))
+              \qquad\text{over }\F_q .
+\end{equation}
+\end{prop}
+
+\begin{proof}
+We give the changes in the family and trace arguments of
+\cite[Sections 6, 8--10]{Hu}.
+
+\subsection*{The centralizer}
+Put $\alpha=\operatorname{Ad}(g)$ on $Z_*$ and use the
+same letter for its action on $Z$ via $\beta(g)$.
+It has finite order since a power of $g$ lies in $M$.
+The groups are reductive. The fixed subgroup of $Z$
+is finite since it centralizes $\beta(M)$ and $\beta(g)$,
+hence the original elliptic parameter. As in
+\cite[Lemma 6.2]{Hu}, $Z^\circ$ is a torus and
+$1-\alpha$ on it is an isogeny. Indeed a nontrivial
+connected derived group would have a stable Borel pair
+for this finite order automorphism and a nonzero fixed
+sum of simple coroots. The kernel of $Z_*\to Z$ is the
+connected central torus $\wh Q$. Thus $\pi_0Z_*=\pi_0Z$
+and $Z_*^\circ$ is a torus. We do not require
+$1-\alpha$ to be an isogeny on $Z_*^\circ$.
+
+\subsection*{The family}
+Let $\mathcal Z_C$ denote the restricted stack of
+$\wh H$-local systems and $C^\circ=C-D_{\rm aux}$. Use
+\[
+      \cF=BZ_*\times^{\rm R}_{\mathcal Z_{C^\circ}}
+                                  \mathcal Z_C,\qquad
+      j:\cF\to\mathcal Z_C .
+\]
+The residual gerbe is that of $\xi$. The computations of
+\cite[Lemmas 6.3--6.5]{Hu} use a closed orbit with reductive
+stabilizer, smoothness of the punctured Betti representation
+space (the group of the punctured surface is free), and
+smoothness of $\wh H$ at the identity. Thus they apply here.
+In particular $j_*P$ is compact for $P\in\Perf(\cF)$.
+Recall that the puncture equations give on $\cF$
+the exterior algebra on the cotangent spaces of the group
+at the identities, in degree $-1$, modulo the stabilizer
+action. We use the canonical cohomology algebra, writing
+$B_\xi$ for its generating representation before invariants.
+No splitting of the Koszul complex equivariant under
+Frobenius is needed.
+
+Use the spectral action of $j_*P$ on the nilpotent projection
+of the vacuum, as in \cite[(6.6)]{Hu}, with torus bundle
+$T_*=\lambda(\omega)$ and its pinned identifications.
+We spell out the normalization. On the smooth geometric
+generic fibre take any theta characteristic $\kappa$.
+The cocharacter
+\[
+           \delta=2\lambda-2\rho^\vee_S
+\]
+is in $R$, where $2\rho^\vee_S$ is the sum of positive
+coroots in $S$. Our torus bundle is the usual one translated
+by the central bundle $\delta(\kappa)$. Translation is an
+equivalence, preserves the nilpotent condition and commutes
+with Hecke functors by twisting both sides of a modification.
+It also commutes with the spectral action by the description
+in terms of Hecke functors \cite[Sections 8, 14]{AGK}, and
+with nilpotent projection by adjunction. Thus the family
+and its vacuum coefficient are the simultaneous translates
+of the usual ones. Compactness in the ambient category follows
+from \cite[Theorems 1.1.7 and 1.3.9(ii)]{GR} and the
+compactness above. In particular the family is locally
+bounded constructible. The translated Whittaker coefficient
+is naturally $\Gamma(\cF,P)$ by
+\cite[Proposition 1.2.5]{GR} as in
+\cite[(6.2)--(6.3)]{Hu}.
+
+Descent uses $T_*$ itself. In the vacuum diagram the
+simple-root extensions are classes in $H^1(\omega)$,
+with their Serre trace, and the kernel on the open orbit
+uses $(\operatorname{pt}\to BR)_!E$. The diagram is
+preserved by semilinear transport of $T_*$ with its root
+identifications. The arbitrary $\kappa$ is absent from
+this diagram. The proof of \cite[Lemma 6.6]{Hu} therefore
+gives covariance, including naturality on $\Perf(\cF)$
+and compatibility with composition. On $C^\circ$ the
+universal system on $\cF$ comes from $BZ_*$. The projection
+formula gives the Hecke isomorphisms for
+$P_A=\OO_{\cF}\otimes A$ by tensoring $A$ with the
+associated local systems. For $\wh S$-labels these
+representations of $Z_*$ factor through $Z$. Take $A$
+inflated from $Z$ for that subfamily. All the corresponding
+Schubert dimensions are even since the coweights lie
+in the coroot lattice. We use the whole perfect category
+for naturality in the trace comparison.
+
+Extend over the rank-two valuation base by
+\cite[Theorem 8.8]{Hu}. Its proof uses ULA extension on
+smooth atlases \cite[Theorem 4.1]{HS}, and proper bounded
+Hecke correspondences with the relative Satake kernels.
+The kernels for the inflated labels are those for $S$
+on the discs. Indeed the coroot labels and all smaller
+labels are the same, with identical root coordinates
+and dimensions. The comparison on relative models follows
+by proper base change and fusion, as in
+\cite[section on restriction]{Mirror}. For the support test below one also needs the minuscule
+labels for the quotient lattice, including duals.
+Their one-leg Schubert varieties are smooth flag varieties,
+so the kernels are shifted constant and relatively ULA.
+More generally the Witt ring comparison of
+\cite[Lemma 8.5]{Hu} uses the reductive kernels of
+\cite[Theorem 4.2.2]{GR} on the projective line and
+works for all $H$-labels with the usual parity convention.
+Only the inflated labels enter the arithmetic excursion
+calculation.
+
+\subsection*{The regular coefficient}
+For $A=E[\pi_0 Z]$, with Frobenius permuting the basis
+by the action on components, the supertrace on
+$\Gamma(\cF,P_A)$ is nonzero, for Frobenius or its inverse.
+Indeed one obtains on cohomology
+\[
+      \left(A\otimes\bigwedge\nolimits^\bullet B_\xi\right)^{Z_*}
+            \simeq \left(\bigwedge\nolimits^\bullet B_\xi
+                    \right)^{Z_*^\circ}
+\]
+by extracting the coefficient of the identity.
+The weights on the exterior algebra factor through
+$Z^\circ$, since $\wh Q$ acts trivially on all adjoint
+and coadjoint spaces. Hence every nonzero weight moves
+under $\alpha$ and contributes zero to the trace.
+It follows as in \cite[Proposition 6.10]{Hu} that the
+supertrace equals the determinant of one minus the action
+on $B_\xi$. Around a full puncture orbit the adjoint
+eigenvalues have weight zero and the inertia coordinate
+contributes a nontrivial Tate twist. The same is true
+on the extra central summands with adjoint eigenvalue one.
+Thus no eigenvalue of the action or its inverse is one.
+
+\subsection*{The point at which to test}
+On the family of curves let $\omega$ denote the relative
+dualizing line. Use the canonical bundle from $T_*$, and
+the field $\theta_*$ given by the sum of simple root
+functionals. Use a minimal smooth chart through that bundle
+with fixed section, scaling by $\lambda$, and equivariant
+étale coordinates
+\[
+      y_i\in H^1(\omega^i)\otimes\fg_i
+\]
+where $\fg_i$ is the height $i$ part of $\operatorname{Lie} H$. Only $i=1$
+has positive weight and nonzero coordinate space.
+The chart construction of \cite[Lemma 7]{Passage} works
+over $R_0[[e]]$ here. Indeed the cohomology groups are
+free with base change by duality, the negative-power
+vanishing above and Riemann--Roch. In this assertion on
+all fibres, the vanishing is open around the closed
+point of the local base. Use a large smooth framing divisor
+on each component, lifting closed points by henselianity.
+As in \cite[Lemma 9.13]{Hu}, pass to a multiplicative-group
+equivariant affine étale chart, split off surplus framing
+directions by homogeneous equations and use smoothness
+along the section. All this can be done over the
+henselian local base, so its special chart is defined
+over $\F_q$.
+
+In the notation $W_i=H^0(\omega^i)$ take complements $C_i$
+to the images of
+\[
+ W_i\otimes\fg_i\longrightarrow W_i\otimes\fg_{1-i}^*,
+ \qquad 1\otimes\big[v\mapsto (u\mapsto \theta_*([v,u]))\big],
+ \qquad i\ge1 .
+\]
+These maps are split injective by the table and smooth
+centre \cite[Sections 4--5]{Dim}. In particular the
+assertion includes $B_n$ at two and $G_2$ at three.
+Add affine variables $c_i\in C_i$ of weight $i$ and take
+\[
+               f=\langle\theta_*,y_1\rangle
+                         +\sum_i\langle c_i,y_{1-i}\rangle .
+\]
+It is smooth near the fixed section $x$ of the enlarged
+chart and has weight one.
+
+We recall the transversality argument so as to specify
+the role of the possible extra torus and of nonreduced
+gluing. At each principal field the scheme centralizer
+is smooth since the indicated block maps are injective
+and the alternating bracket form has rank twice the
+number of positive roots. The principal coadjoint orbit
+is open in the geometric nilpotent cone. Relatively one
+may use the incidence of a Borel and a functional
+annihilating its Lie algebra. Near the principal field
+the incidence maps isomorphically onto its image.
+Indeed the orbit map onto the incidence is smooth there
+by these same ranks, the projection has injective
+differential and there is a unique annihilated flag.
+The last assertion follows by Bruhat position and the
+nonzero simple coefficients. Properness of incidence
+then gives the assertion near the section, using the
+finite unramified map there and Nakayama on functions.
+The relative germ of global principal pairs is therefore
+given by torsors for the twisted principal stabilizer.
+This is smooth by the curve obstruction calculation,
+also for our Gorenstein curve. For these assertions
+see \cite[Proposition 9.12]{Hu} and
+\cite[section on the smooth principal point]{Dim}.
+
+On the minimal chart the vertical tangent is given
+by changes of simple coefficients by the torus and
+the displayed images. The projection of the tangent
+onto the base is the annihilator of the vertical part.
+Indeed differentiating the condition of a global field
+gives the map on $H^1$ induced by the infinitesimal
+coadjoint action into the orbit tangent bundle.
+It is dual to the image on sections just described,
+since the bracket form on the quotient by its radical
+identifies this orbit tangent with the twisted dual
+of that quotient. In the height decomposition all
+image and kernel sequences split as sums of powers
+of $\omega$ tensored with vector spaces. The central
+directions enter with zero bracket. The remaining
+base directions have nonpositive weights, so the
+induced base-to-dual form of weight one is zero.
+Pairing them perfectly with the auxiliary variables
+gives transversality as in \cite[Section 5]{Passage}.
+This argument only needs duality, the cohomology
+dimensions and the smooth torsor description.
+Shrink equivariantly to leave only the fixed section
+in the intersection by the étale intersection there.
+An invariant open containing the section retains all
+points attracted to it in the special fibre.
+
+For every member of the family, pull back to this enlarged
+chart with the smooth shift. It is strongly equivariant
+and ULA over the valuation base. It is ULA for $f$ off $x$
+by the nonnilpotent relative test of \cite[Theorem 3]{Index},
+applied on traits after subtracting the value of $f$.
+The Hecke identities with lisse leg factors on an open
+dense on each component verify the hypotheses, including
+for the dual insertions. Directions not descending to
+cotangent fields are handled by smoothness of the chart
+over the bundle stack. The absolute test of \cite{Index}
+also shows that on a geometric fibre the vanishing
+cycles are supported at $x$.
+
+\subsection*{The trace}
+On the smooth geometric generic fibre the microstalk
+for this transverse function is the translated Whittaker
+coefficient up to a graded line, naturally in $P$.
+This uses \cite[Theorem 3.3.4]{NT} with the étale and
+kernel comparisons of \cite[Proposition 9.16]{Hu}.
+For a reductive group the open orbit on the simple
+coordinates modulo the torus has stabilizer $R$.
+The compactly supported image from a point to $BR$
+is precisely the coefficient obtained by transitivity
+of the compactly supported images in the kernel
+calculation \cite[Lemma 9.22]{Hu}. See
+\cite[section on the perverse input]{Passage}.
+The weight two map in that calculation may be used
+independently of the weight one chart here.
+
+By \cite[Theorem 1]{Micro} the graded special
+microstalk functor is isomorphic to
+$H^\bullet\Gamma(\cF,-)$ up to that graded line.
+We do not assume the comparison choices commute
+with Frobenius. The two covariances on the graded
+functors differ by one scalar by
+\cite[Lemma 6.7]{Hu}. Indeed global sections are
+represented by the structure sheaf with endomorphism
+space $E$ in degree zero, and naturality includes
+shifts. The calculation for $A=E[\pi_0Z]$ now gives
+nonzero special microstalk supertrace with the regular
+closing map. The trace theorem \cite[Theorem 2]{Micro}
+expresses it as the difference of stalk sums on the
+attracting parts of $f=0,1$. It follows that a rational
+point on this attractor has nonzero stalk trace.
+
+The underlying bundle has a positive Borel reduction
+with torus bundle $T_*$. For instance trivialize along
+the scaling arc through this point on an affine open
+cover trivializing $T_*$. Equivariant trivializations
+extending the given ones at zero exist by smooth
+lifting and the exactness of taking weight zero.
+They algebraize since a homogeneous power series
+in the single scaling parameter has just one possible
+term. The transitions at one have limits under
+conjugation by $\lambda$ equal to the original torus
+transitions. This gives the required reduction over
+$\F_q$ as in \cite[Section 4]{Passage}. The added
+variables do not change the bundle. Applying $H\to Q$
+and \eqref{dual} proves \eqref{det}. Finally the
+arithmetic permutation on the regular coefficient
+gives the inverse permutation for the geometric
+closing map by \cite[Remark 11.3]{Hu}. All constructions
+of the Hecke identities are compatible with that
+covariance. This proves Proposition~\ref{rational}.
+\end{proof}
+
+\section{Returning to the specified level}
+\subsection{The simply connected group}
+There is a theta characteristic $\kappa_X$ on $X$ over
+$\F_q$. In characteristic two use half the divisor of
+$du$ for a separating function $u$. At every point the
+first nonzero derivative term has even order.
+In odd characteristic use the equivariant identification
+of theta characteristics with quadratic refinements of
+the Weil pairing on the geometric two-torsion
+\cite{Mum}. For a refinement $b$ and Frobenius $A$, the
+linear form $bA-b$ kills $\ker(A-1)$ and hence equals
+$l(A-1)$ for some linear form $l$. Then $b-l$ is fixed.
+The invariant class descends since the finite field has
+zero Brauer group.
+
+Use the central bundle $J=\delta(\kappa_X)$ of the
+previous section. For $n_v$ the multiplicities of $D$ put
+\[
+         h_v=\lambda(\varpi_v^{-n_v})\in H(F_v)
+                      \quad(v\in\Sigma).
+\]
+We describe the map used to pull back the family.
+From an $S$-bundle with trivialization on $N=mD$, extend
+to $H$, modify the discs by these $h_v$, and twist by
+$J$. Here $m$ is sufficiently large. For example take
+$m$ strictly greater than the maximum positive root height.
+Use the convention that a transition matrix takes the
+disc basis into the exterior trivialization, so a new disc
+basis multiplied by $\varpi_v^{-1}$ for a line produces
+$\OO_X(v)$. The resulting $Q$-bundle is
+\begin{equation}\label{correct}
+          J_Q\otimes\lambda_Q(\OO_X(D))
+                    =\lambda_Q(\omega_X(D)).
+\end{equation}
+Trivialize $J$ on the discs. The lifted framing and the
+modified basis give an $H$-framing on $D$. Indeed
+\[
+             h_v^{-1}K^S_{v,m n_v} h_v
+                             \subset K^S_{v,n_v}
+\]
+by the root valuations. This is true over coefficient
+algebras by the same big cell factorization. Local lifts
+of a framing to the discs exist by smoothness, and the
+inclusion gives independence of the maps up to the
+unique gluing isomorphism fixed on the complement.
+Equivalently one uses formal gluing of torsors in the
+usual construction of the bounded Hecke modification.
+We obtain a morphism to $\Bun_{H,D}(X)$ over $\F_q$.
+
+The underlying $H$-bundle $\cE|_X$ of
+Proposition~\ref{rational} is in its rational image after
+forgetting the framing. To see this, choose the quotient
+isomorphism \eqref{det} with \eqref{correct} and remove
+the central twist. Choose on each disc a basis lifting
+the prescribed quotient basis of $\lambda_Q(\OO_X(D))$.
+This is possible since the remaining torsor is under $S$
+and trivial by Lang's theorem and henselian lifting.
+Undo the modification in that basis. The resulting
+bundle has trivialized quotient so gives an $S$-bundle
+with the corresponding $S$-bases on the discs. Their
+restrictions give the required point of level $N$.
+Keep the $H$-framing on $D$ obtained by applying the
+map at that point.
+
+Fix the restriction of $\cE$ on the other component,
+framed at $D$ compatibly with this last framing.
+Gluing gives a map to $\Bun_H(C_s)$ carrying our
+rational point to $\cE$. This is precisely the pushout
+description of \cite[Proposition 12.1]{Hu}, valid for
+the nonreduced divisor too. The pullback family on
+$\Bun_{S,N}(X)$ consequently has nonzero regular trace.
+It is invariant on functions under
+\[
+          \operatorname{Ad}(h_v) K^S_{v,n_v}
+                             \qquad(v\in\Sigma).
+\]
+For clarity, in adelic coordinates the modified framed
+bundle is represented by $g h$ times a central idele
+for $J$. Right multiplication of $g$ by $h k h^{-1}$
+gives the same framed output for $k\in K^S_D$.
+This identity concerns the trace function and does
+not require conjugation to preserve $K^S_N$.
+
+We check the Hecke structure. All twisting and modification
+at $D$ commutes with modifications over $U$. For a fixed
+output bundle on the latter open, bounded modifications
+for a label of $\wh S$ map to the bounded $H$-modifications
+for its inflation by $\beta$. They identify the Satake
+kernels. The lattice inclusion contains the bounds and
+all labels below them, and induces the identical root
+coordinates on each cell. Properness gives a universal
+homeomorphism on the bounded models, sufficient for
+étale coefficients. Applying this successively and at
+the summed bounds at collisions gives the comparison
+for multiple legs with fusion and convolution. It is the
+pinned comparison by the torus weights and the cohomology
+fibre functor. Any ambiguity of the Frobenius tensor
+structure commuting with the pinned Satake action on
+the $S$ side is central in $\wh S$, hence trivial.
+See \cite[Proposition 12.3]{Hu} for this normalization.
+Proper base change therefore gives exactly (F1)--(F3)
+of \cite[Setup 11.1]{Hu} for $\tau$ on $U$ and the
+subgroup $Z\subset\wh S$. The group centralizes the
+geometric image there and is normalized by $\beta(g)$
+by the monodromy inclusions.
+
+Now \cite[Theorem 11.2 and Corollary 11.13]{Hu} give a
+nonzero cusp form with the desired full excursion parameter
+on $S$. The transposition applies the Chevalley involution
+a second time. At each $v\in T$ one has $n_v=1$, so the
+level just verified is exactly the required invariance.
+
+\subsection{Transfer to the general group}
+We detail where level can change in the reductions of
+\cite[Sections 10--12]{A}. Use at $T$ the indicated
+translates of the integral and first congruence groups,
+and off $\Sigma$ the ordinary integral groups. At $W$
+use sufficiently small principal congruences whenever
+necessary. The translated subgroups are compatible for
+a group and its derived group and for a central quotient,
+since the adjoint root systems identify. Projection onto
+the torus quotient of a reductive group is unchanged
+on applying the conjugation.
+
+First suppose the projected parameter on the derived group
+has a nonzero cusp summand at the required level. Extend
+by zero and sum over a central lattice as in
+\cite[Lemma 10.6]{A}. The required intersection of the
+compact image in the torus quotient with rational points
+is trivial, since $\Sigma\ne\varnothing$ and we impose
+positive congruence at each point of $\Sigma$. Moreover
+the intersection of the chosen level with the derived
+group fixes the form. Take an excursion component with
+the correct projected parameter as in
+\cite[Lemma 10.7]{A}. The component retains the level,
+since excursion projections commute with the group
+action. These manipulations can be made at any ordinary
+principal sublevel contained in the compact opens
+in question and then on the tower.
+
+Its parameter $\sigma_{\rm in}$ is unramified off
+$\Sigma$ and tame at $T$ by necessity, applied to a
+simultaneous eigenvector in that component with the
+same invariances. This last inference is useful when
+the order of a central kernel is divisible by $p$.
+After one conjugation matching the projected
+homomorphisms, $\sigma\sigma_{\rm in}^{-1}$ is a
+character into the dual of the torus quotient. It is
+itself unramified off $\Sigma$ and tame at $T$.
+The correcting class field twist is therefore trivial
+on the prescribed compact subgroups there. At $W$
+it has some finite conductor. Apply the twist
+\cite[Proposition 5.13 and Lemma 10.7]{A}, passing
+to joint eigenfunctions. The argument also applies
+when the desired connected central character is of
+infinite order. When the character parameter is finite,
+the lattice conclusion of that lemma applies.
+
+To obtain a semisimple group from its simply connected
+cover, first take products on the simple factors, then
+use the envelope of \cite[Theorem 10.9]{A} for the
+finite central quotient. The preceding derived-group
+step produces a form on the envelope. It is invariant
+by the kernel torus by the central character formula,
+hence descends with the prescribed parameter by
+\cite[Lemma 10.4]{A}. The relevant compact subgroups
+map onto those downstairs. For the integral points use
+vanishing of the Picard group of a local ring for the
+split kernel torus. For a congruence subgroup correct
+the reduction of a lift by lifting an element of the
+kernel torus, then conjugate both subgroups by the
+same adjoint element. This proves the assertion even
+for an inseparable original central quotient. Apply
+the derived-group step once more for a reductive group.
+Tori alone follow directly from class field theory.
+
+Finally take a standard minimal Levi $M$ as above and
+use the result on $M$. At a place of $T$ the image
+of $\rho^\vee_G$ in the adjoint torus of $M$ is
+$\rho^\vee_M$, since its value on every retained
+simple root is one. Thus the chosen maximal compact
+of $G$ gives Iwasawa for the standard parabolic and
+its translated first congruence is normal there.
+Its intersection with $M$ and the projection of its
+parabolic part to $M$ give exactly the chosen level
+of $M$. This is also true of ordinary congruences
+elsewhere. Consequently the proof of
+\cite[Theorem 12.1]{A} gives the required level
+on $G$ when $M$ is proper. More explicitly, take the
+initial section on $P(\mathbb A)K$ with the Levi form
+and zero on the other double cosets as in Lemma 12.2
+there. Use the product of the translated maximal
+compacts for the representatives. All subsequent
+relations, constant terms and the faithful module
+quotient in that proof use this fixed $K$. Finiteness
+over one spherical algebra follows from an ordinary
+principal sublevel by compact averaging. This yields
+the noncuspidal eigenfunction, completing the proof
+of Theorem~\ref{main}.
+
+\section{A sharp example on the projective line}\label{example}
+Here there is a separate calculation, independent of the
+geometric specialization in Sections~\ref{curve}--\ref{trace}.
+Take $F=\F_2(t)$, $G=\SL_2$, $T=\{0,1,\infty\}$ and
+$W=\varnothing$. Consider the splitting field
+\[
+          \F_4(t,y),\qquad y^3=t(t+1).
+\]
+The orders $1,1,-2$ show that geometric inertia has order
+three at all three places, with the same exponent modulo
+three. Its Galois group over $F$ is $S_3$, with the constant
+involution acting by inversion on the geometric cyclic
+group. Let $\sigma$ be the projectivization of its standard
+two-dimensional representation over $E$. The centralizer
+in $\PGL_2$ is finite, since an element centralizing a rotation
+must be diagonal in its eigenbasis and must also commute
+projectively with a swap. For $B\subset T$ take $L_v$
+at $B$, ordinary first congruence on $T-B$, and integral
+level elsewhere.
+
+\begin{prop}\label{sharp}
+The space of cuspidal excursion eigenfunctions with parameter
+$\sigma$ at this level has dimension
+\[
+       \begin{cases}1& |B|\text{ odd},\\0&|B|\text{ even}.\end{cases}
+\]
+In particular ordinary first congruence at all three places
+fails even though the parameter is tame. Ordinary second
+congruence at just one of them, retaining ordinary first
+at the other two, suffices.
+\end{prop}
+\begin{proof}
+\emph{Why the three signs are forced.}
+The reductive quotient at each vertex is
+$\SL_2(\F_2)=S_3$. A nonzero fixed vector under its upper
+unipotent group would give an Iwahori fixed vector since
+the residue torus is trivial. The resulting local semisimple
+parameter would be unramified, by the Iwahori principal
+series theorem \cite{Bor} and compatibility with induction.
+Indeed the Iwahori at either vertex is conjugate to a
+standard one under the local group by transitivity on
+alcoves. This contradicts \cite[Theorem 6.18]{LH}, since
+the inertia of order three survives semisimplification.
+We apply this argument to irreducible summands of the
+cuspidal excursion space, or equivalently to the
+projection by the Iwahori idempotent. It follows that a
+transposition acts by $-1$ on the level vectors. The same
+holds for its conjugates, so only the sign occurs.
+
+\emph{Counting the signs.}
+The level set is the set of rank two bundles of determinant
+$\OO(\sum_{v\in B}v)$ with compatible determinant
+identification and three frames, up to isomorphism.
+For this description multiply the determinant-one
+adelic representative on the right by
+$\diag(\varpi_v^{-1},1)$ at each $v\in B$. Its determinant
+idele prescribes the indicated line. Conversely trivialize
+the determinant identifications generically and on the discs
+and choose compatible bases. At the marked points every
+frame over $\F_2$ has the required determinant.
+Scalar automorphisms of the determinant line over $\F_2$
+are trivial.
+
+Write the bundle as $\OO(a)\oplus\OO(b)$, $a\ge b$, by
+splitting on the projective line. Set $d=a-b$. Every
+section of $\OO(d)$ acts by an upper unipotent bundle
+automorphism. If $d=0$ the constant one gives three
+transpositions. For $d\ge2$ evaluation at the three
+points is onto by interpolation, giving a single
+transposition. Each forces zero for a function transforming
+by the three signs. For $d=1$ the evaluations are
+$(u,u+v,v)$ for $u,v\in\F_2$, and have even parity.
+All bundle automorphisms then have this form since the
+diagonal constants are one. Thus exactly one sign line
+survives if $a+b$ is odd, and none if it is even.
+
+\emph{Existence and identification.}
+For an independent construction of the surviving line
+first do the same calculation on $\GL_2$ at ordinary
+first congruence at the three points. Impose trivial
+central character. Translation by central ideles shifts
+both bundle degrees by the same integer, and acts trivially
+on the residue frames for units. The preceding calculation
+therefore defines a one-dimensional space transforming
+by the three signs on $\GL_2$, supported on difference
+one. The function is cuspidal. In Iwasawa decomposition
+its constant term on the upper unipotent group is
+unchanged by translating the integration variable,
+whereas right translation by a residue unipotent at
+one of the marked places negates the function. More
+explicitly at $g=bk$ with $b$ upper triangular and
+$k$ integral, take $k^{-1}u k$ on the right, where
+$u$ is that integral upper unipotent. Left translation
+by $bub^{-1}$ preserves the integral.
+
+Excursions preserve this line. Its semisimple global
+$\GL_2$ parameter has trivial determinant by the
+central character and is unramified off $T$. We justify
+the local identification at $T$. The sign of
+$\GL_2(\F_2)$ is the cuspidal character belonging to
+the regular orbit of the two nontrivial characters of
+$\F_4^\times$. Indeed the finite principal series
+is the permutation representation on three letters,
+the sum of the trivial and two-dimensional representations.
+In the finite general linear group classification
+the remaining representation comes from the regular
+nonsplit torus character \cite{Green}. Its dual
+semisimple class has eigenvalues $\zeta,\zeta^{-1}$
+for a primitive cube root $\zeta$. By
+\cite[Theorem 1.1]{Sal} the parameter is tame and
+inertia has this class. The closure in that theorem
+makes no difference here, since the semisimple class
+is regular and the centralizer is a torus.
+
+For completeness this local information determines the
+projective parameter. The geometric tame group is generated
+topologically by three inertia generators with product one,
+using specialization from the punctured projective line
+in characteristic zero \cite[Exposé XIII]{SGA}. Write their
+matrices $A_0,A_1,A_\infty$. They have determinant one and
+\[
+    \Tr A_0=\Tr A_1=\Tr(A_0 A_1)=-1.
+\]
+Put $A_0=\diag(\zeta,\zeta^{-1})$. The two trace equations
+give exactly the same diagonal entries for $A_1$. Its two
+off-diagonal entries have product zero by the determinant.
+The geometric representation therefore has an invariant
+line. Its algebraic monodromy is reductive since it is
+normal in the semisimple arithmetic image's Zariski
+closure. Thus the matrices are simultaneously diagonal
+and all three are equal. The arithmetic Frobenius permutes
+the two eigenlines by the local square relation, and
+projectively a diagonal conjugation makes it the ordinary
+swap. This is exactly $\sigma$.
+
+Restrict the $\GL_2$ function after the above right
+translation to $\SL_2$. It is nonzero for odd $|B|$ by
+the bundle computation. It has the projected excursion
+parameter by central functoriality
+\cite[Lemma 10.1 and its proof]{A}. This gives the matching
+lower bound. For $\SL_2$ all eigenfunctions with this
+elliptic parameter are cuspidal by \cite[Section 8]{A}.
+Finally $\rho^\vee$ is already minuscule in rank one,
+so ordinary second congruence is contained in $L_v$.
+\end{proof}
+
+\section{Verification boundaries}
+The arithmetic criterion uses the geometric detection and
+trace comparisons of the companion manuscripts, as well as
+the indicated preprint results. The elementary parity count
+in Proposition~\ref{sharp} is separate. The example does
+not assert a multiplicity formula for arbitrary ramified
+packets. We obtain no explicit bound for the additional
+depth at $W$.
+
+The Lean files \texttt{TameFixed}, \texttt{TameDescent},
+\texttt{TameVertex} and \texttt{TameParity} verify
+the finite-layer argument for surjectivity, identities
+for the Frobenius correction and the ratio character,
+group identities for the change of level, and sign
+calculations. The program \texttt{check\_tame.py} checks
+finite instances including the three evaluation maps.
+These checks do not verify the geometric and automorphic
+arguments in this paper.
+
+\begingroup\small
+\begin{thebibliography}{99}
+\bibitem{Bor} A. Borel,
+\href{https://geodesic.mathdoc.fr/item/IM_1976__35_142406/}{Admissible
+representations of a semi-simple group over a local field with
+vectors fixed under an Iwahori subgroup}, Invent. Math. 35
+(1976), 233--259.
+\bibitem{Green} J. A. Green,
+\href{https://doi.org/10.2307/1992997}{The characters of the
+finite general linear groups}, Trans. Amer. Math. Soc. 80
+(1955), 402--447.
+\bibitem{A} B. Hu,
+\href{https://hexagonmath.org/pdf/2611.00398v1}{Automorphic
+realization of Langlands parameters for split groups over
+global function fields, I. Arithmetic foundations and the
+main theorems}, 12 November 2026.
+\bibitem{HuIII} B. Hu,
+\href{https://hexagonmath.org/pdf/2611.00402v1}{Automorphic
+realization of Langlands parameters for split groups over
+global function fields, III. Classical groups}, 12 November 2026.
+\bibitem{Mum} D. Mumford,
+\href{https://www.dam.brown.edu/people/mumford/alg_geom/papers/1971a--ThetaChar-Numdam.pdf}{Theta
+characteristics of an algebraic curve}, Ann. Sci. ENS 4
+(1971), 181--192.
+\bibitem{Poo} B. Poonen,
+\href{https://arxiv.org/abs/math/0204002}{Bertini theorems
+over finite fields}.
+\bibitem{Sal} A. Salmon,
+\href{https://arxiv.org/abs/2305.07788}{Restricted shtukas
+and $\Psi$-factorizable sheaves}.
+\bibitem{Mirror} Companion draft,
+\href{https://github.com/arhancanli/langlands-research/blob/8ce2742/claims/mirror.pdf}{Hecke eigensheaves on punctured curves}.
+\bibitem{AGK} D. Arinkin, D. Gaitsgory, D. Kazhdan,
+S. Raskin, N. Rozenblyum and Y. Varshavsky,
+\href{https://arxiv.org/abs/2010.01906v2}{The stack of
+local systems with restricted variation and geometric
+Langlands theory with nilpotent singular support}.
+\bibitem{GR} D. Gaitsgory and S. Raskin,
+\href{https://arxiv.org/abs/2508.02237v1}{Geometric
+Langlands in positive characteristic from characteristic zero}.
+\bibitem{SGA} A. Grothendieck et al.,
+\href{https://arxiv.org/abs/math/0206203}{Rev\^etements
+étales et groupe fondamental}, SGA 1.
+\bibitem{HS} D. Hansen and P. Scholze,
+\href{https://arxiv.org/abs/2109.06766}{Relative perversity}.
+\bibitem{Hu} B. Hu,
+\href{https://hexagonmath.org/pdf/2611.00399v1}{Automorphic
+realization of Langlands parameters for split groups over
+global function fields, II. The geometric construction},
+12 November 2026.
+\bibitem{NT} D. Nadler and J. Taylor,
+\href{https://arxiv.org/abs/2206.09216v5}{The Whittaker
+functional is a shifted microstalk}.
+\bibitem{Wild} Companion draft,
+\href{https://github.com/arhancanli/langlands-research/blob/3723d09/claims/wild.pdf}{Lifting wild local systems}.
+\bibitem{Micro} Companion draft,
+\href{https://github.com/arhancanli/langlands-research/blob/9b50245/claims/micro.pdf}{Homogeneous vanishing cycles}.
+\bibitem{Index} Companion draft,
+\href{https://github.com/arhancanli/langlands-research/blob/7079b26/claims/index.pdf}{Hecke detection in every characteristic}.
+\bibitem{Dim} Companion draft,
+\href{https://github.com/arhancanli/langlands-research/blob/05bc489/claims/excess.pdf}{Dimension of the global nilpotent cone}.
+\bibitem{Passage} Companion draft,
+\href{https://github.com/arhancanli/langlands-research/blob/daa8bc9/claims/passage.pdf}{Geometric Langlands at several bad primes}.
+\bibitem{FS} L. Fargues and P. Scholze, \href{https://arxiv.org/abs/2102.13459}{Geometrization of the local Langlands correspondence}, Theorem I.9.6.
+\bibitem{LH} S. D. Li-Huerta, \href{https://math.mit.edu/~sdlh/papers/gl_fs.pdf}{Local-global compatibility over function fields}, \S\S6.11--6.18 and 7.1--7.3.
+\end{thebibliography}
+\endgroup
+\end{document}

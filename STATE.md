@@ -1,8 +1,10 @@
-# Langlands status, 22 December 2026, 18:49 Dubai
+# Langlands status, 22 December 2026, 19:45 Dubai
 
 These notes distinguish research proposals from formally replayed results. See [the research scope](PROGRAM.md) and the [arithmetic literature updates](GLOBAL.md).
 
 ## New candidates for review
+
+[Tame parameters and the choice of hyperspecial vertex](claims/20261222-tame.md) proposes a ramification criterion over the original global function field in the stated characteristic range. The level at a tame place is first congruence at a specified hyperspecial vertex. A three-point example for $\mathrm{SL}_2$ distinguishes all eight combinations of ordinary and shifted vertices.
 
 [Hecke eigensheaves on punctured curves](claims/20261222-mirror.md) proposes geometric realization for arbitrary continuous parameters at good primes and in types B at two and G2 at three. Tame parameters allow reduced level and six extra cases. The construction prescribes all punctures on the initial curve.
 

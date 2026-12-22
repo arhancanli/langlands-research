@@ -1,0 +1,8 @@
+48 root systems with unique dominant representative in the alcove
+Integral in the simply connected group: A2 A4 A6 A8 A10 A12 B3 B4 B7 B8 B11 B12 D4 D5 D8 D9 D12 E6 E8 F4 G2
+Degree difference 0 stabilizer image 6 sign dimension 0
+Degree difference 1 stabilizer image 4 sign dimension 1
+Degree difference 2 stabilizer image 8 sign dimension 0
+Degree difference 3 stabilizer image 8 sign dimension 0
+All eight vertex patterns checked with degree differences through 12
+8771 finite endomorphisms. Kernel size kills cokernel in each case.

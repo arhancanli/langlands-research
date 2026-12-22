@@ -15,6 +15,8 @@ The prescription paper treats arbitrary fixed number fields and function fields.
 
 ## Global function fields
 
+[Tame parameters and the choice of hyperspecial vertex](claims/tame.pdf) proposes an arithmetic realization criterion with prescribed tame places and no auxiliary level away from the marked set. The sign calculation for the three branch points of a cubic over $\mathbb F_2(t)$ gives an obstruction to ordinary first congruence.
+
 [Hecke eigensheaves on punctured curves](claims/mirror.pdf) proposes a proof of existence for geometric parameters, including nonsemisimple ones. A covering and auxiliary projective lines move the local monodromy corrections to one more component. The resulting parameter on a smooth proper curve has full monodromy. Two successive specializations return a nonzero eigensheaf at the prescribed punctures.
 
 [Geometric Langlands at several bad primes](claims/passage.pdf) proposes a full support proof for a larger set of groups. It compares perverse quotients at successive divisorial valuations, changes the weights of auxiliary variables and matches the resulting test to the Whittaker microstalk by hyperbolic localization.
@@ -63,6 +65,7 @@ The principal component draft treats the whole rational function field case in s
 
 | Manuscript | Pages | Source | Review | Lean |
 |---|---:|---|---|---|
+| [Tame parameters and the choice of hyperspecial vertex](claims/tame.pdf) | 15 | [TeX](claims/tame.tex) | [Guide](claims/20261222-tame.md) | [Theorems](tame.roots) |
 | [Hecke eigensheaves on punctured curves](claims/mirror.pdf) | 16 | [TeX](claims/mirror.tex) | [Guide](claims/20261222-mirror.md) | [Theorems](mirror.roots) |
 | [Geometric Langlands at several bad primes](claims/passage.pdf) | 17 | [TeX](claims/passage.tex) | [Guide](claims/20261222-passage.md) | [Theorems](passage.roots) |
 | [First jets of nilpotent Hecke directions](claims/firstjet.pdf) | 12 | [TeX](claims/firstjet.tex) | [Guide](claims/20261222-firstjet.md) | [Theorems](firstjet.roots) |
