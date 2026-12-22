@@ -268,6 +268,15 @@ p=11  66 cases  12 partial  max errors 1.961e-157  error/bound 0.94442  wrong/bo
 p=13  66 cases   2 partial  max errors 3.626e-156  error/bound 0.94442  wrong/bound 2.531e+50
 264 cases passed. Transport uses exact local trace arithmetic.
 Comparing the real adjacent sums uses numerical estimates.
+## check_packets.py
+GL2 3 elements 48 SL2 24 restricted character norm squared 2 label dimensions 2 2
+GL2 5 elements 480 SL2 120 restricted character norm squared 2 label dimensions 3 3
+GL2 7 elements 2016 SL2 336 restricted character norm squared 2 label dimensions 4 4
+GL2 11 elements 13200 SL2 1320 restricted character norm squared 2 label dimensions 6 6
+determinant fibers and stabilizer norm identities 246
+cyclic product tests with arbitrary kernels 18898
+conductor products 11025 failures after dropping parity 1500
+projective torus tests with fixed determinant 68832
 ## check_period.py
 Direct sample regular parts vs two gamma rows: 12 max abs error 4.52967e-20
 Incorrect phase min abs discrepancy 1.44691

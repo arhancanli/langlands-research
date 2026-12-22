@@ -4,6 +4,8 @@ These are unrefereed drafts. The Lean links list selected statements. Several ar
 
 ## Global function fields
 
+The special linear packet draft proposes the discrete spectrum in every rank over every global function field. Local self twists determine the selection rule. The paper keeps separate the occurrences of one representation under different parameters and checks the spherical conductor sign.
+
 The Hecke generation draft proposes an exact classification for connected reductive targets. Its local test uses simultaneous Taylor coefficients on the full collection of parameters over a Hecke character. The review guide points to the disconnected centralizer calculation, both exceptional rank-two cases and the construction of finite counterexamples.
 
 The realization paper gives a proposed unramified transfer result directly on automorphic forms. The method uses the vacuum submodule, adjoint eigenvectors and a uniform denominator. The projective-line example distinguishes dimensions of actual eigenspaces from lengths in the filtration.
@@ -20,6 +22,7 @@ The principal component draft treats the whole rational function field case in s
 
 | Manuscript | Pages | Source | Review | Lean |
 |---|---:|---|---|---|
+| [Discrete Arthur packets for special linear groups](claims/packets.pdf) | 14 | [TeX](claims/packets.tex) | [Guide](claims/20261222-packets.md) | [Theorems](packets.roots) |
 | [When Hecke operators generate the excursion algebra](claims/generation.pdf) | 11 | [TeX](claims/generation.tex) | [Guide](claims/20261222-generation.md) | [Theorems](generation.roots) |
 | [Unramified realization and the Whittaker coefficient](claims/realization.pdf) | 11 | [TeX](claims/realization.tex) | [Guide](claims/20261222-realization.md) | [Theorems](realization.roots) |
 | [Joint spherical multiplicities from Arthur parameters](claims/plancherel.pdf) | 15 | [TeX](claims/plancherel.tex) | [Guide](claims/20261222-plancherel.md) | [Theorems](plancherel.roots) |

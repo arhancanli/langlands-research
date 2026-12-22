@@ -1,8 +1,10 @@
-# Langlands status, 22 December 2026, 10:26 Dubai
+# Langlands status, 22 December 2026, 10:52 Dubai
 
 These notes distinguish research proposals from formally replayed results. See [the research scope](PROGRAM.md) and the [arithmetic literature updates](GLOBAL.md).
 
 ## New candidates for review
+
+[Discrete Arthur packets for special linear groups](claims/20261222-packets.md) proposes the full discrete multiplicity formula for split special linear groups over global function fields at arbitrary level, including residual representations. The proof uses determinant Fourier inversion and normalized self twists.
 
 [When Hecke operators generate the excursion algebra](claims/20261222-generation.md) proposes a classification over every fixed finite field, equivalent to acceptability of a compact form of the target. It also describes the completed Hecke algebra when several parameters have the same Hecke values.
 

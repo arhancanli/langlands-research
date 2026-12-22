@@ -1,0 +1,8 @@
+GL2 3 elements 48 SL2 24 restricted character norm squared 2 label dimensions 2 2
+GL2 5 elements 480 SL2 120 restricted character norm squared 2 label dimensions 3 3
+GL2 7 elements 2016 SL2 336 restricted character norm squared 2 label dimensions 4 4
+GL2 11 elements 13200 SL2 1320 restricted character norm squared 2 label dimensions 6 6
+determinant fibers and stabilizer norm identities 246
+cyclic product tests with arbitrary kernels 18898
+conductor products 11025 failures after dropping parity 1500
+projective torus tests with fixed determinant 68832

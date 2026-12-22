@@ -1,0 +1,50 @@
+Lean (version 4.35.0, arm64-apple-darwin24.6.0, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)
+56a005855ea17e0b0958f73ec801ae140b0a1679
+Replaying 36641 declarations from an empty kernel at trust level 0
+Axioms [Classical.choice, Quot.sound, propext]
+PASS QV.Packets.project_apply
+PASS QV.Packets.idempotent
+PASS QV.Packets.cell_invariant
+PASS QV.Packets.cell_left
+PASS QV.Packets.cell_right
+PASS QV.Packets.cell_eq
+PASS QV.Packets.commute_project
+PASS QV.Packets.pair_fourier
+PASS QV.Packets.count_ne
+PASS QV.Packets.mean_invariant
+PASS QV.Packets.mean_on_orbit
+PASS QV.Packets.mean_fixed
+PASS QV.Packets.mean_idem
+PASS QV.Packets.sum_mean
+PASS QV.Packets.restriction_gram
+PASS QV.Packets.restriction_zero
+PASS QV.Packets.same_image
+PASS QV.Packets.restriction_average
+PASS QV.Packets.restriction_orbit
+PASS QV.Packets.unique_fixed_preimage
+PASS QV.Packets.fixed_pairing
+PASS QV.Packets.label_survives
+PASS QV.Packets.local_product
+PASS QV.Packets.section_apply
+PASS QV.Packets.section_one
+PASS QV.Packets.section_mul
+PASS QV.Packets.preserve_section
+PASS QV.Packets.right_covariance
+PASS QV.Packets.left_translate
+PASS QV.Packets.finite_sum
+PASS QV.Packets.quotient_apply
+PASS QV.Packets.quotient_mul
+PASS QV.Packets.quotient_one
+PASS QV.Packets.quotient_action
+PASS QV.Packets.power_finite
+PASS QV.Packets.block_finite
+PASS QV.Packets.projective_finite
+PASS QV.Packets.atom_null
+PASS QV.Packets.atom_ae_zero
+PASS QV.Packets.twice_triangular
+PASS QV.Packets.triangular_odd
+PASS QV.Packets.triangular_even
+PASS QV.Packets.determinant_diagonal
+PASS QV.Packets.odd_cancel
+PASS QV.Packets.global_cancel
+PASS QV.Packets.product_cancel

@@ -1,0 +1,440 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=29mm,top=27mm,bottom=27mm,headheight=14pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs,xcolor,fancyhdr,microtype,enumitem}
+\definecolor{ink}{HTML}{172940}
+\definecolor{teal}{HTML}{086A68}
+\usepackage[colorlinks=true,linkcolor=teal,urlcolor=teal,citecolor=teal,pdftitle={Discrete Arthur packets for special linear groups},pdfauthor={Research draft}]{hyperref}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\footnotesize\color{teal}\textsc{Langlands research}\enspace / \enspace Automorphic multiplicities}
+\fancyhead[R]{\footnotesize\color{ink}Review draft \enspace 22 December 2026}
+\fancyfoot[L]{\footnotesize\color{ink}Discrete Arthur packets for special linear groups}
+\fancyfoot[R]{\footnotesize\color{ink}\thepage}
+\renewcommand{\headrulewidth}{0.35pt}
+\setlength{\parskip}{3pt}
+\setlength{\parindent}{1em}
+\setlist{itemsep=3pt,topsep=4pt,leftmargin=1.6em}
+\setlength{\emergencystretch}{1.8em}
+\allowdisplaybreaks[2]
+\newtheorem{thm}{Theorem}
+\newtheorem{lem}[thm]{Lemma}
+\newtheorem{cor}[thm]{Corollary}
+\newtheorem{prop}[thm]{Proposition}
+\newcommand{\A}{\mathbb A}
+\newcommand{\C}{\mathbb C}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\OO}{\mathcal O}
+\newcommand{\GL}{\mathrm{GL}}
+\newcommand{\authnote}[1]{{\small\noindent\color{teal}#1\par}}
+\newcommand{\F}{\mathbb F}
+\newcommand{\SL}{\mathrm{SL}}
+\newcommand{\SO}{\mathrm{SO}}
+\newcommand{\Sp}{\mathrm{Sp}}
+\newcommand{\cusp}{\mathrm{cusp}}
+\newcommand{\disc}{\mathrm{disc}}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\LL}{\mathcal L}
+\newcommand{\bC}{\mathcal C}
+\newcommand{\U}{\mathbb U}
+\newcommand{\Spec}{\operatorname{Spec}}
+\newcommand{\Hom}{\operatorname{Hom}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\rank}{\operatorname{rk}}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\cO}{\mathcal O}
+\newcommand{\inv}{^{-1}}
+\newcommand{\mt}{\mathfrak m}
+\newcommand{\Frob}{\operatorname{Frob}}
+\newcommand{\ch}{\operatorname{ch}}
+\newcommand{\Tr}{\operatorname{tr}}
+\newcommand{\vol}{\operatorname{vol}}
+\newcommand{\wh}{\widehat}
+\newcommand{\PGL}{\mathrm{PGL}}
+\newcommand{\Gal}{\operatorname{Gal}}
+\newcommand{\Lie}{\operatorname{Lie}}
+\newcommand{\Ad}{\operatorname{Ad}}
+\newcommand{\Sym}{\operatorname{Sym}}
+\newcommand{\WD}{\operatorname{WD}}
+\newcommand{\Ind}{\operatorname{Ind}}
+\newcommand{\End}{\operatorname{End}}
+\newcommand{\res}{\operatorname{res}}
+\newcommand{\id}{\mathrm{id}}
+\newcommand{\loc}{\mathrm{loc}}
+\newcommand{\Specdisc}{L^2_{\disc}}
+\newcommand{\proj}{\operatorname{pr}}
+\newcommand{\mC}{\mathcal C}
+\newcommand{\mD}{\mathcal D}
+\newcommand{\mP}{\mathcal P}
+\newcommand{\mX}{\mathcal X}
+\newcommand{\mY}{\mathcal Y}
+\newcommand{\wt}{\widetilde}
+\newcommand{\unr}{\mathrm{ur}}
+\newcommand{\cts}{\mathrm{cont}}
+\newcommand{\et}{\mathrm{\acute et}}
+\newcommand{\Trc}{\operatorname{Tr}}
+\newcommand{\wideprod}{\mathop{\widehat{\bigotimes}}\nolimits'}
+\newcommand{\bigplus}{\mathop{\widehat{\bigoplus}}}
+\begin{document}
+\begin{center}
+{\Large\bfseries\color{ink}Discrete Arthur packets for special linear groups\par}
+\medskip
+{\small\color{teal}Determinant Fourier analysis over function fields, at arbitrary level}
+\end{center}
+\authnote{Proof draft for independent review, 22 December 2026. All packet operators and their normalizations are specified below.}
+
+\begin{abstract}
+We propose an explicit multiplicity formula for the entire discrete automorphic spectrum of split $\SL_n$ over a global function field. Each elliptic parameter is a projective irreducible Galois system of rank $m$ times the irreducible Arthur factor of dimension $d$, with $md=n$. Local labels are characters of groups of self twists. A tuple contributes once for the given parameter if its product on global self twists is trivial. Distinct parameters can contribute the same representation. The argument uses the general linear correspondence and the spectral decomposition of M\oe glin and Waldspurger, with a determinant projection at each finite level. We treat the case of characteristic dividing $n$, identify the cuspidal excursion action, and deduce an exact count of unramified joint eigenspaces.
+\end{abstract}
+
+\section{Parameters and the proposed formula}
+Let $F=\F_q(X)$ for a smooth projective geometrically connected curve $X$, put $p=\operatorname{char} F$, and fix $\ell\ne p$ and an identification $\overline\Q_\ell\simeq\C$. We write $\A$ for the adeles, $C_F=F^\times\backslash\A^\times$, $G=\GL_n$, $H=\SL_n$ and $[H]=H(F)\backslash H(\A)$. We use unitary normalization throughout. All Galois homomorphisms are continuous in the $\ell$-adic topology, defined over finite extensions of $\Q_\ell$, and unramified outside a finite set. A projective representation is called irreducible if its image preserves no proper nonzero linear subspace in the projective sense.
+
+For every $md=n$ consider the pairs
+\begin{equation}\label{pairs}
+ (\sigma,d),\qquad \sigma:\Gal(\overline F/F)\longrightarrow
+ \PGL_m(\overline\Q_\ell)\quad\text{irreducible, up to conjugacy}.
+\end{equation}
+For $m=1$ there is one such $\sigma$. The Arthur parameter is the projective tensor product of $\sigma$ with $\Sym^{d-1}$ of $\SL_2$. We distinguish this $\SL_2$ from any monodromy in a local Weil--Deligne parameter.
+
+Choose a lift $\rho$ of $\sigma$ with finite determinant, whose existence we prove below. Write $\tau$ for the corresponding cuspidal representation of $\GL_m(\A)$ and $J(\tau,d)$ for the discrete general linear representation with local components the Langlands quotients
+\begin{equation}\label{local}
+ J_v=J(\tau_v,d)=
+ \operatorname{quot}\left(
+ \tau_v|\det|^{(d-1)/2}\times\cdots\times
+ \tau_v|\det|^{(1-d)/2}\right).
+\end{equation}
+Here $\times$ is normalized induction, the exponents decrease in steps of one, and $\operatorname{quot}$ denotes the unique irreducible quotient. Thus $J(\tau,1)=\tau$. Let
+\[
+ X(\tau)=\{\chi\in\wh C_F:\tau\otimes(\chi\circ\det)\simeq\tau\},
+ \quad X_v(\tau)=\{\xi\in\wh{F_v^\times}:\tau_v\otimes(\xi\circ\det)\simeq\tau_v\}.
+\]
+Both are finite. Write $\chi_v$ for the local restriction of $\chi$.
+
+Use the local components of a single nontrivial additive character of $\A/F$ for all Whittaker models. On the Whittaker model of $\tau_v$ let $A_\xi$ be multiplication by $\xi(\det g)$. On the inducing sections of \eqref{local} put
+\begin{equation}\label{op}
+ (T_{\xi,d} f)(g)=\xi(\det g) A_\xi^{\otimes d} f(g).
+\end{equation}
+The same letter denotes the induced operator on the quotient. Define
+\[
+ \pi_v(\sigma,d,\eta_v)=
+ \{u\in J_v:T_{\xi,d}u=\eta_v(\xi)u\text{ for every }\xi\in X_v(\tau)\}
+ \qquad (\eta_v\in\wh{X_v(\tau)}).
+\]
+We give the arguments that these are precisely the inequivalent local constituents and that the choices of lifts cause no ambiguity.
+
+\begin{thm}[Discrete packet formula]\label{main}
+For all $n$ and every $q$ the following is a unitary $H(\A)$-module description.
+\[
+ \Specdisc([H])\ \simeq\
+ \bigplus_{(\sigma,d)}
+ \ \bigplus_{\eta\ \mathrm{admissible}}
+ \ \wideprod_v \pi_v(\sigma,d,\eta_v).
+\]
+Here $\eta_v$ is trivial almost everywhere and admissibility is the condition
+\begin{equation}\label{test}
+ \prod_v\eta_v(\chi_v)=1\qquad\text{for every }\chi\in X(\tau).
+\end{equation}
+Every displayed tuple contributes one copy. Multiplicities of an isomorphism class are obtained by adding through the outer sum. The cuspidal subspace consists exactly of the terms $d=1$. On its smooth vectors the excursion action of V.~Lafforgue for the corresponding parameter is scalar with character $\sigma$.
+\end{thm}
+\begin{thm}[Everywhere spherical multiplicity]\label{spherical}
+Let $K_H=\prod_v H(\OO_v)$. In $\Specdisc([H])^{K_H}$ each pair \eqref{pairs} with $\sigma$ everywhere unramified contributes exactly one line. No other pair contributes. The normalized Satake classes on this line are
+\begin{equation}\label{satake}
+ \sigma(\Frob_v)\otimes
+ \diag(q_v^{(d-1)/2}, q_v^{(d-3)/2},\ldots,q_v^{(1-d)/2})
+ \quad\text{in }\PGL_n ,
+\end{equation}
+where $q_v$ is the residue cardinality. The dimension of a joint spherical eigenspace in the full $L^2$ space equals the number of pairs giving the prescribed classes. In the cusp space take only $d=1$.
+\end{thm}
+
+The Frobenius convention in \eqref{satake} is the one corresponding to the normalized general linear Satake class. The displayed powers as a multiset do not depend on the order of the string.
+
+\paragraph{Relation to earlier results.}
+Restriction from $\GL_n$ has a long history. See Hiraga and Saito \cite{HS} and the discussion of the discrete spectrum over number fields in \cite[\S5]{AM}. For general global fields Labesse and Schwermer \cite{LS} prove the cuspidal lifting and restriction results and analyze multiplicity. In the function field case V.~Lafforgue \cite[Proposition 12.5 and Remark 12.13]{VL} explains the relation of the cuspidal parameter decompositions, and An \cite[\S5]{An} treats the cuspidal decomposition and a multiplicity bound. We make no priority claim for the method of restriction or its cuspidal applications.
+
+We give a direct function-field argument combining global lifting on an affine curve, determinant Fourier projection, and compatibility of the precise local operators \eqref{op} with the residual spectrum. It yields an equality with a local selection rule, including when $p\mid n$. We specify the rule by actions on explicit representations, without requiring an endoscopic character identity. We also describe the finite-level projection for the continuous spectrum. The discrete formula concerns split special linear groups and does not assert a packet parametrization for arbitrary inner forms.
+
+\section{Lifting and identifying the parameters}
+\begin{lem}\label{lift}
+Let $U$ be a smooth geometrically connected affine curve over $\F_q$. Any continuous projective representation of $\pi_1(U)$ as above lifts on the same group to a linear representation with finite determinant. Two such lifts differ by a finite character.
+\end{lem}
+\begin{proof}
+We first prove
+\[
+ H^2_{\cts}(\pi_1(U),\Q/\Z)=0
+\]
+for the \emph{constant} discrete module. For finite constant $M$ the comparison into $H^2_{\et}(U,M)$ is injective. Indeed in the low-degree sequence for the tower of connected finite \'etale Galois covers, the direct limit of the $H^1$ of the covers vanishes since torsors become trivial on a further finite \'etale cover. One may take filtered limits on the coefficient side because continuous cochains of the profinite group into a discrete group have finite image.
+
+On the \'etale side the Artin--Schreier sequence and coherent vanishing on the affine curve give $H^2(U,\Z/p)=0$. Induction gives the same result for each $p$-power. For a prime $r\ne p$ the smooth affine geometric curve has $H^2(\overline U,\Z/r^j)=0$ by affine vanishing, cf.~\cite{St}. Thus $H^1(\overline U,\Q_r/\Z_r)$ is the quotient of $H^1(\overline U,\Q_r)$ by the integral lattice. Frobenius minus one is invertible on the vector space. For geometric Frobenius this follows from the weights one and two, or directly from the compactification exact sequence, the Weil theorem for the complete curve and the Tate-twisted boundary permutation representation. It is therefore surjective on the quotient. By Hochschild--Serre and cohomological dimension one of the finite field this gives
+\[
+ H^2(U,\Q_r/\Z_r)
+ = H^1(\F_q,H^1(\overline U,\Q_r/\Z_r))=0.
+\]
+Here the last group is the quotient by Frobenius minus one. These computations give the desired continuous vanishing.
+
+The map $\SL_m\to\PGL_m$ admits local analytic sections on the projective image after enlarging the coefficient field. Indeed it is \'etale in characteristic zero and the image of the profinite source is compact. A finite clopen partition gives a continuous set-theoretic lift to $\SL_m$. Its multiplication defect is a continuous two-cocycle in the scalar roots of unity of order dividing $m$. Identify the group of all scalar roots of unity with discrete $\Q/\Z$ with trivial action. By the vanishing just proved a continuous scalar cochain removes the defect. This cochain has finite image, so the lift takes values over a finite extension and has finite determinant. Any two linear lifts differ by a continuous scalar character, whose $m$-th power has finite order if both determinants do.
+\end{proof}
+
+For an arbitrary system we can remove at least one closed point to arrange affineness. In the everywhere unramified projective case this allows a scalar defect at the chosen point for a linear lift. There is no assertion of an everywhere unramified linear lift.
+
+\begin{prop}\label{params}
+The pairs \eqref{pairs} index the elliptic global Arthur parameters with semisimple Galois part and dual group $\PGL_n$. Their Galois part is pure of weight zero at the unramified places. They also index the finite-central-character discrete representations of $G(\A)$ up to finite automorphic twists.
+\end{prop}
+\begin{proof}
+An algebraic map from $\SL_2$ to $\PGL_n$ lifts to $\SL_n$ by simple connectedness. Linear lifts of the commuting projective Galois elements centralize this $\SL_2$, since their commutators with it would give scalar algebraic characters of $\SL_2$. The isotypic decomposition for the Arthur factor must have one summand. Otherwise independent scalars on the summands give a positive dimensional centralizer in $\PGL_n$. On the multiplicity space the projective Galois action must be irreducible by the same argument and complete reducibility. Conversely the displayed tensor products are elliptic. Indeed the Lie algebra of the projective centralizer is zero by Schur's lemma, using the traceless model of the Lie algebra. The isotypic decomposition also proves uniqueness of $d$ and of $\sigma$ up to conjugacy.
+
+Lemma~\ref{lift} produces an irreducible lift with finite determinant. We use L.~Lafforgue \cite[Theorems VI.9--10, VII.3 and Corollary VII.5]{LL} for the general linear correspondence, all-place temperedness and local compatibility, including the Frobenius-semisimplified Weil--Deligne parameter. Purity at a projectively unramified place follows even if the chosen lift has scalar inertia there. Twist locally to an unramified parameter by a finite character and use temperedness. For this twist the inertia character extends to the Weil group by assigning the value one to a Frobenius lift, since the scalar character is invariant. A semisimple unramified class with eigenvalues of modulus one in the general linear group has the same property in all representations of the projective group.
+
+By \cite[Introduction, Theorem II.3 and Part IV]{MW} the discrete general linear representations in question are exactly $J(\tau,d)$ with multiplicity one. The central character is $\omega_\tau^d$, so finite central character is equivalent to finiteness of $\omega_\tau$. To see uniqueness of the pair $(\tau,d)$ from the representation, read the extreme absolute values at good places by temperedness, then read the Satake parameters of $\tau$ from a single extreme row and apply strong multiplicity one. Thus two presentations differ by an automorphic twist exactly when the cuspidal data differ by that twist at fixed $d$. An automorphic character relating two finite-central-character presentations has finite order by comparing their central characters. Twisting corresponds to tensoring the lift by the associated Galois character. This proves both assertions.
+\end{proof}
+\section{Local constituents and normalization}
+We keep the smooth notation for the unitary local representations. Orthogonal sums refer to their Hilbert completions.
+
+\begin{lem}\label{centralizers}
+Global self twists of $J(\tau,d)$ are exactly $X(\tau)$ and local self twists of $J_v$ are exactly $X_v(\tau)$. The first group identifies with the global centralizer of the Arthur parameter and the second with the group of components of the centralizer of the corresponding local parameter. The homomorphism to the local component group is restriction of characters.
+\end{lem}
+\begin{proof}
+Globally use the uniqueness in Proposition~\ref{params}. Locally a self twist is unitary and of finite order by the central character. The inducing factors in \eqref{local} are essentially tempered and have strictly decreasing real exponents. Uniqueness in the local Langlands classification gives the assertion, including $d=1$.
+
+For the global centralizer, lift an element commuting projectively with the parameter to a linear map. It commutes with the Arthur $\SL_2$ and hence acts on the multiplicity space. Its commutator with the linear Galois action is a scalar character of order dividing $m$. More explicitly choose the ratio by the convention
+\[
+ \rho(\gamma)B\rho(\gamma)^{-1}=\chi(\gamma)B .
+\]
+Schur's lemma shows that passage to this character is injective on the projective centralizer. Every self twist gives such an invertible $B$ by the general linear correspondence. This centralizer is finite by Proposition~\ref{params}.
+
+Locally apply the same reasoning to the Frobenius-semisimplified Weil--Deligne representation, using its form with an algebraic monodromy $\SL_2$. Neither algebraic $\SL_2$ permits a nontrivial scalar commutator. The kernel consists of the invertible linear commutant modulo scalars and is connected, since the invertible locus in a linear commutant is a nonempty open subset of a vector space. There are only finitely many characters. They are trivial on an open subgroup of inertia acting trivially in the Weil--Deligne representation, and their values on a Frobenius lift have order dividing $m$. Each ratio is constant on connected components since evaluating it at a given group element gives a regular function taking finitely many values. The local correspondence with twist compatibility gives the assertion. The ratio itself restricts under localization, since taking Frobenius semisimplification preserves intertwiners and commutes with finite scalar twists.
+\end{proof}
+
+\begin{prop}\label{localrule}
+The restriction of $J_v$ to $H(F_v)$ is the multiplicity-free sum of the $\pi_v(\sigma,d,\eta_v)$ for \emph{all} characters of $X_v(\tau)$. These labels are unchanged under a scalar twist of the lift when the twist is used to identify the restricted representations.
+\end{prop}
+\begin{proof}
+Use genericity of $\tau_v$ and uniqueness of its Whittaker model. Multiplication by $\xi(\det g)$ maps that model onto itself exactly for the self twists in question. This gives an honest group action with
+\[
+ \tau_v(g)A_\xi=\xi(\det g) A_\xi\tau_v(g).
+\]
+For $m=1$ the self twist group is trivial. Formula \eqref{op} preserves the covariance of inducing sections because the determinant on the Levi is the product of the block determinants. It satisfies the identical commutation rule for right translation on the induced representation. It preserves the unique maximal submodule and descends to $J_v$ with the group law intact. The descended operators are unitary. In fact an invertible smooth intertwiner between two irreducible admissible unitary representations is a scalar multiple of a unitary intertwiner by uniqueness of invariant Hermitian forms, and here a finite power is the identity. Twisting the input multiplies Whittaker functions and sections by another scalar determinant character, which commutes with these operations.
+
+For clarity we give the commutant argument even when $p\mid n$. Let $\mathcal E$ be the bounded $H(F_v)$-commutant of $J_v$. Conjugation on $\mathcal E$ by $G(F_v)$ factors through
+\[
+ G(F_v)/(H(F_v)Z_G(F_v))=F_v^\times/(F_v^\times)^n .
+\]
+This is compact since valuations are taken modulo $n$ and the unit power subgroup is compact. It can be infinite. Average against each character in the weak operator topology. By Schur's lemma every Fourier subspace is zero except those corresponding to self twists, and each nonzero one is exactly the line spanned by $T_{\xi,d}$. A bounded operator is determined by these Fourier components, by applying uniqueness of Fourier coefficients to each continuous matrix coefficient of its conjugation orbit. Since there are finitely many nonzero components, $\mathcal E$ is their span.
+
+The operators are independent because their characters under conjugation differ. Thus $\mathcal E$ is the group algebra of $X_v(\tau)$ and its minimal idempotents are the nonzero character projections. This proves irreducibility on each projected space and inequivalence between spaces. This argument also gives a Hilbert formulation of the local labels without supposing the determinant quotient finite.
+\end{proof}
+\begin{lem}\label{intersection}
+Two local representations \eqref{local}, with parameters of the same total rank, have a common irreducible constituent on $H(F_v)$ exactly when they are character twists of each other. In that case $d$ agrees and the local projective Weil--Deligne data of the two cuspidal inducing factors are conjugate. For $d=1$ the constituent with trivial label is generic for the chosen Whittaker character.
+\end{lem}
+\begin{proof}
+If a constituent is shared, the ratio of the two finite central characters is trivial on $\mu_n(F_v)$. It admits an $n$-th root as a character of $F_v^\times$. Indeed define the root on the closed subgroup of $n$-th powers by sending $z^n$ to the ratio at $z$. The map onto this subgroup is a quotient map by compactness on units and discreteness of valuations. Extend the character on the unit powers to the units through a finite quotient, and take an ordinary root on the valuation generator. This does not require the power subgroup to be open. Twisting one representation we can now assume that the central characters agree. On the nonzero space of bounded intertwiners for $H(F_v)$ the action by left and inverse right composition of the two $G(F_v)$ actions factors through the same compact quotient as in Proposition~\ref{localrule}. A nonzero Fourier component gives a character twist equivalence by Schur's lemma. Conversely a character twist changes nothing on $H(F_v)$. Uniqueness of tempered inducing data and local compatibility give the parameter assertion.
+
+For $d=1$ evaluation at the identity in the Whittaker model is unchanged by each $A_\xi$. The functional is nonzero on the smooth fixed subspace by averaging and kills every nontrivial label. To interpret this on smooth vectors for $H$, the $G$-smooth vectors in each projected space are dense. Averaging them over compact open subgroups of $H$ gives all fixed vectors there by local admissibility. This also shows that the generic constituent is unique by Whittaker uniqueness for the original representation.
+\end{proof}
+
+\section{The determinant projection at every level}
+Choose an idele $a$ of degree one, which exists since the constant field is exact. Equivalently, closed point degrees have greatest common divisor one, as follows from the Weil estimates. Use powers of the scalar matrix $a I_n$ to form
+\[
+ Y=G(F)\backslash G(\A)/a^\Z,\qquad
+ C=C_F/a^{n\Z}.
+\]
+The determinant gives $Y\to C$ with fiber over the identity $[H]$. The abelian group $C$ is compact and totally disconnected. Put $b(t)=\diag(t,1,\ldots,1)$. Locally over $C$ the fibers are parametrized by $h\mapsto h b(t)$. Changes of representatives act by rational conjugation and translation on $[H]$. Conjugation by a rational matrix preserves its quotient measure by the product formula. Choose measures so that integration on $Y$ is disintegration with this fiber measure and probability Haar measure on $C$.
+
+Let $K\subset H(\A)$ be compact open. Choose a sufficiently small compact open subgroup $U\subset\prod_v\OO_v^\times$ such that the map to $C$ is injective on $U$ and $b(U)$ normalizes $K$. For injectivity it suffices to kill all nontrivial constants at one place. For normalization use openness and compactness of $K$. Let $K'=K b(U)$, a compact open subgroup of $G(\A)$, and identify $U$ with its image in $C$. Denote by $M_\chi$ multiplication by $\chi(\det g)$ on $L^2(Y)$.
+
+\begin{prop}\label{level}
+Writing $D_U=[C:U]$, the orthogonal projection
+\[
+ E_U=D_U^{-1}\sum_{\chi\in\wh{C/U}}M_\chi
+\]
+on $L^2(Y)^{K'}$ has range isometric to $L^2([H])^K$ by restriction to the identity fiber times $D_U^{-1/2}$. Given finitely many compactly supported bi-$K$ Hecke tests on $H(\A)$, one can choose $U$ so that the isometry intertwines all these tests. It also intertwines the entire spherical Hecke algebra at any place $v$ with $K_v=H(\OO_v)$ and a product decomposition of $K$ there, taking $U_v=\OO_v^\times$.
+\end{prop}
+\begin{proof}
+Finite Fourier inversion gives $E_U=1_{\det\in U}$. The inverse to scaled restriction sends $f$ to the function with value $D_U^{1/2} f(h)$ at $h b(u)$ for $u\in U$, extended by zero outside that cell. This is well defined because the representative $u$ in $U$ is unique. It is right $K'$-invariant by normalization of $K$, and the norm follows by integration over $U$. Locally constant representatives are unambiguous at this open level.
+
+A bi-$K$ test is a finite sum over double cosets. By shrinking $U$ make each double coset stable under conjugation by $b(U)$. The operators then preserve the fixed space, commute with $E_U$, and restrict to the corresponding right convolutions on the fiber. At a hyperspecial place the Cartan representatives in $H$ are diagonal and commute with $b(\OO_v^\times)$, which normalizes the hyperspecial group. We can impose injectivity of $U\to C$ at a different place.
+\end{proof}
+
+This gives a spectral prescription even for continuous spectrum. Apply $E_U$ on the general linear spectral decomposition with the stated level, using the ordinary twist action on inducing data and sections. We justify that action in Section~\ref{factor}. Under a further shrinking of $U$ the inverse formula identifies the same $H$-vectors by the normalized restriction to the smaller determinant cell.
+
+\begin{lem}[One-place test]\label{atom}
+Let $v$ be any place. On $L^2(Y)$ with $G(\OO_v)$ invariance, every joint eigenvector for the spherical Hecke algebra of $H(F_v)$ belongs to the discrete spectrum of $G$. The discrete spectrum of $G$ at any compact open level in $Y$ is finite dimensional.
+\end{lem}
+\begin{proof}
+The spherical action on $G(\OO_v)$-fixed vectors sees precisely the projected general linear Satake class in $\PGL_n$. For example restrict a normalized unramified principal series by Iwasawa decomposition. The upper triangular modulus restricts to the one for $H$, the inducing characters restrict modulo a common character, and the normalized spherical vector restricts to the normalized spherical vector. The same Hecke scalars pass to the spherical subquotient by compact averaging. Equivalently the local inclusion on spherical algebras is pullback from $\PGL_n$ to $\GL_n$.
+
+Decompose first by central characters, a countable sum since $C_F/a^\Z$ is compact profinite. In the continuous spectrum \cite[Theorem II.3 and Part IV]{MW} gives unitary inducing tori of proper Levis with a fixed total central character. On a piece with block sizes $n_1,\ldots,n_r$ and $r\geq2$, before the finite identifications the variables are unit complex numbers $z_j$ with
+$\prod_j z_j^{n_j}$ fixed. The measures are absolutely continuous on these tori. At a place admitting a spherical vector the Satake multiset is
+\[
+ \bigsqcup_{j=1}^r z_j^{\deg v} A_{j,v}
+\]
+with each $A_{j,v}$ a fixed nonempty multiset of nonzero numbers. The choice of reciprocal coordinate on the twists is immaterial. Indeed hyperspecial invariants in a normalized induction are the invariants on the Levi by Iwasawa decomposition.
+
+Fixing the projective multiset and the determinant leaves only finitely many ordinary multisets, since the extra common scalar satisfies an $n$-th power equation. For each one, comparing a chosen member of each $A_{j,v}$ with the finite multiset gives finitely many $z_j$. Thus the fiber has measure zero. This also holds after the finite identifications of the spectral theorem. The direct sum over the countably many pieces has no such eigenvector on the continuous part.
+
+For the finiteness assertion reduce to a product principal congruence level. Central characters must be trivial on its scalar intersection and on $a^\Z$, leaving finitely many choices. For each $d$ the possible $d$-th roots $\omega_\tau$ of that central character are also required to be trivial on the corresponding rank $m$ principal scalar congruence subgroup. Indeed fixed vectors in the quotient \eqref{local} lift by compact averaging to fixed inducing sections. Evaluating a nonzero section on the maximal compact and using normality of the principal congruence subgroup yields nonzero vectors fixed under the level on every Levi block. Thus $\omega_\tau$ ranges in a character group of a finitely generated abelian quotient of $C_F$ with free rank one, where the $d$-th power equation has finite fibers. The cuspidal spaces at these levels and central characters are finite dimensional by cuspidal finiteness over function fields. Now use the discrete classification, multiplicity one and admissibility of the general linear representations.
+\end{proof}
+\begin{prop}\label{exhaust}
+Under Proposition~\ref{level} the projection of the general linear discrete space at level $K'$ identifies exactly with $\Specdisc([H])^K$. The analogous assertion holds for the cuspidal spaces. In particular the complement given by the projection of the general linear continuous part is the continuous part at that level.
+\end{prop}
+\begin{proof}
+Choose a good place $v$ where both levels are hyperspecial. We can and do take product levels there. On an irreducible unitary representation of $H(\A)$ the spherical algebra acts by scalars on the $H(\OO_v)$-fixed vectors if there are any. One proof compresses the algebra generated by the group to this fixed space. It is strongly dense in all bounded operators there by irreducibility. Its local corner at $v$ is commutative and commutes with the operators away from $v$, so is scalar. Thus the inverse isometry takes the level vectors of every discrete constituent into the discrete space by Lemma~\ref{atom}.
+
+Conversely project the general linear discrete space onto the determinant cell. The projection preserves discreteness since each twist preserves it. It suffices to consider simultaneous eigenvectors at $v$, by the local spherical action on each general linear discrete summand. For any fixed spherical character the joint eigenspace in $L^2([H])^{H(\OO_v)}$ is an admissible unitary representation of the group away from $v$. Indeed at every compact open level there its dimension is finite by Proposition~\ref{level} and Lemma~\ref{atom}, using $U_v=\OO_v^\times$.
+
+We spell out why this gives discrete spectrum for the full group. In any nonzero closed invariant subspace generated by vectors in that spherical eigenspace, some vector has nonzero projection onto the hyperspecial invariants at $v$ after a translate. The local hyperspecial projection of the generated space is still in the same eigenspace by the spherical convolution identity. More explicitly, if $e_v$ is hyperspecial averaging, then $e_v g_v e_v$ is a scalar there for every $g_v\in H(F_v)$. Thus every nonzero invariant summand has a nonzero fixed vector at $v$ and at some compact open level away from $v$. Fix such a level and project to this finite dimensional fixed space. Orthogonal invariant decompositions with nonzero projections have bounded length. Taking a closed invariant subspace with minimal positive fixed dimension and generating it from its fixed vectors gives an irreducible summand, since a nonzero complementary summand with zero fixed space would be orthogonal to the generators. Applying the argument in the orthogonal complement of the discrete part rules out any continuous contribution.
+
+For cuspidality, the standard unipotent radicals for $H$ and $G$ agree. The identity cell extension in Proposition~\ref{level} carries the vanishing of all constant terms into the same condition on $G$, since the unipotent integral stays in the same fiber and $b(t)$ normalizes the standard radicals. More precisely at an arbitrary point of the cell, one may first have to multiply on the left by a rational determinant representative. Choose that representative diagonal. It normalizes every standard radical and preserves the quotient measure by the product formula. Scalar powers do not affect the integral. Restriction of a general linear cusp form is cuspidal by the same integral at the identity fiber.
+\end{proof}
+\section{Restriction of a single discrete representation}
+Write $\langle\, ,\,\rangle$ with linear first argument. For a smooth, open-level vector on $Y$, let $R$ denote its restriction to $[H]$. We use $R$ on individual representations and at fixed level. Evaluation on one determinant fiber is not being asserted to be bounded on the whole Hilbert space.
+
+\begin{lem}\label{fourier}
+For smooth vectors $f,g$ of $L^2(Y)$,
+\[
+ \langle Rf,Rg\rangle_{[H]}
+ = \sum_{\chi\in\wh C}\langle M_\chi f,g\rangle_Y .
+\]
+Only finitely many terms can be nonzero for the two given vectors. For a discrete irreducible summand $\Pi=J(\tau,d)$ of $L^2(Y)$ let
+\[
+ P_\tau= |X(\tau)|^{-1}\sum_{\chi\in X(\tau)}M_\chi\big|_{\Pi}.
+\]
+Then $R$ extends boundedly on $\Pi$, with $R^*R=|X(\tau)|P_\tau$. The restricted images of any two discrete summands are orthogonal unless they are automorphic twists of one another, in which case their images agree.
+\end{lem}
+\begin{proof}
+Take a common $K'$ as in Proposition~\ref{level} fixing the two vectors. The inner product of the two restrictions is $D_U\langle E_U f,g\rangle$. Every other Fourier coefficient vanishes by right translation by $b(U)$. This proves the identity.
+
+The unitary $M_\chi$ carries $\Pi$ onto the unique copy of $\Pi\otimes(\chi\circ\det)$, by multiplicity one. All self twists satisfy $\chi^m=1$ by the central character of $\tau$, and therefore descend to $C$. For two discrete representations in $Y$ a twist relating them likewise satisfies $\chi(a^n)=1$. Consequently the Fourier identity on $\Pi$ is precisely the formula stated, since $P_\tau$ is an orthogonal projection. This proves boundedness, and the assertion for different representations follows from orthogonality and $R M_\chi=R$ on smooth vectors.
+\end{proof}
+
+Any pair \eqref{pairs} has a representative in this Hilbert space. Twist the chosen lift by a finite degree character to arrange $\omega_\tau(a)=1$, possible by taking an $m$-th root of a root of unity. Conversely every irreducible discrete summand of $L^2(Y)$ has finite central character because the central quotient is compact profinite. Thus Lemma~\ref{fourier} and Proposition~\ref{exhaust} give
+\begin{equation}\label{global}
+ \Specdisc([H])\simeq\bigplus_{(\sigma,d)}J(\tau,d)^{X(\tau)} ,
+\end{equation}
+with the $H(\A)$ action and the global multiplication action for the superscript. More explicitly the maps are $|X(\tau)|^{-1/2}R$ on these fixed subspaces. They have closed orthogonal images spanning the level vectors by Proposition~\ref{exhaust}. For $d=1$ the constituent with trivial labels everywhere is globally generic. The global Whittaker integral is unchanged upon restriction since the unipotent subgroup is the same. A finite tensor with nonzero Whittaker value can be projected to the local trivial labels without altering that value, by Lemma~\ref{intersection} and the good spherical reference vectors. The cuspidal image comes from $d=1$. Indeed the extension of any cusp form belongs to the general linear cusp space. The terms $d>1$ are orthogonal to all such restrictions by Lemma~\ref{fourier}.
+
+\section{The scalar in the residual action}\label{factor}
+\begin{prop}\label{scalar}
+In the restricted tensor product realization $\Pi=J(\tau,d)=\bigotimes'_v J_v$ one has, for each $\chi\in X(\tau)$,
+\[
+ M_\chi\big|_\Pi=\bigotimes'_v T_{\chi_v,d}.
+\]
+\end{prop}
+\begin{proof}
+For $d=1$, the global Whittaker coefficient of $M_\chi f$ at $g$ equals $\chi(\det g)$ times that of $f$. The global Whittaker model of the cusp representation is injective and factors with the local spherical Whittaker function normalized to have value one at the identity at good places. See \cite[Appendix B, pp.~230--232]{LL}. Thus the assertion holds on the cuspidal inducing representation, with scalar exactly one.
+
+We explain the passage to $d>1$ using the spectral transformation in \cite[II.1--3 and IV]{MW}. This step is needed because identifying two self intertwiners only up to a scalar would not give \eqref{test}. Realize the rank $m$ inducing factors as spaces of automorphic cusp forms. In the vector-valued section model define
+\begin{equation}\label{section}
+ (\mathcal T_\chi f)_s(g)=
+ \chi(\det g)\left(M_\chi^{\otimes d}\right)f_s(g),
+\end{equation}
+where the $M_\chi$ inside parentheses act on the rank $m$ cusp forms. We can equally use this formula between different data obtained by twisting all blocks. We check the transformation on the defining operations.
+\begin{enumerate}
+\item On evaluating at the identity of the Levi, multiplication on the cusp forms in \eqref{section} leaves their value unchanged. Forming an automorphic sum over rational parabolic cosets therefore gives multiplication by $\chi(\det g)$. This applies to the pseudo-Eisenstein vectors built from sections in the convergence chamber and to their integrals in the exponent variables.
+\item The unnormalized intertwining integral for a Weyl permutation commutes with \eqref{section}, with the blocks permuted on the output. Its left arguments have the form $w^{-1}u g$, and the determinants of $u$ and of the rational $w$ are invisible to $\chi$. Block permutations intertwine the product of the cusp multipliers. The identity in a convergence chamber continues meromorphically. The normalizing factors for a pair of blocks are unchanged because simultaneous twists cancel in the pair with the contragredient. Thus the identity holds for normalized operators and after their holomorphic specialization.
+\item In the notation of \cite[pp.~647--649]{MW}, the maps $A_p$ on the pseudo-Eisenstein data are sums of the evaluations of
+\[
+ N(w_p,s) M(\alpha^{-1},\alpha s)\varphi(\alpha s)
+\]
+on the specified affine spaces, with $N$ the normalized operator and $M$ the ordinary intertwiner. The measures and scalar coefficients depend on the exponents, block sizes and the same pair factors. The first two checks consequently intertwine the action through the spectral transformation on its dense domain and by continuity on the Hilbert images. For the function-field periodicity in \cite[Part IV]{MW}, identifications for a common unramified self twist are themselves multiplication by determinant characters on the inducing forms. These commute with \eqref{section}. More generally any relabeling of inducing factors by degree twists commutes with multiplication by $\chi$. The finite parameter points of a residual string may thus be read separately, using its actual inducing cusp form $\tau$.
+\end{enumerate}
+
+For the single interval of length $d$, the image of the normalized reversal at the string of exponents is the induced-module realization of $J(\tau,d)$, as in \cite[pp.~647--648, 665--666]{MW}. The intertwining just checked identifies multiplication on its automorphic realization with the quotient action of \eqref{section}. Indeed the normalized reversal descends from the standard module to its irreducible quotient, and its image is the residual model. The induced operator \eqref{section} factors on the standard module as the product of the operators before descent in \eqref{op}, by the cuspidal case. At almost every place the normalized spherical vector is fixed, since $\chi_v$ is unramified and the Whittaker datum has conductor zero. Passing to the unique quotients therefore gives the asserted product. Changing the nonzero scalar in the realization of the irreducible representation does not affect the conjugated operator.
+\end{proof}
+\subsection{Proof of Theorem~\ref{main}}
+At a good place the unramified vector lies in the trivial label. Indeed $\tau_v$ is spherical, any self twist is unramified by the inertia description, and a normalized spherical Whittaker function takes value one at the identity. Thus $A_\xi$ fixes this line. The corresponding spherical inducing section is fixed by \eqref{op} since it is determined on the maximal compact, and the same holds in the quotient.
+
+By Proposition~\ref{localrule} the Hilbert restricted product for $J(\tau,d)$ decomposes on restriction to $H(\A)$ as the orthogonal sum over tuples of local labels trivial almost everywhere. This follows first on finite tensors with the good reference vectors outside a finite set, then by density. Each product constituent is irreducible since the local bounded operator algebras on finite sets of tensor factors act irreducibly on those factors and the restricted tensor product is generated by its finite tensors. In more detail, an operator commuting with all such finite factors has scalar compression to every finite tensor space obtained by fixing the reference vectors outside it. These scalars agree under inclusion, and the spaces have dense union. Different tuples give inequivalent constituents by restriction to a differing local factor. The global self twist acts on each product by exactly the scalar in \eqref{test} by Proposition~\ref{scalar}. Substituting into \eqref{global} proves the multiplicity and cuspidal assertions.
+
+For the excursion statement apply \cite[Proposition 12.5 and its proof]{VL} to $H\hookrightarrow G$. The proof gives the intertwining of individual excursion operators under restriction with representations pulled back along $\GL_n\to\PGL_n$. On the all-level general linear cusp space the excursion operators commute with the adelic action, hence act by scalars on each multiplicity-one constituent. The character is the one for its general linear parameter by the unramified Hecke values and Chebotarev. Thus their restrictions act by the projective parameter, including on every copy for which other parameters yield isomorphic abstract representations. The assertion about individual operators uses the intertwining in the proof of the cited proposition.
+
+\section{The spherical selection rule}
+We compute the scalar on a hyperspecial line, keeping the possibly nonstandard conductor of the global additive character. A fact about curves will remove the only global sign.
+
+\begin{lem}\label{theta}
+Let $K_X$ be a canonical divisor. Every everywhere unramified quadratic idele class character $\epsilon$ satisfies $\epsilon(K_X)=1$.
+\end{lem}
+\begin{proof}
+If $\epsilon$ is trivial on $\operatorname{Pic}^0(X)$, use the even degree $2g-2$ of $K_X$. Otherwise $g\geq1$ and the associated \'etale quadratic cover $X'\to X$ is geometrically connected by class field theory. The genus of $X'$ is $2g-1$. By the Euler products
+\[
+ \sum_{D\geq0}\epsilon(D)t^{\deg D}=\frac{\zeta_{X'}(t)}{\zeta_X(t)} .
+\]
+In every degree greater than $2g-2$ the coefficient on the left is zero by Riemann--Roch and character orthogonality on degree classes. In degree $2g-2$ the dimension of the linear system in terms of sections is $g-1$ except in the canonical class, where it is $g$. Since a class with a $j$-dimensional space of sections contributes $(q^j-1)/(q-1)$ effective divisors, the leading coefficient is $\epsilon(K_X)q^{g-1}$. On the right use the zeta numerators, of leading coefficients $q^{2g-1}$ and $q^g$. This gives the claim also in characteristic two.
+\end{proof}
+
+\begin{prop}\label{hyper}
+At a place $v$ the dimension of $J_v^{H(\OO_v)}$ is one if $\sigma$ is unramified there and zero otherwise. In the one-dimensional case all local self twists are unramified. Write $s_v$ for the integer such that the local component of the additive character has conductor ideal $\varpi_v^{s_v}\OO_v$, where this ideal is the largest fractional ideal on which it is trivial. The label of the line satisfies
+\[
+ \eta_v(\xi)=\xi(\varpi_v)^{s_v\,d\,m(m-1)/2}.
+\]
+\end{prop}
+\begin{proof}
+On smooth $H(\OO_v)$-invariants the compact group $G(\OO_v)$ acts through the abelian quotient $\OO_v^\times$. Decompose into character spaces. We can extend each character to $F_v^\times$ by setting its value on a uniformizer to one. A nonzero character space therefore means that a scalar twist of $J_v$ is spherical. By compact averaging in \eqref{local} and Iwasawa decomposition the same twist makes $\tau_v$ spherical. Conversely if the twisted $\tau_v$ is spherical, the unramified Langlands quotient is spherical with the Satake multiset given by the union of the shifted multisets of the inducing factors. This uses the dominant ordering and temperedness of the factors before shifting. The criterion for such a twist is precisely trivial projective inertia, by local compatibility as in Proposition~\ref{params}. The inertia character uniquely determines the character on units. Each spherical fixed space is a line.
+
+The same dimension result holds in the Hilbert model, by decomposing under the compact quotient into its characters. These character spaces consist of smooth vectors. An unramified twist model also shows that every self twist must be unramified.
+
+Replace $\tau_v$ by its spherical twist. This does not change the labels by Proposition~\ref{localrule}. Set
+\[
+ c_v=\diag(\varpi_v^{s_v(m-1)},\varpi_v^{s_v(m-2)},\ldots,1)
+ \quad\text{in }\GL_m(F_v).
+\]
+For a nonzero spherical Whittaker function $W$ one has $W(c_v)\ne0$. Indeed $g\mapsto W(c_v g)$ uses the character scaled by $\varpi_v^{s_v}$ on each simple root group, now of conductor $\OO_v$. In this model the ordinary spherical Whittaker function has nonzero value at the identity by the spherical Whittaker formula \cite{CS}. Thus $A_\xi$ on the spherical line acts by $\xi(\det c_v)$. The spherical inducing section is determined by its value at the identity on the tensor of these lines. Formula \eqref{op} raises the scalar to the $d$-th power. Compact averaging gives the same scalar on the nonzero spherical quotient.
+\end{proof}
+
+\subsection{Proof of Theorem~\ref{spherical}}
+If every place is projectively unramified, the global self twists are unramified and satisfy $\chi^m=1$. The additive character of $\A/F$ comes from a nonzero rational differential, whose negative divisor is $\sum_v s_v v$. It follows that the scalar in \eqref{test} on the unique hyperspecial tensor line is
+\[
+ \chi(-K_X)^{d\,m(m-1)/2}.
+\]
+For odd $m$ the exponent is divisible by $m$. For even $m$ use Lemma~\ref{theta} on $\chi^{m/2}$. Thus the line always survives the projection. The Satake class follows by taking the projective image of the spherical twist, for which the scalar twist disappears. A joint eigenvector in the full spherical Hilbert space belongs to the discrete spectrum by Proposition~\ref{level} and Lemma~\ref{atom} at one place. This finishes the proof.
+
+The theorem distinguishes two kinds of multiplicity. For a fixed parameter there is one surviving spherical line. An ordinary Hecke character can collect several such lines even when the eigenvalues at \emph{all} places are prescribed. The exponent string shows that $d$ is then fixed, since at any place the ratio of largest to smallest absolute value is $q_v^{d-1}$.
+\section{Consequences and checks}
+\begin{cor}\label{anylevel}
+For any compact open level $K\subset H(\A)$, the contribution of a pair \eqref{pairs} to the discrete level dimension is
+\[
+ \frac{1}{|X(\tau)|}\sum_{\chi\in X(\tau)}
+ \Trc\left(\bigotimes'_v T_{\chi_v,d}\ \middle|\ J(\tau,d)^K\right).
+\]
+For a product level each trace is a product of local traces, with factor one almost everywhere.
+\end{cor}
+\begin{proof}
+Use the trace of the projection in Lemma~\ref{fourier} with Proposition~\ref{scalar}. We justify finite dimensionality before taking the projection. The local restriction has finite length by Proposition~\ref{localrule}. Each irreducible unitary constituent is admissible for the reductive group over the local field. At good places there is just one fixed line by Proposition~\ref{hyper}. Thus the restricted product has finite dimensional invariants at every product level, hence at every compact open level since it contains a product level.
+\end{proof}
+
+\paragraph{Boundary cases.}
+If $m=1$ the construction gives the constants on $[H]$ and the full trivial-representation Satake string. For $d=1$ there is no residual normalization. For $n=2$ the spherical cuspidal count has at most one summand at fixed Hecke values. Indeed the adjoint three-dimensional representations of two projective systems with equal values are isomorphic by Chebotarev and semisimplicity. The invariant symmetric forms can be matched by an equivariant isometry by decomposition into isotypic spaces over an algebraically closed field of characteristic zero. A scalar sign then corrects the determinant, and $\PGL_2\simeq\SO_3$.
+
+\paragraph{Switching constituents at two places.}
+Take an everywhere unramified pair with $m=2$ and suppose $X(\tau)$ has order two, generated by $\chi$. At every place $v$ with $\chi_v\ne1$ the local self twist group has order two. Indeed the scalar inertia condition makes its characters unramified and their orders divide two. There are two local constituents. Start with the everywhere hyperspecial tuple, and at a finite set of these places replace the spherical constituent by the other one. The resulting product contributes for this parameter exactly when the set has even cardinality. Each replacement changes the value in \eqref{test} by $-1$. This calculation works for the residual strings with $d>1$ as well as for the cusp case.
+
+The formula counts the global isomorphism class in this example without further contributions. Another contributing parameter must have the same $d$ by the extreme absolute values outside a finite set. It then has the same rank-two projective Frobenius classes there by taking the eigenvalues of largest absolute value, up to their common scalar. Apply the preceding $\SO_3$ argument using only these places.
+
+\paragraph{What needs review.}
+The central comparisons are Proposition~\ref{exhaust} on the passage to the discrete subspace, Proposition~\ref{scalar} on the exact scalar in the residual spectrum, and Proposition~\ref{hyper} on the effect of conductor. The accompanying formal proofs isolate algebraic steps including restriction under a finite group of twists and the character tests. They do not formalize the automorphic spectral theorem, the global correspondence or the whole argument here. The formulas use the specified Whittaker and induced normalizations. A transfer to differently normalized local pairings would require an additional comparison.
+
+\clearpage
+\begingroup
+\small
+\begin{thebibliography}{99}
+\bibitem{AM} U.~K. Anandavardhanan and N. Matringe,
+\href{https://msp.org/ant/2023/17-1/ant-v17-n1-p02-s.pdf}{Distinction inside $L$-packets of $\SL(n)$}, Algebra \& Number Theory 17 (2023), \S5.
+\bibitem{An} Y. An,
+\href{https://arxiv.org/abs/1810.11752}{A note on the multiplicity of $\SL(n)$ over function fields}, 2018.
+\bibitem{CS} W. Casselman and J. Shalika,
+\href{https://archive.numdam.org/item/CM_1980__41_2_207_0/}{The unramified principal series of $p$-adic groups. II. The Whittaker function}, Compositio Math. 41 (1980), 207--231.
+\bibitem{HS} K. Hiraga and H. Saito, On $L$-packets for inner forms of $\SL_n$, Mem. Amer. Math. Soc. 215 (2012), no.~1013.
+\bibitem{LS} J.-P. Labesse and J. Schwermer, \href{https://arxiv.org/abs/1812.03033}{Central morphisms and cuspidal automorphic representations}, \S\S4--5.
+\bibitem{LL} L. Lafforgue,
+\href{https://www.laurentlafforgue.org/math/fulltext.pdf}{Chtoucas de Drinfeld et correspondance de Langlands}, Invent. Math. 147 (2002), 1--241.
+\bibitem{VL} V. Lafforgue,
+\href{https://arxiv.org/abs/1209.5352v10}{Chtoucas pour les groupes r\'eductifs et param\'etrisation de Langlands globale}, \S12.
+\bibitem{MW} C. M\oe glin and J.-L. Waldspurger,
+\href{https://www.numdam.org/item/10.24033/asens.1595.pdf}{Le spectre r\'esiduel de $\GL(n)$}, Ann. Sci. \'Ecole Norm. Sup. (4) 22 (1989), 605--674, especially pp.~645--649 and 664--666.
+\bibitem{St} The Stacks Project,
+\href{https://stacks.math.columbia.edu/tag/0A5B}{Cohomology of torsion sheaves on curves}, Lemma 59.83.2 and references there.
+\end{thebibliography}
+\endgroup
+\end{document}

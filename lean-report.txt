@@ -1,7 +1,7 @@
 Lean (version 4.35.0, arm64-apple-darwin24.6.0, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)
 56a005855ea17e0b0958f73ec801ae140b0a1679
-Compiled 358 source modules, selected 1637 theorems
-Replaying 84038 declarations from an empty kernel at trust level 0
+Compiled 364 source modules, selected 1683 theorems
+Replaying 84106 declarations from an empty kernel at trust level 0
 Axioms [Classical.choice, Quot.sound, propext]
 PASS QV.Angular.ClassData.rapid
 PASS QV.Angular.Classes.abs_conv
@@ -1047,6 +1047,52 @@ PASS QV.Orders.Adjoint.sharp
 PASS QV.Orders.Spin.forced
 PASS QV.Orders.Spin.no_six_obstruction
 PASS QV.Orders.Spin.simple_obstruction
+PASS QV.Packets.atom_ae_zero
+PASS QV.Packets.atom_null
+PASS QV.Packets.block_finite
+PASS QV.Packets.cell_eq
+PASS QV.Packets.cell_invariant
+PASS QV.Packets.cell_left
+PASS QV.Packets.cell_right
+PASS QV.Packets.commute_project
+PASS QV.Packets.count_ne
+PASS QV.Packets.determinant_diagonal
+PASS QV.Packets.finite_sum
+PASS QV.Packets.fixed_pairing
+PASS QV.Packets.global_cancel
+PASS QV.Packets.idempotent
+PASS QV.Packets.label_survives
+PASS QV.Packets.left_translate
+PASS QV.Packets.local_product
+PASS QV.Packets.mean_fixed
+PASS QV.Packets.mean_idem
+PASS QV.Packets.mean_invariant
+PASS QV.Packets.mean_on_orbit
+PASS QV.Packets.odd_cancel
+PASS QV.Packets.pair_fourier
+PASS QV.Packets.power_finite
+PASS QV.Packets.preserve_section
+PASS QV.Packets.product_cancel
+PASS QV.Packets.project_apply
+PASS QV.Packets.projective_finite
+PASS QV.Packets.quotient_action
+PASS QV.Packets.quotient_apply
+PASS QV.Packets.quotient_mul
+PASS QV.Packets.quotient_one
+PASS QV.Packets.restriction_average
+PASS QV.Packets.restriction_gram
+PASS QV.Packets.restriction_orbit
+PASS QV.Packets.restriction_zero
+PASS QV.Packets.right_covariance
+PASS QV.Packets.same_image
+PASS QV.Packets.section_apply
+PASS QV.Packets.section_mul
+PASS QV.Packets.section_one
+PASS QV.Packets.sum_mean
+PASS QV.Packets.triangular_even
+PASS QV.Packets.triangular_odd
+PASS QV.Packets.twice_triangular
+PASS QV.Packets.unique_fixed_preimage
 PASS QV.Period.Fast.mono
 PASS QV.Period.Rate.accel
 PASS QV.Period.Rate.difference
