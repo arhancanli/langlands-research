@@ -4,6 +4,8 @@ These are unrefereed drafts. The Lean links list selected statements. Several ar
 
 ## Global function fields
 
+The global triple draft treats the passage from a common orbit to a single commuting pair over a joint Hecke character. It uses ordinary spherical operators on compact functions, an argument with auxiliary levels, and closedness of a locus defined by Weil tuples.
+
 The full Hilbert spectrum draft separates the orbital decomposition from the comparison with a geometric filtration. It uses a discrete theorem and finite Hecke quotients to compare every joint spectral point in arbitrary characteristic. The final section tests what can be deduced from local triples alone.
 
 The spectral projections draft proposes the full compact comparison on all curves in the split semisimple case under the geometric characteristic hypotheses. It uses the bilinear measures from the rationality theorem, duals of infinitesimal neighborhoods and finite component groups. It is independent of the earlier principal component and compact Hecke fiber drafts.
@@ -12,6 +14,7 @@ The principal component draft treats the whole rational function field case in s
 
 | Manuscript | Pages | Source | Review | Lean |
 |---|---:|---|---|---|
+| [A global triple on the Hilbert spectrum](claims/enhancement.pdf) | 15 | [TeX](claims/enhancement.tex) | [Guide](claims/20261222-enhancement.md) | [Theorems](enhancement.roots) |
 | [Arthur orbits on the full Hilbert spectrum](claims/spectrum.pdf) | 10 | [TeX](claims/spectrum.tex) | [Guide](claims/20261222-spectrum.md) | [Theorems](spectrum.roots) |
 | [The compact Arthur filtration and spectral projections](claims/projection.pdf) | 10 | [TeX](claims/projection.tex) | [Guide](claims/20261222-projection.md) | [Theorems](projection.roots) |
 | [The Arthur filtration on the principal spectrum](claims/principal.pdf) | 12 | [TeX](claims/principal.tex) | [Guide](claims/20261221-principal.md) | [Theorems](principal.roots) |

@@ -1,8 +1,10 @@
-# Langlands status, 22 December 2026, 08:52 Dubai
+# Langlands status, 22 December 2026, 09:13 Dubai
 
 These notes distinguish research proposals from formally replayed results. See [the research scope](PROGRAM.md) and the [arithmetic literature updates](GLOBAL.md).
 
 ## New candidates for review
+
+[A global triple on the Hilbert spectrum](claims/20261222-enhancement.md) proposes a commuting Weil parameter and algebraic $\mathrm{SL}_2$ above every joint spherical character, including continuous spectral values and limits, for split semisimple groups over function fields at full finite level. The [statement](claims/enhancement.pdf#page=2) is existential over each spherical character. It adapts a recent cuspidal argument, with the changes to specialization and its external inputs still requiring review.
 
 [Arthur orbits on the full Hilbert spectrum](claims/20261222-spectrum.md) proposes [Conjecture 3.1.7 of Gaitsgory, Lafforgue and Raskin](https://arxiv.org/abs/2603.26925) for split connected reductive groups over function fields at every full finite level and in every characteristic. The [argument](claims/spectrum.pdf#page=2) assigns a common orbit to every joint spectral point, including limits. It uses the local discrete result in a recent preprint. A [partition criterion](claims/spectrum.pdf#page=9) separates a common diagonal from a common triple in the linear groups.
 

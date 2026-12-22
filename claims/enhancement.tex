@@ -1,0 +1,459 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=29mm,top=27mm,bottom=27mm,headheight=14pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs,xcolor,fancyhdr,microtype,enumitem}
+\definecolor{ink}{HTML}{172940}
+\definecolor{teal}{HTML}{086A68}
+\usepackage[colorlinks=true,linkcolor=teal,urlcolor=teal,citecolor=teal,pdftitle={A global triple on the Hilbert spectrum},pdfauthor={Research draft}]{hyperref}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\footnotesize\color{teal}\textsc{Langlands research}\enspace / \enspace Global Arthur parameters}
+\fancyhead[R]{\footnotesize\color{ink}Review draft \enspace 22 December 2026}
+\fancyfoot[L]{\footnotesize\color{ink}A global triple on the Hilbert spectrum}
+\fancyfoot[R]{\footnotesize\color{ink}\thepage}
+\renewcommand{\headrulewidth}{0.35pt}
+\setlength{\parskip}{3pt}
+\setlength{\parindent}{1em}
+\setlist{itemsep=3pt,topsep=4pt,leftmargin=1.6em}
+\setlength{\emergencystretch}{1.8em}
+\allowdisplaybreaks[2]
+\newtheorem{thm}{Theorem}
+\newtheorem{lem}[thm]{Lemma}
+\newtheorem{cor}[thm]{Corollary}
+\newtheorem{prop}[thm]{Proposition}
+\newcommand{\A}{\mathbb A}
+\newcommand{\C}{\mathbb C}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\OO}{\mathcal O}
+\newcommand{\GL}{\mathrm{GL}}
+\newcommand{\authnote}[1]{{\small\noindent\color{teal}#1\par}}
+\newcommand{\F}{\mathbb F}
+\newcommand{\SL}{\mathrm{SL}}
+\newcommand{\SO}{\mathrm{SO}}
+\newcommand{\Sp}{\mathrm{Sp}}
+\newcommand{\cusp}{\mathrm{cusp}}
+\newcommand{\disc}{\mathrm{disc}}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\LL}{\mathcal L}
+\newcommand{\bC}{\mathcal C}
+\newcommand{\U}{\mathbb U}
+\newcommand{\Spec}{\operatorname{Spec}}
+\newcommand{\Hom}{\operatorname{Hom}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\rank}{\operatorname{rk}}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\cO}{\mathcal O}
+\newcommand{\inv}{^{-1}}
+\newcommand{\mt}{\mathfrak m}
+\newcommand{\Frob}{\operatorname{Frob}}
+\newcommand{\ch}{\operatorname{ch}}
+\newcommand{\Tr}{\operatorname{tr}}
+\newcommand{\vol}{\operatorname{vol}}
+\newcommand{\wh}{\widehat}
+\newcommand{\cH}{\mathcal H}
+\newcommand{\cA}{\mathcal A}
+\newcommand{\cB}{\mathcal B}
+\newcommand{\cX}{\mathcal X}
+\newcommand{\cF}{\mathcal F}
+\newcommand{\cT}{\mathcal T}
+\newcommand{\Lie}{\operatorname{Lie}}
+\newcommand{\Gm}{\mathbb G_m}
+\newcommand{\ssm}{\mathrm{ss}}
+\newcommand{\ad}{\mathrm{ad}}
+\newcommand{\Ad}{\operatorname{Ad}}
+\newcommand{\RHom}{\operatorname{RHom}}
+\newcommand{\Ind}{\mathrm{ind}}
+\newcommand{\QC}{\mathrm{qc}}
+\newcommand{\End}{\operatorname{End}}
+\newcommand{\Supp}{\operatorname{Supp}}
+\newcommand{\gr}{\operatorname{gr}}
+\newcommand{\auth}{\operatorname{Aut}}
+\newcommand{\res}{\operatorname{Res}}
+\newcommand{\der}{\mathbf L}
+\newcommand{\wt}{\widetilde}
+\newcommand{\pr}{\operatorname{pr}}
+\newcommand{\Tor}{\operatorname{Tor}}
+\newcommand{\id}{\operatorname{id}}
+\newcommand{\bq}{\mathbf q}
+\newcommand{\op}{\mathrm{op}}
+\newcommand{\Zar}{\mathrm{Zar}}
+\begin{document}
+\begin{center}
+{\Large\bfseries\color{ink}A global triple on the Hilbert spectrum\par}
+\medskip
+{\small\color{teal}From joint spherical characters to Weil parameters at full finite level}
+\end{center}
+\authnote{Research draft for independent review, 22 December 2026. This argument depends substantially on the recent preprints \cite{RA,Enh}, especially the local and global comparison constructions in \cite{Enh}.}
+
+\begin{abstract}
+We propose that every character in the good spherical Hilbert spectrum for a split connected semisimple group over a global function field has an Arthur enhancement of an occurring excursion parameter. This includes the continuous spectrum and its limit points. We adapt the cuspidal argument of OpenAI. We detect a dense set of characters by positive forms on compact functions at all auxiliary Iwahori levels. The cyclic algebra need not carry a scalar Hecke character. Instead we impose a finite list of good Hecke values by a Koszul complex. The cohomology of this complex allows the successive tensor argument to work on a single fiber even as the local slices change. A finite morphism of character varieties then gives the assertion at every point.
+\end{abstract}
+
+\section{The proposed statement}\label{sec:main}
+Let $X/\F_q$ be a smooth projective geometrically connected curve, $F=\F_q(X)$, $D$ an effective divisor of arbitrary multiplicities and $U=X\setminus\Supp D$. Let $G$ be split connected semisimple over $\F_q$, $K_D$ the kernel of reduction from $G(\OO)$ to $G(\OO_D)$ for the integral adeles $\OO$, and $K_0=G(\OO)$. Set
+\[
+   S_D=G(F)\backslash G(\A_F)/K_D,\qquad
+   M=\C_c(S_D),\qquad \cH=L^2(S_D)
+\]
+with the quotient measure. Let $\ell\nmid q$, $k=\overline{\Q}_\ell$, and $\iota:k\simeq\C$. Use $\iota$ for scalar transport throughout, $a=\iota^{-1}(\sqrt q)$, and $\Gamma=W_U$ with $\deg\Frob_x=d_x=\deg x$. Put $r_x=q^{d_x}$ and $L=\wh G_k$, $A=L_{\ad}$, $\mathfrak g=\Lie L=\Lie A$.
+
+Write $\cA$ for the algebra of good spherical operators on $M$, and $\cX$ for the compact character space of its norm closure on $\cH$. Let $\cB$ be Xue's commutative algebra of excursion operators on compact functions at level $D$ over $k$, so $\cA\subset\cB$ by scalar transport. An occurring excursion character here means an algebra character of this image algebra, equivalently one occurring in a finite one-place quotient as explained below. We use normalized Satake with the square root just fixed. Denote by $s_x(y)$ the semisimple class of $y\in\cX$ at $x\in|U|$.
+
+\newpage
+\begin{thm}[Proposed global enhancement]\label{thm:main}
+For every $y\in\cX$ there is at least one character $\nu:\cB\to k$ over $y$ such that its semisimple Weil parameter $\sigma_\nu:\Gamma\to L(k)$ has a factorization
+\begin{equation}\label{eq:enh}
+       \sigma_\nu(w)=\tau(w)\phi\big(\diag(a^{\deg w},a^{-\deg w})\big)
+                         \qquad(w\in\Gamma)
+\end{equation}
+with an algebraic $\phi:\SL_2\to L$ and a continuous
+$\tau:\Gamma\to Z_L(\phi)(k)$ of reductive Zariski closure. Both are defined over a finite extension of $\Q_\ell$. For every $x\in|U|$ and every algebraic representation of $L$, the eigenvalues of $\tau(\Frob_x)$ have modulus one after $\iota$. The raising orbit of $\phi$ equals the common local Arthur orbit of $y$.
+\end{thm}
+
+In particular \eqref{eq:enh} concerns the entire Weil group, including geometric monodromy. We fix one complex realization. Transcendental unitary twists in the continuous spectrum preclude a general demand involving all complex realizations. The result would produce one parameter above an ordinary simultaneous character. It leaves open whether every excursion character above it has this property. It makes no claim of ellipticity, multiplicity or cuspidality.
+
+\paragraph{Relation to earlier results.}
+The local shape and its independence of the place are the subject of \cite{Spec}. We recall the argument needed here. For an occurring \emph{cuspidal} excursion character, \cite[Theorem 1.2]{Enh} supplies a triple for that specified character using the decomposition of \cite{RA}. The proof there starts from a compact simultaneous eigenvector. A character in continuous spectrum need not have any such vector. Even if all local shapes agree, the existence of a common triple is a genuine extra requirement, as illustrated in \cite[Theorem 12]{Spec}.
+
+\paragraph{Where the argument changes.}
+We use the cohomological operations of \cite[Sections 2.1--2.3]{Enh} and its local comparisons in Sections 4--6. We explain the modifications to its place selection and weight estimates for Weil parameters that need not extend to the arithmetic fundamental group. Three steps address the absence of an eigenvector.
+\begin{enumerate}
+\item A single compact vector is detected by simple quotients at every finite list of auxiliary Iwahori places for almost every spherical character.
+\item A finite list of spherical equations replaces the scalar character on the cyclic module. We impose them after forming the coherent comparison. We prove the required tensor vanishing with these equations in place.
+\item The set of enhanced characters for a fixed orbit is closed in the algebraic spectrum of the excursion algebra. The finite map to the spherical spectrum then handles limits.
+\end{enumerate}
+The survival and vanishing arguments use the same auxiliary places and the same vector. The closedness argument requires the actual invariant functions of Weil tuples.
+
+\section{The two parameter spaces}\label{sec:finite}
+\begin{lem}\label{lem:finite}
+For any $x_0\in |U|$, $\cA$ and $\cB$ are finite over the spherical Hecke algebra $\HH_{x_0}$. The map $\Spec\cB\to\Spec\cA$ is finite and surjective. Each $k$-character $\nu$ of $\cB$ has a continuous semisimple Weil parameter $\sigma_\nu$ defined over a finite extension of $\Q_\ell$ and realizing its invariant tuple functions. Its good Satake classes are those of the restriction to $\cA$.
+\end{lem}
+\begin{proof}
+Xue's finiteness theorem \cite[Proposition 1]{Xue} gives finiteness of $M$ over $\HH_{x_0}$, a Noetherian ring by Satake. Both algebras are submodules of the endomorphism module over that ring, finite by evaluation on generators. Here one uses \cite[Sections 3.4 and 3.6]{Xue} for the commuting operators and the inclusion of the spherical algebra. Integrality gives the assertion on spectra.
+
+The finite faithful $\cB$-module $M$ has $M/\ker(\nu)M\ne0$ by Nakayama. This is a quotient of the one-place specialization at $\nu|_{\HH_{x_0}}$. Its defining one-place character descends to a finite extension of $\Q_\ell$ since the algebra has finitely many generators over the field of definition. Thus \cite[Theorem 3.6.7]{Xue} applies. In the generalized excursion decomposition of that specialization some summand maps nontrivially to this quotient. Its character is $\nu$, which proves the assertion including all simultaneous invariants. For a conjugation invariant on a tuple one appends an identity entry to write it in the left-right invariant form of the excursion construction.
+\end{proof}
+
+We use the following consequences of the local theorem. For a nilpotent orbit $O$ fix a homomorphism $\phi_O:\SL_2\to L$ with this raising orbit and denote its diagonal by $m_O$.
+
+\begin{lem}\label{lem:local}
+For each $y\in\cX$ there is a single orbit $O=O(y)$ such that for every $x$ the class $s_x(y)$ is represented by
+\begin{equation}\label{eq:local}
+                    m_O(a^{d_x})c_x,\qquad c_x\in Z_L(\phi_O)(k)
+\end{equation}
+with $\iota(c_x)$ conjugate into a maximal compact of the centralizer. The label is locally constant on $\cX$.
+\end{lem}
+\begin{proof}
+At a single place use \cite[Theorem 5.1 and Lemma 5.2]{RA} for the discrete spectrum. At a hyperspecial place the dominant ordering occurs in the Iwahori invariants by the hyperspecial idempotent criterion. The same proof applies to the unitary discrete data of split Levis in \cite[Proposition 5.4]{RA}. In a normalized induction a hyperspecial vector requires a hyperspecial Levi vector by Iwasawa decomposition. Its parameter is obtained by dual Levi inclusion and a unitary central twist of the inducing data, preserving the displayed form. Taking spectral support preserves the finite union of these compact sets. This is the one-place argument of \cite[Section 2]{Spec}.
+
+For a lift supplied by Lemma~\ref{lem:finite} choose a faithful representation of $L$ and decompose its pullback into irreducible Weil constituents. On each constituent the logarithms of Frobenius moduli in base $r_x$ have one value, independent of $x$. Indeed after a constant-field twist it has finite determinant by \cite[1.3.4--1.3.6]{Del}, hence weight zero by \cite[Theorem VII.6]{Laf}. The degree twist adds a constant to these logarithms. In the displayed factorization, conjugated to equal $\sigma_\nu(\Frob_x)_{\ssm}$ itself, the weight-$j$ space of the diagonal is exactly the sum of the constituents of logarithm $j/2$. This recovers the actual diagonal in the faithful representation at every place. A triple diagonal determines its raising orbit since the raising operator has open orbit in weight two under the diagonal centralizer. Thus the label is independent of $x$. At a single place the classes for different labels lie in disjoint compact sets by the same argument with modulus eigenspaces. This proves local constancy.
+\end{proof}
+
+We record two observations used below. First, for semisimple Weil representations over $k$ the Frobenius characteristic polynomials off a finite set determine the representation. To see this, restrict to the smaller open and twist each irreducible constituent by a constant to get an \'etale sheaf as in Lemma~\ref{lem:local}. Group the original constituents by the $\ell$-adic valuation $s$ of their untwisting constant. Their roots at $x$ are precisely the roots of valuation $s d_x$, since \'etale roots are units. Twist the whole block by the inverse of a common constant of valuation $s$. The unit discrepancies extend from $\Z$ to $\wh\Z$, and the assertion follows by Chebotarev and Brauer--Nesbitt in each block. The smaller open surjects on the Weil group of the original one. This proves also the semisimplification version.
+
+Second, if \eqref{eq:enh} holds with $\phi$ of type $O(y)$ and a commuting $\tau$, its Frobenius moduli are forced. In a faithful representation fix $x$ and sum the squares of the logarithms of the eigenvalue moduli in base $r_x$. On a $\tau(\Frob_x)_{\ssm}$-eigenspace with logarithm $c$, the diagonal of $\phi$ has weights $j$ symmetric about zero, so its contribution is
+\[
+                \sum_j(c+j/2)^2=\sum_j(j/2)^2+\sum_j c^2 .
+\]
+The sum over all eigenspaces of the first terms on the right is the full sum for $\sigma_\nu(\Frob_x)$ by Lemma~\ref{lem:local}, since the triples have the same orbit. Thus every $c$ is zero. A faithful representation detects compactness of the semisimple part, giving the result in all representations.
+
+\section{Detecting one vector at all finite auxiliary levels}\label{sec:detect}
+For a finite set $T\subset |U|$ put Iwahori level at its places, retaining $K_D$ elsewhere. Write $M_T,\cH_T$ for the compact and Hilbert spaces at that level, $\HH_T^I$ for the tensor product of the local affine Hecke algebras, and $p_T$ for the hyperspecial idempotent. Choose the quotient measures so spherical pullback is isometric. We then have $M=p_T M_T$. The Bernstein center of $\HH_T^I$ is identified with the corresponding spherical algebra via the corner. We also use all spherical operators outside $T$ at good places.
+
+\begin{prop}\label{prop:dense}
+There is a subset $\cX^\ast\subset\cX$ of full spectral measure, hence dense, with the following property. For each $y\in\cX^\ast$ a single $f\in M$ can be chosen so that for every finite $T$ the module $M_T$ has a simple $\HH_T^I$-quotient detecting $f$, with central values at $T$ and away spherical values prescribed by $y$. The quotient map intertwines the away actions.
+\end{prop}
+\begin{proof}
+We work over $\C$ before scalar transport. Use the joint projection-valued measure of the Bernstein centers at $T$ and the away spherical algebras. All are commuting bounded operators closed under adjoint. At $T$ the center is preserved by the involution, and the corner identifies the involution with the spherical one. The projection-valued measures at all these levels can therefore be viewed on the same countable product of local character spaces, using finitely many algebra generators at each place. On the hyperspecial subspace the measures restrict to the original one, since each center acts there through its spherical corner.
+
+Choose one finite positive measure $\mu$ dominating the scalar spectral measures of every point vector at every one of these levels, by taking a summable positive combination after normalization. There are countably many levels and countably many vectors in each point basis. For all pairs of basis vectors take the Radon--Nikodym derivatives of the matrix measures with respect to $\mu$. At almost every point these define positive semidefinite Hermitian forms on each $M_T$. Indeed one may impose positivity on all finite rational complex linear combinations and extend by continuity of each finite matrix. The Hecke adjoint relations hold for these forms, and the centers and away operators act in them by evaluation. For this assertion the local operators commute with the spectral measure and the central ones are its coordinate functions. All required identities hold simultaneously since the Hecke algebras have countable bases. Each compact vector is a finite linear combination of point vectors. In particular all the pulled-back spherical point vectors have their original diagonal densities simultaneously at every level.
+
+Let $\mu_0$ be a positive weighted sum of the original normalized spherical point measures with finite total mass. It has support $\cX$, by density of the compact vectors. At $\mu_0$-almost every $y$ some spherical point vector $f$ has strictly positive diagonal density with respect to $\mu$. Choose one. Modulo the radical of each form at $y$ we have a pre-Hilbert representation with the indicated central values, with $f$ nonzero. The local algebra is finite over its center by the Bernstein presentation, so the local cyclic subspace on $f$ is finite dimensional. It is invariant under adjoints. Take an irreducible summand on which the projection of $f$ is nonzero. Orthogonal projection to this finite-dimensional subspace is defined even before completion, and intertwines the local action and the away scalars. The composite from $M_T$ gives the required quotient. No selection of a Hilbert eigenvector was used.
+\end{proof}
+
+\section{The cyclic support over a Hecke algebra}\label{sec:cyclic}
+Fix $y\in\cX^\ast$ and $f$ as in Proposition~\ref{prop:dense}. Pick $x_0\in|U|$ and put $C=\HH_{x_0}$. By Lemma~\ref{lem:finite}, finitely many ordinary good Hecke operators $h_1,\ldots,h_d$ generate $\cA$ as a $k$-algebra. Include generators of the image of $C$. We may take each $h_j$ at one place since each is an expression in such operators. Let $T_0$ contain these places and $x_0$. Put
+\[
+       W=k[z_1,\ldots,z_d],\qquad z_j\longmapsto h_j,\qquad
+       I=(z_j-y(h_j))_{1\le j\le d}.
+\]
+We will use these as disjoint auxiliary Hecke operations. The variables act on the objects used below before any relations from $M$ are imposed.
+
+\paragraph{Cohomological input.}
+Use the regular module $M^{\rm reg}_\bullet$ of \cite[Sections 2.1--2.3]{Enh}. It is a graded rational $A$-module whose representation tests give the compact cohomology of shtukas with the indicated neutral Satake labels. Here neutral means that $Z(L)$ acts trivially. The empty-leg invariants in degree zero give $M$. We use the following operations on the module.
+\begin{itemize}
+\item By \cite[Lemmas 2.1, 2.3 and 2.4]{Enh} there are commuting matrix-entry functions of a homomorphism $b:\Gamma\to A$ and degree-two linear functions of $e\in\mathfrak g$, with operator relations
+\begin{equation}\label{eq:scale}
+                       \Ad(b(w))e=q^{\deg w}e .
+\end{equation}
+These are coordinate actions, prior to evaluation at a point. They commute with the good spherical actions. Each fixed graded isotypic multiplicity space is finite over $C$.
+\item An invariant tuple function of the matrices acts on the empty-leg space by the corresponding excursion operator for the adjoint parameters. Indeed \cite[Equation (2.1) and Lemma 2.3]{Enh} define the matrices by testing on additional legs and applying their partial Weil actions. Contracting a tuple with the two invariant tensors is creation, partial Weil action and annihilation, which is the construction on the entire compact space in \cite[Construction 3.4.6, Lemmas 3.4.9 and 3.4.14]{Xue}. Finite sums of such matrix contractions span the invariant functions by algebraic Peter--Weyl and exactness of reductive invariants. As in Lemma~\ref{lem:finite} one can append an identity entry. For single Frobenius classes this is the neutral spherical action, also with spectators.
+\end{itemize}
+Let $R$ be the commutative graded algebra generated by the matrix entries, the linear functions of $e$, and the ordinary spherical operators, modulo the annihilator of $f$. It has a rational $A$-action and a graded injection
+\begin{equation}\label{eq:cycinj}
+                 R\hookrightarrow M^{\rm reg}_\bullet,\qquad 1\mapsto f.
+\end{equation}
+Write $R_y=R/IR$. No eigenvector condition on $f$ is assumed.
+
+\begin{lem}\label{lem:cyc}
+The algebra $R$ is of finite type over $k$. For every $k$-point of $\Spec R_y$, the simultaneous invariants of the resulting $b$ agree with those of $\sigma_{\nu,\ad}$ for some $\nu$ over $y$ as in Lemma~\ref{lem:finite}.
+\end{lem}
+\begin{proof}
+Relations on ordinary spherical operators acting on $M$ hold in $R$ because they annihilate $f$. Thus their subalgebra is a quotient of $\cA$. Choose finitely many $A$-representations generating the coordinate ring by their entries. The entries evaluated at all Weil elements and applied to $f$ lie in degree zero in a fixed finite sum of $A$-isotypics, by equivariance and invariance of $f$. This sum is finite over the Noetherian ring $C$. Hence the $C$-span of these entries in $R$ is finitely generated by \eqref{eq:cycinj}. We have disposed of the infinite set of matrix coordinates. There are only finitely many linear coordinates of $e$, proving the first assertion.
+
+Let $\cB'\subset\cB$ be generated by $\cA$ and the adjoint invariant tuple operations. The second cohomological input gives a homomorphism from $\cB'$ to $R$. Indeed products of these operators preserve the empty-leg subspace, so any relation there kills $f$. Evaluation at the point gives a character of $\cB'$ over $y$. Since $\cB$ is finite over $\cA$, this character extends to $\cB$ by integrality. Lemma~\ref{lem:finite} gives the result. The particular extension may depend on the point.
+\end{proof}
+
+\section{Places and open orbits}\label{sec:places}
+Choose one lift $\nu_0$ of $y$ to $\cB$ for use in the localizations and weight estimates. Fix the coordinate open of \cite[Section 2.2]{Enh}. We use points $x_i$ in that open outside $T_0$. Denote the representative of $s_{x_i}(y)$ in the holonomy convention of \cite{Enh} by $t_i$, and put $r_i=q^{d_i}$, $d_i=d_{x_i}$. The possible central normalization sign is of finite order and disappears in $A$. Set
+\[
+   H_i=Z_L(t_i),\qquad H_i^\natural=H_i/Z(L),\qquad
+   E_i=\{e\in\mathfrak g:\Ad(t_i)e=r_i e\}.
+\]
+
+\begin{lem}\label{lem:places}
+There is an infinite sequence of distinct $x_i$ as above satisfying the degree, connectedness and central torsor conditions of \cite[Lemma 3.1]{Enh}.
+\end{lem}
+\begin{proof}
+The Weil image of $\sigma_{\nu_0,\ad}$ need not be compact. In a faithful representation of $A$ use the valuation blocks in Section~\ref{sec:finite}, over one finite coefficient extension with uniformizer $\varpi$. On each block remove an integral power of $\varpi^{\deg}$ to obtain an \'etale representation. The power is integral after increasing the coefficient field to contain the constants in the determinant normalizations.
+
+Chebotarev provides infinitely many distinct places with Frobenius in arbitrarily small identity congruence neighborhoods of this finite collection of \'etale representations, with degrees divisible by the order of the length-zero group of the extended affine Weyl group. Include the corresponding constant-field quotient in the finite quotient used for Chebotarev. Use a congruence deep enough that all eigenvalues of the normalized matrices are in the subgroup $|z-1|_\ell<\ell^{-1/(\ell-1)}$ of $k^\times$. This follows by writing each matrix as the identity plus a sufficiently divisible integral matrix. This group is torsion free by the $\ell$-adic logarithm.
+
+The original eigenvalues are products of powers of $\varpi$ and elements in that neighborhood. A torsion product of such eigenvalues must have uniformizer exponent zero and is then one. Hence the finitely generated group of values on the torus character lattice at $t_{i,\ad}$ is torsion free, since the faithful weights generate that lattice. Embed this group additively into $\R$. The resulting real vector has exactly the Weyl stabilizer of $t_{i,\ad}$, and the roots vanishing on it are exactly those evaluating to one there. The reflection argument of \cite[Lemma 3.1]{Enh} now applies. The stabilizer is generated by those root reflections, each fixing the lift $t_i$ as well. Both centralizers are connected, $H_i^\natural=Z_A(t_{i,\ad})$, and no nontrivial central translate of $t_i$ is conjugate to it. The map of conjugation quotients is therefore a $Z(L)$-torsor nearby, with pullback along $A\to A/\!/A$ the original central torsor.
+\end{proof}
+
+Let $m_i$ be a diagonal from \eqref{eq:local} for $t_i$. By \cite[Lemma 3.2]{Enh}, $m_i$ is central in $H_i$, $E_i$ is of weight two, and the local raising element belongs to the unique open $H_i$-orbit $E_i^\circ$ in $E_i$. The proof uses the absolute-value direction $m_i/2$ at $r_i$ and surjectivity of raising from weight zero to weight two on the compact-factor invariants. It applies with our fixed $\iota$.
+
+\begin{lem}\label{lem:open}
+If at a $k$-point of $\Spec R_y$ the vector $e$ is in the ambient orbit $O(y)$, then Theorem~\ref{thm:main} holds at $y$.
+\end{lem}
+\begin{proof}
+Here is the reduction of \cite[Proposition 3.4]{Enh} with the tuple agreement of Lemma~\ref{lem:cyc}. Use a triple $\phi$ in $A$ with raising element $e$ and diagonal $h$. By \eqref{eq:scale}, $b(w)h(a^{\deg w})^{-1}$ centralizes $e$. That centralizer lies in the nonnegative parabolic of $h$, with Levi projection in the triple centralizer. Consequently projection to the Levi sends $b$ to $w\mapsto c(w)h(a^{\deg w})$ with $c$ a homomorphism centralizing $\phi$. This preserves invariant tuple values by cocharacter specialization.
+
+Project the product homomorphism of $\Gamma\times\SL_2$ given by $c$ and $\phi$ into a Levi of a parabolic minimal among those containing its image, allowing the whole group. The image closure becomes reductive, the triple remains conjugate to the original one, and the tuple invariants are unchanged. Denote the projected data by $c_1,\phi_1,h_1$. The closure of $c_1$ is reductive by normality in the product closure. The closure of $w\mapsto(c_1(w),a^{\deg w})$ is reductive since its unipotent radical projects trivially to both reductive projections. Thus the product $c_1(w)h_1(a^{\deg w})$ has reductive closure.
+
+By simultaneous invariant comparison \cite[Lemma 3.3]{Enh}, this last parameter is conjugate to $\sigma_{\nu,\ad}$ for the $\nu$ supplied by Lemma~\ref{lem:cyc}. After conjugation lift the triple to $L$ by simple connectedness of $\SL_2$. Remove its diagonal from $\sigma_\nu$. The remainder centralizes the lifted triple because the commutator with the connected source lands in the finite center. It is then a homomorphism and has reductive closure by the finite central projection. The expression in \eqref{eq:enh} gives continuity and a finite field of definition, even though the point of $\Spec R_y$ initially involved an abstract group homomorphism. The final observation of Section~\ref{sec:finite} gives the moduli.
+\end{proof}
+
+\section{Local tests and the lower bound}\label{sec:models}
+We specify the comparisons of \cite{Enh} being used. All tensor products of complexes and pullbacks in derived categories are derived. The base changes called flat below may be made on ordinary cohomology.
+
+\subsection{The test objects}
+At $x_i$ use the saturated slice of \cite[Section 6.1 and Theorem 6.8]{Enh}, with residual coordinate $u$ in an affine open $U_i\subset H_i$ containing the unipotent locus. Write
+\[
+       Z_i=k[U_i]^{H_i},\qquad
+       Y_i=\{(u,e)\in U_i\times E_i:\Ad(u)e=e\},
+       \quad B_i=\OO_{Y_i}.
+\]
+Thus $\Spec Z_i\to L/\!/L$ is \'etale via $u\mapsto [t_i u]$. Compose it with the central quotient to $A/\!/A$ after shrinking into the torsor neighborhood. We may and do arrange that $[1]$ is the only point above $[t_{i,\ad}]$. Indeed an \'etale map of finite type has finite discrete fibers, and saturated principal opens may remove the other points without removing $[1]$. This keeps all unipotent elements. The selected lift splits the pullback of the central torsor. The slice for the adjoint holonomy is therefore the one with group $H_i^\natural$, using the same $U_i$ and the same resonance coordinates. Central signs in the Iwahori presentation are handled by the two presentations of \cite[Theorem 6.8]{Enh}.
+
+That theorem gives the coherent object $P_i=\bigoplus_b P_{i,b}$ of derived flag direct images on $Y_i$. Its hyperspecial retract is $B_i$. Its opposite endomorphism algebra is the Iwahori algebra after the \'etale change of center. The spherical corner is $Z_i$. The flag types and the hyperspecial retract are retained in the trivial central and even sectors. We use the test
+\begin{equation}\label{eq:q}
+        Q_i\xrightarrow{q_i}B_i\longrightarrow
+                  \bigoplus_{b\ {\rm bad}}P_{i,b}
+\end{equation}
+in which $Q_i$ is the fiber of the indicated sum of units. A bad type is one whose raising subspace misses the open orbit, as in \cite[Section 8.2]{Enh}. Two features of this test are used.
+\begin{enumerate}
+\item Each bad object has zero restriction over $u=1$ and a raising vector in $E_i^\circ$, by its incidence description \cite[Equation (6.16)]{Enh}.
+\item If $u$ is unipotent and $e\in E_i\setminus E_i^\circ$, the map $q_i$ is zero after derived pullback to the point. By \cite[Lemma 8.2]{Enh} some bad flag lies above that point after a field extension. Evaluation at the flag splits the unit there. This is the residue-field argument of \cite[Lemma 8.3]{Enh} and applies over arbitrary residue fields since a field extension detects zero maps of complexes of vector spaces.
+\end{enumerate}
+
+\subsection{The representation of the path functor}
+For $T=\{x_1,\ldots,x_n\}$ use products of the above models, writing
+\[
+     Y=\prod_{i\le n}Y_i,\quad B=\OO_Y,\quad
+     P=\boxtimes_{i\le n}P_i,\quad H^\natural=\prod_{i\le n}H_i^\natural,
+     \quad q_\Pi=\boxtimes_{i\le n} q_i:Q_\Pi\to B .
+\]
+Apply the localization of \cite[Section 7.3]{Enh} using $C$, the neutral spherical algebras off $T$ and $x_0$, and the slice centers. Use the values of $y$ and the identity classes in the slice centers. Retain the full ordinary spherical operators at $T_0$ as commuting actions, including $W$. For the extra operators at $T_0$ one may use the disjoint unit insertions of \cite[Lemmas 7.1 and 7.6]{Enh}, exactly as for the full algebra at $x_0$. They are away from all the selected modifications. They act before localization, preserve the local sectors and commute with localization, tensor comparisons and change of grading. In particular the action on the representing complex is an action by commuting dg endomorphisms, and agrees with the ordinary disjoint action on the mapping cohomology. We only need the finite polynomial algebra $W$ of these extra actions.
+
+Denote by $\cF_n^\Ind$ the resulting representing Ind-object in the equivariant coherent model, with duality and the grading change by the $m_i$-weights as in \cite[Equation (7.5)]{Enh}. Write $\cF_n^\QC$ for the underlying equivariant quasi-coherent complex. We use the following extension of the bounds there.
+
+\begin{prop}\label{prop:comparison}
+With the above localizations, $\cF_n^\QC$ belongs to $D^{\ge0}$. For $Q$ in the thick subcategory generated by the $P\otimes V$ with $V$ a finite representation of $H^\natural$, the comparison
+\begin{equation}\label{eq:compare}
+  \RHom(Q,\cF_n^\Ind)\longrightarrow \RHom(Q,\cF_n^\QC)
+\end{equation}
+is an isomorphism. It remains so after applying the finite Koszul complex of the operators $h_j-y(h_j)$.
+\end{prop}
+\begin{proof}
+We give the changes required in \cite[Section 7]{Enh}. In the notation of that section, let $\Gamma'=W_{U\setminus T}$ and use neutral moving labels $V_i$ at the selected points. By \cite[Proposition 7.3]{Enh}, the degree-$b$ groups $N^b(V)$ for the central labels are finite over $C$. After quotienting by the maximal ideal of $C$ at $y$ and localizing at neutral good values off a finite set, they are summands of the moving-leg space $D^b$ with its specified complete Frobenius action. This is the simultaneous degeneration statement, made before any choice of eigenvector.
+
+The constituents of $D^b$ occur in
+\begin{equation}\label{eq:const}
+             \boxtimes_{i=1}^n (V_i\circ \sigma_{\nu_0,\ad})|_{(\Gamma')^n}.
+\end{equation}
+Here is why the proof of \cite[Proposition 7.4]{Enh} works in this setting. After the one-place quotient each isotypic under $A$ is finite dimensional. In the localized regular module take the module over the matrix-coordinate algebra generated by the coefficient vectors for $D^b$ and their $A$-spans. Its faithful matrix algebra of coordinate functions is finite type, by testing the entries on these generators into finitely many isotypics. At each point the matrix homomorphism $b'$ of $\Gamma'$ is continuous over a finite coefficient extension, by evaluation on the finite-dimensional quotient Weil actions of \cite[Lemma 2.1]{Enh}. The required primary summands on the finitely many tests are specified by finitely many equations. The Hecke identity forces the same adjoint Frobenius classes as $\sigma_{\nu_0,\ad}$ off a finite set. We replace the compact-image step in \cite[Proposition 7.4]{Enh} by the Weil comparison in Section~\ref{sec:finite}. In each representation $b'$ therefore has the prescribed semisimplification. This suffices for \eqref{eq:const}. More explicitly the annihilator of \eqref{eq:const} in the product group algebra acts on the specialized external tensor representations by strictly filtration-lowering operators. A power bounded by their dimension acts by zero at all points. The nilradical of the finite-type coefficient algebra is nilpotent, so a further power acts by zero over the algebra itself. Passing to $D^b$ gives the constituent assertion.
+
+Each irreducible factor in \eqref{eq:const} has a single real weight for $\iota$ at every good point by the determinant normalization in Lemma~\ref{lem:local}. The proof of \cite[Proposition 7.5]{Enh} now applies for this realization. At a disjoint good tuple the compact cohomology bound in \cite[Lemma 2.2]{Enh} bounds the sum of these weights by $b$. Each factor extends across the selected points since it comes from $W_U$. Thus the complete Frobenius through a sufficiently divisible degree $d_\ast$ on the reduced $N^b(V)$ has eigenvalue moduli at most $q^{d_\ast b/2}$. No algebraicity of the original constant twists is required.
+
+For clarity, the rest of the comparison uses these data exactly as in \cite[Theorem 7.7 and Proposition 7.8]{Enh}. At the selected central values the same Frobenius on a dual label of total $m_i$-weight $w$ has eigenvalue moduli $q^{-d_\ast w/2}$ by the slide formula. Thus a surviving test has $b+w\ge0$. Finiteness over the localized center and Nakayama give the lower bound before reduction. Each required representation is a summand of a restricted neutral label, with the discarded parity tests zero. Testing the retract $B$ yields quasi-coherent connectivity. The uniform lower bound on mapping from all representation twists of $P$ passes with a fixed shift to their thick closure. The regular equation embedding of $Y$ in the smooth ambient product then gives \eqref{eq:compare} by the self-intersection filtration of \cite[Section 7.4]{Enh}. This argument is natural in the disjoint operators. The last assertion follows by finite cones.
+\end{proof}
+
+\section{Varying the holonomy before specialization}\label{sec:variable}
+The base of the cyclic module now varies. We need the comparison of \cite[Proposition 8.1]{Enh} over this base. The boundary assertion will be used only after imposing the fixed Hecke values.
+
+For each $i$ map $k[A]^A$ to $R$ by taking the class of $b(\gamma_i)$, where $\gamma_i\in\Gamma$ is a chosen Frobenius at $x_i$. This is the neutral spherical class map. Put
+\begin{equation}\label{eq:Sn}
+ S_n=R\otimes_{\bigotimes_{i=1}^n k[A]^A}
+                 \bigotimes_{i=1}^n Z_i .
+\end{equation}
+It is flat over $R$, and
+\begin{equation}\label{eq:common}
+                      S_n/I S_n\simeq R_y
+\end{equation}
+canonically and compatibly in $n$. Indeed on $R_y$ all good Hecke classes are the specified scalars, by the choice of $T_0$. The slice-center fiber at each adjoint class is a single reduced point by \'etaleness and the shrinking in Section~\ref{sec:models}. This argument also works for nonreduced $R_y$.
+
+\begin{prop}\label{prop:cyclicmap}
+There is an affine morphism and an equivariant module map
+\begin{equation}\label{eq:lambda}
+ \lambda_n:[\Spec S_n/A]\longrightarrow [Y/H^\natural],
+ \qquad \mathcal R_n:=(\lambda_n)_*\OO\longrightarrow H^0(\cF_n^\QC).
+\end{equation}
+The map of modules is $B$-linear and $W$-linear and sends $1$ to the localized spherical class of $f$. The components of $\lambda_n$ are induced from the individual slice changes in \eqref{eq:Sn}. If the conclusion of Theorem~\ref{thm:main} fails at $y$, then on $\Spec R_y$ every field point maps in each factor to a pair with $u$ unipotent and raising vector outside the open orbit.
+\end{prop}
+\begin{proof}
+We detail the use of the variable source. The unsliced evaluation is $b(\gamma_i)$ in $A$ and $e$ in $\mathfrak g$, with $\Ad(b(\gamma_i))e=r_i e$ by \eqref{eq:scale}. Pull back to the slice-center bases in \eqref{eq:Sn}. The strongly \'etale comparison is a pullback square for the group spaces over their conjugation quotients. With the central lift on this base it writes the holonomy, up to a frame, as $t_i u$. The nonresonant linear blocks of the vector equation are invertible there. The remaining equations say precisely $e_i\in E_i$ and $\Ad(u)e_i=e_i$. Use the inverse point map of the spherical ring comparison \cite[Equation (6.24)]{Enh} for the final coordinates, as in its Proposition 8.1. All these operations are over the slice base, without requiring $u$ to be unipotent at this stage. This constructs $\lambda_n$. To see affineness, before the slice changes the framed source is the quotient of $A^n\times\Spec R$ by the diagonal change of frame, using right translation on the frame entries. For $n\ge1$ the first frame trivializes the action and the quotient is affine. This gives affineness over the product of the unsliced quotient stacks. Base change, the slice equivalences and the spherical ring comparison preserve it.
+
+For the assertion on modules, start from \eqref{eq:cycinj}. In the framed description \cite[Lemma 2.5]{Enh} the source is
+\[
+                       (k[A^n]\otimes R)^A .
+\]
+The map to the cohomology of the hyperspecial module sends $1$ to $f$. It respects the full adjoint matrix coordinates and the linear raising coordinates. In frame $g_i$ these act by $g_i b(\gamma_i)g_i^{-1}$ and $\Ad(g_i)e$. It also respects $W$ by disjointness. Base change to the slice centers. On the target project to the full sheet selected by the lifts $t_i u$. This projection makes sense before fixing the class of $f$, since the central torsor splits on the slice. It sends $f$ to its component on that sheet. We only claim this component as the image of $1$. On that sheet the full holonomy is obtained from adjoint holonomy and base functions since the torsor is a pullback from the conjugation quotient. Hence the projected map is linear over the full spherical equation ring after eliminating the nonresonant blocks.
+
+Apply the slice equivalence and the flat central localization to the target. The spherical representation tests and their spectator compatibility in \cite[Theorem 6.8]{Enh} identify the target cohomology, after the change of grading, with the corresponding cohomology of $\cF_n^\QC$. Here the spherical source is the perfect object $B$. The multiplication on the tests is the internal spherical ring action \cite[Equations (6.24)--(6.25)]{Enh}. If $\alpha$ is the isomorphism of the spherical coordinate ring onto $B$, the resulting source module has $b_0\in B$ acting by $\alpha^{-1}(b_0)$, exactly the pushforward in \eqref{eq:lambda}. This explains the inverse point map in the construction of $\lambda_n$.
+
+Finally retain the selected parities and project the target to degree zero after adding the $m_i$-weights. This is $B$-linear because holonomy coordinates have degree and weight $(0,0)$ and linear raising coordinates have $(2,-2)$ in their factor. In particular $B$ is now in degree zero and of even parity. These projections retain the image of $1$. As in \cite[Section 8.1]{Enh}, the frame functions in the source need not have changed degree zero. We use its entire underlying ungraded module by composing with the projection to degree zero. All extra operations in $W$ have weight and degree zero. The multiplication action of any such operator on $R$ comes from the operator applied to $f$ and commutes with the matrix and Lie actions. Thus $W$-linearity holds throughout, even though the images of $f$ are not assumed to be eigenvectors.
+
+Over \eqref{eq:common} the classes of $u$ are the identity classes, so $u$ is unipotent. At a $k$-point, reaching the open orbit in any factor would give the ambient orbit $O(y)$ for $e$, by the preservation of the open orbit in \cite[Theorem 6.8]{Enh} and the evaluation just described. This would contradict Lemma~\ref{lem:open} under the failure assumption. Since $R_y$ has finite type, a nonempty open inverse image after any field extension would already give a $k$-point. This gives the field-point assertion.
+\end{proof}
+
+\section{One fiber for all the tensor tests}\label{sec:k}
+Let $K$ be the free Koszul complex over $W$ on the generators $z_j-y(h_j)$ of $I$, placed in degrees $[-d,0]$, with its map $W\to K$ to the degree-zero term. For a $W$-object $N$ write $K_N=N\otimes_W^{\der}K$. The following observation is useful when the number of local models needed for vanishing is unknown.
+
+\begin{lem}[Successive tests over a common fiber]\label{lem:k}
+Let $R$ be a Noetherian $W$-algebra, $S_n$ flat Noetherian $R$-algebras with compatible transition maps $S_i\to S_n$ for $i\le n$, such that $R/IR\to S_n/IS_n$ are isomorphisms. Let
+\[
+                       v_i:D_i\longrightarrow S_i
+\]
+have bounded-above pseudo-coherent sources. Suppose the derived pullback of each map to every residue field on $R/IR$ is zero. For some $n$ the product of the first $n$ maps over $S_n$, after tensoring with $K_{S_n}$, is zero.
+\end{lem}
+\begin{proof}
+Write $\bar R=R/IR$ and $\bar v_i=v_i\otimes_{S_i}^{\der}\bar R$. Multiplication by every generator of $I$ is null-homotopic on the Koszul complex. Consequently
+\[
+      L_j=H^j(K_R)\quad(-d\le j\le0)
+\]
+are finite $\bar R$-modules. By flatness and the fiber isomorphisms, $H^j(K_{S_n})=L_j$ as modules over $S_n$ via $S_n\to\bar R$, independently of $n$.
+
+Apply \cite[Lemma 8.4]{Enh} on the \emph{fixed} ring $\bar R$. That lemma says that for bounded-above pseudo-coherent maps to the unit vanishing on every derived field fiber, every bounded coherent coefficient complex is killed by a consecutive tensor product starting at any given index. It uses Noetherian induction on the coefficient support, first killing the maps at the generic points by finite-length devissage, then factoring through a complex on smaller support. It applies to $\bar v_i$, without requiring their sources to be perfect.
+
+Choose consecutive blocks starting at $1$, first killing $L_0$, then $L_{-1}$, and so on through $L_{-d}$. Take $n$ to be the final index. Over $S_n$ the block assigned to $L_j$ still kills $L_j$. Indeed tensoring any of these maps with the restricted $\bar R$-module $L_j$ is restriction of its derived base change to $\bar R$ tensored there with $L_j$. This is associativity of derived tensor product.
+
+Use the finite truncation tower of $K_{S_n}$. A block killing the top quotient of a triangle factors on the middle object through the lower term by exactness. The next block acts naturally on this factorization. Iterating with the shifts $L_j[-j]$ shows that the entire product kills $K_{S_n}$. This proves the assertion even when the maps before specialization do not vanish at points away from the specified fiber.
+\end{proof}
+
+\begin{prop}\label{prop:van}
+If the conclusion of Theorem~\ref{thm:main} fails at $y\in\cX^\ast$, then for some $n\ge1$ the image of $f$ under pullback by $q_\Pi$ and the Koszul map is zero in
+\[
+                H^0 K_{\RHom(Q_\Pi,\cF_n^\Ind)} .
+\]
+\end{prop}
+\begin{proof}
+Pull the individual tests \eqref{eq:q} back to the corresponding stacks of \eqref{eq:lambda}, then forget equivariance. For the $i$-th test we may use the first $i$ places and the $i$-th projection. We obtain maps $v_i$ to $S_i$ with bounded-above pseudo-coherent sources by derived pullback of bounded coherent complexes on the local model. At every field point on the common fiber \eqref{eq:common}, Proposition~\ref{prop:cyclicmap} and the second property of \eqref{eq:q} give the residue-field vanishing. Compatibility of the individual evaluations identifies the product over $S_n$ with the pullback of $q_\Pi$.
+
+Lemma~\ref{lem:k} shows that this product is zero after tensoring with $K_{S_n}$ for some $n$. In particular the composite of the product with the unit $S_n\to K_{S_n}$ is zero by naturality. This vanishing holds equivariantly. Indeed one may resolve the source by a bounded-above complex of free $S_n$-modules on finite-dimensional rational $A$-representations, as in \cite[Section 8.3]{Enh}. Such modules are projective in the equivariant category by exactness of reductive invariants, and one can construct the resolution by taking finite-dimensional stable spans of generators successively. An ordinary null-homotopy into the bounded Koszul complex can be averaged to an equivariant one, degree by degree, using the Reynolds operator on maps from the finite generating representations. The equations for a homotopy are linear and equivariant.
+
+By affine adjunction and projection formula we obtain vanishing of
+\[
+             Q_\Pi\xrightarrow{q_\Pi}B\longrightarrow K_{\mathcal R_n}.
+\]
+The last map uses the section $1$ and the Koszul unit. Apply the map of Proposition~\ref{prop:cyclicmap} and then the natural morphism
+\[
+                   H^0(\cF_n^\QC)\longrightarrow\cF_n^\QC .
+\]
+It exists in this direction because of connectivity. These are maps with the $W$-action, using the ordinary degree-zero module structure on the source and the functorial truncation of the complex with commuting disjoint operators on the target. We tensor these maps with the free complex $K$. The resulting composite is pullback of the spherical class of $f$ followed by the Koszul map. Since $K$ has finite free terms, mapping from $Q_\Pi$ commutes with this finite construction. Finally $Q_\Pi$ belongs to the thick subcategory of Proposition~\ref{prop:comparison}, by expanding its finite product of fibers of maps between retracts. This proves the claimed vanishing.
+\end{proof}
+
+\section{Survival at the same specialization}\label{sec:survive}
+\begin{prop}\label{prop:survive}
+For $y\in\cX^\ast$ and $f$ chosen in Proposition~\ref{prop:dense}, the class in Proposition~\ref{prop:van} is nonzero for every $n$.
+\end{prop}
+\begin{proof}
+The concentration and Hecke identifications of \cite[Equation (8.11)]{Enh} precede the use of the cuspidal quotient there. More precisely, $\RHom(P,\cF_n^\Ind)$ is concentrated in degree zero. Its degree zero is the module $M_T$ after the \'etale scalar extension in the Bernstein center and the specified flat localization. The opposite endomorphisms of $P$ are the corresponding local Iwahori algebra after the slice change. These assertions follow by evaluation at the Iwahori units in the path functor, the comparison of Section~\ref{sec:models} and the zero weight of equivariant maps. The spherical corner is the usual pullback of the hyperspecial level. They respect $W$ by the disjoint Hecke calculation.
+
+Use the simple quotient of Proposition~\ref{prop:dense}. It extends to the slice centers by evaluation at the identity classes in $U_i/\!/H_i$, and survives the central localization since its values are the prescribed ones. It remains simple for the local algebra $\mathcal D=\End(P)^\op$ after extension, because the new scalars act by their values. Denote this module by $S$. The image of $f$ in its spherical corner is nonzero by construction. Also $IS=0$.
+
+For completeness, the bad idempotents vanish on $S$ by the argument of \cite[Lemma 8.5]{Enh}. Let $p$ be the spherical idempotent and $b$ any idempotent with one bad flag factor. If $bS\ne0$, simplicity and $pS\ne0$ imply that $p\mathcal D b\mathcal D p$ acts nontrivially on $pS$. But these composites from $B$ through the corresponding bad term and back lie in
+\[
+                           \End(B)=\bigotimes_{i\le n}Z_i
+\]
+with the same assertion for local central localizations. Their values depend only on the residual group classes, since the raising coordinates all have strictly negative function weights for the corresponding $m_i$. Set all $u_i=1$ and take an open raising vector in the bad factor. The intermediate object vanishes there, so every composite evaluates to zero. These are exactly their scalar values on $pS$. This contradiction proves $bS=0$.
+
+Writing $P_{i,b}^{\rm mix}= B_1\boxtimes\cdots\boxtimes P_{i,b}\boxtimes\cdots\boxtimes B_n$, let
+$N(Q)=\RHom(Q,\cF_n^\Ind)$. Apply $N$ to the product of \eqref{eq:q}. All terms before taking the finite total complex are concentrated in degree zero as retracts of $N(P)$. Thus $N(Q_\Pi)$ has cohomology in degrees at most zero and
+\begin{equation}\label{eq:survive}
+       H^0 K_{N(Q_\Pi)} =
+       \frac{H^0 N(B)}
+       { I H^0 N(B)+
+       \displaystyle\sum_{i,b\ {\rm bad}}
+         \operatorname{im}\big(H^0N(P_{i,b}^{\rm mix})\longrightarrow H^0N(B)\big)}.
+\end{equation}
+Indeed the terms in degree $-1$ come from one bad factor or one Koszul generator. Terms farther left do not change this cokernel. Equivalently one first uses \cite[Equation (8.13)]{Enh} and then right exactness in top degree for tensoring with $K$. In \eqref{eq:survive} the spherical quotient to $pS$ kills every term in the denominator and detects $f$. This proves survival.
+\end{proof}
+
+Together Propositions~\ref{prop:van} and \ref{prop:survive} prove Theorem~\ref{thm:main} on $\cX^\ast$.
+
+\section{Closedness at limit points}\label{sec:closed}
+We now remove the exceptional null set. The issue is to specialize existence of a triple, without assuming a continuous selection of representatives of parameters.
+
+\begin{lem}\label{lem:closed}
+For a fixed orbit $O$ the set of characters $\nu\in(\Spec\cB)(k)$ for which $\sigma_\nu$ factors as in \eqref{eq:enh} with a commuting pair of type $O$, before imposing Frobenius moduli, is Zariski closed.
+\end{lem}
+\begin{proof}
+Fix $\phi_O$, write $m=m_O$, $H=Z_L(\phi_O)$ and $J=H\,m(\Gm)$. Both $H$ and $J$ are reductive, allowing components. Indeed $H$ is the centralizer of a reductive subgroup in characteristic zero, and the commuting product with the torus is the image of a homomorphism of reductive groups. For a tuple $\gamma=(\gamma_1,\ldots,\gamma_s)$ of $\Gamma$ set
+\[
+               C_\gamma=\prod_{j=1}^s H m(a^{\deg\gamma_j})\ \subset J^s .
+\]
+This is a closed $J$-stable set for simultaneous conjugation, since $m(\Gm)$ is central in $J$. The image of $C_\gamma$ in $L^s/\!/L$ is closed. Its image in $J^s/\!/J$ is closed by the good quotient property, and the morphism
+\[
+                          J^s/\!/J\longrightarrow L^s/\!/L
+\]
+is finite by the theorem of Vinberg and Martin, in the form \cite[Theorem 1.1]{Cot} for the free group of rank $s$. Pulling back along the tuple evaluation on $\Spec\cB$ gives a closed condition. Those evaluations are regular by the excursion identities. Equivalently one may work on the reduced spectrum, where every invariant function is evaluated by the corresponding excursion operator and its algebra relations hold at all closed points.
+
+Intersect the conditions for all tuples. Necessity is immediate. To prove sufficiency take a character in this intersection and put $\sigma=\sigma_\nu$. Choose a finite tuple of the image whose matrices span the linear span of the entire image in a faithful representation. Any tuple containing this one generates a subgroup acting completely reducibly in that representation, because the invariant subspaces coincide with those of the entire image, also for invariant complements. Its Zariski closure is therefore reductive. Thus its simultaneous conjugation orbit in $L^s$ is closed by the closed-orbit criterion in characteristic zero \cite[Theorem 3.1 and Corollary 3.7]{BMR}.
+
+For any such enlarged tuple the quotient condition gives an actual conjugation into $C_\gamma$. To see this without a connectedness assumption on $H$ or $J$, choose a representative $(h_j m(a^{\deg\gamma_j}))_j$ in $C_\gamma$ with the given quotient value. Project the subgroup generated by all $h_j$ and $\phi_O$ into a Levi of a parabolic minimal among those of $L$ containing it. This preserves tuple invariants. The image has reductive closure, and the image of the triple is conjugate to the original one. Conjugate back to that triple. The projected $h_j$ still centralize it and generate a subgroup of reductive closure by normality in the projected group closure. Appending the scalar degrees and multiplying by $m$ gives a tuple with reductive generated closure by the two-projection argument in Lemma~\ref{lem:open}. Thus the same quotient value has a representative in $C_\gamma$ with closed $L$-orbit. Equality of quotient values now identifies the two closed $L$-orbits.
+
+For each $w\in\Gamma$ the set of $g\in L$ carrying $\sigma(w)$ into $H m(a^{\deg w})$ is closed. The preceding tuple argument shows the finite intersection property. Quasi-compactness and algebraic closedness give a common $g$. Conjugate by $g$ and remove $m(a^{\deg w})$. The remainder lies in $H$ and is a homomorphism since these torus factors commute with $H$. It is continuous over a finite extension. Its closure is reductive. Indeed the closure of the graph of $(g\sigma g^{-1},a^{\deg})$ inside $J\times\Gm$ has reductive projections, hence trivial unipotent radical, and $(j,z)\mapsto j m(z)^{-1}$ is a homomorphism there. Conjugating back proves the assertion.
+\end{proof}
+
+\begin{proof}[Completion of Theorem~\ref{thm:main}]
+The image in $\Spec\cA$ of the closed set in Lemma~\ref{lem:closed} is closed by finiteness in Lemma~\ref{lem:finite}. Its intersection with $\cX$ is closed for the Hilbert character topology because elements of $\cA$ are continuous on $\cX$. The subset with label $O$ is open and closed there by Lemma~\ref{lem:local}. On that subset the image contains the dense intersection with $\cX^\ast$, by Sections~\ref{sec:k} and \ref{sec:survive}. Thus it contains the entire subset. For each resulting pair the required Frobenius moduli follow from Section~\ref{sec:finite}. Taking all $O$ concludes the proof.
+\end{proof}
+
+\section{Review priorities and limitations}
+The argument is proposed in the scope of the cited geometric and arithmetic inputs. It is not a verification of those inputs. The points where the proof goes beyond the cuspidal argument are particularly sensitive to the order of operations.
+\begin{enumerate}
+\item Proposition~\ref{prop:dense} requires compatibility of the Bernstein centers and hyperspecial projection with the point measures at every auxiliary level. It is the same spherical vector that has to survive all finite initial segments.
+\item In Propositions~\ref{prop:comparison} and \ref{prop:cyclicmap}, check the disjoint full spherical actions on the representation tests, their grading and their agreement with the degree-zero operations. Projecting to a central sheet need not preserve a given vector prior to specialization. Survival is tested only in the selected quotient.
+\item In Lemma~\ref{lem:k} the maps over different rings are compared only on the common fiber. Replacing the entire Koszul complex by its degree-zero cohomology before the truncation and mapping comparisons would need a separate justification.
+\item Lemma~\ref{lem:closed} uses the spectrum of the full excursion algebra. Pointwise conjugacy of single good Frobenius classes does not give the tuple information in its proof.
+\end{enumerate}
+The proof aims only at existence above an ordinary spherical character. It neither extends the cuspidal assertion for each specified excursion character to the full compact algebra nor computes the discrete multiplicities.
+
+\begingroup\small
+\begin{thebibliography}{99}
+\setlength{\itemsep}{2pt}
+\bibitem{BMR} M. Bate, B. Martin and G. R\"ohrle, \href{https://arxiv.org/abs/math/0408109}{A geometric approach to complete reducibility}, Invent. Math. 161 (2005), 177--218.
+\bibitem{Cot} S. Cotner, \href{https://arxiv.org/abs/2304.10135}{Morphisms of character varieties}, Int. Math. Res. Not. (2024), Theorem 1.1.
+\bibitem{Del} P. Deligne, \href{https://www.numdam.org/item/PMIHES_1980__52__137_0/}{La conjecture de Weil II}, Publ. Math. IH\'ES 52 (1980), 137--252.
+\bibitem{Laf} L. Lafforgue, \href{https://doi.org/10.1007/s002220100174}{Chtoucas de Drinfeld et correspondance de Langlands}, Invent. Math. 147 (2002), 1--241.
+\bibitem{RA} OpenAI, \href{https://github.com/openai/math/blob/25d68c071b4859f800ddbe07a3d51f37830104d2/preprints/Ramanujan-Arthur-Decompositions-of-Cuspidal-Functions-at-Full-Finite-Level-September-24-2026/paper.pdf}{Ramanujan--Arthur Decompositions of Cuspidal Functions at Full Finite Level}, 24 September 2026.
+\bibitem{Enh} OpenAI, \href{https://github.com/openai/math/blob/25d68c071b4859f800ddbe07a3d51f37830104d2/preprints/Global-Arthur-Enhancements-of-Cuspidal-Excursion-Parameters-October-5-2026/manuscript.pdf}{Global Arthur Enhancements of Cuspidal Excursion Parameters}, 5 October 2026. All section numbers for the comparison constructions refer to this version.
+\bibitem{Xue} C. Xue, \href{https://epiga.episciences.org/6572}{Finiteness of cohomology groups of stacks of shtukas as modules over Hecke algebras, and applications}, \'Epijournal de G\'eom\'etrie Alg\'ebrique 4 (2020), Article 6.
+\bibitem{Spec} \href{https://github.com/arhancanli/langlands-research/blob/b6be3e1/claims/spectrum.pdf}{Arthur orbits on the full Hilbert spectrum}, companion research draft, 22 December 2026.
+\end{thebibliography}
+\endgroup
+\end{document}

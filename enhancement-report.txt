@@ -1,0 +1,19 @@
+Lean (version 4.35.0, arm64-apple-darwin24.6.0, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)
+56a005855ea17e0b0958f73ec801ae140b0a1679
+Replaying 9343 declarations from an empty kernel at trust level 0
+Axioms [Quot.sound, Classical.choice, propext]
+PASS QV.Enhancement.Run.strict
+PASS QV.Enhancement.kill_triangle
+PASS QV.Enhancement.eventual_triangle
+PASS QV.Enhancement.eventual_tower
+PASS QV.Enhancement.block_triangle
+PASS QV.Enhancement.family_block
+PASS QV.Enhancement.common_final_index
+PASS QV.Enhancement.generate
+PASS QV.Enhancement.bad_action
+PASS QV.Enhancement.survive
+PASS QV.Enhancement.common_conjugator
+PASS QV.Enhancement.closed_tuple_locus
+PASS QV.Enhancement.extend_dense
+PASS QV.Enhancement.square_shift
+PASS QV.Enhancement.compact_factor

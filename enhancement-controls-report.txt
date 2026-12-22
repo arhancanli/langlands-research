@@ -1,0 +1,6 @@
+Koszul products null-homotopic 162220
+Individual maps zero on both cohomology groups but nonzero up to homotopy 1920
+Nonzero rational idempotent pairs with a nonzero composite 3481
+Upper triangular module detects the need for a simple quotient
+Simultaneous conjugation tests 13824 failures of individual-to-tuple inference 2556
+Rational diagonal norm comparisons 4900

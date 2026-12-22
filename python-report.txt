@@ -137,6 +137,13 @@ PASS 120 pole sizes and 14640 equality vectors for the plane order
 m 2 eta -1 contour 2.84104e-46 wrong signs 0.0737345 heights (6, 40) errors ['0.295857', '1.88406e-33']
 m 3 eta 1 contour 2.1496e-47 wrong signs 0.0223647 heights (6, 40) errors ['0.0133504', '1.04966e-20']
 PASS
+## check_enhancement.py
+Koszul products null-homotopic 162220
+Individual maps zero on both cohomology groups but nonzero up to homotopy 1920
+Nonzero rational idempotent pairs with a nonzero composite 3481
+Upper triangular module detects the need for a simple quotient
+Simultaneous conjugation tests 13824 failures of individual-to-tuple inference 2556
+Rational diagonal norm comparisons 4900
 ## check_exchange.py
 SL2(5) projective generating pairs 2280 inner labels 38 full labels 19
 independent [(14400, 171)] same projective label [(120, 19), (240, 57)] outer automorphism control passed
