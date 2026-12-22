@@ -1,0 +1,4 @@
+Exact degree corrections 108375 incorrect diagonal shortcuts detected 37570
+Spanning families after homogeneous splitting 270 failures without splitting 73
+Twisted character projections 108 classes [6, 12, 18]
+Exact normal-character tail bounds 1500

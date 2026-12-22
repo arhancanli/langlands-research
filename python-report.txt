@@ -512,6 +512,11 @@ q 2 conjugations 32 Frobenius systems 4 supersingular and ordinary point counts 
 q 4 conjugations 1024 Frobenius systems 16 supersingular and ordinary point counts 9 8
 q 8 conjugations 32768 Frobenius systems 64 supersingular and ordinary point counts 9 4
 P1 endomorphism bundle splitting tests 19607
+## check_retained.py
+Exact degree corrections 108375 incorrect diagonal shortcuts detected 37570
+Spanning families after homogeneous splitting 270 failures without splitting 73
+Twisted character projections 108 classes [6, 12, 18]
+Exact normal-character tail bounds 1500
 ## check_rigidity.py
 Monodromy  12308 arrow systems, 243 divisors, up to 2401 systems for one divisor
 Infinity  9163 Hermitian profiles, 1390 polynomials, 712 integral adjustments

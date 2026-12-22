@@ -1,0 +1,1043 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=29mm,top=27mm,bottom=27mm,headheight=14pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs,xcolor,fancyhdr,microtype,enumitem}
+\definecolor{ink}{HTML}{172940}
+\definecolor{teal}{HTML}{086A68}
+\usepackage[colorlinks=true,linkcolor=teal,urlcolor=teal,citecolor=teal,pdftitle={The Arthur filtration at every prime},pdfauthor={Research draft}]{hyperref}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\footnotesize\color{teal}\textsc{Langlands research}\enspace / \enspace Spherical spectrum}
+\fancyhead[R]{\footnotesize\color{ink}Review draft \enspace 22 December 2026}
+\fancyfoot[L]{\footnotesize\color{ink}The Arthur filtration at every prime}
+\fancyfoot[R]{\footnotesize\color{ink}\thepage}
+\renewcommand{\headrulewidth}{0.35pt}
+\setlength{\parskip}{3pt}
+\setlength{\parindent}{1em}
+\setlist{itemsep=3pt,topsep=4pt,leftmargin=1.6em}
+\setlength{\emergencystretch}{1.8em}
+\allowdisplaybreaks[2]
+\newtheorem{thm}{Theorem}
+\newtheorem{lem}[thm]{Lemma}
+\newtheorem{cor}[thm]{Corollary}
+\newtheorem{prop}[thm]{Proposition}
+\newcommand{\A}{\mathbb A}
+\newcommand{\C}{\mathbb C}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\OO}{\mathcal O}
+\newcommand{\GL}{\mathrm{GL}}
+\newcommand{\authnote}[1]{{\small\noindent\color{teal}#1\par}}
+\newcommand{\F}{\mathbb F}
+\newcommand{\SL}{\mathrm{SL}}
+\newcommand{\SO}{\mathrm{SO}}
+\newcommand{\Sp}{\mathrm{Sp}}
+\newcommand{\cusp}{\mathrm{cusp}}
+\newcommand{\disc}{\mathrm{disc}}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\LL}{\mathcal L}
+\newcommand{\bC}{\mathcal C}
+\newcommand{\U}{\mathbb U}
+\newcommand{\Spec}{\operatorname{Spec}}
+\newcommand{\Hom}{\operatorname{Hom}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\rank}{\operatorname{rk}}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\cO}{\mathcal O}
+\newcommand{\inv}{^{-1}}
+\newcommand{\mt}{\mathfrak m}
+\newcommand{\Frob}{\operatorname{Frob}}
+\newcommand{\ch}{\operatorname{ch}}
+\newcommand{\Tr}{\operatorname{tr}}
+\newcommand{\vol}{\operatorname{vol}}
+\newcommand{\wh}{\widehat}
+
+\newcommand{\Bun}{\operatorname{Bun}}
+\newcommand{\Nil}{\operatorname{Nilp}}
+\newcommand{\cB}{\mathcal B}
+\newcommand{\cN}{\mathcal N}
+\newcommand{\cF}{\mathcal F}
+\newcommand{\cL}{\mathcal L}
+\newcommand{\cH}{\mathcal H}
+\newcommand{\Shv}{\operatorname{Shv}}
+\newcommand{\ICoh}{\operatorname{IndCoh}}
+\newcommand{\QCoh}{\operatorname{QCoh}}
+\newcommand{\Rep}{\operatorname{Rep}}
+\newcommand{\Aut}{\operatorname{Aut}}
+\newcommand{\LS}{\operatorname{LS}^{\rm restr}}
+\newcommand{\id}{\operatorname{id}}
+\newcommand{\im}{\operatorname{im}}
+\newcommand{\Ran}{\operatorname{Ran}}
+\newcommand{\ad}{\mathrm{ad}}
+\newcommand{\Mir}{\operatorname{Mir}}
+\newcommand{\CT}{\operatorname{CT}}
+\newcommand{\Eis}{\operatorname{Eis}}
+\newcommand{\co}{\mathrm{co}}
+\newcommand{\ev}{\operatorname{ev}}
+\newcommand{\Sht}{\operatorname{Sht}}
+\newcommand{\Vect}{\operatorname{Vect}}
+\newcommand{\Loc}{\operatorname{Loc}}
+\newcommand{\gr}{\operatorname{gr}}
+\newcommand{\TV}{\mathrm{TV}}
+\newcommand{\LT}{\operatorname{LT}}
+\newcommand{\Lie}{\operatorname{Lie}}
+\newcommand{\Fun}{\operatorname{Funct}}
+\begin{document}
+\begin{center}
+{\Large\bfseries\color{ink}The Arthur filtration at every prime\par}
+\medskip
+{\small\color{teal}Local terms, specialization and the unramified spectrum of reductive groups}
+\end{center}
+\authnote{Proposal for independent review, 22 December 2026.}
+
+\begin{abstract}
+For a split connected reductive group on a curve over any
+finite field we propose the rationality, compact intersection
+and Hilbert density assertions for the spectral Arthur filtration.
+For semisimple groups we also obtain the comparison with the
+discrete spectrum and the unramified multiplicity bound.
+The main work is to identify the ordinary local terms for the
+Hecke-lisse trace when the global coadjoint cone may have
+excess dimension. We use one counit on a fine diagonal,
+compare compact classes on finite type opens, and pass back
+to the shtuka functor by testing after convolution. We prove
+that restriction to the actual spectral components is sufficient,
+and lift finite generation through a central lattice. The argument
+uses several recent preprints and three companion drafts.
+\end{abstract}
+
+\section{Precise scope}
+Let $X_0/\F_q$ be a smooth projective geometrically connected
+curve, $G_0$ split connected reductive and $p=\ch\F_q$.
+Use the subscript-free notation for base change to
+$k=\overline{\F}_q$. Write $E=\overline{\Q}_\ell$ with
+$\ell\ne p$, and $L=\wh G$ over $E$ or $\C$ according
+to the context. Write
+\[
+ B=\Bun_G(X),\quad A=\Shv(B),\quad C=A^{\rm Hecke\text{-}lisse},
+ \quad Y=\LS_L(X),\quad \Phi=(\Frob_B)_*.
+\]
+We use ind-constructible sheaves.
+The condition on $C$ requires that every moving Hecke transform
+belong to $A\otimes\operatorname{QLisse}(X)$. Let $Z\subset Y$
+be the union of connected components acting nontrivially on
+$C$ through the spectral action. Use a rational theta
+characteristic as in \cite[Remark 2.2]{R}.
+
+\begin{thm}\label{geom}
+In every characteristic there is a Frobenius-compatible
+$\QCoh(Y)$-linear equivalence
+\[
+            C \simeq \ICoh_{\Nil}(Z).
+\]
+A component belongs to $Z$ if and only if its irreducible
+parameter in a minimal Levi belongs to the corresponding
+union for that Levi. For every good prime $Z=Y$.
+
+On compact objects with an arrow $M\to\Phi M$, the trace
+isomorphism
+\[
+           \Tr(\Phi,C)\simeq E_c(B_0(\F_q))
+\]
+of \cite[Theorem 2]{Good} gives the usual alternating
+trace function. The comparison incorporates the Hecke
+action and hence its spherical specialization at every
+closed point.
+\end{thm}
+
+Here $E_c$ denotes finitely supported functions on isomorphism
+classes. The geometric equivalence in this theorem concerns
+the Hecke-lisse category. We make no assumption about the
+dimension of the global nilpotent cone. A parameter in a
+minimal Levi is taken at the unique semisimple class of
+the component. In particular Theorem~\ref{geom} is silent on
+whether $Z=Y$ at all bad primes.
+
+
+Let $\Omega$ be a closed invariant subset of the nilpotent
+cone of $\Lie L$. Define $F_\Omega$ on $E_c(B_0(\F_q))$
+by the image of the degree-zero trace
+\[
+   \Tr(\Frob,\ICoh_{\Omega}(Z))\longrightarrow
+   \Tr(\Frob,\ICoh_{\Nil}(Z))
+\]
+transported by Theorem~\ref{geom}. A singular point is a local
+system together with a horizontal adjoint section. We constrain
+the section to $\Omega$, using an invariant form on the
+\emph{dual} Lie algebra. This is the spectral definition
+in \cite[Sections 2.1 and 2.3]{GLR}, with the retained union as
+in \cite[Remark 1.1.2]{New}. In the range of \cite[Theorem
+2.1]{R} the projected vacuum normalization agrees with the
+original equivalence by uniqueness, and the Hecke-lisse
+category is the nilpotent category there. The definition on $Z$
+does not require a derived Satake description of subcategories
+of all sheaves with geometric nilpotent support outside that range.
+
+Write $U=\C_c(B_0(\F_q))$, $\cH=L^2(B_0(\F_q))$
+with point masses $1/|\Aut(b)|$, using $E\simeq\C$.
+For each nilpotent orbit $O$ choose a corresponding
+$\phi:\SL_2\to L$. At a closed point $v$ of norm $r$ use
+the compact set
+\[
+ D_{v,O}=\left\{\big[\phi(\diag(\sqrt r,1/\sqrt r))t\big]:
+                 t\in Z_L(\phi)_{\rm cpt}\right\}
+          \ \subset (L/\!/L)(\C)
+\]
+with all components of a maximal compact subgroup and
+positive square root. Use normalized Satake. Write
+$D_{v,\Omega}=\bigcup_{O\subset\Omega}D_{v,O}$.
+
+\begin{thm}\label{arith}
+For the split connected reductive group $G_0$ at everywhere
+hyperspecial level, with no restriction on $q$ or the genus,
+the following assertions hold.
+\begin{enumerate}
+\item The supported traces on $Z$ are concentrated in degree
+zero and inject. $F_\Omega$ is defined over $\Q$, with the
+same rational form at every $\ell\ne p$ under the pinned
+orbit identification.
+\item There is an orthogonal decomposition
+$\cH=\bigoplus_O\cH_O$. For every single $v$ its summands
+are the spectral subspaces of $D_{v,O}$. With
+$\cH_\Omega=\bigoplus_{O\subset\Omega}\cH_O$,
+\[
+             U\cap\cH_\Omega=F_\Omega,\qquad
+             \overline{F_\Omega}^{\,\cH}=\cH_\Omega.
+\]
+In particular projection gives an injection with dense image
+\[
+  \pi_O:\gr_O U=F_{\overline O}/F_{\overline O\setminus O}
+                 \longrightarrow \cH_O .
+\]
+\item For semisimple $G_0$, $\pi_O$ identifies the locally
+Hecke-finite part with the discrete spectrum of $\cH_O$.
+The spherical multiplicity at a joint character is the
+number of conjugacy classes of semisimple elliptic pairs
+\[
+        (\tau,\phi):\operatorname{Weil}(X_0)\times\SL_2\to L
+\]
+of this type with that shifted character and with
+$\tau|_{\pi_1(X)}$ in $Z$. The restriction on $Z$ drops
+at every good prime.
+\end{enumerate}
+\end{thm}
+
+In the last assertion the Weil parameter is taken over $E$
+before coefficient transport, the second homomorphism is
+algebraic, the common centralizer is finite, and the shift
+multiplies $\tau(\Frob_v)$ by the positive factor used in
+$D_{v,O}$. A count by joint characters need not separate
+conjugacy classes. On the compact graded space each elliptic
+arithmetic summand has dimension at most one even at a bad
+prime, and has dimension one precisely when retained.
+
+This gives proposed proofs of \cite[Conjectures 2.7.3,
+3.1.7, 3.3.2, 3.3.3 and 3.3.9]{GLR} in the spectral
+formulation, and extends the use of \cite[Corollary 2.5.5]{New}
+for Conjecture 3.6.5 to all primes.
+The results concern the whole space of compact functions,
+including its noncuspidal part. No rationality of the
+\emph{action} of all excursion operators is asserted here.
+
+
+\section{Which components survive}
+The argument here extends the component calculation of
+\cite[Sections 3.2 and 3.4]{GR}. We specify where the
+categorical inputs are taken, since using the nilpotent
+category on the special curve throughout would require extra
+hypotheses.
+
+Fix a mixed characteristic lift with geometric generic field
+$K$ as in \cite[Section 3.1]{GR}. The full subcategory
+$D_G$ on the generic side over the components coming from
+$X$ is equivalent to $\ICoh_{\Nil}(Y)$ in characteristic
+zero. We use \cite[Theorem 5 and Corollary 9]{Rest} in the
+following form. Specialization
+$S_G:D_G\to C$ is a $\QCoh(Y)$-linear localization with
+continuous fully faithful right adjoint, the inclusion
+$j:C\to A$ preserves compactness, and its right adjoint
+followed by inclusion is $P=H_R$, for Beilinson's projector
+$R$. These statements precede the conservativity argument
+using dimensions in that draft.
+
+On a component with irreducible semisimple parameter the
+source is $\QCoh$ of that component. The localization is
+zero or an equivalence by the idempotent algebra test in
+\cite[Section 4, proof of Theorem 6]{Good}. Briefly, the
+monad is tensor by an algebra whose multiplication is
+invertible. At the sole geometric class the unit either
+vanishes or identifies the algebra with the field. Indeed
+$u\otimes v=v\otimes u$ in cohomology for the unit $u$.
+Pullback to that point detects vanishing, by reduction on
+each bounded nilpotent thickening. This proves the assertion
+on the entire component.
+
+Now take the semisimple class $\sigma$ of any other component.
+Let $M$ be the Levi such that $\sigma_M$ is irreducible
+and gives $\sigma$. Use the full class of associated
+parabolics, transporting $\sigma_M$ under the corresponding
+identifications. The input is the generating assertion in
+\cite[Sections 3.2.9--11]{GR} on the \emph{generic} curve.
+Namely, the $\sigma$ summand of $D_G$ is generated by
+$\Eis_{!,K}$ from these summands for $M$. We absorb the usual
+normalizing translations and shifts in the functors. The
+generating assertion follows by transport of spectral
+Eisenstein generation in characteristic zero. Restriction to
+the indicated components is legal since a semisimple Levi
+parameter factors through the specialization quotient
+exactly when its composite with the dual Levi embedding
+does. Semisimplicity of the composite follows from the
+reductive closure of the image. The data of a minimal
+Levi through which the image factors are conjugate, using
+conjugacy of maximal tori in the centralizer. Thus even if
+the Levi labels are permuted, the alternative zero versus
+equivalence is unchanged. An isomorphism of the based
+Levi data transports the bundle stacks and their Hecke
+actions.
+
+If $S_M$ vanishes on the indicated component, then $S_G$
+kills these generators. Indeed
+\[
+       \Psi_G\Eis_{!,K}\simeq\Eis_{!,k}\Psi_M
+\]
+by \cite[Theorem 4.4.5 and Section 4.4.6]{GR}. This is the
+ambient exchange, from universal local acyclicity of the
+relative compactification kernel over the Levi stack,
+followed by proper pushforward. It suffices on compact
+inputs and degree by degree. The proof of that acyclicity
+in Section 6.3 there uses the local models before any
+assertion identifying a special singular support category.
+
+If $S_M$ is an equivalence on the indicated components and
+$\Psi_G D=0$ on an object in the $\sigma$ summand, use
+\[
+ \Psi_M P_{M,K,k}\CT_{*,K}D
+       \simeq P_{M,k}\CT_{*,k}\Psi_GD=0.
+\]
+This is the projected ambient exchange of \cite[Section 4]{Good},
+from \cite[Proposition 4.3.3 and Remark 7.4.3]{GR}. Here
+$P_{M,K,k}$ is the generic projector over the special
+spectral components. The left side is a direct sum by
+components, so its vanishing implies vanishing on every
+indicated $\sigma_M$ summand separately. By conservativity
+there, the corresponding summands of the projected generic
+constant term vanish. As the generic projector is right
+adjoint to inclusion, adjunction with $\Eis_{!,K}$ makes $D$
+right orthogonal to all the generators above. Consequently
+$D=0$, proving conservativity and hence equivalence on
+the $\sigma$ summand. This proves the component assertion.
+
+The normalization by the projected vacuum and the
+Frobenius comparison on $Z$ now follow exactly as in
+\cite[proof of Theorem 1]{Good} using
+\cite[Sections 1.5 and 3.4.3]{GR}. To be precise, the
+vanishing summands can be discarded from the coarse
+$\QCoh$ action on the projected vacuum. On the retained
+union its right adjoint specifies the coarse functor.
+The lift on compact inputs is unique by full faithfulness
+on the eventually coconnective part. This also transports
+the Frobenius comparison, with $\Phi$ corresponding to
+$f^!$ for Frobenius pullback $f$ on parameters. The union
+is Frobenius-stable since the action on $C$ transports
+the component idempotents. The assertion about good primes
+is \cite[Theorem 1]{Good}.
+
+
+\section{A single map between diagonals}\label{sec:diag}
+Our local-term argument adapts
+\cite[Sections 5--6]{C3}. We need neither a relative
+right-adjoint assertion on arbitrary auxiliary schemes nor
+a family of opens whose support condition is cotruncative
+for $C$. We use the unprojected stacks on such opens.
+
+Write $A^\vee=A^{\co}$ in the sense of \cite[Appendix C]{B2}
+and $p_C=j^R$. Thus $jp_C\simeq P$. In the notation of
+\cite[Section 5]{Good}, let
+\[
+ u=(\Delta_B)^{\rm fine}_*\omega_B
+           \in\Shv(B\times B)_{\co,2},\qquad
+ w=(\Delta_B)_! E_B\in\Shv(B\times B).
+\]
+We write the output first. A kernel of the first kind
+acts by the renormalized pairing
+$\ev$ between the input and the second factor, given by
+$R\Gamma_{\rm ren}$ and $!$-tensor. A kernel of the
+second kind can instead act by
+$\ev^l=R\Gamma_c(-\otimes^* -)$.
+For these conventions $u$ and $w$ respectively give the
+identity. Put
+\[
+ Q=P_1u,\qquad W=P_1w,\qquad \mathcal M=\id\boxtimes\Mir_B.
+\]
+Here and below a subscript $1$ means the first geometric
+variable. Then
+\begin{equation}\label{eq:tensor}
+  Q\in C\otimes A^\vee,\qquad
+  W=\mathcal M Q\in C\otimes C,\qquad \mathcal M u=w.
+\end{equation}
+These are the exterior product assertions of
+\cite[Section 3]{Rest} and \cite[Proposition 7]{Good}.
+In particular $Q$ is the image of the coevaluation for $C$
+under $j\otimes p_C^\vee$. This follows by passing to
+endofunctors of $A$ on the exterior product image, where
+that passage is fully faithful and both tensors give
+$jp_C$. The object $W$ is the coevaluation for $\ev^l$ on
+$C$. The operator $\mathcal M$ acts in the second factor
+and commutes with the first-factor Hecke action.
+
+Fix $P\simeq jp_C$ so that the counit $\epsilon:P\to\id$
+on $C$ is the unit identification from $\Loc(R)=\cO_Y$.
+This choice is possible. Starting with any identification,
+the difference on $C$ is an automorphism of its identity,
+which extends to $jp_C$ by applying it between $j$ and
+$p_C$. In this normalization let
+\[
+              a:Q\to u,\qquad a^l=\mathcal M a:W\to w
+\]
+be as follows. The first map is the kernel realization
+of the counit.
+
+\begin{lem}\label{counit}
+The map $a$ exists canonically for the chosen identification.
+Under the two kernel actions, $a$ and $a^l$ both induce
+$\epsilon$. The map $P_1a:P_1Q\to Q$ is the map induced
+by multiplication $R\star R\to R$.
+\end{lem}
+\begin{proof}
+For a tensor $T\in A\otimes A^\vee$, maps from its
+exterior product to $u$ are maps from the endofunctor
+of $T$ to $\id_A$. To check this, take $T=N\otimes\mathbb D M$
+with $N,M$ ambient compact and $\mathbb D M$ the
+corresponding co-object. The first mapping complex is
+$\Hom_A(N,M)$ by the fine diagonal and Verdier duality.
+One can compute on a common quasi-compact open, since
+$N,M$ are $!$-extensions and $\mathbb D M$ is a co-star
+extension, by \cite[Appendix C.4.5]{B2}. The other mapping
+complex is the same by enriched Yoneda for
+$N\otimes\Hom_A(M,-)$. The identification is induced
+by contraction. It extends to $T$ by generation and
+limits of mapping complexes. This gives $a$.
+
+The comparison of the two contractions of any such kernel
+is natural in the kernel, by \cite[Appendix B.4.2--5]{B2}.
+For $Q$ and $u$ it is an equivalence. Indeed the identity
+and all integrated Hecke functors are defined and codefined
+by kernels by \cite[Proposition 1.1.8]{B2}. For $Q$ this
+uses that the two kernels are obtained by applying $P_1$
+to the corresponding diagonal, hence are the defining and
+codefining Hecke kernels, by convolution. The comparison
+is the interchange (B.17) there, with the co-category for
+the argument of $\Mir$ as in Sections 4.1 and C.4.
+Thus $a^l$ gives the same counit.
+
+Both ends of $P_1a$ are now exterior products and the map
+of endofunctors is $P\epsilon$. On $C$ this agrees with the
+multiplication map since $\Loc(R)\simeq\cO_Y$ as algebras.
+Both functors factor through $p_C$, so agreement on $C$
+suffices. More explicitly, evaluation on $\epsilon_X:PX\to X$
+gives vertical equivalences between the two naturality
+squares evaluated at $PX$ and $X$, since $P\epsilon_X$ is
+invertible by the adjunction identities. Full faithfulness
+on exterior products proves the kernel assertion.
+\end{proof}
+
+
+\subsection{Testing after a second projector}
+Apply a further integrated Hecke insertion $H_V$ to the first
+factor of $a^l$, then take compactly supported cohomology
+on the Frobenius graph in the conventions of
+\cite[Sections 4.4 and 5.5]{C3}. This gives a natural
+transformation
+\begin{equation}\label{shtcmp}
+             \alpha_V:\Sht(R\star V)\longrightarrow\Sht(V).
+\end{equation}
+The graph convention applies $\Phi$ in the output variable
+before contraction when $V$ is the unit. We claim this
+transformation is the canonical one obtained from
+$\Loc(R)\simeq\cO_Y$.
+
+In fact both functors in \eqref{shtcmp} come by pullback
+along $\Loc$, and pullback on such functors is fully faithful
+by \cite[Corollary 2.3.3 and Theorem 3.1.3]{C3}. It suffices
+to compare at $R\star V$, naturally in $V$, because
+$\Loc(R\star -)\simeq\Loc(-)$, exactly as in Section 5.7
+there. At this test, apply $\mathcal M$ to the last assertion
+of Lemma~\ref{counit} and insert $H_V$. We obtain
+\[
+            \alpha_{R\star V}
+             =\Sht\big((R\star R\to R)\star\id_V\big).
+\]
+Indeed the new projector acts in the same variable as $P_1$
+and commutes with $\mathcal M$. This is the desired map
+because $\Loc(R)$ has the unit algebra structure.
+In particular the value at the unit is the trace
+isomorphism of \cite[Theorem 2]{Good} after using
+\eqref{eq:tensor}. This argument uses no purported map
+$R\to\mathbf1$ in the Ran category.
+
+\section{Local terms on compact classes}
+We next compute the preceding isomorphism on a class. The
+difficulty is that the two evaluations $\ev$ and $\ev^l$
+are different even on quite simple stacks.
+
+\begin{lem}\label{ev}
+For $X'\in C$ and $D\in C^\vee$ the natural interchange
+map of \cite[Equation (4.2)]{B2}
+\[
+ \ev^l(jX',\Mir_B p_C^\vee D)\longrightarrow
+                      \ev(jX',p_C^\vee D)
+\]
+is an equivalence. It is the change of evaluation identifying
+the dualities with respective coevaluations $W$ and $Q$
+in \eqref{eq:tensor}.
+\end{lem}
+\begin{proof}
+The target is $D(X')$. Put $d=p_C^\vee D$. The interchange
+can be computed by contracting $jX'$ and $d$ against the
+two sides of $w$, first with $\ev$ then with $\ev^l$,
+or in the reverse order. This is \cite[Section 4.1.5]{B2}.
+Repeat with $W$ and use $a^l$ to map this second calculation
+to the first. The square commutes by naturality of
+interchange in the middle kernel.
+
+Contracting $W$ first against $jX'$ using $\ev^l$ maps the
+result to $jX'$ by the counit, hence isomorphically.
+Contracting $W$ first against $d$ using $\ev$ gives
+$\Mir_B$ applied to the contraction of $Q$ against $d$ in
+the output variable. The induced map to $\Mir_B d$ is an
+equivalence as well. Indeed before $\Mir_B$ the map on
+co-objects is the dual counit map evaluated at $d$, going
+from $P^\vee d$ to $d$ by precomposition with the counit
+in the sense of the \emph{argument} of the functional.
+Explicitly it is
+\[
+   [\,X''\mapsto D(p_C P X'')\,]\longrightarrow
+   [\,X''\mapsto D(p_C X'')\,],
+          \qquad D(p_C\epsilon_{X''}).
+\]
+This is invertible by the triangle identities. The formula
+uses transposition of the fine diagonal under ambient duality.
+For a tensor it is ordinary dual contraction, and for the
+map to $u$ it follows from the compact Yoneda calculation
+in Lemma~\ref{counit}.
+
+For the middle kernel $W$ interchange is tensor interchange
+since $W$ is exterior. Thus the original interchange is an
+equivalence. It identifies the indicated dualities since
+the coevaluations are related by $\mathcal M$ and the two
+maps to the respective diagonal implement the counit
+identifications in the contractions. Equivalently, evaluating
+the square on $W$ is the triangle calculation of
+\cite[diagram (4.5)]{B2} with these two vertical equivalences.
+\end{proof}
+
+
+\subsection{Reduction to an unprojected finite type stack}
+Let $M\in C$ be compact and $b:M\to\Phi M$. Write $N=jM$.
+Since $j$ preserves compactness, $N$ is ambient compact, and
+\[
+ p_C^\vee\Hom_C(M,-)=\Hom_A(N,-)=\mathbb D N
+\]
+as co-objects. This particular identity is why the compact
+embedding is needed.
+
+The coend formula for categorical trace represents $[M,b]$
+by $b\in\ev(\Phi N,\mathbb D N)$. The relevant map of
+exterior kernels to the coevaluation is
+$N\boxtimes\mathbb D N\to Q$. On functors this is evaluation
+\[
+             N\otimes\Hom_A(N,-)\longrightarrow jp_C.
+\]
+Its composite with $a$ is the ordinary Verdier map
+$N\boxtimes\mathbb D N\to u$ by the Yoneda identification.
+Applying $\mathcal M$ gives the corresponding composite to
+$w$ via $W$. Thus \eqref{shtcmp} on this class is computed
+by first lifting $b$ through Lemma~\ref{ev} with $X'=\Phi M$,
+then using the latter composite, with $\Phi$ applied on the
+first factor. This expresses the calculation using only the
+ambient diagonal and the compact $N$.
+
+Choose a quasi-compact open $i:T\to B$ defined over
+$\F_q$ from which $N=i_!N_T$ is extended. One can enlarge
+any such open by its finite Frobenius orbit. The arrow on
+$N$ comes from an arrow $b_T$ by full faithfulness. We have
+\[
+     \mathbb D N=i_{*,\co}\mathbb D N_T,\qquad
+     \Mir_B\mathbb D N=i_!\Mir_T\mathbb D N_T
+\]
+by \cite[Appendix C.4.8]{B2}.
+The comparison for this pair agrees with the comparison on
+$T$ by Section 4.1.1 there. In particular on the ordinary
+tensor side both factors are $!$-extended. The map to $w$
+after $\mathcal M$ is the extension of the corresponding
+map on $T$ followed by the natural map to $w$.
+Indeed one tests the map before $\mathcal M$ by adjunction in
+the first variable. There the fine diagonal is
+$(\id\times i)_{*,\co}u_T$, by its definition, and the
+map is the Verdier map on $T$. Applying $\mathcal M$ turns
+this star extension into extension by zero. Consequently
+the resulting function is extension by zero from $T_0(\F_q)$.
+
+For precision the last computation on $T$ is the naturality
+square of \cite[Equation (6.3)]{C3} for the map
+\[
+ (\Phi_T N_T)\boxtimes\mathbb D N_T
+       \longrightarrow(\Phi_T\boxtimes\id)u_T ,
+\]
+where $\Phi_T$ is geometric Frobenius pushforward.
+The top comparison, on the exterior product, is the
+interchange of Lemma~\ref{ev}. This follows by factoring
+the Verdier pairing for the exterior product as the two
+pairings in \cite[Equations (6.5)--(6.7)]{C3}, which gives
+\cite[Equation (B.18)]{B2}. The bottom comparison, on the
+Frobenius graph, is the identity of functions by
+\cite[Theorem 6.2.5]{C3}. The vertical map on the
+$\ev$ side takes $b_T$ to the true local term by the
+Verdier diagonal construction of Section 5.3 there. This
+is the naive local term by Theorem 5.3.5 there, applied to
+the ambient finite type stack. It is the alternating
+stalk trace of the adjoint arrow $\Frob_T^*N_T\to N_T$.
+Hence the $\ev^l$ computation gives that same function.
+Stack measure enters on integration, with no additional
+factor on an individual stalk trace.
+
+This proves the compact assertion of Theorem~\ref{geom}.
+The comparison of \eqref{shtcmp} as a natural transformation
+and the full functor comparison in \cite[Theorem 2]{Good}
+use all Hecke legs. In particular the spherical insertions
+in this identification are the usual ones. Alternatively,
+on compact classes bounded Hecke transforms and the
+Grothendieck trace formula give this assertion directly.
+\hfill$\square$
+
+
+\section{The bilinear detector for a reductive group}
+We explain the extension of the argument of \cite{R} needed
+here. In particular, we are not applying its main theorem
+outside its stated characteristic and semisimplicity
+hypotheses. We use its component calculations with new
+geometric inputs. Throughout we keep the entire torus in
+the stabilizer integrals.
+
+\begin{prop}\label{det}
+For $f,g\in U$ and each $v$ there is a unique finite complex
+measure $\nu_{f,g}$ on $\bigcup_O D_{v,O}$ with
+\[
+   [T_V f,g]=\int\chi_V\,d\nu_{f,g},\qquad
+   [h,g]=\sum_b h(b)g(b)/|\Aut(b)|.
+\]
+Here $V$ ranges over algebraic representations of $L$
+and $T_V$ denotes normalized Satake convolution.
+The vector $f$ belongs to $F_\Omega$ if and only if all
+these measures, with $g$ arbitrary, are supported on
+$D_{v,\Omega}$. The component formula for these measures
+is the one in \cite[Sections 6.2--3]{R}.
+\end{prop}
+\begin{proof}
+Here is a check of the inputs of that proof.
+\begin{enumerate}
+\item The category and trace inputs of \cite[Theorems
+2.1, 2.3 and 2.4]{R} for the spectral support categories
+are Theorem~\ref{geom} and \cite[Proposition 7]{Good}.
+In particular the evaluation is simultaneous-Frobenius
+invariant. Its value on compact pairs is perfect. One
+input is compact in ambient sheaves and the other
+constructible, so star-tensor preserves compactness here
+and compactly supported pushforward preserves it by
+adjunction, as in \cite[Appendix A.1]{B2}. Inserting
+$T_V$ preserves compactness by its continuous adjoint.
+The groupoid trace formula therefore gives exactly the
+bilinear pairing above on compact Weil classes.
+
+\item The component geometry of \cite[Theorems 2.5 and
+2.6]{R} uses a reductive dual group. The pure Weil lift of
+a Frobenius-fixed semisimple geometric class $\sigma$
+is the assertion used in \cite[Appendix A.5.4--5]{GLR}.
+This allows a central torus. Here is a direct justification to
+handle the precise scope of \cite[Proposition 25.4.6]{A1}.
+Start with any Weil lift, using a conjugator for Frobenius.
+Choose a minimal parabolic among those containing the
+\emph{Weil} image, allowing the whole group. Project to a
+Levi $M'$ of it. This leaves the geometric class unchanged
+up to conjugacy in $L$. Indeed the geometric Zariski
+closure is reductive, so in characteristic zero is
+contained in some Levi of this parabolic, which is conjugate
+to $M'$ by the unipotent radical.
+
+The projected Weil image is irreducible in $M'$, hence in
+$M'_{\ad}$. The quoted proposition gives purity of weight
+zero for every representation of $M'_{\ad}$. The projection
+to $M'_{\rm ab}$ is finite on the geometric group. For each
+character the image is a compact subgroup of the units in
+a finite coefficient extension. If infinite, a power and
+the $\ell$-adic logarithm give a nonzero Frobenius-fixed class
+in $H^1(X,E)$, impossible by weight one. Twist the degree-one
+generator by a central element of $M'$ to make its image in
+$M'_{\rm ab}$ trivial, using the isogeny from the connected
+centre. Thus all representations of
+$M'_{\ad}\times M'_{\rm ab}$ are pure of weight zero. Every
+irreducible representation of $M'$ has some tensor power
+factoring through that product, by the finite central
+kernel. Taking powers of each individual Frobenius eigenvalue
+proves purity on $M'$, hence on restrictions from $L$,
+including any faithful representation. In
+particular the normalized transport on the degree-$d$
+frames has compact semisimple part, since its $d$th
+power does. Purity only on the adjoint representation
+would be insufficient for that step.
+
+\item Write $J=\Aut(\sigma)$, $\mathfrak j=\Lie J$ and
+$V_1=H^1(X,(\Lie L)_\sigma)$. The frame group $L^d$ and
+$J$ are still linearly reductive in characteristic zero.
+For $\mathfrak z=\Lie Z(L)$, split
+\[
+    \Lie L=\mathfrak z\oplus [\Lie L,\Lie L],\qquad
+    V_1=(H^1(X,E)\otimes\mathfrak z)\oplus V'_1 .
+\]
+Use the direct sum of a nondegenerate form on
+$\mathfrak z$ and one on the derived Lie algebra.
+The central directions in $V_1$ have weight one and
+pair symplectically by curve duality. Their bracket
+vanishes. In the moment map to $\mathfrak j^*$ the
+$\mathfrak z^*$ component is identically zero. The
+derived zero fibre in \cite[Theorem 3.4]{R} therefore
+includes the Koszul generators for zero equations. The
+proof there uses the tangent complex and the cup bracket,
+with no regular-sequence hypothesis. In particular one
+must retain $H^2(X,E)\otimes\mathfrak z$. The simultaneous
+normalization in Lemma 3.6 there uses reductivity of $J$,
+including its possibly positive-dimensional centre.
+
+\item In the curved model the new central equation
+coordinates are polynomial variables of curvature zero.
+The nilpotent support requires these coordinates to
+vanish set-theoretically. Indeed the null cone in a
+reductive Lie algebra is the derived nilpotent cone
+with zero central component. Conjugation by $J^\circ$
+gives finitely many nilpotent orbits and passing to $J$
+only combines them. On the orbit $J e$ the central
+directions belong to the normal space
+$\mathfrak j/[\mathfrak j,e]$ and have triple weight
+zero. Their absolute normal factor for the inverse
+transport of \cite[Lemma 3.5]{R} is $q^{-1}$.
+Likewise the extra base coordinates have absolute factor
+$q^{-1/2}$. Thus the symmetric-power estimates of Sections
+4--6 there hold with the new dimensions. The stabilizer
+of the triple still has reductive identity component and
+the compact averaging is over its entire compact form.
+The proof by averaging is valid for a torus of any rank.
+In particular the simple coefficient labels can be infinite
+in number, but the bar contraction and trace spanning
+argument operates on finite lists of labels and then takes
+a direct sum. No finiteness of the group of central characters
+is used.
+
+
+\end{enumerate}
+
+These checks give the hypotheses of the local calculations
+in \cite[Theorem 5.4 and Section 6]{R}. More explicitly, on
+each fixed component the trace is spanned by actual compact
+Weil classes, with the corresponding assertion for the
+opposite category and each support bound. The supported
+maps are injective and concentrated in degree zero. The
+nonfixed components have zero trace, and the component
+decomposition is a direct sum. Pair a representing class
+for $f$ with a compact opposite class representing the
+test $g$ using $\ev^l$. The bilinear Hom formula of
+Lemma 6.2 there expresses its moments as the sum over the
+stable $J$-orbits of Proposition 6.4 there, using the
+intersection of support bounds. This constructs a finite
+complex measure with the claimed support in the forward
+direction. The other direction is the top quotient argument
+of Lemmas 6.5--7 there. A nonzero top coefficient can be
+isolated with an opposite test over the same component.
+The compact character cancellation uses the compact
+stabilizer including the centre. All proper boundary orbits
+have smaller ambient orbit dimension, by the same strict
+dimension drop on the derived Lie algebra. Thus a nonzero
+coefficient outside the specified support gives a measure
+with nonzero restriction outside it.
+
+Finally $D_{v,O}$ are compact and pairwise disjoint by
+\cite[Lemma 3.1.3]{GLR}. Characters separate semisimple
+classes and are closed under conjugation on their union.
+Indeed on the compact factor conjugation inverts each
+eigenvalue. The positive triple factor can be inverted
+by conjugation inside the triple, keeping the compact
+factor fixed. Thus $\overline{\chi_V}=\chi_{V^\vee}$
+there. Stone--Weierstrass proves uniqueness.
+\end{proof}
+
+\subsection{Rationality and intersection}
+By Proposition~\ref{det} the membership test at one $v$
+involves just the ordinary Hecke matrices and the sets
+$D_{v,O}$ over $\C$. Changing the coefficient identification
+can change the square root in normalized Satake. As in
+\cite[Proposition 7.3]{R}, the resulting central translate
+by a power of $(2\rho_G)(-1)$ preserves the sets. The
+same holds for inversion. Thus the transported filtration
+is independent of the identification and the coefficient
+prime. For each finite set of bundle coordinates intersect
+with that coordinate subspace. The intersection is invariant
+under all field automorphisms of $\C$ over $\Q$ and has a
+rational basis by uniqueness of reduced row echelon form.
+Every vector has finite support. Taking the union proves
+the claimed rationality and independence.
+
+The joint spectral measures of the bounded commuting
+normal spherical operators at $v$, evaluated on
+$f,\overline g$, equal $\nu_{f,g}$. Indeed their moments
+agree and the same uniform density holds on the union
+of the joint spectrum with $\bigcup_O D_{v,O}$, since
+$T_V^*=T_{V^\vee}$. Write $E_v$ for the projection-valued
+measure. Density of compact functions implies that $E_v$
+is concentrated on the indicated union. Testing against
+all compact functions gives
+\begin{equation}\label{int}
+              U\cap E_v(D_{v,\Omega})\cH=F_\Omega.
+\end{equation}
+
+\section{Lifting one-place finite generation}
+\begin{lem}\label{fin}
+For every $v$, $U$ is a finite module over the unramified
+spherical algebra $\HH_v$, without taking a central quotient.
+\end{lem}
+\begin{proof}
+Use the adelic presentation, with hyperspecial level.
+The degrees of rational characters give a grading by
+$\Lambda=\Hom(X^*(G_0),\Z)$, with any unused degrees
+empty. This uses the product formula. For the split
+connected central torus $T$ (the reduced identity component
+of the centre), choose the lattice
+\[
+         \Xi=\{\lambda(\varpi_v):\lambda\in X_*(T)\}
+\]
+with trivial components off $v$. Its degree in $\Lambda$
+is injective with finite cokernel, by the isogeny to the
+abelianization and the nonzero factor $\deg v$. Thus it
+acts freely, and it is a permissible central lattice for
+\cite[Proposition 1]{Xue}. For the latter assertion, its
+image in the centre modulo rational points is discrete by
+degree and cocompact since the degree-zero idele class
+group is compact, the remaining finite central factors
+being compact. The space $U_\Xi$ of compact functions
+on the lattice quotient is therefore finite over $\HH_v$
+by that proposition and extension of coefficients in the
+point basis.
+
+Let $\pi:U\to U_\Xi$ sum along the lattice. This is
+$\HH_v$-linear and identifies a given degree slice
+$U_d$ with the corresponding slice of the quotient
+modulo $\deg\Xi$. Indeed each orbit of that coarse degree
+has a unique representative of exact degree $d$. Choose
+a finite generating family downstairs, split it into its
+finitely many homogeneous components and lift each component
+homogeneously to $U$. A double coset operator has a definite
+degree shift, since the character degrees vanish on compact
+subgroups. Now express $\pi f$, $f\in U_d$, by applying
+a linear combination of double coset operators to the
+images of our lifts. Discard terms of other coarse degrees.
+Every remaining homogeneous translate has some degree $e$
+with $d-e\in\deg\Xi$. Bring it to $d$ by a central element
+of $\Xi$, itself acting by an invertible double coset
+operator at $v$. Its image downstairs is unchanged.
+Injectivity at degree $d$ proves the assertion.
+\end{proof}
+
+
+\section{Density and discrete multiplicities}
+We spell out how the arguments of \cite{Pr} now apply.
+The measure detector alone proves \eqref{int}, which
+by itself is insufficient to deduce density.
+
+Let $f_N$ be the trace of a compact Weil object in a retained
+component. For each stable $J$-orbit $J e$ of ambient
+type $O$, use the ideal $I_e$ of its closure in
+$\mathfrak j$. Act on its curved representative by the
+perfect dual
+\[
+   D_m(e)=R\mathcal Hom_{\mathfrak j}
+      (\cO_{\mathfrak j}/I_e^m,\cO_{\mathfrak j}).
+\]
+Sum the resulting compact trace functions over these orbits,
+obtaining $u_m\in F_{\overline O}$. This is the construction
+of \cite[Section 4]{Pr}. On removing the boundary the
+successive normal factors in the supported Hom calculation
+are
+\[
+ \operatorname{Sym}^j N_e\otimes\det N_e[-\dim N_e],
+ \quad 0\le j<m,\qquad
+ N_e=\mathfrak j/[\mathfrak j,e].
+\]
+Indeed dualizing each conormal layer of the regular
+immersion gives precisely this tensor on the orbit.
+The absolute eigenvalues in the normal factor are bounded
+by $q^{-1}$, including the central directions checked in
+Proposition~\ref{det}. Thus with $a=\dim N_e>0$ the
+tails are controlled by
+$\sum_{j\ge m}{j+a-1\choose a-1}q^{-j}$ uniformly in
+the compact twist. For $a=0$ only the constant term occurs.
+The remaining character factors are absolutely summable
+as in \cite[Lemma 6.3]{R}. The full sum is the supported
+local-cohomology character. By the strict dimension drop
+on the boundary and contraction of total variation under
+pushforward we obtain, for every $g\in U$,
+\[
+      \left\|(\nu_{u_m,g}-\nu_{f_N,g})|_{D_{v,O}}\right\|_{\TV}
+                         \longrightarrow0 .
+\]
+The proof with the equivariant resolutions and inverse
+transport is \cite[Lemma 4]{Pr}. It takes place in a
+single component, with $J$ reductive, and requires no
+surjectivity of $Z\hookrightarrow Y$.
+
+Choose generators $h_1,\ldots,h_s$ by Lemma~\ref{fin}.
+In a direct integral for $\HH_v$ they span the spectral
+fibres almost everywhere since their spherical translates
+have dense span. Taking $g=\overline h_i$ gives $L^1$
+convergence of each of the $s$ scalar products on
+$D_{v,O}$. A common subsequence converges almost everywhere.
+In each fibre of full span the coordinate map by these
+scalar products has a continuous inverse on its image,
+so the projected vectors converge pointwise there.
+Cut off the errors where their norm exceeds one. The
+base measure may be taken finite, and dominated convergence
+on the cutoff sets together with square integrability of
+the limit on the omitted sets gives convergence in Hilbert
+norm. The measurable cutoffs preserve the closed spherical
+submodule generated by $F_{\overline O}$ by the spectral
+theorem. This is the finite test argument of
+\cite[Lemma 3]{Pr}.
+
+Summing over $O\subset\Omega$ and using \eqref{int} gives
+\[
+        \overline{F_\Omega}^{\,\cH}=E_v(D_{v,\Omega})\cH .
+\]
+Taking the orthogonal difference for $\overline O$ and
+its boundary proves independence of the individual
+summands from $v$, the required decomposition and the
+compact graded injection with dense image.
+
+\subsection{Atoms}
+For semisimple $G_0$ use \cite[Section 5]{Pr}. We recall
+the two inputs to check its applicability. On the compact
+stabilizer of a triple the Satake map for a fixed point
+$v$ is real analytic on each component, by the framed
+formula of \cite[Section 6.3]{R}. A point fibre has zero
+Haar measure on a component unless the map is constant
+there. The union of constant components giving that point
+is invariant under twisted conjugation on the component
+group $\Pi$, say with twist $\theta$. For such a union
+$D$ one has
+\[
+    \mathbf1_D(a)=|\Pi|^{-1}\sum_{d\in D}
+        \Tr(\rho(a)T_d),\qquad
+    T_d e_g=e_{\theta(g)d^{-1}}
+\]
+in the left regular representation. This is the count
+of $g$ with $g^{-1}a\theta(g)\in D$ divided by $|\Pi|$.
+Inflate these representations to the stabilizer, with
+trivial unipotent action. Tensoring the top coefficients
+by them, using the compact lifts of \cite[Proposition 4.4
+and Lemma 5.1]{R}, multiplies every paired top character
+by the displayed character. This uses the orbit calculation
+before averaging, and all differences of extensions are
+on the removed boundary. Thus a point projection preserves
+the image of $\pi_O$, by testing against all $g$.
+Again only retained components have been used.
+
+
+Each point projection has finite-dimensional image by
+Lemma~\ref{fin}. The projected compact graded space is dense,
+so contains every such image. Conversely the locally finite
+part at $v$ of the compact graded space is a finite-dimensional
+submodule by Noetherianity and finite generation. It is
+preserved by every other spherical algebra. The spherical
+automorphic spectral theorem therefore identifies this
+part with the discrete summand, just as in
+\cite[proof of Theorem 1, part 3]{Pr}. At hyperspecial
+level a joint eigencharacter picks out a single spherical
+restricted tensor product, whose spherical line has dimension
+one in each copy. Descent of the local finiteness condition
+follows by the finite-coordinate argument above or by
+extension of rank.
+
+Finally apply \cite[Corollary 2.5.5 and Remark 2.5.7]{New}
+on the retained union. This use of the spectral calculation
+is justified by Remark 1.1.2 there. In detail, projection
+to a union of components is a direct-factor projection
+both before the support quotient and on its trace. On
+arithmetic points it restricts along the map forgetting
+the Frobenius structure. The shift by $\phi$ factors
+through degrees and does not change the geometric
+parameter. Thus it keeps exactly the stated elliptic
+points, each with its one-dimensional line in the full
+spectral calculation. The ordinary spherical action on
+these lines is the shifted one by Section 2.3 there.
+This finishes Theorem~\ref{arith}.
+\hfill$\square$
+
+\section*{Verification and remaining questions}
+The most sensitive steps for review are the specialization
+input, the identifications of the two contractions of the
+counit, the compact calculation on $T$, and the extension
+of the component calculations to a central torus.
+The file \texttt{RetainedLattice.lean} proves finite
+generation from the graded hypotheses of Lemma~\ref{fin}.
+The file \texttt{RetainedDescent.lean} verifies the
+adjunction identity and descent of comparisons in ordinary
+categories. It assumes the descent of the natural
+transformations. The geometric constructions, categorical
+trace, component analysis and Hilbert comparison require
+mathematical review. The finite tests in
+\texttt{check\_retained.py} address special cases only.
+In particular, proving occurrence for every bad-prime
+irreducible parameter and comparing all geometrically
+nilpotent objects with the Hecke-lisse category remain
+separate questions.
+
+\begingroup\small
+\begin{thebibliography}{99}
+\bibitem{A1} D. Arinkin, D. Gaitsgory, D. Kazhdan, S. Raskin,
+N. Rozenblyum and Y. Varshavsky,
+\href{https://arxiv.org/abs/2010.01906v2}{The stack of local
+systems with restricted variation and geometric Langlands theory
+with nilpotent singular support}.
+\bibitem{B2} Same authors,
+\href{https://arxiv.org/abs/2012.07665v2}{Duality for automorphic
+sheaves with nilpotent singular support}.
+\bibitem{C3} Same authors,
+\href{https://arxiv.org/abs/2102.07906v2}{Automorphic functions
+as the trace of Frobenius}.
+\bibitem{GR} D. Gaitsgory and S. Raskin,
+\href{https://arxiv.org/abs/2508.02237v1}{Geometric Langlands
+in positive characteristic from characteristic zero}.
+\bibitem{GLR} D. Gaitsgory, V. Lafforgue and S. Raskin,
+\href{https://arxiv.org/abs/2603.26925}{Tempered vs generic
+automorphic functions and the canonical filtration on
+automorphic functions}.
+\bibitem{New} Same authors,
+\href{https://arxiv.org/abs/2612.29494}{The unramified
+Arthur--Ramanujan conjecture}.
+\bibitem{R} OpenAI,
+\href{https://github.com/openai/math/blob/25d68c071b4859f800ddbe07a3d51f37830104d2/preprints/Rationality-of-the-Canonical-Unramified-Arthur-Filtration-September-24-2026/paper.pdf}{Rationality of the canonical unramified
+Arthur filtration}, 24 September 2026.
+\bibitem{Xue} C. Xue,
+\href{https://epiga.episciences.org/6572}{Finiteness of cohomology
+groups of stacks of shtukas as modules over Hecke algebras,
+and applications}, \'Epijournal de G\'eom\'etrie Alg\'ebrique
+4 (2020), Article 6.
+\bibitem{Pr} Companion draft,
+\href{https://github.com/arhancanli/langlands-research/blob/a2a10be/claims/projection.pdf}{The compact Arthur filtration and spectral projections},
+22 December 2026.
+\bibitem{Rest} Companion draft,
+\href{https://github.com/arhancanli/langlands-research/blob/ac7c269/claims/restricted.pdf}{Restricted geometric Langlands at good primes},
+22 December 2026.
+\bibitem{Good} Companion draft,
+\href{https://github.com/arhancanli/langlands-research/blob/759bd5e/claims/good.pdf}{Hecke-lisse Langlands at every good prime},
+22 December 2026.
+\end{thebibliography}
+\endgroup
+\end{document}

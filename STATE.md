@@ -1,8 +1,10 @@
-# Langlands status, 22 December 2026, 16:15 Dubai
+# Langlands status, 22 December 2026, 16:39 Dubai
 
 These notes distinguish research proposals from formally replayed results. See [the research scope](PROGRAM.md) and the [arithmetic literature updates](GLOBAL.md).
 
 ## New candidates for review
+
+[The Arthur filtration at every prime](claims/20261222-retained.md) proposes rationality, compact intersection and density for the spectral Arthur filtration at every prime for split connected reductive groups. It gives the discrete comparison for semisimple groups. At bad primes the multiplicity count retains an occurrence condition.
 
 [Hecke-lisse Langlands at every good prime](claims/20261222-good.md) proposes full restricted geometric Langlands for the Hecke-lisse category at every good prime, including all type A groups in every characteristic. It gives a separate trace comparison with shtukas at all primes. In the excess dimension range the identification with the geometric nilpotent category remains open.
 
