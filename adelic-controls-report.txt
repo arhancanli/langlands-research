@@ -1,0 +1,10 @@
+PASS proper stabilizer index 4 at prime 3
+PASS small-prime exception at 3 gives 8 out of 24
+PASS proper stabilizer index 6 at prime 5
+PASS SL(2,5) has 120 elements reached by two commutators
+PASS proper stabilizer index 8 at prime 7
+PASS SL(2,7) has 336 elements reached by two commutators
+PASS 40320 simultaneous prescriptions with identity at 3
+PASS tensor kernels of sizes 2 and 4, duplicated labels constrained diagonally
+PASS equal character squares on four components need not have conjugate roots
+PASS 289 matrix-unit tests, including nonintegral scalar normalizers

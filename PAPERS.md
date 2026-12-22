@@ -15,6 +15,8 @@ The prescription paper treats arbitrary fixed number fields and function fields.
 
 ## Number fields
 
+[Adelic maximality for cohomology and polarizable automorphic systems](claims/adelic.pdf) gives deductions from a recent integral Mumford–Tate theorem. The automorphic argument uses cohomological tensor powers to propose a common connected monodromy representation at every coefficient prime and an exact simultaneous commutator image outside finitely many primes.
+
 [Irreducibility at every prime for polarizable regular algebraic cuspidal representations](claims/polar.pdf) proposes independence of tensor commutant dimensions under finite restriction. The proof uses a common cohomological tensor power and a compact-group integral. It isolates an all-prime comparison input and an extra integral theorem for reduction.
 
 [Irreducibility outside finitely many primes](claims/cofinite.pdf) proposes a cofinite theorem in rank four without a duality assumption and in rank five under ordinary essential self-duality. It uses a four-dimensional constituent at a single coefficient prime to rule out a double exterior-square pole or a standard pole. The CM comparison uses a recent preprint on crystalline components. The exceptional set is not explicit.
@@ -39,6 +41,7 @@ The prescription paper treats arbitrary fixed number fields and function fields.
 
 | Manuscript | Pages | Source | Review | Lean |
 |---|---:|---|---|---|
+| [Adelic maximality for cohomology and polarizable automorphic systems](claims/adelic.pdf) | 12 | [TeX](claims/adelic.tex) | [Guide](claims/20261223-adelic.md) | [Theorems](adelic.roots) |
 | [Irreducibility at every prime for polarizable regular algebraic cuspidal representations](claims/polar.pdf) | 14 | [TeX](claims/polar.tex) | [Guide](claims/20261223-polar.md) | [Theorems](polar.roots) |
 | [Irreducibility outside finitely many primes](claims/cofinite.pdf) | 12 | [TeX](claims/cofinite.tex) | [Guide](claims/20261223-cofinite.md) | [Theorems](cofinite.roots) |
 | [The exterior-square test in rank five](claims/wedge.pdf) | 18 | [TeX](claims/wedge.tex) | [Guide](claims/20261223-wedge.md) | [Theorems](wedge.roots) |

@@ -1,8 +1,33 @@
 Lean (version 4.35.0, arm64-apple-darwin24.6.0, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)
 56a005855ea17e0b0958f73ec801ae140b0a1679
-Compiled 566 source modules, selected 2563 theorems
-Replaying 86910 declarations from an empty kernel at trust level 0
+Compiled 574 source modules, selected 2588 theorems
+Replaying 87038 declarations from an empty kernel at trust level 0
 Axioms [Classical.choice, Quot.sound, propext]
+PASS QV.Adelic.bounded_index_cover
+PASS QV.Adelic.central_cancel
+PASS QV.Adelic.compact_width
+PASS QV.Adelic.coprime_restriction
+PASS QV.Adelic.cross_identity
+PASS QV.Adelic.derived_lifts
+PASS QV.Adelic.equal_tensor_square
+PASS QV.Adelic.injective_power_at_one
+PASS QV.Adelic.integral_det
+PASS QV.Adelic.integral_normalizer
+PASS QV.Adelic.integral_normalizer_power
+PASS QV.Adelic.inverse_word
+PASS QV.Adelic.lift_pair
+PASS QV.Adelic.matrix_unit
+PASS QV.Adelic.primary_lift
+PASS QV.Adelic.primary_map
+PASS QV.Adelic.primary_mem
+PASS QV.Adelic.repeated_square
+PASS QV.Adelic.simultaneous_pair
+PASS QV.Adelic.solvable_restriction
+PASS QV.Adelic.tensor_square_kernel
+PASS QV.Adelic.unique_root
+PASS QV.Adelic.width_surjective
+PASS QV.Adelic.word_interiors
+PASS QV.Adelic.words_le
 PASS QV.Angular.ClassData.rapid
 PASS QV.Angular.Classes.abs_conv
 PASS QV.Angular.Disc.derivatives

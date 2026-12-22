@@ -1,0 +1,442 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=29mm,top=27mm,bottom=27mm,headheight=14pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs,xcolor,fancyhdr,microtype,enumitem}
+\definecolor{ink}{HTML}{172940}
+\definecolor{teal}{HTML}{086A68}
+\usepackage[colorlinks=true,linkcolor=teal,urlcolor=teal,citecolor=teal,pdftitle={Adelic maximality for cohomology and polarizable automorphic systems},pdfauthor={Research draft}]{hyperref}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\footnotesize\color{teal}\textsc{Langlands research}\enspace / \enspace Number fields}
+\fancyhead[R]{\footnotesize\color{ink}Review draft \enspace 23 December 2026}
+\fancyfoot[L]{\footnotesize\color{ink}Adelic maximality}
+\fancyfoot[R]{\footnotesize\color{ink}\thepage}
+\renewcommand{\headrulewidth}{0.35pt}
+\setlength{\parskip}{3pt}
+\setlength{\parindent}{1em}
+\setlist{itemsep=3pt,topsep=4pt,leftmargin=1.6em}
+\setlength{\emergencystretch}{1.8em}
+\allowdisplaybreaks[2]
+\newtheorem{thm}{Theorem}
+\newtheorem{lem}[thm]{Lemma}
+\newtheorem{cor}[thm]{Corollary}
+\newtheorem{prop}[thm]{Proposition}
+\newcommand{\A}{\mathbb A}
+\newcommand{\C}{\mathbb C}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\OO}{\mathcal O}
+\newcommand{\GL}{\mathrm{GL}}
+\newcommand{\authnote}[1]{{\small\noindent\color{teal}#1\par}}
+\newcommand{\F}{\mathbb F}
+\newcommand{\SL}{\mathrm{SL}}
+\newcommand{\SO}{\mathrm{SO}}
+\newcommand{\Sp}{\mathrm{Sp}}
+\newcommand{\cusp}{\mathrm{cusp}}
+\newcommand{\disc}{\mathrm{disc}}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\LL}{\mathcal L}
+\newcommand{\bC}{\mathcal C}
+\newcommand{\U}{\mathbb U}
+\newcommand{\Spec}{\operatorname{Spec}}
+\newcommand{\Hom}{\operatorname{Hom}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\rank}{\operatorname{rk}}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\cO}{\mathcal O}
+\newcommand{\inv}{^{-1}}
+\newcommand{\mt}{\mathfrak m}
+\newcommand{\Frob}{\operatorname{Frob}}
+\newcommand{\ch}{\operatorname{ch}}
+\newcommand{\Tr}{\operatorname{tr}}
+\newcommand{\vol}{\operatorname{vol}}
+\newcommand{\wh}{\widehat}
+\begin{document}
+\begin{center}
+{\Large\bfseries\color{ink}Adelic maximality for cohomology\\[3pt]and polarizable automorphic systems\par}
+\medskip
+{\small\color{teal}Recovering the simultaneous commutator image from tensor powers}
+\end{center}
+\authnote{Research draft for independent review, 23 December 2026. We give deductions from a recent integral Mumford--Tate theorem. Section~\ref{input} specifies the arithmetic input.}
+
+\begin{abstract}
+We study the consequences of a uniform bound for the index of local Galois images in a common reductive group. For smooth proper cohomology the bound gives the hyperspecial maximality predicted by Larsen and the adelic conclusions of Hui and Larsen. For polarizable regular algebraic cusps in arbitrary rank, we give an argument that recovers the joint connected monodromy representation from cohomological tensor powers. On the connectedness field, we propose an exact description of the simultaneous commutator image at all sufficiently large rational primes. Every allowed tuple is obtained by two global commutators which act trivially at the remaining primes. We keep all coefficient conjugates together. The commutator assertion does not imply openness in the full adelic group.
+\end{abstract}
+
+\newcommand{\Gal}{\operatorname{Gal}}
+\newcommand{\der}{\mathrm{der}}
+\newcommand{\scv}{\mathrm{sc}}
+\newcommand{\ad}{\mathrm{ad}}
+\newcommand{\ssg}{\mathrm{ss}}
+\newcommand{\MT}{\mathrm{MT}}
+\newcommand{\PGL}{\mathrm{PGL}}
+\newcommand{\End}{\operatorname{End}}
+\newcommand{\Lie}{\operatorname{Lie}}
+\newcommand{\olQ}{\overline{\Q}}
+\newcommand{\Af}{\A_f}
+\newcommand{\Zar}{\mathrm{Zar}}
+\newcommand{\Sol}{\mathrm{sol}}
+\newcommand{\Id}{\mathrm{Id}}
+\newcommand{\Jac}{\mathcal J}
+\newcommand{\Set}{\mathcal S}
+\newcommand{\cl}[1]{\overline{#1}^{\,\Zar}}
+
+\section{The assertions}
+
+Fix a finitely generated field $K\subset\C$ of characteristic zero, its absolute Galois group $G_K$ and compatible geometric base points. For a field $D$ in a fixed algebraic closure write $\Delta_D$ for the closed commutator subgroup of $G_D$. Write $[x,y]=xyx^{-1}y^{-1}$. For a connected reductive group $H$ let $H^\ssg=H/Z(H)^\circ$, $H^\ad=H/Z(H)$ and let $H^\scv$ be the simply connected cover of $H^\der$.
+
+\subsection{Cohomology}
+
+Let $V$ be a finite sum of rational cohomology groups of smooth proper varieties over $K$, allowing Tate twists. Set $H=\MT(V)$, defined on the Betti space, and denote by $\rho_\ell$ the Galois actions in these coordinates. For the lift of a commutator use the canonical morphism
+\[
+             \kappa_H:H\times H\longrightarrow H^\scv .
+\]
+Over an algebraic closure lift the two adjoint images to $H^\scv$ and take their commutator. The result is independent of both lifts and descends. Write $\kappa$ for the componentwise map on finite adeles.
+
+\begin{thm}\label{cohom}
+Use the comparison and uniform index bound of \S\ref{input}. At every $\ell$ the connected algebraic monodromy group is $H_{\Q_\ell}$. Put $\Gamma_\ell^\circ=\rho_\ell(G_K)\cap H(\Q_\ell)$ and let $\Gamma_\ell^\ssg$ be its image in $H^\ssg(\Q_\ell)$.
+\begin{enumerate}
+\item At all sufficiently large primes $\ell$, the inverse image of $\Gamma_\ell^\ssg$ in $H^\scv(\Q_\ell)$ is exactly $H^\scv(\Z_\ell)$ in good models. In particular it is a hyperspecial maximal compact subgroup.
+\item Suppose $K$ is already a field of connectedness, so the simultaneous image $\Gamma$ lies in $H(\Af)$. Put $C=\kappa(\Gamma,\Gamma)$, and let $C^k$ denote its $k$-fold set product. Then $C^2$ contains a compact open subgroup of $H^\scv(\Af)$. For some $k\ge1$, $C^k$ is itself a compact open subgroup. Outside a finite set $T$ of primes,
+\[
+       \prod_{\ell\notin T}H^\scv(\Z_\ell)
+         \ \subset\ C^2,\qquad
+       \operatorname{pr}_{T^c}(C^2)=\prod_{\ell\notin T}H^\scv(\Z_\ell).
+\]
+In the inclusion insert identity elements at every prime in $T$.
+\end{enumerate}
+\end{thm}
+
+Part (1) for the cohomology of a single smooth proper variety over a number field is Larsen's conjecture as formulated in \cite[Conj.~1.1]{HLmax}. Part (2) gives \cite[Conjs.~1.1--1.3]{HLad} in their connected setting. Indeed $1\in C$, and the subgroup produced below has hyperspecial factors away from finitely many primes. The implication from local maximality with independence to the adelic statements is due to Hui and Larsen \cite[Thm.~3.8]{HLad}. We include the argument to identify which features of the geometric input suffice and which survive on taking tensor roots.
+
+\subsection{Automorphic systems}
+
+Now let $K$ be totally real or imaginary CM. Fix a nonempty finite family $\pi_i$ of polarizable regular algebraic cuspidal representations of $\GL_{n_i}(\A_K)$ in the convention of \cite[\S2.1]{BLGGT}. Denote the corresponding semisimple Galois systems by $r_i$, normalized at unramified places using the parameter of $\pi_{i,v}|\det|_v^{(1-n_i)/2}$. Choose a common finite Galois coefficient field $E\subset\olQ\subset\C$ containing the coefficients of their good polynomials. We may enlarge $E$ at will. Use all the labels
+\[
+              \Jac=\{(i,\tau):\tau:E\hookrightarrow\olQ\}.
+\]
+For each rational prime $\ell$ choose $j_\ell:\olQ\hookrightarrow\olQ_\ell$. For $\alpha=(i,\tau)$ let $V_{\alpha,\ell}$ be the realization with polynomials transported by $j_\ell\tau$ and let $\rho_\ell$ now denote the joint homomorphism into the product of the general linear groups of these spaces. Thus we include every coefficient embedding, allowing repeated factors. Semisimplicity and Chebotarev remove any dependence on how a coefficient embedding was extended. Let $B/K$ be the common connectedness field of this joint tuple. It is the fixed field of the inverse image of the identity component of its Zariski closure. The independence used here is explained in \S\ref{joint}.
+
+\begin{thm}\label{auto}
+Use the inputs in \S\ref{input}. There are a connected reductive subgroup
+\[
+                 J\subset\prod_{\alpha=(i,\tau)\in\Jac}\GL_{n_i,\olQ},
+\]
+a simply connected semisimple group $S/\Q$, and a central isogeny
+$R:S_{\olQ}\longrightarrow J^\der$ with these properties, after a change of basis in each $V_{\alpha,\ell}$.
+\begin{enumerate}
+\item For every prime $\ell$ the Zariski closure of $\rho_\ell(G_B)$ is $j_\ell J$ over $\olQ_\ell$. Here $j_\ell$ denotes extension of scalars. The same choice of $J$ works for all primes.
+\item There is a finite set $T$ of rational primes such that for $\ell\notin T$ put
+\[
+                   P_\ell=(j_\ell R)\big(S(\Z_\ell)\big).
+\]
+Use a good model of $S$ away from $T$. Then
+\[
+     \rho(\Delta_B)=
+     \operatorname{pr}_{T}\rho(\Delta_B)\ \times\
+                                  \prod_{\ell\notin T}P_\ell ,
+       \qquad  \rho=(\rho_\ell)_\ell .
+\]
+In fact every tuple in the large-prime product, extended by identities on $T$, is
+$\rho([x,y][z,w])$ with four elements $x,y,z,w\in G_B$.
+\item Write $B^\Sol$ for the compositum of the finite solvable Galois extensions of $B$, and $B^{(\ell')}$ for the compositum of the finite Galois extensions of $B$ of degree prime to $\ell$. Then
+\[
+   \operatorname{pr}_{T^c}\rho(G_{B^\Sol})=\prod_{\ell\notin T}P_\ell ,
+   \qquad
+   \rho_\ell(G_{B^\Sol B^{(\ell')}})=P_\ell
+                                      \quad(\ell\notin T).
+\]
+\end{enumerate}
+\end{thm}
+
+The description uses a \emph{single} map $R$ to the product. If two factors in the tuple are identical, the common simply connected group maps diagonally into them. If several simple groups act by a tensor product, the image uses the kernel of that tensor action, including any central identifications. We do not assert independence among blocks at one rational prime. The equality is up to linear conjugacy over the algebraic closures of the local coefficient fields. We do not identify a preferred lattice for each individual representation.
+
+The theorem is uniform in rank in the sense that there is no rank hypothesis. The group, connectedness field and finite exceptional set depend on the chosen finite family. We do not require strong irreducibility. A component permuting several blocks is removed by taking $B$. For a family whose joint closure is connected one takes $B=K$. For comparison, recent work on images in small ranks \cite{Images,Images2} gives explicit lists and covers some nonpolarizable representations. Our result uses a cohomological power and does not supply such a list.
+
+\section{Inputs and verification status}\label{input}
+
+\paragraph{The recent arithmetic input.}
+Let $W$ be a finite direct sum of smooth proper cohomologies with Tate twists, with its Betti lattice modulo torsion, and put $H=\MT(W)$. It is connected reductive since this is a split sum of polarizable pure structures. We use only the following index assertion in Betti comparison coordinates. Over one fixed finite extension $N$ of the field of definition the local images satisfy
+\begin{equation}\label{index}
+          \Gamma_{N,\ell}\subset H(\Z_\ell),\qquad
+               [H(\Z_\ell):\Gamma_{N,\ell}]\le C_0
+                   \quad\text{for every }\ell .
+\end{equation}
+Here $H(\Z_\ell)$ denotes the stabilizer of the lattice. Since the images are compact, finite index makes them open. In a connected algebraic group over a local field of characteristic zero, an open subgroup is Zariski dense, for instance by analytic coordinates at the identity. Thus \eqref{index} already implies the rational comparison. The assertion persists over any further fixed finite extension, with the bound multiplied by at most its degree.
+
+For sums of untwisted smooth projective cohomologies, this is \cite[Thm.~1.1(1)]{Pure}. This version suffices throughout Theorem~\ref{auto}, by using degree two of $\mathbf P^1$ and its dual for the Tate objects. For smooth proper cohomology with arbitrary twists use \cite[Thm.~1.1(1)]{Go}, applied to the corresponding sum of rational Nori cohomology objects. These results are from December 2026 preprints. Their proof chains, including the arithmetic comparisons supporting the index estimate, have not been independently checked here. We give deductions from \eqref{index} and do not use either preprint's separate assertion about residual equations.
+
+In fact the arguments require finite local indices for every prime and only $o(\ell)$ growth in place of the constant $C_0$. This weaker rate still persists over fixed extensions. The proof of Lemma~\ref{hyperspecial} explains the role of the prime itself as an index threshold.
+
+\paragraph{Independence.}
+After a further finite extension $N'/N$ the simultaneous image on $W$ is the product of all its local projections. This is the almost independence theorem of Gajda and Petersen \cite[Thm.~1.1]{GP}. To justify the simultaneous use on a sum, write the terms as $H^{d_i}(X_i)(b_i)$. Choose $b$ so large that $c_i=b-b_i\ge0$ and the intervals $[d_i+c_i,d_i+2c_i]$ have a common positive integer $q$. Let $s_i=q-d_i-c_i$. Take the disjoint union of the products of $X_i$ with $s_i$ copies of $\mathbf P^1$ and $c_i-s_i$ copies of $\mathbf G_m$. By K\"unneth, using degree two and degree one respectively in the added factors, its ordinary degree-$q$ cohomology twisted by $b$ contains the specified sum as a summand at every prime. Independence passes to the projections. This reduction is also used in \cite[\S3]{Go}. We will take $N$ normal over the original base when necessary. We require no normality of $N'$.
+
+\paragraph{The extra automorphic input.}
+For each $\pi_i$ we need the following geometric realization at all coefficient choices. After one finite extension there are a fixed smooth projective cohomology $B_i$, a summand $W_i$ cut out in Betti coordinates by a fixed complex linear combination of algebraic correspondences, an algebraic Hecke character $\eta_i$, a positive integer $b_i$, and $d_i=1$ or $2$ such that
+\begin{equation}\label{power}
+         W_{i,\ell}^{\ssg}\simeq
+              \big(\eta_{i,\ell}\otimes r_{i,\ell}^{\otimes d_i}\big)^{\oplus b_i}.
+\end{equation}
+On a representation the superscript $\ssg$ denotes semisimplification. The power is one in odd rank and two in even rank. For rank one the Hecke character realization below suffices directly. For higher ranks this is exactly \cite[Prop.~6]{Polar}. We use the geometric proposition alone from that companion draft. It uses Shin's stable case in odd rank and Caraiani's multiplicity formula over the upper field in even rank \cite{Shin,Cara2}. At one good prime one selects a single line in each relevant simple space of level invariants. Algebraic correspondences on a power of the universal family supply the projector. Independence of its good traces follows by intersecting with the graphs of powers of Frobenius, then separating the degrees by weight. In particular \eqref{power} does not presuppose all-prime irreducibility. The companion proposition is also under review.
+
+We remove the twist geometrically. By Schappacher \cite[Ch.~I, Def.~3.3 and Thm.~4.1]{Sch}, the system of an algebraic Hecke character comes from a rank-one motive with coefficients in a number field in the category generated by Artin motives and abelian varieties with potential complex multiplication. We use the realization having the required geometric Frobenius values, dualizing if dictated by convention. Include in $W$ the ordinary cohomology generators for these finitely many character motives together with Tate objects and all the $B_i$. In detail, these motives are obtained using a finite number of sums, tensors, duals and summands. Absolute Hodge projectors in this construction give a common Betti projector and its étale realizations under comparison. Pass to a finite extension defining the data and making the projectors Galois invariant. Then pass to $N$ as above. The recent arithmetic input is applied to the \emph{ambient cohomologies}, so no realization of the absolute Hodge projectors as algebraic cycles is required.
+
+
+\section{Uniform index and two commutators}\label{local}
+
+Take a connected reductive $H/\Q$ in a fixed faithful representation and put $D=H^\scv$, with $\nu:D\to H$. Outside finitely many primes we use reductive models and the induced central isogenies. The schematic closure in the chosen lattice is reductive there, by spreading out over a localization of $\Z$. The simply connected cover and adjoint group, and the factorization of the commutator map through the adjoint groups, extend over the same localization after enlarging the exceptional set. In particular
+\begin{equation}\label{up}
+      \kappa_H(H(\Z_\ell),H(\Z_\ell))\subset D(\Z_\ell),\qquad
+      \kappa_H(\nu(x),\nu(y))=[x,y].
+\end{equation}
+For the first assertion one can also use faithfully flat lifts along $D\to H^\ad$ and uniqueness on the overlap, since central elements disappear from commutators.
+
+\begin{lem}\label{hyperspecial}
+Suppose $U_\ell\subset H(\Z_\ell)$ is closed of index strictly less than $\ell$. Write $p:H\to H^\ssg$ for the quotient map. Then for all sufficiently large $\ell$
+\[
+ \nu D(\Z_\ell)\subset U_\ell,\qquad
+ \big\{x\in D(\Q_\ell):p(\nu(x))\in p(U_\ell)\big\}=D(\Z_\ell).
+\]
+Also $\kappa_H(U_\ell,U_\ell)^2=D(\Z_\ell)$.
+\end{lem}
+
+\begin{proof}
+For the inclusion it suffices to work modulo every power $\ell^r$ and use closedness. The finite group $D(\F_\ell)$ is generated by its $\ell$-Sylow subgroups for all sufficiently large $\ell$. This is the finite-field simply connected generation theorem, in the form recalled in \cite[\S3, proof of Cor.~3.7]{CM}. Reduction from $D(\Z_\ell)$ is onto by smoothness. The kernel from level $r$ to the first level is an $\ell$-group, by the filtration with successive additive Lie algebra quotients. Thus every element above an element of $\ell$-power order has $\ell$-power order in the level-$r$ group, and these elements generate. For the generation statement, the subgroup they generate surjects on the first level and contains the whole kernel.
+
+In the finite image of $H(\Z_\ell)$ at level $r$, the image of $U_\ell$ has index strictly less than $\ell$. An element of $\ell$-power order acts trivially on the coset set, hence belongs to the subgroup. Applying this to the images from $D$ proves the inclusion. This reasoning does not require normality of $U_\ell$.
+
+For the upper bound in the inverse image, the map $D\to H^\ssg$ is finite in the good models. A rational point of $D$ above an integral point therefore extends integrally by the valuative criterion of properness. The lower bound follows from the inclusion. Finally every element of $D(\Z_\ell)$ is a product of two commutators there for $\ell>\max(5,\dim D)$ by \cite[Thm.~3.4]{HLad}, applied to the simply connected factors. Products are handled componentwise, using the same two commutator slots. Combine with \eqref{up}.
+\end{proof}
+
+\paragraph{The scale of the index.}
+An $O(\ell)$ bound alone cannot give the inclusion in Lemma~\ref{hyperspecial}. In $\SL_2(\Z_\ell)$ take the inverse image of the stabilizer of a line modulo $\ell$. The index is $\ell+1$ by transitivity on the projective line. The subgroup is open and Zariski dense but misses a lower elementary matrix, while the simply connected covering map here is the identity.
+
+\begin{proof}[Proof of Theorem~\ref{cohom}]
+Take $N$ from \S\ref{input}. The finite index of $G_N$ in $G_K$ and the rational comparison identify the identity component at every prime with $H_{\Q_\ell}$. The integral Betti lattice is stable under $G_K$ by comparison, using integral cohomology modulo torsion. Thus outside finitely many primes
+\[
+                \Gamma_{N,\ell}\subset\Gamma_\ell^\circ\subset H(\Z_\ell).
+\]
+Lemma~\ref{hyperspecial} gives part (1), including if the field of definition has disconnected monodromy.
+
+Now suppose the images are connected in the algebraic sense. Let $N'$ provide independence as in \S\ref{input}. The product of its local images lies in $\Gamma$. Applying the lemma to those images and \eqref{up} to the original images gives the two assertions outside $T$ in part (2). In the lower inclusion choose the four arguments to be identity at $T$ before applying independence.
+
+At each prime in $T$, the preimage of $\Gamma_{N',\ell}$ in $D(\Q_\ell)$ is open by \eqref{index}. By \cite[Cor.~3.3]{HLad} the products of two commutators of this open subgroup contain a neighborhood of the identity. Choose a compact open subgroup there. Independence for $N'$ gives the product of these small subgroups and the large-prime factors inside $C^2$.
+
+For completeness $C$ lies in a compact subgroup. Indeed it maps by $\nu$ into the compact group $\Gamma$, and the preimage of this group is compact. Locally this follows from finiteness of $\nu$ onto the closed derived group. At good primes integral points lift only to integral points by the same finiteness. Equivalently take the product of the local preimages of the local projections of $\Gamma$. The subgroup generated by $C$ is open as $C^2$ contains an identity neighborhood. It is thus closed, and compact. The set $C$ is symmetric and contains one. The interiors of its positive powers cover the generated subgroup since a product of $m$ elements times an identity neighborhood lies in $C^{m+2}$. They are increasing, so compactness gives one power equal to the subgroup. It has the claimed product form away from $T$ by the inclusion and upper bound already proved.
+\end{proof}
+
+\paragraph{Why use commutators?}
+For the Tate line $\Q(2)$ the local image is contained in squares of units. At each odd unramified prime this misses the nonsquare coset. Even uniform boundedness of the local indices does not give full adelic openness. This example, also emphasized in \cite{Go}, has trivial simply connected derived group. The two assertions of the theorem are consistent with it.
+
+\section{Recovering a connected tuple from its powers}\label{joint}
+
+We give the algebraic argument first. Work over an algebraically closed field $k$ of characteristic zero. For integers $b,n\ge1$ and $d=1$ or $2$ let
+\[
+     t_{n,b,d}:\GL_n\longrightarrow\GL_{bn^d},\qquad
+                     g\longmapsto I_b\otimes g^{\otimes d}.
+\]
+Its kernel is the central subgroup $\mu_d$ and its image is closed, identified with $Q_{n,d}=\GL_n/\mu_d$. Indeed for $d=2$, equality $g\otimes g=h\otimes h$ with $h$ invertible makes $g$ proportional to $h$ by comparing one nonzero matrix entry in the second factor. The scalar has square one. Closedness and the quotient description follow from the image theorem for linear algebraic groups in characteristic zero. Write $q_{n,d}$ for the quotient and $\bar t_{n,b,d}$ for the induced closed immersion.
+
+\begin{lem}\label{root}
+Let $H/k$ be connected reductive. Suppose $f_1,f_2:H\to Q_{n,d}$ have conjugate composites with $\bar t_{n,b,d}$. Then $f_1,f_2$ are conjugate by an element of $\GL_n(k)$ acting on the quotient.
+\end{lem}
+
+\begin{proof}
+Take the identity component $P$ of the group of triples
+\[
+      (h,x_1,x_2)\in H\times\GL_n\times\GL_n,\qquad
+                         q_{n,d}(x_i)=f_i(h).
+\]
+It maps onto $H$ by a central isogeny. Indeed the full fibre product is finite surjective over $H$, and the image of the identity component is closed of finite index in a connected group. Thus $P$ is connected reductive. Write $u_i:P\to\GL_n$ for the two representations. The equality of the powered characters is
+\[
+             b\,(\Tr u_1)^d=b\,(\Tr u_2)^d
+                          \quad\text{in } k[P].
+\]
+As $P$ is connected, $k[P]$ is a domain. The traces agree at the identity with value $n\ne0$. Factoring the difference of powers gives equality of the traces since the other factor has value $dn^{d-1}\ne0$ there. Complete reducibility and character theory give $u_1\simeq u_2$. Descend the intertwining equality along $P\to H$.
+\end{proof}
+
+This lemma concerns the actual tensor square, with its scalar character retained. Replacing it by the conjugation action would for instance lose the distinction between a standard representation and its dual. Connectedness cannot be dropped in the proof, since functions on different components could have different signs.
+
+\subsection{The common algebraic maps}
+
+Use one ambient $W$ containing the cohomological and character data for every $i$. Let $N/K$ be finite Galois, large enough for all realizations, comparison and \eqref{index}, and put $H=\MT(W)$. All its representations used below are semisimple in characteristic zero. In Betti coordinates the untwisted object $W_i\otimes\eta_i^{-1}$ of \eqref{power} gives an $H_\C$-module $U_i$. Indeed the projector and the character line are stable by the dense Galois image in those coordinates. Its specialization at every $\iota:\olQ_\ell\to\C$ is $b_i$ copies of the $d_i$-th tensor power of the corresponding $r_i|_{G_N}$. To see this, first use the ambient reductivity to omit the semisimplification in \eqref{power}. The restriction of a semisimple Galois representation to finite index is semisimple, as are its tensor powers in characteristic zero. The Betti matrices of all projectors are fixed before varying $\iota$.
+
+Choose a model of this $H$-representation over $\olQ$. Such a model exists by the highest weight classification over algebraically closed fields, since $H$ is connected reductive. No descent of the individual complex projector coefficients is needed. In a suitable basis over $\olQ$ the representation $U_i$ has image in $\bar t_{n_i,b_i,d_i}(Q_{n_i,d_i})$. To prove this, first use one coefficient choice in \eqref{power}. In the corresponding basis the inclusion holds on the dense image of $G_N$, so it holds on the whole group over $\C$. The condition on a change-of-basis matrix is algebraic over $\olQ$. Substitute the conjugated matrices in equations of the closed subgroup, and require the resulting functions on $H$ to vanish. Each involves finitely many coefficients in a finite-dimensional span in $\olQ[H]$. Since there is a solution over $\C$ there is one over $\olQ$.
+
+This gives a morphism
+\[
+                  f_i:H_{\olQ}\longrightarrow Q_{n_i,d_i}
+\]
+well defined up to linear conjugacy by Lemma~\ref{root}. For a label $\alpha=(i,\tau)$ take $f_\alpha$ to be a conjugate of $f_i$ by any field automorphism extending $\tau$. For now fix one extension per label. We claim that bases may be chosen so that for the ambient action $h_\ell:G_N\to H(\Q_\ell)$
+\begin{equation}\label{actual}
+        q_{n_i,d_i}(V_{\alpha,\ell}(g)) =
+                       (j_\ell f_\alpha)(h_\ell(g)) \quad(g\in G_N).
+\end{equation}
+Choose $\iota$ whose inverse on $\olQ$ is $j_\ell$ composed with the chosen extension of $\tau$. At this coefficient choice the powered representations are conjugate on $G_N$. The conjugating matrix gives a second morphism $H_{\olQ_\ell}\to Q_{n_i,d_i}$ by the same closed-image argument, using the basis in which the power acts as the displayed repetitions. Its composite with $h_\ell$ is precisely $q_{n_i,d_i}\circ V_{\alpha,\ell}$. Apply Lemma~\ref{root} over $\olQ_\ell$ to conjugate the two morphisms by a matrix of size $n_i$. This proves \eqref{actual}. If the extension of $\tau$ changes, the original representations $V_{\alpha,\ell}$ are still isomorphic by good compatibility. Equation~\eqref{actual} and density therefore give conjugate morphisms. Again existence of a conjugating matrix descends to $\olQ$.
+
+\subsection{The connectedness field and the derived group}
+
+The tuple is a weakly compatible system on taking the block sum with all coefficient conjugates. One may first enlarge the coefficient field to contain all defining data and embeddings of the ground field, then take the sum of the conjugated systems. It remains weakly compatible, even though it may have repeated Hodge--Tate numbers. Apply \cite[Lem.~5.3.1(1)]{BLGGT}, which does not require regularity for this assertion. It gives the field $B$ of Theorem~\ref{auto}, independent of the coefficient prime. Enlarge $N$ to contain $B$ and retain normality. This does not change $H$ or the constructions above.
+
+Write $f=(f_\alpha)_\alpha$ and $q=\prod_\alpha q_{n_i,d_i}$. Define
+\[
+                  J=\left(q^{-1}( f(H_{\olQ}))\right)^\circ .
+\]
+By \eqref{actual} the closure on $G_N$ maps onto $j_\ell f(H_{\olQ})$ and lies in the indicated preimage. As $q$ is finite it has the same dimension as that preimage. It is connected, since $G_N$ has finite index in $G_B$ and the closure on $G_B$ is connected. Consequently it equals $j_\ell J$. The group $J$ is reductive, since it is centrally isogenous to a connected reductive image of $H$. This proves part (1).
+
+
+\subsection{Selecting the simply connected factors}
+
+Put $\widetilde S=H^\scv$. Over $\olQ$ take the product of the absolutely simple factors of $\widetilde S$ with nontrivial image under $f\circ \nu$. It is invariant under $\Gal(\olQ/\Q)$. Indeed a field automorphism permutes the coefficient labels and changes the associated maps only up to linear conjugacy, as proved above. The same is true of the complementary product. These two products descend, giving
+\[
+                         \widetilde S=S\times S_0
+                                \qquad\text{over }\Q .
+\]
+Here we use ordinary descent of closed subgroups with invariant ideals. In the absence of a visible factor we take $S=1$.
+
+The map $S_{\olQ}\to f(H_{\olQ})^\der$ is a central isogeny. It is onto by construction, with no positive-dimensional kernel since such a kernel would contain a simple factor. The map $J^\der\to f(H_{\olQ})^\der$ is another central isogeny. Lift through it by the universal property of the simply connected cover to obtain $R:S_{\olQ}\to J^\der$. Let
+\[
+        \alpha_H:H\to S^\ad,\qquad \beta:J\to S^\ad_{\olQ}
+\]
+be the projection on the selected adjoint factors over $\Q$ and the adjoint quotient identified by $R$, respectively. In particular, $\beta$ has central kernel. In these identifications \eqref{actual} implies
+\begin{equation}\label{adjoint}
+       (j_\ell\beta)(\rho_\ell(g))=\alpha_H(h_\ell(g)),\qquad g\in G_N .
+\end{equation}
+Indeed passing to adjoint groups removes the central isogenies on both sides. This construction gives a rational group $S$ even if a preferred linear representation on an individual block has no rational descent. All groups, morphisms and chosen split bases used over $\olQ$ are defined over some fixed number field.
+
+\section{Returning to the connectedness field}\label{normal}
+
+An equality for the commutator image on $G_N$ alone gives only a lower bound on $G_B$. To get the reverse inclusion we prove that every element of $G_B$ acts by an integral adjoint element at sufficiently large $\ell$.
+
+\begin{lem}\label{span}
+Let $D/\Q$ be connected reductive with a good model outside finitely many primes. In any fixed finite-dimensional algebraic representation of $D_{\olQ}$, for all sufficiently large $\ell$ the integral span of the image of $D(\Z_\ell)$ is a product of full matrix orders, one for each distinct simple constituent. Work in fixed bases exhibiting the split decomposition with multiplicity spaces, over a number field $L$ of definition completed at any place over $\ell$, and allow finite scalar extension.
+\end{lem}
+
+\begin{proof}
+Enlarge $L$ as needed and decompose in characteristic zero. Let $\mathcal A$ denote the product of matrix algebras acting in these coordinates, with the identity on each multiplicity space. It is the linear span of the group by complete reducibility and the density theorem for a split semisimple algebra. Pick finitely many geometric points giving a basis of this span, enlarging $L$ to contain them. Outside finitely many primes all the structures are integral, the group representation takes values in the matrix order, and the chosen maximal minor stays a unit. Hence the geometric points of the group in the special fibre span precisely the reduction of the order.
+
+It remains to pass from geometric points to $\F_\ell$-points. Embed $D$ as an affine group using matrices and inverses. Choose fixed polynomial expressions here for the matrix entries of the representation. Put $m=\dim D$ and suppose $m>0$, the case $D=1$ being immediate. The smooth geometrically connected fibres are geometrically integral, of uniformly bounded degree in the fixed embedding. By the Lang--Weil estimate
+\[
+              |D(\F_\ell)|=\ell^m+O(\ell^{m-1/2}).
+\]
+A polynomial of bounded degree which does not vanish identically on the fibre has at most $O(\ell^{m-1})$ zeros on these rational points, uniformly in its coefficients. Indeed for coefficients in $\F_\ell$ use the dimension drop and the degree bound by B\'ezout, then the elementary point bound. See \cite[\S6.2, Thm.~6.1 and Lem.~6.2]{LW}, passing to projective closures and bounding the lower-dimensional boundary. For coefficients in an extension, expand in a scalar basis. Some component over $\F_\ell$ is nonzero on the fibre and vanishes at every rational zero of the original polynomial.
+
+Apply the estimate to linear combinations of the matrix entries. For large $\ell$ every linear form killing the image on $D(\F_\ell)$ kills the geometric image as well. Smoothness gives surjectivity from $D(\Z_\ell)$, so its reduced span is the full product. Nakayama's lemma proves the claim. The same counting argument works for a subgroup of index $o(\ell)$, since the cardinality of its reduction divided by $\ell^{m-1}$ still tends to infinity.
+\end{proof}
+
+\begin{lem}\label{matrix}
+Let $\mathcal O$ be an integrally closed domain with fraction field $k$. Suppose $X\in\SL_m(k)$, $m\ge1$, and $X M_m(\mathcal O)X^{-1}\subset M_m(\mathcal O)$. Then $X\in\SL_m(\mathcal O)$.
+\end{lem}
+
+\begin{proof}
+For matrix units $E_{ij}$, the $(a,b)$ entry of $XE_{ij}X^{-1}$ is $X_{ai}(X^{-1})_{jb}$. For fixed $a,i$ this makes the entire matrix $X_{ai}X^{-1}$ integral. Its determinant is $X_{ai}^m$. Since $\mathcal O$ is integrally closed, $X_{ai}$ belongs to $\mathcal O$.
+\end{proof}
+
+\begin{prop}\label{nml}
+For every sufficiently large rational prime $\ell$,
+\[
+                 (j_\ell\beta)\rho_\ell(G_B)
+                            \ \subset\ S^\ad(\Z_\ell).
+\]
+\end{prop}
+
+\begin{proof}
+Write $x=(j_\ell\beta)\rho_\ell(g)$ with $g\in G_B$. By normality of $G_N$ and \eqref{adjoint}, this element normalizes the Zariski dense subgroup
+\[
+                      \alpha_H(h_\ell(G_N))\subset S^\ad(\Q_\ell).
+\]
+It follows that $x$ is itself a $\Q_\ell$-point. Indeed for any automorphism $\sigma$ over $\Q_\ell$, conjugation by $\sigma(x)$ and by $x$ agrees on this subgroup. Their ratio centralizes $S^\ad$, which has trivial center.
+
+Consider the adjoint action on $\Lie(S)$, split over a fixed finite number field. Each absolutely simple factor has a simple Lie algebra in characteristic zero, giving an irreducible constituent, inequivalent to those from the other factors. The adjoint group preserves each such ideal. The determinant on each is one since a connected semisimple group has no nontrivial characters. By Lemma~\ref{hyperspecial}, $\alpha_H(h_\ell(G_N))$ contains the image of $S(\Z_\ell)$ in $S^\ad$ for all sufficiently large $\ell$. Lemma~\ref{span} applied to $S$ therefore gives the full matrix order on each ideal in the integral span. The opposite inclusion holds because $\alpha_H(h_\ell(G_N))$ acts integrally in the fixed split bases away from finitely many primes. As $x$ normalizes the subgroup, its action on the ideal normalizes that order. Lemma~\ref{matrix} gives integrality of the action, as well as of the inverse, on every ideal.
+
+The adjoint representation of $S^\ad$ on $\Lie(S)$ is a closed immersion in characteristic zero. It remains so in the chosen models away from finitely many primes by spreading out. The splitting bases and inverses are also integral there. We have proved that the adjoint matrix of the rational point $x$ is integral after a finite extension of the local field. It is therefore integral over $\Z_\ell$, and the closed immersion gives the assertion.
+\end{proof}
+
+\section{The exact simultaneous image}\label{exact}
+
+\begin{proof}[Proof of Theorem~\ref{auto}, part (2)]
+Enlarge the exceptional set $T$ so all good-model statements above hold outside it. For $g_1,g_2\in G_B$, write $x_i=(j_\ell\beta)\rho_\ell(g_i)$. We have
+\[
+   \rho_\ell([g_1,g_2])=
+            (j_\ell R)\big(\kappa_{S^\ad}(x_1,x_2)\big).
+\]
+This follows by lifting the $x_i$ to $S$ over the algebraic closure. In $J$ their images differ from the given elements only by central factors. By Proposition~\ref{nml} and \eqref{up}, the right hand side belongs to $P_\ell$ for $\ell\notin T$. These groups are compact, so the inclusion holds on $\Delta_B$.
+
+For the reverse inclusion use $N'/N$ from \S\ref{input}. At all $\ell\notin T$, after enlarging $T$ once, Lemma~\ref{hyperspecial} gives
+\[
+                 \nu(S(\Z_\ell)\times 1)\subset h_\ell(G_{N'}).
+\]
+Here the simply connected product decomposition has been extended over the good models. For every $\ell\notin T$ choose $s_\ell\in S(\Z_\ell)$ mapping to the desired tuple at that prime. By \cite[Thm.~3.4]{HLad} write
+\[
+                 s_\ell=[a_\ell,b_\ell][c_\ell,d_\ell],
+       \qquad a_\ell,b_\ell,c_\ell,d_\ell\in S(\Z_\ell).
+\]
+For $\ell\in T$ put all four entries equal to one. Independence supplies $x,y,z,w\in G_{N'}$ mapping at every prime under $h_\ell$ to the respective images under $\nu$ in $H$, taking identity at $T$. By \eqref{adjoint} their images under $\rho_\ell$ differ from $(j_\ell R)$ of these four entries by central factors in $j_\ell J$. Hence
+\[
+          \rho_\ell([x,y][z,w])=
+               \begin{cases}
+               (j_\ell R)(s_\ell), &\ell\notin T,\\
+               1,&\ell\in T .
+               \end{cases}
+\]
+Thus the entire product on $T^c$ occurs with identities on $T$, even before taking a closure. Together with the upper bound this gives the product formula, by cancelling the $T^c$ coordinates of any element of $\rho(\Delta_B)$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{auto}, part (3)]
+Let $P=\prod_{\ell\notin T}P_\ell$. This group is perfect, since each element is a product of two commutators of elements of $P$ by the same local theorem and the componentwise choice of lifts. The image on $T^c$ of $G_{B^\Sol}$ lies in $P$ because $B^\Sol$ contains the maximal abelian extension. The quotient of $P$ by this image is a prosolvable quotient of $\Delta_B$ because $G_{B^\Sol}$ is normal there and $\Delta_B/G_{B^\Sol}$ is a closed subgroup of $\Gal(B^\Sol/B)$. A perfect prosolvable group is trivial by passing to finite quotients. This proves the first equality.
+
+Now the quotient of $P_\ell$ by the image of $G_{B^\Sol B^{(\ell')}}$ is a pro-$\ell'$ group, since it is a quotient of a closed subgroup of $\Gal(B^{(\ell')}/B)$. It is trivial because $S(\Z_\ell)$ is topologically generated by pro-$\ell$ subgroups. Indeed its finite congruence quotients are generated by elements of $\ell$-power order as in Lemma~\ref{hyperspecial}, and every continuous finite quotient factors through some congruence level. This proves the second equality.
+\end{proof}
+
+\section{Reduction over infinite extensions}
+
+\begin{cor}\label{inf}
+With the assumptions of Theorem~\ref{auto}, take any fixed finite direct sum $Y$ of tensor products of the labelled standard spaces and their duals, permitting a trivial summand. Write $Y_\ell$ for the corresponding Galois representation and $M_\ell=B^\Sol B^{(\ell')}$. For all sufficiently large $\ell$, reduction of any stable lattice for $G_{M_\ell}$ on $Y_\ell$ is semisimple over $\overline{\F}_\ell$. Its commutant dimension equals
+\[
+                       \dim_{\olQ}\End_{S_{\olQ}}(Y),
+\]
+using $R$ for the action on the right. This includes the same assertion for $G_{B^\Sol}$.
+
+If one member of $r_i$ is strongly irreducible, so is every member in characteristic zero, and for all sufficiently large $\ell$ its reductions at every coefficient embedding stay absolutely irreducible on $G_{K^\Sol K^{(\ell')}}$.
+\end{cor}
+
+A lattice here is over the integers of a finite local coefficient field over which the representation and the lattice are defined. Strong irreducibility means irreducibility on every open subgroup.
+
+\begin{proof}
+Part (3) of Theorem~\ref{auto} identifies both images with $P_\ell$ on the original tuple. Consider the fixed representation of $S_{\olQ}$ on $Y$. By Lemma~\ref{span} applied directly to $S$, the integral span on $S(\Z_\ell)$ is the full product of the split matrix orders in the characteristic-zero decomposition of $Y$. This requires no descent of the representation $Y$ to $H$.
+
+Every lattice stable under $P_\ell$ is therefore stable under all these matrix units. The central idempotents split the lattice, and on a block $M_r(\mathcal O)$ the lattice is the sum of $r$ copies of the free module given by the first diagonal idempotent, identified via the matrix units. Reduction preserves the multiplicities of distinct simple modules for this product. The group still spans the product after reduction, proving semisimplicity and equality of the commutant dimensions.
+
+Finally, irreducibility on $G_B$ is equivalent to strong irreducibility by connectedness and finite index. It is equivalent to irreducibility on $S$ since $J$ is connected reductive and its central torus acts by scalars on an irreducible module. This condition transfers to all primes by Theorem~\ref{auto}(1), and to every coefficient label for the same system by the Galois conjugacy of the maps $f_\alpha$. The preceding calculation gives absolute irreducibility in reduction on $G_{M_\ell}$ for large $\ell$. Since $K^\Sol K^{(\ell')}\subset M_\ell$, the claimed restriction follows.
+\end{proof}
+
+\section{Verification scope}
+
+The accompanying Lean declarations prove the following ingredients under the hypotheses in their source files.
+\begin{itemize}
+\item \texttt{bounded\_index\_cover} handles finite quotients whose kernel has elements of prime-power order and whose reduction is generated by such elements. It proves the required inclusion for an arbitrary subgroup of smaller positive index than the prime.
+\item \texttt{compact\_width} proves the open-subgroup and finite-power assertion for a symmetric set containing one in a compact subgroup, given a neighborhood inside its square. The theorem \texttt{lift\_pair} realizes an arbitrary tuple by four common elements from simultaneous ambient lifts and central discrepancies.
+\item \texttt{unique\_root} gives cancellation of equal powers in a coordinate domain using one nonzero common value. \texttt{repeated\_square} proves the matrix calculation for any nonempty multiplicity space.
+\item \texttt{integral\_normalizer} gives the matrix-unit test of Lemma~\ref{matrix}. The declarations \texttt{solvable\_restriction} and \texttt{coprime\_restriction} prove two finite quotient lifting implications.
+\end{itemize}
+The source files do not formalize the arithmetic inputs, the comparison of algebraic groups and their models, the geometric tensor realization, or the passage from these inputs to the global theorems. The exact examples supplied separately are checks on the distinctions used in those arguments.
+
+\small
+\begin{thebibliography}{BLGGT}
+\bibitem[BLGGT]{BLGGT} T. Barnet-Lamb, T. Gee, D. Geraghty and R. Taylor, \href{https://arxiv.org/abs/1010.2561v4}{Potential automorphy and change of weight}, Ann. of Math. 179 (2014), 501--609.
+\bibitem[CM]{CM} A. Cadoret and B. Moonen, \href{https://arxiv.org/abs/1508.06426v1}{Integral and adelic aspects of the Mumford--Tate conjecture}, version 1 (2015).
+\bibitem[Ca2]{Cara2} A. Caraiani, \href{https://arxiv.org/abs/1202.4683v1}{Monodromy and local-global compatibility for $l=p$}, version 1 (2012).
+\bibitem[GP]{GP} W. Gajda and S. Petersen, \href{https://arxiv.org/abs/1103.2893v2}{Independence of $\ell$-adic Galois representations over function fields}, version 2 (2012).
+\bibitem[Go]{Go} D. Goel, \href{https://hexagonmath.org/pdf/2612.05194v2}{Integral Mumford--Tate conjecture proven for mixed motives}, version 2 (December 2026).
+\bibitem[HL1]{HLad} C.-Y. Hui and M. Larsen, \href{https://arxiv.org/abs/1312.3812v2}{Adelic openness without the Mumford--Tate conjecture}, version 2 (2015).
+\bibitem[HL2]{HLmax} C.-Y. Hui and M. Larsen, \href{https://arxiv.org/abs/1707.07366v2}{Maximality of Galois actions for abelian and hyperk\"ahler varieties}, version 2 (2019).
+\bibitem[Go1]{Images} D. Goel, \href{https://hexagonmath.org/pdf/2612.04553v1}{Galois images break the single-prime barrier in ranks three to six}, preprint (December 2026).
+\bibitem[Go2]{Images2} D. Goel, \href{https://hexagonmath.org/pdf/2612.04556v1}{Symplectic and orthogonal Galois images break the single-prime barrier up to rank six}, preprint (December 2026).
+\bibitem[IR]{Polar} \href{https://github.com/arhancanli/langlands-research/blob/18fd23c/claims/polar.pdf}{Irreducibility at every prime for polarizable regular algebraic cuspidal representations}, companion research draft (23 December 2026), \S\S3--5.
+\bibitem[LW]{LW} M. Musta\c{t}\u{a}, \href{https://public.websites.umich.edu/~mmustata/zeta_book.pdf}{Zeta functions in algebraic geometry}, Chapter 6.
+\bibitem[P]{Pure} D. Goel, \href{https://doi.org/10.5281/zenodo.25458407}{The integral Mumford--Tate conjecture holds across all primes, arithmetic Brauer groups are finite}, version 1 (20 December 2026).
+\bibitem[Sch]{Sch} N. Schappacher, \href{https://irma.math.unistra.fr/~schappa/NSch/Publications_files/1988a_PeriodsHecke.pdf}{Periods of Hecke Characters}, Lecture Notes in Mathematics 1301, Springer (1988).
+\bibitem[Shin]{Shin} S. W. Shin, \href{https://math.berkeley.edu/~swshin/StableGal.pdf}{Galois representations arising from some compact Shimura varieties}, Ann. of Math. 173 (2011), 1645--1741. Numbering follows the linked manuscript.
+\end{thebibliography}
+\end{document}

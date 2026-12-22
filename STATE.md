@@ -1,8 +1,10 @@
-# Langlands status, 23 December 2026, 03:26 Dubai
+# Langlands status, 23 December 2026, 03:54 Dubai
 
 These notes distinguish research proposals from formally replayed results. See [the research scope](PROGRAM.md) and the [arithmetic literature updates](GLOBAL.md).
 
 ## New candidates for review
+
+[Adelic maximality for cohomology and polarizable automorphic systems](claims/20261223-adelic.md) derives Larsen’s local maximality and Hui–Larsen’s adelic conclusions from a recent integral comparison for cohomology. It also proposes an exact joint commutator image for arbitrary ranks of polarizable regular algebraic cusps over the connectedness field. Both deductions need independent review.
 
 [Irreducibility at every prime for polarizable regular algebraic cuspidal representations](claims/20261223-polar.md) proposes all-prime characteristic-zero irreducibility in every rank for polarizable regular algebraic cusps over totally real and CM fields. The residual argument covers all sufficiently large primes over a family of solvable extensions. Both deductions rely on recent comparison results identified in the guide.
 

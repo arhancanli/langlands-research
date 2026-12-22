@@ -4,6 +4,17 @@ polynomial discriminant 268684727248076769842884 index squared relative to field
 PASS five real roots [(-27, -26), (-4, -3), (-1, 0), (1, 2), (29, 30)]
 PASS 3043 admissible pole vectors in [-5,5]^5
 PASS good reduction witnesses {'5': (3, []), '3+1+1': (13, [3, 4])}
+## check_adelic.py
+PASS proper stabilizer index 4 at prime 3
+PASS small-prime exception at 3 gives 8 out of 24
+PASS proper stabilizer index 6 at prime 5
+PASS SL(2,5) has 120 elements reached by two commutators
+PASS proper stabilizer index 8 at prime 7
+PASS SL(2,7) has 336 elements reached by two commutators
+PASS 40320 simultaneous prescriptions with identity at 3
+PASS tensor kernels of sizes 2 and 4, duplicated labels constrained diagonally
+PASS equal character squares on four components need not have conjugate roots
+PASS 289 matrix-unit tests, including nonintegral scalar normalizers
 ## check_background.py
 T=3   76 cases   max phase error 1.7216e-155   max error/bound 0.95139   wrong background ratio 5.318e+24
 T=4   62 cases   max phase error 1.4924e-155   max error/bound 0.55924   wrong background ratio 1.2403e+34

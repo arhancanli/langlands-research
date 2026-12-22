@@ -1,0 +1,29 @@
+Lean (version 4.35.0, arm64-apple-darwin24.6.0, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)
+56a005855ea17e0b0958f73ec801ae140b0a1679
+Replaying 14072 declarations from an empty kernel at trust level 0
+Axioms [Classical.choice, Quot.sound, propext]
+PASS QV.Adelic.unique_root
+PASS QV.Adelic.cross_identity
+PASS QV.Adelic.injective_power_at_one
+PASS QV.Adelic.central_cancel
+PASS QV.Adelic.simultaneous_pair
+PASS QV.Adelic.lift_pair
+PASS QV.Adelic.width_surjective
+PASS QV.Adelic.primary_mem
+PASS QV.Adelic.primary_map
+PASS QV.Adelic.primary_lift
+PASS QV.Adelic.bounded_index_cover
+PASS QV.Adelic.integral_det
+PASS QV.Adelic.matrix_unit
+PASS QV.Adelic.integral_normalizer_power
+PASS QV.Adelic.integral_normalizer
+PASS QV.Adelic.inverse_word
+PASS QV.Adelic.words_le
+PASS QV.Adelic.word_interiors
+PASS QV.Adelic.compact_width
+PASS QV.Adelic.derived_lifts
+PASS QV.Adelic.solvable_restriction
+PASS QV.Adelic.coprime_restriction
+PASS QV.Adelic.equal_tensor_square
+PASS QV.Adelic.tensor_square_kernel
+PASS QV.Adelic.repeated_square
