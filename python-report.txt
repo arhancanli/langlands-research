@@ -627,6 +627,17 @@ monodromy cancellation and normalized formula 540
 summand multisets 54027 test signatures 49991 two possible final labels 4036
 F8 tame GL3, trace [1, 0, 0, 1, 0, 1, 1] Gauss factors (0, 2, 2, 0, 2, 0) (-2, -2, -2, 0, -2, 0) product 8; swapping cancels
 two-equation labels 4 places 7 roots; repeated roots, hidden swap and forbidden-order controls passed
+## check_sweep.py
+Affine changes over six residue rings 756750
+C3 at 2 genus 2 orbit 38 tangent rank 33 lost 5
+D4 at 2 genus 2 orbit 48 tangent rank 43 lost 5
+G2 at 2 genus 2 orbit 28 tangent rank 23 lost 5
+F4 at 3 genus 2 orbit 200 tangent rank 193 lost 7
+E6 at 3 genus 2 orbit 282 tangent rank 275 lost 7
+E8 at 5 genus 2 orbit 2368 tangent rank 2357 lost 11
+Unimodular sectors and end orientations 8191
+Orbit-weighted pairs of stalk sums 576
+Spanning-arrow comparisons 1210
 ## check_tame.py
 48 root systems with unique dominant representative in the alcove
 Integral in the simply connected group: A2 A4 A6 A8 A10 A12 B3 B4 B7 B8 B11 B12 D4 D5 D8 D9 D12 E6 E8 F4 G2

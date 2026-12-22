@@ -1,0 +1,10 @@
+Affine changes over six residue rings 756750
+C3 at 2 genus 2 orbit 38 tangent rank 33 lost 5
+D4 at 2 genus 2 orbit 48 tangent rank 43 lost 5
+G2 at 2 genus 2 orbit 28 tangent rank 23 lost 5
+F4 at 3 genus 2 orbit 200 tangent rank 193 lost 7
+E6 at 3 genus 2 orbit 282 tangent rank 275 lost 7
+E8 at 5 genus 2 orbit 2368 tangent rank 2357 lost 11
+Unimodular sectors and end orientations 8191
+Orbit-weighted pairs of stalk sums 576
+Spanning-arrow comparisons 1210

@@ -1,7 +1,7 @@
 Lean (version 4.35.0, arm64-apple-darwin24.6.0, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)
 56a005855ea17e0b0958f73ec801ae140b0a1679
-Compiled 475 source modules, selected 2186 theorems
-Replaying 85397 declarations from an empty kernel at trust level 0
+Compiled 480 source modules, selected 2211 theorems
+Replaying 85446 declarations from an empty kernel at trust level 0
 Axioms [Classical.choice, Quot.sound, propext]
 PASS QV.Angular.ClassData.rapid
 PASS QV.Angular.Classes.abs_conv
@@ -1945,6 +1945,31 @@ PASS QV.Swan.two_equations
 PASS QV.Swan.vanishes_nonunit
 PASS QV.Swan.vary_primes
 PASS QV.Swan.weyl_matrix
+PASS QV.Sweep.arc_equation
+PASS QV.Sweep.at_one
+PASS QV.Sweep.compare
+PASS QV.Sweep.finite_by_degree
+PASS QV.Sweep.generic_arc
+PASS QV.Sweep.index_one
+PASS QV.Sweep.invisible_translation
+PASS QV.Sweep.line_nonzero
+PASS QV.Sweep.move_apply
+PASS QV.Sweep.move_comp
+PASS QV.Sweep.move_inverse
+PASS QV.Sweep.move_unique
+PASS QV.Sweep.orbit_formula
+PASS QV.Sweep.orbit_nonzero
+PASS QV.Sweep.preserves_nonzero
+PASS QV.Sweep.preserves_test
+PASS QV.Sweep.projection_slice
+PASS QV.Sweep.scalar_compare
+PASS QV.Sweep.simultaneous
+PASS QV.Sweep.single_subdivision
+PASS QV.Sweep.special_arc
+PASS QV.Sweep.special_axis
+PASS QV.Sweep.special_translation
+PASS QV.Sweep.zero_image
+PASS QV.Sweep.zero_stabilizer
 PASS QV.Tame.adjust_equivariant
 PASS QV.Tame.adjust_image
 PASS QV.Tame.at_vertex

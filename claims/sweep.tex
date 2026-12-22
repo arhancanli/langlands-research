@@ -1,0 +1,1204 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=29mm,top=27mm,bottom=27mm,headheight=14pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs,xcolor,fancyhdr,microtype,enumitem}
+\definecolor{ink}{HTML}{172940}
+\definecolor{teal}{HTML}{086A68}
+\usepackage[colorlinks=true,linkcolor=teal,urlcolor=teal,citecolor=teal,pdftitle={Specialization along an orbit of critical points},pdfauthor={Research draft}]{hyperref}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\footnotesize\color{teal}\textsc{Langlands research}\enspace / \enspace Vanishing cycles}
+\fancyhead[R]{\footnotesize\color{ink}Review draft \enspace 22 December 2026}
+\fancyfoot[L]{\footnotesize\color{ink}Specialization along an orbit of critical points}
+\fancyfoot[R]{\footnotesize\color{ink}\thepage}
+\renewcommand{\headrulewidth}{0.35pt}
+\setlength{\parskip}{3pt}
+\setlength{\parindent}{1em}
+\setlist{itemsep=3pt,topsep=4pt,leftmargin=1.6em}
+\setlength{\emergencystretch}{1.8em}
+\allowdisplaybreaks[2]
+\newtheorem{thm}{Theorem}
+\newtheorem{lem}[thm]{Lemma}
+\newtheorem{cor}[thm]{Corollary}
+\newtheorem{prop}[thm]{Proposition}
+\newcommand{\A}{\mathbb A}
+\newcommand{\C}{\mathbb C}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\OO}{\mathcal O}
+\newcommand{\GL}{\mathrm{GL}}
+\newcommand{\authnote}[1]{{\small\noindent\color{teal}#1\par}}
+\newcommand{\F}{\mathbb F}
+\newcommand{\SL}{\mathrm{SL}}
+\newcommand{\SO}{\mathrm{SO}}
+\newcommand{\Sp}{\mathrm{Sp}}
+\newcommand{\cusp}{\mathrm{cusp}}
+\newcommand{\disc}{\mathrm{disc}}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\LL}{\mathcal L}
+\newcommand{\bC}{\mathcal C}
+\newcommand{\U}{\mathbb U}
+\newcommand{\Spec}{\operatorname{Spec}}
+\newcommand{\Hom}{\operatorname{Hom}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\rank}{\operatorname{rk}}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\cO}{\mathcal O}
+\newcommand{\inv}{^{-1}}
+\newcommand{\mt}{\mathfrak m}
+\newcommand{\Frob}{\operatorname{Frob}}
+\newcommand{\ch}{\operatorname{ch}}
+\newcommand{\Tr}{\operatorname{tr}}
+\newcommand{\vol}{\operatorname{vol}}
+\newcommand{\wh}{\widehat}
+\newcommand{\Gm}{\mathbb G_m}
+\newcommand{\Str}{\operatorname{Str}}
+\newcommand{\Bun}{\operatorname{Bun}}
+\newcommand{\cE}{\mathcal E}
+\newcommand{\cF}{\mathcal F}
+\newcommand{\Perf}{\operatorname{Perf}}
+\newcommand{\fg}{\mathfrak h}
+\newcommand{\cR}{\mathcal R}
+\newcommand{\Gal}{\operatorname{Gal}}
+\newcommand{\pr}{\operatorname{pr}}
+\newcommand{\Cyc}{\mathcal V}
+\newcommand{\Ad}{\operatorname{Ad}}
+\newcommand{\id}{\operatorname{id}}
+\begin{document}
+\begin{center}
+{\Large\bfseries\color{ink}Specialization along an orbit of critical points\par}
+\medskip
+{\small\color{teal}An arithmetic application to tame parameters at six exceptional pairs of type and characteristic}
+\end{center}
+\authnote{Proposed proof for independent review, 22 December 2026.}
+
+\begin{abstract}
+We propose a comparison of graded vanishing cohomology across
+a trait when the critical locus for the coefficients can have
+positive dimension. The key hypothesis is constancy on an
+affine space mapping finitely and radicially onto that locus,
+including for intermediate specializations. We verify it for
+a test on a bundle chart by moving all the auxiliary linear
+forms. This gives a proposed extension of a tame ramification
+criterion over the original finite field to $C_3,D_4,G_2$ at
+two, $F_4,E_6$ at three and $E_8$ at five. The comparison
+requires no inverse to the differential of the orbit map.
+\end{abstract}
+
+\section{Arithmetic statement}
+Let $F=\F_q(X)$ for $X$ smooth, projective and geometrically
+connected, $p=\operatorname{char} F$, $E=\overline{\Q}_\ell$,
+$\ell\ne p$. Fix a split connected reductive group $G$, a
+pinning and a nonempty finite set $T$ of closed points.
+Write $K_{v,0}=G(\OO_v)$ and $K_{v,i}$ for its congruence
+kernel modulo $\mt_v^i$ for $i\ge 1$. The adjoint cocharacter
+$\rho^\vee$ has pairing one with every simple root. Put
+\[
+ L_v=\Ad(\rho^\vee(\varpi_v^{-1}))K_{v,1}.
+\]
+We use occurrence in the space $\mathcal A_{\rm cont}$ as
+in \cite[Theorem 1]{Tame}, meaning an actual simultaneous
+excursion eigenfunction with the prescribed evaluations on
+all tuples. We retain all its conventions, including the
+function action of the excursion operators.
+
+\begin{thm}\label{main}
+For a continuous semisimple parameter
+$\sigma:\Gal(F^{\rm sep}/F)\to\wh G(E)$ unramified at almost
+all places, consider a minimal dual Levi containing its image.
+Read the types of its simple factors on the automorphic side.
+Suppose they satisfy the table
+\begin{center}
+\begin{tabular}{ll}
+\toprule
+Type & Residue characteristic\\\midrule
+$A,B,C_2,C_3,D_4,G_2$ & all\\
+$C_n\ (n\ge4),D_n\ (n\ge5)$ & $p>2$\\
+$F_4,E_6$ & $p>2$\\
+$E_7,E_8$ & $p>3$\\
+\bottomrule
+\end{tabular}
+\end{center}
+Then the following are equivalent.
+\begin{enumerate}[label=(\roman*)]
+\item $\sigma$ is unramified off $T$ and tame at $T$.
+\item It occurs with invariance by $K_{v,0}$ off $T$ and
+by $L_v$ at $T$.
+\item It occurs with the same condition off $T$ and first
+congruence invariance at some hyperspecial vertex at every
+place of $T$.
+\end{enumerate}
+In (ii) one may take a cuspidal form for an elliptic parameter
+and a noncuspidal form otherwise. Under (i), one can also
+achieve $K_{v,2}$ at $T$, and $K_{v,1}$ there when $\rho^\vee$
+lifts to $G$, with the same assertions elsewhere and about
+cuspidality.
+\end{thm}
+
+There is no condition on a torus. The centre of $G$ may be
+nonsmooth. The assertion concerns the given field of constants
+and permits infinite tame inertia. The six added pairs are
+\begin{equation}\label{six}
+ (C_3,2),\quad (D_4,2),\quad(G_2,2),\quad
+ (F_4,3),\quad (E_6,3),\quad(E_8,5).
+\end{equation}
+The implication requiring work is (i)$\Rightarrow$(ii).
+For example for split $G_2$ in characteristic two the adjoint
+cocharacter already belongs to $G_2$, so the conclusion uses
+ordinary first congruence, even with several marked places.
+We make no new assertion here allowing additional wild
+places in \eqref{six}.
+
+\paragraph{Where the argument changes.}
+The proof builds on the construction of Hu \cite{A,Hu}
+and the proposed proofs in \cite{Tame,Passage,Jet,Index,Micro}.
+In \cite{Tame} a test on a smooth chart is transverse to
+the principal locus. For \eqref{six} a height block loses
+rank and that transversality argument fails. We enlarge the
+test so that its vanishing cycles in characteristic zero are
+spread over a whole unipotent orbit. In positive characteristic
+the orbit map may become inseparable. The topology still
+suffices if one can translate the complexes along the
+parametrizing space. In particular we need this for the
+difference between restriction and nearby specialization on
+certain moving hypersurfaces. Section~\ref{translate} constructs
+the translations. First we explain why this extra constancy
+suffices to compare the full graded spaces and compute traces.
+
+\section{The comparison problem}\label{comparison}
+
+Let $R$ be an excellent henselian discrete valuation ring with
+algebraically closed residue field $k$, fraction field $K_0$
+of characteristic zero, uniformizer $\pi$ and $\ell$ invertible.
+We may also make such a base change by strict henselization.
+Put $K=\overline K_0$ and let $S$ be the spectrum of its
+valuation ring, with points $\eta,s$. All geometric nearby
+cycles below use compatible choices of geometric points.
+Use $\ell$-adic constructible complexes with coefficients in
+$E$. In the comparison we forget actions of inertia and Frobenius.
+
+Take an affine scheme $Y$ of finite type over $R$ with a
+$\Gm$-action, a fixed section $x$, and a weight one function
+$f$. Let $Z=V(f)$. Suppose there is an equivariant finite
+radicial map
+\[
+        r:U=\A^m_R\longrightarrow Z,\qquad r(0)=x
+\]
+where all the weights on $U$ are positive. Write $D$ for
+its closed image. We can work in an invariant affine
+neighbourhood of the section containing this image.
+Consider a finite diagram of bounded constructible complexes
+$P$ on $Y_S$ universally locally acyclic (ULA) over $S$ and
+strongly equivariant, with equivariant arrows, allowing shifts.
+We use strong equivariance in the sense of an isomorphism of
+the two pullbacks by action and projection, with its usual
+compatibilities. Write
+\[
+   \Cyc_i(P)=(R\Phi_{f_i}P_i)_{x_i}[-1]\qquad(i=\eta,s).
+\]
+
+Take $b>1$ invertible in $R$ and prime to $\ell$. Define
+\begin{equation}\label{aux}
+  g=f+z^b,\quad \widetilde Y=Y\times\A^1_z,\quad
+  \widetilde P=\pr_Y^* P[1],\quad a(y,z)=(a^b y,az).
+\end{equation}
+Now $g$ has weight $b$. Put $\widetilde Z=V(g)$,
+$\tilde x=(x,0)$ and $\tilde r=(r,0)$ with the rescaled
+action on $U$. At value $a\in K$ of positive finite valuation
+write $Y(a)=V(g-a)$ over $S$ and put
+\begin{equation}\label{defect}
+  E_a=\operatorname{Cone}\left(
+  \widetilde P_s|_{\widetilde Z_s}\longrightarrow
+  R\Psi_{Y(a)/S}\left(\widetilde P_\eta|_{Y(a)_\eta}\right)
+  \right).
+\end{equation}
+These specializations are over $S$, in contrast with vanishing
+cycles of a function over a field. The subgroup $\mu_b$ acts
+only on $z$, with its tautological action on the pullback
+complex. We take cones functorially.
+
+\begin{thm}\label{comparisonthm}
+Assume for every $P$ that
+\begin{enumerate}[label=(\alph*)]
+\item $R\Phi_{g_\eta}\widetilde P_\eta$ is supported on
+$\tilde r(U_\eta)$, and its pullback to $U_\eta$ is constant,
+\item for every $a$ as in \eqref{defect}, $E_a$ is supported
+on $\tilde r(U_s)$, and its pullback to $U_s$ is constant.
+\end{enumerate}
+Then there is an isomorphism of graded diagrams
+\[
+                  H^\bullet\Cyc_s(P)\ \simeq\
+                  H^\bullet\Cyc_\eta(P)
+\]
+compatible with shifts. It suffices that the constancy
+conditions hold on cohomology sheaves.
+\end{thm}
+
+Here and below, constant means geometrically constant. For
+clarity, pullback from the point to the geometric affine space
+is fully faithful on bounded complexes of finite dimensional
+$E$-spaces by homotopy invariance of ordinary cohomology.
+Its image is closed under extensions, so constancy of the
+cohomology sheaves suffices by truncation. Evaluation at zero
+then gives the constant description naturally in all maps,
+including the $\mu_b$-action which fixes the image pointwise.
+Closed pushforward along $\tilde r$ recovers a complex with
+this support, by topological invariance for a finite universal
+homeomorphism onto the reduced image on each geometric fibre.
+One may equivalently use the scheme image and ignore nilpotents.
+
+\paragraph{Use of the auxiliary variable.}
+Choose a nontrivial character $\chi$ of $\mu_b$. At either
+geometric fixed point the ordinary stalk has trivial deck
+action. Thus
+\[
+   H^j((R\Psi_{g_i}\widetilde P_i)_{\tilde x_i})_\chi
+     \simeq H^j((R\Phi_{g_i}\widetilde P_i)_{\tilde x_i})_\chi
+     \simeq H^{j+1}\Cyc_i(P)\otimes L_{i,\chi}
+\]
+for a fixed line. The sign of the degree follows from
+$\Cyc=R\Phi[-1]$. The second isomorphism is the cancellation
+argument of \cite[Section 3]{Micro}. Briefly, equivariance for
+weight one and the fixed point give tame vanishing cohomology
+by Verdier's normalization \cite[\S7, Proposition 7.1(a)]{Verdier}.
+The auxiliary vanishing cohomology is the regular representation
+modulo constants in degree zero. Tame Thom--Sebastiani and
+the tensor description of local convolution after choices
+\cite[Theorem 4.5, Remark 4.11 and \S5]{Ill} give the formula
+naturally in the inputs, with the convolution degree cancelled
+by $[1]$. Neither argument uses point support. It suffices
+to compare the two nearby stalks in the character $\chi$.
+
+\section{Comparing both ends of a subdivision}\label{chain}
+
+Consider the surface $B=\Spec R[t]$ and the family over it
+\[
+          \mathcal Y=\{g=t^b\}\subset\widetilde Y\times_R B.
+\]
+Over $t\ne0$ it is the product with the fibre at one, via
+$(y',t)\mapsto (t y',t)$ using the action in \eqref{aux}.
+On the geometric generic fibre of $B$ take the diagram given
+by $\widetilde P_\eta|_{g=1}$ in this product. Include the
+deck operators in the diagram. The actions on $z$ commute.
+
+\subsection{A subdivision working at every coefficient level}
+We give details of uniformity, because a dimension comparison
+modulo $\ell$ would lose information about the maps. Use the
+subdivision of \cite[Section 2]{Passage} with the following
+coefficient argument. On $(g=1)_K$ choose constructible derived
+lattices over the integers $\Lambda$ of a common finite
+extension of $\Q_\ell$, with uniformizer $\nu$. This uses
+the usual constructible $E$-category obtained by scalar
+extension and inversion of $\ell$. Choose them consistently
+for shifts. For each of the finitely many arrows, multiply
+by a power of $\nu$ to obtain a lattice map. It suffices to
+restore the maps after inversion, so no integral relations
+between chosen lifts are required.
+
+Descend the reductions modulo $\nu$ of the objects to a
+common finite extension of $K_0$, by finite-coefficient
+continuity on the finite type fibre. Replace $R$ by the
+extended trait, denoting its uniformizer again by $\pi$.
+On $t\pi\ne0$ use the product above and extend by zero.
+By the modification theorem of Orgogozo in
+\cite[Theorem 5.1]{AbG}, applied for example with empty
+prescribed open, there is a modification on which nearby
+cycles of all these reductions are good. Use a common
+domination or the direct sum. We only need goodness at the
+geometric generic point in the sense of
+\cite[Definition 2.4]{AbG}.
+
+The same modification works there for the geometric generic
+objects modulo $\nu^n$ for \emph{all} $n$. Indeed the
+comparison with base change is a map of exact functors.
+Forgetting coefficients to torsion abelian sheaves detects
+isomorphisms and commutes with the nearby functors, as is
+also seen on their stalk cohomology. Use the triangles from
+the successive quotients of $\Lambda/\nu^n$ after derived
+tensoring with the lattice. Each layer is the geometric
+generic reduction just considered. This argument uses no
+descent of the entire tower to a single finite extension.
+
+We recall how to obtain regular corners mapping into the
+modification. Locally at the origin dominate it by a blowup
+of an ideal, taking a projective birational domination by
+Chow's lemma and the graph of the rational inverse in
+projective space. Clear denominators in a finite set of
+ideal generators. Write each polynomial as a sum of terms
+$u\pi^a t^j$ with $u$ a unit in $R$ and distinct exponent
+pairs in that polynomial. Starting with rays $(1,0),(0,1)$
+of orders of $(\pi,t)$, insert sums of neighbouring rays by
+point blowups. For each difference of exponent pairs,
+subdivide until its values on the two rays of each sector
+have the same weak sign. With opposite signs, in a sector
+still requiring refinement the sum of absolute values strictly
+decreases. Later insertions preserve resolved signs. There
+are only finitely many differences.
+
+At a final corner the monomials are totally ordered by
+divisibility in the two boundary parameters. Consecutive rays
+have determinant one, so distinct pairs cannot have identical
+orders on both. Each generator is its least monomial times a
+unit there, and the ideal is principal in a neighbourhood.
+Consequently the base maps to the good modification near
+each corner. We require no such factorization over the whole
+open part of a divisor.
+
+\subsection{The two routes at a corner}\label{routes}
+Take a geometric generic point of the surface with field an
+algebraic closure of $K_0(t)$ containing $K$. Compare the two
+specializations through the geometric generic points of the
+incident divisors to their common geometric corner. For each
+route the iterated nearby cycles agree with direct nearby cycles
+for its composite specialization by \cite[Theorem 3.3]{AbG}.
+Indeed goodness pulls to the corner neighbourhood. Part (1)
+of that theorem gives goodness of the first specialization,
+so in both steps we can compute on the respective traits.
+These are the divisorial trait and then the trait on the
+divisor at the corner. This argument applies to every
+coefficient level and is natural for arrows between the
+objects on the geometric generic fibre.
+
+Here is the point concerning choices of geometric specializations.
+Let $J$ be the fraction field of the strict local ring of the
+corner. This ring is regular local, with the two boundary
+parameters, and $J$ is algebraic over $K_0(t)$. We claim that
+\[
+                    J\cap K=K_0
+\]
+in any such embedding. A finite constant extension contained
+in $J$ has ramification index dividing both orders $d,d'$ of
+$\pi$ along the boundary, by restriction of the two discrete
+valuations (an order zero imposes no condition). Henselianity
+gives the unique extended valuation for a positive order.
+The determinant condition gives $\gcd(d,d')=1$. The valuation
+ring of the finite extension is finite over $R$ by excellence,
+so the degree is its ramification index times its residue
+degree, and $k$ is algebraically closed. This proves the claim.
+
+As $K/K_0$ is Galois, $J$ and $K$ are linearly disjoint over
+$K_0$. Thus the two embeddings for the composite
+specializations, over $K_0(t)$, are conjugate by a field
+automorphism fixing $K(t)$. To see this, first extend the
+isomorphism between the images of $J$ by the identity on
+$K$, then extend to the algebraic closure. The diagram on
+the geometric generic fibre comes from $K(t)$, including
+its arrows. This gives the desired identification of the
+two direct specializations. It works with branches chosen
+on the divisorial traits for the computations below. We can
+choose the same field automorphism for every lattice level.
+
+All comparisons so far apply to torsion coefficients. Pass
+at each corner to cohomology at $\tilde x$ of the iterated
+trait specializations. These are the reductions of the
+integral trait operations on the lattices, by the ULA
+extension description over absolutely integrally closed
+valuation rings \cite[Theorem 4.1 and its proof]{HS}.
+Indeed pull the geometric traits to those rings. The integral
+extension reduces to the unique ULA extension of each
+reduction and the same holds for the second trait. Stalks
+are bounded with finitely generated cohomology. Taking
+inverse limits gives their integral cohomology, by the
+coefficient triangle and finiteness, followed by inversion
+of $\nu$. The corner isomorphisms respect the transition
+maps by naturality. In this way we use rational operations
+only for the successive trait calculations. The result
+compares the two graded diagrams at each corner, including
+the original arrows and shifts. In particular it compares
+their $\chi$-parts.
+
+\subsection{Passing an intermediate divisor}
+Write $(d,c)$ for an interior ray, with $d,c>0$ coprime.
+Take $\varpi^d=\pi$ in $K$. At the generic point of the
+divisor use the presentation
+\[
+                    t=\varpi^c w,\qquad w\in\Gm.
+\]
+On the open divisor the coordinate $t^d/\pi^c$ becomes
+$w^d$. The preceding and following ends are respectively
+$w=\infty$ and $w=0$, in increasing order of slope $c/d$.
+The valuation ring at $(\varpi)$ on this Laurent model
+dominates the divisorial trait in a finite field extension.
+For example monomials in the two boundary variables have
+valuation given by the ray and the unit ratio has
+transcendental residue. We may choose compatible geometric
+points using these extensions. Geometric nearby cycles on
+a trait are unchanged under this operation, and at the
+two ends we may likewise use the cover of the divisor,
+including purely inseparable residue extensions by
+topological invariance. This is also
+\cite[Lemma 2.3 and Theorem 3.3]{AbG} on the traits used
+in Section~\ref{routes}.
+
+After this change the first specialization, over the geometric
+generic point of the open divisor, is the restriction of
+\begin{equation}\label{middle}
+                (y',w)\longmapsto L(w^{-1}y'),\qquad
+ L= R\Psi_{Y(a)/S}(\widetilde P_\eta|_{Y(a)_\eta}),
+                       \quad a=\varpi^{bc}.
+\end{equation}
+Indeed the action by $w$ is an isomorphism on the Laurent
+model from the constant family at $t=\varpi^c$ to the
+displayed family. The coefficients agree over the generic
+point by the product trivialization, with the same embedding
+of $K$. Use smooth compatibility of nearby cycles in the
+coordinate $w$, or pull the ULA extension at $\varpi^c$
+back along this product. This argument computes the
+geometric generic object and needs no goodness over
+special points of the open divisor.
+
+Apply the change $(y',w)\mapsto w^{-1}y'$ to the triangle
+in \eqref{defect}. The first term becomes the family
+constant in $w$ with fibre $\widetilde P_s|_{\widetilde Z_s}$
+by equivariance, compatibly with $\mu_b$. Its nearby stalk
+at $\tilde x$ at either end has zero $\chi$-part.
+For the last term use (b) of Theorem~\ref{comparisonthm}.
+Because $\tilde r$ is equivariant, the pullback of that term
+is the finite pushforward from $U_s\times\Gm$ of the constant
+complex with fibre $(E_a)_{\tilde x}$. This follows by base
+change by the action, an isomorphism when the Laurent
+coordinate is retained. At both ends this presentation
+extends over the trait by the same finite map and a constant
+complex on a smooth affine space. Proper and smooth
+compatibility give precisely $(E_a)_{\tilde x}$ at the
+chosen point, since the finite fibre there is a single
+geometric point up to nilpotents. Thus the map to the last
+term identifies the two $\chi$-parts for \eqref{middle}
+naturally, with all the specified arrows.
+
+\subsection{The boundary rays}
+At $(1,0)$ work where $t\ne0$. The map from $g=t^b$ to
+$\widetilde Y$ is étale there. ULA of $\widetilde P$ over
+$S$ therefore identifies the first specialization with
+its special restriction there. The second nearby stalk at
+$\tilde x$ is that for $g_s$ on $\widetilde P_s$, after the
+power change of trait on the function line.
+
+At $(0,1)$ the first specialization on $\widetilde Z_\eta$
+is $R\Psi_{g_\eta}\widetilde P_\eta$ after that power change.
+Take the triangle from restriction to nearby to vanishing
+cycles and specialize along $S$. The ordinary term
+$\widetilde P_\eta|_{\widetilde Z_\eta}$ is equivariant for
+the whole multiplicative group, as is its nearby
+specialization along $S$ by smooth compatibility. This time
+use connectedness of the group. On the cohomology at the
+fixed section the action is a locally constant family of
+linear maps with value the identity at one. Thus its
+$\chi$-part vanishes. By (a) the vanishing term comes from
+a constant complex on $U_\eta$. Its specialization at
+$\tilde x_s$ is its original stalk at $\tilde x_\eta$ by
+the finite map over $S$ and smoothness of $U/S$. At the
+generic fixed point the ordinary term also has zero
+$\chi$-part. This identifies the result in character $\chi$
+with the generic nearby stalk in that character.
+
+\begin{proof}[Conclusion of the proof of Theorem~\ref{comparisonthm}]
+The two boundary identifications, composed with the corner
+and intermediate comparisons, give an isomorphism of the
+nearby diagrams in character $\chi$. Here a finite power
+change on the function line preserves the geometric nearby
+cycles with the action on the space by $\mu_b$, since this
+action leaves the new parameter fixed. The comparison forgets
+the action of the Galois group of that parameter. Choose
+generators of the two lines in Section~\ref{comparison}
+and cancel the auxiliary factor. All maps were induced by
+maps of exact functors, or by inverse isomorphisms on the
+specified diagrams. They respect the cohomology identifications
+for shifts.
+\end{proof}
+
+\section{A trace formula with the orbit dimension}\label{trace}
+Use $Y,f,x,r$ now over $\F_q$ and a strongly equivariant
+complex $P$ over $\overline{\F}_q$ with compatible Weil
+structure. Let $Y^+_x$ be the locus with limit $x$ at zero.
+For $i=0,1$ let $T_i$ be the sum of geometric Frobenius
+supertraces of $P$ on the rational points of $Y^+_x\cap V(f-i)$.
+
+\begin{prop}\label{traceprop}
+Suppose $R\Phi_f P$ is supported on $D$ and the pullback of
+its cohomology sheaves to $U$ is geometrically constant. Then
+\[
+         T_0-T_1=q^m\Str(\Frob_q;(R\Phi_f P)_x[-1])
+\]
+for any lift of geometric Frobenius on the local function line.
+\end{prop}
+\begin{proof}
+We spell out the change to \cite[Theorem 2]{Micro}.
+Write $j$ for the inclusion of $f\ne0$, $i$ for that of $Z$,
+$I$ for inertia at zero and $\operatorname{Hyp}$ for compactly
+supported cohomology on the attractor of $x$ in the indicated
+scheme. By hyperbolic localization as in \cite[Lemma 6]{Micro},
+\[
+  \operatorname{Hyp}_Z i^*Rj_* j^*P
+        \simeq\operatorname{Hyp}_Y j_!j^*P[1].
+\]
+Indeed the repeller lies in $Z$ and the localization triangle
+identifies $i^*Rj_*j^*P$ with $i^!j_!j^*P[1]$.
+The trace on the right is $-(q-1)T_1$ by the product over
+$\Gm$ given by the action.
+
+Compute the other side using
+\[
+  i^*Rj_*j^*P=R\Gamma(I,R\Psi_f P),\qquad
+  R\Phi_f P[-1]\longrightarrow i^*P\longrightarrow R\Psi_f P
+                                \longrightarrow R\Phi_f P .
+\]
+After inertia cohomology the trace of the ordinary term is
+$(1-q)T_0$ by triviality of inertia. The vanishing term is
+supported in the attractor, since all weights on $U$ are
+positive. The pullback of each of its cohomology sheaves
+is constant there on $U$ with the local inertia action
+determined by the stalk at zero. Indeed all endomorphisms
+of a constant sheaf are constant on this connected space.
+The Weil action on it is likewise determined at zero, which
+is rational. Thus we may use truncation and additivity and
+compute the inertia cohomology on each such constant sheaf.
+Equivalently, wild invariants are exact and the tame
+$\ell$-part is computed by the two-term continuous cochain
+complex, so the calculation commutes with this constant
+description. Inertia is unipotent on cohomology at $x$ by
+\cite[Lemma 3]{Micro}. On the successive inertia-trivial
+quotients the two terms are the given space and its twist
+$(-1)$, so the trace is multiplied by $1-q$ independently
+of the lift. Finally finite pushforward and compactly
+supported cohomology of $\A^m$ multiply the trace by $q^m$.
+This makes the left hand trace
+\[
+        (1-q)\left(T_0-q^m\Str(\Frob_q;(R\Phi_f P)_x[-1])\right).
+\]
+Equating the answers proves the formula.
+\end{proof}
+
+The geometric constancy hypothesis here is weaker than a chosen
+trivialization over the finite field. The single rational section
+suffices to identify the action. The factor $q^m$ matters even
+when the sole aim is to extract a nonzero rational stalk.
+
+\section{The larger test on a bundle chart}\label{chart}
+
+We describe the curve and groups to which we apply these
+arguments. Follow \cite[Sections 3--5]{Tame} with $W$ empty.
+For the simply connected elliptic step write $S_0$ for the
+split semisimple simply connected group, of positive rank.
+Choose an embedding of its centre into a split torus $R_c$
+and write
+\[
+       H=(S_0\times R_c)/Z(S_0),\qquad Q=H/S_0
+\]
+using inverse embedding on the second factor. Its centre is
+the split torus $R_c$. Take an integral lift $\lambda$ of the
+adjoint height cocharacter to $H$. Let $\fg_i$ be the pieces
+of $\operatorname{Lie} H$ by height, including the torus in
+degree zero.
+
+The family of curves is over the complete local ring
+$R_0[[e]]$ used there. In order, the three geometric fibres
+used over the valuation ring of rank two are a smooth proper
+curve in characteristic zero, a nodal curve in characteristic
+zero and a nodal curve in characteristic $p$. Indeed the
+horizontal boundary divisor lifting $T$ is finite étale when
+all ramification is tame. The additional branch points of
+the cyclic cover are disjoint from it, and only the former
+divisor is glued. Both branches at each intersection are
+smooth and meet in a reduced point. We use here also the
+construction for a parameter unramified at some or all of the
+marked points. The negative degree case for the logarithmic
+canonical line on the first component is excluded in the
+elliptic step as in \cite[Section 4]{Tame}.
+
+Write $\omega$ for the relative dualizing line of the whole
+curve. Negative powers have no sections, including when
+the restriction has degree zero on the first component,
+by vanishing on the second component and the intersection.
+Cohomology in the finite range used below is locally free
+with base change by duality and Riemann--Roch, using geometric
+connectedness and reducedness. These assertions work over the
+local base by semicontinuity and the closed fibre calculation.
+Take the torus bundle $T_*=\lambda(\omega)$, the induced
+$H$-bundle $\cE_*$, and the coadjoint field $\theta_*$
+with simple positive coefficients one and other components
+zero. A coadjoint field is a section of the coadjoint bundle
+tensored with $\omega$. The pinning gives the simple
+identifications.
+
+\subsection{Coordinates and the positive reduction}
+Use the affine equivariant minimal smooth chart $Y_0$ through
+this bundle, with fixed section $x_0$, as in
+\cite[Lemma 7]{Passage} and \cite[Section 5]{Tame}.
+Its equivariant étale coordinates are
+\[
+  y_i\in T_i= H^1(\omega^i)\otimes\fg_i,\qquad
+  y=(y_1,v),\qquad v\in V=\bigoplus_{i\le0}T_i.
+\]
+Here $T_i$ denotes a coordinate module, distinct from
+the trace sums of Section~\ref{trace}. The coordinate
+differential at $x_0$ is the Kodaira--Spencer identification
+with $H^1(\operatorname{ad}\cE_*)$. The only positive
+coordinate is $y_1$. Recall that one frames on a large
+smooth divisor, takes equivariant étale coordinates with the
+specified action at the section, then cuts off the excess
+framing directions by homogeneous coordinates. Splittings
+for the tangent modules exist over the local base by the
+cohomology assertion. This construction uses no hypothesis
+on the ranks of coadjoint blocks.
+
+On shrinking by an invariant principal open about the section
+we can arrange that $V(v)$ on the chart is a copy $A$ of the
+entire affine space $T_1$. Indeed the inverse of the étale
+coordinates on the formal neighbourhood along the section
+is equivariant. Set $v=0$ in this inverse. A homogeneous
+coordinate function on the affine chart has restriction a
+polynomial, since every variable of $T_1$ has weight one.
+This gives an algebraic section over $T_1$, since completion
+of its polynomial ring at the zero section is injective on
+polynomials. It is open and closed in $V(v)$ by étaleness
+and separatedness. Remove the closed complement there by
+inverting a weight zero function equal to one at $x_0$ and
+zero on that complement. Such a function is obtained from
+comaximality by taking the weight zero part. Its value on
+the section over $T_1$ is identically one.
+
+The bundle on $A$ has a positive Borel reduction with torus
+bundle $T_*$ and simple extension classes $y_1$. Here we
+need the reduction over the entire parameter space. Pull to
+the scaling arc with variable $h$ over $A$, using
+$y_1\mapsto h y_1$. On an affine open cover of the curve
+trivializing $T_*$ lift the given trivializations at zero
+equivariantly. Lifts through each power of $h$ exist by
+smoothness, affineness and exactness of taking weight zero
+for the split torus acting in the arc variable. On homogeneous
+generators of the affine isomorphism torsor a resulting
+series has only one possible power of $h$, so the lifts
+algebraize. The transitions at one have limit their original
+torus transitions under conjugation by $\lambda(h)$. They
+therefore belong to the positive Borel and have the specified
+torus quotient. Their simple extension classes occur at order
+one in $h$ and are $y_1$ by the Kodaira--Spencer identification.
+On the zero section this reduction is the pinned one.
+
+\subsection{All the linear forms}
+Use the vector space of linear forms on $V$ with shifted weights
+\[
+       V^\vee=\bigoplus_{i\ge1}H^0(\omega^i)\otimes
+                                  \fg_{1-i}^* ,
+       \qquad \operatorname{wt}(c_i)=i .
+\]
+The identification uses Serre duality. Take
+\begin{equation}\label{function}
+  Y=Y_0\times V^\vee,\quad x=(x_0,0),\quad
+  f(y,c)=l(y)+c(v),\qquad l(y)=\langle\theta_*,y_1\rangle.
+\end{equation}
+The function is smooth of weight one. The linear forms include
+the whole space even at heights where the infinitesimal orbit
+map has a kernel. Put
+\[
+       U=H^0(C,N^+_{T_*}),\qquad
+       r(u)=(x_0,u\theta_*-\theta_*) .
+\]
+Here $C$ denotes the family of curves, $N^+$ the positive
+unipotent radical and $u\theta_*$ the coadjoint action.
+The simple coefficients are unchanged and the higher
+positive coefficients are zero, as required for the
+difference to lie in $V^\vee$. Ordered root coordinates give
+$U$ as an affine space of dimension
+$m=\sum_{i\ge1}\dim H^0(\omega^i)\dim\fg_i$ with weights $i$.
+The map $r$ is equivariant, since the action on fields is
+coadjoint conjugation times the scalar of weight one.
+
+\begin{lem}\label{finite}
+The map $r$ is finite radicial over the base.
+\end{lem}
+\begin{proof}
+On geometric points the stabilizer of $\theta_*$ in $U$
+is trivial. Indeed the unique Borel annihilated by this
+field is the negative Borel, by its nonzero simple coefficients
+and Bruhat position. The positive unipotent acts freely on
+opposite Borels, and equality at geometric curve points
+suffices on our reduced fibres. Thus the map is injective on
+geometric points. For finiteness grade the polynomial algebra
+of $U$ by its positive weights, and quotient by the images
+of the coordinate functions of $V^\vee$. On the closed
+fibre the quotient is finite dimensional by the zero-fibre
+calculation and the Nullstellensatz. Each graded piece is
+a finite module over the local base, so all sufficiently
+high pieces of the quotient vanish by Nakayama. Lift a
+finite homogeneous spanning set for the remaining pieces.
+Induction on degree now makes these lifts generators of
+the entire algebra as module over the target algebra,
+since each coordinate image used in the quotient has
+strictly positive degree.
+\end{proof}
+
+\section{Translating the multiplier}\label{translate}
+
+\begin{lem}\label{lift}
+There is an étale neighbourhood of $U\times x$ in $U\times Y$
+with its given section along $U\times x$, and two smooth maps
+$s_1,s_2$ from that neighbourhood to $Y$, such that
+\begin{enumerate}
+\item on $U\times x$ they are respectively the constant
+section $x$ and the map $r$,
+\item they have isomorphic composites to the bundle stack,
+\item $s_1^* f=s_2^* f$.
+\end{enumerate}
+They can be taken to be étale as maps to $U\times Y$ when
+the $U$-coordinate is retained.
+\end{lem}
+\begin{proof}
+First lift the universal element $u$ on $U$ to an automorphism
+of the Borel reduction over $U\times A$ acting trivially on the
+torus quotient. It must specialize to the given $u$ at $y_1=0$.
+The sheaf of such automorphisms on the curve is the positive
+unipotent group twisted by the Borel bundle by conjugation.
+Filter by root height. The quotient in height one is canonically
+the simple sum of $\omega$'s, so use the simple components of
+$u$. In each subsequent step the sheaf of lifts of the section
+is a torsor under a sum of copies of $\omega^i$ with $i>1$.
+These are the central successive layers and the twisting there
+factors through the given torus bundle. There is no obstruction
+to lifting, since $H^1(\omega^i)=0$ and the parameter space
+$U\times A$ is affine. Correct the restriction along $y_1=0$
+by a global section of that layer. This is possible by pulling
+the difference back along the projection onto $U$. Induction
+gives the required automorphism.
+
+Form the groupoid
+$\cR=Y_0\times_{\Bun_H}Y_0$ with source and target.
+It is affine over the affine product by affineness of the
+diagonal for bundles on a projective curve, and smooth over
+$Y_0$ by source. For the affineness one can embed the relative
+isomorphism scheme on the curve as a closed subscheme of a
+vector bundle, using a faithful representation with inverse
+matrix coordinates and the equations of $H$. Its sections
+are represented by an affine scheme by the two-term complex
+for relative sections on the curve, with closed equations
+for factoring through the subscheme. Equivalently embed
+by a finite dimensional $H\times H$-stable generating space
+of functions on $H$ and use its relation space.
+After adjoining $U$, we have just given a section of source
+over $U\times A$ whose target is the identity there on
+the chart coordinates. The affine smooth lifting lemma
+\cite{Lift} gives a section over a single affine étale
+neighbourhood $B'$ of $U\times A$ in $U\times Y_0$, with
+unchanged inverse image of $U\times A$. Write $a$ for
+its target map to $Y_0$.
+
+At $U\times x_0$ this map, with $U$ retained, is étale.
+In fact its differential in the chart directions is the
+action of the chosen bundle automorphism on the first
+cohomology of the adjoint bundle. Transport of deformation
+classes gives this equality because the arrow of the
+groupoid identifies the two universal bundles and restricts
+to the specified automorphism. The minimal tangent map
+of the chart is an isomorphism, so the relative differential
+is invertible. Apply the étale criterion between smooth
+spaces over $U$.
+
+On $B'$ suppress pullback by the source. There are a matrix
+$M$ and row $h$ of functions such that
+\[
+                a^* v=M v,\qquad a^*l=l+h v .
+\]
+Indeed the left hand differences from zero and $l$,
+respectively, vanish on $U\times A$, with ideal generated
+by the entries of $v$. The matrix is invertible along
+$U\times x_0$ because $a$ fixes $A$ there and induces an
+isomorphism of normal spaces. Work where it is invertible
+and the target is étale with $U$ retained. Extend the source
+by the unchanged variable $c$, the target by
+\[
+                        c'=(c-h)M^{-1}.
+\]
+Both maps are étale with $U$ retained, since this affine
+linear change is invertible over $B'$. We have identically
+\[
+                a^*l+c'a^*v=l+h v+(c-h)v=f .
+\]
+At $(u,x)$ the target lies over $x_0$. Differentiating the
+equality there identifies the target field with $u\theta_*$
+by duality and the deformation calculation above, with the
+arrow oriented from source to target. Thus its multiplier
+is $u\theta_*-\theta_*$. The groupoid arrow supplies the
+asserted isomorphism, and forgetting $U$ is smooth.
+\end{proof}
+
+\begin{cor}\label{constant}
+For smooth shifted pullbacks of complexes on the bundle stack,
+pullback by $r$ of the vanishing cycles for $f$ on either
+geometric fibre is constant. The same holds for $\tilde r$
+and the vanishing cycles for $g$, and for $\tilde r_s^*E_a$
+in \eqref{defect}. These statements apply to arbitrary
+coefficient maps from the stack.
+\end{cor}
+\begin{proof}
+The two pullbacks of the complex are identified by the
+arrow of Lemma~\ref{lift}. Smooth compatibility of nearby
+cycles identifies the two pullbacks of the vanishing complex,
+as the functions coincide. Restrict this isomorphism along
+the section over all of $U$. For $g$ retain $z$ unchanged.
+Over $S$ the maps on the hypersurface $g=a$ remain smooth
+by base change, and the same comparison applies to the map
+from restriction to nearby cycles in \eqref{defect}, hence
+to its cone. This construction respects the auxiliary deck
+operators. It requires no compatibility of the chosen lifts
+with multiplication in $U$.
+\end{proof}
+
+\section{Locating the support}\label{support}
+
+Use the ULA family on $\Bun_H$ from the first part of the
+proof of \cite[Proposition 5]{Tame}, before its choice of
+transverse test. We recall its inputs in Section~\ref{end}.
+Use smooth shifted pullbacks to $Y$. We need the Hecke
+identities on an open dense in each curve component with
+lisse leg factors, for all the labels of \cite[Theorem 3]{Index}
+and the highest coroot labels of \cite[Proposition 6]{Jet},
+including fixed dual insertions. These identities hold for
+the entire perfect coefficient family. The height ranks have
+not been used in its construction.
+
+\begin{prop}\label{bound}
+For both consecutive rank one specializations the hypotheses
+(a) and (b) of Theorem~\ref{comparisonthm} hold. On the last
+fibre the support and constancy conditions of
+Proposition~\ref{traceprop} hold for $f$.
+\end{prop}
+\begin{proof}
+Constancy is Corollary~\ref{constant}. We check support at
+geometric points. In the case of $g$, a differential coming
+from the bundle stack forces $z=0$ by its component $b z^{b-1}$.
+For both functions, it forces $v=0$ by differentiating in $c$.
+Otherwise the differential does not descend and the vanishing
+or defect is zero by smoothness in a direction over the stack.
+This also follows from the nonnilpotent tests below. In
+particular all points to consider lie on $A\times V^\vee$
+with $z=0$ when present. This is why we required the positive
+reduction on the whole of $A$.
+
+A descending differential gives a global coadjoint field
+$\theta$. For ordinary vanishing cycles it must be geometrically
+nilpotent by \cite[Theorem 1 and Corollary 2]{Index}. For
+\eqref{defect} use \cite[Theorem 3]{Index} over the rank one
+valuation base for the function $g-a$. Its closed-fibre
+differential is the same. The singularities of the curve
+away from the moving leg are allowed in both tests. In
+particular the field annihilates the Lie algebra of the
+smooth centre. We can reason on the adjoint factors, since
+the map to the adjoint group is smooth and the flag varieties
+are unchanged.
+
+In the positive reduction the restriction of this field
+to heights at least two vanishes by the filtration with
+dual twisted pieces $\omega^{1-i}$ for $i>1$. All simple
+coefficients are one. Indeed along the scaling arc through
+$(y,c)$ the differential transforms by coadjoint conjugation
+and the weight one scalar. On each simple coefficient these
+weights cancel, and the limit is the pinned field. To justify
+passage to the limit, the descending fields on a smooth chart
+form the kernel of restriction of differentials to the relative
+tangent of the smooth map to the stack. A differential killing
+that tangent along the punctured arc still kills it at zero.
+Equivalently use the two-term relative cotangent complex of
+the stack on the chart and curve duality.
+
+It follows that $\theta$ is principal everywhere. Indeed in
+each geometric fibre of the curve the field kills a Borel by
+nilpotence and properness of the flag variety. With the
+chosen reduction any such Borel must be opposite to the
+positive one. Otherwise its Lie algebra contains a positive
+simple root space up to conjugation by the positive Borel,
+and our field does not vanish there. Conjugating an opposite
+Borel to the negative one by the positive radical preserves
+the simple coefficients, so we have exactly the principal
+condition of \cite[Section 1]{Jet}. In particular there is
+a unique annihilated Borel as a geometric point.
+
+We next need this Borel over the function field of
+\emph{each} component, before extending it across the nodes.
+On factors outside \eqref{six}, the rank computation of
+\cite[Sections 4--5]{Dim} gives full row rank in all the
+positive height blocks at the principal field for this smooth
+centre. Thus the bracket pairing has rank twice the number
+of positive roots. The coadjoint orbit is open in the
+geometric nilpotent cone and the stabilizer is smooth, by the
+dimension bound from Borel incidence and this tangent rank.
+The flag descends on the orbit because this smooth stabilizer
+preserves it. This applies to every factor in characteristic
+zero.
+
+For a factor in \eqref{six} take a moving smooth leg on the
+component in question. In a coordinate $t'$ and frame write
+$\theta=(\xi_0+t'\xi_1+\cdots)\,dt'$. In a frame with
+$\xi_0$ annihilating the negative Borel put
+\[
+                        J=\xi_1(e_{-\gamma}),
+\]
+where $\gamma$ is the highest long root. If $J\ne0$ the
+absolute test of \cite[Theorem 1]{Jet} kills the ordinary
+vanishing cycles. To recall the use of that theorem, apply
+it to the moving transform of the fixed dual insertion.
+Restrict the exterior products with lisse leg factors at the
+chosen leg, using smooth pullback from the chart. The original
+object is a summand by the unit in the convolution. For
+\eqref{defect} use exactly \cite[Proposition 6]{Jet}, with
+$g-a$ and a lifted leg, for this same argument over the trait.
+The closed-fibre test can be made at any smooth leg in the
+specified open. Thus a nonzero stalk forces $J=0$ on a dense
+smooth open of each component. The single deficient height
+calculation and \cite[Proposition 9 and proof of Theorem 3]{Jet}
+give rationality of the flag. These tests only require the
+factor under consideration, with the other factors unchanged.
+
+Extend the rational flags by properness on the normalization
+of the curve. They agree at the two points of each node
+under the bundle identification by uniqueness of the
+annihilated flag. They therefore glue. In detail, in an
+affine neighbourhood of the common flag the two sets of
+functions with equal values descend by the description of
+a node as the union of the two branches over the residue
+field, checked in the completed local ring. Equivalently
+apply the normalization pushout of the nodal curve.
+Agreement of values alone would be insufficient for gluing
+over a thicker divisor.
+
+The global opposite reduction now splits the positive
+Borel torsor, so all its simple extension classes vanish
+and $y=x_0$. At that point the field is $\theta_*+c$.
+Opposite reductions are parametrized by $U$, and after
+applying the corresponding inverse element the field
+annihilates the negative Borel, is one on simple coordinates
+and vanishes on all higher positive ones. It is precisely
+$\theta_*$. Thus $(y,c)=r(u)$, proving all the asserted
+support bounds.
+\end{proof}
+
+\section{From the generic calculation to an arithmetic trace}\label{end}
+
+\subsection{The family and the generic microstalk}
+We specify the remaining dependencies on \cite{Tame}.
+For an elliptic parameter on $S_0$, first compose with
+the Chevalley involution for the later transposition.
+Use the lift to $\wh H$ of \cite[Lemma 4]{Tame}, tame
+at $T$ and unramified elsewhere with finite torus
+projection. The horizontal boundary, cyclic cover and
+balanced gluing of \cite[Section 4]{Tame} give the proper
+smooth generic curve with system $\xi$, geometric monodromy
+$M$ and a Frobenius transport, as in \cite[Sections 7--8]{Hu}.
+Put $\beta:\wh H\to\wh S_0$, $Z_*=C_{\wh H}(M)$ and
+$Z'=\beta(Z_*)$. Use the derived fibre
+\[
+           \cF=BZ_*\times^{\rm R}_{\mathcal Z_{C^\circ}}
+                              \mathcal Z_C ,
+\]
+where the stacks parametrize restricted $\wh H$-local systems
+and the superscript $\circ$ removes the nonempty auxiliary
+divisor on the smooth generic curve. This is the residual
+gerbe construction of \cite[Sections 6 and 8]{Hu}. The
+additional central torus, vacuum translated to $T_*$ and
+normalization of the coefficient are treated in
+\cite[proof of Proposition 5]{Tame}. The inputs we use are
+as follows.
+\begin{itemize}
+\item For $B\in\Perf(\cF)$ the spectral action on the translated
+vacuum gives a family $K_B$ with Whittaker coefficient
+$\Gamma(\cF,B)$, locally bounded constructible and extended
+ULA over the rank two valuation base, with maps and semilinear
+covariance.
+\item For each required Hecke label the associated local system
+on the punctured curve is a sum of products of $Z_*$-modules
+and lisse systems. The moving identity tensors $B$ with
+these modules and takes exterior products with the lisse
+systems. These identities extend by ULA uniqueness with
+relative Satake kernels, including for the dual insertions
+\cite[Lemma 6.6, Theorem 8.8]{Hu}. The labels inflated from
+$\wh S_0$ use only the projected group $Z'$.
+\item $Z_*^\circ$ is a torus. Write $B_{\rm reg}$ for
+$\OO_{\cF}\otimes E[\pi_0 Z']$ with the regular action
+and Frobenius permutation. The supertrace on
+$\Gamma(\cF,B_{\rm reg})$ with the closing map is nonzero.
+Indeed taking the identity coefficient in the regular
+representation leaves the $Z_*^\circ$-invariants of the
+exterior algebra of the puncture equations. The weights
+factor through $(Z')^\circ$ and nonzero weights are moved
+by Frobenius, by ellipticity. The alternating trace is
+therefore the full determinant of one minus Frobenius on
+the generators. The adjoint eigenvalues at the auxiliary
+places have weight zero and the inertia coordinate has a
+nontrivial Tate twist, including on the central directions.
+See \cite[Proposition 6.10]{Hu} and the regular coefficient
+calculation of \cite[Section 5]{Tame}.
+\end{itemize}
+These inputs precede the use of the height ranks in the test
+in \cite{Tame}. In particular we have not invoked its
+rational nonvanishing conclusion for the six new pairs.
+
+Take smooth shifted pullback $P_B$ to the chart \eqref{function}.
+On the smooth geometric generic curve, in characteristic
+zero, choose a graded complement $C'$ to the tangent image
+of $r$ in $V^\vee$ at zero. The differential is injective
+by the full height ranks there. The restriction to
+$Y_0\times C'$ is the transverse test of
+\cite[Section 5]{Tame}. In particular its microstalk
+identifies naturally up to a graded line with
+$H^\bullet\Gamma(\cF,B)$ by the Whittaker calculation
+\cite[Theorem 3.3.4]{NT}, \cite[Proposition 9.16]{Hu},
+in the translated normalization.
+
+We must relate this transverse test to the full one in
+characteristic zero. In Lemma~\ref{lift} restrict the source
+multiplier to $C'$ and retain the parameter $u$. The map
+to $Y$ given by the target is étale at $(1,x)$, with $1$
+the identity of $U$. In fact, the chart differential in
+the $Y_0$ directions at this point is the identity, the
+$U$ directions land in the multiplier space by $dr$,
+and $M$ specializes to the identity so the $C'$ directions
+map by inclusion. The dimensions add up. The test is
+preserved exactly and the coefficient comes from the stack.
+Smooth pullback on the source and étale pullback on the
+target thus identify the full microstalk with the transverse
+one shifted by $m$ under the smooth shift convention. This
+extra shift is absorbed in the fixed graded line.
+
+\subsection{Only finitely many arrows are needed}
+The two traits in succession have the form required in
+Section~\ref{comparison}. For the first take the power
+series ring over the algebraic closure of the mixed
+characteristic fraction field, with parameter the smoothing
+parameter up to a nonzero scalar. Its algebraic closure of
+fractions is the Puiseux field in \cite[Lemma 8.1]{Hu}.
+For the second take the strict henselization of the original
+mixed characteristic trait inside its chosen algebraic
+closure. The chart data descend by their construction.
+Proposition~\ref{bound} and Theorem~\ref{comparisonthm}
+therefore give the generic computation on the last fibre
+for any chosen finite diagram.
+
+In detail, write $D$ here for the functor on coefficients
+induced by geometric Frobenius transport. For each $i$ choose
+basis maps
+\[
+      v:\OO_{\cF}\longrightarrow B_{\rm reg}[i]
+    \quad\hbox{for}\quad H^i\Gamma(\cF,B_{\rm reg}).
+\]
+The cohomology is finite in total by the exterior algebra
+calculation. Include these arrows, their images under $D$,
+the structural identification on $\OO_{\cF}$ and the
+closing map $D B_{\rm reg}\to B_{\rm reg}$ with the
+relevant shifts. Include the unshifted objects as well.
+Use the resulting single finite diagram for both comparisons.
+They give identifications with the global sections spaces
+tensored by one fixed graded line, respecting the marked
+maps. No Frobenius compatibility of these identifications
+has been assumed.
+
+On the degree corresponding to $H^0\Gamma(\cF,\OO_{\cF})=E$
+the two closed actions differ by a scalar $\alpha\ne0$.
+Naturality of the actions with respect to $v$ and $Dv$
+shows that on each basis vector, obtained by applying $v$
+to $1$, the transported special action is $\alpha$ times
+the global sections action. In fact in the square for $v$
+one first transports $1$, then applies $Dv$ followed by the
+closing map. This computes the action on that vector under
+both identifications. Compatibility with shifts gives the
+same scalar in every degree. This is the finite diagram
+form of \cite[Lemma 6.7]{Hu}. The special microstalk
+supertrace is consequently nonzero, including the common
+sign of the graded shift.
+
+\subsection{Rational point and level}
+Apply Proposition~\ref{traceprop} to $P_{B_{\rm reg}}$ on
+the last fibre. The regular closing map is the one for
+geometric Frobenius as in \cite[Remark 11.3]{Hu}.
+The orbit and fixed section are defined over $\F_q$.
+There is a rational point of the attractor with nonzero
+stalk trace. The smooth pullback shift only changes the
+trace by a sign. Its underlying bundle $\cE$ has positive
+reduction with torus bundle $T_*$ over $\F_q$. In particular
+on the original component, putting $D_T=\sum_{v\in T}v$,
+\[
+    (\cE|_X)_Q \simeq \lambda_Q\bigl(\omega_X(D_T)\bigr)
+                 \qquad\hbox{over }\F_q ,
+\]
+where $\lambda_Q$ is the image of $\lambda$. This follows
+from adjunction at the reduced intersection and the fact
+that the unipotent radical maps trivially to $Q$. This
+proves precisely the extra assertion of
+\cite[Proposition 5]{Tame} in the enlarged range, with $W$
+empty.
+
+\begin{proof}[Conclusion of the proof of Theorem~\ref{main}]
+Use \cite[Section 6]{Tame} with this rational point. The
+central twist and disc modifications there use the displayed
+quotient identity to realize the point in the image of the
+map from bundles with level. In particular each multiplicity
+in $D_T$ is one, giving the conjugation by the negative
+height cocharacter on first congruence. Proper Hecke
+compatibility and \cite[Theorem 11.2 and Corollary 11.13]{Hu}
+give the elliptic cuspidal assertion, with the transposition
+undoing the initial involution. The central envelope,
+character correction and minimal Levi steps of
+\cite[Section 6]{Tame}, using \cite[Sections 10--12]{A},
+use only this simply connected result and necessity, with
+the projected cocharacter taking value one on each retained
+simple root. They apply in the stated range read on that
+Levi. Necessity in (iii) is \cite[Section 2]{Tame}, without
+a prime restriction, and (ii) implies (iii) directly.
+The change to ordinary congruence is the root valuation
+argument of \cite[Corollary 2]{Tame}.
+\end{proof}
+
+\section*{Verification boundaries}
+The proof is proposed for independent mathematical review.
+In particular the comparisons of geometric specializations
+with fixed constants, the application of the relative moving
+leg test, and the hypotheses on the arithmetic family require
+checking together with the cited drafts. The Lean files treat
+the linear multiplier identities, induction on the subdivision
+with diagrams, elementary graded finiteness and scalar and
+trace implications. The finite controls include a radicial
+special fibre with zero differential and an orbit-size check.
+These do not formalize the sheaf theory, the arithmetic
+construction or Theorem~\ref{main}.
+
+\begingroup
+\small
+\begin{thebibliography}{99}
+\bibitem{Tame} Companion draft,
+\href{https://github.com/arhancanli/langlands-research/blob/ba231fe/claims/tame.pdf}{Tame parameters and the choice of hyperspecial vertex}.
+\bibitem{Lift} The Stacks Project,
+\href{https://stacks.math.columbia.edu/tag/07M7}{Tag 07M7}, lifting for a smooth algebra.
+\bibitem{A} B. Hu,
+\href{https://hexagonmath.org/pdf/2611.00398v1}{Automorphic
+realization of Langlands parameters for split groups over
+global function fields, I. Arithmetic foundations and the
+main theorems}, 12 November 2026.
+\bibitem{HS} D. Hansen and P. Scholze,
+\href{https://arxiv.org/abs/2109.06766}{Relative perversity}.
+\bibitem{Hu} B. Hu,
+\href{https://hexagonmath.org/pdf/2611.00399v1}{Automorphic
+realization of Langlands parameters for split groups over
+global function fields, II. The geometric construction},
+12 November 2026.
+\bibitem{NT} D. Nadler and J. Taylor,
+\href{https://arxiv.org/abs/2206.09216v5}{The Whittaker
+functional is a shifted microstalk}.
+\bibitem{Micro} Companion draft,
+\href{https://github.com/arhancanli/langlands-research/blob/9b50245/claims/micro.pdf}{Homogeneous vanishing cycles}.
+\bibitem{Index} Companion draft,
+\href{https://github.com/arhancanli/langlands-research/blob/7079b26/claims/index.pdf}{Hecke detection in every characteristic}.
+\bibitem{Dim} Companion draft,
+\href{https://github.com/arhancanli/langlands-research/blob/05bc489/claims/excess.pdf}{Dimension of the global nilpotent cone}.
+\bibitem{Passage} Companion draft,
+\href{https://github.com/arhancanli/langlands-research/blob/daa8bc9/claims/passage.pdf}{Geometric Langlands at several bad primes}.
+\bibitem{AbG} T. Abe and O. Gabber,
+\href{https://www.ihes.fr/~/gabber/nearby.pdf}{Transitivity
+and cohomological properness of nearby cycles}, 21 November
+2023, Theorems 3.3 and 5.1.
+\bibitem{Jet} Companion draft,
+\href{https://github.com/arhancanli/langlands-research/blob/1984869/claims/firstjet.pdf}{First jets of nilpotent Hecke directions}.
+\bibitem{Verdier} J.-L. Verdier, \href{https://www.numdam.org/item/AST_1983__101-102__332_0.pdf}{Spécialisation de faisceaux et monodromie modérée}, Astérisque 101--102 (1983), 332--364.
+\bibitem{Ill} L. Illusie, with an appendix by W. Zheng, \href{https://arxiv.org/abs/1604.07004}{Around the Thom--Sebastiani theorem}, especially Sections 4 and 5.
+\end{thebibliography}
+\endgroup
+\end{document}

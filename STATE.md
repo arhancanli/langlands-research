@@ -1,8 +1,10 @@
-# Langlands status, 22 December 2026, 19:45 Dubai
+# Langlands status, 22 December 2026, 20:28 Dubai
 
 These notes distinguish research proposals from formally replayed results. See [the research scope](PROGRAM.md) and the [arithmetic literature updates](GLOBAL.md).
 
 ## New candidates for review
+
+[Specialization along an orbit of critical points](claims/20261222-sweep.md) proposes an arithmetic tame realization theorem including C3, D4 and G2 at two, F4 and E6 at three, and E8 at five. A comparison on a whole unipotent orbit gives a trace factor determined by its dimension.
 
 [Tame parameters and the choice of hyperspecial vertex](claims/20261222-tame.md) proposes a ramification criterion over the original global function field in the stated characteristic range. The level at a tame place is first congruence at a specified hyperspecial vertex. A three-point example for $\mathrm{SL}_2$ distinguishes all eight combinations of ordinary and shifted vertices.
 
