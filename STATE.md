@@ -1,8 +1,10 @@
-# Langlands status, 22 December 2026, 08:37 Dubai
+# Langlands status, 22 December 2026, 08:52 Dubai
 
 These notes distinguish research proposals from formally replayed results. See [the research scope](PROGRAM.md) and the [arithmetic literature updates](GLOBAL.md).
 
 ## New candidates for review
+
+[Arthur orbits on the full Hilbert spectrum](claims/20261222-spectrum.md) proposes [Conjecture 3.1.7 of Gaitsgory, Lafforgue and Raskin](https://arxiv.org/abs/2603.26925) for split connected reductive groups over function fields at every full finite level and in every characteristic. The [argument](claims/spectrum.pdf#page=2) assigns a common orbit to every joint spectral point, including limits. It uses the local discrete result in a recent preprint. A [partition criterion](claims/spectrum.pdf#page=9) separates a common diagonal from a common triple in the linear groups.
 
 [The compact Arthur filtration and spectral projections](claims/20261222-projection.md) proposes the comparison of compact automorphic functions with the Hilbert spectrum in every genus, for split semisimple groups at hyperspecial level under the cited characteristic hypotheses. Its [main theorem](claims/projection.pdf#page=2) addresses the compact intersection, density and discrete quotient together. The [multiplicity consequence](claims/projection.pdf#page=9) counts elliptic parameters even when they have identical spherical values. Both the geometric inputs and the new steps require independent review.
 

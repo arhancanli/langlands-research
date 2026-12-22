@@ -1,0 +1,355 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=29mm,top=27mm,bottom=27mm,headheight=14pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs,xcolor,fancyhdr,microtype,enumitem}
+\definecolor{ink}{HTML}{172940}
+\definecolor{teal}{HTML}{086A68}
+\usepackage[colorlinks=true,linkcolor=teal,urlcolor=teal,citecolor=teal,pdftitle={Arthur orbits on the full Hilbert spectrum},pdfauthor={Research draft}]{hyperref}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\footnotesize\color{teal}\textsc{Langlands research}\enspace / \enspace Full finite level}
+\fancyhead[R]{\footnotesize\color{ink}Review draft \enspace 22 December 2026}
+\fancyfoot[L]{\footnotesize\color{ink}Arthur orbits on the full Hilbert spectrum}
+\fancyfoot[R]{\footnotesize\color{ink}\thepage}
+\renewcommand{\headrulewidth}{0.35pt}
+\setlength{\parskip}{3pt}
+\setlength{\parindent}{1em}
+\setlist{itemsep=3pt,topsep=4pt,leftmargin=1.6em}
+\setlength{\emergencystretch}{1.8em}
+\allowdisplaybreaks[2]
+\newtheorem{thm}{Theorem}
+\newtheorem{lem}[thm]{Lemma}
+\newtheorem{cor}[thm]{Corollary}
+\newtheorem{prop}[thm]{Proposition}
+\newcommand{\A}{\mathbb A}
+\newcommand{\C}{\mathbb C}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\OO}{\mathcal O}
+\newcommand{\GL}{\mathrm{GL}}
+\newcommand{\authnote}[1]{{\small\noindent\color{teal}#1\par}}
+\newcommand{\F}{\mathbb F}
+\newcommand{\SL}{\mathrm{SL}}
+\newcommand{\SO}{\mathrm{SO}}
+\newcommand{\Sp}{\mathrm{Sp}}
+\newcommand{\cusp}{\mathrm{cusp}}
+\newcommand{\disc}{\mathrm{disc}}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\LL}{\mathcal L}
+\newcommand{\bC}{\mathcal C}
+\newcommand{\U}{\mathbb U}
+\newcommand{\Spec}{\operatorname{Spec}}
+\newcommand{\Hom}{\operatorname{Hom}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\rank}{\operatorname{rk}}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\cO}{\mathcal O}
+\newcommand{\inv}{^{-1}}
+\newcommand{\mt}{\mathfrak m}
+\newcommand{\Frob}{\operatorname{Frob}}
+\newcommand{\ch}{\operatorname{ch}}
+\newcommand{\Tr}{\operatorname{tr}}
+\newcommand{\vol}{\operatorname{vol}}
+\newcommand{\wh}{\widehat}
+\newcommand{\cH}{\mathcal H}
+\newcommand{\cB}{\mathcal B}
+\newcommand{\cT}{\mathcal T}
+\newcommand{\cE}{\mathcal E}
+\newcommand{\cX}{\mathcal X}
+\newcommand{\cA}{\mathcal A}
+\newcommand{\Gm}{\mathbb G_m}
+\newcommand{\Lie}{\operatorname{Lie}}
+\newcommand{\Ad}{\operatorname{Ad}}
+\newcommand{\sspart}{\mathrm{ss}}
+\newcommand{\GK}{\overline{\Q}_\ell}
+\newcommand{\Xp}{X^\ast}
+\newcommand{\ot}{\otimes}
+\newcommand{\suppo}{\operatorname{Supp}}
+\newcommand{\Sym}{\operatorname{Sym}}
+\begin{document}
+\begin{center}
+{\Large\bfseries\color{ink}Arthur orbits on the full Hilbert spectrum\par}
+\medskip
+{\small\color{teal}Split connected reductive groups over global function fields}
+\end{center}
+\authnote{Research draft for independent review, 22 December 2026. The local discrete theorem of \cite{RA} is an essential recent input.}
+\begin{abstract}
+We propose a proof of the spectral decomposition in Conjecture 3.1.7 of Gaitsgory, Lafforgue and Raskin. The argument works at arbitrary full finite level and in every characteristic. We use a local result of OpenAI for the discrete automorphic spectrum, including that of Levi subgroups. To compare different places we attach a Weil parameter at each point of the joint Hilbert spectrum by applying Xue's excursion decomposition to a finite quotient. This also works for points in the continuous spectrum with transcendental Hecke values. In a faithful representation the pure constituents up to constant twists identify a single cocharacter inside the dual group. It centralizes the Weil image and is the diagonal of the local triples at all good places.
+\end{abstract}
+
+\section{Statement}
+Let $X$ be a smooth projective geometrically connected curve over $\F_q$, let $F=\F_q(X)$, let $\A$ be its adeles and write $\OO$ for the integral adeles. Let $G$ be split connected reductive over $\F_q$. Let $D$ be any effective divisor, including $0$, and put
+\[
+   U=X\setminus\suppo D,\qquad
+   K_D=\ker(G(\OO)\to G(\OO_D)),\qquad
+   \cH_D=L^2\big(G(F)\backslash G(\A)/K_D\big).
+\]
+Use the quotient measure with its automorphism factors. The level at $D=0$ is $G(\OO)$. No central quotient is imposed in this statement. For $v\in |U|$ put $d_v=\deg v$, $q_v=q^{d_v}$. Write $\HH_v$ for the complex spherical algebra at $v$. It acts by bounded operators on $\cH_D$. We use normalized Satake, with positive square roots and the Frobenius convention of \cite[Theorem 3.6.7]{Xue}.
+
+Let $L$ be the split dual group. For a nilpotent orbit $O$ in $\Lie L$, take a Jacobson--Morozov homomorphism $\phi_O:\SL_2\to L$ of type $O$. Write $m_O(a)=\phi_O(\diag(a,a^{-1}))$ and choose a maximal compact subgroup $C_O$ in the full complex centralizer of $\phi_O$. For $r>1$ define
+\begin{equation}\label{eq:B}
+  B_{r,O}=\{[m_O(\sqrt r)c]:c\in C_O\}\subset(L/\!/L)(\C),
+                 \qquad B_r=\bigcup_O B_{r,O}.
+\end{equation}
+Here brackets mean the semisimple class. The compact sets for distinct $O$ are disjoint. We recall the reason below.
+
+\newpage
+\begin{thm}[Proposed Hilbert decomposition]\label{thm:spectrum}
+There is a unique orthogonal decomposition
+\begin{equation}\label{eq:sum}
+                \cH_D=\bigoplus_O \cH_{D,O}
+\end{equation}
+such that the spectrum of $\HH_v$ on $\cH_{D,O}$ is contained in $B_{q_v,O}$ for every $v\in |U|$. In particular for any two good places $v,w$ the spectral projections
+\[
+                   E_v(B_{q_v,O})= E_w(B_{q_w,O})
+\]
+agree. The assertion also holds on the quotient by a free cocompact lattice of split central translations as in Section~\ref{sec:central}.
+\end{thm}
+
+For $D=0$ this is \cite[Conjecture 3.1.7]{GLR}, using the split adelic description of $\operatorname{Bun}_G(\F_q)$, recalled in \cite[Section 6.1]{RA}. We take the support condition in that conjecture on the indicated summand. Theorem~\ref{thm:spectrum} restricts to any smaller space of invariants for a compact open level containing $K_D$ and keeping the indicated spherical factors. In particular at arbitrary compact open level one can apply it off a finite set by choosing $D$ sufficiently large there. All the projections commute with the Hecke operators supported at the other places.
+
+Let $\cX_D$ be the character space of the unital commutative $C^*$-algebra generated by the good spherical operators. Each $y\in\cX_D$ has classes $s_v(y)$ by Satake. This compact joint spectrum includes limit points. Fix $\ell\nmid q$ and an isomorphism $\iota:\GK\simeq\C$. Write $W_U$ for the Weil group of the open curve, with $\deg(\Frob_v)=d_v$. Use $\sqrt q$ over $\GK$ compatible with $\iota$.
+\begin{thm}[A common grading]\label{thm:grading}
+For each $y\in\cX_D$ there exists a continuous semisimple homomorphism $\sigma:W_U\to L(\GK)$ defined over a finite extension of $\Q_\ell$ with $[\sigma(\Frob_v)]=s_v(y)$ after $\iota$ for all $v\in|U|$. For every such $\sigma$ there is a unique cocharacter $m:\Gm\to L$ centralizing $\sigma$ for which
+\begin{equation}\label{eq:tau}
+                  \tau(w)=\sigma(w)m((\sqrt q)^{-\deg w})
+\end{equation}
+has all Frobenius eigenvalues of modulus one after $\iota$ in every algebraic representation. Its image has reductive Zariski closure. At each $v$ there is a triple $\phi_v$ with diagonal exactly $m$ such that $\tau(\Frob_v)_{\sspart}$ centralizes $\phi_v$. The triples have the same orbit.
+\end{thm}
+
+We impose no algebraicity over $\Q$ on $y$. The conclusion about moduli uses the fixed $\iota$. Theorem~\ref{thm:grading} gives a common diagonal, leaving the question of a common triple for the full Weil image. Section~\ref{sec:obstruction} describes an exact condition for that stronger conclusion. For the two linear groups $\GL_n$ and $\SL_n$, Theorem~\ref{thm:strings} determines precisely which partitions force it from the pointwise conditions alone.
+
+\paragraph{Inputs.} We use the discrete result \cite[Theorem 5.1 and Lemma 5.2]{RA} and its account of the spectral theorem, the finite-level theorems of \cite{Xue}, and purity on a smooth curve. In particular we use the result for discrete representations inside the proof of \cite{RA}, whose main theorem concerns the cusp space. We do not assume a geometric equivalence or an automorphic multiplicity formula.
+
+\section{The discrete theorem and the local support}
+First recall a useful observation about \eqref{eq:B}. If $t=m_O(\sqrt r)c$ with $c\in C_O$, then in every finite-dimensional representation the $a$-weight space of $m_O$ is the sum of the $t$-eigenspaces for eigenvalues of modulus $r^{a/2}$. Indeed $c$ preserves it and acts there with eigenvalues on the unit circle. On a faithful representation this recovers the cocharacter of any such factorization of $t$ as an actual cocharacter, before conjugation. A semisimple class determines its conjugacy class.
+
+A diagonal cocharacter of a triple determines the nilpotent orbit. In the induced grading $\mathfrak l_j$ on $\mathfrak l=\Lie L$, the raising element $e$ has $[\mathfrak l_0,e]=\mathfrak l_2$ by the elementary $\SL_2$ strings. Thus its orbit under $Z_L(m_O)^\circ$ is open in the affine space $\mathfrak l_2$, and two open orbits must coincide. This proves disjointness, also for isogeny types with very even orbits. Compactness follows from the definition.
+
+In the next two sections work on the lattice quotient
+\[
+       \cH_\Xi=L^2\big(G(F)\backslash G(\A)/(K_D\Xi)\big)
+\]
+for a lattice as in Section~\ref{sec:central}. Write $\cX_\Xi$ for the corresponding good spherical spectrum. Such a lattice kills the noncompact central degree directions. It is trivial for $G$ semisimple.
+
+\begin{lem}\label{lem:disc}
+Let $M$ be a split connected reductive group over the same field. For a unitary discrete automorphic representation $\pi$ of $M$, discrete modulo center, at a place $v$ where $\pi_v$ has a vector fixed by the standard hyperspecial group, its Satake class belongs to $B^M_{q_v}$, formed with the dual group of $M$.
+\end{lem}
+\begin{proof}
+Take Iwahori invariants at $v$ for an alcove at the standard vertex and a compact open level fixing a nonzero vector away from $v$. The Iwahori module locally is simple. Choose the representative $t$ of the spherical parameter with $\log_{q_v}|t|$ dominant for positive translations. The Bernstein center character is the Weyl orbit of $t$, in the normalization of \cite[Section 5.1]{RA}. The standard hyperspecial idempotent acts nontrivially. By \cite[Lemma 5.2]{RA}, the dominant ordering is an actual generalized Bernstein weight on this module. Thus \cite[Theorem 5.1]{RA} gives precisely the asserted membership. The central character can be normalized by a unitary degree twist, as in \cite[Section 5]{RA}. This multiplies the parameter by a compact central element and does not change the orbit.
+\end{proof}
+
+\begin{prop}\label{prop:one}
+For each $v\in |U|$ and every $y\in\cX_\Xi$, $s_v(y)\in B_{q_v}$.
+\end{prop}
+\begin{proof}
+On the discrete part apply Lemma~\ref{lem:disc}. For the rest use the function-field spectral theorem \cite[VI.2.7]{MW}, in the fixed-level form of \cite[Proposition 5.4(i)]{RA}. It realizes the continuous part inside a finite sum of direct integrals of normalized inductions from discrete representations $\pi$ of split Levi groups $M$, twisted by unitary unramified characters $\chi$. The central condition restricts the twisting spaces. Weyl identifications may restrict the subspace used.
+
+At $v$, a hyperspecial vector in such a local induction is determined by evaluation at the identity by the Iwasawa decomposition with standard parabolic. Its value is fixed by $M(\OO_v)$. Conversely such a fixed vector gives a hyperspecial vector. Hence a contributing fiber uses spherical Levi data at $v$. The normalized Satake class is the image in $L$ of the Levi parameter multiplied by the dual central value $z$ of $\chi_v$. This is the constant term property of normalized Satake. Equivalently, computing the action on the value at the identity integrates the spherical convolution kernel along the unipotent radical with the normalizing square root of the modulus. On characters this restricts representations from $L$ to the dual Levi.
+
+By Lemma~\ref{lem:disc}, a representative is $m(\sqrt{q_v})cz$ inside the dual Levi. Here $m$ is the diagonal of a Levi triple, $c$ is compact and centralizes the triple, and $z$ is central in the dual Levi with compact powers. The closure of the group generated by $c$ and $z$ is compact. It therefore lies in a maximal compact of the full centralizer in $L$ of the image triple, up to conjugation there. This puts the image in $B_{q_v}$.
+
+For precision about spectral support, each spherical operator acts by the indicated scalar on the good-place fixed line and trivially on the other tensor factors apart from this scalar. Hence the norm of any polynomial in the local operators and their adjoints is bounded by its uniform norm on $B_{q_v}$. On this set the involution agrees with complex conjugation of values. Indeed a Weyl element of the triple inverts $m$ while commuting with $c$, and $c$ acts with unit-modulus eigenvalues. The same norm inequality passes to the closed invariant subspace of the spectral theorem. Since $B_{q_v}$ is compact and characters separate classes, the inequality places the entire one-place spectrum there by Stone--Weierstrass. Restricting a joint character proves the assertion.
+\end{proof}
+
+Only this one-place assertion uses the induction description of the continuous spectrum. We next compare places directly on the algebra of compact functions. This will avoid making simultaneous choices of inducing data at exceptional points of a spectral family.
+
+\section{A Weil parameter for every Hilbert character}\label{sec:xue}
+Let $A_\Xi$ be the finitely supported functions on the lattice quotient. This is dense in $\cH_\Xi$, with the point measure inherited from that quotient. Let $\cA$ be the unital algebra generated by the good spherical Hecke operators on $A_\Xi$, without taking a norm closure. Its action there is faithful by definition. An equality of operators on $A_\Xi$ holds on the completion by boundedness. Thus every $y\in\cX_\Xi$ restricts to an algebra character of $\cA$.
+\begin{lem}\label{lem:quot}
+For a good place $u$, $A_\Xi$ is finite over $\HH_u$, and $\cA$ is a finite $\HH_u$-algebra. For every algebra character $y:\cA\to\C$,
+\begin{equation}\label{eq:q}
+        A_\Xi/\ker(y)A_\Xi\ne 0.
+\end{equation}
+This is a finite-dimensional quotient of $A_\Xi/\ker(y|_{\HH_u})A_\Xi$.
+\end{lem}
+\begin{proof}
+The first assertion is \cite[Proposition 1]{Xue} after extension of coefficients in the point basis. By Satake the base ring $\HH_u$ is Noetherian. The commuting algebra $\cA$ lies in $\operatorname{End}_{\HH_u}(A_\Xi)$ which embeds by evaluation on finitely many generators in a finite direct sum of copies of $A_\Xi$. This proves finiteness. Also $A_\Xi$ is finite over $\cA$. If the quotient in \eqref{eq:q} vanished then, by the determinant form of Nakayama's lemma, some $1-a$ with $a\in\ker(y)$ would kill $A_\Xi$. Faithfulness forces $a=1$, a contradiction. The indicated one-place quotient is finite dimensional by the first assertion.
+\end{proof}
+
+\begin{prop}\label{prop:param}
+For every character $y$ in Lemma~\ref{lem:quot}, there exists a continuous semisimple $\sigma:W_U\to L(\GK)$ over a finite extension of $\Q_\ell$ with the prescribed Satake classes at every good place.
+\end{prop}
+\begin{proof}
+Transport the point basis and all scalar values by $\iota^{-1}$. Choose a finite extension $E$ of $\Q_\ell$ containing $\sqrt q$ and the values of $y$ on a finite generating set of the one-place spherical algebra defined over $\Q$. Such an extension exists even for complex values transcendental over $\Q$, since the transported values lie in $\GK$. Use the kernel $I$ of this one-place character over $E$. Its codimension is one.
+
+Apply \cite[Theorem 3.6.7 and Remark 3.6.3]{Xue} to the finite-dimensional one-place quotient after extending to $\GK$. This quotient has a direct sum decomposition into generalized excursion eigenspaces, each carrying all good spherical operators with their specified generalized eigenvalues given by a continuous semisimple Weil parameter. The split adelic description identifies the compact space here with the one in that theorem. By Lemma~\ref{lem:quot}, the full $y$-quotient of this space is nonzero. Some generalized summand has nonzero image. Every good Hecke eigenvalue on it must be the prescribed value, since otherwise the corresponding operator minus its prescribed scalar is invertible on the summand and kills its image. The parameter of this summand has the required property.
+\end{proof}
+
+The argument only uses the ordinary Hecke quotient to select a summand. There is no claim of a distinguished excursion character over a fixed spherical character. In particular no assertion of conjugacy of homomorphisms from elementwise Satake equalities is needed.
+
+\section{Recovering a cocharacter before conjugation}
+\begin{lem}\label{lem:weil}
+Let $V$ be an irreducible finite-dimensional continuous representation of $W_U$ over $\GK$ defined over a finite extension of $\Q_\ell$. There is a real number $a(V)$ such that for every $v\in |U|$ all eigenvalues $\alpha$ at $\Frob_v$ have
+\[
+                   |\iota(\alpha)|=q_v^{a(V)/2}.
+\]
+\end{lem}
+\begin{proof}
+For $n=\dim V$ choose one closed point $w$ and $b\in\GK^\times$ with
+$b^{nd_w}=\det V(\Frob_w)$. Deligne's determinant normalization for Weil sheaves \cite[1.3.4--1.3.6]{Del} gives finite-order determinant for $V_0=V\ot b^{-\deg}$. Indeed the determinant has finite geometric monodromy. A power of the new determinant then factors through the degree and is trivial at $d_w$, hence has finite order. The irreducible Weil sheaf $V_0$ is \'etale by \cite[1.3.14]{Del}. By the theorem of Laurent Lafforgue \cite[Theorem VII.6]{Laf}, as recalled for Weil sheaves in \cite[Theorem 3.1]{EK}, its Frobenius roots have modulus one at every complex embedding. Taking $a(V)=2\log_q|\iota(b)|$ proves the result. Only the normalized system needs the finite-order determinant. There is no unit condition on $b$.
+\end{proof}
+
+\begin{lem}\label{lem:diagonal}
+Suppose a semisimple $\sigma$ of Proposition~\ref{prop:param} has $s_v\in B_{q_v}$ for every good $v$. The cocharacter and local triples in Theorem~\ref{thm:grading} then exist and the cocharacter is unique.
+\end{lem}
+\begin{proof}
+Take a faithful algebraic representation $\rho:L\hookrightarrow\GL(V)$ over $\GK$. The Zariski closure of $\sigma$ is reductive in characteristic zero. Decompose the resulting Weil representation as
+\[
+                         V=\bigoplus_i V_i
+\]
+with $V_i$ irreducible. These summands are defined over finite extensions since a choice of bases involves finitely many coefficients. Put $a_i=a(V_i)$ as in Lemma~\ref{lem:weil}.
+
+Fix $v$. In the group over $\C$, use \eqref{eq:B} and conjugate the factorization so that its product equals $\iota(\sigma(\Frob_v)_{\sspart})$ itself. Transport back to $\GK$, getting
+\[
+      \sigma(\Frob_v)_{\sspart}
+           = m_v((\sqrt q)^{d_v})c_v,\qquad
+      c_v\in Z_L(\phi_v),\quad
+      m_v(a)=\phi_v(\diag(a,a^{-1})).
+\]
+The complex realization of $c_v$ is conjugate into a compact group. Transporting the algebraic maps uses only field operations. By the observation at the start of Section 2 on modulus eigenspaces, the weight $j$ space of $\rho m_v$ is exactly
+\begin{equation}\label{eq:sumspaces}
+                  \bigoplus_{i:a_i=j}V_i.
+\end{equation}
+Indeed each $V_i$ is preserved by the semisimple part of the Frobenius matrix and all its eigenvalues have the same prescribed modulus. In particular all $a_i$ are integers. The decomposition \eqref{eq:sumspaces} is independent of $v$ and every summand is Weil stable. Consequently the cocharacters $m_v$ coincide, by faithfulness, and their common value $m$ centralizes $\sigma(W_U)$. It is defined over a finite extension of $\Q_\ell$.
+
+Formula \eqref{eq:tau} therefore defines a continuous homomorphism. In $\rho$ its irreducible summands are obtained from the $V_i$ by scalar degree twists and are still irreducible. Thus its faithful representation is completely reducible, which implies that its Zariski closure is reductive. For instance, the connected unipotent radical has a fixed vector in every nonzero constituent, and its fixed subspace is invariant under the entire closure by normality. It acts trivially on every constituent, hence is trivial. The semisimple part of $\tau(\Frob_v)$ is $c_v$. This proves the stated modulus condition in all representations and the assertion on the triples.
+
+Conversely if $m'$ centralizes $\sigma$ and the corresponding twist has unit-modulus Frobenius eigenvalues, then its weight $j$ space in $V$ for $m'$ must be the modulus $q_v^{j/2}$ space of $\rho(\sigma(\Frob_v)_{\sspart})$ at any one place. Here one uses commutation to compute the eigenvalues separately on each weight space. This recovers \eqref{eq:sumspaces}, and faithfulness gives $m'=m$. The equality of orbits follows from the open-orbit argument in Section 2.
+\end{proof}
+
+\begin{proof}[Proof of the theorems on the lattice quotient]
+Proposition~\ref{prop:one}, Lemma~\ref{lem:quot}, Proposition~\ref{prop:param} and Lemma~\ref{lem:diagonal} give Theorem~\ref{thm:grading} in this case. For every point of $\cX_\Xi$ the label $O$ is independent of the place. The label is locally constant, since at one place it takes values in the finite family of disjoint compact sets \eqref{eq:B}. Thus the good-place projections in Theorem~\ref{thm:spectrum} are the same continuous idempotent functions of the joint spectrum. They are mutually orthogonal and sum to one. Any decomposition with the stated property agrees with this one by applying the one-place spectral projections to its summands.
+\end{proof}
+
+\section{Removing the central lattice}\label{sec:central}
+Let $X^\ast(G)$ be the group of algebraic characters over $\F_q$, and let $\Lambda$ be the image of the degree map
+\[
+     \delta:G(\A)\to\operatorname{Hom}(X^\ast(G),\Z),
+       \qquad \delta(g)(\chi)=\sum_v d_v\operatorname{ord}_v\chi(g_v).
+\]
+The product formula makes it trivial on $G(F)$, and it is trivial on compact subgroups. The split central torus $S$ of $G$ has cocharacter lattice mapping with finite cokernel to $\operatorname{Hom}(X^\ast(G),\Z)$ since $S\to G/G_{\rm der}$ is an isogeny. Apply a basis of cocharacters of $S$ to a fixed idele of nonzero degree. Their products generate a free lattice $\Xi$ of central translations on which $\delta$ is injective with finite-index image in $\Lambda$. It is cocompact in $Z_G(F)\backslash Z_G(\A)$ by compactness of the norm-one idele class group, since the center of a split connected reductive group is split of multiplicative type with finite component quotient. One may also see the latter statement by decomposing the split diagonalizable center into torus and finite factors. Finite factors have compact adelic points. We can use any central lattice with these properties.
+
+Write $\cT=\operatorname{Hom}(\Lambda,S^1)$ and use Haar probability on the compact tori. Restriction along $\delta$ gives a finite covering $\cT\to\wh\Xi$. Its pushforward of Haar probability is Haar probability. For $\eta\in\cT$ write $\eta\cdot y$ for the twist of the spherical character $y$ by the unitary character $\eta\circ\delta$. At $v$ this multiplies $s_v(y)$ by $z_\eta^{d_v}$ for a compact central element $z_\eta\in Z(L)^\circ(\C)$. In fact one can extend $\eta$ to $\operatorname{Hom}(X^\ast(G),\Z)$, using divisibility of the circle. Identify the resulting character with an element of the torus dual to $G/G_{\rm der}$ inside $Z(L)^\circ$, using the right convolution convention. Using the opposite translation convention inverts this character everywhere. The extension has no effect on the resulting local twists.
+
+\begin{lem}\label{lem:union}
+The joint spectrum without the lattice satisfies
+\[
+                     \cX_D=\{\eta\cdot y:\eta\in\cT,\ y\in\cX_\Xi\}.
+\]
+\end{lem}
+\begin{proof}
+The action of $\Xi$ on the point set of the full quotient is free by $\delta$ and preserves the point masses. Choose representatives over the lattice quotient. Fourier transform on the copies of $\ell^2(\Xi)$ gives a direct integral over $\wh\Xi$ of spaces of functions transforming by a unitary character on $\Xi$, square integrable on the lattice quotient. This is first seen for finite point support by ordinary Parseval and then by completion. Convolution by a compact Hecke kernel respects these fibers. On finitely supported functions modulo $\Xi$ the assertion follows by interchanging a finite convolution sum with the Fourier transform.
+
+For a lift $\eta$ of a fiber character, multiplication by $\eta\circ\delta$ identifies the corresponding space with $\cH_\Xi$, with Hecke action twisted by $\eta$. Two lifts differ by a character giving a unitary multiplication on $\cH_\Xi$ itself. For a polynomial $P$ in good spherical operators and adjoints the norm on the direct integral is therefore
+\[
+ \operatorname*{ess\,sup}_{\eta\in\cT}\ \max_{y\in\cX_\Xi}
+               |P(\eta\cdot y)|
+      = \max_{\eta\in\cT,\,y\in\cX_\Xi}|P(\eta\cdot y)|.
+\]
+The function being maximized is continuous on a compact product and Haar measure has full support. The twisted image is compact in the product of the local character spaces. Equality of the polynomial norms gives equality of the two compact spectra by Stone--Weierstrass, since the coordinates and their conjugates separate the points.
+\end{proof}
+
+\begin{proof}[Completion of Theorems~\ref{thm:spectrum} and \ref{thm:grading}]
+Twisting by $z_\eta^{d_v}$ preserves $B_{q_v,O}$ for every $O$. Use Lemma~\ref{lem:union} and the same continuous idempotents as on the lattice quotient. To produce a parameter for $\eta\cdot y$, multiply one for $y$ by the character $w\mapsto\iota^{-1}(z_\eta)^{\deg w}$. This Weil character is continuous because the degree group is discrete. Its values are defined over a finite extension since one element of an algebraic group over $\GK$ is. The parameter remains semisimple by centrality and complete reducibility in a faithful representation. Finally Lemma~\ref{lem:diagonal} applies to every parameter with the prescribed values, even one obtained by another construction.
+\end{proof}
+
+\paragraph{Levels and limits.}
+For $K'\supset K_D$ with the same good spherical factors, projection to $K'$-invariants commutes with the good spherical operators. This gives the asserted restriction of the decomposition. For $K_{D'}\subset K_D$, the natural inclusion of invariant functions intertwines the projections, since either can be calculated using any one place off $D+D'$. Under the usual adelic normalization these inclusions are isometric. Consequently the decompositions also give orthogonal projections on the Hilbert completion of the union of all full levels. At a place where a vector is hyperspecial invariant its projection can be computed by the local spectral projection there, by density of full-level vectors retaining that factor.
+
+The resulting projections commute with the full right action of $G(\A)$. Indeed for a vector at full level and a fixed translate choose a good place where the translating element is integral and use the projection there. At that place the compact translation acts trivially on both the vector and its projection. The translation away from it commutes with the local spectral calculus. Both vectors have a common finer full level retaining this place and the equality extends by continuity.
+
+\section{A test for a common triple}\label{sec:obstruction}
+Here we record precisely what is left if one asks for a global Arthur enhancement of a specified Weil parameter. Work over $\GK$ and take $\sigma,m,\tau$ as in Theorem~\ref{thm:grading}. A common triple means a homomorphism $\phi:\SL_2\to L$ with diagonal $m$ and commuting with $\tau(W_U)$. Let $\mathfrak l_j$ be the grading by $m$, defined now over $\GK$. Put
+\[
+      E=\mathfrak l_2^{\tau(W_U)}
+       =\{x\in\mathfrak l_2:\Ad(\sigma(w))x=q^{\deg w}x
+                                  \text{ for every }w\in W_U\}.
+\]
+\begin{prop}\label{prop:rank}
+Choose a basis $e_1,\ldots,e_b$ of $E$. A common triple exists if and only if the matrix of
+\begin{equation}\label{eq:test}
+      \mathfrak l_0\longrightarrow\mathfrak l_2,\qquad
+       z\longmapsto [z,\textstyle\sum_i t_i e_i]
+\end{equation}
+has rank $\dim\mathfrak l_2$ over $\GK(t_1,\ldots,t_b)$. If it exists, it is unique up to conjugation by $Z_L(\sigma(W_U),m)^\circ$. At most $\dim\mathfrak l_2$ elements of $W_U$ suffice to cut out $E$ by the displayed linear equations.
+\end{prop}
+\begin{proof}
+The full-rank locus is the unique open orbit under $Z_L(m)^\circ$ by the tangent-space argument in Section 2. It contains the raising element of a triple. Hence each point in this locus comes from a triple with the same diagonal. For such a point $e$, the lowering element $f\in\mathfrak l_{-2}$ is unique, since $[e,f]=dm(1)$ and $\operatorname{ad}(e):\mathfrak l_{-2}\to\mathfrak l_0$ is injective by the $\SL_2$ strings. If $e\in E$, conjugation by $\tau$ thus fixes the triple, including its integrated homomorphism since the source is connected in characteristic zero. The open locus meets $E$ exactly when a maximal row minor is a nonzero polynomial. This includes the zero-dimensional target using the empty minor.
+
+For uniqueness the bracket map at any such $e$ is equivariant for $\tau$. The closure of $\tau$ is reductive, so the map is still surjective on invariant spaces. The orbit under the connected common centralizer of $\tau$ and $m$, which is also the connected common centralizer of $\sigma$ and $m$, is therefore open in $E$. There is at most one. Finally start with $\mathfrak l_2$ and add a linear constraint strictly reducing dimension whenever the current subspace exceeds $E$. This terminates with the asserted bound. This bound concerns the size of a witness, without a prescribed list of Weil elements.
+\end{proof}
+
+For instance if $\tau$ has finite cyclic image, choose a Frobenius mapping to a generator. Such a place exists by Chebotarev, since a continuous finite Weil quotient extends to the fundamental group. The corresponding local triple works globally. The general predicate in Proposition~\ref{prop:rank} is stronger than the separate local conditions. For the cuspidal excursion setting see \cite[Theorem 1.2]{Enh} under the finite-level decomposition proved in \cite{RA}.
+
+\subsection*{Why a local argument alone cannot supply a common triple}
+Take $q$ odd and $U=\mathbb P^1\setminus\{0,1,\infty\}$. The cover given by adjoining $\sqrt t$ and $\sqrt{t-1}$ to $\F_q(t)$ gives a quotient $\Gamma=(\Z/2)^2$ of $W_U$. It is geometrically connected by the independent odd valuations at $0$ and $1$, and unramified on $U$. Let $\chi_1,\chi_2,\chi_3$ be the three nontrivial characters of $\Gamma$. In $L=\SL_5$ take
+\[
+      m(a)=\diag(a^2,1,1,1,a^{-2}),\qquad
+      \tau=\diag(1,\chi_1,\chi_2,\chi_3,1),\qquad
+      \sigma(w)=\tau(w)m((\sqrt q)^{\deg w}).
+\]
+The determinant is one. Every element of $\Gamma$ fixes a middle coordinate. Together with the two outer lines that coordinate supports the symmetric square of the standard $\SL_2$, with the other coordinates trivial. Thus every local class satisfies the required condition for the orbit $(3,1,1)$, even with a single prescribed diagonal. But $\mathfrak l_2$ consists of maps from the bottom line to the middle and from the middle to the top. Neither contains any $\Gamma$-invariant vector. Here $E=0$, and the rank test fails.
+
+This example is a Weil parameter. No occurrence in the Hilbert spectrum is asserted. It explains why proving the decomposition of that spectrum does not by itself settle a global enhancement conjecture.
+
+\section{When the local condition suffices in type A}\label{sec:typeA}
+The preceding example is the first failure of a criterion that can be expressed entirely in terms of partitions. This section concerns parameters before imposing automorphic occurrence.
+
+\begin{lem}\label{lem:cheb}
+Two semisimple continuous Weil representations on $U$ defined over finite extensions of $\Q_\ell$ are isomorphic if their Frobenius characteristic polynomials agree at every closed point.
+\end{lem}
+\begin{proof}
+On each irreducible constituent the proof of Lemma~\ref{lem:weil} expresses the representation as a constant twist by $b^{\deg}$ of an \'etale representation. All roots of the latter are $\ell$-adic units by compactness. Group the constituents by $\ell$-adic valuation $s$ of $b$. At $v$ these blocks are recovered from the roots of valuation $s d_v$. For each $s$ choose a single $b_s$ of valuation $s$ and twist both blocks by $b_s^{-\deg}$. They are now \'etale, since the powers of an $\ell$-adic unit over a finite extension extend continuously from $\Z$ to $\wh\Z$. They are semisimple as fundamental group representations by density of the Weil group. The usual Chebotarev density theorem and Brauer--Nesbitt identify these two blocks. Undo the twists and sum.
+\end{proof}
+
+\begin{thm}[A partition criterion]\label{thm:strings}
+Fix a partition of $n$. For $L=\GL_n$ or $\SL_n$, the local triple condition of that shape forces a common triple for every semisimple Weil parameter over every open curve as above if and only if the partition satisfies the following condition.
+\begin{quote}
+Every part which occurs at least twice is the largest part of its parity.
+\end{quote}
+More precisely, take a diagonal $m$ of the given shape and a continuous semisimple $\tau:W_U\to Z_L(m)$ over a finite extension of $\Q_\ell$. Require each $\tau(\Frob_v)_{\sspart}$ to commute with some triple of diagonal $m$. Under the partition condition a single such triple commutes with all of $\tau$. If the condition fails there are finite-image $\tau$ violating the conclusion, and the associated $\sigma$ have the stated local Arthur shape.
+\end{thm}
+\begin{proof}
+Write $V_j$ for the weight $j$ space of $m$ in the defining representation, with its Weil action through $\tau$, and $n_j=\dim V_j$. The spaces are semisimple. For $j\ge0$ put $d_j=n_j-n_{j+2}$, the multiplicity of the part $j+1$. The condition says $d_j\le1$ whenever $n_{j+2}>0$.
+
+A common triple is equivalent to
+\begin{equation}\label{eq:strings}
+      V_{-j}\simeq V_j,\qquad V_{j+2}\ \text{is a summand of }V_j
+                        \qquad(j\ge0)
+\end{equation}
+as Weil representations. Necessity follows by decomposing into irreducible $\SL_2$ strings with multiplicity spaces. For sufficiency let $P_j$ be a Weil complement of a copy of $V_{j+2}$ in $V_j$. The representation
+$\bigoplus_{j\ge0}P_j\otimes\Sym^j(\GK^2)$ has the required Weil modules at every weight. Transport its $\SL_2$ action by a graded Weil isomorphism. Its determinant is one, so this works for either group.
+
+The local hypothesis gives the relations \eqref{eq:strings} at each Frobenius as relations of multisets of eigenvalues, by applying the same strings to its semisimple part. Lemma~\ref{lem:cheb} proves the first relation and gives the second when $d_j=0$. When $d_j=1$ the extra eigenvalue is the value of the Weil character $\det V_j\otimes(\det V_{j+2})^{-1}$. Applying the lemma to $V_j$ and the direct sum of $V_{j+2}$ with this character gives the desired summand. The case $n_{j+2}=0$ is immediate.
+
+Conversely take $d_j\ge2$ and $b=n_{j+2}\ge1$. Use the three characters in the example above. Assign the trivial representation in every weight of the opposite parity and at every positive weight of the chosen parity above $j$. At weight $j$ assign
+\[
+    V_j=\mathbf1^{\oplus(b-1)}\oplus\chi_1\oplus\chi_2\oplus\chi_3
+                           \oplus\chi_1^{\oplus(d_j-2)}.
+\]
+Continue downward in that parity to weight zero or one by adjoining trivial lines to each preceding module to obtain the required dimension. Copy positive weights at their negatives. Every element acts on $V_j$ with at least $b$ eigenvalues equal to one. Thus every individual element satisfies the multiset test and admits the local triple by the same string construction for its cyclic group. But $V_j$ contains only $b-1$ copies of the trivial representation of the entire group, so \eqref{eq:strings} fails.
+
+To impose determinant one let $r=2^{1+\operatorname{ord}_2 n}$ and take an odd $q$ with $r\mid q-1$. Use the connected Kummer cover obtained by adjoining $r$-th roots of $t$ and $t-1$ over the same open curve. Its group is $(\Z/r)^2$ by the two independent valuations. Pull back from the quotient modulo two. The determinant of the total representation is a character of order dividing two. On this larger group every such character has an $n$-th root since multiplication by $n$ on $\Z/r$ has image the subgroup of order two. Twist all weights by a common character whose $n$-th power is the inverse determinant. This preserves both the local test and failure of the global test. With $\sigma(w)=\tau(w)m((\sqrt q)^{\deg w})$ the normalized factors are of finite order, as required.
+\end{proof}
+
+In particular no partition of size at most four can fail the condition. The smallest failure needs two parts of size one and a larger odd part, giving exactly $(3,1,1)$ at size five. This threshold concerns the implication from local triples alone. A proof using a specified global automorphic occurrence can have a different range.
+
+\subsection*{Scope of the proposed proof}
+The main external point to check is the discrete theorem of \cite{RA} in the stated generality, especially the ordering of the Bernstein weight at a spherical place for an arbitrary isogeny type. The passage through \cite{Xue} requires the quotient for a finite-codimension ideal at one place, even if the simultaneous character never occurs as an eigenvector of compact functions. The final argument uses the Weil version of the determinant normalization. No identification of global parameters with each other or assertion of an automorphic multiplicity is used.
+
+\begingroup\small
+\begin{thebibliography}{99}
+\setlength{\itemsep}{2pt}
+\bibitem{Del} P. Deligne, \href{https://www.numdam.org/item/PMIHES_1980__52__137_0/}{La conjecture de Weil II}, Publ. Math. IH\'ES 52 (1980), 137--252.
+\bibitem{EK} H. Esnault and M. Kerz, \href{https://www.mi.fu-berlin.de/users/esnault/preprints/helene/103-110617.pdf}{Notes on Deligne's letter to Drinfeld dated March 5, 2007}, Section 3.
+\bibitem{GLR} D. Gaitsgory, V. Lafforgue and S. Raskin, \href{https://arxiv.org/abs/2603.26925}{Tempered vs generic automorphic functions and the canonical filtration on automorphic functions}, 2026.
+\bibitem{Laf} L. Lafforgue, \href{https://doi.org/10.1007/s002220100174}{Chtoucas de Drinfeld et correspondance de Langlands}, Invent. Math. 147 (2002), 1--241.
+\bibitem{MW} C. M\oe glin and J.-L. Waldspurger, \href{https://doi.org/10.1017/CBO9780511470905}{Spectral Decomposition and Eisenstein Series}, Cambridge Tracts in Mathematics 113, 1995.
+\bibitem{RA} OpenAI, \href{https://github.com/openai/math/blob/25d68c071b4859f800ddbe07a3d51f37830104d2/preprints/Ramanujan-Arthur-Decompositions-of-Cuspidal-Functions-at-Full-Finite-Level-September-24-2026/paper.pdf}{Ramanujan--Arthur Decompositions of Cuspidal Functions at Full Finite Level}, 24 September 2026, especially Section 5.
+\bibitem{Enh} OpenAI, \href{https://github.com/openai/math/blob/25d68c071b4859f800ddbe07a3d51f37830104d2/preprints/Global-Arthur-Enhancements-of-Cuspidal-Excursion-Parameters-October-5-2026/manuscript.pdf}{Global Arthur Enhancements of Cuspidal Excursion Parameters}, 5 October 2026.
+\bibitem{Xue} C. Xue, \href{https://epiga.episciences.org/6572}{Finiteness of cohomology groups of stacks of shtukas as modules over Hecke algebras, and applications}, \'Epijournal de G\'eom\'etrie Alg\'ebrique 4 (2020), Article 6.
+\end{thebibliography}
+\endgroup
+\end{document}

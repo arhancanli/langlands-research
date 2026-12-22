@@ -405,6 +405,12 @@ Finite vector identities, wrong lower sign rejected: 160
 Bonferroni block combinations: 28561 overcounts without the loss: 3464
 Simultaneous sieve grids: 80 common nodes: 561 forbidden residue counts: 3014 one-scale mistakes: 735
 Prime-removal paths: 23328 including vanishing coefficients: 20256
+## check_spectrum.py
+All 1089738 ordered Klein group module pairs through dimension 11
+29052 pairs pass every element test and fail the common summand test
+All 4507 partitions through size 22, 18028 grading reconstructions
+2944 excluded shapes, 3402 explicit failures with determinant correction
+First failure (3, 1, 1)
 ## check_spin.py
 PASS 240 matrices, 120 even, 81 character inner products, all even powers and outer action
 PASS both extensions of the spin six by induction from the order-40 subgroup

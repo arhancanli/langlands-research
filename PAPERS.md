@@ -4,12 +4,15 @@ These are unrefereed drafts. The Lean links list selected statements. Several ar
 
 ## Global function fields
 
+The full Hilbert spectrum draft separates the orbital decomposition from the comparison with a geometric filtration. It uses a discrete theorem and finite Hecke quotients to compare every joint spectral point in arbitrary characteristic. The final section tests what can be deduced from local triples alone.
+
 The spectral projections draft proposes the full compact comparison on all curves in the split semisimple case under the geometric characteristic hypotheses. It uses the bilinear measures from the rationality theorem, duals of infinitesimal neighborhoods and finite component groups. It is independent of the earlier principal component and compact Hecke fiber drafts.
 
 The principal component draft treats the whole rational function field case in split semisimple type under the cited geometric hypotheses. In positive genus it identifies a determinant governing localization. The comparison for general and projective linear groups uses a direct calculation on compact Hecke quotients and the cited orbit-trace results. The paper on flags proposes a lower bound in split semisimple type. Its geometric assumptions include an identification on pointwise coefficient maps. The translation argument compares spectral evaluations under a discrete list and a geometric vanishing test. The all-ranks draft counts lines in the discrete spectrum for two families under a lower-rank cusp input. It uses the chamber quotient. The cusp rule itself uses the proposed geometric formula and an unramified comparison with characteristic restrictions. The several-block and single-block papers give other approaches. The quaternion and triple constructions of central zeros are independent of that comparison. The ramified differential argument needs an additional compatibility theorem.
 
 | Manuscript | Pages | Source | Review | Lean |
 |---|---:|---|---|---|
+| [Arthur orbits on the full Hilbert spectrum](claims/spectrum.pdf) | 10 | [TeX](claims/spectrum.tex) | [Guide](claims/20261222-spectrum.md) | [Theorems](spectrum.roots) |
 | [The compact Arthur filtration and spectral projections](claims/projection.pdf) | 10 | [TeX](claims/projection.tex) | [Guide](claims/20261222-projection.md) | [Theorems](projection.roots) |
 | [The Arthur filtration on the principal spectrum](claims/principal.pdf) | 12 | [TeX](claims/principal.tex) | [Guide](claims/20261221-principal.md) | [Theorems](principal.roots) |
 | [Compact Hecke fibers and the Arthur filtration](claims/cyclic.pdf) | 14 | [TeX](claims/cyclic.tex) | [Guide](claims/20261221-cyclic.md) | [Theorems](cyclic.roots) |

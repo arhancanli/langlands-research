@@ -1,0 +1,5 @@
+All 1089738 ordered Klein group module pairs through dimension 11
+29052 pairs pass every element test and fail the common summand test
+All 4507 partitions through size 22, 18028 grading reconstructions
+2944 excluded shapes, 3402 explicit failures with determinant correction
+First failure (3, 1, 1)
