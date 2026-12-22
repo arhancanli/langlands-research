@@ -4,6 +4,8 @@ These are unrefereed drafts. The Lean links list selected statements. Several ar
 
 ## Global function fields
 
+The joint multiplicity draft proposes a measure class and an explicit generic count for each family of pure unramified Arthur parameters. Its review guide isolates the sign computation, the use of several places in the trace formula, and generation by both families of test vectors.
+
 The global triple draft treats the passage from a common orbit to a single commuting pair over a joint Hecke character. It uses ordinary spherical operators on compact functions, an argument with auxiliary levels, and closedness of a locus defined by Weil tuples.
 
 The full Hilbert spectrum draft separates the orbital decomposition from the comparison with a geometric filtration. It uses a discrete theorem and finite Hecke quotients to compare every joint spectral point in arbitrary characteristic. The final section tests what can be deduced from local triples alone.
@@ -14,6 +16,7 @@ The principal component draft treats the whole rational function field case in s
 
 | Manuscript | Pages | Source | Review | Lean |
 |---|---:|---|---|---|
+| [Joint spherical multiplicities from Arthur parameters](claims/plancherel.pdf) | 15 | [TeX](claims/plancherel.tex) | [Guide](claims/20261222-plancherel.md) | [Theorems](plancherel.roots) |
 | [A global triple on the Hilbert spectrum](claims/enhancement.pdf) | 15 | [TeX](claims/enhancement.tex) | [Guide](claims/20261222-enhancement.md) | [Theorems](enhancement.roots) |
 | [Arthur orbits on the full Hilbert spectrum](claims/spectrum.pdf) | 10 | [TeX](claims/spectrum.tex) | [Guide](claims/20261222-spectrum.md) | [Theorems](spectrum.roots) |
 | [The compact Arthur filtration and spectral projections](claims/projection.pdf) | 10 | [TeX](claims/projection.tex) | [Guide](claims/20261222-projection.md) | [Theorems](projection.roots) |

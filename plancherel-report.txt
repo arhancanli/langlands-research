@@ -1,0 +1,20 @@
+Lean (version 4.35.0, arm64-apple-darwin24.6.0, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)
+56a005855ea17e0b0958f73ec801ae140b0a1679
+Replaying 25342 declarations from an empty kernel at trust level 0
+Axioms [Classical.choice, propext, Quot.sound]
+PASS QV.Plancherel.mixed_rank
+PASS QV.Plancherel.spans_rank
+PASS QV.Plancherel.weight_support
+PASS QV.Plancherel.mixed_multiplicity
+PASS QV.Plancherel.independent_signal
+PASS QV.Plancherel.free_iff_noObstruction
+PASS QV.Plancherel.separate_lifts
+PASS QV.Plancherel.separate_points
+PASS QV.Plancherel.continuous_values
+PASS QV.Plancherel.character_law
+PASS QV.Plancherel.central_interpolation
+PASS QV.Plancherel.consecutive_frames
+PASS QV.Plancherel.faithful_frame_list
+PASS QV.Plancherel.orbit_fiber_size
+PASS QV.Plancherel.quotient_degree
+PASS QV.Plancherel.family_multiplicity

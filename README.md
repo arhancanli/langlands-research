@@ -6,6 +6,8 @@ Research drafts, Lean 4 proofs and reproducible calculations on local converse t
 
 ## Main results under review
 
+[Joint spherical multiplicities from Arthur parameters](claims/20261222-plancherel.md) proposes a [unitary description](claims/plancherel.pdf#page=2) of the discrete and continuous spectrum for split semisimple groups at hyperspecial level in the stated characteristic range. The [multiplicity formula](claims/plancherel.pdf#page=12) counts the symmetries of each family and distinguishes coincidences of different dimensions. The [transfer corollary](claims/plancherel.pdf#page=14) concerns joint spectral support. The geometric comparison and its inputs require independent review.
+
 [A global triple on the Hilbert spectrum](claims/20261222-enhancement.md) proposes a commuting Weil parameter and algebraic $\mathrm{SL}_2$ above every joint spherical character, including continuous spectral values and limits, for split semisimple groups over function fields at full finite level. The [statement](claims/enhancement.pdf#page=2) is existential over each spherical character. It adapts a recent cuspidal argument, with the changes to specialization and its external inputs still requiring review.
 
 [Arthur orbits on the full Hilbert spectrum](claims/20261222-spectrum.md) proposes [Conjecture 3.1.7 of Gaitsgory, Lafforgue and Raskin](https://arxiv.org/abs/2603.26925) for split connected reductive groups over function fields at every full finite level and in every characteristic. The [argument](claims/spectrum.pdf#page=2) assigns a common orbit to every joint spectral point, including limits. It uses the local discrete result in a recent preprint. A [partition criterion](claims/spectrum.pdf#page=9) separates a common diagonal from a common triple in the linear groups.
@@ -20,6 +22,7 @@ For split odd orthogonal and symplectic groups, the [all-ranks draft](claims/dis
 
 | Question | Manuscript | Evidence and open steps |
 |---|---|---|
+| How many independent spectral contributions share the same spherical values? | [Unramified Hilbert multiplicities](claims/plancherel.pdf) | [Review guide](claims/20261222-plancherel.md) |
 | Does each joint spherical character admit one global Arthur enhancement? | [Full finite level and the continuous spectrum](claims/enhancement.pdf) | [Review guide](claims/20261222-enhancement.md) |
 | Does one good place identify the Arthur orbit throughout the Hilbert spectrum? | [All full finite levels and the split center](claims/spectrum.pdf) | [Review guide](claims/20261222-spectrum.md) |
 | Which compact functions span each spectral sum on curves of arbitrary genus? | [Orbit closures and discrete projections](claims/projection.pdf) | [Review guide](claims/20261222-projection.md) |
@@ -63,7 +66,7 @@ lake exe cache get
 python3 -I verify.py -j 2
 ```
 
-The [combined Lean report](lean-report.txt) records 1,572 selected theorems and 83,701 distinct declarations in their dependency closure, replayed together.
+The [combined Lean report](lean-report.txt) records 1,588 selected theorems and 83,897 distinct declarations in their dependency closure, replayed together.
 
 
 The [combined Python output](python-report.txt) records the numerical and exact examples. Run `shasum -a 256 -c SHA256SUMS` from the project root to check the research files against this snapshot.

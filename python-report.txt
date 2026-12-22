@@ -273,6 +273,16 @@ PASS four pairs, 1659 subgroups, [('binary needed', 8), ('induction index 1', 17
 PASS cubic descent, 112 outer elements, 10 possible spectra checked over a full period
 PASS negative control, identical first and third traces, second traces 7 and 1
 PASS signed quintic, 10 pair weights in two quadratic orbits of five
+## check_plancherel.py
+Mixed matrices 363 including 76 with a zero signed total and positive rank
+Quaternion double cover 24 automorphisms
+  (base classes, visible classes) frequencies [((1, 1), 8), ((2, 1), 12), ((4, 1), 4)]
+Consecutive powers modulo inversion 33186 fibers, 285 exceptional fibers all on the predicted torsion set
+Affine family counts for symmetric groups of degrees 3 through 7 verified
+Two rational Frobenius signs over F5 and separation on 60 even grids verified
+Rotation and reflection collision at pi verified on 398 grids
+  Reflection contribution 1/2, rotation contribution at most 1/(2n)
+PASS. Finite controls only.
 ## check_poles.py
 Two gamma poles in one summand. Filtered contour controls
   J 0  common integral (0.9965169289 + 0.2179446108j)  max error 4.9097e-40

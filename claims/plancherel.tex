@@ -1,0 +1,456 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=29mm,top=27mm,bottom=27mm,headheight=14pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs,xcolor,fancyhdr,microtype,enumitem}
+\definecolor{ink}{HTML}{172940}
+\definecolor{teal}{HTML}{086A68}
+\usepackage[colorlinks=true,linkcolor=teal,urlcolor=teal,citecolor=teal,pdftitle={Joint spherical multiplicities from Arthur parameters},pdfauthor={Research draft}]{hyperref}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\footnotesize\color{teal}\textsc{Langlands research}\enspace / \enspace Unramified spectrum}
+\fancyhead[R]{\footnotesize\color{ink}Review draft \enspace 22 December 2026}
+\fancyfoot[L]{\footnotesize\color{ink}Joint spherical multiplicities from Arthur parameters}
+\fancyfoot[R]{\footnotesize\color{ink}\thepage}
+\renewcommand{\headrulewidth}{0.35pt}
+\setlength{\parskip}{3pt}
+\setlength{\parindent}{1em}
+\setlist{itemsep=3pt,topsep=4pt,leftmargin=1.6em}
+\setlength{\emergencystretch}{1.8em}
+\allowdisplaybreaks[2]
+\newtheorem{thm}{Theorem}
+\newtheorem{lem}[thm]{Lemma}
+\newtheorem{cor}[thm]{Corollary}
+\newtheorem{prop}[thm]{Proposition}
+\newcommand{\A}{\mathbb A}
+\newcommand{\C}{\mathbb C}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\OO}{\mathcal O}
+\newcommand{\GL}{\mathrm{GL}}
+\newcommand{\authnote}[1]{{\small\noindent\color{teal}#1\par}}
+\newcommand{\F}{\mathbb F}
+\newcommand{\SL}{\mathrm{SL}}
+\newcommand{\SO}{\mathrm{SO}}
+\newcommand{\Sp}{\mathrm{Sp}}
+\newcommand{\cusp}{\mathrm{cusp}}
+\newcommand{\disc}{\mathrm{disc}}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\LL}{\mathcal L}
+\newcommand{\bC}{\mathcal C}
+\newcommand{\U}{\mathbb U}
+\newcommand{\Spec}{\operatorname{Spec}}
+\newcommand{\Hom}{\operatorname{Hom}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\rank}{\operatorname{rk}}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\cO}{\mathcal O}
+\newcommand{\inv}{^{-1}}
+\newcommand{\mt}{\mathfrak m}
+\newcommand{\Frob}{\operatorname{Frob}}
+\newcommand{\ch}{\operatorname{ch}}
+\newcommand{\Tr}{\operatorname{tr}}
+\newcommand{\vol}{\operatorname{vol}}
+\newcommand{\wh}{\widehat}
+\newcommand{\cH}{\mathcal H}
+\newcommand{\cA}{\mathcal A}
+\newcommand{\cE}{\mathcal E}
+\newcommand{\gr}{\operatorname{gr}}
+\newcommand{\wt}{\widetilde}
+\newcommand{\Lie}{\operatorname{Lie}}
+\newcommand{\im}{\operatorname{im}}
+\newcommand{\Ad}{\operatorname{Ad}}
+\newcommand{\ssm}{\mathrm{ss}}
+\newcommand{\Nil}{\mathcal N}
+\newcommand{\ii}{\mathrm i}
+\newcommand{\SU}{\mathrm{SU}}
+\newcommand{\tv}{\mathrm{TV}}
+\newcommand{\Stab}{\operatorname{Stab}}
+\newcommand{\Fix}{\operatorname{Fix}}
+\begin{document}
+\begin{center}
+{\Large\bfseries\color{ink}Joint spherical multiplicities from Arthur parameters\par}
+\medskip
+{\small\color{teal}The continuous and discrete spectrum of unramified functions on a curve}
+\end{center}
+\authnote{Research draft for independent review, 22 December 2026. The geometric trace inputs include recent preprints.}
+
+\begin{abstract}
+We propose a description of the full joint spherical representation on square-integrable functions for a split semisimple group over a function field, in the characteristic range of restricted geometric Langlands. We give the space of pure unramified Arthur parameters a measure class using compact twisted conjugacy. The proposed representation is multiplication on the scalar $L^2$ of this space. The proof compares the ranks of two matrices of measures. The unramified symplectic sign calculation of Gaitsgory, Lafforgue and Raskin permits interpolation in the Clifford coefficients of the trace formula of OpenAI. We express generic multiplicities by finite group orders on translated compact tori and explain how to count collisions of different dimensions. The description also gives transfer of joint spectral support under dual group homomorphisms.
+\end{abstract}
+
+\section{The assertion and its scope}
+
+Let $X/\F_q$ be a smooth projective geometrically connected curve, $G$ split connected semisimple, and $L$ the pinned dual group. Assume the four characteristic hypotheses of \cite[Assumption 1.1]{Rat} on $G$ over $\overline{\F}_q$. They concern a nondegenerate invariant form including on Levi Lie centers, Chevalley restriction for all Levis, scheme centralizers of semisimple Lie elements and rational parabolics for nilpotents over extensions. We use the full support result \cite[Theorem 1.4, regime A]{Full} in precisely the application recorded after \cite[Theorem 2.1]{Rat}. We allow every genus. All places have hyperspecial level.
+
+Put $S_G=\operatorname{Bun}_G(\F_q)/{\sim}$, $A=\C_c(S_G)$ and $\cH=L^2(S_G)$ with mass $|\operatorname{Aut}(b)|^{-1}$ at $b$. Use the bilinear pairing $[f,g]$ with these masses and $(f,g)=[f,\overline g]$. The inner product is linear in its first variable. Write $\HH_v$ for the complex spherical algebra at $v$ and $T_{v,D}$ for the operator of a representation $D$ of $L$, in the normalized Satake convention with positive square roots. Let $d_v=\deg v$ and $q_v=q^{d_v}$.
+
+Fix $\ell\nmid q$ and $\iota:\overline{\Q}_\ell\simeq\C$. An Arthur pair here consists of commuting maps
+\[
+        \tau:W_X\longrightarrow L(\overline{\Q}_\ell),
+        \qquad \phi:\SL_2\longrightarrow L,
+\]
+up to simultaneous conjugacy. The first is continuous, defined over a finite extension of $\Q_\ell$, with reductive Zariski closure. Here $W_X$ is the Weil group of the complete curve. The second map is algebraic. We use degree $d_v$ for geometric Frobenius $F_v$. Write $\lambda(t)=\phi(\diag(t,t^{-1}))$. Purity means that all eigenvalues of $\tau(F_v)$ in a faithful representation have modulus one after $\iota$, for every $v$. This is independent of the faithful representation. We do not require Frobenius itself to act semisimply. For the nilpotent orbit $O$ of the triple, let $\Sigma_O$ be the set of pure pairs of this type. Define
+\begin{equation}\label{eq:beta}
+            \beta_v(\tau,\phi)
+             =[\tau(F_v)\lambda(\sqrt{q_v})]_{\ssm}\in L/\!/L,\qquad
+            \beta=(\beta_v)_v .
+\end{equation}
+We usually suppress $\iota$. A joint character means a character of the norm-closed unital spherical operator algebra. It need not have an eigenvector.
+
+Here is the measure convention, proved well defined below. First fix the semisimple geometric restriction $\rho$ up to conjugacy and then the triple up to $J=Z_L(\rho)$. Allow just those choices preserved up to conjugacy by Frobenius. Write $H=Z_J(\phi)$. A suitable Weil extension supplies a twisting automorphism $\theta$ preserving a maximal compact $K\subset H$. The pure extensions up to equivalence form
+\begin{equation}\label{eq:quot}
+        X_{\rho,\phi}=K/\!\sim,\qquad
+        k\sim u k\theta(u)^{-1}\quad(u\in K).
+\end{equation}
+Use the pushforward of probability Haar measure, including all components of $K$, and sum over the choices. Denote this measure by $\lambda_O$ on $\Sigma_O$. The subscript distinguishes the measure from the triple cocharacter.
+
+\begin{thm}\label{th:main}
+Under the hypotheses above, the following description holds.
+\begin{enumerate}
+\item Each $\Sigma_O$ is a finite disjoint union of compact quotients \eqref{eq:quot}. The maps $\beta_v$ are continuous with finite fibers.
+\item There is a noncanonical unitary equivalence of spherical representations
+\begin{equation}\label{eq:unitary}
+       \cH \simeq \bigoplus_O L^2(\Sigma_O,\lambda_O),
+       \qquad T_{v,D}\longleftrightarrow
+           \text{multiplication by }\chi_D(\beta_v).
+\end{equation}
+The joint spectrum is exactly the image of all these pairs.
+\item A maximal measure type on the $O$-part is represented by
+$\nu_O=\beta_*\lambda_O$. For $\nu_O$-almost every $y$ the multiplicity is the number of points of $\beta^{-1}(y)$ of positive conditional mass. The finite group formula in Theorem~\ref{th:degree} evaluates this number on each family. The point spectrum contributes one line per pair with finite joint centralizer, adding the dimensions at coincident characters.
+\end{enumerate}
+\end{thm}
+
+The normalization in \eqref{eq:unitary} specifies a unitary isomorphism class. It makes no assertion about the norm of a preferred geometric transform. Nor does it identify the full excursion action, distinguish cusp forms inside a joint eigenspace, or describe ramified levels. In particular one cannot count the whole set-theoretic fiber indiscriminately. A continuous family may cross an atom.
+
+\paragraph{Relation to the inputs.}
+The trace formula used here is the bilinear supported calculation of \cite[Sections 3--6]{Rat}. The discrete prediction can also be obtained by combining the comparison in \cite{Proj} with \cite[Corollary 2.5.5]{New}. We include the two-sided approximation needed for our matrix argument. The proof uses the sign computation of \cite[Section 8]{New} independently of the description there by a line bundle. Its main additional issue is to recover the varying ranks in the continuous spectrum when several global pairs have the same joint spherical values.
+
+\section{Extension classes and compact coordinates}\label{sec:coordinates}
+
+We give the parameter argument first. We use the maximal compact and polar decomposition results of \cite[Section 3]{AT}, including for disconnected complex reductive groups. All closure statements about algebraic subgroups refer to the Zariski topology unless otherwise indicated.
+
+\paragraph{Geometric data.}
+Write $\Pi=\pi_1(\overline X)$ and choose a degree-one generator modulo $\Pi$, so $W_X=\Pi\rtimes\Z$. If $\tau$ has reductive closure, then $D=\overline{\tau(\Pi)}$ is reductive by normality. Fix such a geometric system $\rho$ stable up to isomorphism under Frobenius. Conversely we can start with any Frobenius-stable semisimple geometric system as in \cite[Theorems 2.5--2.6]{Rat}, since full support is in force. Put $J=Z_L(D)$. A lift of Frobenius acts on $J$ up to an inner automorphism. For $e\in\Lie J$ nilpotent with stable $J$-orbit, fix a triple $\phi$ in $J^\circ$. This includes the zero triple. Stability of the orbit is equivalent to stability of the triple up to $J$, by conjugacy of triples with a fixed nilpotent. All extensions commuting with the chosen triple differ on the left by $H=Z_J(\phi)$. This description uses the discrete degree group. Twisting by one more point of $H$ keeps the Weil system continuous over a finite extension after enlarging that extension.
+
+\paragraph{A frame transporter.}
+Fix a nonempty finite set $T$ of closed places. Trivialize the fibers at all geometric points over $T$. We can take the trivializations along paths so $D,J,H$ have their original realizations in each frame. A Weil extension gives a block permutation transporter on these frames. Its $d_v$-th power on the cycle of $v$ acts in each frame by a conjugate of the Weil holonomy at $v$. Twisting by $j\in J$ multiplies the transporter on the left by the image of $j$ in all frames. Each frame is faithful on $J$.
+
+Use the pure lift and compact normalization of \cite[Theorem 2.6 and Lemma 3.6]{Rat}, for the chosen orbit. In these formulas we first omit the triple shift. Changing the lift by $J$ gives an extension $F$ commuting with the triple and a transporter whose frame part is
+\begin{equation}\label{eq:frame}
+                 z=t v_0=v_0 t .
+\end{equation}
+Here $t$ has relatively compact powers, normalizes $J$ and preserves a maximal compact $K$ of $H$. The unipotent $v_0$ centralizes $J$. The automorphism on $H$ is $\theta=\Ad(t)|_H$. The same facts hold simultaneously on the normalized deformation data. For several cycles the argument of that lemma uses their direct sum in the faithful frame representation. Purity of the initial cyclic operators follows on each cycle by its own $d_v$-th power. The single compact normalization is then made in this product, and all changes are by the same $J$.
+
+\begin{lem}\label{lem:semisimple}
+For $j\in H$, the extension $jF$ has reductive closure if and only if the frame operator $jt$ is semisimple. In this case the extension is pure if and only if $jt$ has relatively compact powers.
+\end{lem}
+\begin{proof}
+We check carefully the unipotent factor in \eqref{eq:frame}. Fix a cycle of length $d$. The restriction of $v_0^d$ to one of its frames is the unipotent part of the holonomy there. It lies in $N_L(D)^\circ$ and centralizes $J$. In fact, the holonomy normalizes $D$, Jordan parts stay in this algebraic normalizer, and a unipotent belongs to its identity component. We have
+\[
+                    N_L(D)^\circ=D^\circ J^\circ.
+\]
+Indeed the identity component of the automorphism group of a possibly disconnected reductive group acts by inner automorphisms from its identity component, as proved in \cite[Equation (3.12)]{Rat}. Thus an element of the connected normalizer is in $D^\circ J$, and taking identity components proves the formula. In a product $a b$ with $a\in D^\circ$, $b\in J^\circ$ centralizing $J$ as a product, we have $b\in Z(J)$. The latter is diagonalizable and commutes with $D$. Hence if $ab$ is unipotent it belongs to $D$. This proves the assertion for $v_0^d$ on each frame.
+
+In the frame group put $\mathcal M=H\,\overline{\langle t\rangle}$. The second factor is diagonalizable, the quotient by $H$ is diagonalizable, and $\mathcal M$ is reductive by the unipotent radical criterion. Let $u$ be the unipotent part of $jt$. Then $u\in H$, and $v_0$ commutes with $jt$ and with its Jordan parts. The unipotent part of the holonomy for $jF$ on the chosen frame is the restriction of $u^d v_0^d$. Powers here refer to the full block permutation operators.
+
+The quotient of the closure of $jF(W_X)$ by $D$ is the closure of a cyclic group. It is reductive exactly when its generator is semisimple, equivalently when its $d$-th power is semisimple. That power is the image of the chosen holonomy. This also characterizes reductivity of the whole closure, since $D$ is reductive. Thus reductivity implies that $u^d$ belongs on the chosen frame to $D\cap J=Z(D)$. A diagonalizable group has no nonidentity unipotents, so $u=1$ by faithfulness. Conversely $u=1$ gives reductivity by the same criterion.
+
+When $jt$ is semisimple it has relatively compact powers exactly when all its eigenvalues have modulus one. The unipotent $v_0$ has no effect on this condition. Taking the cycle powers proves equivalence with weight zero at the framed places. For completeness, a single place suffices for a semisimple system. For each irreducible summand in a faithful representation, twist by a degree character to make its determinant finite by \cite[1.3.4--1.3.6]{Del}. The normalized irreducible is \'etale by \cite[1.3.14]{Del} and pure of weight zero by \cite[Theorem VII.6]{Laf}, see \cite[Theorem 3.1]{EK}. The absolute value of the removed twist is determined at the chosen place, so it is one at every place. This allows arbitrary $\iota$ and nonalgebraic degree twists.
+\end{proof}
+
+\begin{lem}\label{lem:coords}
+The map $k\mapsto kF$ gives precisely \eqref{eq:quot}, independently of the frame choices, with the indicated topology and measure.
+\end{lem}
+\begin{proof}
+Take a maximal compact $C$ of $\mathcal M$ containing $K$ and $t$, possible because $t$ normalizes $K$ and has compact power closure. Then $C\cap H=K$. An element $jt$ with relatively compact powers is conjugate into $C$. This can be done by $H$. Indeed the algebraic closure of its powers centralizes it and maps onto $\mathcal M/H$, because its image is an algebraic subgroup containing the generator of a dense cyclic group. Thus the conjugator can be adjusted on the right into $H$. The resulting element is in $Kt$. Conversely every $kt$ is compact. Conjugacy between elements of $Kt$ by $H$ is already conjugacy by $K$. Use a faithful unitary realization on $C$ and the polar decomposition in $H$. For an intertwiner $b$, the operator $b^*b$ commutes with the first unitary element, so its positive square root can be removed. Conjugating $jt$ or $jtv_0$ by $H$ gives the same relation, exactly twisted conjugacy. This proves the assertion on sets.
+
+To compare two choices first conjugate to make the geometric system, triple and maximal compact agree. Their reference extensions then differ by $a\in H$ normalizing $K$. Write $a=c\exp B$ with $c\in K$, $B\in\ii\Lie K$. As above, $\exp B$ commutes with $K$, so $B$ is central and fixed by every component of $K$. The second extension is pure, hence $at$ has relatively compact powers by Lemma~\ref{lem:semisimple} in the \emph{first} model. In the $n$-th power its positive part is
+\[
+                     \exp\left(\sum_{j=0}^{n-1}\theta^j B\right).
+\]
+The exponents are Hermitian in the chosen realization. Boundedness of the powers and their inverses bounds these sums. On the central real space in question $\theta$ is orthogonal for an invariant inner product. Consequently $B=(1-\theta)B'$ there, by projection onto the fixed vectors. Conjugation by $\exp(-B')$ changes $aF$ to $cF$ and leaves $K$ fixed. The two parametrizations now differ by translation $k\mapsto kc$, a homeomorphism preserving Haar measure and respecting the two equivalence relations. The earlier conjugations also transport Haar probability. The quotients are compact metrizable since they are compact Lie group orbit spaces. Finally each $\beta_v$ is continuous by the cycle trace formula, taking a model containing $v$.
+\end{proof}
+
+\section{Compact tori and the finite fibers}\label{sec:tori}
+
+For now work on one quotient \eqref{eq:quot} and identify it with the $K$-conjugacy classes in $Kt$. We need two facts about its measure. We include proofs to keep track of the disconnected case.
+
+\begin{lem}\label{lem:torus}
+Choose one component $K^\circ m$ in each $K$-orbit of components of $Kt$. We may choose $m$ normalizing a maximal torus $T_0$ of $K^\circ$ and preserving a positive root system. Put $S=(T_0^{\Ad(m)})^\circ$.
+\begin{enumerate}
+\item The images of $Sm$ cover the classes in this orbit of components. The measure class on these classes is the pushforward of Haar measure on $S$.
+\item Outside a proper real analytic subset of $S$ the connected centralizer in $K$ of $s m$ is $S$. The effective action on $Sm$ of its setwise normalizer in $K$ is by a finite group $\Gamma$ of affine torus maps. Generically the fibers of $Sm\to X_{\rho,\phi}$ have cardinality $|\Gamma|$.
+\end{enumerate}
+\end{lem}
+\begin{proof}
+Adjust $m$ on the left by $K^\circ$ using conjugacy of a torus with a choice of positive roots. Write $\mathfrak k,\mathfrak s$ for the compact Lie algebras. Consider
+\[
+  K^\circ/S\times S\longrightarrow K^\circ m,\qquad
+            (uS,s)\longmapsto u s m u^{-1}.
+\]
+The domain and target are compact connected oriented manifolds of the same dimension. For the homogeneous space use that $S$ is connected. With an invariant inner product, at $u=1$ the right-translated differential is the identity on $\mathfrak s$ and $1-\Ad(sm)$ on $\mathfrak s^\perp$. Conjugation by $u$ does not change the orientation sign. Choose the orientations to make the Jacobian nonnegative, which is possible since $\Ad(sm)$ is orthogonal and the nonreal eigenvalues occur in conjugate pairs.
+
+The determinant on $\mathfrak s^\perp$ is nonzero for generic $s$. On the toral complement this is the definition of $S$. On root spaces, take a cycle of roots under $m$. The returning scalar is a constant times the restriction to $S$ of the product of the root characters in the cycle. This character is nontrivial. Indeed $m$ preserves a chamber, and the average of an interior chamber vector under the compact closure of its powers is still interior and belongs to $\mathfrak s$. All roots in the cycle take the same strict sign on this vector. Hence the exceptional set lies in finitely many translates of kernels of nontrivial characters. This proves the centralizer assertion.
+
+The integral of the pullback of a positive volume form is positive, so the map has nonzero degree and is onto. Where the differential is invertible it identifies local smooth measure classes. The critical set is null by the determinant calculation and its image is null by Sard's theorem. Thus the pushforward of the product measure is equivalent to smooth measure in the component. Project to conjugacy classes. Every component in the chosen orbit has the same image measure class by conjugation, giving part 1.
+
+Let $N$ be the setwise normalizer of $Sm$. For $Y\in\Lie N$ at a regular $s$, the vector $(1-\Ad(sm))Y$ belongs both to $\mathfrak s$ and to $\mathfrak s^\perp$. Hence $Y\in\mathfrak s$. Since $S$ fixes the coset pointwise, the effective action is finite. Its maps are affine since each conjugator normalizes the group of differences $S$. Two conjugate regular points have the same connected centralizer $S$, so the conjugator normalizes $S$ and carries $Sm$ onto itself. The nonidentity maps in the effective group have null fixed sets. This proves the generic count.
+\end{proof}
+
+Call the data of a chosen component and its $S,m$ a family. Write $m=k_0 t$ and let $\tau_0=k_0F$. Since $S$ centralizes $m$ and $v_0$ commutes with $J$, it centralizes the entire Weil system $\tau_0$. For $s\in S$ the extension on the family is
+\begin{equation}\label{eq:degree}
+               \tau_s(w)=s^{\deg w}\tau_0(w).
+\end{equation}
+In particular we have an exact formula for every $\beta_v$ on this family. The algebraic torus generated by $S$ has connected reductive centralizer in $L$. Choose a maximal torus of this centralizer containing the semisimple element
+$b_v=\tau_0(F_v)_{\ssm}\lambda(\sqrt{q_v})$. It contains $S$ and is a maximal torus of $L$. In these coordinates $\beta_v$ is
+\begin{equation}\label{eq:torus}
+                     s\longmapsto b_v s^{d_v}
+                     \quad\text{modulo the Weyl group.}
+\end{equation}
+This proves that each $\beta_v$ has finite fibers on the quotient for the fixed geometric system and triple. In particular, even the exceptional conjugacy classes cannot create positive-dimensional fibers. Finiteness of the number of geometric systems will follow from the trace calculation.
+
+\paragraph{Ellipticity.}
+A class has positive mass in \eqref{eq:quot} exactly when its twisted $K$-orbit has full dimension. Indeed the orbit is a closed smooth submanifold and full dimension makes it open. This condition is that the stabilizer have zero Lie algebra. The stabilizer of $kt$ is the compact part of the centralizer of $kF$ in $H$, which is the joint centralizer of the pair. The latter has Lie algebra the complexification of the compact fixed Lie algebra since $\Ad(kt)$ preserves the compact form. Thus the condition is exactly finiteness of the joint centralizer.
+
+\section{Clifford coefficients and separation}\label{sec:coeff}
+
+Fix $\rho,\phi$ as above. In \cite[Section 4.2]{Rat} write
+\[
+ V=H^1(\overline X,(\Lie L)_\rho),\quad
+ W=(\Lie L)_{-1},\quad V_{-1}=H^1(\overline X,W_\rho),\quad
+ D_e=\operatorname{Cl}(V_{-1},Q_e).
+\]
+The subscript denotes weight for the triple. The invariant form and $e$ give $W$ an invariant symplectic form, and $Q_e$ is the resulting nondegenerate quadratic form on cohomology, up to the fixed scalar convention. Write $\mathcal E_e$ for ordinary finite-dimensional $D_e$-modules with compatible algebraic $H$-action. The triple-adjusted transporter on $V_{-1}$ is the normalized Frobenius $q^{-1/2}\Frob$ for the chosen Weil lift. Indeed Frobenius on deformation points is the action on $H^1$ and the adjustment $\lambda(\sqrt q)$ acts on this weight by $q^{-1/2}$, as in \cite[Theorem 3.4 and (4.4)]{Rat}. A compact twist $k$ changes the Weil extension to $kF$. Denote the untwisted operator on $V_{-1}$ by $R$. It is orthogonal, with no semisimplicity assumed.
+
+\begin{lem}\label{lem:sign}
+The dimension of $V_{-1}$ is even. For $k\in K$ and $g\in K$ with $gk=k\theta(g)$, the inner implementers on the ordinary Clifford algebra of $g$ and $kR$ commute as operators on its simple module.
+\end{lem}
+\begin{proof}
+A symplectic local system on a complete curve has even rank and equal dimensions of $H^0$ and $H^2$ by duality. The Euler characteristic formula gives even dimension of $H^1$. This applies also to the minus-one eigensystem of $g$ on $W$, which is symplectic. Here $g$ is semisimple and is an automorphism of the entire Weil system associated to $kF$ commuting with the triple. The remaining eigenvalues other than $1$ occur in inverse pairs on cohomology. In particular $\det(g\mid V_{-1})=1$.
+
+Apply \cite[Theorem 1.4.3(b) and Sections 8.2.1--8.2.3]{New} to the semisimple Weil system $kF$ valued in $Z_L(\phi)$. Semisimplicity follows from Lemma~\ref{lem:semisimple}. The cited calculation gives the trivial commutator of Pin lifts of $g$ and $kR$. It concerns exactly $H^1(\overline X,W_\rho)$ with the two indicated actions. The determinant input in that argument is the unramified symplectic root number of \cite[Section 8.1.4]{New}. In particular the conclusion includes automorphisms outside the identity component.
+
+For clarity on the passage to the ordinary algebra, the lift of $g$ is even. The ordinary inner action of an odd Pin element differs from its orthogonal action by negation on generators. In even dimension this is corrected by the volume element, which commutes with every even lift. Thus the ordinary implementers still commute. Rescaling the quadratic form over $\C$ changes no commutator. In dimension zero the conclusion is immediate.
+\end{proof}
+
+Choose an ordinary simple Clifford module $S_0$. We have $D_e=\operatorname{End}(S_0)$ by even dimension. With $n=\dim S_0$, use the finite central extension
+\[
+ \wt H=\{(h,u)\in H\times\SL(S_0):\Ad(u)|_{D_e}
+                    \text{ is the action of }h\},\qquad
+ 1\longrightarrow\mu_n\longrightarrow\wt H\longrightarrow H\longrightarrow1 .
+\]
+Here $\wt K$ denotes the preimage of $K$. It is compact and Zariski dense in $\wt H$, including the components. For example the closure maps onto $H$ and contains the kernel. Choose a determinant-one implementer $U$ of $R$. The automorphism
+\[
+                 \wt\theta(h,u)=(\theta(h),UuU^{-1})
+\]
+preserves $\wt K$ by the defining relation and fixes $\mu_n$. This does not require $U$ to be unitary.
+
+Every $P\in\mathcal E_e$ is $S_0\otimes P'$ where $P'$ is an algebraic representation of $\wt H$ on which $\zeta\in\mu_n$ acts by $\zeta^{-1}$. Indeed take $P'=\Hom_{D_e}(S_0,P)$ with the action on a Hom. Conversely the indicated tensor product descends to $H$. This equivalence intertwines transporter structures by using $U$ on the first factor. A fixed simple label corresponds to a $\wt\theta$-stable irreducible $P'$. Choose a unitary structure on restriction to $\wt K$ and a unitary intertwiner $T_P$ implementing $\wt\theta$ on $P'$, possible by Schur's lemma. It also intertwines the algebraic representations by density. The choice of scalar on a simple lift just rescales a basis vector. In particular these choices may be used in the trace pairing after rescaling. Put
+\[
+         c_P(\wt k)=\Tr\big(P'(\wt k)T_P\big).
+\]
+The functions are invariant under $\wt\theta$-twisted conjugacy and transform by $\zeta^{-1}$ under the kernel.
+
+\begin{prop}\label{prop:interpolation}
+Given any finite list of distinct points in $X_{\rho,\phi}$ and one lift of each to $\wt K$, the evaluation vectors of the $c_P$ span all complex functions on this list. On the coefficient Hom in the trace formula we have
+\begin{equation}\label{eq:coeff}
+      \Tr(k\tau_e\mid\Hom_{D_e}(Q,P))
+                   = c_P(\wt k)\overline{c_Q(\wt k)}
+\end{equation}
+with the compatible normalizations, where $\tau_e$ denotes the transporter of \cite[Section 6.3]{Rat}.
+\end{prop}
+\begin{proof}
+The central action on the compact space of $\wt\theta$-twisted classes in $\wt K$ is free. Indeed if
+$\wt g\wt k=\zeta\wt k\wt\theta(\wt g)$, then $g$ stabilizes $k$ downstairs. On $S_0$ the relation says that the commutator of the implementers of $g$ and $kR$ is $\zeta$. Lemma~\ref{lem:sign} gives $\zeta=1$. Consequently the chosen classes and all their central translates are distinct. Prescribe arbitrary values on the chosen lifts and extend by the inverse central character on their translates. Extend continuously on the compact class space by normality and average over the center with this character. This preserves the prescribed values.
+
+The matrix coefficients of algebraic representations restricted to $\wt K$ are uniformly dense in its continuous functions. Indeed they separate points using a faithful representation, contain constants and are closed under conjugation by compact unitarity and duality. Average over twisted conjugation and project to the specified central character. On the coefficients $\Tr(P'(\wt k)A)$ of an irreducible, twisted invariance amounts to
+$A P'(\wt u)=P'(\wt\theta(\wt u))A$ by irreducibility. Thus the averaged coefficients are zero or multiples of $c_P$. This proves uniform density on the required subspace. Evaluation on the finite list has finite-dimensional closed linear image and hence is onto. Finally $\Hom_{D_e}(Q,P)=\Hom(Q',P')$, with action by the two chosen transporters. The $S_0$ implementers cancel and the inverse operator on $Q'$ gives complex conjugation of its trace. This proves \eqref{eq:coeff}, independent of the chosen lift. The use of the ordinary Hom after the lifted grading is exactly \cite[Proposition 4.5]{Rat}.
+\end{proof}
+
+\section{The mixed spherical measures}\label{sec:measures}
+
+We specify how we use the trace inputs. For one place $v$, let
+\[
+ B_{v,O}=\{[\lambda(\sqrt{q_v})a]_{\ssm}:a\in Z_L(\phi)_{\mathrm{cpt}}\},
+ \qquad B_v=\bigcup_O B_{v,O}.
+\]
+These are disjoint compact pieces by \cite[Lemma 7.1]{Rat}, also \cite[Lemma 3.1.3]{GLR}. The joint spectrum at a finite set $T$ has projection-valued measure $E_T$. We view it in $\prod_{v\in T}L/\!/L$ using algebra generators. The adjoint is given by $D\mapsto D^\vee$. Write $\beta_T$ for the corresponding parameter map.
+
+\begin{lem}\label{lem:finite}
+Only finitely many geometric systems occur in Section~\ref{sec:coordinates}. There exists a finite nonempty $T_*$ such that the spherical algebra acting on $A$ is generated by $\HH_v$ for $v\in T_*$. We may impose that $T_*$ contain places of two consecutive degrees.
+\end{lem}
+\begin{proof}
+At any one place $v$, $A$ is finite over $\HH_v$ by \cite[Proposition 1]{Xue}, with trivial central lattice in the semisimple case, after scalar extension in the point basis. The ring is Noetherian by Satake. The image algebra of all spherical operators lies in $\operatorname{End}_{\HH_v}(A)$, which embeds by evaluation on generators in a finite sum of copies of $A$. Thus the image algebra is a finite $\HH_v$-module. Choose a finite set of places containing $v$ and all places needed for its module generators. There are places of every sufficiently large degree by the Weil estimate for $|X(\F_{q^d})|$ after subtracting the contribution of proper divisors of $d$.
+
+By \cite[Equation (3.1) and Theorem 5.4]{Rat}, the decomposition by stable geometric components is an algebraic direct sum, preserved by the evaluation bundle action. Every stable geometric system supplies a nonzero summand. Indeed full support retains the component and on its zero orbit the Clifford algebra is the scalars and the trivial label is fixed. Its class is nonzero by \cite[Proposition 5.3 and Theorem 5.4]{Rat}. Noetherianity of $A$ over $\HH_v$ gives finiteness. Each $J$ has finitely many nilpotent orbits. This proves the assertion, and completes the finiteness in Theorem~\ref{th:main}(1).
+\end{proof}
+
+\paragraph{Compact labels.}
+Use the classes $f_N$ for a covariant compact Weil object and $g_M$ for the compact opposite input transported by categorical duality, as in \cite[Lemma 6.2]{Rat}. They span $A$ on either side by \cite[Theorem 5.4]{Rat}. We place $\overline{g_M}$ in the second Hilbert variable. This step does not identify categorical duality with complex conjugation.
+
+For $r=(\rho,J e)$ as in Section~\ref{sec:coordinates}, take the compact orbit-closure lifts $N_P,M_Q$ of fixed simple labels from \cite[Propositions 4.4 and 5.3]{Rat}. They are supported over $\overline{J e}$. The construction includes a finite Koszul factor over the invariant base, whose nonzero trace constants we absorb in the two choices of lifts as in \cite[Section 6.4]{Rat}. Set $f_{rP}=f_{N_P}$, $h_{rQ}=\overline{g_{M_Q}}$. These lists can be taken countable, since there are finitely many $r$ and irreducible representations of the finite covers of compact Lie groups have a countable set of classes.
+
+\begin{prop}\label{prop:pairing}
+For any nonempty finite $T$, the following hold.
+\begin{enumerate}
+\item The joint spectrum lies in the disjoint union of $B_{T,O}=\prod_{v\in T}B_{v,O}$. In particular $P_O=E_T(B_{T,O})$ is independent of $T$.
+\item For $r,r'$ of ambient type $O$, the mixed measure
+\[
+                 (E_T(\cdot)P_O f_{rP},P_O h_{r'Q})
+\]
+is zero for $r\ne r'$. For $r=r'$ it is, after an allowed common parametrization of the compact quotient, the pushforward by $\beta_T$ of
+\begin{equation}\label{eq:density}
+             p_r(k)c_P(\wt k)\overline{c_Q(\wt k)}\,dk .
+\end{equation}
+Here $p_r$ is continuous, invariant under twisted conjugacy and nowhere zero. The two $c$-families may be pulled back by the same change of compact coordinates as $p_r$.
+\end{enumerate}
+\end{prop}
+\begin{proof}
+We detail the finite-place use of \cite[Section 6]{Rat}. At a tuple of representations $D_v$ the evaluation insertion in the Hom calculation is the tensor product of the cyclic insertions over $T$. This follows by composition of the disjoint Hecke modifications, with scalar trace comparison as in \cite[Lemma 6.2]{Rat}. There are only finitely many bounded modifications and the evaluation remains perfect. The same quadratic model works with all the indicated frames at once. In the proof of \cite[Theorem 3.4]{Rat} replace the frame group by $L^{\sum d_v}$ with the disjoint permutation of the geometric points. The additional frames are an affine torsor operation on the presentation, the closed orbit is the frame group modulo $J$, and the slice still has the same transverse tangent $V$ and obstruction space $(\Lie J)^*(-1)$. The equivariant retraction and removal of positive-order errors use the same weight differences on the slice. The extra frame directions have weight zero, as seen by taking a common multiple of the cycle lengths. The induced equivariant bundles therefore have simultaneous constant transport. The power is used to read weights only. The trace is still of the original Frobenius. Compact normalization was discussed in Section~\ref{sec:coordinates}.
+
+For any $N,M$ in one geometric component, the supported character of \cite[Lemma 6.3]{Rat} gives a sum of integrals over the $K$ of the stable $J$-orbits in the common support. Distinct geometric components give zero. Each insertion contributes the trace of its cycle product, by \cite[Equation (6.9)]{Rat}. Taking the trace of a tensor product multiplies these traces. The uniform character estimates there are preserved by each such fixed finite-dimensional insertion.
+
+Here are details of the parameter convention. Write $\alpha:f\rho\to\rho$ for the Weil structure, with $f$ pullback by geometric Frobenius. Its maps from the next fiber to the current fiber go around a cycle to give $\tau(F_v)$. In a section of the evaluation bundle, the value at $f\rho$ is obtained from the value at $\rho$ by the inverse of the bundle map of $\alpha$. The forward action of \cite[Equation (3.8)]{Rat} thus uses inverse transport after the cyclic identification. The pairing uses its inverse, equation (3.9) there. It gives the maps of $\alpha$ on the inserted factors. The triple adjustment $\lambda(\sqrt q)$ at each step gives $\lambda(\sqrt{q_v})$. If one uses the lifted sign on the insertion, each of its geometric factors also contributes $\lambda(-1)$, by \cite[Section 4.2]{Rat}. This amounts on every cycle to the same change $k\mapsto\lambda(-1)k$ in the unshifted compact variable, since $\lambda(-1)$ is central in $H$ and fixed by $\theta$. This translation preserves the quotient measure. Thus the moments are those of sums of measures on \eqref{eq:beta}, with one and the same variable in all cycles. In the dual convention for Satake all classes are inverted simultaneously. Equivalently one can apply a Chevalley involution of $L$ to both entries of the pair, which permutes the parameter set and preserves these Haar measures.
+
+For each pair of compact inputs this gives a finite complex measure supported on the union in part 1. The spherical operators are bounded and normal by unitary right translation and the spherical involution. The true joint spectral measure has the same moments. Products of characters separate points and are closed under complex conjugation on the compact union of the actual spectrum with the stated sets. On $B_{v,O}$ the compact factor commutes with the positive factor, which is inverted by the triple Weyl element. Thus $\overline{\chi_D}=\chi_{D^\vee}$ there as well. Stone--Weierstrass identifies the two measures. The two compact families span densely, proving part 1. Applying part 1 to unions of finite sets gives the independence assertion.
+
+For the specified lifts, any proper boundary of $J e$ has strictly smaller ambient orbit dimension by \cite[Lemma 6.7]{Rat}. Thus different $r$ of the same type give zero after the projection. For equal $r$ the top supported calculation is \cite[Equation (6.13)]{Rat}. Its density is the continuous, nowhere zero factor of \cite[Lemma 6.5]{Rat} times \eqref{eq:coeff}. Every determinant in that factor is a character expression in a transported representation, so it is invariant under twisted conjugation. This gives part 2. If the compact variable has been translated as above, the evaluation assertion of Proposition~\ref{prop:interpolation} holds unchanged on finite lists.
+\end{proof}
+
+\section{Totality on both sides}
+
+\begin{lem}\label{lem:both}
+For each $O$ both lists
+\[
+                 (P_O f_{rP})_{r,P},\qquad (P_O h_{rQ})_{r,Q},
+                     \qquad L e=O ,
+\]
+generate $P_O\cH$ as a closed spherical subspace. In fact one fixed place suffices for generation.
+\end{lem}
+\begin{proof}
+Fix $v$. We give the approximation on both sides, extending the argument of \cite[Section 4]{Proj}. Start from any compact input $N$ in one geometric component of the curved model of \cite[Theorem 3.4 and Section 4]{Rat}. In the $z$-space $\mathfrak j=\Lie J$, take the ideal $I_C$ of $\overline C$ for each stable $C=J e$ with $L e=O$. Write $B_{m,C}=\mathcal O_{\mathfrak j}/I_C^m$ and $B_{m,C}^\vee=R\mathcal Hom_{\mathfrak j}(B_{m,C},\mathcal O_{\mathfrak j})$. Use the two operations
+\[
+           N\longmapsto N\otimes B_{m,C}^\vee,\qquad
+           M\longmapsto M\otimes B_{m,C}
+\]
+separately, never simultaneously. Pullback to the curved model and derived tensors are understood. These are equivariant graded perfect factors on a smooth affine space. The closed orbit union is stable for the conical and transporter actions, so the factors have the induced structures. Tensoring preserves the ordinary support bound over the invariant base and imposes $z$-support on $\overline C$ \cite[Lemmas 4.1--4.2]{Rat}. On the opposite side take the corresponding opposite structure. After projecting to $O$, each resulting vector is a finite linear combination from the respective list by the supported spanning on both sides in \cite[Theorem 5.4]{Rat}, since proper boundaries contribute zero.
+
+In the differential Hom calculation with the other side fixed, either operation has exactly the effect
+\[
+                  \mathcal D\longmapsto
+                         \mathcal D\otimes B_{m,C}^\vee,
+                  \qquad \mathcal D=R\mathcal Hom(M,N).
+\]
+The identification is equivariant for the transported action on arrows. Restrict to the open on which $C$ is closed after removing its proper boundary. There are now no other strata of the thickening. Put $W_C$ for the normal bundle of this regular immersion and $c=\rank W_C$. The filtration by powers of the ideal and duality for the immersion $i$ give the successive contributions
+\[
+      i_*\big(Li^*\mathcal D\otimes\det W_C
+                         \otimes\operatorname{Sym}^j W_C\big)[-c],
+                  \qquad 0\le j<m .
+\]
+These are precisely the first $m$ layers of the local cohomology calculation of \cite[Lemma 6.3]{Rat}. In particular the symmetric powers here are powers of the normal tangent. On the orbit the signed eigenvalues of a normal tangent have modulus at most $q^{-1}$ by \cite[Table (4.4)]{Rat}. For $c>0$ the absolute character of its $j$-th symmetric power is bounded by $\binom{j+c-1}{c-1}q^{-j}$. For $c=0$ there is only the constant term. The remaining restricted character, determinant shift and stabilizer cochains have the uniform summability of that lemma. Taking alternating characters on the finite Lie cochain terms allows the extra normal character to be multiplied in before the reductive average. Thus these partial sums converge uniformly to the supported contribution. Every proper boundary has smaller ambient dimension. Restriction to $B_{v,O}$ eliminates all those boundary terms.
+
+Sum over the finitely many $C$ in this component. For either side the mixed measures against any fixed compact input on the other side, restricted to $B_{v,O}$, converge in total variation to the desired measures of the original vector. This follows from the uniform estimate, projection of finite measures, and the spanning in \cite[Theorem 5.4]{Rat}. For the second list take complex conjugates if moving the tested vector into the first Hilbert variable.
+
+We recall why these scalar convergences suffice. Choose $\HH_v$-generators $a_1,\dots,a_b$ of $A$. In a spectral representation over a finite measure of maximal type they span almost every fiber, since otherwise a nonzero field orthogonal to them would be orthogonal to the dense polynomial span. This can be seen by measurable Gram--Schmidt on the list, or by using the matrix of their scalar spectral measures to construct the fibers. In particular the fiber dimension is bounded by $b$. Test each approximation against these $b$ vectors. Total variation convergence gives $L^1$ convergence of the fiber scalar products, and a common subsequence gives pointwise convergence almost everywhere. At each such point, scalar products against a spanning finite list determine convergence of vectors. Both lists therefore span the full fiber almost everywhere on the piece, applying this argument to the generators and using the two compact spanning results. Their closed spherical spans contain all bounded measurable multiples of their elements by the spectral theorem, so these spans are the entire piece. No uniform inverse bound on a matrix of tests has been used.
+\end{proof}
+
+\section{Ranks of the measures}
+
+\begin{proof}[Proof of Theorem~\ref{th:main}, parts 2 and 3]
+Take $T=T_*$ and fix $O$, writing $\Sigma=\Sigma_O$, $\lambda_0=\lambda_O$, $b=\beta_T$ and $\nu=b_*\lambda_0$. An empty parameter piece gives the zero space by Lemma~\ref{lem:both}. In the other cases, disintegrate $\lambda_0$ over $\nu$ on the compact metric spaces, using \cite{Rok}. For almost every $y$ we have a probability measure supported on the finite fiber $b^{-1}(y)$. Write $D_y$ for the subset of positive weights $w_y(x)$.
+
+The mixed measures in Proposition~\ref{prop:pairing} are absolutely continuous with respect to $\nu$. Their matrix of densities, using arbitrary lifts of the points in $D_y$, is
+\begin{equation}\label{eq:matrix}
+         C_y\ \diag\big(p_r(x) w_y(x)\big)_{x\in D_y}\ C_y^* .
+\end{equation}
+Here the row $(r,P)$ evaluates $c_P$ on the points of the corresponding quotient and is zero on the other quotients. The products of entries descend to the quotient. One need not choose lifts measurably to evaluate the rank. The equality holds simultaneously for all entries by countability. By Proposition~\ref{prop:interpolation} the evaluation matrix has full column rank. In a finite submatrix containing a spanning list, the left matrix is injective and its adjoint surjective. Since the middle diagonal is invertible, the rank in \eqref{eq:matrix} is exactly $|D_y|$. This argument permits complex $p_r$ with no positivity assumption.
+
+It follows that $\nu$ represents the maximal type. Indeed a $\nu$-null Borel set has projection pairing to zero on the two lists, and also on all their spherical translates. Use here that $T$ generates the spherical action. Lemma~\ref{lem:both} makes its projection zero. Conversely if the projection of a set is zero, every mixed measure vanishes on every subset of it. The matrix of densities is then zero almost everywhere there, impossible on a set of positive $\nu$-measure by the rank calculation.
+
+In a spectral representation over $\nu$ the same matrix of densities is the matrix of scalar products between the two lists of fiber vectors. Each spans the fiber almost everywhere by Lemma~\ref{lem:both}, again using finite fiber dimension from the one-place generators. The rank is therefore exactly the Hilbert fiber dimension. Disintegrating $L^2(\Sigma,\lambda_0)$ gives fibers of this same dimension, the spaces of functions on $D_y$ with the conditional masses. Measurable orthonormal bases, obtained by Gram--Schmidt from countably many generating sections, give the asserted unitary equivalence for $T$.
+
+For precision concerning other places, apply the same finite-set argument to $T\cup\{v\}$. The compact parameter measures agree by Lemma~\ref{lem:coords}. Any expression of $T_{v,D}$ on $A$ as a polynomial in the generators at $T$ holds as a bounded operator on $\cH$. Hence the same polynomial identity holds almost everywhere on the parameter space by this larger finite-set calculation. Both sides are continuous and the quotient measure has full support, so it holds everywhere. Thus the equivalence constructed for $T$ already intertwines every place. It also follows that $\beta_T$ and $\beta$ have identical fibers. The joint spectrum is the full image by compactness and full support.
+
+Finally each fiber is finite. An atom in the image therefore comes from the finitely many atoms in that fiber, and its dimension is their number. The last paragraph of Section~\ref{sec:tori} identifies those atoms exactly with the pairs having finite joint centralizer.
+\end{proof}
+
+\section{The multiplicity on a family}\label{sec:degree}
+
+Fix a set $T_*$ as in Lemma~\ref{lem:finite}. For every family $a$ of Section~\ref{sec:tori} use the product of the coordinates \eqref{eq:torus}, choosing all maximal tori in common models at each place. Before passage to the product Weyl group $\mathcal W$, the image is a translated compact torus
+\[
+           Y_a=\{(b_v s_v^{d_v})_{v\in T_*}:s\in S_a\}.
+\]
+Here $s_v$ denotes the embedding in the chosen torus at $v$. This is an affine torus isomorphism onto $Y_a$, since the two consecutive powers determine $s$. Let $\pi$ be the map to the product of the Weyl quotients. Group the families by $\mathcal W$-orbits of their translated tori. Define
+\[
+          \Delta_a=\Stab_{\mathcal W}(Y_a)/\Fix_{\mathcal W}(Y_a)
+\]
+where the numerator preserves the set and the denominator fixes it pointwise. Write $\Gamma_a$ for the effective group on $S_a m_a$ of Lemma~\ref{lem:torus}. Use the pushforward $\mu_a$ by $\pi$ of translated probability Haar measure on $Y_a$.
+
+\begin{thm}\label{th:degree}
+Two $\mu_a$ are equal within a group of families and mutually singular between different groups. Their sum represents the maximal spherical spectral type. For any one group $\mathcal B$, the multiplicity almost everywhere for its measure is
+\begin{equation}\label{eq:count}
+                    \sum_{a\in\mathcal B}
+                             \frac{|\Delta_a|}{|\Gamma_a|}.
+\end{equation}
+Each quotient in the sum is an integer. In dimension zero its value is one.
+\end{thm}
+
+\begin{proof}
+Translated subtori are connected. Two such sets either coincide or their intersection is empty or has Haar measure zero in at least one of them. Indeed a nonempty intersection is a translate of the intersection subgroup, and a closed subgroup of positive Haar measure in a connected compact group must be the entire group. If dimensions differ then the intersection is null in the larger one. Apply this to the finitely many Weyl translates. The saturation of a lower-dimensional torus is null in a higher-dimensional one, even when the projected sets are nested. For equal dimensions positive intersection forces equality after translation by a Weyl element. This proves the measure assertions using Lemma~\ref{lem:torus} and Theorem~\ref{th:main}.
+
+For generic $y\in\pi(Y_a)$ in its own measure, the fiber in $Y_a$ consists of a free $\Delta_a$-orbit. Indeed remove intersections with Weyl translates other than $Y_a$ and the fixed sets of the nonidentity effective maps. These are null and their finite saturations within $Y_a$ are null. Haar measure on $Y_a$ is invariant under $\Delta_a$. Consequently disintegration here gives the uniform measure on this finite orbit, by averaging a test function over the effective group. Any equivalent measure gives positive mass to all these points almost everywhere, by reweighting the conditional measures with its positive density.
+
+Now pass through $S_a m_a\to X_{\rho,\phi}$. After removing another null set and its finite saturation, every equivalence class in this fiber has exactly $|\Gamma_a|$ representatives by Lemma~\ref{lem:torus}. They give just one conditional point after projection. Each such point retains positive conditional mass. The measure of the family is equivalent to this projected measure, so its count is unchanged. Distinct families give disjoint sets of parameters by construction. Within one group their projected measure types agree, hence they all contribute almost everywhere for that measure. This proves \eqref{eq:count} and integrality. The zero-dimensional calculation has both effective groups trivial.
+\end{proof}
+
+\paragraph{An elementary model of a collision.}
+On the compact two-torus let the order-two group interchange the coordinates. A full torus mapping to its quotient, with no prior parameter identification, has generic multiplicity two. A second family given by the diagonal has multiplicity one for its own measure. A third family concentrated at $(1,1)$ contributes one line at that point. At the atom the multiplicity is one, even though all three images contain it. If the first parameter family had already identified the two coordinates by the interchange, its generic multiplicity would instead be $2/2=1$. This is a measure example, with no assertion that a particular $G,X$ realizes all three families.
+
+\subsection*{A rotation family and an atom for $\SL_2$}
+
+Here is a collision realized by parameters. Take $X$ the smooth projective curve with affine equation $y^2=x^3-x$ over $\F_5$, and $G=\SL_2$, $L=\operatorname{PGL}_2\simeq\SO_3$. In this characteristic the trace form on $\mathfrak{sl}_2$ and its toral restriction are nondegenerate. Restriction of invariants is the rank-one computation with the determinant, since regular semisimple elements are dense and toral invariants are the even polynomials. A nonzero semisimple element has smooth torus centralizer, and the kernel line puts any nonzero nilpotent in a rational Borel radical. These verify the characteristic hypotheses.
+
+Adjoin $\sqrt x$ to the function field. Since $\operatorname{div}(x)=2(0,0)-2(\infty)$, this is unramified everywhere. Locally one removes a square of a uniformizer and takes the square root of a unit. The cover is geometrically connected, since a geometric square root would be a function with just a simple pole at infinity on a genus-one curve. Let $\epsilon$ be the associated sign character. It is $+1$ at $P=(1,0)$ and $-1$ at $Q=(2,1)$. Embed the sign group as rotations by zero and $\pi$ around one axis in $\SO_3$. Use this extension as reference, its geometric restriction as $\rho$, and the trivial triple. Then $J=H=\mathrm O_2$, embedded by $B\mapsto\diag(B,\det B)$, and $\theta=1$.
+
+For $K=\mathrm O(2)$ the rotation family is the circle modulo inversion. At a place $v$ it has rotation parameter $\epsilon(F_v)s^{d_v}$ up to inversion. The reflection component gives a single class. Its Weil image is the Klein four group generated by the geometric half-turn and a reflection in the displayed embedding. The joint centralizer is finite. On this class both $P$ and $Q$ give rotations of angle $\pi$. On the circle their values are $s$ and $-s$ up to inversion, so the two cannot both be half-turns. At $P$ alone, $s=-1$ meets the atom. It contributes zero mass there. The reflection component has mass $1/2$ in the probability measure of this geometric quotient.
+
+In fact the joint character of the reflection class has multiplicity one under Theorem~\ref{th:main}. Any other pair with the same values has trivial triple by the disjointness of $B_{v,O}$. Its defining three-dimensional representation is semisimple and has the same Frobenius polynomials as the indicated finite representation. It is \'etale. Indeed the powers of a degree-one Frobenius lie in a compact $\ell$-adic subgroup since the eigenvalues are roots of unity and the unipotent powers are bounded, and the geometric image is compact. More explicitly, the action of a generator extends from $\Z$ to $\wh\Z$ in the compact closure of its powers. The rational point splits the fundamental group sequence and the semidirect product relation extends by continuity. The characteristic polynomials give the traces on all finite extensions, so faithfulness of traces for semisimple sheaves \cite[Section 5.1]{EK} gives an isomorphism of the three-dimensional representations. The finite representation splits into three distinct orthogonal sign lines. Rescaling isomorphisms of these lines and changing one sign if necessary realizes the conjugacy in $\SO_3$. Thus there is just one parameter in the joint fiber.
+
+\section{Transfer of spherical support}
+
+\begin{cor}\label{cor:transfer}
+Let $G_1,G_2$ satisfy the hypotheses of Theorem~\ref{th:main} on the same curve. Let $r:L_1\to L_2$ be an algebraic homomorphism of dual groups. Applying $r$ at every place sends each character in the joint Hilbert spectrum of $G_1$ to a character in that of $G_2$. If a representing pair has image pair with finite joint centralizer in $L_2$, the target character is an eigencharacter in $L^2$. Distinct image pairs of this kind contribute distinct lines to the count even at the same character.
+\end{cor}
+\begin{proof}
+Apply $r$ to the Weil part and the triple of a representing pair. The image of the reductive Weil closure is reductive and the map is defined over a finite extension after coefficient transport. The semisimple part of every unshifted Frobenius has relatively compact powers, a property preserved by $r$. Formation of Jordan parts and of the cocharacter shift commutes with $r$. Apply Theorem~\ref{th:main} at the target.
+\end{proof}
+
+One can also test transfer of a \emph{measure class}. Use a common $T_*$ containing generating sets for both groups. On a source family, choose torus coordinates for the target containing the images of the source tori. Its projected distribution under $r$ is equivalent to the Weyl projection of Haar measure on the translated torus $r(Y_a)$, since a continuous surjection of compact groups pushes Haar probability to Haar probability. By the intersection argument of Theorem~\ref{th:degree}, this distribution is absolutely continuous with respect to the target maximal type exactly when $r(Y_a)$ agrees, up to a target product Weyl element, with a target translated torus. Otherwise it is singular with respect to that type. In particular pointwise transfer of support by itself does not supply a transfer operator between the two Hilbert spaces.
+
+\subsection*{Points for independent verification}
+
+The main geometric checks are the simultaneous evaluation argument in Proposition~\ref{prop:pairing} and the two perfect tensor operations in Lemma~\ref{lem:both}. The sign in Lemma~\ref{lem:sign} uses the unramified hypothesis on the whole curve. The proof of Theorem~\ref{th:main} needs a spanning family on both sides of the pairing and cannot infer a rank from a single trace. The finite algebra and examples accompanying this draft check individual steps. They do not verify the geometric trace inputs or the full proof.
+
+\begingroup\small
+\begin{thebibliography}{99}
+\setlength{\itemsep}{2pt}
+\bibitem{AT} J. Adams and O. Ta\"ibi, \href{https://arxiv.org/abs/1611.05956}{Galois and Cartan cohomology of real groups}, Section 3.
+\bibitem{Del} P. Deligne, \href{https://www.numdam.org/item/PMIHES_1980__52__137_0/}{La conjecture de Weil II}, Publ. Math. IH\'ES 52 (1980), 137--252.
+\bibitem{EK} H. Esnault and M. Kerz, \href{https://www.mi.fu-berlin.de/users/esnault/preprints/helene/103-110617.pdf}{Notes on Deligne's letter to Drinfeld dated March 5, 2007}, Sections 3 and 5.1.
+\bibitem{Laf} L. Lafforgue, \href{https://doi.org/10.1007/s002220100174}{Chtoucas de Drinfeld et correspondance de Langlands}, Invent. Math. 147 (2002), 1--241.
+\bibitem{GLR} D. Gaitsgory, V. Lafforgue and S. Raskin,
+\href{https://arxiv.org/abs/2603.26925}{Tempered vs generic automorphic functions and the canonical filtration on automorphic functions}, 2026.
+\bibitem{New} D. Gaitsgory, V. Lafforgue and S. Raskin,
+\href{https://arxiv.org/abs/2612.29494}{The unramified Arthur--Ramanujan conjecture}, 2026.
+\bibitem{Rat} OpenAI,
+\href{https://github.com/openai/math/blob/25d68c071b4859f800ddbe07a3d51f37830104d2/preprints/Rationality-of-the-Canonical-Unramified-Arthur-Filtration-September-24-2026/paper.pdf}{Rationality of the Canonical Unramified Arthur Filtration}, 24 September 2026, in particular Sections 4--7.
+\bibitem{Full} OpenAI,
+\href{https://github.com/openai/math/blob/25d68c071b4859f800ddbe07a3d51f37830104d2/preprints/The-Restricted-Geometric-Langlands-Equivalence-in-Positive-Characteristic-September-24-2026/paper.pdf}{The Restricted Geometric Langlands Equivalence in Positive Characteristic}, 24 September 2026.
+\bibitem{Proj} \href{https://github.com/arhancanli/langlands-research/blob/a2a10be/claims/projection.pdf}{The compact Arthur filtration and spectral projections}, companion research draft, 22 December 2026.
+\bibitem{Rok} M. Viana, \href{https://w3.impa.br/~viana/out/rokhlin.pdf}{Disintegration into conditional measures}, notes on Rokhlin's theorem.
+\bibitem{Xue} C. Xue,
+\href{https://epiga.episciences.org/6572}{Finiteness of cohomology groups of stacks of shtukas as modules over Hecke algebras, and applications}, \'Epijournal de G\'eom\'etrie Alg\'ebrique 4 (2020), Article 6.
+\end{thebibliography}
+\endgroup
+\end{document}

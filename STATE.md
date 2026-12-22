@@ -1,8 +1,10 @@
-# Langlands status, 22 December 2026, 09:13 Dubai
+# Langlands status, 22 December 2026, 09:40 Dubai
 
 These notes distinguish research proposals from formally replayed results. See [the research scope](PROGRAM.md) and the [arithmetic literature updates](GLOBAL.md).
 
 ## New candidates for review
+
+[Joint spherical multiplicities from Arthur parameters](claims/20261222-plancherel.md) proposes a [unitary description](claims/plancherel.pdf#page=2) of the discrete and continuous spectrum for split semisimple groups at hyperspecial level in the stated characteristic range. The [multiplicity formula](claims/plancherel.pdf#page=12) counts the symmetries of each family and distinguishes coincidences of different dimensions. The [transfer corollary](claims/plancherel.pdf#page=14) concerns joint spectral support. The geometric comparison and its inputs require independent review.
 
 [A global triple on the Hilbert spectrum](claims/20261222-enhancement.md) proposes a commuting Weil parameter and algebraic $\mathrm{SL}_2$ above every joint spherical character, including continuous spectral values and limits, for split semisimple groups over function fields at full finite level. The [statement](claims/enhancement.pdf#page=2) is existential over each spherical character. It adapts a recent cuspidal argument, with the changes to specialization and its external inputs still requiring review.
 
