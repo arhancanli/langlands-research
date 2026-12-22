@@ -1,7 +1,7 @@
 Lean (version 4.35.0, arm64-apple-darwin24.6.0, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)
 56a005855ea17e0b0958f73ec801ae140b0a1679
-Compiled 534 source modules, selected 2430 theorems
-Replaying 86393 declarations from an empty kernel at trust level 0
+Compiled 548 source modules, selected 2485 theorems
+Replaying 86637 declarations from an empty kernel at trust level 0
 Axioms [Classical.choice, Quot.sound, propext]
 PASS QV.Angular.ClassData.rapid
 PASS QV.Angular.Classes.abs_conv
@@ -683,6 +683,61 @@ PASS QV.Exchange.quotient_product
 PASS QV.Exchange.recover
 PASS QV.Exchange.replacement
 PASS QV.Exchange.simultaneous
+PASS QV.Exterior.basic_mem
+PASS QV.Exterior.blade_alt
+PASS QV.Exterior.blade_entry
+PASS QV.Exterior.blade_flip
+PASS QV.Exterior.block_classification
+PASS QV.Exterior.change_tip
+PASS QV.Exterior.construct
+PASS QV.Exterior.expand
+PASS QV.Exterior.extract
+PASS QV.Exterior.finite_if_infinite
+PASS QV.Exterior.finite_orbit_test
+PASS QV.Exterior.first_pass
+PASS QV.Exterior.forced_exception
+PASS QV.Exterior.fourWindows
+PASS QV.Exterior.four_spare
+PASS QV.Exterior.from_blades
+PASS QV.Exterior.from_upper
+PASS QV.Exterior.impossible_1_3
+PASS QV.Exterior.impossible_3_11
+PASS QV.Exterior.impossible_3_5
+PASS QV.Exterior.impossible_3_7
+PASS QV.Exterior.impossible_3_9
+PASS QV.Exterior.irreducible
+PASS QV.Exterior.iterate_shift
+PASS QV.Exterior.make_finite
+PASS QV.Exterior.no_fixed_difference
+PASS QV.Exterior.no_inner_two
+PASS QV.Exterior.other_other
+PASS QV.Exterior.paired
+PASS QV.Exterior.pattern_of_finite
+PASS QV.Exterior.pile_add
+PASS QV.Exterior.pile_dot
+PASS QV.Exterior.pile_dozen
+PASS QV.Exterior.pile_run
+PASS QV.Exterior.prior_succ
+PASS QV.Exterior.prior_zero
+PASS QV.Exterior.regular_square
+PASS QV.Exterior.reverse_mem
+PASS QV.Exterior.sl4_exterior
+PASS QV.Exterior.span_all
+PASS QV.Exterior.step_alt
+PASS QV.Exterior.step_entry
+PASS QV.Exterior.step_mem
+PASS QV.Exterior.step_one
+PASS QV.Exterior.step_three
+PASS QV.Exterior.step_two
+PASS QV.Exterior.sum_entry
+PASS QV.Exterior.test_pass
+PASS QV.Exterior.tip_mem
+PASS QV.Exterior.win_bound
+PASS QV.Exterior.win_join
+PASS QV.Exterior.win_piled
+PASS QV.Exterior.win_shift
+PASS QV.Exterior.zero_partition
+PASS QV.Exterior.zero_test
 PASS QV.Fiber.attained
 PASS QV.Fiber.central_order
 PASS QV.Fiber.count_pairs

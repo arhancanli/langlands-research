@@ -761,6 +761,17 @@ translate -100000001 m 3 residue abs 0.01496339 cutoffs (8, 42, 84) errors ['1.0
 translate 1000000000000000000000001 m 3 residue abs 0.01496339 cutoffs (8, 42, 84) errors ['2.6643', '1.56777e-39', '1.04543e-57'] filter value error 1.61542e-56 log reciprocal 62.9411 wrong turn log cost 2.92433e+25 missing height log drift -331.572
 translate -1000000000000000000000001 m 2 residue abs 0.02742657 cutoffs (8, 42, 84) errors ['9.04946', '6.38133e-54', '9.78476e-56'] filter value error 3.44739e-55 log reciprocal 62.3409 wrong turn log cost 2.92433e+25 missing height log drift -221.048
 PASS
+## check_wedge.py
+Explicit supports through u = 100: 4950 pairs, 4849 positive
+Occupied-site search through u = 12: 66 pairs, 13250 states
+No prefix at position 3 for steps 1 3
+No prefix at position 5 for steps 3 5
+No prefix at position 9 for steps 3 7
+No prefix at position 9 for steps 3 9
+No prefix at position 39 for steps 3 11
+Pair sums on ordered quartets: 66045 cases, 62322 regular
+Transvection differences over F_2: 1536 checks
+Transvection differences over F_3: 17496 checks
 ## check_wild.py
 Residue degree checks 204 Frobenius iterates 432
 Failures after dropping the fixed-field hypothesis 856

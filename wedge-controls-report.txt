@@ -1,0 +1,10 @@
+Explicit supports through u = 100: 4950 pairs, 4849 positive
+Occupied-site search through u = 12: 66 pairs, 13250 states
+No prefix at position 3 for steps 1 3
+No prefix at position 5 for steps 3 5
+No prefix at position 9 for steps 3 7
+No prefix at position 9 for steps 3 9
+No prefix at position 39 for steps 3 11
+Pair sums on ordered quartets: 66045 cases, 62322 regular
+Transvection differences over F_2: 1536 checks
+Transvection differences over F_3: 17496 checks

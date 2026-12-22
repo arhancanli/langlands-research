@@ -1,8 +1,10 @@
-# Langlands status, 23 December 2026, 01:29 Dubai
+# Langlands status, 23 December 2026, 02:08 Dubai
 
 These notes distinguish research proposals from formally replayed results. See [the research scope](PROGRAM.md) and the [arithmetic literature updates](GLOBAL.md).
 
 ## New candidates for review
+
+[The exterior-square test in rank five](claims/20261223-wedge.md) proposes two exclusions for a line in rank five. One uses a pole of the exterior square. The other uses first moments and a block test. Lean proves the exact test for symmetric quartets. Consecutive centered fives remain outside both arguments.
 
 [Symmetric powers in rank three](claims/20261223-triangle.md) proposes tensor transfers for products of symmetric powers over imaginary CM fields with an interval tiling at each embedding, uniformly over Galois extensions after one odd-degree step. The paper also proposes a positive-density monodromy comparison and exponent bounds, including 5/22 in the eligible ternary square case. Lean verifies the exact test on ternary weights. The global results remain under review.
 
