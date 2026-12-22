@@ -1,0 +1,572 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=29mm,top=27mm,bottom=27mm,headheight=14pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs,xcolor,fancyhdr,microtype,enumitem}
+\definecolor{ink}{HTML}{172940}
+\definecolor{teal}{HTML}{086A68}
+\usepackage[colorlinks=true,linkcolor=teal,urlcolor=teal,citecolor=teal,pdftitle={Potential automorphy with arbitrary determinant},pdfauthor={Research draft}]{hyperref}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\footnotesize\color{teal}\textsc{Langlands research}\enspace / \enspace Number fields}
+\fancyhead[R]{\footnotesize\color{ink}Review draft \enspace 22 December 2026}
+\fancyfoot[L]{\footnotesize\color{ink}Potential automorphy with arbitrary determinant}
+\fancyfoot[R]{\footnotesize\color{ink}\thepage}
+\renewcommand{\headrulewidth}{0.35pt}
+\setlength{\parskip}{3pt}
+\setlength{\parindent}{1em}
+\setlist{itemsep=3pt,topsep=4pt,leftmargin=1.6em}
+\setlength{\emergencystretch}{1.8em}
+\allowdisplaybreaks[2]
+\newtheorem{thm}{Theorem}
+\newtheorem{lem}[thm]{Lemma}
+\newtheorem{cor}[thm]{Corollary}
+\newtheorem{prop}[thm]{Proposition}
+\newcommand{\A}{\mathbb A}
+\newcommand{\C}{\mathbb C}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\OO}{\mathcal O}
+\newcommand{\GL}{\mathrm{GL}}
+\newcommand{\authnote}[1]{{\small\noindent\color{teal}#1\par}}
+\newcommand{\F}{\mathbb F}
+\newcommand{\SL}{\mathrm{SL}}
+\newcommand{\SO}{\mathrm{SO}}
+\newcommand{\Sp}{\mathrm{Sp}}
+\newcommand{\cusp}{\mathrm{cusp}}
+\newcommand{\disc}{\mathrm{disc}}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\LL}{\mathcal L}
+\newcommand{\bC}{\mathcal C}
+\newcommand{\U}{\mathbb U}
+\newcommand{\Spec}{\operatorname{Spec}}
+\newcommand{\Hom}{\operatorname{Hom}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\rank}{\operatorname{rk}}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\cO}{\mathcal O}
+\newcommand{\inv}{^{-1}}
+\newcommand{\mt}{\mathfrak m}
+\newcommand{\Frob}{\operatorname{Frob}}
+\newcommand{\ch}{\operatorname{ch}}
+\newcommand{\Tr}{\operatorname{tr}}
+\newcommand{\vol}{\operatorname{vol}}
+\newcommand{\wh}{\widehat}
+\begin{document}
+\begin{center}
+{\Large\bfseries\color{ink}Potential automorphy with arbitrary determinant\par}
+\medskip
+{\small\color{teal}Real branches in a cyclic quotient and a smooth model for a convolution}
+\end{center}
+\authnote{Research draft for independent review, 22 December 2026. This is a proposed proof. It uses two earlier drafts and retains hypotheses on gaps and monodromy.}
+
+\begin{abstract}
+An integral specialization approach to potential automorphy requires control of every orbit above the pole of a parameter. We propose to allow a cyclic determinant of any bounded order on the comparison module. Different complex conjugations can supply real points on different orbits. A quotient of order at most two controls this argument, even for arbitrarily large even determinants. The geometric input is a canonical hypergeometric convolution. We give a smooth projective model for the requisite part of its cohomology using a toric compactification and power covers. The proposed application gives simultaneous potential automorphy in the original ranks under a reciprocal-root condition, separated Hodge labels and independent special linear images for each system and its ground conjugate. For rank five we treat the dependent projective images separately. Together with a partition result and an earlier first-moment argument, this gives a proposed all-prime irreducibility theorem for regular algebraic cusps without ordinary essential self-duality when all the gaps are at least four.
+\end{abstract}
+
+\newcommand{\eps}{\varepsilon}
+\newcommand{\cbar}{\overline c}
+\newcommand{\Ind}{\operatorname{Ind}}
+\newcommand{\Gal}{\operatorname{Gal}}
+\newcommand{\SU}{\mathrm{SU}}
+\newcommand{\Sym}{\operatorname{Sym}}
+\newcommand{\GU}{\mathrm{GU}}
+\newcommand{\Et}{\mathrm{\acute et}}
+\newcommand{\bH}{\mathcal H}
+\newcommand{\Gm}{\mathbf G_m}
+\newcommand{\rbar}{\overline r}
+\newcommand{\Qcm}{\Q^{\rm cm}}
+\newcommand{\olQ}{\overline{\Q}}
+
+\section{Statements}
+
+Let $F$ be an imaginary CM field, $c$ a complex conjugation of $\olQ$ and $G_L$ the absolute Galois group of $L$. Use geometric Frobenius and $c_p=\eps_p^{-1}$, with labelled Hodge--Tate number one. For a regular algebraic cusp of rank $n$ use the arithmetic twist $|\det|^{(1-n)/2}$ before local reciprocity. Matching means agreement of good polynomials outside finitely many places.
+
+\begin{thm}\label{main}
+Let $\mathcal R$ be a regular weakly compatible system on $G_F$ as in \cite[\S5.1]{BLGGT}, of rank $n\ge3$. Suppose that
+\begin{enumerate}
+\item at each good finite place $v$ and each complex coefficient embedding the roots satisfy
+\[
+                  \{\overline\alpha\}=\{q_v^w/\alpha\}
+\]
+as multisets for a fixed integer $w$, with $q_v$ the residue size,
+\item at each embedding of $F$ the gaps between consecutive Hodge--Tate numbers are at least $n$,
+\item at one coefficient place the connected derived group of the ordered pair $(r,r^c)$ contains $\SL_n\times\SL_n$.
+\end{enumerate}
+There exists a finite Galois CM extension $Z/F$ on which the system matches a regular algebraic cuspidal automorphic representation of $\GL_n(\A_Z)$. For a finite list of such systems, possibly of different ranks or weights, $Z$ can be chosen in common.
+\end{thm}
+
+Here $r^c$ changes the ground by conjugation, keeping the coefficients fixed. There is no requirement of mutual independence between systems. We do not assert disjointness from an arbitrary field. A finite CM extension in the determinant argument can intersect previously specified fields. The conclusion concerns a cusp of rank $n$ itself. Compare the automorphic tensor product of \cite[Thm.~5.25]{Mat} and the discussion in \cite[\S1]{Rim}.
+
+\begin{thm}\label{split}
+In \cite[Thm.~2]{Carve}, the determinant normalization and comparison-prime condition in part (3) may be dropped altogether. Retain the hypotheses of the transport theorem there, the reciprocal and unitary normalization of the ambient cusp, the weight test on repeated ranks and the independence and gap tests in part (2).
+\end{thm}
+
+\begin{cor}\label{plane}
+Let $\pi$ be a regular algebraic cusp over $F$ of rank five. A semisimple attachment cannot split as a plane $U$ and a three-space $V$ under the following hypotheses.
+\begin{enumerate}
+\item The connected derived groups on $(U,V)$ and $(V,V^c)$ are respectively $\SL_2\times\SL_3$ and $\SL_3\times\SL_3$.
+\item At each embedding remove any pair of the five labels with sum the label of $\det U$. Every triple left in this way has consecutive gaps at least three.
+\end{enumerate}
+\end{cor}
+
+Indeed the reduction to the hypotheses about weak systems and unitary normalization is given in \cite[\S3.1]{Carve}. There are no repeated ranks and no line. In particular this argument needs neither a cube root of a Hecke character nor a restriction on the field generated by the good coefficients.
+
+\paragraph{Rank five.} In \S\ref{other} we remove the conjugate-image hypothesis from Corollary~\ref{plane}. Theorem~\ref{glfive} applies to the original cusp at all coefficient primes, with gaps at least four and no ordinary essential self-duality.
+
+\paragraph{Plan.}
+After a Hecke twist the desired determinant on a rank-$n$ ordinary comparison would be $c_p^k$, $k=n(n-1)/2$. What we can achieve on reduction is $ \cbar_p^k\delta$ for a character $\delta$ of bounded order dividing $p+1$. We choose a family with that much geometric determinant. We first explain how to obtain the bound, then why all pole orbits can be treated, then construct the family. The ordinary automorphy step has to allow these determinants as well.
+
+\section{Bounding the residual determinant}
+
+\subsection{One prime and finitely many orders}
+
+Normalize the weight to $n-1$ for each large piece by an algebraic Hecke twist of weight $n-1-w$. This requires no root of the determinant. Assign any integers at one side of each complex pair of embeddings and the complementary integers at the other side. The constant sum suffices for the usual principal-ray-ideal construction \cite[\S8.2]{Rim}. Include these finitely many characters in the fields specified for complex conjugation. For Theorem~\ref{split} use the full system before twisting its pieces, as in \cite[\S4.1]{Carve}. A large piece there means a block of dimension at least three.
+
+Choose a fixed normal field $M$ containing the normal closure of $F$, the fields of good coefficients, the determinant characters used in transport, and the chosen twists. Let $S$ be the set of primes dividing $2$ or any large rank, and choose integers $b_t$ for $t\in S$ large enough that
+\[
+       b_2\ge 1+\max_n v_2(n),\qquad
+       P=\prod_{t\in S}t^{b_t},\qquad
+       M\cap\Q(\mu_{S^\infty})\subset\Q(\zeta_P).
+\]
+Here the cyclotomic union uses the orders supported on $S$, and take all $b_t\ge1$. Such choices exist by finiteness. Enlarge $M$ by $\zeta_P$ and choose a fresh prime $l>100\max_n n^2$ unramified there and prime to $P$. Put $d=lP$. Choose the arithmetic Frobenius of $p$ to act by complex conjugation on $M(\zeta_l)$ and by the exponent $-1+P$ modulo $P\prod_{t\in S}t$. These conditions are compatible by the intersection choice and total ramification at $l$. They give
+\[
+                    d\mid p+1,\qquad v_t(p+1)=b_t\quad(t\in S).
+\]
+Take $p$ arbitrarily large in the density-one set for the ambient rational system of \cite[Prop.~5.2.2]{BLGGT}, using Chebotarev. All bounds below can be imposed in advance. In particular the finitely many possible geometric families have fixed $n,d,e$ with $e\mid P$. We may take $p>2((2n)^4+1)$ and impose the Fontaine--Laffaille and binary bounds in \cite[\S4]{Carve}.
+
+Let $K_0$ be the normal closure of $F(\zeta_d)$, a CM field. Write $r$ for the chosen normalized block at $p$. We use the following consequences of \cite[\S3]{Rim} and \cite[\S\S2,4]{Carve}.
+\begin{itemize}
+\item The reduction is absolutely irreducible, defined over $\F_{p^2}$, with a Hermitian form of multiplier $\cbar_p^{n-1}$. On $G_{K_0(\zeta_p)}$ the two reductions $\rbar,\rbar^c$ have joint image containing $\SU_n(\F_p)^2$.
+\item There is an element fixing $K_0$ acting by scalars on all the translated reductions, with cyclotomic value of arbitrarily large order. This includes the planes of Theorem~\ref{split} before induction.
+\item At $p$, after finite local restriction, $r^c\sim r^\vee c_p^{n-1}$ on crystalline lifting components. The same calculation works before normalization with exponent $w$.
+\end{itemize}
+For precision, the input to the first assertion is the rational sum of all translates and coefficient embeddings on the normal closure of $F$. A single irreducible system in Theorem~\ref{main} uses the same torus argument as a single block in \cite[Thm.~1]{Carve}. The ordered pair retains both special linear factors. The conjugation choice gives the coefficient Frobenius duality by the good polynomials. For the split theorem identify the dual blocks by rank and determinant before twisting. The hyperspecial projections of the indicated two factors are independent. A factor orbit of length greater than one would have residual order too large for a unitary group over $\F_p$. A length-one split group would give a self-dual natural module, impossible here. These are the only projections needed. The same argument with all systems in the rational sum supplies the simultaneous scalar by removing the simply connected coordinate. The fixed cyclotomic enlargement to $K_0$ leaves the perfect groups unchanged. The local assertion uses the rotation of the rows of tame inertia exponents over the unramified quadratic ground completions. It uses the Hermitian comparison, without any determinant equation.
+
+\subsection{The character that remains}
+
+The character $\delta_0=\det\rbar/\cbar_p^k$ takes values of order dividing $p+1$ by the multiplier. Split it into its $S$-primary part and its prime-to-$S$ part. On the second part raising to the $n$th power is bijective. Twist $r$ by the finite Teichm\"uller lift of an inverse $n$th root of that part. Continuing to write $r$ for the result, we have
+\begin{equation}\label{norm}
+      \det\rbar=\cbar_p^k\delta,\qquad \delta^P=1,
+      \qquad \text{Hermitian multiplier } \cbar_p^{n-1}.
+\end{equation}
+This twist has norm one on reduction, is killed by finite local restriction and leaves all the labelled gaps unchanged. On the cyclotomic kernel the joint special unitary groups remain, by taking commutators. The element giving scalars still acts by scalars. The ratio of any two for translates of this block has order dividing $nP$ by \eqref{norm}.
+
+Let $\Qcm$ be the compositum of all CM fields in $\olQ$ and $\Gamma=G_{\Qcm}$. We claim that
+\begin{equation}\label{cm}
+           \Gamma=\overline{\langle c'c\mid c'\ \text{a complex conjugation}\rangle}.
+\end{equation}
+Indeed the subgroup on the right is normal since all products of two complex conjugations belong to it. On the quotient all complex conjugations agree. Thus any finite Galois subfield of its fixed field is totally real or has a central complex conjugation of order two with totally real fixed field, hence is CM. Conversely the normal closure of a CM field is CM, and all complex conjugations agree there. Totally real fields are contained in CM fields. This proves \eqref{cm}.
+
+Over $K_0$ restrict every $\delta$ to $\Gamma$ and let $J=\delta(\Gamma)$, with a separate $J$ for each block. Enlarge $K_0$ by the fixed fields of the kernels of $\delta\bmod J$ and take the normal closure. This gives a Galois CM field $K$ inside $\Qcm$ with
+\begin{equation}\label{minimum}
+                       \delta(G_K)=\delta(\Gamma)=J .
+\end{equation}
+The extension over $K_0$ is abelian of bounded degree. Indeed the characters have orders dividing $P$ and at most $[K_0:\Q]$ conjugates each. The perfect images persist. A bounded power restores the scalar fixing $K$, with order still as large as needed. We still have $\zeta_p\notin K$ for large $p$, since $K_0$ is unramified at $p$. The degree bound also gives arbitrarily large residual cyclotomic order over $K$.
+
+If $J=1$, twist on $G_K$ by a ray character of order $2^{1+v_2(n)}$ ramified at a single fresh place over a rational prime split in $K$, with full order on inertia. Use the class representatives, units and splitting in the Kummer extension in \cite[\S6.1]{Rim}. The twist has norm one on reduction and its $n$th power is quadratic. Update $\delta$ accordingly. For $g$ in that inertia with nontrivial quadratic value, $gcg^{-1}c$ has the same value, since the conjugate place is unramified. This proves \eqref{minimum} with $|J|=2$ in this case. No further extension is required. Thus from now on for each block
+\[
+               e=|J|>1,\qquad e\mid P,\qquad J=\mu_e\subset\F_{p^2}^\times .
+\]
+All new finite twists will be removed at the end. For the twists defined over $K$ the scalar-ratio assertion still holds by the determinant equation on $G_K$ and its conjugates.
+
+\section{Real representatives above a pole}\label{branches}
+
+\subsection{A cyclic quotient}
+Put $S_c=\{c'c\}$ as $c'$ runs over complex conjugations. This set contains the identity. For $s\in S_c$ one has $csc=s^{-1}$. Since $J$ is abelian and $S_c$ topologically generates $\Gamma$,
+\begin{equation}\label{anti}
+                 \delta(cgc)=\delta(g)^{-1}\quad(g\in\Gamma).
+\end{equation}
+Also every element of $J$ can be written $\delta(s)z^2$ with $s\in S_c$ and $z\in J$. Indeed $J/J^2$ has order at most two, and the images of $S_c$ generate it. In the nontrivial case one of those images is the nonidentity class, and the identity class is represented by $cc$. This is the reason for reducing the determinant image as in \eqref{minimum}.
+
+\subsection{The pairs of markings}
+The source sheaf constructed in the next section has a pole of the parameter $v$ at infinity, regular unipotent local monodromy there, and tangential flag characters $1,c_p,\ldots,c_p^{n-1}$. Its reduction is Hermitian of multiplier $\cbar_p^{n-1}$, with geometric image
+\[
+           H_e=\{g\in{\rm U}_n(\F_p)\mid \det g\in J\}.
+\]
+Here the group is the isometry group of an $n$-space over $\F_{p^2}$. A marking is an isometry to the target $\rbar$ such that its determinant, relative to a chosen determinant identification, lies in $J$. This prescription is transported over the base since the two determinant characters have the same $e$th power. At infinity the source determinant is $\cbar_p^k$, so the determinant of a marking changes by precisely $\delta$ under the tangential arithmetic action.
+
+Use a restriction of scalars from $K$ to $K^+$ and the line $v=u+b,\ v'=u+b^c$ with integral $b\ne b^c$. Over the geometric tangent at $u=\infty$ there are two factors. Identify their marking sets via $c$, choosing the determinant references compatibly. In these coordinates $c$ swaps the two entries. Use the splitting at the tangent keeping all fractional powers of $1/u$ fixed. The leading term in the change to $1/v$ is one. The induced action of $g\in G_K$ on the two determinant labels is
+\[
+                  (z_1,z_2)\longmapsto
+                 (\delta(g)z_1,\delta(cgc)z_2).
+\]
+In particular $\Gamma$ multiplies the ratio by all squares in $J$. For $c'=sc$ the condition for a fixed pair on determinants is $z_1=\delta(s)z_2$. We can therefore move every pair of labels to a pair fixed by some $c'$. When $e$ is even the required real embedding can depend on the original pair.
+
+\begin{lem}\label{real}
+Every arithmetic orbit on the pairs of tangential markings has a representative fixed by some complex conjugation. The same holds for the inertia orbits giving the geometric points above infinity on the normalization.
+\end{lem}
+\begin{proof}
+On $G_{K(\zeta_p)}$ the two source actions at infinity are jointly a $p$-group by their flag characters. The target image contains $\SU_n(\F_p)^2$, a perfect subgroup. Passage to the joint kernel of the source actions preserves this subgroup, since the quotient lost is a $p$-group. Thus we can move arbitrarily within the fibre of any pair of determinant labels, by independent left multiplication. This argument does not require that the target determinant pair be independent.
+
+First move the labels as above. At the resulting labels choose an arbitrary second marking and take its transform under $c'$ for the first. This gives exactly the first prescribed label and an actual fixed pair since $c'$ has order two and exchanges the factors. The preceding fibre argument reaches this pair. Finally the points on the normalization over infinity are the inertia orbits on a geometric tangential fibre by the description of covers over a strictly henselian trait. Passing to these orbits preserves the conclusion.
+\end{proof}
+
+The same proof works over every further CM field retaining the two perfect images on the cyclotomic kernel. Indeed its absolute Galois group still contains $\Gamma$, and every complex conjugation still induces the same involution on that field. This will allow sequential integral specializations.
+
+\section{A comparison family with determinant of order $e$}
+
+\subsection{The convolution}
+Use the positive representatives
+\begin{equation}\label{list}
+              a_1,\ldots,a_n=1,2,\ldots,n-1,d/e-k ,
+              \qquad \sum a_i=d/e .
+\end{equation}
+They are nonzero, distinct and strictly less than $d/2$, since $e\ge2$ and $d/e\ge l$. Write $\rho_i$ for the characters of $\mu_d$ with these exponents. Use the canonical sheaf
+\[
+          \bH=H^{\rm can}(1,\ldots,1;\rho_1,\ldots,\rho_n),
+                    \qquad x=1/(1-v)
+\]
+on the line with $x=0,1,\infty$ deleted. We use \cite[pp.~94--95]{Kat} and \cite[\S8]{ESDE} for canonical convolution, local monodromy and geometric irreducibility. For the trivial first character the negative Jacobi sum is one. Thus the fibre is the compactly supported cohomology in degree $n-1$ of
+\begin{equation}\label{variety}
+              \prod_i t_i=x,\qquad t_i\in\Gm\setminus\{1\}
+\end{equation}
+with the tensor product of the Kummer systems $\rho_i(1-t_i)$. This convention uses zero extension at $1$. The trace is $(-1)^{n-1}$ times the sum of the character products. The sheaf is lisse on the indicated open over the cyclotomic integers with $d$ and the coefficient prime inverted.
+
+At $x=0$ there is one unipotent block. At $x=\infty$ there are $n$ distinct characters of orders dividing $d$, up to inversion according to the local generator. At $x=1$ there is a pseudoreflection whose determinant has order $e$, so it has finite order $e$. In the $v$ coordinate both finite punctures $0,1$ therefore have finite monodromy. Only $v=\infty$ has infinite unipotent monodromy. The geometric monodromy contains $\SL_n$ in characteristic zero. Indeed the group is primitive since a power of the regular unipotent would preserve every summand in any imprimitivity system, which is impossible for a single Jordan block. It is infinite even modulo scalars. The inverse symmetry after a common scalar shift in \cite[Thm.~6.5]{BH} would require a shift squaring to one by the first list, and would then require the second list to be negation invariant, contrary to \eqref{list}. Thus the special linear alternative holds. Here the classical group is identified by its rigid local data, equivalently by the hypergeometric companion matrix description in \cite[\S3]{BH}.
+
+\subsection{A smooth projective realization}\label{model}
+We give details, since this time \eqref{list} need not give a summand of the usual Dwork hypersurface. Work over $x\ne0,1$ with $d$ invertible. Compactify the torus of \eqref{variety} using the following explicit smooth complete fan. Use cyclic indices $0,\ldots,n-1$ for variables $s_i$ up to common scale. The $t_i$ are successive ratios $s_i/s_{i-1}$ times constants of product $x$. For an ordering $\pi$ of the $s$-indices take the cone
+\[
+         z_{\pi(0)}\le z_{\pi(1)}\le\cdots\le z_{\pi(n-1)}
+                          \pmod{\R(1,\ldots,1)}
+\]
+in the cocharacter lattice tensored with $\R$. These are the cones of the normal fan of the permutohedron. They are smooth because successive differences give an integral basis of the dual lattice. All the $t_i$ extend to maps to $\mathbf P^1$, since their valuations have constant weak sign on a cone. A ray is represented by the indicator of a nonempty proper subset of the cyclic indices. The orders of each $t_i$ along it belong to $\{-1,0,1\}$.
+
+The divisors $t_i=1$ and the toric boundary have relative simple normal crossings. On an orbit of the fan the ratios which can take a nonzero finite value are precisely edges joining indices in the same equal-value block of the cone interior. Any proper subset of the cycle edges is a forest. Its ratios within the blocks are independent primitive torus coordinates, since one may extend the forest to a tree within each block and solve for the coordinates along that tree up to common scale in the block. All edges can never satisfy $t_i=1$ at once since $x\ne1$. Thus the required equations are transverse on each orbit, which proves the assertion including intersections with the boundary.
+
+Take the full cover adjoining $d$th roots of all $t_i$. It can be a disjoint union after adjoining $x^{1/d}$. On each component it is the power map on the torus up to translation and extends on the same fan. In the standard affine charts the finite map is the $d$th power on each coordinate up to units after that \'etale change of base. The resulting space is smooth and proper. Write $z_i^d=t_i$ on this cover. Further adjoin $y_i^d=1-z_i^d$ by pulling back the Fermat curve over each $\mathbf P^1_{z_i}$. At infinity its equation in the other chart is $(y_i/z_i)^d=z_i^{-d}-1$, so there is no branching there. Its simple branch divisors $z_i^d=1$ have the same transversality just proved. Locally the simultaneous covers replace independent coordinates by $d$th powers, up to \'etale factors. Consequently the whole finite cover of the projective toric space is smooth and projective over the indicated open. Equivalently one may construct it by normalization, using the chart descriptions for descent. Scaling the roots gives the action of $\mu_d^{2n}$, including its permutations of connected components.
+
+Take the character trivial on the roots of the $t_i$ and of exponents $a_i$ on the other roots, with the convention giving \eqref{variety}. On each divisor $t_i=1$ its local character is nontrivial. At a toric ray its exponent up to sign is
+\[
+                       \sum_{\operatorname{ord}(t_i)=-1}a_i .
+\]
+Indeed only a pole of $t_i$ contributes to the order of $1-t_i$ at the generic point. The sum is nonempty by the cyclic binary description of a ray and is between $1$ and $d/e<d$. Hence the character is nontrivial on inertia along every boundary component. At a crossing the stabilizer contains the local inertia of each incident divisor, by the same power charts. The character component of the finite pushforward therefore has zero stalk on the boundary, and on the open is exactly the prescribed Kummer system. Finite proper pushforward proves that the character part of the projective cohomology in degree $n-1$ realizes $\bH$. This argument also proves the assertion in good positive characteristic.
+
+\subsection{Hodge numbers, pairing and determinant}
+
+The complex variations in this summand have consecutive Hodge numbers, each of multiplicity one. Indeed the summand is a polarizable complex variation of weight $n-1$ by the projective realization. Apply \cite[Props.~2.2--2.6 and Thm.~1]{Fed} to the rigid hypergeometric local system, taking the repeated parameters zero and the others distinct in $(0,1)$. The integers in the formula for the Hodge numbers are $n-j$ in increasing order of the nonzero parameters, up to a uniform shift and the choice of the two punctures. One may interchange zero and infinity or dualize to use this convention. The same computation holds after any unit multiplication of the residues. A shift is impossible for a degree $n-1$ summand with $n$ consecutive jumps in $[0,n-1]$. Thus the labelled Hodge--Tate list at a good lift at $p$ is $0,\ldots,n-1$ by comparison.
+
+Poincar\'e duality, or the primitive polarization, pairs opposite characters with multiplier $c_p^{n-1}$. Indeed cup product pairs the full character summand with its inverse perfectly. Coefficient conjugation at $p$ interchanges them since $p\equiv-1\bmod d$. Rescale a skew-Hermitian form by a trace-zero scalar if necessary. This gives a Hermitian form with the asserted multiplier on our rank-$n$ sheaf.
+
+At $x=0$ the bottom invariant line is trivial arithmetically by the computation of \cite[p.~95]{Kat}. For detail, the canonical sheaf on $\Gm$ extended by its invariants at $1$ has trivial one-dimensional first compactly supported cohomology. Extending also at zero injects its invariant stalk there into this group by excision, since there are no compactly supported global sections of the resulting middle extension on the affine line. The stalk has dimension one. Conjugation on the nilpotent logarithm scales by $\eps_p$, giving successive characters $1,c_p,\ldots,c_p^{n-1}$ on the tangential flag. Passing to the $v$ coordinate does not change them, since changing the tangent acts on the graded pieces through trivial inertia. It follows that
+\begin{equation}\label{familydet}
+                 \det\bH=c_p^k\kappa,\qquad \kappa^e=1.
+\end{equation}
+Indeed the geometric determinant has order $e$ by the local monodromies, and the constant remaining $e$th power is computed at the tangent.
+
+\subsection{Geometric image on reduction}
+The proof of \cite[\S4.3]{Rim} applies with $e$ in place of two. We spell out the needed steps. The projective model furnishes a Betti lattice over the cyclotomic integers after inverting finitely many primes. On the determinant kernel the connected Zariski closure is $\SL_n$. The span of the conjugates of the logarithm of the regular unipotent is all of $\mathfrak{sl}_n$ by simplicity. Choose $n^2-1$ conjugates giving a basis. Outside finitely many primes the lattice, pairing, logarithm and basis have good reduction after a fixed localization, using the finite projectors and comparison. In particular the Hermitian pairing is nondegenerate on reduction. All choices can be made before $p$ for the finitely many divisors $e$.
+
+The product of the exponentials of these reduced conjugates with coefficients independently ranging in $\F_p$ lies in the residual determinant kernel by integer powering. The polynomial map has full differential at zero. A full-size minor is nonzero except on $O(p^{n^2-2})$ rational points by the polynomial zero bound. Project to the entries of that minor. In each fibre the points where the minor is nonzero are isolated and their number is bounded independently of $p$ by B\'ezout. Hence the residual determinant kernel has order at least a fixed positive multiple of $p^{n^2-1}$. It has bounded index in $\SU_n(\F_p)$ and therefore equals it for large $p$, by perfectness and projective simplicity applied to the action on cosets. The geometric determinant still has order $e$. This gives $H_e$.
+
+\section{Local choices for the parameter}
+
+\subsection{At the coefficient prime}
+For $x$ of good reduction the construction in \S\ref{model} is smooth and projective, so the summand is crystalline. Its crystalline Frobenius roots are the roots at the same finite-field point of the auxiliary-adic sheaf, using consistent embeddings on the character field. This follows by proper smooth comparison and the trace formula for powers of Frobenius composed with the finite group elements before projection. They are pure of weight $n-1$.
+
+For completeness we give the ordinary-open calculation as in \cite[\S5.2]{Rim}, now without a Dwork pullback. On the open over a finite field of size $Q$ containing $\mu_d$, the auxiliary-adic sheaf is geometrically irreducible by the disjoint-list theorem \cite[\S8]{ESDE}. Choose any valuation over $p$. Write the reductions of the Kummer characters as powers with exponents $1\le b_i\le Q-2$. The trace on a point in the extension of degree $m$ is computed using powers $b_i(1+Q+\cdots+Q^{m-1})$. Expand the factors and eliminate one variable by $\prod t_i=x$. In summing over the other nonzero variables only equal exponents survive because all powers are less than $Q^m-1$. The $n-1$ factors of $-1$ cancel the cohomological sign. Factoring each polynomial into $Q^j$-power translates gives the reduced trace
+\[
+         \prod_{j=0}^{m-1}U(x)^{Q^j},\qquad
+         U(X)=\sum_{a=0}^{\min b_i}(-1)^{na}
+                              \prod_i\binom{b_i}{a}X^a .
+\]
+The constant term is one. On a nonempty open the smallest slope is zero, since the roots are integral and the trace is a unit. The gap theorem \cite[Thm.~1.3.3]{DK} gives generic successive differences at most one. The sum of the slopes is $k$ by \eqref{familydet}, so the slopes must be $0,\ldots,n-1$. The determinant calculation used here holds on reduction too. For the auxiliary sheaf, the $e$th-power identity holds on the open over the localized cyclotomic integers by density of the generic fibre on fundamental groups. Use the intersection for the finitely many coefficient valuations. The equality with the uniform Hodge polygon gives ordinary crystalline filtrations as in \cite[Prop.~4.2.5]{BCGNT}. We may take finite local extensions to realize the good ordinary opens and trivialize markings and reductions.
+
+\subsection{All places away from the coefficient prime}
+At a place of residue characteristic prime to $pd$, an integral $v$ gives finite inertia. If both $v$ and $1-v$ are units use smooth proper base change. Otherwise pull back by a $d$th root of the local boundary parameter $v$ or $1-v$. This kills the geometric inertia in characteristic zero by the local calculation. The pulled-back sheaf extends across the divisor over the local ring. Indeed it is already lisse off that divisor, and at its generic point the inertia is trivial. Apply purity of the branch locus to each finite lattice quotient on the regular chart. This proves the claim after a finite local extension of the parameter field, which suffices.
+
+At each divisor of $d$ take $v$ sufficiently close to $1$. Pull back by $z^d=1-v$ over the characteristic-zero local field. The pulled-back sheaf extends at $z=0$. Its stalk there has finite inertia for the local ground field. In fact before pullback the $n$ distinct characters at $x=\infty$ split the tangential representation into lines preserved by arithmetic, since the ground contains $\mu_d$. A one-dimensional $p$-adic representation has finite inertia in residue characteristic different from $p$ by local class field theory. Evaluation at the origin after pullback gives the same tangential assertion.
+
+Here is the neighborhood argument for this last step. Shrink a closed analytic disc around zero so the finite \'etale cover trivializing the reduction splits geometrically on the disc. This follows from the local inverse function theorem at the finitely many points over zero, after finite extension. The remaining geometric action is pro-$p$ and therefore trivial. Indeed on a closed disc over a complete algebraically closed field of residue characteristic different from $p$, there is no nontrivial cyclic \'etale cover of degree $p$. By Kummer theory this follows from the principal ideal property of the one-variable Tate algebra and the existence of $p$th roots of units, since each unit is a constant times one plus a function of norm strictly less than one. Every nontrivial finite $p$-group has a cyclic quotient of order $p$. The sheaf on this disc consequently comes from the ground representation at zero. The conclusion persists under extension. All sufficiently close parameters admit the requisite root over a finite extension and have finite inertia. We will need no assertion of weight-monodromy at these exceptional places.
+
+\section{Integral points retaining a bounded cyclic extension}
+
+\subsection{Why a cyclic extension has to be retained}
+One might try to induce from the eventual CM field down to its maximal real subfield as in \cite[\S8]{Rim}. There is an obstruction. The CM extension used for \eqref{minimum} could contain an imaginary subfield of $\Q(\zeta_p)$. The quadratic induction would then become reducible on the cyclotomic kernel. We instead specify an automorphism in advance, and control its order under every integral specialization.
+
+As $K_0\cap\Q(\zeta_p)=\Q$, choose
+\[
+ \sigma\in\Gal(K/\Q),\qquad
+ \sigma|_{K_0}=c,\qquad \sigma|_{K\cap\Q(\zeta_p)}=1 .
+\]
+Such a lift exists by restriction to the compositum of the two subfields. Its order $m$ is even and bounded independently of $p$ by the degree bound in \S2. Adjoin a fresh imaginary quadratic field disjoint from all normal data, including $\zeta_p$, and extend $\sigma$ by the identity on it. Continue to denote the field by $K$. This ensures that its fixed field under $\sigma$ is imaginary CM. The degree bound permits imposing in advance all the inequalities for induction of size $a=mn$, in particular
+\[
+                          p>2(a^4+1).
+\]
+Also impose all simultaneous scalar bounds with $m$ in this fixed finite range.
+
+Here are the retention rules. Maintain a CM field $B$ Galois over $\Q$, initially $K$, together with $\sigma$ of this same order on $B$, restricting to $c$ on $K_0$ and fixing $B\cap\Q(\zeta_p)$. Retain $B$, the normal closures of all residual fields and $\zeta_p$ in a finite normal field $J_0/\Q$. Adjunction of any Galois field disjoint from $J_0$ over $\Q$ allows extension of $\sigma$ by the identity. In particular it preserves the two special unitary factors on the cyclotomic kernel and the scalar by prescribing the old residual action while fixing the new field. We also need an enlargement that is disjoint only relatively.
+
+\begin{lem}\label{retain}
+Let $D=B^+$. In an application of the integral point lemma \cite[\S2]{Rim} to a curve over $D$, one can choose the normal closure $D'$ over $\Q$ of the point field to satisfy
+\[
+              D'\cap J_0=D,\qquad
+              \sigma|_D\ \text{lifts to }D'\text{ with the same order}.
+\]
+Consequently on $BD'$ there is a lift of $\sigma$ of order $m$, with the retained properties.
+\end{lem}
+\begin{proof}
+The first requirement is the disjointness lemma there, since $D/\Q$ is normal. For the second choose an additional sufficiently large rational prime with Frobenius conjugate to $\sigma|_D$ in $\Gal(D/\Q)$, by Chebotarev. At every place above it require a local rational point away from the poles with integral coordinate. The opens exist for all sufficiently large primes by good reduction, the Weil bound and Hensel lifting. The integral point result puts all conjugates into these opens. Thus all these places split completely in the point field over $D$ and then in $D'/D$, since we imposed the condition at every conjugate place. The Frobenius above the selected prime in $D'$ has the same order as its restriction to $D$. Conjugating it gives a lift with the specified restriction.
+
+Glue this lift on $D'$ to $\sigma$ on $B$ over $D$. The order of the result is exactly $m$, as the added order divides $m$. Also $BD'\cap J_0=B$ by disjointness over $D$. This preserves the cyclotomic intersection and all the stated images.
+\end{proof}
+
+\subsection{Producing all the ordinary lifts}
+
+Over the current $B$ use the marking curve of \S\ref{branches}. Its geometric fibre over the open of the $u$-line is a product of two $H_e$-torsors. It is geometrically connected. Indeed the two finite branch sets $\{-b,1-b\}$ and $\{-b^c,1-b^c\}$ are disjoint, since $b-b^c$ is nonreal. At a point above $v=1$ the inertia in the first factor has determinant generating $J$ and is noncentral, and the second factor is unramified. Its normal closure in $H_e$ contains $\SU_n$. To see this, if all commutators with the perfect special unitary group were central there, the commutator map on that group would be a homomorphism to the center, hence trivial. The element would be scalar by irreducibility. Thus there is a noncentral commutator, and projective simplicity and perfectness give the full special unitary group. The determinant completes the first factor. Since both projections are onto this proves the assertion for the product.
+
+Take the smooth projective normalization $X$ over $B^+$ and use $u$ as the pole coordinate. Over each real place there are real points, since any complex marking and its conjugate give a point at an ordinary real parameter outside the branch set. Lemma~\ref{real} gives a real representative at some real place for each Galois orbit above infinity. This is precisely the archimedean hypothesis of the integral point lemma. In particular the argument does not require a common real embedding for all these orbits.
+
+Choose $b$ nonreal integral sufficiently close to zero at every place over $pd$. At the divisors of $d$ take $u$ close to $1$ as in \S5.2. At $p$ the two ordinary opens hold simultaneously for some integral $u$ over a finite residue extension, since only finitely many residues are excluded for either factor. Avoid the branch points. After taking sufficiently large local extensions one can lift these parameters, split the local quadratic fields and obtain both markings. The choices persist on small opens by \'etaleness, and we may trivialize the local reductions as well. Realize the local extensions by a disjoint solvable totally real Galois preparation over $\Q$ as in \cite[\S2]{Rim}. Use the transported choices at every prolongation. Apply the integral point lemma with Lemma~\ref{retain}. The resulting point gives an integral $v$ and a marking over the enlarged CM field.
+
+Perform this construction successively for all large blocks. All required residual projections are retained on each step. Add to the normal data any new finite fields that must be preserved. The previously found points remain integral. The representations $r_0$ supplied by the specialized convolutions, one for each $r$, now satisfy on a single $B$
+\begin{enumerate}
+\item $\overline r_0\simeq\rbar$, with the two special unitary subgroups retained on $G_{B(\zeta_p)}$,
+\item ordinary crystalline with labels $0,\ldots,n-1$ and pure crystalline roots at $p$,
+\item finite inertia at every place away from $p$.
+\end{enumerate}
+These conclusions concern the constructed representations. We have not used automorphy in any of the field choices.
+
+\section{Simultaneous residual automorphy}\label{simultaneous}
+
+\subsection{Ordinary comparisons with general determinant}
+
+The two-marking argument of \cite[\S9]{Rim} used a fixed determinant on the first residual representation. We use the following form of the construction of Qian \cite[Thm.~1.1]{Qian} instead. For each $\rbar$ carry out the construction of \cite[\S4]{Qian} through the choice of the marked point, postponing the automorphy transfer. We explain why its geometry and fields can be used simultaneously.
+
+Take the current Galois CM field $B$ as ground and the previous $J_0$ as avoidance, enlarged by the residual normal fields. In Qian's notation $l$ there is our $p$. Choose the fresh odd degree $N$ as at the start of that section, imposing the residue-degree conditions for this $\rbar$ and excluding the primes ramified in $J_0$. The field $\Q(\zeta_N)$ is disjoint from $J_0$ by ramification. Proposition 4.1 there supplies an auxiliary prime $q$, a normal avoidance field $J_2$ disjoint from $J_0$ containing the $q$-torsion field of the chosen non-CM elliptic curve, and a totally real Galois field $H_0$ disjoint from $J_0J_2$. All three fields $J_0,J_2,H_0$ are unramified at divisors of $N$. The proposition supplies automorphy of the relevant elliptic symmetric power over \emph{any} totally real extension of $H_0$ disjoint from $J_2$. This last quantifier is important.
+
+The determinant corrections of \cite[Lemmas 2.1, 3.9 and \S4]{Qian} use a further totally real Galois extension disjoint over $\Q$ from the preceding normal compositum. They are finite characters in the two coefficient residue fields. They need no norm-one restriction since this second family is used with linear markings, and no integrality condition will be imposed on its parameter. The marked variety is geometrically connected by Proposition 3.8 there. The restriction-of-scalars construction of Proposition 4.2 there adjoins one more disjoint totally real Galois field. The point has negative parameter valuation above $p$ and positive above $q$. Thus each new extension can be made as a compositum with a Galois field disjoint over $\Q$ from the preceding normal data, extending $\sigma$ by the identity. The final compositum is disjoint from $J_2$ over $\Q$ by these choices. Retain $J_2$, all the fields just chosen and the new residual data for subsequent constructions. Repeat for the next index.
+
+Over any final such compositum the points retain both valuation conditions. Its maximal real subfield contains the corresponding $H_0$ and is disjoint from $J_2$. Consequently the argument in the last part of \cite[\S4]{Qian} applies there for each point. Indeed the auxiliary symmetric power is automorphic by Proposition 4.1 and quadratic base change. Its residual image, scalar, cyclotomic condition and decomposed genericity at $q$ are retained by disjointness from $J_2$. The ordinary transfer at $q$ applies to the marked fibre with its finite correction. At $p$ the negative valuation gives the single monodromy block and ordinary residual witness by Lemmas 3.12 and 4.3 there, undoing the finite correction on this side. This proves simultaneous ordinary residual automorphy, allowing further disjoint ground choices \emph{before} carrying out the transfers. We did not invoke a stability assertion for an arbitrary automorphic representation under nonsolvable base change.
+
+\subsection{Planes when the fixed field need not be normal}
+Only Theorem~\ref{split} requires this step. Write
+\[
+              T=B^{\langle\sigma\rangle},\qquad H=T^+,\qquad D=HK_0 .
+\]
+Here and below $B$ includes the disjoint fields for the preceding choices. We use the same letters after adjoining further disjoint totally real Galois fields, always fixing them under $\sigma$. Since $\sigma$ acts as $c$ on $K_0$, $H$ contains $K_0^+$ and $D/H$ is CM quadratic. Crucially
+\begin{equation}\label{two}
+                         [DT(\zeta_p):T(\zeta_p)]=2.
+\end{equation}
+Indeed $\sigma$ extends to $B(\zeta_p)$ fixing $\zeta_p$ and acts nontrivially on $D$. Thus a quadratic induction made from $D/H$ remains a genuine induction over $T(\zeta_p)$.
+
+Use the plane construction of \cite[\S\S5.2--6.2]{Carve} with $D/H$ in place of the CM field over its real part and $T/H$ as the auxiliary CM quadratic extension. We describe the field checks. Fix a common multiple $f$ of the possible plane gaps, take $p>2(4f+1)$ as agreed, and put $\mu=c_p^{4f-1}$. For a plane $V$ a disjoint real solvable enlargement supplies $\beta^2=\overline\mu/\det\overline V$ on $G_D$ by the local Brauer argument there. Choose a totally real cyclic $E/\Q$ of degree $f$ split at $p$ and disjoint from the retained data, including $B(\zeta_p)$. Over $H$ form
+\[
+        s=\Ind_{G_{DE}}^{G_H}(V\theta),\qquad
+        \overline\theta=\beta|_{G_{DE}}\eta ,
+\]
+with $\eta$ quadratic and ramified at one member of a fresh split fibre, trivial at all its other members. Choose the rational prime split also in the normal closures of all the data already in use. In particular the ramification test survives over $BE(\zeta_p)$. The shifts $2dj+b-a$ for a plane with labels $a,a+d$, $0\le j<f/d$, $0\le b<d$, and the complementary shifts at the conjugates give the consecutive list $0,\ldots,4f-1$. In this formula only, $d$ denotes the plane gap. We use the local paired rows before any normalization of the plane. They give $s\sim s^\vee\mu$ at $p$ after local restriction.
+
+Each residual inducing plane has determinant $\overline\mu$, hence the coset sum with the multiplier scalings gives the alternating form on $\overline s$. By \eqref{two}, disjointness of $E$ and the split fibre, the $2f$ constituents on restriction to the inducing field over $T(\zeta_p)$ are irreducible, distinct and permuted transitively. This gives cyclotomic-kernel irreducibility. The square of the simultaneous scalar chosen to fix $E$ is scalar on all the cosets by the determinant, including for the absolute translates. All these assertions can be retained under further disjoint real Galois enlargements. Prepare the completions as in \cite[\S6.1]{Carve} so that $T/H$ splits above the prescribed primes, including the ramification of $T/H$ and of all $s$, and the local comparisons at $p$ hold. A local splitting condition here concerns places of the enlarged real field. It can be imposed by containing the relevant normal local extensions in the completions of a disjoint real solvable Galois field.
+
+We need the simultaneous polarized residual witnesses of \cite[Thm.~3.1.2]{BLGGT} over an enlargement of $H$ of the form $HP'$ with $P'/\Q$ Galois totally real and disjoint from the retained normal fields. The field $H$ need not be Galois over $\Q$. Here is the modification to the proof of that theorem.
+\begin{enumerate}
+\item Use its construction over $H$, taking the finite avoidance field to contain the entire retained normal data. The inputs are the even-dimensional symplectic reductions with multiplier $\overline\eps_p^{1-4f}$. Choose the fresh degree $N'$ there away from the ramification of these fields, so $\Q(\zeta_{N'})^+$ is disjoint from them over $\Q$. Use its auxiliary induced characters and prime, retaining also the normal closures of their fields and the auxiliary cyclotomic field for the next step.
+\item Over $H'=H\Q(\zeta_{N'})^+$ take the product of the symplectically marked varieties in that proof. Apply \cite[Prop.~3.1.1]{BLGGT} over $\Q$ to its restriction of scalars. The product is smooth and geometrically integral by the cited proof and so is its restriction of scalars. At every real embedding there are real points by the unique conjugacy class of involutions of multiplier $-1$. At $p$ require negative parameter valuations, and at the auxiliary prime positive valuations, on every factor. These are nonempty opens over sufficiently large finite normal local extensions, by choosing parameters away from the excluded fibres and splitting the finite markings. Take the conditions on all conjugates, so the opens are locally Galois invariant. The proposition gives a totally real Galois field $P''/\Q$ disjoint from all the indicated normal data and a point over $H'P''$.
+\item Set $P'=\Q(\zeta_{N'})^+P''$. Over $H'P''$ all the requirements on the point on p.~44 of \cite{BLGGT} hold, including the relative disjointness from the auxiliary induced fields after the cyclotomic adjunction. The remainder of that proof uses the induced character automorphy, adequacy, ordinarity at the auxiliary prime and the single block at $p$, and gives the ordinary witnesses on $HP'$. It requires no normality over $\Q$ of the real ground in the lifting step.
+\end{enumerate}
+In particular $P'$ is disjoint over $\Q$ from the original retained fields, so one can still extend $\sigma$ by the identity, and all the avoidance for \S\ref{simultaneous} is preserved. Again update $B,T,H,D$.
+
+Now apply the polarized lifting and weight-zero comparison in \cite[\S6.2]{Carve} over $T/H$. The alternating form with conjugation inserted supplies the symmetric residual datum and the multiplier is totally odd. On one side above the prescribed places use the actual $s$. The local pairing gives the other crystalline component at $p$. With \eqref{two}, the size bound and the ordinary residual witness, \cite[Thms.~4.3.1 and 4.2.1]{BLGGT} give the polarized lift, spherical at $p$ by polarized comparison. The split scalar prime and the same cyclotomic-kernel irreducibility supply genericity, the scalar test and adequacy for \cite[Thm.~3.2.1]{BCGNT}. It gives a cusp matching $s|_{G_T}$. Cyclic extraction and untwisting give a cusp for $V$ over $TDE$. The remaining extension $BE/TDE$ is cyclic, since $B/T$ is cyclic. Base change is cuspidal by strong irreducibility \cite[Prop.~6.5.13]{ACC}. We may now adjoin $E$ to $B$ and extend $\sigma$ by the identity, since $E$ was chosen disjoint and retained. When no planes occur skip this subsection.
+
+\subsection{Ordinary lifting on the resulting field}
+Perform the transfers of \S7.1 over the resulting $B$. The hypotheses of \cite[Thm.~4.56]{Mat} with empty comparison set hold for each $r_0$. It is ordinary and finitely ramified, its reduction remains irreducible over $B(\zeta_p)$, and $p$ gives adequacy by the size bound. The scalar with ratios of order dividing $nP$ supplies decomposed genericity by Chebotarev at a rational prime split in $B$. Moreover $\zeta_p\notin B$. We have just obtained the ordinary residual witness. Thus there is an ordinary cusp over $B$ matching $r_0$. It is spherical above $p$ by \cite[Thm.~1.2.1]{AHTW}, since its attachment is crystalline there with pure Frobenius roots by the smooth projective model. In particular no ratio of those roots is the residue size.
+
+\section{Recovering the original ranks}
+
+\subsection{Replacing the quadratic induction}
+
+Let $T=B^{\langle\sigma\rangle}$ as above, defining it now also if there were no planes. It is CM by the auxiliary imaginary quadratic. We have
+\begin{equation}\label{cyclic}
+       \Gal(B/T)=\langle\sigma\rangle,\qquad
+       [B(\zeta_p):T(\zeta_p)]=[B:T]=m
+\end{equation}
+by the retained restriction of $\sigma$. We give the details of the corresponding change to the exchange in \cite[\S8]{Rim}. All subsequent auxiliary ground extensions may be made solvable Galois over $\Q$, disjoint from the accumulated normal fields. They permit cuspidal base change of the ordinary comparisons by the residual test. In the notation $B,T$ include these enlargements when they are made.
+
+Fix a prime $u_*$ of simultaneous genericity from the retained scalar, split in $B$ and outside all ramification, using Chebotarev on the normal residual fields. Require the further solvable extensions split at $u_*$. Throughout we choose it with cyclotomic order larger than $2nP$ for every index. In particular if an eigenvalue ratio has order dividing $2nP$ it cannot be the residue size modulo $p$. First make every place above $p$ split in $B/T$ and in $T/T^+$ by containing the normal local extensions in a disjoint totally real solvable preparation.
+
+For each index choose a quadratic character $\eta$ of $B$ by weak approximation of square classes. Use a fresh rational prime split completely in all earlier normal fields, away from $p,u_*$. Ramify $\eta$ at one member of the split fibre and make it locally trivial at the others and above $p,u_*$. Allow additional ramification elsewhere. Choose algebraic characters $\theta_A,\theta_C$ on $B$ reducing to $\eta$ with the following labels. At each place on one side over $p$ in $T$, assign to the $m$ places of $B$ above it distinct widely spaced multiples of an integer $L$, constant over the embeddings through each place. On the opposite side use the negatives at the conjugate places. For $\theta_C$ use multiples of $M$ instead, with $M$ much larger than the total preceding spread. Take the multiples indexed $1,\ldots,m$ and $L$ larger than twice the spread of all the labels involved plus $2n$. Since the place sets on the two sides are disjoint this is consistent. The anti-invariant types can first be realized after a common positive multiple with trivial reduction and crystalline at $p$, by taking sufficiently large powers of the Hecke characters of the indicated types, killing finite inertial factors and the reductions. Choose the sizes in succession. Multiply each by $\eta$.
+
+Form the rank $a=mn$ representations over $T$
+\[
+        A=\Ind_{G_B}^{G_T}(r\theta_A),\qquad
+        C=\Ind_{G_B}^{G_T}(r_0\theta_C).
+\]
+Their common reduction is absolutely irreducible on $G_{T(\zeta_p)}$. The $m$ summands on $G_{B(\zeta_p)}$ are irreducible and distinct by the split fibre of $\eta$, and the permutation action is transitive by \eqref{cyclic}. This argument works even when several untwisted summands would coincide. At $u_*$ the shifts have trivial reduction and the character $\eta$ is locally trivial. Across the absolute translates the scalar ratios still have order dividing $nP$. In particular the full genericity test of \cite[Def.~5.9]{Mat} holds.
+
+The following four properties replace the quadratic-induction calculation.
+\begin{enumerate}
+\item $A\otimes C$ is regular. The shifts separate all choices of a pair of inducing indices by the two successive size bounds. For fixed indices the additions to a shifted list of the original representation are exactly $0,\ldots,n-1$. The gap test makes these sums distinct.
+\item $C$ comes from an ordinary cusp over $T$ by twisting and cyclic induction. The irreducibility just proved gives cuspidality. The local orderings of the shifted consecutive lists at $p$ are uniform by place, so induction preserves ordinarity here. Use \cite[Prop.~5.5 and Cor.~5.19]{Mat}, with the twist $|\det|^{(b-a')/2}$ for induction of an arithmetic parameter from rank $a'$ to $b$. Above $p$ the cusp is spherical, since the extension splits there and the inducing data have that property. Away from $p$ the representation $C$ has finite inertia, since induction from a finite extension preserves that property.
+\item At $p$ one has $A^c\sim A^\vee c_p^{n-1}$ and $C^c\sim C^\vee c_p^{n-1}$ after local restriction. Pair the cosets by conjugate embeddings of $B$. The ground conjugation $c$ commutes with $\sigma$ on $B$ since $B$ is Galois CM. For $A$ use the local comparison of \S2 on $F$, the anti-invariant labels and the local killing of finite twists. For $C$ use ordinary crystalline diagonalization and the uniform consecutive labels. This works simultaneously on full rows, retaining their assignment at all embeddings through each place.
+\item At every finite place away from $p$ the nilpotent partitions of $A$ agree at conjugate places. This time only the restriction $\sigma|_F=c|_F$ is needed. Restrict at a given place further to split the inductions. The partitions are the union of those of the original normalized block at the $m$ translated places, with repetitions. Finite and algebraic character twists do not change the nilpotent operators. At the conjugate place the list of restrictions to $F$ is permuted by shifting the index by one, since $\sigma$ restricts to complex conjugation there. Thus the partitions agree, and do so before the local restriction since it does not change Jordan sizes.
+\end{enumerate}
+
+\subsection{The two auxiliary inductions}
+We record the remaining construction to specify the local conditions and the role of the finite-inertia calculation. Include $p$ and every prime ramified in the existing fields and representations in a finite set $\Sigma$ of rational primes, omitting $u_*$. Enlarge by disjoint solvable totally real normal fields to trivialize residual data at $\Sigma$, realize the paired crystalline comparisons and diagonalizations at $p$, make inertia unipotent away from $p$ above $\Sigma$ and have residue sizes there one modulo $p$. Ensure $T/T^+$ is locally split at $\Sigma$, including by adjoining local normal fields to the real completions. This is possible by the solvable preparation of \cite[\S2]{Rim}. These local conditions persist after extension. At $u_*$ keep complete splitting.
+
+Take two independent totally real cyclic extensions of $\Q$ of degree $a$ split at $\Sigma$ and $u_*$ with the required disjointness, by \cite[Lem.~A.2.2]{BLGGT}. Denote their composita with $T$ by $L_1,L_2$. Choose quadratic characters $\eta_j$ on $L_j$ by restriction from $L_j^+$, trivial locally at $\Sigma,u_*$. Use separate fresh split fibres, ramifying each at just one place on the real side of its fibre, with the other character locally trivial there. On the compositum of the two fields, the translates under the two cyclic groups are thereby distinguished separately. The retained $\overline A$ stays irreducible by disjointness. Thus
+\begin{equation}\label{ir}
+ \overline A\otimes\Ind\eta_2,\qquad
+ \overline A\otimes\Ind\eta_1\otimes\Ind\eta_2
+\end{equation}
+are absolutely irreducible over $T(\zeta_p)$ by transitivity, inducing here to $G_T$. The generic prime is unchanged.
+
+On $L_1$ use two algebraic characters reducing to $\eta_1$. For the first copy at one side above $p$ the full $a$ rows of labels of the diagonal model of $A$, one row per prolongation, and at the opposite side the rows complementary with sum $n-1$. For the second copy those for $C$ instead. The pairings in (3) above give exactly the needed assignments. These are algebraic types of constant conjugate sum. Realize them by Hecke characters and correct the reductions by finite characters. The inductions $D_A,D_C$ then satisfy
+\[
+       D_A\sim A,\qquad D_C\sim C,\qquad
+       \overline D_A\simeq\overline D_C\simeq\Ind\eta_1
+\]
+after finite local restriction for the two connections, by \cite[Lem.~5.23]{Mat} or the matching diagonal rows directly.
+
+On $L_2$ take an anti-invariant type with labels $0,\ldots,a-1$ on the prolongations on one side, constant along each place over $p$, and negatives at the conjugates. Take a sufficiently large power for trivial reduction, crystallinity at $p$, no ramification away from $p$, exact conjugate product one and gaps larger than the spread of $A\otimes C$. Multiply by $\eta_2$ and induce, calling the result $U$. It is ordinary automorphic by cyclic induction. It has a symmetric conjugate pairing of multiplier one by pairing corresponding cosets \cite[Rem.~5.21]{Mat}. After the final disjoint solvable real preparation realize all connections, kill finite inertia of auxiliary inductions away from $p$ and retain \eqref{ir}. Include all new residual data in this disjointness and use splitting at $u_*$. The auxiliary inductions can be made unramified above all places away from $p$ by these finite local choices.
+
+\subsection{Matching the monodromy and extracting}
+Apply \cite[Prop.~5.17]{Mat} to $U$ with multiplier one. Use the ordinary component of $U$ above $p$ and the nilpotent partitions of $A$ away from $p$. All comparison places are split over the real field, and (4) gives equality of the desired conjugate partitions. The reduction of $U$ is irreducible on the cyclotomic kernel by the split-fibre test, and the numerical bound holds. To realize each partition at a comparison place away from $p$, use the trivialized reduction, a nilpotent matrix of the given Jordan type, the exponential of $p$ times its tame parameter and geometric Frobenius diagonal in powers of the residue size scaling the matrix by the inverse residue size. These matrices reduce to the identity. The cited proposition gives an ordinary polarized automorphic $S$ with that monodromy, reduction $\overline U$, spherical and connected to $U$ at $p$.
+
+First $C\otimes U$ is ordinary automorphic by base change, twisting and cyclic induction. The gaps of $U$ make the ordering uniform, and \eqref{ir} gives irreducibility. Apply \cite[Thm.~4.56]{Mat} with empty comparison set to obtain ordinary automorphy of $C\otimes S$. The ordinary component condition is \cite[Prop.~3.34]{Mat}. The size bound, the scalar ratios at $u_*$ and \eqref{ir} give adequacy, genericity and the cyclotomic conditions. This cusp is spherical at $p$ by \cite[Thm.~1.2.1]{AHTW}. Indeed $C$ has pure crystalline roots there by construction and the weight-zero shifts in its induction, and $S$ has pure crystalline roots by polarized comparison and sphericity. Thus the tensor roots have no ratio equal to the residue size.
+
+For the next step it is essential to have full local comparison away from $p$. Apply \cite[Thm.~6.13]{Mat} to this last ordinary cusp of rank $a^2$. We have $p>a^4$, full decomposed genericity at $u_*$ by the scalar-ratio calculation, the irreducibility on the cyclotomic kernel in \eqref{ir} and $\zeta_p\notin T$. This supplies the comparison without needing any purity assertion at divisors of $d$ for the convolution.
+
+Form
+\[
+        V_1=C\otimes S\otimes D_A,\qquad
+        V_2=A\otimes U\otimes D_C .
+\]
+The first is automorphic by base change to $L_1$, twisting and cyclic induction, with the arithmetic correction. To verify full away-from-$p$ comparison for $V_1$, first base change its cusp back to $L_1$. The result is the isobaric sum of the inducing cusp and its cyclic translates, with the arithmetic twists reversed. This follows from cyclic base change and comparison at the good places. Each summand has full comparison by the preceding paragraph, compatibility of cyclic base change with local restriction, and twisting by a character. Thus the two parameters for $V_1$ agree after local restriction to $L_1$, including their nilpotent operators. In particular the Jordan types agree before restriction. Apply \cite[Prop.~2.20]{Mat} to the cusp over $T$ to obtain full comparison. This only uses \cite[Prop.~5.5]{Mat} for the global induction and its attachment. At $p$ the cyclic extension splits and the diagonal character data are crystalline, so the cusp is spherical. Both tensors are regular by (1) and the gaps of $U$. They have the same reduction by \eqref{ir}, adequate on the cyclotomic kernel and decomposed generic by the same prime. Their crystalline components agree after permuting the three factors. Away from $p$ the only possible nonzero nilpotent in $V_1$ comes from $S$, and in $V_2$ from $A$. Their partitions agree with the same repetition factor $a^2$. This verifies \cite[Thm.~4.52]{Mat} and gives a cusp matching $V_2$.
+
+By the tensor identity $V_2$ is induced from $BL_1L_2$ from the original $r$ times three characters. Its irreducibility and those of intermediate inductions follow from \eqref{ir}. The Galois group over $T$ is a product of three cyclic groups. Extract through cyclic prime steps using \cite[Lem.~5.2]{Mat}. The step characters are self-twists by comparison of good polynomials. Base change splits into conjugate cusps of divided rank, and the restricted attachment has distinct irreducible constituents of precisely that rank, identifying each by its good polynomials. Untwist, including all preliminary finite and algebraic corrections. This gives the desired cusp of rank $n$.
+
+For a finite list use the union of all local conditions, one generic prime, and two disjoint cyclic fields of degrees the least common multiple of the corresponding $a$'s with the indicated subfields. Choose the separate character fibres away from all prior data. Take the final solvable real preparation after all the characters. Each extraction field has solvable remaining extension to the common compositum $Z$, Galois over $\Q$ since $B$ and all the added rational fields are. Strong irreducibility permits cuspidal base change to $Z$ by \cite[Prop.~6.5.13]{ACC}, including for the planes. Agreement for the chosen member gives agreement for a weak system by the power rule. This proves Theorem~\ref{main}.
+
+For Theorem~\ref{split} use the chosen members only. Lines are Hecke characters. On the common field all pieces match cusps. The Brauer and Rankin--Selberg calculation of \cite[\S7]{Carve} now gives mean one on the diagonal and zero for mixed traces with the prime-power weights. It uses strong irreducibility, the determinant weights and disjoint labelled lists of the pieces, all retained here. The ambient cusp has mean one, whereas its decomposition would give the number of pieces. This proves Theorem~\ref{split} and its corollary. \hfill$\square$
+
+\section{The other two possibilities for the triple}\label{other}
+
+We now remove the conjugate-image condition from the rank-five application. This part uses two different arguments according to the way the two projective representations agree. It also gives a statement with hypotheses only on the original cusp.
+
+\begin{thm}\label{glfive}
+Let $\pi$ be a regular algebraic cusp of rank five over an imaginary CM field.
+\begin{enumerate}
+\item A partition $2+3$ with connected derived group $\SL_2\times\SL_3$ is impossible under just the label test of Corollary~\ref{plane}(2).
+\item Suppose $\pi$ has no ordinary essential self-duality, meaning there is no Hecke character $\psi$ with $\pi^\vee\simeq \pi\otimes\psi$. If all five labelled numbers have successive gaps at least four at every embedding, every semisimple attachment is irreducible, including in coefficient characteristics two and three.
+\end{enumerate}
+The second assertion uses the rank-five partition result of \cite[Thm.~B]{G5} and the first-moment argument of \cite[Cor.~3]{Sieve}.
+\end{thm}
+
+\subsection{Reduction to projective equivalence}
+
+Suppose we have a plane $U$ and a triple $V$ as in the first assertion at any prime. Apply \cite[Thm.~1]{Carve} as in Corollary~\ref{plane}. The dimensions, determinants and product on $U,V$ are retained at every prime. Write $d_V$ for the common ternary determinant. At an arbitrarily large comparison prime $p$, use \cite[\S4]{Carve} on the full five. We may impose any of the fixed complex conjugation conditions used below. In particular, writing $\gamma$ for coefficient Frobenius,
+\[
+    {}^\gamma V\simeq V^\vee c_p^w,\qquad
+    {}^\gamma U\simeq U^\vee c_p^w .
+\]
+Both reductions are absolutely irreducible on the hyperspecial subgroup, and the scalar on all translates is available. The labels of $U,V$ belong to a permitted allocation. If the conjugate triple has independent derived image at any prime, the result follows from Corollary~\ref{plane}, since the transport hypothesis can be taken at that prime. Thus it suffices to treat the case of dependent images everywhere.
+
+The connected derived projection to the pair is then the graph of an automorphism of $\SL_3$ up to the central quotient. This follows on Lie algebras by simplicity. An automorphism of $\mathfrak{sl}_3$ is inner or inner composed with negative transpose. The connected center acts by scalars, so on an open normal subgroup the two projective representations agree after conjugating and possibly dualizing. In fact they agree on all of $G_F$. Their common projective image on that subgroup is Zariski dense in $\mathrm{PGL}_3$, and the discrepancy at any other element centralizes this image by normality. The centralizer is trivial. Hence we have one of
+\begin{equation}\label{cases}
+                  V^c\simeq V^\vee\chi,\qquad
+                  V^c\simeq V\chi .
+\end{equation}
+Here $\chi$ is a continuous character, algebraic since it occurs in the appropriate Hom of the two algebraic representations. It is crystalline above the chosen good $p$. A strong representation has no nontrivial self-twist, since the determinant forces such a twist to be finite and Schur's lemma applies on its kernel.
+
+We specify common choices for the second case in advance, so there is no density assumption on which case occurs. Put $D_0$ equal to the normal closure of $F$. The character $d_V d_V^c c_p^{-3w}$ has finite order independent of $p$, by the determinant weight and the conjugate sum of the labels of an algebraic Hecke character. Choose an even integer $f$ divisible by this order and by every positive difference of two of the five labels at any embedding. Take an odd prime $t>f$ and a different fresh prime $N>300f+100$ unramified in $D_0$. Impose complex conjugation on the fixed normal fields for the coefficients and $D_0(\zeta_{4Ntf})$, so $p\equiv-1\bmod 4Ntf$. Take $p$ split in a separate imaginary quadratic field $I$ disjoint from this compositum. Require $p$ sufficiently large for all the fixed bounds in \cite[\S\S4--8]{Bands}, including the bounds for the scalar powers and $p>2(4f+1)$. In particular the completions of $F$ over $p$ are unramified quadratic, and $p$ splits completely in $D_0^+$. These prescriptions are compatible with the density-one choice.
+
+\subsection{The contragredient case}
+
+Suppose $V^c\simeq V^\vee\chi$. Then $\chi^c=\chi$ by applying $c$ twice and using absence of self-twists. Start over $D_0/D_0^+$, and allow disjoint solvable totally real Galois preparations over $\Q$, writing $D/H$ for the enlarged CM quadratic extension. Put $T=HI$. Choose all preparations with avoidance of $D_0,I,\zeta_p$, the normal residual data and the other finite fields as they are introduced.
+
+Carry out the plane construction of \cite[\S\S5.2--6.2]{Carve} over $D/H$ with auxiliary field $T/H$ through the polarized lift $s^*$ over $T$. More explicitly use a cyclic field $E/\Q$ of degree $f$ and the shifts there to give an induction $s$ of rank $4f$ over $H$. The square-root character and quadratic split fibre give the alternating residual form with multiplier $\cbar_p^{4f-1}$. The fields $D$ and $I$ remain independent on adjoining $\zeta_p$ over $H$, by the choices and unramifiedness of $D_0 I$ at $p$ with $p$ arbitrarily large. Thus the induction remains irreducible over $T(\zeta_p)$. Use the disjoint solvable preparations to split $T/H$ at the prescribed places, trivialize reductions there and realize the matching of crystalline components. The polarized lifting theorem \cite[Thm.~4.3.1]{BLGGT} supplies $s^*$ of the prescribed components on one side and hence both at $p$ by $s\sim s^\vee c_p^{4f-1}$. This existence step does not require prior residual automorphy. We will obtain automorphy simultaneously with a six-dimensional representation.
+
+Choose an anti-invariant algebraic Hecke character $\theta$ of $D$ of trivial reduction with $\theta\theta^c=1$ and very large opposite labels, using a sufficiently divisible power. Choose the size above the total original spread to separate the two shifted triples at each embedding. Write $Y=V|_{G_D}\theta$. Then $Y^c\simeq Y^\vee\chi|_{G_D}$. The representation
+\[
+                        A=\Ind_{G_D}^{G_H}Y
+\]
+is regular, potentially diagonalizable above $p$ and symplectic with totally odd multiplier. For potential diagonalizability restrict locally to split the induction and use the Fontaine--Laffaille comparison on the original $V$, then tensor by characters and take direct sums. For the form, choose a complex conjugation $c$ over $H$. The nondegenerate pairing between $Y$ and $Y^c$ with multiplier $\chi$ is symmetric in the identified vector spaces. Its transpose also works by $\chi^c=\chi$, and skew symmetry is impossible in dimension three. Pair the two cosets by this form with opposite signs in the two orders. The resulting alternating form on $A$ has multiplier extending $\chi$ with value $-1$ at $c$. For any other complex conjugation the multiplier is again $-1$. Otherwise pairing a vector of the first three-space against the transform of another by that involution would give a nondegenerate alternating form in dimension three.
+
+On restriction to $G_T$, $A$ is totally odd polarized by inserting complex conjugation in the alternating pairing. Its reduction on $G_{T(\zeta_p)}$ is irreducible. The two cosets remain transitive and over the inducing field their residual modules are inequivalent. On the retained special unitary subgroup one is the standard and the other its dual, with characters trivial on the perfect subgroup. They differ, for instance on the determinant-one diagonal norm-one torus for large $p$.
+
+Apply \cite[Thm.~4.5.1]{BLGGT} simultaneously to $A|_{G_T}$ and $s^*$, over $T/I$, retaining the residual normal fields, the induction fields and $\zeta_p$. The hypotheses are the regular totally odd polarizations, potential diagonalizability, numerical bound and cyclotomic irreducibility just checked. This gives a CM extension $T'/T$ Galois over $I$ with spherical cusps at $p$. It is Galois over $\Q$, since any embedding nontrivial on $I$ becomes one fixing $I$ on composition with complex conjugation, which preserves $T'$. The disjointness over $T$ preserves the residual tests and the simultaneous scalar for the plane. For the latter, the element fixing $T$ with prescribed action on the normal data extends by the identity on $T'$.
+
+Over $T'$ pass from the cusp of $s^*$ to $s$ by \cite[Thm.~3.2.1]{BCGNT} as in \S7.2. The crystalline connections persist, and the residual scalar and genericity were retained. Extract the plane over $T'DE$ by cyclic steps. Extract $Y$ from the six over $T'D$, untwist and make the remaining cyclic base change to $T'DE$. All extracting inductions remain irreducible by the residual tests. We have both pieces automorphic over a common Galois CM field over $F$ with no gap condition in this case.
+
+\subsection{The direct projective case}
+
+Suppose $V^c\simeq V\chi$. There is a centering twist that uses no division of an infinity type. The identities
+\[
+           \chi^c=\chi^{-1},\qquad
+           \chi^3=d_V^c/d_V,\qquad
+           {}^\gamma\chi=\chi^{-1}
+\]
+follow respectively from conjugating twice, taking determinants, and comparing coefficient conjugation of the relation with its dual using the two comparisons in \S9.1. In the last step use absence of self-twists. Set
+\begin{equation}\label{center}
+                 R=V d_V^{-1}\chi^{-1}c_p^w .
+\end{equation}
+Then direct substitution gives
+\[
+     R^c\simeq R,\qquad {}^\gamma R\simeq R^\vee,\qquad
+     \det R=c_p^{3w}/(d_Vd_V^c).
+\]
+In particular the determinant has order dividing the fixed $f$, and the labels at each embedding are a centered triple $-g,0,g$. Indeed the first relation identifies the labels at conjugate embeddings and the second negates them, since the coefficient automorphism acts as complex conjugation on the ground embeddings at $p$. The gap $g$ divides $f$ because scalar twists preserve differences.
+
+The local row calculation in \cite[\S5.1]{Bands}, following \cite[\S3]{G3}, applies here even though the local ground is unramified quadratic. To see the extra step, the relation $R^c\simeq R$ makes the multiset of residual inertia characters stable by a single $p$-power step. Ground conjugation acts by an odd power and the original local Frobenius by a two-step rotation. The coefficient comparison now also gives stability by inversion. On the crystalline diagonal model over an unramified extension the three rows are determined by the tame exponents by the digit bound in \cite[\S4.4]{Carve}. The row set is stable under both rotation and negation. Negation exchanges the extreme entries of the first column. Rotation commutes with it, so in the symmetric group on these three distinct rows it is the identity or this same transposition. Hence each entire row is constant or alternates with its negative, with one pattern at a time at a given place. This supplies the one-step stability used over a totally real ground in the row argument.
+
+Take
+\[
+             K=D_0 I(\zeta_N,\sqrt{-p}),\qquad n'=3f .
+\]
+The automorphism $\sigma$ acting by $c$ on $D_0$ and trivially on the other three fields exists by disjointness, has order two and fixes $K\cap\Q(\zeta_p)=\Q(\sqrt{-p})$. Indeed $D_0 I(\zeta_N)$ is unramified at $p$ and $p\equiv3\bmod4$. The orders on the mod $p$ cyclotomic image over $K$ are odd. Complex conjugation exchanges distinct places over $p$ by the splitting of $I$. The scalar and perfect-group tests persist by the same bounded powers and abelian restrictions as in \S2. The normalization of the triple changes neither the perfect subgroup on the plane nor the irreducibility test on it. The character in \eqref{center} need not belong to a compatible family. Scalar action is preserved under its twists, and the fixed determinant exponent bounds the new scalar orders relative to one another.
+
+We detail how to apply \cite[\S\S5--8]{Bands} with only this ternary member. For the strong reduction $\overline R$ its coefficient comparison gives the invariant Hermitian form over $\F_{p^2}$. Choose a disjoint totally real cyclic field of degree $2f$ split at $p$ with subfield $E_1$ of degree $f$. Over $L=KE_1$ let $\kappa$ be the resulting quadratic character. Take a character of order $t$ ramified at one member of a fresh split fibre and unramified at all other members, and let $\omega$ be its ratio with a generating translate as in \cite[\S5.2]{Bands}. Its values are norm one since $t\mid p+1$. For
+\[
+          \beta=\cbar_p^{(n'-1)/2}|_{G_K},\qquad
+          \alpha=\beta|_{G_L}\kappa\omega
+\]
+read the half exponent modulo the odd cyclotomic order. Then $\overline R\otimes\Ind_{G_L}^{G_K}\alpha$ has the prescribed Hermitian multiplier $\cbar_p^{n'-1}$ and determinant $\cbar_p^{n'(n'-1)/2}$. Indeed $\det(\overline R)^f=1$, the $\omega$-product telescopes and $\kappa$ on the $f$th power of the cyclic generator cancels the permutation sign. The distinct inertia functions of the $f$ translates give residual irreducibility over the cyclotomic kernel. Taking the scalar to a bounded power to fix the cyclic field and then to kill the order-$t$ factors gives a scalar of nontrivial cyclotomic value, and the corresponding split prime test on all translates.
+
+Lift $\alpha$ to an algebraic character $\phi$ on $L$ as in \cite[\S5]{Bands}. For clarity, the $f$ shifts over one side in $K$ are
+\[
+              3gj+b+g,\qquad 0\le j<f/g,\qquad 0\le b<g.
+\]
+They tile $0,\ldots,n'-1$ with the centered triple. This set of shifts is stable under reflection about $(n'-1)/2$. At a constant place use constant rows of shifts. At an alternating place replace each shift by its reflection at every odd embedding step. The embeddings over $K$ distinguish the two parities because the completions contain the unramified quadratic field. At the conjugate place take complementary labels of sum $n'-1$. These give an algebraic type, with finite correction for the reduction. Thus
+\[
+                       R\otimes\Ind_{G_L}^{G_K}\phi
+\]
+has the consecutive list and connects after local restriction either to constant rows or to the alternating rows $(j,n'-1-j)$.
+
+Use the degree-$N$ marked family of \cite[\S4]{BCGNT} as in \cite[\S\S6--7]{Bands}, with the indicated Hermitian marking at $p$ and linear marking by the $(n'-1)$st symmetric power of a rational elliptic curve at the auxiliary $q$. The choice of $q$ split in $\Q(\zeta_{4N})$, the full $q$-image and retained $7$-image are those of \cite[\S6.1]{Bands}. At $q$ use good ordinary points. At $p$ use ordinary points for the constant pattern and the Fermat point for the alternating pattern. The Fermat lines have complementary jumps on the two embeddings by $p\equiv-1\bmod N$ and duality, as in \cite[\S6.2]{G3}. The required connections persist on opens by \cite[Lemmas 5.1.4--5.1.5]{BCGNT}. Take the solvable local preparation and the disjoint totally real Galois extension for the marked point by restriction of scalars as in \cite[\S7]{Bands}. Include all the current normal residual fields in the avoidance. Extend $\sigma$ by the identity. The argument so far has chosen a point with two markings.
+
+Before either transfer handle the plane by \S7.2 with this $K$ enlarged by the point fields in place of $B$ and with $D_0$ in place of $K_0$. The prescribed $\sigma$ gives \eqref{two} despite the presence of $\sqrt{-p}$. Retain also the auxiliary elliptic fields throughout. We get a plane cusp over the resulting enlarged $B$ including the plane's cyclic field. The new Galois composita preserve the ternary residual tests and the marked point conditions. Now the elliptic symmetric power is automorphic there by \cite[Thm.~4]{FLHS}, \cite[Thm.~A]{NT} and quadratic base change. Use \cite[Thm.~3.2.1]{BCGNT} first at $q$ for the marked fibre, then at $p$ for the indicated ternary induction. These are the two applications in \cite[\S7]{Bands} with all local comparisons and residual images retained. The fibre at $p$ has good reduction, also at a Fermat specialization, giving sphericity by pure crystalline roots and \cite[Thm.~1.2.1]{AHTW}. The extra cyclic field $E_1$ and the character fields were retained in choosing the plane's auxiliary fields. Extract over $BE_1$, untwist including \eqref{center}, and base change the plane through this cyclic extension. This supplies the two cusps on a common Galois CM field over $F$ also in the second case of \eqref{cases}.
+
+\subsection{Conclusion in rank five}
+
+In either dependent case use the same pole comparison as at the end of \S8. This excludes the partition and finishes the first assertion of Theorem~\ref{glfive}. For the second, \cite[Thm.~B]{G5} leaves only $2+3$ with the indicated connected product or $1+4$. In the former case every allowed triple retains gaps at least four, and the first assertion applies. In the latter the four labels would have a difference at most three at some embedding by \cite[Cor.~3]{Sieve}. This contradicts the hypothesis on the five labels and proves the second assertion. \hfill$\square$
+
+For example, lack of ordinary essential self-duality follows if at one embedding the five labels are not symmetric about any center, since duality up to a character negates and translates the list. Thus the hypotheses can in particular be tested using only infinity data in this asymmetric case.
+
+\section{Scope}
+The proof of the cyclic determinant calculation and parts of the boundary combinatorics have accompanying Lean statements. In particular the real-branch statement in Lean assumes the fibre movement and action on determinants. The geometry of the cover, the retention of fields and the lifting arguments are written mathematics requiring independent review. The companion drafts are also unrefereed. The rank-five application depends in addition on the cited partition classification and the results used for the arithmetic progression and moment arguments. Theorems~\ref{main} and \ref{split} retain the separation and conjugate-image conditions. They do not settle unrestricted potential automorphy or rank-five irreducibility.
+
+\begin{thebibliography}{BCGNT}
+\bibitem[ACC]{ACC} P. Allen et al., \href{https://arxiv.org/abs/1812.09999v2}{Potential automorphy over CM fields}, Ann. of Math. 197 (2023), 897--1113.
+\bibitem[AHTW]{AHTW} L. A'Campo, B. Hevesi, J. Thorne and D. Whitmore, \href{https://arxiv.org/abs/2607.11763v1}{Local-global compatibility of automorphic Galois representations over CM fields at $p$}, preprint (2026).
+\bibitem[BCGNT]{BCGNT} G. Boxer, F. Calegari, T. Gee, J. Newton and J. Thorne, \href{https://doi.org/10.1017/fmp.2024.29}{The Ramanujan and Sato--Tate conjectures for Bianchi modular forms}, Forum Math. Pi 13 (2025), e10.
+\bibitem[BH]{BH} F. Beukers and G. Heckman, \href{https://math.uchicago.edu/~drinfeld/Hypergeometric_motives/Beukers-Heckman.pdf}{Monodromy for the hypergeometric function \({}_nF_{n-1}\)}, Invent. Math. 95 (1989), 325--354.
+\bibitem[BLGGT]{BLGGT} T. Barnet-Lamb, T. Gee, D. Geraghty and R. Taylor, \href{https://arxiv.org/abs/1010.2561v4}{Potential automorphy and change of weight}, Ann. of Math. 179 (2014), 501--609.
+\bibitem[Bands]{Bands} \href{https://github.com/arhancanli/langlands-research/blob/366da0b/claims/bands.pdf}{Excluding a plane and a triple in rank five}, companion research draft (22 December 2026).
+\bibitem[Carve]{Carve} \href{https://github.com/arhancanli/langlands-research/blob/5c766ad/claims/carve.pdf}{Excluding a split at one coefficient prime}, companion research draft (22 December 2026).
+\bibitem[DK]{DK} V. Drinfeld and K. Kedlaya, \emph{Slopes of indecomposable $F$-isocrystals}, Pure Appl. Math. Q. 13 (2017), 131--192.
+\bibitem[ESDE]{ESDE} N. Katz, \emph{Exponential Sums and Differential Equations}, Annals of Mathematics Studies 124, Princeton (1990).
+\bibitem[FLHS]{FLHS} N. Freitas, B. V. Le Hung and S. Siksek, \href{https://arxiv.org/abs/1310.7088v4}{Elliptic curves over real quadratic fields are modular}, Invent. Math. 201 (2015), 159--206. Numbering in version 4.
+\bibitem[Fed]{Fed} R. Fedorov, \href{https://arxiv.org/abs/1505.01704v2}{Variations of Hodge structures for hypergeometric differential operators and parabolic Higgs bundles}.
+\bibitem[G3]{G3} D. Goel, \href{https://hexagonmath.org/pdf/2612.03330v1}{The Langlands program breaks a symmetry barrier in rank three}, manuscript (17 December 2026).
+\bibitem[G5]{G5} D. Goel, \href{https://hexagonmath.org/pdf/2612.02014v1}{Rank-3 automorphic Galois representations are irreducible, breaking the rank-4 and rank-5 barrier}, manuscript (14 December 2026).
+\bibitem[Kat]{Kat} N. Katz, \href{https://web.math.princeton.edu/~nmk/dworkfamilyfinal.pdf}{Another look at the Dwork family}, in \emph{Algebra, Arithmetic, and Geometry}, Birkh\"auser (2009), 89--126. Page references use the linked text.
+\bibitem[Mat]{Mat} K. Matsumoto, \href{https://arxiv.org/abs/2312.01551v3}{On the potential automorphy and the local-global compatibility for the monodromy operators at $p\ne l$ over CM fields}, version 3 (29 November 2025).
+\bibitem[NT]{NT} J. Newton and J. Thorne, \href{https://arxiv.org/abs/2212.03595v2}{Symmetric power functoriality for Hilbert modular forms}, Ann. of Math. 203 (2026), 283--347.
+\bibitem[Qian]{Qian} L. Qian, \href{https://doi.org/10.1007/s00222-022-01161-6}{Potential automorphy for $\GL_n$}, Invent. Math. 231 (2023), \href{https://par.nsf.gov/servlets/purl/10388233}{author text}.
+\bibitem[Rim]{Rim} \href{https://github.com/arhancanli/langlands-research/blob/2dbb88b/claims/rim.pdf}{Potential automorphy by integral specialization}, companion research draft (22 December 2026).
+\bibitem[Sieve]{Sieve} \href{https://github.com/arhancanli/langlands-research/blob/177bd40/claims/sieve.pdf}{Frobenius moments from automorphic tensor products}, companion research draft (22 December 2026).
+\end{thebibliography}
+\end{document}

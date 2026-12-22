@@ -1,8 +1,10 @@
-# Langlands status, 22 December 2026, 23:34 Dubai
+# Langlands status, 22 December 2026, 23:54 Dubai
 
 These notes distinguish research proposals from formally replayed results. See [the research scope](PROGRAM.md) and the [arithmetic literature updates](GLOBAL.md).
 
 ## New candidates for review
+
+[Potential automorphy with arbitrary determinant](claims/20261222-horizon.md) proposes simultaneous potential automorphy with no determinant normalization under separation and conjugate-image hypotheses. Section 9 proposes irreducibility at every coefficient prime in rank five over imaginary CM fields for cusps without ordinary essential self-duality and with labelled gaps at least four.
 
 [Excluding a split at one coefficient prime](claims/20261222-carve.md) proposes to exclude a decomposition detected at one coefficient prime. A torus argument transports the partition, and a simultaneous lifting argument treats the pieces on a common field. The rank-five application retains conditions on the three-dimensional piece.
 

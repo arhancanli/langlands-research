@@ -1,7 +1,7 @@
 Lean (version 4.35.0, arm64-apple-darwin24.6.0, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)
 56a005855ea17e0b0958f73ec801ae140b0a1679
-Compiled 503 source modules, selected 2320 theorems
-Replaying 85659 declarations from an empty kernel at trust level 0
+Compiled 507 source modules, selected 2331 theorems
+Replaying 85679 declarations from an empty kernel at trust level 0
 Axioms [Classical.choice, Quot.sound, propext]
 PASS QV.Angular.ClassData.rapid
 PASS QV.Angular.Classes.abs_conv
@@ -1264,25 +1264,36 @@ PASS QV.Occurs.string_length
 PASS QV.Occurs.trace_coefficient
 PASS QV.Orbit.angle_sum
 PASS QV.Orbit.before_estimate
+PASS QV.Orbit.boundary_relations
 PASS QV.Orbit.choose_center
 PASS QV.Orbit.cluster_bound
 PASS QV.Orbit.compatible
 PASS QV.Orbit.convolution
 PASS QV.Orbit.correlation_bound
+PASS QV.Orbit.crosses
+PASS QV.Orbit.cyclic_parity
 PASS QV.Orbit.e_bound
 PASS QV.Orbit.expansion
 PASS QV.Orbit.finite_error
 PASS QV.Orbit.gap
+PASS QV.Orbit.independent
+PASS QV.Orbit.inversion
 PASS QV.Orbit.jump_bound
 PASS QV.Orbit.lift_phase
 PASS QV.Orbit.majorant_bound
 PASS QV.Orbit.move_cut
+PASS QV.Orbit.nontrivial
+PASS QV.Orbit.one_generator
 PASS QV.Orbit.orbit_step
 PASS QV.Orbit.pair_bound
 PASS QV.Orbit.phase_estimate
 PASS QV.Orbit.profile_sum
+PASS QV.Orbit.real_branch
 PASS QV.Orbit.real_quadratic_bound
+PASS QV.Orbit.real_ratio
+PASS QV.Orbit.real_swap
 PASS QV.Orbit.split_expansion
+PASS QV.Orbit.square_subgroup
 PASS QV.Orbit.sum_exp
 PASS QV.Orbit.summable_adjacent
 PASS QV.Orbit.summable_envelope

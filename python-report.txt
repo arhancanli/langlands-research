@@ -256,6 +256,13 @@ Q(zeta_8) exact displacement and trace tests 144
 Extraneous T-shift fails 144 matrix tests and 141 Fourier sign tests
 Exact shifted-grid matrix inverses tested on 48 polynomial coefficients
 Sign patterns through twelve selected places 8190
+## check_horizon.py
+PASS cyclic generator sets 16237 fixed-pair tests 10415
+PASS loss of odd classes at a single embedding in order six
+PASS boundary ray exponents 32560 unimodular trees 63
+PASS direct convolution versus reduced trace polynomial 2194
+PASS order retained on the glued cyclic action 490
+PASS centering in cyclic character groups 314720 ternary row actions 2
 ## check_index.py
 Highest coroot, unique direction of grade 2 and integral basis
 G2 d 6 p 2 nonzero toral vectors 3 degrees 4 4 divisible by p 3
