@@ -6,6 +6,8 @@ Research drafts, Lean 4 proofs and reproducible calculations on local converse t
 
 ## Main results under review
 
+[Potential automorphy for ternary systems](claims/20261223-tiled.md) proposes simultaneous potential automorphy for regular ternary systems with reciprocal good roots over imaginary CM fields. For cuspidality one irreducible member suffices. Theorem 3 would exclude the plane and triple partition for regular algebraic cuspidal fives at every coefficient prime. The line and four case remains open.
+
 [Potential automorphy with arbitrary determinant](claims/20261222-horizon.md) proposes simultaneous potential automorphy with no determinant normalization under separation and conjugate-image hypotheses. Section 9 proposes irreducibility at every coefficient prime in rank five over imaginary CM fields for cusps without ordinary essential self-duality and with labelled gaps at least four.
 
 [Excluding a split at one coefficient prime](claims/20261222-carve.md) proposes to exclude a decomposition detected at one coefficient prime. A torus argument transports the partition, and a simultaneous lifting argument treats the pieces on a common field. The rank-five application retains conditions on the three-dimensional piece.
@@ -76,6 +78,7 @@ For split odd orthogonal and symplectic groups, the [all-ranks draft](claims/dis
 
 | Question | Manuscript | Evidence and open steps |
 |---|---|---|
+| When can a rank-three system be realized by a cusp over a larger CM field? | [Ternary systems and the rank-five partition](claims/tiled.pdf) | [Review guide](claims/20261223-tiled.md) |
 | Which rank-five cusps could have irreducible attachments at every prime? | [Rank-five irreducibility and potential automorphy](claims/horizon.pdf) | [Review guide](claims/20261222-horizon.md) |
 | Can a decomposition at one prime persist? | [Determinants and simultaneous lifting](claims/carve.pdf) | [Review guide](claims/20261222-carve.md) |
 | Can the last factor in a potential automorphy argument be removed? | [Integral specialization and cyclic extraction](claims/rim.pdf) | [Review guide](claims/20261222-rim.md) |
@@ -147,7 +150,7 @@ lake exe cache get
 python3 -I verify.py -j 2
 ```
 
-The [combined Lean report](lean-report.txt) records 2,331 selected theorems and 85,679 distinct declarations in their dependency closure, replayed together.
+The [combined Lean report](lean-report.txt) records 2,349 selected theorems and 85,725 distinct declarations in their dependency closure, replayed together.
 
 
 The [combined Python output](python-report.txt) records the numerical and exact examples. Run `shasum -a 256 -c SHA256SUMS` from the project root to check the research files against this snapshot.

@@ -1,0 +1,22 @@
+Lean (version 4.35.0, arm64-apple-darwin24.6.0, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)
+56a005855ea17e0b0958f73ec801ae140b0a1679
+Replaying 3825 declarations from an empty kernel at trust level 0
+Axioms [Classical.choice, Quot.sound, propext]
+PASS QV.Tiled.contains_or_contained
+PASS QV.Tiled.low_initial
+PASS QV.Tiled.high_initial
+PASS QV.Tiled.no_contact
+PASS QV.Tiled.distinct_counts
+PASS QV.Tiled.endpoints
+PASS QV.Tiled.contact_slack
+PASS QV.Tiled.strict_average
+PASS QV.Tiled.fermat_slack
+PASS QV.Tiled.paired_scalars
+PASS QV.Tiled.order_from_restriction
+PASS QV.Tiled.transfer_one
+PASS QV.Tiled.half_twist
+PASS QV.Tiled.multiplier
+PASS QV.Tiled.image_in_range
+PASS QV.Tiled.double_interval
+PASS QV.Tiled.balance_rows
+PASS QV.Tiled.complementary_shift

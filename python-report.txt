@@ -681,6 +681,14 @@ Degree difference 2 stabilizer image 8 sign dimension 0
 Degree difference 3 stabilizer image 8 sign dimension 0
 All eight vertex patterns checked with degree differences through 12
 8771 finite endomorphisms. Kernel size kills cokernel in each case.
+## check_tiled.py
+Pairs and triples of diameter at most 45, up to translation 1035
+Largest unbalanced tile count 27610
+Contact tests with and without swapping 210
+Admissible pairs of prefix counts 348550
+Half twists and determinant congruences 105000
+Quadratic times cyclic marker tests 80
+Negative controls passed for missing swap and even cyclotomic order
 ## check_transfer.py
 Exact split-prime controls in Q(sqrt(2))
 p=17 branch= 6 power=    24 r=1  cosets=  2312  wrong progression=  48  unscaled=   0

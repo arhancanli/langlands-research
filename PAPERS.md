@@ -15,6 +15,8 @@ The prescription paper treats arbitrary fixed number fields and function fields.
 
 ## Number fields
 
+[Potential automorphy for ternary systems](claims/tiled.pdf) uses a tiling of a finite interval by triples and their reflections. Two embeddings exchange the halves of the interval, forcing strict inequalities between two polygons. The proposed proof depends on a recent crystalline component criterion. Section 8 treats a single irreducible member and arbitrary finite avoidance.
+
 [Potential automorphy with arbitrary determinant](claims/horizon.pdf) proposes to control the determinant on a comparison family by allowing different real embeddings at different poles. The rank-five application treats three possibilities for the projective image of a triple and its ground conjugate. Theorem 6 retains gaps of at least four and excludes ordinary essential self-duality.
 
 [Excluding a split at one coefficient prime](claims/carve.pdf) proposes a criterion for ruling out a decomposition into independent special linear blocks. The proof carries determinant characters through disconnected components and treats planes together with higher-dimensional pieces. It gives a restricted test for a plane and a three-space over CM fields.
@@ -27,6 +29,7 @@ The prescription paper treats arbitrary fixed number fields and function fields.
 
 | Manuscript | Pages | Source | Review | Lean |
 |---|---:|---|---|---|
+| [Potential automorphy for ternary systems](claims/tiled.pdf) | 12 | [TeX](claims/tiled.tex) | [Guide](claims/20261223-tiled.md) | [Theorems](tiled.roots) |
 | [Potential automorphy with arbitrary determinant](claims/horizon.pdf) | 23 | [TeX](claims/horizon.tex) | [Guide](claims/20261222-horizon.md) | [Theorems](horizon.roots) |
 | [Excluding a split at one coefficient prime](claims/carve.pdf) | 15 | [TeX](claims/carve.tex) | [Guide](claims/20261222-carve.md) | [Theorems](carve.roots) |
 | [Potential automorphy by integral specialization](claims/rim.pdf) | 21 | [TeX](claims/rim.tex) | [Guide](claims/20261222-rim.md) | [Theorems](rim.roots) |

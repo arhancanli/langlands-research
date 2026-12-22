@@ -1,8 +1,10 @@
-# Langlands status, 22 December 2026, 23:54 Dubai
+# Langlands status, 23 December 2026, 00:18 Dubai
 
 These notes distinguish research proposals from formally replayed results. See [the research scope](PROGRAM.md) and the [arithmetic literature updates](GLOBAL.md).
 
 ## New candidates for review
+
+[Potential automorphy for ternary systems](claims/20261223-tiled.md) proposes simultaneous potential automorphy for regular ternary systems with reciprocal good roots over imaginary CM fields. For cuspidality one irreducible member suffices. Theorem 3 would exclude the plane and triple partition for regular algebraic cuspidal fives at every coefficient prime. The line and four case remains open.
 
 [Potential automorphy with arbitrary determinant](claims/20261222-horizon.md) proposes simultaneous potential automorphy with no determinant normalization under separation and conjugate-image hypotheses. Section 9 proposes irreducibility at every coefficient prime in rank five over imaginary CM fields for cusps without ordinary essential self-duality and with labelled gaps at least four.
 
