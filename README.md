@@ -6,6 +6,8 @@ Research drafts, Lean 4 proofs and reproducible calculations on local converse t
 
 ## Main results under review
 
+[Unramified realization and the Whittaker coefficient](claims/20261222-realization.md) proposes [realization and spherical transfer](claims/realization.pdf#page=2) for split connected reductive targets over function fields under the full-support characteristic hypotheses, at hyperspecial level everywhere. A common adjoint eigenvector detects when the vacuum Whittaker coefficient can vanish on a nonzero eigenfunction. The [normalized family](claims/realization.pdf#page=7) off that locus allows infinitesimal coefficients. The geometric inputs and the transpose convention are specified for review.
+
 [Joint spherical multiplicities from Arthur parameters](claims/20261222-plancherel.md) proposes a [unitary description](claims/plancherel.pdf#page=2) of the discrete and continuous spectrum for split semisimple groups at hyperspecial level in the stated characteristic range. The [multiplicity formula](claims/plancherel.pdf#page=12) counts the symmetries of each family and distinguishes coincidences of different dimensions. The [transfer corollary](claims/plancherel.pdf#page=14) concerns joint spectral support. The geometric comparison and its inputs require independent review.
 
 [A global triple on the Hilbert spectrum](claims/20261222-enhancement.md) proposes a commuting Weil parameter and algebraic $\mathrm{SL}_2$ above every joint spherical character, including continuous spectral values and limits, for split semisimple groups over function fields at full finite level. The [statement](claims/enhancement.pdf#page=2) is existential over each spherical character. It adapts a recent cuspidal argument, with the changes to specialization and its external inputs still requiring review.
@@ -22,6 +24,7 @@ For split odd orthogonal and symplectic groups, the [all-ranks draft](claims/dis
 
 | Question | Manuscript | Evidence and open steps |
 |---|---|---|
+| When does a Weil parameter give an everywhere spherical automorphic form? | [Everywhere spherical transfer](claims/realization.pdf) | [Review guide](claims/20261222-realization.md) |
 | How many independent spectral contributions share the same spherical values? | [Unramified Hilbert multiplicities](claims/plancherel.pdf) | [Review guide](claims/20261222-plancherel.md) |
 | Does each joint spherical character admit one global Arthur enhancement? | [Full finite level and the continuous spectrum](claims/enhancement.pdf) | [Review guide](claims/20261222-enhancement.md) |
 | Does one good place identify the Arthur orbit throughout the Hilbert spectrum? | [All full finite levels and the split center](claims/spectrum.pdf) | [Review guide](claims/20261222-spectrum.md) |
@@ -66,7 +69,7 @@ lake exe cache get
 python3 -I verify.py -j 2
 ```
 
-The [combined Lean report](lean-report.txt) records 1,588 selected theorems and 83,897 distinct declarations in their dependency closure, replayed together.
+The [combined Lean report](lean-report.txt) records 1,606 selected theorems and 83,959 distinct declarations in their dependency closure, replayed together.
 
 
 The [combined Python output](python-report.txt) records the numerical and exact examples. Run `shasum -a 256 -c SHA256SUMS` from the project root to check the research files against this snapshot.

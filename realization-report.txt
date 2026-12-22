@@ -1,0 +1,22 @@
+Lean (version 4.35.0, arm64-apple-darwin24.6.0, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)
+56a005855ea17e0b0958f73ec801ae140b0a1679
+Replaying 9351 declarations from an empty kernel at trust level 0
+Axioms [Classical.choice, Quot.sound, propext]
+PASS QV.Unramified.proper_relations
+PASS QV.Unramified.eigen_at
+PASS QV.Unramified.support_iff_dual
+PASS QV.Unramified.from_regular_submodule
+PASS QV.Unramified.family_value
+PASS QV.Unramified.unique_family
+PASS QV.Unramified.cross_multiply
+PASS QV.Unramified.lift_family
+PASS QV.Unramified.change_coefficients
+PASS QV.Unramified.split_support
+PASS QV.Unramified.support_layers
+PASS QV.Unramified.denominator_power
+PASS QV.Unramified.denominator_clears
+PASS QV.Unramified.invisible_iff
+PASS QV.Unramified.peel_commutes
+PASS QV.Unramified.peeled_pair
+PASS QV.Unramified.shifted_equivariance
+PASS QV.Unramified.unique_factor

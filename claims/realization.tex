@@ -1,0 +1,417 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=29mm,top=27mm,bottom=27mm,headheight=14pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs,xcolor,fancyhdr,microtype,enumitem}
+\definecolor{ink}{HTML}{172940}
+\definecolor{teal}{HTML}{086A68}
+\usepackage[colorlinks=true,linkcolor=teal,urlcolor=teal,citecolor=teal,pdftitle={Unramified realization and the Whittaker coefficient},pdfauthor={Research draft}]{hyperref}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\footnotesize\color{teal}\textsc{Langlands research}\enspace / \enspace Realization and transfer}
+\fancyhead[R]{\footnotesize\color{ink}Review draft \enspace 22 December 2026}
+\fancyfoot[L]{\footnotesize\color{ink}Unramified realization and the Whittaker coefficient}
+\fancyfoot[R]{\footnotesize\color{ink}\thepage}
+\renewcommand{\headrulewidth}{0.35pt}
+\setlength{\parskip}{3pt}
+\setlength{\parindent}{1em}
+\setlist{itemsep=3pt,topsep=4pt,leftmargin=1.6em}
+\setlength{\emergencystretch}{1.8em}
+\allowdisplaybreaks[2]
+\newtheorem{thm}{Theorem}
+\newtheorem{lem}[thm]{Lemma}
+\newtheorem{cor}[thm]{Corollary}
+\newtheorem{prop}[thm]{Proposition}
+\newcommand{\A}{\mathbb A}
+\newcommand{\C}{\mathbb C}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\OO}{\mathcal O}
+\newcommand{\GL}{\mathrm{GL}}
+\newcommand{\authnote}[1]{{\small\noindent\color{teal}#1\par}}
+\newcommand{\F}{\mathbb F}
+\newcommand{\SL}{\mathrm{SL}}
+\newcommand{\SO}{\mathrm{SO}}
+\newcommand{\Sp}{\mathrm{Sp}}
+\newcommand{\cusp}{\mathrm{cusp}}
+\newcommand{\disc}{\mathrm{disc}}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\LL}{\mathcal L}
+\newcommand{\bC}{\mathcal C}
+\newcommand{\U}{\mathbb U}
+\newcommand{\Spec}{\operatorname{Spec}}
+\newcommand{\Hom}{\operatorname{Hom}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\rank}{\operatorname{rk}}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\cO}{\mathcal O}
+\newcommand{\inv}{^{-1}}
+\newcommand{\mt}{\mathfrak m}
+\newcommand{\Frob}{\operatorname{Frob}}
+\newcommand{\ch}{\operatorname{ch}}
+\newcommand{\Tr}{\operatorname{tr}}
+\newcommand{\vol}{\operatorname{vol}}
+\newcommand{\wh}{\widehat}
+\newcommand{\Lie}{\operatorname{Lie}}
+\newcommand{\Ad}{\operatorname{Ad}}
+\newcommand{\Exc}{\operatorname{Exc}}
+\newcommand{\im}{\operatorname{im}}
+\newcommand{\gr}{\operatorname{gr}}
+\newcommand{\cE}{\mathcal E}
+\newcommand{\cR}{\mathcal R}
+\newcommand{\cN}{\mathcal N}
+\newcommand{\cW}{\mathcal W}
+\newcommand{\cL}{\mathcal L}
+\newcommand{\cA}{\mathcal A}
+\newcommand{\cB}{\mathcal B}
+\newcommand{\diagtor}{\operatorname{diag}}
+\newcommand{\vac}{\mathrm{vac}}
+\newcommand{\trn}{\mathrm t}
+\newcommand{\ssm}{\mathrm{ss}}
+\newcommand{\Nil}{\mathcal N}
+\newcommand{\wt}{\widetilde}
+\newcommand{\ad}{\operatorname{ad}}
+\newcommand{\End}{\operatorname{End}}
+\newcommand{\rk}{\operatorname{rank}}
+\begin{document}
+\begin{center}
+{\Large\bfseries\color{ink}Unramified realization and the Whittaker coefficient\par}
+\medskip
+{\small\color{teal}Spherical functoriality and normalized families on curves over finite fields}
+\end{center}
+\authnote{Research draft for independent review, 22 December 2026. The proof uses recent results on restricted geometric Langlands and the unramified orbit filtration.}
+
+\begin{abstract}
+For split connected reductive groups in the characteristic range of the full restricted equivalence, we propose an everywhere hyperspecial realization of every semisimple unramified Weil parameter. The eigenfunctions use a transpose of the geometric excursion action that agrees with ordinary spherical convolution. We characterize exactly when an eigenfunction with zero vacuum Whittaker coefficient exists. The criterion is a copy of the degree character $w\mapsto q^{\deg w}$ in the adjoint parameter. Off this locus there is a unique normalized family, including over nonreduced coefficient rings. We deduce transfer of spherical automorphic characters along dual group homomorphisms and a version for source parameters whose ramification disappears under the map.
+\end{abstract}
+
+\section{Results}
+
+Let $X/\F_q$ be a smooth projective geometrically connected curve, with function field $F$, adeles $\A$ and integral adeles $\mathbb O$. Let $G$ be split connected reductive and $L$ its pinned dual. We work under \cite[Hypotheses 1.1--1.2, Theorem 1.4]{Full}, regime A. Explicitly, over $\overline{\F}_q$ we require an invariant nondegenerate symmetric Lie form remaining nondegenerate on every Levi Lie center, Chevalley restriction for Lie algebras of all Levis, Levi scheme centralizers of semisimple Lie elements and containment of every nilpotent in a rational parabolic radical over each field extension as specified there. We impose no quotient by a lattice in the center. All places are hyperspecial unless a source level is specified.
+
+Use $k=\overline{\Q}_\ell\simeq\C$, $\ell\nmid q$, with the positive square root of $q$ under this identification. A parameter is a continuous homomorphism
+$\sigma:W_X\to L(k)$ over a finite coefficient extension with reductive Zariski closure, taken up to $L$-conjugacy. The Weil group is that of the complete curve. The degree of geometric Frobenius $F_v$ is $d_v=\deg v$, and $\nu(w)=q^{\deg w}$. No purity, ellipticity, finite determinant or extension to the profinite fundamental group is required.
+
+Set
+\[
+    S=G(F)\backslash G(\A)/G(\mathbb O),\quad
+    A=k^{(S)},\qquad B=\Exc(X,L),\qquad Y=\Spec B .
+\]
+Here $A$ is the compactly supported space and $B$ is the geometric excursion algebra. Its closed points are the parameters. The action on $A$ and its transpose on all functions $k^S$ will be specified in Section~\ref{sec:inputs}. Write $\cE_\sigma$ for the common eigenspace of the latter action with character $\sigma$. At each place $v$ its ordinary Satake class is $[\sigma(F_v)]_{\ssm}$. Denote the vacuum Whittaker coefficient by $\cW$ and put
+\begin{equation}\label{eq:N}
+             \cN_\sigma=\{e\in\Lie L:
+             \Ad(\sigma(w))e=\nu(w)e\text{ for all }w\in W_X\}.
+\end{equation}
+
+\begin{thm}\label{thm:main}
+Under these hypotheses the following hold.
+\begin{enumerate}
+\item For every $\sigma$, the space $\cE_\sigma$ is finite dimensional and nonzero. All its elements are automorphic forms. There is an irreducible automorphic subquotient unramified at every place with the prescribed spherical values.
+\item There exists a nonzero element in $\cE_\sigma$ with zero vacuum Whittaker coefficient if and only if $\cN_\sigma\ne0$.
+\item The locus $\cR$ where $\cN_\sigma\ne0$ is closed and proper on every irreducible component. On its complement $\cW$ identifies $\cE_\sigma$ with $k$. The eigenfunction with coefficient one varies regularly there, compatibly with arbitrary scalar extensions and infinitesimal parameter families in the sense of Theorem~\ref{thm:family}.
+\end{enumerate}
+\end{thm}
+
+Part 2 is an existence assertion. It does not say that every eigenfunction has zero coefficient on the closed locus. The distinction is relevant because the orbit filtration of compact functions need not split after specialization. Neither part 1 nor part 3 implies square integrability. The same ordinary Hecke values may belong to several different excursion characters.
+
+\begin{thm}[Spherical transfer]\label{thm:transfer}
+Let $G_1$ be split connected reductive over $\F_q$, with dual $L_1$, and $r:L_1\to L$ an algebraic group homomorphism.
+\begin{enumerate}
+\item Every everywhere spherical automorphic character of $G_1$ transfers to an everywhere spherical automorphic character of $G$. The classes are $[r(s_v)]$ at \emph{every} place if the original classes are $[s_v]$. Equivalently, restriction of local dual characters induces a homomorphism from the algebra of actual spherical operators on compact functions for $G$ to the corresponding algebra for $G_1$.
+\item More generally, let a spherical character off a finite level $N$ be realized on $G_1$. It admits a semisimple Weil parameter $\sigma_1$ on $X\setminus |N|$. For each such lift for which $r\sigma_1$ kills the inertia groups over $|N|$, there exists an everywhere hyperspecial automorphic form on $G$ with parameter $r\sigma_1$ for the specified transposed action.
+\end{enumerate}
+The characteristic hypotheses in this theorem are required only on the target.
+\end{thm}
+
+\paragraph{What is used.}
+The geometric ingredients are results of Gaitsgory, Lafforgue and Raskin \cite{Gen,New}, Gaitsgory, Lin and Reeves \cite{Exc} and the full-support input \cite{Full}. In particular the proof depends on removing the prime from the geometric union in \cite[Remark 1.1.2]{New}. We use the function-field automorphy criterion of Bernstein and Lapid \cite{BL}, in the form proved by Hu \cite[Proposition 6.11]{Hu}. Hu treats Galois parameters with ramification at some finite level in a different characteristic range. Our use of the complete curve fixes the target level everywhere. The argument here uses no assertion about the Hilbert space comparison, the classification of cusp forms, or equality of two constructions of excursion operators away from the spherical algebra.
+
+\section{Compact functions and the two actions}\label{sec:inputs}
+
+The set $S$ identifies with the isomorphism classes in $\operatorname{Bun}_G(\F_q)$. The obstruction set $\ker^1(F,G)$ is trivial for split $G$, see \cite[Equation (2-2), p.~1206]{Li}. Write $K=G(\mathbb O)$. The bilinear pairing
+\begin{equation}\label{eq:pair}
+              [a,f]=\sum_{b\in S} a(b) f(b)/|\operatorname{Aut}(b)|
+                \quad(a\in A,\ f\in k^S)
+\end{equation}
+identifies $k^S$ with the full linear dual of $A$. At a place $v$, put $\HH_v=k[K_v\backslash G(F_v)/K_v]$ with convolution and $K_v$ of volume one. For a representation $D$ of $L$ let $T_{v,D}$ correspond to its character by normalized Satake.
+
+We record the precise geometric inputs.
+
+\begin{enumerate}
+\item The algebra $B=\Gamma(\operatorname{LS}^{\rm arithm}_L(X),\mathcal O)$ is reduced of finite type. Its closed points are as described in Section 1, and $B$ is finite over every $\HH_v$ by the evaluation homomorphism
+\[
+               T_{v,D}\longmapsto \big(\sigma\mapsto
+                            \Tr(D(\sigma(F_v)))\big).
+\]
+See \cite[Corollary 3.7.3, Sections 4.2.1--4.2.9 and Theorem 4.4.2]{Exc}. On $A$ this homomorphism induces the usual spherical action \cite[Sections 0.3.3 and 2.4.2]{New}.
+\item Let $O$ run over nilpotent $L$-orbits in $\Lie L$. For each choose an algebraic homomorphism $\phi:\SL_2\to L$ with raising element in $O$, and put
+\[
+ H_O=Z_L(\phi),\qquad Y_O=\Spec\Exc(X,H_O),\qquad
+ \lambda_\phi(z)=\phi(\diag(z,z^{-1})).
+\]
+This permits disconnected $H_O$. Write $t_w=q^{\deg(w)/2}$. The map
+\begin{equation}\label{eq:i}
+           i_O:Y_O\longrightarrow Y,\qquad
+              \tau\longmapsto\big[w\mapsto \tau(w)\lambda_\phi(t_w)\big]
+\end{equation}
+is finite by \cite[Lemma 2.3.3]{New}. A finite $B$-module filtration of $A$ indexed by lower sets of orbits has single-orbit subquotients
+\begin{equation}\label{eq:gr}
+           \gr_O A \simeq
+                \Gamma(Y_O,\cL_O)
+              \quad\text{with action through }i_O^*
+\end{equation}
+for invertible sheaves $\cL_O$. Here we use \cite[Corollary 1.1.7, Theorem 1.2.6 and Corollary 1.4.8]{New}, with \cite[Theorem 1.4]{Full}. In particular these are actual successive quotients of compact functions. Formula \eqref{eq:gr} and finiteness of \eqref{eq:i} prove that $A$ is finite over $B$.
+\item The bottom of this filtration has a specified generator $v_{\vac}$, the vacuum Poincar\'e function of \cite[Sections 1.2.1--1.2.3]{Gen}. With the Weil and Whittaker choices there, the map
+\begin{equation}\label{eq:bottom}
+                 B\hookrightarrow A,\qquad
+                 b\longmapsto b v_{\vac}
+\end{equation}
+identifies $B$ with the zero-orbit submodule. Indeed the zero-orbit trace is that of quasi-coherent sheaves, and the map is injective by the trace filtration above. The unit maps to the stated vector by \cite[Theorem 1.3.10, Corollary 2.4.5 and (2.14)]{Gen}. Full support supplies the entire ring here. The coefficient is $\cW(f)=[v_{\vac},f]$ by \cite[Section 1.2.3]{Gen}. That formula holds on $k^S$ since the vacuum test is compact and the integral defining it is over a quasi-compact stack.
+\end{enumerate}
+
+\paragraph{Convention on all functions.}
+Let $\vartheta$ be the pinned Chevalley involution on $L$, so that $\vartheta$ gives inversion on semisimple conjugacy classes. Let $\vartheta^*$ be the induced involution of $B$. Define the action $b^\sharp$ on all functions by
+\begin{equation}\label{eq:sharp}
+                    [a,b^\sharp f]=[(\vartheta^* b)a,f].
+\end{equation}
+This is a left action since $B$ is commutative. It is usual spherical convolution on evaluation elements. Indeed $\vartheta^*$ takes the class of $D$ to the class of $D^\vee$ there, and the transpose for \eqref{eq:pair} takes $T_{v,D^\vee}$ back to $T_{v,D}$ by inversion of double cosets. In particular this definition concerns the transpose of the indicated geometric action. We use no identification on arbitrary tuples with a separate construction using shtukas.
+
+For $z\in Y(k)$ write $\mt_z$ for its maximal ideal. It follows that
+\begin{equation}\label{eq:fiber}
+                 \cE_\sigma =
+               \big(A/\mt_{\vartheta\sigma} A\big)^\vee,
+               \qquad \vartheta\sigma:=\vartheta\circ\sigma .
+\end{equation}
+We use the algebraic dual throughout. On it $\cW$ is evaluation at the class of $v_{\vac}$.
+
+\section{From a character to an automorphic form}
+
+\begin{lem}\label{lem:dual}
+Let $R$ be a finitely generated commutative $k$-algebra, $M$ a finite $R$-module and $N\subset M$ a submodule. For a character $z:R\to k$ a nonzero linear functional $l$ on $M$ with $l(N)=0$ and $l(bm)=z(b)l(m)$ exists exactly when $z\in\supp(M/N)$. If $M$ is faithful such a functional exists at every $z$ for $N=0$.
+\end{lem}
+\begin{proof}
+These functionals including zero are precisely $(M/(N+\mt_zM))^\vee$. The quotient is finite dimensional and is nonzero precisely when $(M/N)_{\mt_z}\ne0$ by Nakayama. A finite faithful module has full support.
+\end{proof}
+
+\begin{lem}\label{lem:auto}
+If a right $K$-invariant function has a finite-dimensional $\HH_u$-orbit at one place $u$, it is an automorphic form. In particular this holds for every vector of \eqref{eq:fiber}, and for functions in the dual of any finite-dimensional $B$-module quotient of $A$.
+\end{lem}
+\begin{proof}
+This is \cite[Proposition 6.11]{Hu}. We recall the argument for clarity about arbitrary central character and growth. Use \cite[Sections 6.2 and 9.1]{BL} over $\C$, choosing $u$ for the lattice in Section 6.2 there. For every standard parabolic $P=MN$, the normalized constant term of the function at $P$ is still spherical for $M$. The constant term intertwines with the Satake map $\HH_{G,u}\to\HH_{M,u}$, which is finite by taking invariants on a torus under the two finite Weyl groups. Thus the Levi Hecke orbit is finite dimensional. Translations by the lattice in the split center of $M$ are among these operators, up to the scalar normalization of the constant term. The commuting translations can be simultaneously triangularized on their finite-dimensional span. If the diagonal characters are $\alpha_1,\ldots,\alpha_m$, the product of differences
+\[
+                    \prod_{i=1}^m (a_i-\alpha_i(a_i))
+\]
+kills the constant term for every choice of $m$ translating elements. Apply the operators in an order lowering the triangular flag. This is sufficient for the criterion of \cite[Section 9.1]{BL}, applied to all $P$ including $G$. No preliminary growth bound is needed.
+\end{proof}
+
+Apply Lemma~\ref{lem:dual} with $R=B$, $M=A$ and $N=0$. Faithfulness follows from \eqref{eq:bottom}. With \eqref{eq:fiber} and Lemma~\ref{lem:auto} this proves the assertion on functions in Theorem~\ref{thm:main}(1).
+
+\begin{lem}\label{lem:cyclic}
+The space generated by right translates of a nonzero simultaneous spherical eigenfunction has an irreducible admissible quotient with those same spherical values.
+\end{lem}
+\begin{proof}
+Write $V$ for this smooth cyclic space. For any full principal level $K_N$, choose a place $u$ off $N$. Averaging a translate $g f$ over $K_N$ at $u$ replaces its $u$ factor by $e_{K_u}g_ue_{K_u}$ acting on $f$, hence by a scalar. The other factors commute with $\HH_u$. Thus $V^{K_N}$ lies in the common eigenspace for $\HH_u$ on functions at that level. By \cite[Proposition 5.5]{Hu}, based on the finiteness theorem of \cite{Xue}, compact functions at this level with no central lattice imposed are finite over $\HH_u$. Their quotient by the transpose character ideal is finite dimensional. Pairing with it bounds $\dim V^{K_N}$. The levels are cofinal, giving admissibility.
+
+A maximal proper submodule exists by cyclicity, since a union of a chain of proper submodules omits $f$. The quotient retains the spherical generator and admissibility, the latter by averaging for compact opens. It is an irreducible subquotient of automorphic forms. Its $K$-fixed space is one dimensional since averaging any translate gives an element of the global spherical algebra applied to the generator. This finishes Theorem~\ref{thm:main}(1).
+\end{proof}
+
+\section{The adjoint condition and the orbit filtration}
+
+For the Lie algebra in \eqref{eq:N} let $C_\sigma=Z_L(\sigma)$. The quotient of a set by an algebraic group in the following statement means ordinary orbits of geometric points.
+
+\begin{prop}\label{prop:adapt}
+There is a bijection
+\begin{equation}\label{eq:correspond}
+             \coprod_O i_O^{-1}(\sigma)(k)
+                 \ \longleftrightarrow\ C_\sigma\backslash\cN_\sigma .
+\end{equation}
+It preserves the orbit labels of raising elements. In particular the right-hand set is finite.
+\end{prop}
+\begin{proof}
+An element on the left is an $L$-class of commuting pairs $(\tau,\phi)$ specializing to $\sigma$. Indeed after fixing $\phi$ its conjugators are exactly $H_O$. Conjugate so the specialized homomorphism equals $\sigma$, leaving $C_\sigma$ as residual symmetry. Its raising element lies in $\cN_\sigma$, since $\lambda_\phi(t_w)$ scales it by $t_w^2=\nu(w)$.
+
+Conversely take nonzero $e\in\cN_\sigma$. The zero vector corresponds to the trivial triple. Let $D$ be the Zariski closure of $w\mapsto(\sigma(w),t_w)$ in $L\times\mathbb G_m$. It is reductive since its connected unipotent radical maps trivially to both projections. Write $(g,t)$ for points of $D$. We have $\Ad(g)e=t^2 e$. Thus $e$ is nilpotent. In a faithful representation its multiset of eigenvalues is invariant under infinitely many scalings, forcing every eigenvalue to vanish.
+
+By Jacobson--Morozov choose a triple $(e,h_0,f_0)$. The nonempty affine space
+\[
+                 \{h\in\im(\ad e):[h,e]=2e\}
+\]
+is $D$-stable under $\Ad(g)$. Linear reductivity in characteristic zero supplies a fixed point $h$ by applying the Reynolds projection. We verify that such an $h$ belongs to a triple. Under the original triple,
+\[
+              h-h_0\in\im(\ad e)\cap\ker(\ad e)
+\]
+is a sum of highest-weight vectors of strictly positive weights. Indeed trivial summands give no image. In increasing order of weights $j$, if the remaining discrepancy at weight $j$ is $z_j$, conjugate the current triple by $\exp(-z_j/j)$. The exponential belongs to $L$ since positive-weight elements are in a parabolic radical. It centralizes $e$ and adds $z_j$ to the current diagonal up to higher weights, using $[h_0,z_j]=jz_j$. The corrections terminate. For the resulting pair $(e,h)$ the lowering element $f$ is unique, since $\ker(\ad e)$ has no $h$-weight $-2$.
+
+For every $(g,t)\in D$, the triple with raising element $e$, diagonal $h$ and lowering element $t^2\Ad(g)f$ is another such triple. Hence $\Ad(g)f=t^{-2}f$. The integrated homomorphism $\phi$ consequently satisfies
+\[
+      g\phi(a)g^{-1}
+          =\phi\big(\diag(t,t^{-1})\,a\,\diag(t^{-1},t)\big)
+                        \qquad (a\in\SL_2).
+\]
+It follows that $(g,t)\mapsto\lambda_\phi(t)^{-1}g$ takes values in $H_O$ and is a homomorphism. To see multiplicativity move the first corrected factor through the second diagonal using that centralization. Its image is reductive as an image of $D$. Restriction to $W_X$ is the required continuous semisimple $\tau$, over a finite extension after adjoining the coefficients of the triple and $\sqrt q$.
+
+Finally, any two adapted triples at $e$ have $D$-fixed diagonals. Starting with the first, the same recursion uses $D$-fixed $z_j$, since its weight decomposition for the first diagonal is $D$-stable and all discrepancies are fixed. Thus all conjugations can be made in $C_\sigma$. The lowering element and the corrected $\tau$ are then forced. This proves bijectivity. Finiteness follows from \eqref{eq:i} and the finite list of nilpotent orbits.
+\end{proof}
+
+\begin{cor}\label{cor:support}
+With $Q=A/B v_{\vac}$ one has
+\[
+         \supp_B Q = \cR
+             =\bigcup_{O\ne0} i_O(Y_O)
+\]
+on closed points, with the reduced closed structure on the right.
+\end{cor}
+\begin{proof}
+Support is additive by union in a finite filtration. An invertible module on $Y_O$ is supported everywhere on it, and its direct image has support exactly the finite image. Proposition~\ref{prop:adapt} identifies the union with the stated condition.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}(2)]
+Apply Lemma~\ref{lem:dual} with $R=B$, $M=A$, $N=B v_{\vac}$ and $z=\vartheta\sigma$. For an eigenfunctional, vanishing at $v_{\vac}$ is equivalent to vanishing on $N$. The differential of $\vartheta$ identifies $\cN_\sigma$ with $\cN_{\vartheta\sigma}$. Now use Corollary~\ref{cor:support}.
+\end{proof}
+
+\paragraph{A dimension bound valid on the closed locus.}
+Let $\ell_O(z)$ denote the length of the \emph{scheme} fiber $Y_O\times_Y z$ over $k$, zero when empty. Then
+\begin{equation}\label{eq:bound}
+  \dim(\cE_\sigma\cap\ker\cW)
+        \le \sum_{O\ne0}\ell_O(\vartheta\sigma),\qquad
+  1\le\dim\cE_\sigma\le 1+\sum_{O\ne0}\ell_O(\vartheta\sigma).
+\end{equation}
+Indeed the first dimension is that of the fiber of $Q$ at $\vartheta\sigma$. Taking a fiber is right exact, so the sum of the dimensions on the successive quotients is an upper bound. For an invertible module on a finite scheme its dimension is the length. This proves both bounds. The point count in Proposition~\ref{prop:adapt} need not give these lengths.
+
+\begin{lem}\label{lem:dense}
+For any closed place $v$ put $q_v=q^{d_v}$ and define a Hecke function on $Y$ by
+\begin{equation}\label{eq:dv}
+             D_v(\sigma)=\det(1-q_v^{-1}\Ad(\sigma(F_v))\mid\Lie L).
+\end{equation}
+Its nonvanishing set is disjoint from $\cR$ and dense on each irreducible component.
+\end{lem}
+\begin{proof}
+The first assertion is immediate from \eqref{eq:N}. We show that the zero set of $D_v$ contains no component. Fix $\sigma$ and put $D_0=\overline{\sigma(W_X)}^{\rm Zar}$. In a faithful representation split the restriction to $D_0$ into irreducibles. On each one the Frobenius eigenvalues at $v$ have a common absolute value. In detail, for the corresponding irreducible Weil sheaf twist by a degree character to make the determinant finite \cite[1.3.4--1.3.6]{Del}. The twist is \'etale by \cite[1.3.14]{Del} and pure of weight zero by \cite[Theorem VII.6]{Laf}, see also \cite[Theorem 3.1]{EK}. Undoing the twist gives the assertion. We only use this modulus equality at $v$.
+
+Diagonalize $\sigma(F_v)_{\ssm}$ with eigenvalues $a_i$. For real $s$ the diagonal elements with coordinates $|a_i|^s$ lie in the algebraic closure of the cyclic group generated by this semisimple element. Indeed every multiplicative character relation at $(a_i)$ persists at $(|a_i|^s)$, and these relations cut out the closed subgroup of the torus. They belong to $D_0$ and act by scalars on the irreducibles just considered. Their algebraic closure is a connected torus $Z\subset Z(D_0)$, connected since the real one-parameter group maps trivially to any finite component group.
+
+The systems $w\mapsto z^{\deg w}\sigma(w)$ for $z\in Z$ give an algebraic family in $Y$. They are semisimple since the joint closure in $D_0\times Z$ is reductive and multiplication is a homomorphism here. Regularity follows either from twisting the Weil structure or from the generators of \cite[Corollary 4.3.11]{Exc}. At $s=-1/d_v$ the new eigenvalues at $v$ all have modulus one, hence this holds in the adjoint as well. Thus $D_v$ is nonzero at that point. Starting at any closed point of an irreducible component outside the other components puts this entire irreducible family in that component. This proves the density assertion.
+\end{proof}
+
+\section{A normalized family and a uniform denominator}
+
+Let $I\subset B$ be the radical ideal of $\cR$. Let $h$ be the maximum number of nonzero orbits in a strictly increasing chain for the closure order. Take $h=0$ for a torus. The action maps $\vartheta^*$ preserve $I$ and all the $D_v$. Use a $k$-algebra map $y:B\to R$ to specify a family over any commutative $k$-algebra $R$. A family of functions means a map $f:S\to R$. Equivalently, it gives a $k$-linear functional $l_f:A\to R$ by \eqref{eq:pair}. This equivalence includes functions whose values do not span a finite-dimensional vector space.
+
+\begin{thm}\label{thm:family}
+We have $I^h A\subset Bv_{\vac}$. For any $d\in I^h$ there is a unique $B$-linear map $p_d:A\to B$ with
+\begin{equation}\label{eq:num}
+                  d a=p_d(a)v_{\vac}.
+\end{equation}
+In particular one may use $d=D_v^h$ for any $v$. Let $y$ factor geometrically through $Y\setminus\cR$, meaning $y(I)R=R$. There is a unique family $f_y$ with
+\[
+             b^\sharp f_y=y(b) f_y\quad(b\in B),\qquad \cW(f_y)=1 .
+\]
+Where $z(d)$ is a unit for $z=y\circ\vartheta^*$, it is given by
+\begin{equation}\label{eq:family}
+                       l_{f_y}(a)=\frac{z(p_d(a))}{z(d)}.
+\end{equation}
+These formulas commute with base change. In particular for $b\in S$, the value at the bundle $b$ on this open is represented by a regular function whose product with $D_v^h$ extends regularly to all of $Y$, for every $v$.
+\end{thm}
+\begin{proof}
+Group the orbits by their height, the maximum number of nonzero orbits in a chain ending there. Write $F_j$ for the submodule up to height $j$. Each $F_j/F_{j-1}$ for $j>0$ is the direct sum of the single-orbit terms at that height. Indeed distinct orbits of that height have closures meeting only at smaller height, and the filtration respects unions and intersections by \cite[Corollary 1.1.7(b)]{New}. The pullback of $I$ to each $Y_O$ in such a term is zero, since $Y_O$ is reduced by \cite[Theorem 1.2.9(a)]{New}. Thus $I F_j\subset F_{j-1}$, giving $I^h A\subset F_0$. Injectivity in \eqref{eq:bottom} gives uniqueness and linearity of $p_d$.
+
+For any $d,d'\in I^h$ we have $d'p_d(a)=dp_{d'}(a)$, by multiplying \eqref{eq:num} and using injectivity. The formulas agree on overlaps. They are defined on an open cover since $z(I^h)R=R$. Equivalently a finite combination of the $z(d)$ with coefficients in $R$ is one, and the same combination of the numerators gives the global functional. The family has the required action by $B$-linearity of $p_d$, and its coefficient equals one since $p_d(v_{\vac})=d$. Conversely every normalized eigenfunctional must satisfy \eqref{eq:family}, by evaluating \eqref{eq:num}. This argument works even with nilpotents in $R$. It also proves the claimed base change. Apply it to $a=|\operatorname{Aut}(b)|\mathbf1_{\{b\}}$ to obtain the last assertion.
+\end{proof}
+
+For $R=k$, Lemma~\ref{lem:dense}, Theorem~\ref{thm:main}(2) and Theorem~\ref{thm:family} prove Theorem~\ref{thm:main}(3). More generally at a point $\sigma$ outside $\cR$, the entire quotient by $\mt_{\vartheta\sigma}^n$ of $A$ is free of rank one over $B/\mt_{\vartheta\sigma}^n$ with the displayed generator. This follows at once from \eqref{eq:num} for $d$ invertible at the point, since $p_d(bv_{\vac})=db$. Thus one obtains all the corresponding generalized eigenfunctionals by applying linear forms on the finite local algebra to the normalized family. Each is automorphic by Lemma~\ref{lem:auto}.
+
+\paragraph{A fiber with length two at a single point.}
+Take $X=\mathbb P^1$ and $G=\GL_4$ in characteristic $p>4$. The trace form is nondegenerate on all Levi Lie centers, the restriction and centralizer conditions follow by matrices, and a rational nilpotent flag gives the last characteristic condition. The geometric fundamental group is trivial, so the coarse spaces used here are the ordinary conjugacy quotients. Equivalently use \cite[Theorem 3.7.2]{Exc} to pass first to the geometrically semisimple locus. Take $u=\sqrt q$ and let the degree-one semisimple class have eigenvalues $u,u,u^{-1},u^{-1}$. The space \eqref{eq:N} consists of maps from the lower two-space to the upper two-space. Rank one is a single orbit of $\GL_2\times\GL_2$.
+
+For the partition $(2,1,1)$, the triple centralizer is $\GL_1\times\GL_2$. A point in the fiber has first coordinate $1$ and second coordinate the class with roots $u,u^{-1}$. Indeed the length-two string must use one root of each kind. In the completed local coordinates label the three variables $a,b,c$ so the four roots of the image are
+\[
+                         ua,\quad ub,\quad u^{-1}a,\quad u^{-1}c.
+\]
+Ordering the two distinct roots of the $\GL_2$ factor is \'etale here. At the target the two monic degree-two blocks are coprime at the base point. Their coefficients give local coordinates by unique lifting of a coprime factorization. The fiber equations after rescaling are
+\[
+                     a+b=2,\quad ab=1,\qquad
+                     a+c=2,\quad ac=1.
+\]
+Elimination gives $b=c=2-a$ and $(a-1)^2=0$. Thus $\ell_O=2$ for this term even though its geometric fiber is a singleton. This explains the lengths in \eqref{eq:bound}. It does not assert equality in the dimension bounds.
+
+\begin{prop}\label{prop:length}
+On $\mathbb P^1$ take $G=\GL_{a+b}$, $1\le a\le b$, $p>a+b$, and let the degree-one roots be $u$ with multiplicity $a$ and $u^{-1}$ with multiplicity $b$, where $u=\sqrt q$. For this point the nonempty orbit fibers are indexed by $0\le r\le a$, with partition $(2^r,1^{a+b-2r})$. Each has one geometric point and scheme length $\binom ar$. The sum of the lengths is $2^a$, whereas the actual joint eigenspace has dimension one, including for ordinary spherical operators alone.
+\end{prop}
+\begin{proof}
+The space in \eqref{eq:N} is the space of $a$ by $b$ matrices, with orbits by rank. Every such raising operator squares to zero. Thus Proposition~\ref{prop:adapt} gives the asserted indexing. The centralizer of the triple of rank $r$ is $\GL_r\times\GL_{a+b-2r}$. As in the example above one separates the two clusters of roots by coprime factorization. Rescale them by $u$ and $u^{-1}$ respectively and translate the common root $1$ to $0$. The fiber parametrizes monic polynomials $P,B_1,B_2$ of degrees $r,a-r,b-r$ satisfying
+\[
+                       P B_1=T^a,\qquad P B_2=T^b.
+\]
+These equations hold over local Artinian rings since the cluster factorizations there lift uniquely. The same factor $P$ occurs on both sides because every length-two string contributes the same rescaled root to both clusters. Monicity forces $B_2=T^{b-a}B_1$ over any base ring, leaving only the first equation.
+
+Give the coefficient of $T^{n-j}$ in a monic polynomial of degree $n$ weight $j$. The $a$ coefficient equations of $P B_1=T^a$ have weights $1,\ldots,a$ in a polynomial ring on $a$ variables. They have only the origin as a geometric zero and hence form a homogeneous regular sequence by the Cohen--Macaulay property. Indeed localize at the homogeneous maximal ideal and apply the parameter criterion there. Each homogeneous kernel vanishes globally if it vanishes at that ideal. Multiplying the Hilbert series by the factors for this sequence gives the length as
+\[
+         \lim_{z\to1}
+          \frac{\prod_{j=1}^a(1-z^j)}
+          {\prod_{j=1}^r(1-z^j)\prod_{j=1}^{a-r}(1-z^j)}
+                    =\binom ar .
+\]
+All length calculations are unchanged by taking the completed local rings, as the fibers are finite. The sum follows. Applying $\vartheta$ merely interchanges the two multiplicities.
+
+To compute the actual dimension take a rational place and the point function of the trivial bundle. Its translates by the spherical algebra there span $A$. Indeed every bundle splits as $\bigoplus_i\mathcal O(\mu_i)$ with $\mu_1\ge\cdots\ge\mu_{a+b}$, see \cite{An}. The modification of the trivial bundle with diagonal type $\mu$ reaches this bundle. Choose the inverse double coset if required by right convolution. The other splitting types $\eta$ have the same total degree and satisfy
+\[
+          \sum_{i\le j}\eta_i\le\sum_{i\le j}\mu_i\quad\text{for all }j.
+\]
+To see this, the $j$-th exterior power embeds into a sum of copies of the line bundle with pole bound $(\sum_{i\le j}\mu_i)$ at the modifying point, by the elementary divisors there. The largest line summand has at most that degree. There are finitely many such lower types for fixed $\mu$, and the leading coefficient is positive by the diagonal modification. Triangular induction proves generation. Thus every ordinary joint eigenfunctional is determined by one value. Existence follows from Theorem~\ref{thm:main}(1), proving the dimension assertion.
+\end{proof}
+
+\section{Realizing the transfer}
+
+We give details of the source direction since $G_1$ may have a split center and the target characteristic assumptions have no role here. Use $N$ for an arbitrary finite subscheme, $U=X\setminus|N|$, $K_N$ for the full principal level of $G_1$ and $A_{1,N}$ for compact functions at this level without central lattice. Put $R_1$ equal to the image on $A_{1,N}$ of the algebra generated by all spherical operators off $N$.
+
+\begin{lem}\label{lem:source}
+The characters of $R_1$ are precisely the ordinary simultaneous eigencharacters on automorphic functions at this level away from $N$. Each admits a continuous semisimple lift $W_U\to L_1(k)$ over a finite extension, matching Satake at every $v\in |U|$.
+\end{lem}
+\begin{proof}
+Fix $u\in |U|$. By \cite[Proposition 5.5]{Hu}, $A_{1,N}$ is finite over the one-place algebra $\HH_{1,u}$. In particular $R_1\subset\End_{\HH_{1,u}}(A_{1,N})$ is finite over that Noetherian algebra, since endomorphisms are determined on a finite list of generators. The module $A_{1,N}$ is faithful and finite over $R_1$. The algebra of good operators admits the linear involution $T\mapsto T^\trn$ of inversion of double cosets. It descends to $R_1$ by the nondegenerate compact pairing. Applying Lemma~\ref{lem:dual} to the character composed with this involution provides a nonzero eigenfunction with the original ordinary eigencharacter. Such a function is automorphic by \cite[Proposition 6.11]{Hu}, which allows level away from $u$. Conversely a relation on compact functions acts by zero on all functions by transposition and stability of relations under this involution.
+
+Let $f$ be a nonzero eigenfunction. The lattice $\Xi$ of translations by cocharacters of the connected center evaluated at a uniformizer at $u$ acts on $f$ by a character, since these translations are invertible elements of $\HH_{1,u}$. It is cocompact in the adelic center modulo rational points. To see this use the degree map on the split central torus, the finiteness of the degree-zero class group and compactness of the unit groups. The remaining central components are compact modulo the connected torus.
+
+We may twist $f$ by a degree character to make it $\Xi$-invariant. Indeed the map
+\[
+         G_1(\A)\longrightarrow\Hom(X^*(G_1),\Z)
+\]
+given by the degrees of rational characters vanishes on $G_1(F)$ and integral points. It embeds $\Xi$ as a full sublattice since the connected center maps isogenously to the torus quotient of $G_1$. A character of a full sublattice extends to the whole lattice by taking roots in $k^\times$. This twist multiplies every good Satake class by the $d_v$-th power of a fixed central dual element by the unramified twist rule. Denote the resulting eigencharacter by $y'$.
+
+We now have a nonzero functional on the space of compact functions modulo $\Xi$ by the pairing at this level. On the compact side its character is $T\mapsto y'(T^\trn)$. It factors through the quotient by the kernel of this character at $u$. That quotient is finite dimensional by \cite[Proposition 1]{Xue}. By \cite[Theorem 3.6.7]{Xue} it is the direct sum of generalized summands labelled by continuous semisimple Weil parameters on $U$ with the stated field of definition and good Satake compatibility. The functional is nonzero on some summand. Its eigenvalue for \emph{every} good operator must agree with that summand's value, since a difference by a distinct scalar is invertible on a generalized summand. Composing this parameter with the Chevalley involution of $L_1$ undoes transposition. Undo the degree twist by the inverse central Weil character to recover the desired lift. Multiplication by such a character preserves reductive closure by taking the joint closure in a product with a torus.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:transfer}]
+Use Lemma~\ref{lem:source}. If $\sigma_1$ is any of the indicated lifts and $r\sigma_1$ is unramified on the complete curve, then it is a parameter for the target. Its closure is an algebraic image of a reductive group. Theorem~\ref{thm:main}(1) and Lemma~\ref{lem:cyclic} give the target form and representation. This proves part 2, and taking empty $N$ proves the character assertion of part 1.
+
+For the operator formulation, restrict dual representations by $r$ in each spherical algebra. A target relation on compact functions evaluates to zero at every transferred character, hence its restriction vanishes at every character of $R_1$. This algebra is reduced. Indeed it acts faithfully by restrictions of commuting bounded normal operators on the Hilbert completion in the point basis with automorphism weights, so a nilpotent operator must be zero. It is also of finite type as in Lemma~\ref{lem:source}. The Nullstellensatz therefore makes the restricted relation zero in $R_1$. Conversely a descended unital algebra map pulls every source character back to a target character, realized by the first part of Lemma~\ref{lem:source} applied to $G$. These maps compose because restriction of representations does.
+\end{proof}
+
+\paragraph{Families under transfer.}
+For unramified source parameters composition by $r$ defines a regular map on coarse parameter spaces. This follows from functoriality of the stack of Weil systems, or directly from the tuple generators in \cite[Corollary 4.3.11]{Exc}. Pull back Theorem~\ref{thm:family} along this map over the inverse image of $Y\setminus\cR$. One obtains normalized target functions for algebraic source families there, including nonreduced test schemes. In particular a pure source parameter maps into this open since its image still has Frobenius eigenvalues of modulus one in the adjoint representation. The pointwise existence assertion extends to the remaining parameters by the finite-module proof. No canonical choice of a vector is asserted on that closed locus.
+
+\subsection*{Points for independent verification}
+
+The decisive inputs are full support in the stated characteristic range, the injection generated by the vacuum and the description of the successive quotients as line modules. The eigencondition on all functions uses \eqref{eq:sharp}. Distinguish it from a claim about Galois tuples acting by a different construction. In Proposition~\ref{prop:adapt}, the fixed diagonal and the uniqueness of the lowering element are both needed to construct an honest Weil homomorphism commuting with the triple. In Theorem~\ref{thm:family}, the denominator is uniform because each graded module is supported over a reduced scheme. The transfer from a source with level uses only an ordinary common eigencharacter on the source. It does not select a preferred lift when several give the same Hecke values.
+\begingroup\small
+\begin{thebibliography}{99}
+\setlength{\itemsep}{2pt}
+\bibitem{An} J. Ansch\"utz, \href{https://arxiv.org/abs/1703.00702}{A Tannakian classification of torsors on the projective line}, 2017.
+\bibitem{BL} J. Bernstein and E. Lapid, \href{https://arxiv.org/abs/1911.02342}{On the meromorphic continuation of Eisenstein series}, Sections 6, 8 and 9.
+\bibitem{Del} P. Deligne, \href{https://www.numdam.org/item/PMIHES_1980__52__137_0/}{La conjecture de Weil II}, Publ. Math. IH\'ES 52 (1980), 137--252.
+\bibitem{EK} H. Esnault and M. Kerz, \href{https://www.mi.fu-berlin.de/users/esnault/preprints/helene/103-110617.pdf}{Notes on Deligne's letter to Drinfeld dated March 5, 2007}, Sections 3 and 5.1.
+\bibitem{Gen} D. Gaitsgory, V. Lafforgue and S. Raskin,
+\href{https://arxiv.org/abs/2603.26925}{Tempered vs generic automorphic functions and the canonical filtration on automorphic functions}, 2026.
+\bibitem{New} D. Gaitsgory, V. Lafforgue and S. Raskin,
+\href{https://arxiv.org/abs/2612.29494}{The unramified Arthur--Ramanujan conjecture}, 2026.
+\bibitem{Exc} D. Gaitsgory, K. Lin and W. Reeves, \href{https://arxiv.org/abs/2602.11343}{On the excursion algebra}, 2026.
+\bibitem{Hu} B. Hu, \href{https://hexagonmath.org/pdf/2611.00398v1}{Automorphic realization of Langlands parameters for split groups over global function fields, I. Arithmetic foundations and the main theorems}, 12 November 2026, especially Propositions 5.5 and 6.11.
+\bibitem{Laf} L. Lafforgue, \href{https://doi.org/10.1007/s002220100174}{Chtoucas de Drinfeld et correspondance de Langlands}, Invent. Math. 147 (2002), 1--241.
+\bibitem{Li} W.-W. Li, \href{https://msp.org/ant/2019/13-5/ant-v13-n5-p06-s.pdf\#page=11}{Contragredient representations over local fields of positive characteristic}, Algebra \& Number Theory 13 (2019), p.~1206.
+\bibitem{Full} OpenAI,
+\href{https://github.com/openai/math/blob/25d68c071b4859f800ddbe07a3d51f37830104d2/preprints/The-Restricted-Geometric-Langlands-Equivalence-in-Positive-Characteristic-September-24-2026/paper.pdf}{The Restricted Geometric Langlands Equivalence in Positive Characteristic}, 24 September 2026.
+\bibitem{Xue} C. Xue,
+\href{https://epiga.episciences.org/6572}{Finiteness of cohomology groups of stacks of shtukas as modules over Hecke algebras, and applications}, \'Epijournal de G\'eom\'etrie Alg\'ebrique 4 (2020), Article 6.
+\end{thebibliography}
+\endgroup
+\end{document}

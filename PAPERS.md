@@ -4,6 +4,8 @@ These are unrefereed drafts. The Lean links list selected statements. Several ar
 
 ## Global function fields
 
+The realization paper gives a proposed unramified transfer result directly on automorphic forms. The method uses the vacuum submodule, adjoint eigenvectors and a uniform denominator. The projective-line example distinguishes dimensions of actual eigenspaces from lengths in the filtration.
+
 The joint multiplicity draft proposes a measure class and an explicit generic count for each family of pure unramified Arthur parameters. Its review guide isolates the sign computation, the use of several places in the trace formula, and generation by both families of test vectors.
 
 The global triple draft treats the passage from a common orbit to a single commuting pair over a joint Hecke character. It uses ordinary spherical operators on compact functions, an argument with auxiliary levels, and closedness of a locus defined by Weil tuples.
@@ -16,6 +18,7 @@ The principal component draft treats the whole rational function field case in s
 
 | Manuscript | Pages | Source | Review | Lean |
 |---|---:|---|---|---|
+| [Unramified realization and the Whittaker coefficient](claims/realization.pdf) | 11 | [TeX](claims/realization.tex) | [Guide](claims/20261222-realization.md) | [Theorems](realization.roots) |
 | [Joint spherical multiplicities from Arthur parameters](claims/plancherel.pdf) | 15 | [TeX](claims/plancherel.tex) | [Guide](claims/20261222-plancherel.md) | [Theorems](plancherel.roots) |
 | [A global triple on the Hilbert spectrum](claims/enhancement.pdf) | 15 | [TeX](claims/enhancement.tex) | [Guide](claims/20261222-enhancement.md) | [Theorems](enhancement.roots) |
 | [Arthur orbits on the full Hilbert spectrum](claims/spectrum.pdf) | 10 | [TeX](claims/spectrum.tex) | [Guide](claims/20261222-spectrum.md) | [Theorems](spectrum.roots) |

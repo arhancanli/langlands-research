@@ -403,6 +403,20 @@ Q(sqrt(5)), f=(29), 25 primitive characters, 12 non-norm
 Q(sqrt(5)), f=(41), 39 primitive characters, 20 non-norm
   balanced ideal count 548 through norm 1271, asymmetric error 6.75e-16, Hurwitz error 1.23e-15, wrong-sign control 1.05
   finite M=22, m=4, |mean|=0.76636883, second=0.73272386, ratio=0.80155869
+## check_realization.py
+  multiplicity 1 lengths [1, 1]
+  multiplicity 2 lengths [1, 2, 1]
+  multiplicity 3 lengths [1, 3, 3, 1]
+  multiplicity 4 lengths [1, 4, 6, 4, 1]
+  multiplicity 5 lengths [1, 5, 10, 10, 5, 1]
+  multiplicity 6 lengths [1, 6, 15, 20, 15, 6, 1]
+  multiplicity 7 lengths [1, 7, 21, 35, 35, 21, 7, 1]
+Polynomial factorization fibers 35 verified by exact relation ranks
+Adapted triples 63 successive positive weight corrections
+Normalized truncated families 300 verified
+Split and nonsplit filtered modules have different dimensions
+  Both have a nonzero eigenfunctional with zero vacuum coefficient
+PASS. Examples only.
 ## check_recovery.py
 PASS S4 x S3 order 144 subgroups 372 subgroup-element pairs 3812 indices [(1, 2772), (3, 1040)]
 PASS S3 wreath S2 order 72 subgroups 112 subgroup-element pairs 826 indices [(1, 826)]
