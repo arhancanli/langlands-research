@@ -6,6 +6,8 @@ Research drafts, Lean 4 proofs and reproducible calculations on local converse t
 
 ## Main results under review
 
+[Excluding a plane and a triple in rank five](claims/20261222-bands.md) proposes excluding an irreducible plane plus an irreducible three at every coefficient prime for regular algebraic cuspidal GL(5) over any totally real field. It leaves the line plus four case open.
+
 [Specialization along an orbit of critical points](claims/20261222-sweep.md) proposes an arithmetic tame realization theorem including C3, D4 and G2 at two, F4 and E6 at three, and E8 at five. A comparison on a whole unipotent orbit gives a trace factor determined by its dimension.
 
 [Tame parameters and the choice of hyperspecial vertex](claims/20261222-tame.md) proposes a ramification criterion over the original global function field in the stated characteristic range. The level at a tame place is first congruence at a specified hyperspecial vertex. A three-point example for $\mathrm{SL}_2$ distinguishes all eight combinations of ordinary and shifted vertices.
@@ -66,6 +68,7 @@ For split odd orthogonal and symplectic groups, the [all-ranks draft](claims/dis
 
 | Question | Manuscript | Evidence and open steps |
 |---|---|---|
+| Can a cuspidal five over a totally real field split as 2 + 3? | [A simultaneous potential automorphy argument](claims/bands.pdf) | [Review guide](claims/20261222-bands.md) |
 | What happens when the orbit map loses rank at the residue prime? | [An orbit comparison at six bad-prime pairs](claims/sweep.pdf) | [Review guide](claims/20261222-sweep.md) |
 | What level suffices for a tame arithmetic parameter? | [Tame level and an obstruction](claims/tame.pdf) | [Review guide](claims/20261222-tame.md) |
 | Which geometric local systems on an open curve admit ramified eigensheaves? | [Geometric realization with ramification](claims/mirror.pdf) | [Review guide](claims/20261222-mirror.md) |
@@ -132,7 +135,7 @@ lake exe cache get
 python3 -I verify.py -j 2
 ```
 
-The [combined Lean report](lean-report.txt) records 2,211 selected theorems and 85,446 distinct declarations in their dependency closure, replayed together.
+The [combined Lean report](lean-report.txt) records 2,236 selected theorems and 85,512 distinct declarations in their dependency closure, replayed together.
 
 
 The [combined Python output](python-report.txt) records the numerical and exact examples. Run `shasum -a 256 -c SHA256SUMS` from the project root to check the research files against this snapshot.

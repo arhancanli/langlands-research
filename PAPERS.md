@@ -13,6 +13,14 @@ The prescription paper treats arbitrary fixed number fields and function fields.
 | [Finiteness of global packet multiplicities](claims/rigidity.pdf) | 12 | [TeX](claims/rigidity.tex) | [Guide](claims/20261222-rigidity.md) | [Theorems](rigidity.roots) |
 | [Prescribing cuspidal multiplicities for special linear groups](claims/multiplicities.pdf) | 14 | [TeX](claims/multiplicities.tex) | [Guide](claims/20261222-multiplicities.md) | [Theorems](multiplicities.roots) |
 
+## Number fields
+
+[Excluding a plane and a triple in rank five](claims/bands.pdf) proposes a simultaneous potential automorphy argument over totally real fields. Two polynomial tests transport the partition between coefficient primes. The full five supplies the residual data for both pieces. A common specialization and a pole count would then exclude the split. The guide identifies the steps requiring independent review.
+
+| Manuscript | Pages | Source | Review | Lean |
+|---|---:|---|---|---|
+| [Excluding a plane and a triple in rank five](claims/bands.pdf) | 14 | [TeX](claims/bands.tex) | [Guide](claims/20261222-bands.md) | [Theorems](bands.roots) |
+
 ## Global function fields
 
 [Specialization along an orbit of critical points](claims/sweep.pdf) proposes a comparison for finite diagrams of coefficients with vanishing cycles spread over a positive dimensional locus. Its application treats six additional type and prime pairs over the original field of constants when the entire ramification is tame. Section 6 constructs a translation on the full space of linear forms.

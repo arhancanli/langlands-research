@@ -1,0 +1,29 @@
+Lean (version 4.35.0, arm64-apple-darwin24.6.0, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)
+56a005855ea17e0b0958f73ec801ae140b0a1679
+Replaying 3265 declarations from an empty kernel at trust level 0
+Axioms [Classical.choice, propext, Quot.sound]
+PASS QV.Bands.rev_sq
+PASS QV.Bands.fixed_iff
+PASS QV.Bands.commute_three
+PASS QV.Bands.two_signs
+PASS QV.Bands.rows
+PASS QV.Bands.commute_of_rows
+PASS QV.Bands.eval_injective
+PASS QV.Bands.upper
+PASS QV.Bands.recover
+PASS QV.Bands.unique_cell
+PASS QV.Bands.cover
+PASS QV.Bands.reflect
+PASS QV.Bands.add_jump
+PASS QV.Bands.opposite_pair
+PASS QV.Bands.sum_poles
+PASS QV.Bands.exact_multiplicity
+PASS QV.Bands.single
+PASS QV.Bands.exclude_pair
+PASS QV.Bands.centered
+PASS QV.Bands.complement
+PASS QV.Bands.product_cancel
+PASS QV.Bands.sign_cancel
+PASS QV.Bands.half_exponent
+PASS QV.Bands.determinant
+PASS QV.Bands.distinct_shift

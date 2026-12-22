@@ -9,6 +9,13 @@ T=3   76 cases   max phase error 1.7216e-155   max error/bound 0.95139   wrong b
 T=4   62 cases   max phase error 1.4924e-155   max error/bound 0.55924   wrong background ratio 1.2403e+34
 T=7   58 cases   max phase error 2.4025e-155   max error/bound 0.80918   wrong background ratio 1.2088e+51
 Passed. Only coprime numerator and denominator. These are numerical controls.
+## check_bands.py
+Exterior identity, both 16-term lists with multiplicities and four weight tests OK
+47316 signed rows with rotation, negation and endpoint controls OK
+Centralizer sizes for ranks 2, 3, 4 are [2, 2, 8]
+396 constant and alternating local tilings OK
+2940 odd-order determinant tests, including even-degree sign cancellation OK
+All 60 A5 coset cycle identities for the partial Euler factors OK
 ## check_blocks.py
 Outermost test on 352440 weights. Minimum cost with D >= 3 is 8.
 p=7  histogram=[11, 1, 3, 0, 0]  zeros=7

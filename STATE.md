@@ -1,8 +1,10 @@
-# Langlands status, 22 December 2026, 20:28 Dubai
+# Langlands status, 22 December 2026, 21:01 Dubai
 
 These notes distinguish research proposals from formally replayed results. See [the research scope](PROGRAM.md) and the [arithmetic literature updates](GLOBAL.md).
 
 ## New candidates for review
+
+[Excluding a plane and a triple in rank five](claims/20261222-bands.md) proposes excluding an irreducible plane plus an irreducible three at every coefficient prime for regular algebraic cuspidal GL(5) over any totally real field. It leaves the line plus four case open.
 
 [Specialization along an orbit of critical points](claims/20261222-sweep.md) proposes an arithmetic tame realization theorem including C3, D4 and G2 at two, F4 and E6 at three, and E8 at five. A comparison on a whole unipotent orbit gives a trace factor determined by its dimension.
 

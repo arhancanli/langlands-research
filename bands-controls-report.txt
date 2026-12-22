@@ -1,0 +1,6 @@
+Exterior identity, both 16-term lists with multiplicities and four weight tests OK
+47316 signed rows with rotation, negation and endpoint controls OK
+Centralizer sizes for ranks 2, 3, 4 are [2, 2, 8]
+396 constant and alternating local tilings OK
+2940 odd-order determinant tests, including even-degree sign cancellation OK
+All 60 A5 coset cycle identities for the partial Euler factors OK
