@@ -1,0 +1,15 @@
+QV.Passage.add_eval
+QV.Passage.divide_sector
+QV.Passage.insert_test
+QV.Passage.refine_fan
+QV.Passage.resolve
+QV.Passage.trans
+QV.Passage.propagate
+QV.Passage.zero_transfer
+QV.Passage.dimension_shift
+QV.Passage.diagonal_perturbation
+QV.Passage.uniform_perturbation
+QV.Passage.diagonal_injective
+QV.Passage.normalize_arc
+QV.Passage.same_dimension
+QV.Passage.fixed_primitive_weight

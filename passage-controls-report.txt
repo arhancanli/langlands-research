@@ -1,0 +1,10 @@
+Toric fans 1830 corner blowups 7002 max for one fan 716
+C3 p 2 indices (3, 6) ranks moved for g=2 5 top variables retained 6
+D4 p 2 indices (3, 6) ranks moved for g=2 5 top variables retained 6
+G2 p 2 indices (3, 6) ranks moved for g=2 5 top variables retained 6
+F4 p 3 indices (4, 12) ranks moved for g=2 7 top variables retained 16
+E6 p 3 indices (4, 12) ranks moved for g=2 7 top variables retained 16
+E8 p 5 indices (6, 30) ranks moved for g=2 11 top variables retained 48
+Balance confirmed in genera 2 through 64 and three centre dimensions
+Two-coordinate injectivity tests 12456 and 5043 integral test inputs
+Arc normalizations 16384

@@ -1,8 +1,10 @@
-# Langlands status, 22 December 2026, 17:30 Dubai
+# Langlands status, 22 December 2026, 18:06 Dubai
 
 These notes distinguish research proposals from formally replayed results. See [the research scope](PROGRAM.md) and the [arithmetic literature updates](GLOBAL.md).
 
 ## New candidates for review
+
+[Geometric Langlands at several bad primes](claims/20261222-passage.md) proposes the restricted Hecke-lisse equivalence in all characteristics for B, C3, D4 and G2, at three for F4 and E6, at five for E8, and in every type in genus at most one. It allows repelling directions in a comparison of successive specializations.
 
 [First jets of nilpotent Hecke directions](claims/20261222-firstjet.md) proposes a moving Hecke test and principal flag descent in six bad-prime cases. For SL2 at two it gives a singular support characterization using flags over the function field.
 

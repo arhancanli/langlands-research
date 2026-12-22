@@ -15,6 +15,8 @@ The prescription paper treats arbitrary fixed number fields and function fields.
 
 ## Global function fields
 
+[Geometric Langlands at several bad primes](claims/passage.pdf) proposes a full support proof for a larger set of groups. It compares perverse quotients at successive divisorial valuations, changes the weights of auxiliary variables and matches the resulting test to the Whittaker microstalk by hyperbolic localization.
+
 [First jets of nilpotent Hecke directions](claims/firstjet.pdf) compares the exceptional divisor of the moving quasi-minuscule resolution with its identity summands. It gives an obstruction to inseparable principal flags and a rational support condition for SL2 in characteristic two.
 
 [Excursion operators in the unramified spectrum](claims/direct.pdf) treats every central character individually. It proposes a discrete line for each retained elliptic pair modulo the centre and describes the closures of the geometric excursion operators. The common excursion coordinates can be nonorthogonal.
@@ -59,6 +61,7 @@ The principal component draft treats the whole rational function field case in s
 
 | Manuscript | Pages | Source | Review | Lean |
 |---|---:|---|---|---|
+| [Geometric Langlands at several bad primes](claims/passage.pdf) | 17 | [TeX](claims/passage.tex) | [Guide](claims/20261222-passage.md) | [Theorems](passage.roots) |
 | [First jets of nilpotent Hecke directions](claims/firstjet.pdf) | 12 | [TeX](claims/firstjet.tex) | [Guide](claims/20261222-firstjet.md) | [Theorems](firstjet.roots) |
 | [Excursion operators in the unramified spectrum](claims/direct.pdf) | 13 | [TeX](claims/direct.tex) | [Guide](claims/20261222-direct.md) | [Theorems](direct.roots) |
 | [The Arthur filtration at every prime](claims/retained.pdf) | 12 | [TeX](claims/retained.tex) | [Guide](claims/20261222-retained.md) | [Theorems](retained.roots) |

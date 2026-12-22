@@ -1,0 +1,1524 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=29mm,top=27mm,bottom=27mm,headheight=14pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs,xcolor,fancyhdr,microtype,enumitem}
+\definecolor{ink}{HTML}{172940}
+\definecolor{teal}{HTML}{086A68}
+\usepackage[colorlinks=true,linkcolor=teal,urlcolor=teal,citecolor=teal,pdftitle={Geometric Langlands at several bad primes},pdfauthor={Research draft}]{hyperref}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\footnotesize\color{teal}\textsc{Langlands research}\enspace / \enspace Geometric Langlands}
+\fancyhead[R]{\footnotesize\color{ink}Review draft \enspace 22 December 2026}
+\fancyfoot[L]{\footnotesize\color{ink}Geometric Langlands at several bad primes}
+\fancyfoot[R]{\footnotesize\color{ink}\thepage}
+\renewcommand{\headrulewidth}{0.35pt}
+\setlength{\parskip}{3pt}
+\setlength{\parindent}{1em}
+\setlist{itemsep=3pt,topsep=4pt,leftmargin=1.6em}
+\setlength{\emergencystretch}{1.8em}
+\allowdisplaybreaks[2]
+\newtheorem{thm}{Theorem}
+\newtheorem{lem}[thm]{Lemma}
+\newtheorem{cor}[thm]{Corollary}
+\newtheorem{prop}[thm]{Proposition}
+\newcommand{\A}{\mathbb A}
+\newcommand{\C}{\mathbb C}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\OO}{\mathcal O}
+\newcommand{\GL}{\mathrm{GL}}
+\newcommand{\authnote}[1]{{\small\noindent\color{teal}#1\par}}
+\newcommand{\F}{\mathbb F}
+\newcommand{\SL}{\mathrm{SL}}
+\newcommand{\SO}{\mathrm{SO}}
+\newcommand{\Sp}{\mathrm{Sp}}
+\newcommand{\cusp}{\mathrm{cusp}}
+\newcommand{\disc}{\mathrm{disc}}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\LL}{\mathcal L}
+\newcommand{\bC}{\mathcal C}
+\newcommand{\U}{\mathbb U}
+\newcommand{\Spec}{\operatorname{Spec}}
+\newcommand{\Hom}{\operatorname{Hom}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\rank}{\operatorname{rk}}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\cO}{\mathcal O}
+\newcommand{\inv}{^{-1}}
+\newcommand{\mt}{\mathfrak m}
+\newcommand{\Frob}{\operatorname{Frob}}
+\newcommand{\ch}{\operatorname{ch}}
+\newcommand{\Tr}{\operatorname{tr}}
+\newcommand{\vol}{\operatorname{vol}}
+\newcommand{\wh}{\widehat}
+
+\newcommand{\Bun}{\operatorname{Bun}}
+\newcommand{\Shv}{\operatorname{Shv}}
+\newcommand{\GLC}{\operatorname{GLC}}
+\newcommand{\indc}{\operatorname{IndCoh}}
+\newcommand{\QCoh}{\operatorname{QCoh}}
+\newcommand{\LS}{\operatorname{LS}^{\rm restr}}
+\newcommand{\nil}{\operatorname{Nilp}}
+\newcommand{\cN}{\mathcal N}
+\newcommand{\cB}{\mathcal B}
+\newcommand{\cF}{\mathcal F}
+\newcommand{\cP}{\mathcal P}
+\newcommand{\cE}{\mathcal E}
+\newcommand{\fg}{\mathfrak g}
+\newcommand{\fb}{\mathfrak b}
+\newcommand{\ft}{\mathfrak t}
+\newcommand{\Lie}{\operatorname{Lie}}
+\newcommand{\Aut}{\operatorname{Aut}}
+\newcommand{\Ad}{\operatorname{Ad}}
+\newcommand{\id}{\operatorname{id}}
+\newcommand{\Irr}{\operatorname{Irr}}
+\newcommand{\Hyp}{\operatorname{Hyp}}
+\newcommand{\Wh}{\operatorname{Wh}}
+\newcommand{\Gm}{\mathbb G_m}
+\newcommand{\PGL}{\operatorname{PGL}}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\pr}{\operatorname{pr}}
+\newcommand{\gr}{\operatorname{gr}}
+\newcommand{\Frobq}{\operatorname{Fr}}
+\newcommand{\SSupp}{\operatorname{SS}}
+\newcommand{\perv}{{}^{\rm p}\!H}
+\newcommand{\htg}{\operatorname{ht}}
+\newcommand{\res}{\operatorname{res}}
+\newcommand{\Ran}{\operatorname{Ran}}
+\newcommand{\pt}{\operatorname{pt}}
+\newcommand{\im}{\operatorname{im}}
+\begin{document}
+\begin{center}
+{\Large\bfseries\color{ink}Geometric Langlands at several bad primes\par}
+\medskip
+{\small\color{teal}Repelling directions, successive specializations and the principal flag}
+\end{center}
+\authnote{Research draft for independent review, 22 December 2026.}
+
+\begin{abstract}
+We propose a proof of restricted geometric Langlands in the
+Hecke-lisse formulation in several cases where the coadjoint
+nilpotent cone has excess dimension. These include all
+characteristics for $G_2$ and type B, characteristic three for
+$F_4$ and $E_6$, and characteristic five for $E_8$.
+We use a test whose graph can meet the cone in positive
+dimension. The comparison of specializations uses point
+quotients of perverse sheaves on successive exceptional
+curves. It suffices to exclude the exceptional support along
+the strict attractor. We change the weights of auxiliary
+coordinates to achieve this, using a first derivative test
+to force a rational flag. On the characteristic zero fibre
+hyperbolic localization compares the new test with the
+Whittaker microstalk.
+\end{abstract}
+
+\section{Statement and strategy}
+Let $X$ be a smooth proper connected curve over an algebraically
+closed field $k$ of characteristic $p>0$, $G$ connected
+reductive, and $E=\overline{\Q}_\ell$, $\ell\ne p$.
+Put
+\[
+   \cB_G=\Bun_G(X),\quad
+   C_G=\Shv(\cB_G)^{\mathrm{Hecke\text{-}lisse}},\quad
+   Y_G=\LS_{\wh G}(X).
+\]
+We use the ind-constructible automorphic category of
+\cite{A}. The condition on an object $D$ is that each
+moving Hecke transform $H_VD$ belong to
+$\Shv(\cB_G)\otimes\operatorname{QLisse}(X)$, by exterior
+product. The spectral side uses the stack of local systems
+with restricted variation and the spectral nilpotent
+condition of \cite[Section 21]{A}.
+
+\begin{thm}\label{main}
+For genus at least two suppose that each simple factor of
+$G$ satisfies the following table. The labels refer to the
+automorphic group.
+\[
+\begin{array}{c|l}
+\text{type}&\text{allowed characteristics}\\ \hline
+ A_n,\ B_n,\ C_2,\ C_3,\ D_4,\ G_2 & \text{all}\\
+ C_{n\ge4},\ D_{n\ge5},\ F_4,\ E_6 & p\ne2\\
+ E_7,\ E_8 & p\ne 2,3
+\end{array}
+\]
+For genus zero or one impose no conditions. Then the
+restricted functor with the projected vacuum normalization
+gives a $\QCoh(Y_G)$-linear equivalence
+\[
+                        C_G\simeq\indc_{\nil}(Y_G).
+\]
+Every $E$-point of $Y_G$ has a nonzero Hecke
+eigenobject with all tensor and fusion compatibilities.
+There is no condition on the isogeny class or the centre.
+\end{thm}
+
+For a split group over a finite field and $X$ descending to
+$X_0/\F_q$, the corresponding trace conclusion is
+\begin{equation}\label{trace}
+       \operatorname{Funct}_c(\Bun_{G_0}(X_0)(\F_q),E)
+         \simeq \Gamma_{\indc}(Y_G^{\Frob},\omega_{Y_G^{\Frob}})
+\end{equation}
+with the excursion action and the conventions of
+\cite[Section 1.5]{GR}. In this formula the bundle stack
+over the field of definition parametrizes bundles on $X_0$.
+
+\subsection{What must be proved}
+The argument uses the specialization and component theorems
+in the companion drafts \cite{Rest,Good,Keep}. Those results
+remain inputs for review. The good prime part is in
+\cite{Good}. The issue here is the existence of every
+irreducible spectral component for the remaining groups
+and their Levis. We prove this by contradiction. If such a
+component disappears, we can arrange for a characteristic
+zero perverse sheaf with a nonzero principal microstalk to
+have zero geometric nearby cycles on the bundle stack.
+
+The usual isolated-graph method encounters the dimension
+obstruction of \cite{Dim}. The graph through the principal
+point cannot even have isolated intersection with the full
+special nilpotent cone in the six cases
+\begin{equation}\label{six}
+          (C_3,2),\ (D_4,2),\ (G_2,2),\
+             (F_4,3),\ (E_6,3),\ (E_8,5).
+\end{equation}
+A first derivative test \cite{Jet} forces rationality of
+a flag. Deformations with rational flag can still occur.
+Our comparison will allow all directions which are fixed
+or repelling. For this purpose we need a one-sided
+specialization statement and a modification of the
+homogeneous test of \cite[Sections 9--10]{Hu}.
+
+The conclusion concerns unramified geometric parameters.
+It does not address arbitrary ramification, and it uses
+the Hecke-lisse category even when the geometric coadjoint
+nilpotent cone has excess dimension. No equality with the
+support category of that larger cone is presumed.
+
+\section{A specialization inequality}\label{crossing}
+Let $R$ be a complete discrete valuation ring with
+algebraically closed residue field $k$, uniformizer $\pi$,
+and geometric generic field $K$. We will use mixed
+characteristic, with characteristic zero generic field.
+Write $S=\Spec R$, and take an affine $S$-scheme $Y$ of
+finite type with a $\Gm$-action, fixed section $x$ and
+homogeneous function $f$ of positive weight $w$ invertible
+on $S$. The attractor $Y_x^+$ is the locus of points
+whose limit at zero is $x$, and the repeller is defined
+by the limit at infinity. Write $Z=V(f)$, $s$ for the
+closed point of $S$, and $\Psi$ for geometric nearby
+cycles for the valuation base, forgetting monodromy.
+For $a\in K$ of strictly positive finite valuation
+write $\Psi_a$ for specialization on the hypersurface
+$f=a$, formed over a finite extension containing $a$.
+All have special fibre $Z_s$.
+
+\begin{thm}\label{propagation}
+Let $P$ be a strongly equivariant perverse $E$-sheaf on
+$Y_K$. Assume $\Psi P=0$. Suppose there is a closed
+invariant subset $D\subset Z_s$ such that
+\begin{equation}\label{support}
+    \supp\Psi_a(P|_{f=a})\subset D
+       \quad\text{for all such }a,\qquad
+                       D\cap (Y_s)^+_{x_s}\subset\{x_s\}.
+\end{equation}
+Then
+\[
+             H^0\big((R\Psi_{f_K}P[-1])_{x_K}\big)=0.
+\]
+If also $H^0(P_{x_K})=0$, the same holds for
+$R\Phi_{f_K}P[-1]$.
+\end{thm}
+
+The nearby cycles in the conclusion of the theorem are
+in the direction of the value of the function on the
+geometric generic fibre. The hypotheses concern only
+specialization along $S$. In particular we do not need
+commutation of the two operations on the original base.
+
+\subsection{An invariant neighbourhood}
+Embed $Y_s$ equivariantly as a closed subscheme of a
+representation with $x_s$ at zero. Use finitely many
+homogeneous generators and subtract constants in weight
+zero. Write $V=V_-\oplus V_0\oplus V_+$ by sign of weight,
+with coordinates transforming on points by
+$y_i\mapsto b^{w_i}y_i$.
+
+\begin{lem}\label{arc}
+After passing to an invariant open neighbourhood of zero,
+$D$ is contained set-theoretically in $V_-\oplus V_0$.
+\end{lem}
+\begin{proof}
+If points of $D$ with some positive coordinate nonzero
+accumulate at zero, take a trait in $D$ through zero
+with generic point of this form, by curve selection.
+For the nonzero coordinates let $v_i$ be their positive
+orders. Put $c=\min_{w_i>0} v_i/w_i$ among these. After
+a finite extension scale the arc by a scalar of valuation
+$-c$, using the original valuation normalization.
+The new orders $v_i-cw_i$ are all nonnegative and are
+strictly positive for weights at most zero. At least one
+positive weight coordinate is a unit. The new limit is
+in $D$ by invariance and closedness, contradicting
+\eqref{support}. Remove the invariant closure of the
+offending locus.
+\end{proof}
+
+\subsection{Crossing one exceptional curve}
+For the next two lemmas take coefficients in a finite field
+of characteristic $\ell\ne p$. On $W=V_-\oplus V_0$
+write $m_i=-w_i\ge0$. For a bounded constructible $L$
+on $W$ put
+\[
+    L(z)=d^*L,\qquad
+    d(y,z)=(z^{m_i}y_i)_i,\quad z\in\Gm .
+\]
+Use unshifted geometric nearby cycles on the family
+of fibre complexes $L(z)$ at $0,\infty$ in the parameter
+line, denoted by $\Psi_0,\Psi_\infty$.
+
+\begin{lem}\label{weighted}
+The specialization comparison at the origin is an
+isomorphism
+\[
+                       L_0\simeq(\Psi_0 L(z))_0 .
+\]
+Here $L_0$ denotes the stalk of $L$ at the origin of $W$.
+\end{lem}
+\begin{proof}
+For $m_i\in\{0,1\}$ this is the zero-section property
+of specialization to the normal cone of the weight
+zero subspace, \cite[Section 8, (SP5)]{Ve}, also recalled
+in \cite[Section 6.3]{Va}. Indeed the deformation map
+is $(y_-,y_0,z)\mapsto(zy_-,y_0)$, and the comparison
+comes from extending this map across $z=0$.
+
+In general take the finite surjection $q:W\to W$ raising
+each coordinate of positive $m_i$ to the $m_i$-th power
+and fixing the others. The comparison holds for $q_*B$
+for any bounded constructible $B$, by the preceding case
+and proper compatibility. Over $\Gm$ the change of
+coordinates on the covering space is ordinary scaling
+in those coordinates. It intertwines the two maps and
+gives a Cartesian square there. To check the comparison
+map itself, pull back $q_*B$ by the weighted deformation
+map and use the exchange arrow to the direct image for
+the ordinary deformation. At the origin on the zero
+section this arrow is an isomorphism by the single
+geometric point above zero and proper base change. It is
+also an isomorphism over $\Gm$. This proves the claim.
+
+No division by the degree of $q$ is required. Every
+constructible sheaf $B$ embeds into $q_*q^*B$ on stalks.
+Taking cokernels and repeating proves the result by
+dimension shifting. Indeed the cone of the comparison
+for $B$ in degree $i$ is the cone for the cokernel in
+degree $i-1$ on cohomology, and the comparison cones for
+sheaves are uniformly bounded below. Finish by truncation.
+\end{proof}
+
+\begin{lem}\label{cross}
+Suppose $L$ is perverse. Then
+\[
+        \dim H^0((\Psi_\infty L(z))_0)
+              \ \ge\ \dim H^0((\Psi_0 L(z))_0).
+\]
+The same applies with $z$ replaced by a positive power,
+and to the family in a neighbourhood of the origin
+on an invariant closed subset as in Lemma~\ref{arc}.
+\end{lem}
+\begin{proof}
+Write $i$ for the origin in $W$. There is a perverse
+quotient
+\[
+                     L\twoheadrightarrow i_* H^0(i^*L).
+\]
+Indeed use adjunction and truncation. It is onto by
+right exactness of $H^0i^*$ in the perverse heart, since
+the cokernel is supported at the point and the map on
+$H^0 i^*$ is the identity. On the geometric generic
+fibre at infinity we still have this quotient, constant
+on its point support, since $d$ is a coordinate
+automorphism on the fibre fixing zero.
+Nearby cycles from the geometric generic fibre preserve
+perversity and surjections \cite[Lemma 6.3]{HS}. Thus the
+degree zero stalk at infinity surjects onto $H^0(i^*L)$,
+which is the degree zero stalk at zero by
+Lemma~\ref{weighted}.
+
+These operations are local in invariant neighbourhoods of
+the origin. In using Lemma~\ref{weighted}, extend by zero
+from such a neighbourhood and use the closed embedding
+into the representation, then the closed embedding of
+$W$ for the support in Lemma~\ref{arc}. The perverse
+quotient argument only requires perversity locally.
+Base change by $z\mapsto z^b$ on traits gives the assertion
+about positive powers, including inseparable ones.
+\end{proof}
+
+\subsection{The chain of specializations}\label{chain}
+Replace the function value by $t^w$ and work on
+$Y'=Y\times_{f,\A^1}\A^1_t$. Over $t\ne0$ we have an
+isomorphism
+\[
+          Y_1\times\Gm\simeq Y'|_{t\ne0},
+                      \qquad (y,t)\mapsto(t y,t),
+                    \qquad Y_1=\{f=1\}.
+\]
+Here $t y$ uses the given action. The induced action on
+$t$ has weight one. Let $B$ on $(Y_1)_K$ be perverse with
+finite field coefficients. Transport the constant family
+with fibre $B$ by this isomorphism. Fibre perversity is
+our convention, so there is no shift by the dimension of
+the parameter. Denote the family by $B(t)$.
+Suppose that $\Psi B=0$ on $(Y_1)_s$ and that for every
+$b\in K$ of positive finite valuation the specialization of
+$B(b)$ on $f=b^w$ is supported in $D$ as in \eqref{support}.
+We claim that
+\begin{equation}\label{torsion}
+           H^0((\Psi_{t=0} B(t))_{x_K})=0
+\end{equation}
+on the geometric generic curve of values.
+
+We give details of the construction of the chain. The
+finite coefficient complex $B$ descends after a finite
+extension by constructibility and passage to the limit.
+Replace the trait and use its new uniformizer. On a
+neighbourhood of $(\pi,t)=(0,0)$ in
+$\Spec R[t]$ use the complex over $t\pi\ne0$ just
+described, extended by zero. By Orgogozo's theorem in
+the form of \cite[Theorem 5.1]{AbG}, after a modification
+of this base, nearby cycles commute with arbitrary base
+change. We only need this property for the complex
+on the geometric generic fibre and in neighbourhoods
+of corners.
+
+Here is why point blowups at toric corners suffice for
+this use. Locally at the origin dominate the given
+modification by a blowup of an ideal. One can first take
+a projective birational domination by Chow's lemma and
+then use homogeneous coordinates for the rational inverse
+on the integral base. Clearing denominators, the closure
+of its graph is the blowup of the coordinate ideal.
+Use finitely many polynomial generators in $R[t]$ after
+clearing local denominators. Expand them as sums of terms
+$u\pi^a t^b$ with $u\in R^\times$ and distinct exponent
+pairs within each generator.
+
+Start with the rays $(1,0),(0,1)$ recording the two
+orders of $(\pi,t)$. Blow up a corner by inserting the sum
+of its consecutive rays. This retains determinant one.
+Subdivide until for every difference of two exponent
+pairs the dot products with both rays of any sector have
+the same weak sign. For one difference, when the signs
+are opposite, the inserted value is their sum. In any
+subsector still needing refinement the sum of absolute
+values strictly decreases. Already resolved comparisons
+remain resolved. This proves termination.
+At each final corner the two local parameters give the
+orders on those rays. Thus the transformed monomials
+are ordered by divisibility there. In a generator the
+least monomial has a unit coefficient after factoring
+it out, since distinct pairs cannot have both orders
+equal. The ideal is principal there, and a neighbourhood
+of each corner therefore maps to the good modification.
+No assertion about principalization on the entire open
+torus of every exceptional divisor is needed.
+
+At a corner, take the geometric generic fibre of the
+surface base, the geometric generic point of either
+incident divisor and the geometric corner. By
+\cite[Theorem 3.3]{AbG} the two successive nearby cycles
+are the direct nearby cycles for the composite specialization.
+In particular the two routes give isomorphic underlying
+complexes at the corner. To be precise, the two composite
+geometric specializations may differ. The base is regular
+there, so its strict localization at the corner is integral
+with a single generic point. Embeddings of its generic
+field into the chosen geometric generic field over the
+original function field differ by an automorphism of the
+latter geometric field. Here one uses that the strict
+localization is a limit of étale neighbourhoods. The
+complex comes from the ordinary generic fibre, so this
+change yields isomorphic complexes. This suffices for
+the dimension comparison.
+
+The successive operations along one route are ordinary
+geometric nearby cycles for traits. The first uses the
+local ring at the generic point of the divisor. The
+second is taken on the divisor towards the corner. This
+description follows by base change to the traits in the
+good comparison, using also goodness of the first
+specialization in \cite[Theorem 3.3(1)]{AbG}. In particular
+the second operation on a geometric generic fibre is
+unchanged by taking a finite cover of the divisor and
+a branch over the corner. We next describe precisely the
+generic object on each intermediate divisor.
+
+For an interior ray $(d,c)$ with $d,c>0$ coprime, use
+a uniformizer extension $\varpi^d=\pi$. Parametrize the
+open divisor after a finite cover by
+\begin{equation}\label{toric}
+                     t=\varpi^c z,\qquad z\in\Gm .
+\end{equation}
+Indeed $t^d/\pi^c=z^d$ gives the coordinate of the open
+divisor. The two ends in order of increasing $c/d$ are
+$z=\infty$ and $z=0$. To compute at its generic point
+take the trait at $(\varpi)$ in the Laurent polynomial
+ring in $z$ over the extended base. This dominates the
+original divisorial trait. The geometric nearby cycles
+there are the pullback of the original ones. One can
+see this directly by passage to the finite extension
+of the valued function field obtained by adjoining
+$\varpi$ and taking the indicated branch. The two
+valuation rings are discrete with finite extension,
+and geometric nearby cycles over a trait are invariant
+under this change. In particular we have not used
+goodness over the middle of the divisor.
+
+In \eqref{toric} apply the action of $z$ to the constant
+family over the Laurent coordinate with value
+$t=\varpi^c$. This is an isomorphism on the models over
+the trait with $z$ invertible, by homogeneity. On the
+generic fibres it carries the coefficients as asserted
+by the definition of $B(t)$. Smooth compatibility in the
+Laurent coordinate shows that the generic complex on the
+covered divisor is therefore
+\[
+            (y,z)\longmapsto L(z^{-1}y),\qquad
+            L=\Psi_{\varpi^{cw}}(B(\varpi^c)).
+\]
+In this expression $z^{-1}y$ uses the original action.
+The notation for specialization refers to the function
+value $f=\varpi^{cw}$. The object $L$ is perverse and
+supported in $D$. Near the origin, Lemma~\ref{arc}
+makes the displayed family exactly the one of
+Lemma~\ref{cross}. Its degree zero stalk dimension cannot
+increase as we pass from the preceding to the following
+corner.
+
+At the initial ray $(1,0)$, the first nearby cycles are
+zero by $\Psi B=0$ and the product description on
+$t\ne0$. At each corner use the isomorphism between
+routes. At each intermediate ray use the inequality just
+proved. At the last ray $(0,1)$ the first specialization
+is $\Psi_{t=0} B(t)$ on the geometric generic fibre of the
+original trait. It is perverse. The second specialization
+towards the corner is along the original valuation base
+on $Z$. If the first had a nonzero degree zero stalk
+at $x_K$, it would have a nonzero quotient supported on
+that point. After specialization this would give a
+nonzero quotient on $x_s$ by exactness and proper
+compatibility on the section. This contradicts the
+degree zero bound at the last corner and proves
+\eqref{torsion}. This last argument is needed since
+nearby cycles need not in general commute with restriction
+to a section.
+
+\subsection{Rational coefficients}
+\begin{proof}[Proof of Theorem~\ref{propagation}]
+On the geometric generic fibre take
+$B=P|_{f=1}[-1]$. The product description after the
+finite étale change $t\mapsto t^w$ off zero makes this
+perverse and identifies the family with the shifted
+restriction of $P$. Since $w$ is a unit on $S$, that
+change away from zero is also étale on the model.
+Thus $\Psi B=0$ follows by étale and smooth compatibility
+from $\Psi P=0$. The other support condition for $B$
+follows directly from \eqref{support}.
+
+Choose over a finite coefficient extension a torsion-free
+perverse lattice $B^+$ on the geometric $1$-fibre. Such
+a lattice is obtained by taking perverse cohomology
+of a constructible lattice and removing torsion.
+Use this single lattice in the displayed product
+trivialization. Specialization from a geometric generic
+fibre preserves torsion-free perverse lattices and
+commutes with reduction. Here we use perverse exactness
+\cite[Theorems 4.1 and 6.7]{HS} and apply it to multiplication by
+the coefficient uniformizer, or use exactness at finite
+levels and the integral perverse category. In particular
+if the rational specialization vanishes on an open,
+the integral one vanishes on that open, since a
+torsion-free perverse sheaf which is torsion is zero.
+This applies separately to every hypersurface in
+\eqref{support}. No simultaneous descent of the rational
+sheaf to a finite extension of the valuation base is
+needed. Reduction modulo the coefficient uniformizer is
+perverse and satisfies the hypotheses of \eqref{torsion}.
+
+On the other hand a nonzero rational degree zero stalk
+of $\Psi_{t=0} B(t)$ would give a nonzero degree zero
+stalk after reduction, by the coefficient triangle and
+Nakayama's lemma. Geometric nearby cycles on the
+function line are unchanged after the finite change
+of trait $t\mapsto t^w$, with the inertia action
+restricted. Thus \eqref{torsion} proves the first
+assertion. For the second, use
+$R\Phi[-1]\to i^*P\to R\Psi$ and the hypothesis on
+$H^0(P_{x_K})$.
+\end{proof}
+
+\section{A comparison on the attracting set}\label{braden}
+This section is in characteristic zero. Suppose a smooth
+affine $Y$ has an action and a fixed point $x$. Let $P$
+be a strongly equivariant bounded constructible complex.
+Consider two positive-weight tests, possibly for two
+actions, with the same weight $w$ and the same underlying
+attractor of $x$. Require that the restrictions of the
+functions and of the complexes to this attractor agree.
+An identification of the data there is sufficient. We
+will use this when the actions differ on some auxiliary
+coordinates. Set
+\[
+                     M=(R\Phi_f P[-1])_x.
+\]
+
+\begin{prop}\label{hyp}
+For each test suppose $R\Phi_fP$ vanishes on the
+attracting part of $f=0$ apart from $x$. Suppose for
+the first test $M$ is nonzero and concentrated in
+degree zero, and for the second $M$ has no positive
+degree cohomology. Then $H^0(M)$ for the second test
+is nonzero.
+\end{prop}
+
+\begin{proof}
+For each test pass to $Y'=Y\times_{f,\A^1}\A^1_t$,
+$f=t^w$, with the pullback $P'$, using the action of
+weight one on $t$. The attracting data are obtained
+from the original ones by the same base change.
+Geometric vanishing stalks do not change after this
+change of trait, forgetting inertia. Inertia on the
+cohomology of $M$ for the new function is unipotent.
+Indeed under the scaling action the nearby stalk at
+the fixed point has trivial inertia on cohomology,
+by \cite[Section 7]{Ve} as in \cite[Section 2]{Micro}. The ordinary stalk also has
+trivial inertia.
+
+Write $i,j$ for the zero fibre and its complement,
+$Q=j^*P'$ and $I$ for inertia at zero of the new
+line. Let $\Hyp$ mean compactly supported cohomology
+on the attracting set of the fixed point in the
+indicated space. We claim that the cohomology
+dimensions of $R\Gamma(I,M)$ are determined by the
+attracting data. To see this apply inertia cohomology
+and $\Hyp$ on the zero fibre to the vanishing triangle.
+The first term becomes $R\Gamma(I,M)$ by the support
+assumption. The second and third terms and their arrow
+are
+\begin{equation}\label{arrow}
+       \Hyp(i^*P')\otimes R\Gamma(I,E)
+                  \longrightarrow \Hyp(i^*Rj_*Q).
+\end{equation}
+Use $i^*Rj_*Q=R\Gamma(I,R\Psi_t P')$. The two
+inertia cohomology groups of $E$ are $E$ and $E(-1)$
+in degrees zero and one.
+
+We spell out the arrow since equality of the dimensions
+of its two terms would not suffice. The localization
+isomorphism $i^*Rj_*Q\simeq i^!j_!Q[1]$ identifies
+the target after $\Hyp$ with
+\[
+                           \Hyp(j_!Q)[1]
+\]
+on $Y'$. Indeed the repeller lies in the zero fibre.
+Use Braden's theorem first on that fibre and then on
+$Y'$, composing the two extraordinary pullbacks on
+the repeller \cite[Theorem 2.6]{Br}. This identification
+is natural in $Q$. It identifies the part of the arrow
+from the unit of inertia cohomology with the localization
+boundary
+\begin{equation}\label{bd}
+         \Hyp(i_*i^*P')\longrightarrow \Hyp(j_!Q)[1].
+\end{equation}
+In detail the adjoint arrow $i_*i^*P'\to j_!Q[1]$
+is the connecting map for $P'$, as follows by mapping
+that localization triangle to the one for $Rj_*Q$.
+Applying hyperbolic localization gives \eqref{bd},
+since the isomorphism for $i^!$ above is induced by
+the counit $i_*i^!\to\id$ and this is the identity
+after restriction to the repeller by extraordinary
+pullback.
+
+The remaining summand in \eqref{arrow} is given by
+the same map followed by cup product with the Kummer
+class of $t$, with the corresponding shift and twist.
+Indeed the unit and the Kummer generator give an
+isomorphism $E\oplus E(-1)[-1]\to R\Gamma(I,E)$.
+The specialization arrow after taking invariants is
+linear over this algebra, and on $i^*Rj_*Q$ the
+generator acts by applying $i^*Rj_*$ to cup product
+on the punctured space. This follows by pulling back
+the parameter Kummer class from the punctured trait.
+That class is already defined on $\Gm$. By naturality
+of the preceding comparison this action becomes the
+one induced by the same cup product on $j_!Q$.
+Braden's morphism is natural on the ambient derived
+category, and is invertible on the monodromic objects
+involved. Thus both parts of the arrow are computed
+on the attracting data, including the coordinate $t$.
+This proves the claim by the long exact sequence.
+
+Since $M$ has no positive cohomology, $H^1R\Gamma(I,M)$
+is the degree one inertia cohomology of $H^0 M$.
+In characteristic zero on the base curve this is the
+coinvariant space with a twist. For a nonzero finite
+dimensional unipotent representation this space is
+nonzero. The comparison just proved implies the
+assertion.
+\end{proof}
+
+In particular the assertion does not require isolation
+on the repeller for the second test. Nor does it require
+an action preserving the test functions pointwise.
+
+\section{The principal point and a chart}\label{chart}
+Assume $g=g(X)\ge2$. For now suppose the centre of
+$G$ is smooth. We may have several simple factors.
+We take a smooth proper lift of the curve to a complete
+trait of mixed characteristic as in
+\cite[Section 2.1]{Full}. Choose a theta characteristic
+$\kappa$, and lift it with its square identification after
+a finite extension. For example use the finite flat
+multiplication by two on the relative Jacobian after
+choosing a line of degree $g-1$. A point in the special
+fibre of the root scheme lies on the closure of the
+generic fibre by flatness. Use the split group on the
+trait. Denote the canonical torus bundle by
+\[
+             T_*=(2\rho^\vee)(\kappa)
+\]
+and its underlying $G$-bundle by $\cE_*$. Write
+$\fg_i$ for the height spaces, with $\fg_0=\ft$,
+$n_i=\dim\fg_i$ for $i\ge0$, and denote the canonical
+field by $\theta_*$. It is given in pinned frames by
+$\xi_*=\sum_{\alpha\text{ simple}} e_\alpha^*$.
+Thus the root bundles for a root of height $i$ are
+$\omega^i$. We take $\omega$ to mean the relative
+dualizing line when on the lift.
+
+There is a cocharacter $\lambda$ with
+$\langle\alpha,\lambda\rangle=w$ for all simple roots
+and $w>0$ prime to $p$. Indeed in Smith normal form
+the inclusion of the root lattice in the character
+lattice has all elementary divisors prime to $p$ by
+smoothness of the centre. Multiply the height functional
+by their common multiple. This choice is useful even
+when $2\rho^\vee$ itself has weights divisible by $p$.
+We use weight indices divided by $w$ throughout the
+chart construction.
+
+\begin{lem}\label{chartlemma}
+There is an affine smooth chart $Y_0\to\Bun_G$ over
+the trait through $\cE_*$ with a fixed section $x_0$
+and an equivariant étale coordinate map to the relative
+affine space
+\begin{equation}\label{T}
+          T=\bigoplus_i H^1(\omega^i)\otimes\fg_i .
+\end{equation}
+Here the map from the chart to the bundle stack is
+invariant with its equivariant isomorphisms, and the
+action on the bundle at $x_0$ is $\lambda$. The tangent
+map at the section is the Kodaira--Spencer identification
+\eqref{T}. The only positive tangent weight index is one,
+with space $T_1$ of dimension the semisimple rank.
+\end{lem}
+\begin{proof}
+Start with a framing on a sufficiently large divisor.
+This gives a smooth chart by an algebraic space at the
+canonical point, since a faithful representation has
+no nonzero endomorphisms vanishing on that divisor
+near the point. Act by change of frame using $\lambda$,
+with the convention giving the prescribed action at
+the section. The affine equivariant étale chart and
+homogeneous coordinates are constructed as in
+\cite[Lemma 9.13]{Hu}. This step uses only a multiplicative
+group action with fixed section, equivariant étale
+localization for such an action and henselian lifting.
+Coordinates come from lifting a weight basis of the
+conormal module. Thus it applies with this $\lambda$
+and in residue characteristic two.
+
+At the section the tangent surjection onto \eqref{T}
+splits weight by weight over the discrete valuation ring.
+The cohomology groups commute with base change, by
+Serre duality, Riemann--Roch and the degree of $\omega$.
+Cut out the complementary framing directions by their
+coordinates. The resulting chart is still smooth to
+the stack near the section. This follows from the
+surjection to the tangent classes of the bundle,
+or by pulling back to a smooth atlas and using the
+smoothness criterion there. Shrink to an invariant
+affine neighbourhood by inverting weight zero functions.
+For such shrinkings the closed invariant complement
+has homogeneous ideal comaximal with that of the
+section, so taking the weight zero part gives the
+required function. Finally $H^1(\omega^i)=0$ for $i>1$.
+\end{proof}
+
+We will use the following description of an attracting
+point of this chart over an algebraically closed field.
+Write $v$ for its positive coordinate in $T_1$.
+The underlying bundle has a positive Borel reduction
+of torus bundle $T_*$, and the classes of its simple
+extensions in $H^1(\omega)$ are given by $v$.
+Here are details which do not require a global normal
+form of the chart. Pull the equivariant bundle back by
+the scaling arc from $\A^1$ through the point, with arc
+coordinate $s$. On an affine cover of the curve
+trivializing $T_*$ choose equivariant trivializations
+with action $\lambda$, extending the specified ones
+at zero. These exist by smooth lifting of isomorphisms
+through successive powers of $s$. At each step the
+space of lifts is a torsor for an additive module and
+an invariant lift exists by linear reductivity of
+$\Gm$. This produces algebraic trivializations since
+the isomorphism torsor is affine of finite presentation
+and on each homogeneous generator the resulting series
+has a single possible power of $s$.
+
+The transitions thus have the form
+$\lambda(s)g_{ab}(1)\lambda(s)^{-1}$, with limit the
+original torus transitions. This is exactly the stated
+Borel condition. In these transitions the simple root
+classes occur at order $s^w$ and higher roots only
+at order at least $s^{2w}$. The chart arc has
+coordinate $s^w v$ and all other coordinates zero.
+Comparison at order $w$ by \eqref{T} identifies the
+classes. This comparison can also be made using
+the variable $s^w$, since both the transitions and
+the coordinates contain only powers of that variable.
+A point in the attractor with $v=0$ is $x_0$ since
+the coordinate map is étale and the scaling orbit in
+the discrete fibre is constant.
+
+\subsection{A consequence for principal fields}
+Suppose that on such a bundle a coadjoint field is
+everywhere principal, has rational annihilated Borel
+and has all simple coefficients nonzero in the positive
+reduction. These coefficients are intrinsic here.
+The restriction of the field to the positive radical
+of height at least two vanishes by its filtration
+with dual twisted pieces $\omega^{1-i}$ for $i\ge2$.
+The simple coefficients are therefore constant.
+
+The rational Borel extends over the curve by properness.
+It is everywhere opposite to the positive reduction.
+Indeed in any other Bruhat position a positive simple
+root space, conjugated by the positive Borel, would be
+annihilated, contrary to the simple coefficients and
+vanishing on higher positive roots. The two opposite
+reductions split the positive torsor. Hence $v=0$.
+On $\cE_*$ itself a Borel opposite to the pinned
+positive reduction is given by an element of
+$H^0(X,U_{T_*})$, where $U$ is the positive unipotent
+radical. Upon applying its inverse the field kills
+$\fb^-$, and all higher positive coefficients vanish
+by degree. In particular if the simple coefficients
+are one, the field belongs to
+\begin{equation}\label{orbit}
+                        H^0(X,U_{T_*})\,\theta_* .
+\end{equation}
+The discussion applies to products, using the whole
+Borel, and in the presence of a central torus.
+
+\section{Balancing the two tests}\label{tests}
+We treat first the case of one nontrivial simple root
+system. On the cotangent fibre at $x_0$, the directions
+dual to $T_{1-i}$ have weight index $i$ for the action
+on covectors scaled so as to fix $\theta_*$. Put
+\[
+            W_i=H^0(\omega^i),\qquad
+            A_i=W_i\otimes\fg_{1-i}^*,\qquad
+            B_i=W_i\otimes\fg_i\quad(i\ge1).
+\]
+The torus changes the simple coefficients, which are in
+index zero. The linear map at index $i\ge1$ from the
+unipotent group acting on the field is
+\[
+     d_i:B_i\to A_i,\qquad 1\otimes b_i,\qquad
+     b_i(v)(u)=\xi_*([v,u])
+\]
+up to sign. Write $h=1+\htg(\gamma)$ for $\gamma$ the
+highest long root. Then $B_h=0$ and $A_h$ is one copy
+of $W_h$. In ordered root coordinates
+$H^0(U_{T_*})$ has underlying affine space $\prod_i B_i$
+and polynomial action. At index $i$ in
+$u\theta_*-\theta_*$ its value is linear in $u_i$
+by $d_i$, plus an expression in strictly lower indices.
+All these expressions are weighted homogeneous.
+
+In characteristic zero all $b_i$ are injective.
+For a prime good for the type and a smooth centre, and
+also for type B at two or $G_2$ at three with smooth
+centre, they are still injective on the special fibre.
+See \cite[Sections 4--5]{Dim}.
+For each of \eqref{six} with smooth centre there is one
+loss, a one-dimensional kernel on the Lie algebra at
+\[
+                  j=p+1,\qquad pj=h,\qquad n_{j-1}=n_j.
+\]
+This is the table in \cite[proof of Theorem 3]{Jet}.
+We take $A_i,B_i$ also to denote their free modules over
+the trait. The computations commute with base change.
+
+\subsection{The reference test in characteristic zero}
+Choose complements $C_i$ of $d_i B_i$ in $A_i$ on the
+generic fibre, and put $C=\bigoplus_{i=1}^h C_i$.
+On $Y_0\times C$ take positive variables $c_i$ of index $i$
+and the function
+\begin{equation}\label{ref}
+        f_0(y,c)=\langle\theta_*,y_1\rangle+
+                            \sum_i\langle c_i,y_{1-i}\rangle ,
+\end{equation}
+using the chart coordinates. Its weight is $w$ and it
+is smooth at $x=(x_0,0)$. Its differential is transverse
+to the generic nilpotent cone at the canonical point.
+
+For clarity, in characteristic zero the germ of the
+nilpotent stack here consists of torsors under the twisted
+principal centralizer $J$, since the field is principal
+everywhere. On the chart it is smooth Lagrangian. This
+is the principal calculation of \cite[Proposition 9.12]{Hu},
+with also $\Lie Z(G)\otimes\OO$ in weight zero for a
+central torus, or \cite[section on the smooth principal
+point]{Dim}. The vertical tangent on $Y_0$ consists
+precisely of the changes of simple coefficients by the
+torus and the images $d_i B_i$. Indeed deformations
+of the field at fixed bundle are global sections of
+the image bundle of $\fg_{\cE_*}\to T_{\theta_*}\operatorname{Orb}$.
+In positive weights this image comes from the constant
+height maps tensored by $\omega^i$, hence its sections
+are images of sections. In negative weights it has no
+sections, and weight zero is the torus calculation.
+Call this vertical tangent $U_0$. The projection of the
+Lagrangian tangent onto $T$ is $U_0^\perp$, by isotropy
+and dimension. It has only nonpositive weights. Therefore
+the induced symmetric form on $U_0^\perp$ is zero
+by weight, since it would have weight index one.
+The Lagrangian tangent is thus
+$U_0^\perp\oplus U_0$ in the chart coordinates. Adding
+$C$ adds its base directions and no vertical ones to
+this tangent. Pairing $C$ perfectly with $U_0^\perp$
+in \eqref{ref} proves the claimed transversality.
+
+\subsection{The test over the trait}
+We will choose a graded free module $C'$ of positive
+indices, with
+\begin{equation}\label{count}
+                           \dim C'=\dim C,
+\end{equation}
+and polynomial components $q_i:C'\to A_i$ homogeneous
+of index $i$. Take
+\[
+          Y=Y_0\times C',\qquad
+          f(y,c)=\langle\theta_*,y_1\rangle+
+                         \sum_i\langle q_i(c),y_{1-i}\rangle .
+\]
+We use $x=(x_0,0)$ on this space too. The required
+property is that on either geometric fibre the only
+solution for $c$ of
+\begin{equation}\label{meet}
+              \theta_*+q(c)\in H^0(U_{T_*})\,\theta_*
+\end{equation}
+is $c=0$.
+If all blocks are injective on the special fibre,
+take the complements integrally and use their inclusions.
+Solving in increasing order, proves \eqref{meet} has
+the stated property.
+
+Suppose we have the exceptional loss at $j$. For
+$i\ne j,h$ take the same integral complements.
+At $j$ take a direct summand $C'_j$ lifting a complement
+to the special image, so $C'_j$ is a copy of $W_j$.
+At $h$ retain a direct summand $C'_h$ lifting a
+complement to
+\begin{equation}\label{powers}
+                     \{s^p:s\in W_{j,s}\}\ \subset W_{h,s}
+\end{equation}
+in the special fibre, where $W_{i,s}$ denotes the space of
+sections there. The subspace is linear over the perfect
+field, of dimension $\dim W_j$ since the curve is reduced
+and $\omega^{pj}=\omega^h$. This exchanges exactly
+$\dim W_j$ variables between indices $h$ and $j$ and
+proves \eqref{count}. Take $q_i=c_i$ with the given
+inclusions for $i\ne h$ and allow
+\begin{equation}\label{change}
+                      q_h=c_h+P(c_j)
+\end{equation}
+for an ordinary homogeneous polynomial of degree $p$
+with values in a complement to $C'_h$.
+
+\begin{lem}\label{special}
+On the special fibre \eqref{meet} implies $c=0$ for
+every choice in \eqref{change}.
+\end{lem}
+\begin{proof}
+Write $u$ for the unipotent element of \eqref{meet}.
+Up to index $j-1$ all its coordinates and those of
+$c$ vanish. At $j$ one obtains $c_j=0$ and
+$u_j=v s$ for a chosen nonzero kernel vector $v$ of
+$b_j$ and a section $s\in W_{j,s}$.
+
+Use the arc in \cite[Lemma 7]{Jet} with initial
+derivative $v$. Its root coordinates in height $mj$
+are scalar multiples of $z^m$ and all its other
+coordinates vanish. It acts on $\xi_*$ by adding
+$a z^p e_{-\gamma}^*$ for a nonzero scalar $a$.
+Briefly the arc is obtained by integrating the
+invariant derivation of $v$ modulo $z^p$ with the
+truncated exponential. The derivation kills the orbit
+map on $\xi_*$. Lifting the root coordinates by their
+homogeneous polynomials leaves only the top possible
+term in the change of field. This term must be nonzero
+since the positive unipotent stabilizer is trivial on
+geometric points by uniqueness of the annihilated Borel.
+Replacing $z$ by $s$ makes sense in the twisted root
+bundles precisely by homogeneity.
+
+In increasing order from $j+1$ to $h-1$, the equations
+of \eqref{meet} uniquely determine both $c_i$ and $u_i$
+by the direct sum decompositions. Thus they agree with
+this arc and $c_i=0$. At $h$ one has $c_h=a s^p$
+under the top root identification since $P(0)=0$.
+By construction $s=0$, and then $c=0$.
+\end{proof}
+
+\begin{lem}\label{generic}
+The polynomial in \eqref{change} can be chosen over the
+trait so that \eqref{meet} implies $c=0$ on the geometric
+generic fibre too.
+\end{lem}
+\begin{proof}
+In characteristic zero $d_j$ is an isomorphism.
+The equations through index $h-1$ solve successively
+for all $u_i$ and the $c_i$ except the freely specified
+$c_j$. After projection modulo $C'_h$ the remaining
+equation reads $P(c_j)=Q(c_j)$, where $Q$ is a fixed
+homogeneous polynomial map of degree $p$. The source
+and target have the same dimension. In free bases take
+$P$ to be an integer multiple $r$ of the coordinatewise
+$p$-th power map. To see that some $r$ works, embed the
+finitely generated characteristic zero field of the
+coefficients of $Q$ into $\C$. With the maximum norm
+there is a bound $\|Q(z)\|\le A\|z\|^p$.
+Take a positive integer $r>A$. There is no nonzero
+complex solution, hence none over the geometric generic
+field by the projective zero locus over the coefficient
+field. Solving the remaining linear equations now gives
+$c=0$. This choice is integral, with no condition on its
+reduction.
+\end{proof}
+
+For more than one simple factor take the single map
+at index one, injective over the residue field by the
+smooth centre hypothesis, with an integral complement.
+After that step all unipotent simple coordinates are
+zero in \eqref{meet}. The higher blocks separate by
+factor, since the root subgroups for different factors
+commute and the higher target coordinates are on root
+spaces. Perform the construction independently for
+each factor, even if two different indices in different
+factors have the same numerical weight. This also
+proves the transversality assertion for \eqref{ref}
+in the presence of several factors.
+
+\subsection{Checking the strict attractor}\label{attract}
+On a geometric fibre of $Y$ consider points where $df$
+descends to a geometrically nilpotent global field.
+On the special fibre impose in addition for each
+factor of \eqref{six} that at every principal value
+the first derivative test $J$ of \cite[Section 1]{Jet}
+vanish. Call the resulting set $D$ on the special
+zero fibre. It is closed and invariant. Indeed descent
+and nilpotence are closed on a smooth chart. For each
+fixed curve point the condition on the derivative is
+closed inside the open principal locus by proper Borel
+incidence and uniqueness of the annihilated flag.
+Its failure is open there and thus open in the nilpotent
+locus. One can take the union of these failures over
+the curve, or use openness of the projection from its
+product with the chart. Invariance follows from
+homogeneity and frame independence.
+
+\begin{prop}\label{only}
+On the special fibre $D\cap Y^+_x=\{x\}$. On the
+geometric generic fibre the locus of nilpotent
+differentials on the attractor of the new test also
+consists only of $x$. This latter assertion holds for
+the reference test as well.
+\end{prop}
+\begin{proof}
+Work on either attractor. A field as in the assertion
+is principal everywhere. Indeed this is an open
+condition on the incidence near the pinned field by
+properness of the curve. The scaling arc limits to
+that field and all its nonzero points are equivalent
+up to scalar and isomorphism. For the factors of
+\eqref{six} in the special fibre the derivative condition
+forces rationality of the flag by
+\cite[Proposition 9]{Jet}. For the other factors,
+including every generic one, the flag descends
+because the principal coadjoint orbit map is smooth
+at the pinned point when all $b_i$ are injective.
+More explicitly the alternating coadjoint bracket
+pairing has rank twice the number of positive roots.
+This is the dimension of nilpotent Borel incidence. The orbit
+is therefore open in the nilpotent cone with smooth
+stabilizer. Its flag is a morphism from the orbit,
+since the stabilizer preserves the unique flag and
+is smooth. The scaling arc lies in that open around
+its limit, so the field is in the orbit at the geometric
+generic curve point. These arguments can equally be
+made factor by factor. A coadjoint nilpotent field
+annihilates the Lie algebra of the smooth centre, hence
+is a pullback from the product of the adjoint Lie
+duals. The flag variety is the product of the flag
+varieties there.
+
+The restriction to the positive Borel reduction of
+Section~\ref{chart} has the required simple coefficients.
+In the equivariant trivializations along the arc the
+field changes by coadjoint action of $\lambda(s)$
+and the factor $s^w$, since $df$ has this weight as
+a differential. The two cancel on simple coefficients,
+so those coefficients equal their pinned limits.
+The opposite reductions therefore give $y=x_0$ by
+Section~\ref{chart}. At $y=x_0$ the field is
+$\theta_*+q(c)$, and must belong to \eqref{orbit}.
+The construction of \eqref{meet} now gives $c=0$.
+\end{proof}
+
+Notice that the attractor of either test is the
+attractor on $Y_0$ times the full auxiliary affine
+space. On it the function is simply
+$\langle\theta_*,y_1\rangle$. The dimensions of the
+auxiliary spaces agree by \eqref{count}, so after a
+linear identification the attracting data in
+Proposition~\ref{hyp} agree for all complexes from $Y_0$
+with the same shift. The linear identification need not
+be equivariant.
+
+\section{A missing irreducible component}\label{missing}
+Use a smooth proper lift as in Section~\ref{chart}. Let $D_G$
+be the summand in the characteristic zero nilpotent category
+cut out by $Y_G$ inside the restricted parameter stack of
+the geometric generic curve. We recall precisely the
+categorical inputs from the earlier drafts.
+\begin{enumerate}
+\item By \cite[Theorem 5]{Rest}, geometric specialization
+$S_G:D_G\to C_G$ is a $\QCoh(Y_G)$-linear localization in
+all characteristics. It is ambient nearby cycles followed
+by viewing the result as Hecke-lisse. On smooth charts
+it is perverse exact. In characteristic zero
+$D_G\simeq\indc_{\nil}(Y_G)$ by
+\cite[Sections 2 and 3]{GR}.
+\item For the component of an irreducible parameter the
+whole category is $\QCoh$ and the localization either
+vanishes or is an equivalence. Nonvanishing for the
+irreducible components of $G$ and of all its Levis
+suffices for equivalence by \cite[Theorem 6 and its
+proof]{Good}.
+\item For an object of the kernel, all fixed-leg insertions
+remain in the kernel. On its objects the moving Hecke
+action is a colimit of exterior products in the bundle
+and leg coordinates with the leg local systems extending
+over the valuation base. This follows from universal
+evaluation on the special parameter stack as in
+\cite[Section 2.3]{Full} and the proof of the moving
+vanishing in \cite[Section on conservativity]{Rest}.
+In particular this assertion is restricted to the
+special spectral summand.
+\end{enumerate}
+
+\subsection{Obtaining the perverse input}
+Suppose $G$ has smooth centre and the stated types and
+genus at least two. Assume an irreducible component is
+missing. We can choose a perverse object $K_0$ in the
+kernel, bounded constructible on finite type charts, whose
+chart pullback has a nonzero microstalk for the reference
+function \eqref{ref} on the geometric generic fibre.
+
+Here are the details. In characteristic zero the vacuum
+Whittaker coefficient $\Wh$ is not identically zero on
+that component. Indeed it is $\Gamma_!$ of the coarse
+functor by \cite[Proposition 1.2.5]{GR}. The coarse
+functor on the component is an equivalence to $\QCoh$
+since the spectral embedding there is an equivalence.
+The functor $\Gamma_!$ is nonzero there by
+\cite[Remark 1.2.3]{GR}, applying the ind-coherent
+global sections formula to a point direct image, or a
+dualizing object on its residual gerbe pushed forward
+to the component. For example, the stabilizer is reductive, so on the
+closed residual gerbe take the object with trivial
+representation in the coherent heart. Its direct
+image along the closed immersion has nonzero global
+sections by composition. By compact generation and continuity a compact
+object of the component has nonzero $\Wh$. The
+characteristic zero compactness theorem puts its
+underlying object in the ambient compacts, so it is
+bounded constructible on each finite type chart.
+
+We use the identification of the vacuum functional
+with a shifted microstalk at the pinned field. This is
+\cite[Theorem 3.3.4]{NT} with the comparison to the
+étale vacuum in \cite[Section 9.8, especially the proof
+of Proposition 9.16]{Hu}. In this use one only needs
+nonvanishing. For clarity, the theorem of \cite{NT}
+is for a reductive group. The two kernel comparisons
+in \cite[Lemmas 9.21 and 9.22]{Hu} use the stack of
+twisted $U$-bundles, the map to the simple root
+coordinates and the sum of those coordinates. They
+use $2\rho^\vee$ for that sum, independently of the
+choice of $\lambda$ on our test chart. For a reductive
+group the open orbit on the simple coordinates modulo
+the full torus is $BZ(G)$, and its kernel uses the
+compactly supported direct image under
+$\pt\to BZ(G)$, exactly as in
+\cite[Section 7.1.1]{GR}. The number of coordinates is
+the semisimple rank. The comparison by transitivity of
+compactly supported direct image and the calculation
+for the weight two map in \cite[Lemma 9.22]{Hu} thus
+apply unchanged. The orbit stratification is still
+finite. The contact calculation uses only transversality
+of the reference test at the pinned point, proved
+above, and smooth chart invariance up to shift.
+
+One can make the characteristic zero comparison over
+an arbitrarily large algebraically closed field as
+follows. Descend the curve, chart, test and the data of
+the complex to an algebraically closed subfield of
+cardinality at most that of $\C$, then embed that field
+in $\C$. For constructible $\ell$-adic data one may
+descend all finite reductions and their identifications
+along the countable coefficient tower. On finite type
+charts these are finite constructible data at each
+level by continuity of the étale site under field
+extensions. Use a countable exhaustion of the bundle
+stack and the simplicial atlases for descent, enlarging
+the field by at most countably many choices of models
+and comparison maps. The cartesian descent conditions
+and the bound on singular support can be checked after
+algebraically closed extension by smooth chart pullback
+and invariance of singular support. Alternatively the
+comparison takes place on a finite type neighbourhood
+of the vacuum correspondence and the indicated
+microstalk. Extension of algebraically closed fields
+preserves the six operations in these computations and
+geometric vanishing cycles, as in
+\cite[Lemma 9.17]{Hu}. Thus the nonzero microstalk
+conclusion holds without a size restriction on $k$.
+
+Take a perverse cohomology object contributing to this
+nonvanishing. Perverse cohomology stays in $D_G$ and
+in the kernel. Indeed the characteristic zero support
+category has the induced perverse structure, and the
+direct summand is stable under truncation by projecting
+the truncation triangles as in \cite[proof of the
+conservativity proposition]{Rest}. The kernel assertion
+uses perverse exactness of nearby cycles. On the chosen
+chart this selection uses only finitely many cohomology
+degrees. This gives $K_0$ as asserted.
+
+\subsection{The two microstalks}
+Use perverse normalization of smooth pullback of $K_0$
+to either enlarged chart, writing $P$ for the resulting
+complex. By transversality and smoothness of the
+nilpotent germ in characteristic zero, vanishing cycles
+for the reference test are isolated near $x$, hence
+have a nonzero degree zero stalk after the perverse
+shift. Proposition~\ref{only} excludes their support
+elsewhere in the attractor and does the same there for
+the second test. Here we use the characteristic zero
+singular support bound for $K_0$ and the usual
+noncharacteristic vanishing. The perverse shifts on the
+two charts agree by \eqref{count}. By
+Proposition~\ref{hyp}, for the new test we obtain
+\begin{equation}\label{nonzero}
+                     H^0((R\Phi_{f_K}P[-1])_{x_K})\ne0 .
+\end{equation}
+The condition of no positive stalk degrees for that
+test follows just from perversity of shifted vanishing
+cycles. Also $H^0(P_{x_K})=0$, since on the enlarged
+chart the perverse pullback from $Y_0$ includes the shift
+by the strictly positive number $\dim C'$. A group with
+no roots needs none of this argument and is covered by
+the torus case of \cite{Good}.
+
+\section{Support of the intermediate specializations}\label{supportproof}
+Now $\Psi P=0$ by smooth pullback. We show that
+$\Psi_a(P|_{f=a})$ is supported in $D$ of
+Section~\ref{attract}, for every $a$ of positive finite
+valuation. All claims concern geometric specialization,
+so we may first enlarge the trait to contain $a$ and
+work over the rank one absolutely integrally closed
+extension when using the Hecke tests. The special
+differential of $f-a$ equals that of $f$.
+
+If $df$ does not descend to the stack, the hypersurface
+is smooth over the stack near the point, so there is
+vanishing by smooth compatibility. If it descends to a
+nonnilpotent field, use the nonnilpotent test of
+\cite[Section on conservativity]{Rest}. That argument
+uses no dimension hypothesis up to and including its
+hypersurface vanishing assertion. Its inputs are
+vanishing of specialization of the bundle object and
+vanishing after pulling the moving Hecke transforms
+to charts smooth in the bundle and arbitrary in the
+leg. They hold here by item 3 in
+Section~\ref{missing}, applied also to the auxiliary
+chart variables. The uniform test in \cite{Index}
+uses coadjoint functionals and has no good-prime
+hypothesis.
+
+It remains to exclude a principal value with nonzero
+first derivative test in one of the six factors.
+We explain the application of \cite{Jet}, since the
+generic object need not come with a finite direct
+sum Hecke formula over the valuation ring.
+Choose such a leg $u$ and lift it to a section $\tilde u$
+of the smooth curve. Write $V$ for the corresponding
+quasi-minuscule representation and put
+$M=H_{V^\vee,\tilde u_K}K_0$.
+This is in the kernel and bounded constructible on
+finite type charts by boundedness and properness of
+the fixed Hecke correspondence.
+
+Apply the moving assertion of
+\cite[Proposition 6]{Jet} to the ULA extension of $M$.
+The specialization of $M$ is zero, so is its special
+restriction as a ULA extension. The moving transform
+on the extension has zero special restriction too by
+proper compatibility with restriction. Thus the
+defect in that proposition for $f-a$ is precisely
+the nearby cycles of the restricted generic transform,
+and these vanish at the given point with the leg free.
+Equivalently the argument uses only the generic splitting
+of the resolution and the calculation on its exceptional
+divisor, all other terms having zero specialization by
+smooth pullback. For a product we use the corresponding
+highest long coroot label on that factor. The root line,
+top modification and flag calculation involve just that
+factor. Other factors and central directions are
+unchanged. This uses root subgroups and coroots, so
+also applies through the central isogenies.
+
+To restrict this vanishing to the fixed leg, the
+exchange on $f=a$ is an isomorphism for an exterior
+product whose leg factor is the generic restriction
+of a lisse sheaf over the relative curve. This is
+smooth compatibility for the projection from the
+product with the curve and tensor compatibility with
+the lisse factor. The comparison applies to $H_VM$
+by item 3, passing to colimits by the continuous
+extensions on the finite type charts. Both sides agree
+with ordinary specialization on the bounded constructible
+inputs here. Unlike a proof by infinite-dimensional
+rank subtraction, the rank subtraction for the moving
+test has already been performed on the constructible
+input $M$. The fixed transform $H_{V,\tilde u_K}M$
+contains $K_0$ as a summand by convolution. This yields
+the required vanishing for $K_0$.
+
+We have verified \eqref{support}, using
+Proposition~\ref{only} for the condition on the
+attractor. Theorem~\ref{propagation} now contradicts
+\eqref{nonzero}. This proves nonvanishing for every
+irreducible component in the smooth centre case.
+
+\section{The reductive group and the curve}
+\subsection{Removing the centre condition}
+For genus at least two, first apply the preceding result
+to the groups with smooth centre. A Levi of such a group
+still has smooth centre, since the independent simple
+roots on the Lie torus remain independent for a subset.
+The table of Theorem~\ref{main} is closed under Levi
+subsystems. In particular the types of the proper simple
+subdiagrams of $C_3,D_4$ are A and $C_2=B_2$.
+Those at the exceptional types in the table respect
+the same prime bounds. Thus item 2 of
+Section~\ref{missing} gives full equivalence for the
+groups with smooth centre.
+
+For any other group in the table use
+\cite[Sections 2--3]{Good}. Namely embed the $p$-primary
+diagonalizable factor $D_0$ of its centre into a split
+torus $T'$ and form
+\[
+       H=(G\times T')/D_0
+\]
+with the antidiagonal embedding. The centre becomes
+smooth, the simple types are unchanged and $H/G$ is a
+torus. The covering $\wh H\to\wh G\times\wh T'$ has
+central kernel of $p$-power order. A geometric parameter
+for $\wh G$ paired with the trivial parameter for
+$\wh T'$ lifts because $H^2(\pi_1(X),A)=0$ for a
+constant abelian $p$-group $A$, by Artin--Schreier
+and \cite[Lemma 3]{Good}. Full equivalence on $H$
+produces a nonzero eigenobject for the lift. The
+candidate is obtained by the continuous right adjoint
+of evaluation, as in \cite[Lemma 8.3 and proof of
+Corollary 8.5]{Full}.
+
+Restriction to the trivial quotient-bundle fibre gives
+a nonzero eigenobject for the original group by
+\cite[Proposition 4]{Good}. The restriction there uses
+ordinary pullback, the Hecke comparison for labels
+in the kernel of the quotient degree, and nonvanishing
+by a degree change and central twists. These arguments
+use no goodness beyond the input of nonvanishing for
+$H$. Apply this to the group and all Levis and use
+item 2 again. This proves full equivalence for the
+whole table.
+
+\subsection{Small genus}
+On a curve of genus zero the only semisimple parameter
+is trivial, so there are no irreducible components for a
+group with roots in the sense of Section~\ref{missing}.
+The reductive statement then follows from the torus
+case. We include the analogous detail for genus one
+since an abelian image need not be toral.
+
+The geometric fundamental group of an elliptic curve
+is abelian and topologically generated by at most two
+elements. Indeed connected finite étale covers with
+chosen origin are isogenies and the prime-to-$p$ Tate
+modules have rank two, with $p$-rank at most one.
+Suppose an irreducible parameter exists. Its reductive
+Zariski closure is abelian, and its centralizer modulo
+the centre is finite, by the Levi criterion for a
+semisimple parameter. In each simple adjoint dual factor
+the image is consequently finite. To check this, the
+connected part of the closure is a torus in the
+centralizer and therefore central. Moreover a positive
+dimensional connected centralizer in any adjoint factor
+would lift to one modulo the centre. Indeed the
+commutators of such lifts with the original image lie
+in the finite intersection of the centre with the
+derived group, so on the identity component they are
+trivial.
+
+In one simple adjoint factor lift two generators to
+the simply connected group. They have central
+commutator $c$, and their common centralizer is finite.
+They generate a finite subgroup, since the original
+image is finite and the covering kernel is finite.
+Transport to $\C$ and conjugate into a maximal compact
+group. If $c=1$ a commuting pair in the simply connected
+compact group is toral by connectedness of centralizers
+of elements. If $c\ne1$, the rank zero classification
+of \cite[Proposition 4.1.1]{BFM} forces type A.
+Consequently every group in which an irreducible
+parameter can occur has only type A factors. The
+same argument applies to every Levi. All those type
+A groups have nonvanishing by \cite{Good} in any
+characteristic. Item 2 now proves the genus one
+assertion.
+
+\begin{proof}[Conclusion of Theorem~\ref{main}]
+In each case geometric specialization on the stipulated
+generic summand is an equivalence. Compose its inverse
+with characteristic zero restricted geometric Langlands.
+The projected vacuum characterization and the uniqueness
+argument of \cite[Section 3.4]{GR} apply as in
+\cite[proof of Theorem 1]{Good}. They give the
+normalization and Frobenius comparison. The construction
+using evaluation cited above gives the eigenobject
+assertion for every point. The trace computation
+\eqref{trace} follows from the automorphic comparison
+in \cite[Theorem 2]{Good} with this identification of
+the entire spectral category, using the spectral
+calculation as in \cite[Section 1.5]{GR}.
+\end{proof}
+
+In particular the occurrence qualification in
+\cite[Theorem 1]{Keep} is automatic throughout
+Theorem~\ref{main}. This last observation uses the
+automorphic trace results of the companion drafts.
+It does not infer occurrence at an arbitrary prescribed
+ramified level.
+
+\section*{Points to check independently}
+The main new comparison is one-sided. It propagates
+a bound on a point quotient, including at the last
+corner of the modification. It gives no general
+isomorphism of nearby-cycle functors. The geometric
+uses of \cite{AbG}, the boundary and cup-product
+identification in \eqref{arrow}, the field test on the
+strict attractor and the extension of the moving test
+to the kernel in Section~\ref{supportproof} warrant
+particular review. The cases still excluded for
+$g\ge2$ are $C_{n\ge4},D_{n\ge5},F_4,E_6,E_7,E_8$
+at two and $E_7,E_8$ at three.
+
+The Lean files \texttt{PassageFan}, \texttt{PassageChain},
+\texttt{PassageWeights} and \texttt{PassagePerturb}
+prove discrete and algebraic parts of the argument,
+including subdivision for all finite lists of monomial
+comparisons, composition of quotient maps, arc
+normalization and the integral perturbation estimate.
+The script \texttt{check\_passage.py} gives finite
+controls on the fans, block dimensions and test systems.
+These verifications are separate from the sheaf-theoretic
+assertions and the equivalence.
+
+\begingroup
+\small
+\begin{thebibliography}{99}
+\bibitem{AbG} T. Abe and O. Gabber,
+\href{https://www.ihes.fr/~/gabber/nearby.pdf}{Transitivity
+and cohomological properness of nearby cycles}, 21 November
+2023, Theorems 3.3 and 5.1.
+\bibitem{A} D. Arinkin, D. Gaitsgory, D. Kazhdan, S. Raskin,
+N. Rozenblyum and Y. Varshavsky,
+\href{https://arxiv.org/abs/2010.01906v2}{The stack of
+local systems with restricted variation and geometric
+Langlands theory with nilpotent singular support}.
+\bibitem{BFM} A. Borel, R. Friedman and J. Morgan,
+\href{https://arxiv.org/abs/math/9907007}{Almost commuting
+elements in compact Lie groups}.
+\bibitem{GR} D. Gaitsgory and S. Raskin,
+\href{https://arxiv.org/abs/2508.02237v1}{Geometric
+Langlands in positive characteristic from characteristic zero}.
+\bibitem{HS} D. Hansen and P. Scholze,
+\href{https://arxiv.org/abs/2109.06766}{Relative perversity},
+especially Theorems 4.1 and 6.7 and Lemma 6.3.
+\bibitem{Hu} B. Hu,
+\href{https://hexagonmath.org/pdf/2611.00399v1}{Automorphic
+realization of Langlands parameters for split groups over
+global function fields, II. The geometric construction},
+12 November 2026.
+\bibitem{NT} D. Nadler and J. Taylor,
+\href{https://arxiv.org/abs/2206.09216v5}{The Whittaker
+functional is a shifted microstalk}.
+\bibitem{Full} OpenAI,
+\href{https://github.com/openai/math/blob/25d68c071b4859f800ddbe07a3d51f37830104d2/preprints/The-Restricted-Geometric-Langlands-Equivalence-in-Positive-Characteristic-September-24-2026/paper.pdf}{The restricted geometric Langlands
+equivalence in positive characteristic}, 24 September 2026.
+\bibitem{Br} T. Richarz,
+\href{https://arxiv.org/abs/1611.01669}{Spaces with
+$\Gm$-action, hyperbolic localization and nearby cycles}.
+\bibitem{Va} Y. Varshavsky,
+\href{https://arxiv.org/abs/2003.06815v3}{Local terms
+for transversal intersections}.
+\bibitem{Ve} J.-L. Verdier,
+\href{https://www.numdam.org/item/AST_1983__101-102__332_0.pdf}{Sp\'ecialisation de faisceaux et monodromie mod\'er\'ee},
+Ast\'erisque 101--102 (1983), 332--364.
+\bibitem{Micro} Companion draft,
+\href{https://github.com/arhancanli/langlands-research/blob/9b50245/claims/micro.pdf}{Homogeneous vanishing cycles}.
+\bibitem{Index} Companion draft,
+\href{https://github.com/arhancanli/langlands-research/blob/7079b26/claims/index.pdf}{Hecke detection in every characteristic}.
+\bibitem{Dim} Companion draft,
+\href{https://github.com/arhancanli/langlands-research/blob/05bc489/claims/excess.pdf}{Dimension of the global nilpotent cone}.
+\bibitem{Rest} Companion draft,
+\href{https://github.com/arhancanli/langlands-research/blob/ac7c269/claims/restricted.pdf}{Restricted geometric Langlands at good primes}.
+\bibitem{Good} Companion draft,
+\href{https://github.com/arhancanli/langlands-research/blob/759bd5e/claims/good.pdf}{Hecke-lisse Langlands at every good prime}.
+\bibitem{Keep} Companion draft,
+\href{https://github.com/arhancanli/langlands-research/blob/d9fc2c3/claims/retained.pdf}{The Arthur filtration at every prime}.
+\bibitem{Jet} Companion draft,
+\href{https://github.com/arhancanli/langlands-research/blob/1984869/claims/firstjet.pdf}{First jets of nilpotent Hecke directions}.
+\end{thebibliography}
+\endgroup
+\end{document}
