@@ -1,0 +1,469 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=29mm,top=27mm,bottom=27mm,headheight=14pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs,xcolor,fancyhdr,microtype,enumitem}
+\definecolor{ink}{HTML}{172940}
+\definecolor{teal}{HTML}{086A68}
+\usepackage[colorlinks=true,linkcolor=teal,urlcolor=teal,citecolor=teal,pdftitle={Finiteness of global packet multiplicities},pdfauthor={Research draft}]{hyperref}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\footnotesize\color{teal}\textsc{Langlands research}\enspace / \enspace Weak equivalence}
+\fancyhead[R]{\footnotesize\color{ink}Review draft \enspace 22 December 2026}
+\fancyfoot[L]{\footnotesize\color{ink}Finiteness of global packet multiplicities}
+\fancyfoot[R]{\footnotesize\color{ink}\thepage}
+\renewcommand{\headrulewidth}{0.35pt}
+\setlength{\parskip}{3pt}
+\setlength{\parindent}{1em}
+\setlist{itemsep=3pt,topsep=4pt,leftmargin=1.6em}
+\setlength{\emergencystretch}{1.8em}
+\allowdisplaybreaks[2]
+\newtheorem{thm}{Theorem}
+\newtheorem{lem}[thm]{Lemma}
+\newtheorem{cor}[thm]{Corollary}
+\newtheorem{prop}[thm]{Proposition}
+\newcommand{\A}{\mathbb A}
+\newcommand{\C}{\mathbb C}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\OO}{\mathcal O}
+\newcommand{\GL}{\mathrm{GL}}
+\newcommand{\authnote}[1]{{\small\noindent\color{teal}#1\par}}
+\newcommand{\F}{\mathbb F}
+\newcommand{\SL}{\mathrm{SL}}
+\newcommand{\SO}{\mathrm{SO}}
+\newcommand{\Sp}{\mathrm{Sp}}
+\newcommand{\cusp}{\mathrm{cusp}}
+\newcommand{\disc}{\mathrm{disc}}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\LL}{\mathcal L}
+\newcommand{\bC}{\mathcal C}
+\newcommand{\U}{\mathbb U}
+\newcommand{\Spec}{\operatorname{Spec}}
+\newcommand{\Hom}{\operatorname{Hom}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\rank}{\operatorname{rk}}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\cO}{\mathcal O}
+\newcommand{\inv}{^{-1}}
+\newcommand{\mt}{\mathfrak m}
+\newcommand{\Frob}{\operatorname{Frob}}
+\newcommand{\ch}{\operatorname{ch}}
+\newcommand{\Tr}{\operatorname{tr}}
+\newcommand{\vol}{\operatorname{vol}}
+\newcommand{\wh}{\widehat}
+\newcommand{\Gal}{\operatorname{Gal}}
+\newcommand{\PGL}{\mathrm{PGL}}
+\newcommand{\End}{\operatorname{End}}
+\newcommand{\BC}{\operatorname{BC}}
+\newcommand{\Ind}{\operatorname{Ind}}
+\newcommand{\im}{\operatorname{im}}
+\newcommand{\ad}{\operatorname{ad}}
+\newcommand{\Aut}{\operatorname{Aut}}
+\newcommand{\Ad}{\operatorname{Ad}}
+\newcommand{\Nm}{\operatorname{N}}
+\newcommand{\rec}{\operatorname{rec}}
+\newcommand{\DD}{\mathcal D}
+\newcommand{\MM}{\mathcal M}
+\newcommand{\TT}{\mathbb T}
+\newcommand{\Endw}{\mathcal E}
+\newcommand{\WD}{\operatorname{WD}}
+\newcommand{\ssm}{\mathrm{ss}}
+\newcommand{\id}{\operatorname{id}}
+\newcommand{\unr}{\mathrm{unr}}
+\newcommand{\cc}{\mathfrak c}
+\begin{document}
+\begin{center}
+{\Large\bfseries\color{ink}Finiteness of global packet multiplicities\par}
+\medskip
+{\small\color{teal}Adjoint data of general linear cusps over global fields}
+\end{center}
+\authnote{Proof draft for independent review, 22 December 2026. The uniform statements have explicit field and infinity hypotheses. The general number field statement is finiteness for each fiber.}
+
+\begin{abstract}
+We propose finiteness of the global multiplicity of every cuspidal $\SL_n$ packet over any global field. More generally we fix the unramified endomorphism spectrum almost everywhere and count the general linear cusps up to automorphic twist. For global function fields we give a bound depending only on $n$. For number fields we give such a bound over CM and totally real fields with projectively regular integral infinity data. The finiteness proof for arbitrary number fields uses Rankin--Selberg functional equations, cyclic base change and a compact correction to an adelic character. It requires no algebraicity. The uniform argument bounds all projective actions inducing a fixed linear action on the endomorphism space, and descends scalar characters at a split auxiliary prime.
+\end{abstract}
+
+\section{The counting problem}
+
+Fix a global field $F$, a positive integer $n$ and a unitary cuspidal automorphic representation $\Pi$ of $\GL_n(\A_F)$. Put $J_F=\A_F^\times$ and $C_F=J_F/F^\times$. Use unitary local normalization. Write $\Pi'\sim_s\Pi$ if they differ by a character of $C_F$ through the determinant. Write $\Pi'\sim_w\Pi$ if they differ locally by characters at almost all places. In both definitions we can use unitary characters by central characters. The global multiplicity in the question of Lapid \cite[Conjecture 1]{Lap}, as recalled in \cite[\S9A]{AM}, is
+\[
+     \MM(\Pi)=\#\bigl(\{\Pi':\Pi'\sim_w\Pi\}/\!\sim_s\bigr)
+\]
+where the cardinality is taken \emph{after} quotienting. This counts the whole weak class, including lifts which split apart at the exceptional places. It dominates the multiplicity of a single cuspidal representation of $\SL_n$ contributed by $\Pi$. See \cite{HS,AM,Gan} for the number field relation and \cite{An,LS} for related restriction questions.
+
+At an unramified finite place define the multiset
+\[
+       D_v(\Pi)=\bigl\{\alpha_{v,i}/\alpha_{v,j}:1\le i,j\le n\bigr\}
+\]
+from the unordered Satake eigenvalues. Count ordered pairs and retain the diagonal. This is the endomorphism spectrum, equivalently the adjoint spectrum with one extra copy of $1$. Define the potentially larger count
+\begin{equation}\label{fiber}
+     \Endw(\Pi)=\#\bigl(\{\Pi': D_v(\Pi')=D_v(\Pi)
+                    \text{ almost everywhere}\}/\!\sim_s\bigr).
+\end{equation}
+All cusps here have the same degree. We put $B_n=3^{2n^4}$.
+
+\begin{thm}[Finiteness]\label{main}
+For every number field and every global function field, in every degree and without restrictions on ramification,
+\[
+                         \MM(\Pi)\le\Endw(\Pi)<\infty .
+\]
+For number fields the local components at any one place in this larger fiber have a number of twist classes bounded in terms of $n$ alone. All are unramified up to twist at every finite place where $\Pi$ is unramified.
+\end{thm}
+
+Here is our infinity condition. Restrict an archimedean parameter to $W_\C=\C^\times$ and write its characters as $z^{p_i}\bar z^{q_i}$, meaning $(z/|z|)^{p_i-q_i}|z|^{p_i+q_i}$, with $p_i-q_i\in\Z$. At every infinite place require
+\begin{equation}\label{reg}
+ p_i-p_j,\ q_i-q_j\ \in\ \Z\setminus\{0\}
+                         \qquad (i\ne j).
+\end{equation}
+This is invariant under arbitrary twists. It holds in particular for regular algebraic cusps after unitary normalization. Over a totally real field the individual parities need not line up between the real places.
+
+\begin{thm}[Uniform bounds]\label{uniform}
+The following bounds hold for the larger count \eqref{fiber}.
+\[
+\begin{array}{ll}
+ F\text{ a global function field} & \Endw(\Pi)\le B_n,\\
+ F\text{ a CM number field, with \eqref{reg}} & \Endw(\Pi)\le B_n,\\
+ F\text{ totally real, with \eqref{reg}} & \Endw(\Pi)\le n^2 B_n.
+\end{array}
+\]
+If the totally real reference is regular algebraic up to twist one can replace $n^2 B_n$ by $B_n$ by Corollary~\ref{real}. In the number field cases it suffices to check \eqref{reg} on the given reference cusp. In particular no hypothesis on the other representatives in the weak class is imposed.
+\end{thm}
+
+\paragraph{What is still missing.}
+The general uniform assertion in Lapid's question for number fields remains open in this argument. The compactness proof of Theorem~\ref{main} gives no uniform control on the total count as the common data vary. A bound at each individual place does not supply the missing global bound. No novelty claim is made. We separate the two statements because the inputs for uniformity go considerably further than those for finiteness.
+
+\paragraph{Strategy.}
+The functional equation can be applied before any adjoint lift is known. At a finite place its divisor loses the nilpotent operator but detects all character summands of the ordinary Weil representation. After a cyclic tower chosen using only the reference cusp this is enough to recover the entire restricted endomorphism representation. At a complex place the shift by one detects a union of two lists of differences. This weaker datum already forces \eqref{reg} to propagate. For uniformity we use actual Galois representations when they are available, taking care to return from projective conjugacy to an automorphic twist.
+
+\section{Separating local gamma factors}
+
+In this and the next sections $F$ is a number field. For a general linear representation $P$ put
+\[
+ V_v(P)=\rec(P_v)\otimes\rec(P_v)^\vee
+\]
+using the full local parameter. At a finite place this includes the nilpotent operator. Fix one global nontrivial additive character with local components $\psi_v$. Use the convention
+\[
+    \gamma(s,V,\psi_v)=\epsilon(s,V,\psi_v)
+           \frac{L(1-s,V^\vee)}{L(s,V)} .
+\]
+The comparison applies also to isobaric sums of unitary cusps. All factors are then products over ordered pairs of summands.
+
+\begin{lem}[Separation]\label{separate}
+Suppose $P,Q$ are two such sums and $D_v(P)=D_v(Q)$ almost everywhere. At every place $v$,
+\begin{equation}\label{gammaRatio}
+      \frac{\gamma(s,V_v(P)\otimes\eta,\psi_v)}
+           {\gamma(s,V_v(Q)\otimes\eta,\psi_v)}
+\end{equation}
+is a nonzero constant independent of $s$ and of the local unitary character $\eta$.
+\end{lem}
+\begin{proof}
+Choose a finite set $S$ containing the infinite places, all ramification of $P,Q$ and all places of disagreement. For any unitary Hecke character $\chi$ compare the functional equations for $P\times(P^\vee\otimes\chi)$ and $Q\times(Q^\vee\otimes\chi)$. Outside $S$ the local parameter products are isomorphic. The local factors therefore cancel even at additional places where $\chi$ ramifies. The same holds for the dual products. The resulting identity is
+\[
+     \prod_{v\in S}
+      \frac{\gamma(s,V_v(P)\otimes\chi_v,\psi_v)}
+           {\gamma(s,V_v(Q)\otimes\chi_v,\psi_v)}=1 .
+\]
+Here one uses the global Rankin--Selberg functional equation on each pair and its local Langlands normalization. See \cite[\S2]{Br}, \cite[(0.2)--(0.8)]{Har}, and \cite[Theorem 2.1]{Jac}. A norm character omitted by central normalization just translates $s$. This is a meromorphic identity, so poles of a global self product cause no restriction.
+
+Restriction of unitary Hecke characters has dense image in $\prod_{v\in S}\wh{F_v^\times}$. Indeed the annihilator of the image is the kernel of $\prod_{v\in S}F_v^\times\to C_F$, which is trivial. An idele supported on $S$ that is principal must be one, by examining one place outside $S$. Use Pontryagin duality. This argument gives density and requires no prescription of an arbitrary exact list of archimedean characters.
+
+To pass to the product of local character groups, fix any target tuple and a value of $s$ off the zeros and poles of all factors for that tuple. Near the tuple the discrete parts of the characters can be held fixed. The other parts are imaginary norm powers and give imaginary translations of $s$. Thus the factors are continuous there. Density gives the same identity on the tuple, and hence identically in $s$. Varying just one component shows that \eqref{gammaRatio} is independent of $\eta$. Invariance under all imaginary translations forces a meromorphic function to be constant.
+\end{proof}
+
+\begin{lem}[Local towers]\label{tower}
+Lemma~\ref{separate} holds for the restricted parameters after any finite solvable Galois extension of a nonarchimedean completion. At a real place one can apply it after restriction to $W_\C$.
+\end{lem}
+\begin{proof}
+Choose a tower with successive cyclic prime degrees in the specified local extension. Realize one step at a time as a completion of a cyclic extension of the same prime degree by Grunwald--Wang \cite[Theorem 2.3]{GW}. The exceptional case cannot occur for a prime degree. At each step retain one place over the previous place. The global composite need not be Galois. For the real assertion a quadratic extension suffices.
+
+At each step cyclic base change \cite[III, Theorems 4.2 and 5.1]{AC} gives isobaric sums of unitary cusps. The local parameters restrict at the specified place, by \cite[\S1.2.2]{BC} and ordinary archimedean base change. Equality of endomorphism spectra is preserved at all common good places since it is preserved by taking the appropriate Frobenius powers. Apply Lemma~\ref{separate} over the final field.
+\end{proof}
+
+\section{A finite place}
+
+Fix a nonarchimedean completion $K$, write $q$ for its residue size and use Frobenius $\Phi$ with $|\Phi|=q^{-1}$. For a Frobenius-semisimple Weil--Deligne representation $(V,N)$ write $M=V^I$ for the inertial invariants of the underlying Weil representation. For a $\Phi$-module $U$ write $Z(U)$ for the divisor on $\C^\times$ consisting of the \emph{inverse} eigenvalues with multiplicity. Let $T$ send a point $x$ to $q^{-1}x$.
+
+\begin{lem}[Deletion of monodromy]\label{delete}
+In the coordinate $t=q^{-s}$ one has
+\begin{equation}\label{difference}
+   \operatorname{div}_{\C^\times}\gamma(s,(V,N),\psi)
+            =(1-T)Z(M).
+\end{equation}
+This determines $Z(M)$. Consequently the twisted gamma divisors for all unitary characters determine the multiplicity of every character summand of the underlying Weil representation.
+\end{lem}
+\begin{proof}
+Invariants are exact on finite inertia images and commute with the operator. The epsilon factor is a monomial times a nonzero constant. The divisor of the quotient of $L$-factors is therefore
+\[
+             Z(\ker(N|M))-T Z(M/NM).
+\]
+Indeed the dual kernel is the dual of the cokernel. Since $\Phi N\Phi^{-1}=q^{-1}N$, a source eigenvalue $\alpha$ maps to $q^{-1}\alpha$. Thus $Z(M/\ker(N|M))=T Z(NM)$. Substitution gives \eqref{difference}. A finite divisor fixed by $T$ is zero since the orbits are infinite. This proves recovery even in the presence of cancellations.
+
+A character $\xi$ of $W_K$ has unitary restriction to inertia. Take a unitary twist inverse to it on inertia by assigning value one to a Frobenius generator and using invariance of the inertia character. In the resulting invariant space read the eigenvalue of the twisted $\xi$ on Frobenius. Its multiplicity is the desired multiplicity, since inertia and Frobenius generate $W_K$ and the representation is semisimple.
+\end{proof}
+
+In particular this calculation alone does not determine $N$. It will be important to count the possible nilpotent operators only after recovering the ordinary Weil part.
+
+\begin{prop}[Local bound]\label{local}
+Let $J(n)$ be a Jordan bound for normal abelian subgroups in finite subgroups of $\GL_n(\C)$. At a fixed finite place the number of possible $\Pi'_v$ up to character twist in \eqref{fiber} is at most
+\[
+                  2^{J(n)n^2}\,B_n\,n^n .
+\]
+At a place unramified for $\Pi$ one can omit the first and last factors and every candidate is unramified up to twist.
+\end{prop}
+\begin{proof}
+Write $r$ for the underlying Weil representation of $\Pi_v$ and $r'$ for a candidate. We choose one local Galois extension $L/K$ of degree at most $J(n)$ on which $r$ is a sum of characters. Indeed a positive power $\Phi^a$ centralizes the finite inertia image. On each eigenspace of $r(\Phi^a)$ use an unramified twist to make this power act trivially. These are Weil-stable spaces. The new direct sum has finite image since both the inertia image and the cyclic quotient are finite. It defines a finite Galois quotient, as usual for finite continuous quotients of the local Weil group. By Jordan's theorem \cite{Jordan} take the field of a normal abelian subgroup of index at most $J(n)$. Undoing the separate unramified twists preserves splitting into characters over that field. The Galois group of $L/K$ is solvable since the wild inertia is a $p$-group, tame inertia is cyclic and the residue quotient is cyclic.
+
+The underlying Weil module of $V_v(\Pi)$ is $\End(r)$ with conjugation action. By Lemmas~\ref{tower} and \ref{delete} the character multiplicities in $\End(r')|_{W_L}$ agree with those in $\End(r)|_{W_L}$. The latter already account for all $n^2$ dimensions. Therefore
+\begin{equation}\label{ind}
+           \End(r')\ \hookrightarrow\
+            \Ind_{W_L}^{W_K}\bigl(\End(r)|_{W_L}\bigr).
+\end{equation}
+For this injection use the map adjoint to an isomorphism of restrictions. Its evaluation at the identity is injective. A fixed representation of length at most $J(n)n^2$ has at most $2^{J(n)n^2}$ isomorphism classes of semisimple submodules, by counting multisets of composition factors. The left side is semisimple by finite inertia and Frobenius semisimplicity. Proposition~\ref{rigid} below bounds the possible projective actions for each left side by $B_n$. Two conjugate projective actions differ on lifting by a scalar character, continuous by taking matrix ratios. This character is unitary by the determinant.
+
+For fixed ordinary Weil part the possible monodromies up to isomorphism are bounded by $n^n$. In the decomposition into irreducible Weil types, $N$ goes from a type to its next $|\cdot|$-translate. There are no cycles, as seen by determinants. On the multiplicity spaces this is a sequence of linear maps along a finite line, hence decomposes into intervals, equivalently the usual special strings in the Weil--Deligne classification \cite[\S4]{Tate}. Label the at most $n$ occurrences of irreducible types. Each string decomposition gives a partition of the occurrences, and each such partition gives at most one type of direct sum of strings since the order on each line is prescribed. There are at most $n^n$ partitions, for example by recording a least label on every block.
+
+Finally if $r$ is unramified and $N=0$, the same proof works with $L=K$. Thus $\End(r')\simeq\End(r)$, so inertia acts on $r'$ by scalars. This scalar extends from inertia to the Weil group by Frobenius invariance. After twisting, $r'$ is unramified. No two eigenvalues of $r(\Phi)$ have ratio $q^{-1}$, since the unramified local component of a general linear cusp is generic and its spherical principal series is irreducible. Equivalently use the strict bounds on the absolute exponents of a generic unitary spherical representation. The identical endomorphism spectrum of $r'$ precludes a nonzero monodromy by the Frobenius relation. This proves the final assertion.
+\end{proof}
+
+\paragraph{A limitation of character detection.}
+In the finite group $S_4$ put $U$ equal to the standard three-dimensional representation and $\epsilon$ equal to the sign. Consider $1\oplus U$ and $1\oplus(U\otimes\epsilon)$. Their endomorphism modules have the same one-dimensional constituent multiplicities. Both contain two trivial copies, no sign, since $U$ and $U\otimes\epsilon$ are inequivalent. Their restrictions to every proper subnormal subgroup agree, since such a subgroup lies in $A_4$. Yet on a transposition the endomorphism traces are respectively four and zero. This finite example explains the use of an upper bound in \eqref{ind}. It makes no assertion about the existence of cusps with these local data.
+
+\section{The infinite places}
+
+At a complex place let $p_i,q_i$ be as in \eqref{reg}, initially without any integrality of their differences. Form the multiset union
+\[
+      \DD_\infty(\Pi_v)=
+       \{p_i-p_j\}_{i,j}\ \sqcup\ \{q_i-q_j\}_{i,j}.
+\]
+Use the same definition after restriction to $W_\C$ at a real place.
+
+\begin{lem}\label{arch}
+For every infinite place $v$ this union is the same for all members of \eqref{fiber}. Thus \eqref{reg} propagates. The number of local twist classes is at most $(2n^2)^{2(n-1)}$ at a complex place, and at most $2^n$ times this at a real place.
+\end{lem}
+\begin{proof}
+It suffices first to work at a complex place by Lemma~\ref{tower}. For $z^p\bar z^q$ put $a=(p+q)/2$ and $m=p-q$. The local gamma factor is an exponential in $s$ times a nonzero constant times
+\[
+                 \frac{\Gamma(1-s-a+|m|/2)}{\Gamma(s+a+|m|/2)} .
+\]
+Consequently its value at $s+1$ divided by its value at $s$ is a nonzero constant times $1/((s+p)(s+q))$. Apply this to every character in the endomorphism representation. Lemma~\ref{separate} gives equality of the resulting monic denominator polynomials, with roots the negatives of the asserted union. In particular integrality and exactly $2n$ zeros in that union are preserved, which is \eqref{reg}.
+
+Now translate each of the two lists by its first term. Each remaining entry is drawn from the common union with at most $2n^2$ distinct values. Equality of two ordered translated profiles means that the original parameters differ by a character: the two translations have integral difference, and the character is unitary by determinants. In the real case the mean of the angular exponents is zero by conjugation symmetry, so a common angular translation must vanish. The remaining radial translation extends from $\C^\times$ to $W_\R$. For each conjugate pair of distinct characters there is just one induced type. An invariant character has two extensions, with multiplicities giving at most $2^n$ choices in total.
+\end{proof}
+
+For example the two integer sets
+\[
+        \{0,1,4,10,12,17\},\qquad \{0,1,8,11,13,17\}
+\]
+have the same signed difference multiset. They are inequivalent even after translation and reflection. Using $(p_i,q_i)=(a_i,-a_i)$ gives regular unitary data illustrating why we retain a finite ambiguity at this step. This example concerns the difference constraint alone.
+
+\section{Bounding the projective ambiguity}
+
+We record the algebraic bound separately. It applies to any abstract group, including Weil groups with noncompact image. The finiteness phenomenon for elementwise conjugate projective homomorphisms is familiar, see for example \cite[p.~293]{Lap98}. We use a hypothesis involving only one linear representation and give an explicit estimate.
+
+\begin{prop}\label{rigid}
+Let $k$ be an algebraically closed field of characteristic zero, $\Gamma$ any group and $V$ a fixed linear $\Gamma$-module of dimension $d=n^2$. There are at most $3^{2d^2}$ conjugacy classes of homomorphisms
+\[
+                 \sigma:\Gamma\longrightarrow\PGL_n(k)
+\]
+whose conjugation module on $M_n(k)$ is isomorphic to $V$.
+\end{prop}
+\begin{proof}
+Put $A=M_n(k)$ and let $m$ denote its product. Write $r$ for the action on $V$. Introduce variables $T:V\to A$, $S:A\to V$ and impose
+\[
+ ST=1,\qquad
+  S m(T r(\gamma)x,T r(\gamma)y)
+       =r(\gamma) S m(Tx,Ty)\quad(\gamma\in\Gamma,\ x,y\in V).
+\]
+The locus $Y$ has $2d^2$ coordinates and equations of degrees at most three. A finite list suffices by taking a basis of their linear span. The first equation makes $S=T^{-1}$. The second says $T r(\gamma)T^{-1}$ acts by algebra automorphisms, which are inner by Skolem--Noether. Thus $Y$ parametrizes the required homomorphisms with chosen identifications. Their conjugacy classes are the orbits of $\PGL_n(k)\times\Aut_\Gamma(V)$, acting by left algebra automorphisms and right inverse changes of identification. This group is connected, as the second factor is the invertible locus in a linear commutant.
+
+We check the tangent space at any point. Use $T$ there to identify $V=A$ and denote the transported action by $R_\gamma$, an algebra automorphism. Over the dual numbers a variation of $T$ becomes $1+\varepsilon X$ with inverse $1-\varepsilon X$. The derivative of the transported product is
+\[
+           \delta X(a,b)=X(a)b+a X(b)-X(ab).
+\]
+The tangent equations say exactly that $\delta X$ is invariant. Equivalently, for every $\gamma$ the endomorphism $R_\gamma X R_\gamma^{-1}-X$ is a derivation of $A$.
+
+For clarity we give an explicit simultaneous correction. For matrix units $E_{ij}$ put
+\[
+       H_X=\frac1n\sum_{i,j}X(E_{ij})E_{ji},
+       \qquad P(X)(a)=H_Xa-aH_X .
+\]
+The tensor $\sum E_{ij}\otimes E_{ji}$ is invariant under simultaneous conjugation, being the inverse tensor of the trace pairing. Thus $P$ is equivariant. If $X$ is a derivation, then
+\[
+       H_Xa=\frac1n\sum_{i,j}X(aE_{ij})E_{ji}= X(a)+aH_X .
+\]
+For the first equality use $\sum aE_{ij}\otimes E_{ji}=\sum E_{ij}\otimes E_{ji}a$. Therefore $P$ fixes every derivation. Applying $1-P$ to each of the derivation differences shows that $X-P(X)$ commutes with the whole action. We have expressed $X$ as the sum of an inner derivation and an infinitesimal change of identification commuting with $\Gamma$. These are precisely the orbit directions.
+
+Consequently every point has tangent dimension at most the dimension of its orbit. Since the orbit lies in $Y$ and is locally closed, the local dimension is at least this orbit dimension. Equality gives smoothness and the orbit is open in its irreducible component. In particular two different orbits cannot be dense in the same component.
+
+For the component count one may start with affine space and intersect successively with the hypersurfaces, retaining components lying in each new equation. Give an irreducible component $Z$ the weight $3^{\dim Z}\deg Z$ using its projective closure. On cutting a component properly by an equation of degree at most three, dimension drops by one and the sum of degrees is at most $3\deg Z$ by projective B\'ezout. Empty intersections and discarding repeated or contained components only decrease the sum. Thus the sum of weights is at most $3^{2d^2}$. Each component has weight at least one, as required.
+\end{proof}
+
+\section{Finiteness over every number field}
+We use Pontryagin duals with their compact-open topology. Distinguish a character of $J_F$ from one trivial on $F^\times$.
+
+\begin{lem}\label{compact}
+There exists a compact $C\subset\wh{J_F}$ such that every unitary character of $J_F$ can be written $\chi c$ with $\chi$ automorphic and $c\in C$.
+\end{lem}
+\begin{proof}
+Since $F^\times$ is closed discrete in $J_F$, Pontryagin duality gives the topologically exact sequence
+\[
+    1\longrightarrow\wh{C_F}\longrightarrow\wh{J_F}
+        \xrightarrow{\mathrm{restriction}}\wh{F^\times}\longrightarrow1 .
+\]
+The target is compact and the map is open. Take compact neighborhoods in the source whose interiors have images covering the target. The union of finitely many of them still maps onto the target. This is a permissible $C$.
+\end{proof}
+
+\begin{proof}[Number field proof of Theorem~\ref{main}]
+By Proposition~\ref{local} and Lemma~\ref{arch}, at every ramified place of the fixed $\Pi$ and at infinity we can choose finitely many representatives for the possible twist classes. Use a unitary adelic character $\nu$ to put a given $\Pi'$ in those local lists and to make it unramified at every other finite place. This is possible since $\Pi'$ is already unramified almost everywhere, where we take the trivial twist. We make no assertion of automorphy for this intermediate tensor product.
+
+Write $\nu=\chi c$ by Lemma~\ref{compact}. The actual automorphic twist $\Pi'\otimes\chi$ is obtained from the normalized local data by twisting by $c^{-1}$. The restrictions of $C$ to $\prod_{v<\infty}\OO_v^\times$ form a finite set since the dual of this compact group is discrete. Hence outside one fixed finite set all resulting representations are unramified. At the remaining finite places there are only finitely many possibilities up to unramified twist, so their conductor exponents are bounded. At infinity a compact set of character twists of a fixed finite list has bounded archimedean analytic conductor. A final norm twist to fix the central character on a chosen positive real factor uses a bounded exponent, since the possible restrictions there lie in a compact set of real frequencies.
+
+Now apply the finiteness of normalized cuspidal automorphic representations of bounded analytic conductor over a fixed field, as recalled in \cite[p.~2]{BM}. We have found a representative in such a finite set for every strong class in \eqref{fiber}. This proves finiteness. The inequality for $\MM$ follows by cancelling a common scalar in all ratios.
+\end{proof}
+
+\section{Uniformity from Galois representations}
+
+\begin{lem}\label{galois}
+Suppose a finite list of cusps in \eqref{fiber} has been twisted so that each has a continuous semisimple $\ell$-adic Galois representation matching the Satake eigenvalues at almost all places for the same coefficient identification. Then the resulting projective Galois representations have at most $B_n$ conjugacy classes.
+\end{lem}
+\begin{proof}
+The endomorphism representations have equal Frobenius traces at almost all places, hence equal characters by Chebotarev. They are semisimple since the Zariski closure on a semisimple module in characteristic zero is reductive, with possibly finitely many components. Concretely the connected unipotent radical has nonzero invariants in each irreducible summand, and normality makes these the whole summand. Character determination gives isomorphic endomorphism modules. Apply Proposition~\ref{rigid} over $\overline\Q_\ell$.
+\end{proof}
+
+\begin{proof}[Global function field part of Theorems~\ref{main} and \ref{uniform}]
+By twisting on the degree group we may take finite central characters, since the degree zero class group is profinite. Choose $\ell$ different from the characteristic. Apply the general linear correspondence of L.~Lafforgue \cite[Theorems VI.9--10]{LL} and Lemma~\ref{galois}. If two projective representations are conjugate, the linear ones after conjugation differ by a continuous scalar character. Its $n$-th power has finite image by the determinants, so the character itself has finite image. Class field theory and strong multiplicity one give strong equivalence of the automorphic representations. This proves the bound for every finite list and hence for the full set of strong classes.
+\end{proof}
+
+We next treat CM number fields. Two separate scalar issues arise. The first is to produce regular $L$-algebraic infinity types on the automorphic side. The second is to recover an automorphic twist from an $\ell$-adic scalar. For the second we choose $\ell$ after fixing any finite collection to be counted.
+
+\begin{lem}[Infinity adjustment]\label{adjust}
+Over a CM field any unitary cusp satisfying \eqref{reg} admits a unitary automorphic twist that is regular $L$-algebraic.
+\end{lem}
+\begin{proof}
+At a complex place all $p_i,q_i$ agree modulo $\Z$. Indeed $p_i-q_i$ is integral for any character of $\C^\times$. Unitarity identifies the local representation with its Hermitian dual, so the multiset of pairs is preserved by
+\[
+                    (p,q)\longmapsto(-\bar q,-\bar p).
+\]
+Consequently $2\Re p_1$ is integral and all imaginary parts agree, say with $y$. Choose $e=0$ or $1$ making $2\Re p_1+e$ even. The unitary character
+\[
+               \xi_v(z)=(z/|z|)^e\,|z|^{-2iy}
+\]
+adds $e/2-iy$ and $-e/2-iy$ to the two exponents. Both lists become integral, with distinct entries in each, the regular $L$-algebraic condition.
+
+We verify that the prescribed infinity character $\xi_\infty$ globalizes with some finite conductor. Let $\omega$ be the central character. Its restriction at infinity to the global units has finite image, since the product of the finite-place unit groups is compact profinite and $\omega$ is automorphic. On those units $\xi_\infty^n\omega_\infty$ has finite image as well. Indeed the imaginary radial exponents cancel and the real radial exponents sum to zero at each place by unitarity of $\omega_v$. The remaining angular factors have finite image on units of a CM field. For a unit $u$, $u/\bar u$ is an algebraic unit with all conjugates of absolute value one, hence a root of unity. Its images are the squares of the angular factors. Thus $\xi_\infty$ has finite image on the global units.
+
+By Chevalley's congruence theorem for units \cite[Theorem 1]{Chev}, the kernel there contains the units congruent to one modulo some integral ideal. Extend the inverse unit character through the corresponding finite residue group to a character of all finite local units. The product with $\xi_\infty$ descends to an open subgroup of $C_F$, and extends continuously to $C_F$ by divisibility of $\TT$. This proves the assertion.
+\end{proof}
+
+\begin{lem}[Scalar descent at one split prime]\label{split}
+Let $\Pi_i$ be a finite collection of the regular $L$-algebraic representatives over the CM field $F$. Choose a prime $\ell$ which splits completely in $F$, satisfies $\ell\equiv1\bmod n$ and is unramified for every $\Pi_i$. Fix $\iota:\overline\Q_\ell\simeq\C$. For Galois representations as in Lemma~\ref{galois} attached to these representatives, projective conjugacy implies strong equivalence.
+\end{lem}
+\begin{proof}
+Such primes exist by Chebotarev in a normal closure enlarged by $\mu_n$. Use the Artin map taking uniformizers at unramified places to the Frobenius convention for the matching. If two projective representations are conjugate, after a basis change write
+\[
+               \rho_2=\rho_1\otimes\eta,\qquad
+               \eta^n=\det\rho_2/\det\rho_1.
+\]
+The scalar character $\eta$ is continuous and unramified outside a finite set. Put $\omega=\omega_2/\omega_1$ for the ratio of the central characters. Write its algebraic infinity type as
+\[
+             \omega_\infty(z)=\prod_{\sigma:F\to\C}\sigma(z)^{m_\sigma},
+                  \qquad m_\sigma\in\Z ,
+\]
+using the extensions to $F\otimes_\Q\R$. View $\eta$ also on ideles by reciprocity. The determinant ratio is the $\ell$-adic character of $\omega$, so
+\begin{equation}\label{avatar}
+     \eta(a)^n=\iota^{-1}\bigl(\omega_f(a_f)\bigr)
+       \prod_{\tau:F\to\overline\Q_\ell}
+                   \tau(a_{\lambda(\tau)})^{m_{\iota\tau}} .
+\end{equation}
+Here $\lambda(\tau)$ is the place belonging to $\tau$. To check the identity, the right side is continuous, trivial on principal ideles and on the connected infinity group. The finite unit contribution under $\iota^{-1}$ has finite image. Thus it defines a Galois character by class field theory, and matches the determinant ratio on good Frobenius elements. This proves the identity by density. The normalization uses the Satake match without a half twist in \cite[Corollary V.4.2]{Sch}. A common norm factor in both determinants would also cancel.
+
+At a place over $\ell$ there is only one $\tau$ and $\omega_f$ is unramified. Evaluate on $\mu_{\ell-1}\subset\Q_\ell^\times$. If $\zeta$ generates this group, the image $\eta_\lambda(\zeta)$ is also an $(\ell-1)$-st root of unity. The equation $\eta_\lambda(\zeta)^n=\zeta^{m_{\iota\tau}}$ forces $n\mid m_{\iota\tau}$ because $n\mid\ell-1$. This step rules out a fractional infinity exponent.
+
+Put $d_\sigma=m_\sigma/n$ and define
+\[
+   \xi(a)=
+    \iota\left(\eta(a)
+        \prod_\tau\tau(a_{\lambda(\tau)})^{-d_{\iota\tau}}\right)
+          \prod_\sigma\sigma(a_\infty)^{d_\sigma}.
+\]
+The part inside $\iota$ has finite image on the entire product of finite unit groups, since its $n$-th power does by \eqref{avatar}. It is continuous before applying $\iota$, so on that open subgroup continuity also holds after applying $\iota$. It is trivial at infinity. The displayed character is therefore continuous and the two algebraic corrections cancel on $F^\times$. Moreover $\xi^n=\omega$, so $\xi$ is unitary. At every common good place away from $\ell$ its value on a uniformizer is the complex scalar relating the Satake parameters. Strong multiplicity one now gives $\Pi_2\simeq\Pi_1\otimes\xi$.
+\end{proof}
+
+\begin{proof}[CM case of Theorem~\ref{uniform}]
+Start with any finite list of distinct strong classes in \eqref{fiber}. Lemma~\ref{arch} propagates \eqref{reg} to each of them. Use Lemma~\ref{adjust} and choose a common $\ell$ as in Lemma~\ref{split}. By the theorem of Harris--Lan--Taylor--Thorne and Scholze in the form of \cite[Corollary V.4.2]{Sch}, each now has a continuous semisimple Galois representation with the stated matching. Lemmas~\ref{galois} and \ref{split} give the bound $B_n$. This argument needs neither the irreducibility of any of the attached Galois representations nor a Galois representation for a general Maass form.
+\end{proof}
+
+\section{Descent from a quadratic CM extension}
+We include the cost of passage to the totally real case. Write $X(P)$ for the unitary Hecke characters fixing a cusp $P$ by determinant twist.
+
+\begin{lem}\label{self}
+For a general linear cusp $P$ of degree $n$ over any number field, $|X(P)|\le n^2$.
+\end{lem}
+\begin{proof}
+Every member has order dividing $n$ by the central character, so take a finite subgroup with class field $E/F$ and dual group $A=\Gal(E/F)$. In the free abelian group on unitary cusp classes use the inner product making the basis orthonormal. For isobaric sums $P,Q$,
+\[
+   \langle\BC_{E/F}P,\BC_{E/F}Q\rangle
+       =\sum_{\chi\in\wh A}\langle P,Q\otimes\chi\rangle .
+\]
+For cyclic prime degree this is \cite[III, Theorem 4.2]{AC}. A cusp either stays cuspidal, with its distinct twists forming the descent fiber, or it splits into a full orbit of distinct cusps with unique cuspidal descent of that orbit and all cyclic twists fixing the original cusp. In an abelian tower each character at the upper step extends to $A$ and the extensions form a coset of the character group for the lower step. Base change commutes with twisting, so the identity follows by iteration. With $Q=P$ the right side is the subgroup order. The sum of squares on the left is at most $n^2$ by total degree. This proves the bound since finitely generated subgroups of this abelian group of bounded exponent are finite.
+\end{proof}
+
+\begin{lem}\label{descent}
+In a quadratic extension $K/F$, a given strong class of cusps upstairs has at most $n^2$ strong classes of cuspidal preimages downstairs whose base changes are cuspidal.
+\end{lem}
+\begin{proof}
+If nonempty, take one actual base change $P$ as reference. Write the other base changes as $P\otimes\lambda_i$ and write $\tau$ for the involution. Galois invariance gives
+\[
+                \lambda_i^\tau/\lambda_i\in X(P).
+\]
+Choose just one such expression for each of a set of inequivalent strong classes downstairs. Equal defects imply $\lambda_i/\lambda_j$ is invariant. An invariant Hecke character of $K$ descends by norm in a cyclic extension. Indeed on $W_K$ the character kills $[W_F,W_K]$, and since $W_F/W_K$ is cyclic it kills all commutators of $W_F$. It therefore extends by divisibility from an open subgroup, giving the claim by reciprocity. Twisting downstairs by that descent makes the base changes coincide. Cuspidal cyclic descent then identifies the original two downstairs representations up to a quadratic twist \cite[III, Theorem 4.2]{AC}. Thus the chosen defects are distinct, and Lemma~\ref{self} applies.
+\end{proof}
+
+\begin{proof}[Totally real case of Theorem~\ref{uniform}]
+Take any finite selection of strong classes including the reference. By Lemma~\ref{self} avoid all their nontrivial quadratic self twists in choosing a totally imaginary quadratic extension $K/F$. There are infinitely many choices, for instance by adjoining square roots of totally negative elements with odd valuation at a fresh finite prime, using weak approximation. Each base change remains cuspidal by \cite[III, Theorem 4.2]{AC}. They still have equal unramified endomorphism spectra almost everywhere over $K$. Their complex infinity types are precisely the restrictions used in \eqref{reg}. The CM bound gives at most $B_n$ strong classes upstairs, and Lemma~\ref{descent} gives at most $n^2B_n$ downstairs.
+\end{proof}
+
+\begin{cor}\label{real}
+If $F$ is totally real and the reference is regular algebraic up to twist, one can use $B_n$ in place of $n^2B_n$.
+\end{cor}
+\begin{proof}
+At a real place, conjugation stability on $W_\C$ identifies the two lists of exponents up to permutation. Hermitian symmetry centers their real parts about zero. Under \eqref{reg} they have one fractional part, either zero or one half. This part is determined by the common union in Lemma~\ref{arch}: its largest real part equals twice the largest real part of an individual exponent. Thus the fractional parts agree between all representatives at each real place. For the regular algebraic reference up to twist they are the same at every place. Indeed in regular $C$-algebraic normalization the shift from integral weights is $(n-1)/2$ uniformly, and any global character at real places has a common real norm exponent.
+
+Remove the common imaginary part at each place by local imaginary norm powers. Their product has finite image on units since its $n$-th power cancels the central character there up to signs. Globalize as in Lemma~\ref{adjust}. Now a single global norm shift by zero or one half makes every exponent integral. If a nonunitary shift is needed, use the same shift on every representative. Apply \cite[Corollary V.4.2]{Sch} directly over $F$. The proof of Lemma~\ref{split} is unchanged, since the determinant ratio is unitary, the auxiliary prime can split completely in $F$, and the infinity corrections include both signs through the actual algebraic characters of $\R^\times$.
+
+More precisely a real central character can include an additional sign relative to its algebraic monomial. Carry that finite sign in the $\ell$-adic avatar, so that it is trivial on the \emph{identity component} at infinity. For the reverse construction retain the finite sign of $\eta$ under $\iota$. Both changes are continuous, cancel on principal ideles in the same formulas, and do not affect the restriction to units at $\ell$. Equivalently replace $\omega_f(a_f)$ in \eqref{avatar} by $\omega(a)/\prod_\sigma\sigma(a_\infty)^{m_\sigma}$. This gives $B_n$ directly.
+\end{proof}
+
+\paragraph{Scope of the formal checks.}
+The Lean files contain separate arguments for recovering multiplicities on finite strings, the complex gamma recurrence, regularity using the combined difference polynomial, the angular correction, character descent calculations, two topological steps, and the infinitesimal rigidity of the matrix product. They include the explicit conjugation-equivariant projection onto derivations. The passage from the tangent calculation to the component count, automorphic functional equations, base change, class field theory, and the Galois representation theorems are used in the written proof. They are outside the formal verification.
+
+\clearpage
+\begingroup
+\small
+\begin{thebibliography}{99}
+\bibitem{AM} U.~K. Anandavardhanan and N. Matringe,
+\href{https://msp.org/ant/2023/17-1/ant-v17-n1-p02-s.pdf}{Distinction inside $L$-packets of $\SL(n)$}, Algebra \& Number Theory 17 (2023), \S9A, especially p.~73.
+\bibitem{An} Y. An, \href{https://arxiv.org/abs/1810.11752}{A note on the multiplicity of $\SL(n)$ over function fields}, 2018.
+\bibitem{AC} J. Arthur and L. Clozel,
+\href{https://www.claymath.org/library/cw/arthur/pdf/30.pdf}{Simple Algebras, Base Change, and the Advanced Theory of the Trace Formula}, Annals of Math. Studies 120 (1989), Chapter III.
+\bibitem{Jordan} E. Breuillard, \href{https://perso.univ-rennes1.fr/serge.cantat/Documents/breuillard-jordan-2023.pdf}{An exposition of Jordan's original proof of his theorem on finite subgroups of $\GL_n(\C)$}.
+\bibitem{Br} F. Brumley, \href{https://arxiv.org/abs/math/0306052}{Effective multiplicity one on $\GL_n$ and narrow zero-free regions for Rankin--Selberg $L$-functions}, \S2.
+\bibitem{BM} F. Brumley and D. Mili\'cevi\'c, \href{https://arxiv.org/abs/1805.00633}{Counting cusp forms by analytic conductor}, introduction and references there for finiteness in arbitrary degree.
+\bibitem{Chev} K. Conrad, \href{https://kconrad.math.uconn.edu/blurbs/gradnumthy/chevalleyunit.pdf}{The congruence subgroup problem for units}, Theorem 1, Chevalley's theorem.
+\bibitem{Gan} W.~T. Gan, \href{https://arxiv.org/abs/2512.08307}{Triality and adjoint lifting for $\GL_3$}, \S6.
+\bibitem{Har} M. Harris, \href{https://www.numdam.org/item/AST_2005__298__17_0/}{The local Langlands correspondence}, Ast\'erisque 298 (2005), 17--145, introduction.
+\bibitem{BC} M. Harris, \href{https://webusers.imj-prg.fr/~michael.harris/SatoTate/notes/GL\%28n\%29.pdf}{Automorphic representations of $\GL(n)$}, \S1.2.2.
+\bibitem{HS} K. Hiraga and H. Saito, On $L$-packets for inner forms of $\SL_n$, Mem. Amer. Math. Soc. 215 (2012), no.~1013.
+\bibitem{Jac} H. Jacquet, \href{https://www.math.columbia.edu/~hj/PerfectRankinSelberg.pdf}{Archimedean Rankin--Selberg integrals}, Theorem 2.1 and \S11.
+\bibitem{LS} J.-P. Labesse and J. Schwermer, \href{https://arxiv.org/abs/1812.03033}{Central morphisms and cuspidal automorphic representations}, \S\S4--5.
+\bibitem{LL} L. Lafforgue,
+\href{https://www.laurentlafforgue.org/math/fulltext.pdf}{Chtoucas de Drinfeld et correspondance de Langlands}, Invent. Math. 147 (2002), 1--241.
+\bibitem{Lap98} E.~M. Lapid, \href{https://ems.press/content/serial-article-files/25824?nt=1}{A note on the global Langlands conjecture}, Doc. Math. 3 (1998), 285--296.
+\bibitem{Lap} E.~M. Lapid, Some results on multiplicities for $\SL(n)$, Israel J. Math. 112 (1999), 157--186.
+\bibitem{Sch} P. Scholze, \href{https://www.math.uni-bonn.de/people/scholze/Torsion.pdf}{On torsion in the cohomology of locally symmetric varieties}, Corollary V.4.2.
+\bibitem{Tate} J. Tate, \href{https://www.math.ias.edu/~goresky/pdf/3-01Tate.pdf}{Number theoretic background}, in Automorphic Forms, Representations and $L$-Functions, Proc. Sympos. Pure Math. 33, part 2 (1979), \S\S1, 4.
+\bibitem{GW} S. Wang, \href{https://arxiv.org/abs/1401.0389}{Grunwald--Wang theorem, an effective version}, \S2.
+\end{thebibliography}
+\endgroup
+\end{document}

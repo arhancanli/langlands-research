@@ -6,6 +6,8 @@ Research drafts, Lean 4 proofs and reproducible calculations on local converse t
 
 ## Main results under review
 
+[Finiteness of global packet multiplicities](claims/20261222-rigidity.md) proposes finiteness of Lapid's global multiplicity in every degree over every global field, including nonalgebraic number field cusps. A bound depending only on the degree is proposed for global function fields and for the specified regular classes over CM and totally real fields. The [general number field uniform bound](claims/rigidity.pdf#page=2) remains open in this argument.
+
 [Prescribing cuspidal multiplicities for special linear groups](claims/20261222-multiplicities.md) proposes every exact cuspidal multiplicity from $1$ to $n$ for $\mathrm{SL}_n$ over every global field when $n=2^k\ge4$. It classifies cusps with $n^2$ self twists, gives a Whittaker inversion formula and realizes the whole interval through $n/2$ with the same almost-everywhere data.
 
 [Discrete Arthur packets for special linear groups](claims/20261222-packets.md) proposes the full discrete multiplicity formula for split special linear groups over global function fields at arbitrary level, including residual representations. The proof uses determinant Fourier inversion and normalized self twists.
@@ -30,6 +32,7 @@ For split odd orthogonal and symplectic groups, the [all-ranks draft](claims/dis
 
 | Question | Manuscript | Evidence and open steps |
 |---|---|---|
+| How many cusps can have the same adjoint data almost everywhere? | [Finiteness and uniform bounds](claims/rigidity.pdf) | [Review guide](claims/20261222-rigidity.md) |
 | Which exact cuspidal multiplicities occur over a fixed global field? | [Exact multiplicities over global fields](claims/multiplicities.pdf) | [Review guide](claims/20261222-multiplicities.md) |
 | How often does a representation of the split special linear group occur in the discrete spectrum? | [Discrete packets at all levels](claims/packets.pdf) | [Review guide](claims/20261222-packets.md) |
 | Which dual groups allow recovery of every excursion from ordinary Hecke values on all curves? | [Hecke generation and its converse](claims/generation.pdf) | [Review guide](claims/20261222-generation.md) |
@@ -78,7 +81,7 @@ lake exe cache get
 python3 -I verify.py -j 2
 ```
 
-The [combined Lean report](lean-report.txt) records 1,740 selected theorems and 84,244 distinct declarations in their dependency closure, replayed together.
+The [combined Lean report](lean-report.txt) records 1,798 selected theorems and 84,386 distinct declarations in their dependency closure, replayed together.
 
 
 The [combined Python output](python-report.txt) records the numerical and exact examples. Run `shasum -a 256 -c SHA256SUMS` from the project root to check the research files against this snapshot.

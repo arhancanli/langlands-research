@@ -4,10 +4,13 @@ These are unrefereed drafts. The Lean links list selected statements. Several ar
 
 ## All global fields
 
+The finiteness paper fixes the endomorphism spectrum almost everywhere. It proposes finiteness over all global fields and gives separate hypotheses for a uniform bound. The proof uses character twists of Rankin–Selberg products, cyclic base change, and a bound for projective actions with a common linear action on matrices.
+
 The prescription paper treats arbitrary fixed number fields and function fields. It separates the number of lifts agreeing almost everywhere from the multiplicity of a single representation. The worked example on page 13 recovers three copies from four Whittaker measurements.
 
 | Manuscript | Pages | Source | Review | Lean |
 |---|---:|---|---|---|
+| [Finiteness of global packet multiplicities](claims/rigidity.pdf) | 12 | [TeX](claims/rigidity.tex) | [Guide](claims/20261222-rigidity.md) | [Theorems](rigidity.roots) |
 | [Prescribing cuspidal multiplicities for special linear groups](claims/multiplicities.pdf) | 14 | [TeX](claims/multiplicities.tex) | [Guide](claims/20261222-multiplicities.md) | [Theorems](multiplicities.roots) |
 
 ## Global function fields

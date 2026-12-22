@@ -1,7 +1,7 @@
 Lean (version 4.35.0, arm64-apple-darwin24.6.0, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)
 56a005855ea17e0b0958f73ec801ae140b0a1679
-Compiled 372 source modules, selected 1740 theorems
-Replaying 84244 declarations from an empty kernel at trust level 0
+Compiled 381 source modules, selected 1798 theorems
+Replaying 84386 declarations from an empty kernel at trust level 0
 Axioms [Classical.choice, Quot.sound, propext]
 PASS QV.Angular.ClassData.rapid
 PASS QV.Angular.Classes.abs_conv
@@ -1457,6 +1457,64 @@ PASS QV.Recovery.tested_traces
 PASS QV.Recovery.tests_zero
 PASS QV.Recovery.twisted_trace
 PASS QV.Recovery.zero_iso
+PASS QV.Rigidity.angular_units
+PASS QV.Rigidity.basis_entry
+PASS QV.Rigidity.choose_angular
+PASS QV.Rigidity.common_residue
+PASS QV.Rigidity.compact_lift
+PASS QV.Rigidity.compact_twist
+PASS QV.Rigidity.complex_step
+PASS QV.Rigidity.contract_change
+PASS QV.Rigidity.contract_derivation
+PASS QV.Rigidity.contract_left
+PASS QV.Rigidity.contraction_sub
+PASS QV.Rigidity.defect_bound
+PASS QV.Rigidity.defect_equal
+PASS QV.Rigidity.delta_bound
+PASS QV.Rigidity.diff_mem
+PASS QV.Rigidity.difference_injective
+PASS QV.Rigidity.edge_shift
+PASS QV.Rigidity.factor_constant
+PASS QV.Rigidity.half_integral
+PASS QV.Rigidity.infinitesimal_rigidity
+PASS QV.Rigidity.inner_apply
+PASS QV.Rigidity.inner_leibniz
+PASS QV.Rigidity.integral_add
+PASS QV.Rigidity.integral_neg
+PASS QV.Rigidity.integral_translate
+PASS QV.Rigidity.interchange
+PASS QV.Rigidity.jet_first_order
+PASS QV.Rigidity.jet_inverse
+PASS QV.Rigidity.linearized
+PASS QV.Rigidity.mult_zero
+PASS QV.Rigidity.normalize_one
+PASS QV.Rigidity.product_extension
+PASS QV.Rigidity.profile_bound
+PASS QV.Rigidity.project_derivation
+PASS QV.Rigidity.projection_natural
+PASS QV.Rigidity.projection_sq
+PASS QV.Rigidity.projection_sub
+PASS QV.Rigidity.pulled_formula
+PASS QV.Rigidity.put_back
+PASS QV.Rigidity.recover_deltas
+PASS QV.Rigidity.recover_raw
+PASS QV.Rigidity.regular_normalize
+PASS QV.Rigidity.regular_transfer
+PASS QV.Rigidity.residual_torsion
+PASS QV.Rigidity.sandwich_basis
+PASS QV.Rigidity.simultaneous_correction
+PASS QV.Rigidity.switch_four
+PASS QV.Rigidity.tangent_split
+PASS QV.Rigidity.telescope
+PASS QV.Rigidity.ties_card
+PASS QV.Rigidity.torsion_character
+PASS QV.Rigidity.torsion_quotient
+PASS QV.Rigidity.transfer_differences
+PASS QV.Rigidity.translate_injective
+PASS QV.Rigidity.transport_apply
+PASS QV.Rigidity.transport_sub
+PASS QV.Rigidity.variation_kernel
+PASS QV.Rigidity.variation_transport
 PASS QV.Sparse.adelic_reduction
 PASS QV.Sparse.all_indices
 PASS QV.Sparse.block_bounds

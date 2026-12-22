@@ -450,6 +450,18 @@ PASS AGL(1,7) order 42 subgroups 26 subgroup-element pairs 162 indices [(1, 162)
 PASS four ambient models 550 subgroups with repeats, 5058 pairs
 PASS negative control S4 tested subgroups 7 maximum index 1 nonmatching elements 12
 PASS negative control AΓL(1,8) tested subgroups 18 maximum index 4 nonmatching elements 112
+## check_rigidity.py
+Monodromy  12308 arrow systems, 243 divisors, up to 2401 systems for one divisor
+Infinity  9163 Hermitian profiles, 1390 polynomials, 712 integral adjustments
+Two inequivalent six-term regular lists share the signed differences
+Torsion  15155 split exponent tests, 16214 failures of the implication without n dividing ell-1
+S4  equal linear-character multiplicities and equal restrictions to A4, distinct full endomorphism characters
+Matrix algebra 2 by 2  1 generators, centralizer 6, extra inner directions 2, tangent dimension 8
+Matrix algebra 2 by 2  2 generators, centralizer 4, extra inner directions 3, tangent dimension 7
+Matrix algebra 2 by 2  2 generators, centralizer 2, extra inner directions 3, tangent dimension 5
+Matrix algebra 3 by 3  1 generators, centralizer 35, extra inner directions 4, tangent dimension 39
+Matrix algebra 3 by 3  2 generators, centralizer 7, extra inner directions 8, tangent dimension 15
+Matrix algebra 3 by 3  2 generators, centralizer 2, extra inner directions 8, tangent dimension 10
 ## check_s5.py
 PASS (2, 1, 1, 1) 10 (1, ((-3, 48), (1, 0), (5, 80)))
 PASS (3, 2) 20 (1, ((-1, 8), (1, 0), (3, 24)))

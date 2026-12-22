@@ -1,0 +1,11 @@
+Monodromy  12308 arrow systems, 243 divisors, up to 2401 systems for one divisor
+Infinity  9163 Hermitian profiles, 1390 polynomials, 712 integral adjustments
+Two inequivalent six-term regular lists share the signed differences
+Torsion  15155 split exponent tests, 16214 failures of the implication without n dividing ell-1
+S4  equal linear-character multiplicities and equal restrictions to A4, distinct full endomorphism characters
+Matrix algebra 2 by 2  1 generators, centralizer 6, extra inner directions 2, tangent dimension 8
+Matrix algebra 2 by 2  2 generators, centralizer 4, extra inner directions 3, tangent dimension 7
+Matrix algebra 2 by 2  2 generators, centralizer 2, extra inner directions 3, tangent dimension 5
+Matrix algebra 3 by 3  1 generators, centralizer 35, extra inner directions 4, tangent dimension 39
+Matrix algebra 3 by 3  2 generators, centralizer 7, extra inner directions 8, tangent dimension 15
+Matrix algebra 3 by 3  2 generators, centralizer 2, extra inner directions 8, tangent dimension 10

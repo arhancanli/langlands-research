@@ -1,8 +1,10 @@
-# Langlands status, 22 December 2026, 11:22 Dubai
+# Langlands status, 22 December 2026, 11:48 Dubai
 
 These notes distinguish research proposals from formally replayed results. See [the research scope](PROGRAM.md) and the [arithmetic literature updates](GLOBAL.md).
 
 ## New candidates for review
+
+[Finiteness of global packet multiplicities](claims/20261222-rigidity.md) proposes finiteness of Lapid's global multiplicity in every degree over every global field, including nonalgebraic number field cusps. A bound depending only on the degree is proposed for global function fields and for the specified regular classes over CM and totally real fields. The [general number field uniform bound](claims/rigidity.pdf#page=2) remains open in this argument.
 
 [Prescribing cuspidal multiplicities for special linear groups](claims/20261222-multiplicities.md) proposes every exact cuspidal multiplicity from $1$ to $n$ for $\mathrm{SL}_n$ over every global field when $n=2^k\ge4$. It classifies cusps with $n^2$ self twists, gives a Whittaker inversion formula and realizes the whole interval through $n/2$ with the same almost-everywhere data.
 
