@@ -6,6 +6,8 @@ Research drafts, Lean 4 proofs and reproducible calculations on local converse t
 
 ## Main results under review
 
+[Hecke eigensheaves on punctured curves](claims/20261222-mirror.md) proposes geometric realization for arbitrary continuous parameters at good primes and in types B at two and G2 at three. Tame parameters allow reduced level and six extra cases. The construction prescribes all punctures on the initial curve.
+
 [Geometric Langlands at several bad primes](claims/20261222-passage.md) proposes the restricted Hecke-lisse equivalence in all characteristics for B, C3, D4 and G2, at three for F4 and E6, at five for E8, and in every type in genus at most one. It allows repelling directions in a comparison of successive specializations.
 
 [First jets of nilpotent Hecke directions](claims/20261222-firstjet.md) proposes a moving Hecke test and principal flag descent in six bad-prime cases. For SL2 at two it gives a singular support characterization using flags over the function field.
@@ -60,6 +62,7 @@ For split odd orthogonal and symplectic groups, the [all-ranks draft](claims/dis
 
 | Question | Manuscript | Evidence and open steps |
 |---|---|---|
+| Which geometric local systems on an open curve admit ramified eigensheaves? | [Geometric realization with ramification](claims/mirror.pdf) | [Review guide](claims/20261222-mirror.md) |
 | How far can the full unramified equivalence extend at bad primes? | [Repelling directions and full support](claims/passage.pdf) | [Review guide](claims/20261222-passage.md) |
 | When must a principal flag descend to the function field? | [Moving Hecke tests and rational flags](claims/firstjet.pdf) | [Review guide](claims/20261222-firstjet.md) |
 | Do excursions separate the lines at a common spherical character? | [Full central characters and excursion lines](claims/direct.pdf) | [Review guide](claims/20261222-direct.md) |
@@ -123,7 +126,7 @@ lake exe cache get
 python3 -I verify.py -j 2
 ```
 
-The [combined Lean report](lean-report.txt) records 2,145 selected theorems and 85,302 distinct declarations in their dependency closure, replayed together.
+The [combined Lean report](lean-report.txt) records 2,163 selected theorems and 85,326 distinct declarations in their dependency closure, replayed together.
 
 
 The [combined Python output](python-report.txt) records the numerical and exact examples. Run `shasum -a 256 -c SHA256SUMS` from the project root to check the research files against this snapshot.

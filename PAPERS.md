@@ -15,6 +15,8 @@ The prescription paper treats arbitrary fixed number fields and function fields.
 
 ## Global function fields
 
+[Hecke eigensheaves on punctured curves](claims/mirror.pdf) proposes a proof of existence for geometric parameters, including nonsemisimple ones. A covering and auxiliary projective lines move the local monodromy corrections to one more component. The resulting parameter on a smooth proper curve has full monodromy. Two successive specializations return a nonzero eigensheaf at the prescribed punctures.
+
 [Geometric Langlands at several bad primes](claims/passage.pdf) proposes a full support proof for a larger set of groups. It compares perverse quotients at successive divisorial valuations, changes the weights of auxiliary variables and matches the resulting test to the Whittaker microstalk by hyperbolic localization.
 
 [First jets of nilpotent Hecke directions](claims/firstjet.pdf) compares the exceptional divisor of the moving quasi-minuscule resolution with its identity summands. It gives an obstruction to inseparable principal flags and a rational support condition for SL2 in characteristic two.
@@ -61,6 +63,7 @@ The principal component draft treats the whole rational function field case in s
 
 | Manuscript | Pages | Source | Review | Lean |
 |---|---:|---|---|---|
+| [Hecke eigensheaves on punctured curves](claims/mirror.pdf) | 16 | [TeX](claims/mirror.tex) | [Guide](claims/20261222-mirror.md) | [Theorems](mirror.roots) |
 | [Geometric Langlands at several bad primes](claims/passage.pdf) | 17 | [TeX](claims/passage.tex) | [Guide](claims/20261222-passage.md) | [Theorems](passage.roots) |
 | [First jets of nilpotent Hecke directions](claims/firstjet.pdf) | 12 | [TeX](claims/firstjet.tex) | [Guide](claims/20261222-firstjet.md) | [Theorems](firstjet.roots) |
 | [Excursion operators in the unramified spectrum](claims/direct.pdf) | 13 | [TeX](claims/direct.tex) | [Guide](claims/20261222-direct.md) | [Theorems](direct.roots) |

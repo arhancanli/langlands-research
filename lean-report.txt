@@ -1,7 +1,7 @@
 Lean (version 4.35.0, arm64-apple-darwin24.6.0, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)
 56a005855ea17e0b0958f73ec801ae140b0a1679
-Compiled 465 source modules, selected 2145 theorems
-Replaying 85302 declarations from an empty kernel at trust level 0
+Compiled 470 source modules, selected 2163 theorems
+Replaying 85326 declarations from an empty kernel at trust level 0
 Axioms [Classical.choice, Quot.sound, propext]
 PASS QV.Angular.ClassData.rapid
 PASS QV.Angular.Classes.abs_conv
@@ -995,6 +995,24 @@ PASS QV.Mesh.translate_dist
 PASS QV.Mesh.unit_part
 PASS QV.Mesh.vertical_punctured
 PASS QV.Mesh.vertical_whole
+PASS QV.Mirror.contact_length
+PASS QV.Mirror.correction_in_kernel
+PASS QV.Mirror.cut_fiber
+PASS QV.Mirror.cut_zero_section
+PASS QV.Mirror.desired_torus
+PASS QV.Mirror.exponent_exists
+PASS QV.Mirror.final_boundary
+PASS QV.Mirror.four_roots
+PASS QV.Mirror.inverse_on_quotient
+PASS QV.Mirror.kills_primary
+PASS QV.Mirror.patch_ambiguity
+PASS QV.Mirror.patch_pair
+PASS QV.Mirror.power_after_product
+PASS QV.Mirror.product_period
+PASS QV.Mirror.rational_component
+PASS QV.Mirror.relation_correction
+PASS QV.Mirror.reverse_edges
+PASS QV.Mirror.root_commutator
 PASS QV.Moment.alternating
 PASS QV.Moment.freq_re
 PASS QV.Moment.kernel_int

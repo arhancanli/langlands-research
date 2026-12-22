@@ -1,0 +1,4 @@
+Oriented surface relations in S4 1728, wrong-order controls detected 1152
+Inertia and residual exponent calculations 2880
+Four-root factorizations over prime-power residue rings 22510
+Collision models 2244, nontrivial jets missed by p-th powers 4488

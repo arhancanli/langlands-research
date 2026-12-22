@@ -1,8 +1,10 @@
-# Langlands status, 22 December 2026, 18:06 Dubai
+# Langlands status, 22 December 2026, 18:49 Dubai
 
 These notes distinguish research proposals from formally replayed results. See [the research scope](PROGRAM.md) and the [arithmetic literature updates](GLOBAL.md).
 
 ## New candidates for review
+
+[Hecke eigensheaves on punctured curves](claims/20261222-mirror.md) proposes geometric realization for arbitrary continuous parameters at good primes and in types B at two and G2 at three. Tame parameters allow reduced level and six extra cases. The construction prescribes all punctures on the initial curve.
 
 [Geometric Langlands at several bad primes](claims/20261222-passage.md) proposes the restricted Hecke-lisse equivalence in all characteristics for B, C3, D4 and G2, at three for F4 and E6, at five for E8, and in every type in genus at most one. It allows repelling directions in a comparison of successive specializations.
 
