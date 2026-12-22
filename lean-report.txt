@@ -1,7 +1,7 @@
 Lean (version 4.35.0, arm64-apple-darwin24.6.0, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)
 56a005855ea17e0b0958f73ec801ae140b0a1679
-Compiled 416 source modules, selected 1947 theorems
-Replaying 84815 declarations from an empty kernel at trust level 0
+Compiled 422 source modules, selected 1980 theorems
+Replaying 84871 declarations from an empty kernel at trust level 0
 Axioms [Classical.choice, Quot.sound, propext]
 PASS QV.Angular.ClassData.rapid
 PASS QV.Angular.Classes.abs_conv
@@ -726,6 +726,39 @@ PASS QV.Formula.pure_iff
 PASS QV.Formula.pure_scalar
 PASS QV.Formula.pure_supported
 PASS QV.Formula.wedge_in
+PASS QV.Fusion.chain_first
+PASS QV.Fusion.chain_kernel
+PASS QV.Fusion.collision_test
+PASS QV.Fusion.compatible_add
+PASS QV.Fusion.compatible_comp
+PASS QV.Fusion.compatible_const
+PASS QV.Fusion.compatible_id
+PASS QV.Fusion.compatible_mul
+PASS QV.Fusion.compatible_value
+PASS QV.Fusion.diagonal_loss
+PASS QV.Fusion.divided_difference
+PASS QV.Fusion.fixed_base_lift
+PASS QV.Fusion.fixed_eigenline
+PASS QV.Fusion.gain_power
+PASS QV.Fusion.injective_variation
+PASS QV.Fusion.inverse_unit
+PASS QV.Fusion.left_submersion
+PASS QV.Fusion.lifted_block
+PASS QV.Fusion.line_obstruction
+PASS QV.Fusion.one_point_test
+PASS QV.Fusion.ordered_motion
+PASS QV.Fusion.regular_inverse
+PASS QV.Fusion.right_immersion
+PASS QV.Fusion.stationary
+PASS QV.Fusion.step_gain
+PASS QV.Fusion.sufficient_extra_probe
+PASS QV.Fusion.triangular_kernel
+PASS QV.Fusion.unique_nilpotent_solution
+PASS QV.Fusion.value_commute
+PASS QV.Fusion.variation_last
+PASS QV.Fusion.variation_left
+PASS QV.Fusion.variation_right
+PASS QV.Fusion.variation_zero
 PASS QV.Generation.axes_generate
 PASS QV.Generation.axis_fixed
 PASS QV.Generation.cancel_scalar

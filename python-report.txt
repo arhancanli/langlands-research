@@ -178,6 +178,13 @@ p = 3 P = 4 relative errors, short 1.4743e-9 long 2.5514e-15 wrong sign 0.63049
 p = 5 P = 6 relative errors, short 3.6999e-13 long 6.6715e-18 wrong sign 0.0023993
 p = 11 P = 12 relative errors, short 4.2703e-17 long 3.7628e-22 wrong sign 1.4293e-7
 12 regularized sample controls passed. No theorem follows from truncation.
+## check_fusion.py
+E6 mod 5: 36 positive roots, 6 singular subdiagrams, 2 exact centralizer diagrams, orbit dimensions [202]
+E7 mod 5: 63 positive roots, 11 singular subdiagrams, 1 exact centralizer diagrams, orbit dimensions [424]
+E7 mod 7: 63 positive roots, 1 singular subdiagrams, 1 exact centralizer diagrams, orbit dimensions [328]
+E8 mod 7: 120 positive roots, 4 singular subdiagrams, 1 exact centralizer diagrams, orbit dimensions [318]
+p=5: 5 eigenline tests, 60 invertible 25-direction Jacobians, 15 excluded slopes detected, first two divisor derivatives matched
+p=7: 7 eigenline tests, 126 invertible 49-direction Jacobians, 21 excluded slopes detected, first two divisor derivatives matched
 ## check_generation.py
 G2 all subgroups of T[n] for 1 <= n <= 36 total 2574 [('single', 2491), ('three quadrics', 18), ('two lines', 65)]
 SO4 all subgroups of T[n] for 1 <= n <= 36 total 2574 [('single', 2565), ('two lines', 9)]

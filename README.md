@@ -6,6 +6,8 @@ Research drafts, Lean 4 proofs and reproducible calculations on local converse t
 
 ## Main results under review
 
+[Colliding Hecke modifications](claims/20261222-fusion.md) proposes automorphic realization of all elliptic parameters for split E6 at 5, E7 at 5 and 7, and E8 at 7, with reductive and central character consequences. The argument uses a moving eigenline or a collision of points and the separate wild lifting draft.
+
 [Lifting wild local systems](claims/20261222-wild.md) proposes a mixed-characteristic lift for any profinite quotient of a punctured curve with finite wild inertia images, preserving the finite field and the geometric image. One open is proposed for all ranks and wild breaks within fixed bounds, across coefficient primes.
 
 [Global Arthur parameters at ramified places](claims/20261222-simultaneous.md) proposes a simultaneous excursion specialization for each irreducible representation in the full automorphic Hilbert support of any split connected reductive group over a global function field. It gives a local monodromy bound and transfer to general linear groups with all semisimple local values specified.
@@ -38,6 +40,7 @@ For split odd orthogonal and symplectic groups, the [all-ranks draft](claims/dis
 
 | Question | Manuscript | Evidence and open steps |
 |---|---|---|
+| Where can small-characteristic realization be extended? | [Four exceptional group and prime pairs](claims/fusion.pdf) | [Review guide](claims/20261222-fusion.md) |
 | Can ramified parameters lift to characteristic zero on one open? | [Lifting wild local systems](claims/wild.pdf) | [Review guide](claims/20261222-wild.md) |
 | Can one global parameter match the given representation at every place? | [Parameters at ramified places](claims/simultaneous.pdf) | [Review guide](claims/20261222-simultaneous.md) |
 | How do continuous Arthur families restrict through central quotients? | [Split type A at all levels](claims/typea.pdf) | [Review guide](claims/20261222-typea.md) |
@@ -90,7 +93,7 @@ lake exe cache get
 python3 -I verify.py -j 2
 ```
 
-The [combined Lean report](lean-report.txt) records 1,947 selected theorems and 84,815 distinct declarations in their dependency closure, replayed together.
+The [combined Lean report](lean-report.txt) records 1,980 selected theorems and 84,871 distinct declarations in their dependency closure, replayed together.
 
 
 The [combined Python output](python-report.txt) records the numerical and exact examples. Run `shasum -a 256 -c SHA256SUMS` from the project root to check the research files against this snapshot.

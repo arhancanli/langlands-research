@@ -1,8 +1,10 @@
-# Langlands status, 22 December 2026, 13:27 Dubai
+# Langlands status, 22 December 2026, 14:26 Dubai
 
 These notes distinguish research proposals from formally replayed results. See [the research scope](PROGRAM.md) and the [arithmetic literature updates](GLOBAL.md).
 
 ## New candidates for review
+
+[Colliding Hecke modifications](claims/20261222-fusion.md) proposes automorphic realization of all elliptic parameters for split E6 at 5, E7 at 5 and 7, and E8 at 7, with reductive and central character consequences. The argument uses a moving eigenline or a collision of points and the separate wild lifting draft.
 
 [Lifting wild local systems](claims/20261222-wild.md) proposes a mixed-characteristic lift for any profinite quotient of a punctured curve with finite wild inertia images, preserving the finite field and the geometric image. One open is proposed for all ranks and wild breaks within fixed bounds, across coefficient primes.
 

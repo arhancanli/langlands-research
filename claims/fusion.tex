@@ -1,0 +1,985 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=29mm,top=27mm,bottom=27mm,headheight=14pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs,xcolor,fancyhdr,microtype,enumitem}
+\definecolor{ink}{HTML}{172940}
+\definecolor{teal}{HTML}{086A68}
+\usepackage[colorlinks=true,linkcolor=teal,urlcolor=teal,citecolor=teal,pdftitle={Colliding Hecke modifications},pdfauthor={Research draft}]{hyperref}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\footnotesize\color{teal}\textsc{Langlands research}\enspace / \enspace Geometric methods}
+\fancyhead[R]{\footnotesize\color{ink}Review draft \enspace 22 December 2026}
+\fancyfoot[L]{\footnotesize\color{ink}Colliding Hecke modifications}
+\fancyfoot[R]{\footnotesize\color{ink}\thepage}
+\renewcommand{\headrulewidth}{0.35pt}
+\setlength{\parskip}{3pt}
+\setlength{\parindent}{1em}
+\setlist{itemsep=3pt,topsep=4pt,leftmargin=1.6em}
+\setlength{\emergencystretch}{1.8em}
+\allowdisplaybreaks[2]
+\newtheorem{thm}{Theorem}
+\newtheorem{lem}[thm]{Lemma}
+\newtheorem{cor}[thm]{Corollary}
+\newtheorem{prop}[thm]{Proposition}
+\newcommand{\A}{\mathbb A}
+\newcommand{\C}{\mathbb C}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\OO}{\mathcal O}
+\newcommand{\GL}{\mathrm{GL}}
+\newcommand{\authnote}[1]{{\small\noindent\color{teal}#1\par}}
+\newcommand{\F}{\mathbb F}
+\newcommand{\SL}{\mathrm{SL}}
+\newcommand{\SO}{\mathrm{SO}}
+\newcommand{\Sp}{\mathrm{Sp}}
+\newcommand{\cusp}{\mathrm{cusp}}
+\newcommand{\disc}{\mathrm{disc}}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\LL}{\mathcal L}
+\newcommand{\bC}{\mathcal C}
+\newcommand{\U}{\mathbb U}
+\newcommand{\Spec}{\operatorname{Spec}}
+\newcommand{\Hom}{\operatorname{Hom}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\rank}{\operatorname{rk}}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\cO}{\mathcal O}
+\newcommand{\inv}{^{-1}}
+\newcommand{\mt}{\mathfrak m}
+\newcommand{\Frob}{\operatorname{Frob}}
+\newcommand{\ch}{\operatorname{ch}}
+\newcommand{\Tr}{\operatorname{tr}}
+\newcommand{\vol}{\operatorname{vol}}
+\newcommand{\wh}{\widehat}
+
+\newcommand{\fr}{\mathfrak}
+\newcommand{\fg}{\mathfrak g}
+\newcommand{\fm}{\mathfrak m}
+\newcommand{\ft}{\mathfrak t}
+\newcommand{\fu}{\mathfrak u}
+\newcommand{\cH}{\mathcal H}
+\newcommand{\cB}{\mathcal B}
+\newcommand{\cN}{\mathcal N}
+\newcommand{\cS}{\mathcal S}
+\newcommand{\ad}{\operatorname{ad}}
+\newcommand{\Ad}{\operatorname{Ad}}
+\newcommand{\ur}{\mathrm{ur}}
+\newcommand{\reg}{\mathrm{reg}}
+\newcommand{\res}{\operatorname{Res}}
+\newcommand{\Sym}{\operatorname{Sym}}
+\newcommand{\im}{\operatorname{im}}
+\newcommand{\der}{\mathrm{der}}
+\newcommand{\id}{\mathrm{id}}
+\newcommand{\sgn}{\mathrm{sgn}}
+\newcommand{\leg}{\mathrm{leg}}
+\newcommand{\Bun}{\operatorname{Bun}}
+\newcommand{\kk}{\kappa}
+\newcommand{\Def}{\operatorname{Def}}
+\newcommand{\rk}{\operatorname{rk}}
+\newcommand{\nil}{\mathrm{Nilp}}
+\newcommand{\tp}{\mathrm{top}}
+\newcommand{\mat}{\operatorname{Mat}}
+\newcommand{\Gr}{\operatorname{Gr}}
+\newcommand{\ev}{\operatorname{ev}}
+\newcommand{\sat}{\mathrm{Sat}}
+\begin{document}
+\begin{center}
+{\Large\bfseries\color{ink}Colliding Hecke modifications\par}
+\medskip
+{\small\color{teal}Automorphic realization at the remaining very good primes in type E}
+\end{center}
+\authnote{Research draft for independent review, 22 December 2026.}
+
+\begin{abstract}
+We propose to extend the automorphic realization theorems of Hu to
+$E_6$ in characteristic $5$, $E_7$ in characteristics $5,7$, and
+$E_8$ in characteristic $7$. The geometric issue is a nonzero semisimple
+part orthogonal to the entire centre of its Levi subgroup. Its support in
+the derived Levi is a block of type $A_{p-1}$. A single leg can detect a
+generically inseparable eigenvalue with nonzero differential of its
+$p$th power. For a scalar eigenvalue in the function field we use $p$
+colliding legs. We retain the covector on the symmetric power, where
+its second coordinate makes a matrix derivative invertible. The first
+coordinate survives pullback to ordered legs. This gives the local
+acyclicity needed at the canonical Whittaker test. For arithmetic
+lifting we use the separate argument of \cite{Wild}.
+\end{abstract}
+
+\section{The proposed extension}
+We use the three papers of Hu \cite{I,II,III}, with their conventions for
+parameters, Satake and excursions. Let $F$ be a global function field with
+field of constants $\F_q$, of characteristic $p$. Put $k_\ell=\overline{\Q}_\ell$,
+$\ell\ne p$. For a split connected reductive group $G/F$ define $b_0(G)$
+by taking the maximum over its simple types in this table, with maximum
+zero for a torus.
+\[
+\begin{array}{c|cccccc}
+ & A,B,C,D & G_2 & F_4 & E_6 & E_7 & E_8\\ \hline
+ b_0 &0&3&3&3&3&5
+\end{array}
+\]
+A parameter is a continuous homomorphism
+$\sigma:\operatorname{Gal}(\bar F/F)\to\wh G(k_\ell)$, unramified
+almost everywhere. Semisimplicity means reductive Zariski closure.
+Ellipticity means that the centralizer modulo $Z(\wh G)$ is finite.
+
+\begin{thm}\label{main}
+Let $\sigma$ be semisimple and $\wh M$ a minimal Levi containing its
+image. Write $M$ for the corresponding split Levi of $G$. Suppose
+$p>b_0(M)$. Then there is a nonzero automorphic form in the space
+$\mathcal A_{\mathrm{cont}}(G)$ of \cite[Definition 6.9]{I} on which
+every excursion operator for $(I,f,\gamma)$ acts by
+$f((\sigma(\gamma_i))_{i\in I})$. It may be chosen cuspidal for elliptic
+$\sigma$, and noncuspidal otherwise. With a prescribed central lattice
+$\Xi$ the realization in $\mathcal A_\Xi(G)$ exists when
+$\omega_\sigma|_\Xi=1$, where $\omega_\sigma$ is the class field theory
+character of the reduced connected centre. For elliptic $\sigma$ this
+condition is equivalent to occurrence in cusp forms modulo $\Xi$.
+\end{thm}
+
+This is a claim about existence at some open compact level. It imposes
+no condition of tame ramification, density of geometric monodromy or
+regularity of the Galois parameter. Regularity enters for an auxiliary
+\emph{Higgs field}. The additional cases are precisely the four simple
+type and prime pairs
+\begin{equation}\label{pairs}
+(E_6,5),\qquad (E_7,5),\qquad (E_7,7),\qquad (E_8,7).
+\end{equation}
+They include primes dividing the order of the Weyl group. The argument
+uses the results and constructions of the cited preprints and the companion
+lifting draft. The claims here and in that draft require mathematical review.
+In particular the simpler characteristic bound in this paper leaves the
+bad exceptional primes open.
+
+\subsection*{Strategy}
+For \eqref{pairs} it suffices to treat a simple simply connected group
+and replace two steps of \cite{II}. The arithmetic step is its
+Theorem 7.1. The geometry is localized around the canonical point of
+its Section 9.6. We give the geometric replacement first, including
+the isolation argument as the usual conormal maps at a fixed leg may
+both fail to be étale. We then explain how to insert these replacements.
+All singularity tests will take place on smooth charts.
+
+\section{A test with the full outgoing covector}
+Work in the setting of \cite[Setup 9.1]{II}, allowing the additional
+residue characteristics in \eqref{pairs}. Thus $S_1$ is the spectrum
+of an absolutely integrally closed valuation ring of rank one, the
+curve is proper, flat and Gorenstein with reduced geometric fibres,
+$U$ is a smooth open dense in each component, and $\cB$ is the stack
+of $G$-bundles. Write $s$ and $\eta$ for the closed and generic points.
+As in that paper write
+\[
+ \Delta_Z P=\operatorname{Cone}(i^*P\longrightarrow i^*Rj_*j^*P)
+\]
+for specialization on $Z/S_1$. Here $i,j$ are the two fibre inclusions.
+We use its compatibility with proper direct image, smooth pullback and
+tensoring with lisse coefficients, as well as the valuative criterion
+for universal local acyclicity (ULA) of \cite{HS}. All tangent and
+cotangent calculations are relative to the valuation base.
+
+Suppose $K$ on $\cB$ is locally bounded constructible and ULA over
+$S_1$. We use the following Hecke property. For any of the finite ordered
+strings of modifications used below, the direct image of $K$ from the
+first end tensored with the iterated Satake kernel, to the second end
+and the ordered legs, is a finite sum of
+\[
+              K_a\boxtimes L_a
+\]
+with $K_a$ ULA over $S_1$ and $L_a$ lisse on the whole configuration
+space $U^d$, diagonals included. We allow shifts and twists. This is
+available from \cite[Lemma 6.6, Lemma 8.5 and Theorem 8.8]{II} for the
+families used there. Equivalently one can iterate the single-leg identities
+for all the members of that family by proper base change. We use the
+proper convolution space, so on its open of successive top modifications
+the kernel is locally constant of rank one up to a shift. Indeed each
+single-leg top orbit is smooth over the legs, and its normalized constant
+kernel extends the generic one by ULA uniqueness as in \cite[\S8.2]{II}.
+
+Let $D$ be a neighbourhood of $d[u]$ in $\Sym^d U$, with $u$ a geometric
+closed-fibre point. It is smooth of relative dimension $d$ by a local
+coordinate on the curve. Write $\widetilde D=U^d\times_{\Sym^d U}D$.
+We also allow étale localization of $D$. Denote the finite ordering map
+by $\rho:\widetilde D\to D$. Over $d[u]$ it has a single geometric point.
+Throughout, sheaf coefficients have characteristic zero.
+
+Take two smooth charts $Y_i\to\cB$ of the same relative dimension
+$n$ over $S_1$ and put $B=Y_1\times D$. We need a local scheme
+$\Gamma$ with a closed immersion into $M'$ étale over $Y_0\times B$,
+and a point $h_*$ above $(y_0,y_1,d[u])$. Write $h_i$ for the two ends.
+The precise conditions are as follows.
+\begin{enumerate}
+\item The maps $\Gamma\to Y_i\times D$ are smooth of relative
+dimension $a$. The codimension of $\Gamma$ in $M'$ is $c=n-a$.
+\item After ordering the legs there is an étale map from a neighbourhood
+of the point of $\widetilde\Gamma=\Gamma\times_D\widetilde D$ to the proper
+ordered convolution space $H$ over $Y_1\times\widetilde D$, preserving
+the ends as bundles and the ordered legs. Its image lies in the open
+of successive top modifications. Since ordering is finite and we work
+at the full diagonal, we can shrink $\Gamma$ so the map is defined on
+all of $\widetilde\Gamma$.
+\item A conormal vector $\nu=(\theta,-\theta',-\xi)$ at $h_*$ has
+$d\rho^*\xi\ne0$. At $\nu$ the map
+\begin{equation}\label{out}
+       N^*\Gamma\longrightarrow T^*B,\qquad
+       (\theta_0,-\theta_1,-\xi_1)\longmapsto(\theta_1,\xi_1)
+\end{equation}
+has injective differential on the closed fibre. We include in this
+map the underlying points of $B$.
+\end{enumerate}
+All these conditions are local. In particular we do not assert
+that the proper convolution space descends to $D$.
+
+\begin{lem}\label{subm}
+The remaining map $N^*\Gamma\to T^*Y_0$ has surjective differential
+at $\nu$.
+\end{lem}
+\begin{proof}
+Over the residue field the tangent space of the conormal is Lagrangian
+in the product of the two symplectic tangent spaces with the second
+form negated. This follows by restricting the tautological differential
+and counting dimensions. If a vector $v$ in the first space is
+orthogonal to the first projection of this Lagrangian, then $(v,0)$
+belongs to the Lagrangian. By \eqref{out} it is zero. Nondegeneracy
+proves surjectivity.
+\end{proof}
+
+\begin{prop}[Isolation with an unordered intermediate chart]\label{isolate}
+Assume the preceding conditions. If $f$ on $Y_0$ vanishes at $y_0$
+and $df(y_0)=\theta$, then
+\[
+          (\Delta_{V(f)}(K|_{V(f)}))_{y_0}=0 ,
+\]
+where $K$ is pulled back to $Y_0$.
+\end{prop}
+\begin{proof}
+We spell out the changes to \cite[Lemmas 9.8--9.10]{II}.
+Write $x,b$ for the two coordinates of $M'\to Y_0\times B$, and
+choose local defining equations $g_1,\ldots,g_c$ of $\Gamma$. Form
+\[
+        F(m,\zeta)=f(x(m))-\sum_{j=1}^c \zeta_jg_j(m)
+       \quad\text{on }M'\times\A^c .
+\]
+Let $z=(m_*,\zeta_*)$ be the point with $m_*$ the image of $h_*$
+and $\sum_j\zeta_{*,j}dg_j=\nu$. Then $F(z)=0$ and
+\[
+       d_x F(z)=d_\zeta F(z)=0,\qquad
+       d_b F(z)=(\theta',\xi).
+\]
+
+\emph{The whole fibre.}
+Put $Z=V(F)$ and $\widetilde Z=Z\times_D\widetilde D$.
+The composite $H\to Y_1\times\widetilde D\to B$ is proper. Pull
+it back to $Z$ and denote the specialization cone of the pulled-back
+integrand (first-end $K$ times the ordered Satake kernel) by $\mathcal E$.
+The map $\widetilde Z\to Y_1$ is smooth at the unique point over $z$,
+since the ordered leg derivative $d\rho^*\xi$ is nonzero. Thus on
+$\widetilde Z$ the pullback of the ordered Hecke transform is ULA
+near that point by the Hecke property. By proper base change, first
+for convolution and then for the finite ordering map, the fibre $H_z$
+of $H\times_B Z$ satisfies
+\begin{equation}\label{fullzero}
+                 R\Gamma(H_z,\mathcal E|_{H_z})=0.
+\end{equation}
+
+\emph{The local summand.}
+Let $W=\Gamma\times_B Z$ and $\widetilde W=W\times_D\widetilde D$.
+Write $\mathcal E_0=\Delta_W(h_0^*K)$, suppressing a lisse line
+and a shift. Étale locally the ordered integrand on $\widetilde W$
+is the pullback of $h_0^*K$ up to this normalization. In the framed
+charts below the line is the top constant sheaf up to the normalizing
+twist. A local trivialization also suffices, working over the strict
+henselization of $W$ at $(h_*,z)$, whose finite inverse image has
+one closed point.
+For the finite map $\pi:\widetilde W\to W$, the constant sheaf is
+a direct summand of $R\pi_*k_\ell$. Indeed the invariant summand
+for the permutation action is the constant sheaf by inspection on
+geometric fibres. These fibres are single orbits on geometric points
+and higher direct images vanish. Averaging is allowed in $k_\ell$,
+also when $p$ divides $d!$. The projection formula and proper
+compatibility of $\Delta$ now make $\mathcal E_0$ a local direct
+summand of the direct image of the ordered cone. The splitting
+is made \emph{before} applying $\Delta$. No assertion about the
+permutation action on the full Satake kernel is needed.
+
+\emph{Support.}
+In the fibre over $z$, near $h_*$, $\mathcal E_0$ vanishes where
+$W\to Y_0$ is smooth. In $\Gamma\times_B(M'\times\A^c)$ this is
+the hypersurface $F=0$ in an ambient scheme smooth over $Y_0$.
+At $(h,z)$ the derivatives in $x,\zeta$ vanish. Consequently a
+necessary condition for a nonzero stalk is
+\[
+       (\theta',\xi)\big|_{\ker(dh_0)}=0,
+\]
+using the map from $\Gamma$ to $B$. Since $h_0$ is smooth, this
+condition supplies a unique $\theta_0$ with
+$(\theta_0,-\theta',-\xi)$ conormal. It varies algebraically on
+the locus in question by the exact sequence of differentials.
+That locus therefore maps by a section into the fibre of \eqref{out}.
+The latter has zero tangent space at $\nu$, so $h_*$ is isolated
+in the locus. This uses the full $\xi$.
+
+To see precisely why the local summand vanishes, use the natural
+map from costalk to stalk at a closed point of a fibre. For the
+global ordered cone it factors through \eqref{fullzero}, hence is
+zero. This map is preserved under étale localization at a point
+with the same geometric residue field, by excision. On the fibre
+over $z$, passage from the ordered local chart to the unordered one
+merely removes a finite one-point thickening, so the map is still
+zero there. For the local direct summand $\mathcal E_0|_{W_z}$ the
+map is an isomorphism by the support just proved. Its stalk at
+$(h_*,z)$ is therefore zero. This avoids extending an idempotent
+from the top stratum to a compactification.
+
+\emph{Recovering the original test.}
+Take étale coordinates $x_i$ on $Y_0$ and put
+$s_i=x_i(x(m))-x_i(h_0(h))$ on $\Gamma\times_B(M'\times\A^c)$.
+Near $(h_*,z)$ the equations $s_i=0$ define the graph of the
+immersion, with $\zeta$ free. Thus
+\[
+            F=f(h_0(h))+\sum_{i=1}^n r_i s_i
+\]
+for regular functions $r_i$. Along $s=0$, differentiation in $x$
+identifies $r$ with the coordinate vector of
+$df-\sum_j\zeta_j d_xg_j$. It vanishes at our point.
+On $s=0$ the coordinates $(h,\zeta)$ parametrize $N^*\Gamma$
+by the conormal basis $dg_j$. With $h_0$ fixed, the differential
+of $r$ is the negative of the differential of the incoming cotangent
+coordinate. Lemma~\ref{subm} makes it surjective on these directions.
+Also the $s_i$ are independent over $\Gamma\times\A^c$.
+Consequently $(h_0,r,s)$ is smooth at the point, of relative
+dimension $d$. There is no need to use the leg itself for the $d$
+free coordinates. Smooth pullback from the hypersurface
+$f+\sum r_is_i=0$ and quadratic stabilization
+\cite[Lemma 9.10]{II} identify the zero stalk just obtained with the
+claimed stalk up to $(-n)[-2n]$.
+\end{proof}
+
+\section{The local chart and its conormal equations}
+Fix a dominant integral cocharacter $\lambda$ of $G$. Our convention
+writes a modification from a fixed first bundle to the second as the
+lattice $gG[[t]]$, in the affine Grassmannian description. If the
+chosen Hecke convention is opposite, use the representation with
+highest weight $-w_0\lambda$. We use $d$ successive steps of this
+type, $d=1$ or $p$. Put $a=d\langle2\rho_G,\lambda\rangle$, where
+$2\rho_G$ denotes the sum of the positive roots.
+
+\begin{lem}\label{chart}
+At any modification of relative position $d\lambda$ at $u$, the
+first two chart conditions hold, for suitable framed charts. With
+either end fixed, the local unordered model is given by
+\begin{equation}\label{orbit}
+                 L^+G\cdot P(t)^\lambda ,
+       \qquad P(t)=t^d-e_1t^{d-1}+\cdots+(-1)^d e_d ,
+\end{equation}
+using $-\lambda$ at the reverse end, and where $P$ cuts out the
+moving divisor. Here $L^+G$ means integral loops along that divisor.
+\end{lem}
+\begin{proof}
+We describe a chart, so no global quotient assertion for \eqref{orbit}
+is needed. Use a local étale coordinate $t$ centred at $u$ and the
+elementary symmetric functions $e_i$ on the legs. The formal
+neighbourhood of the divisor is obtained from the completion of the
+coordinate line along $P$. This follows by étaleness at the one point,
+shrinking the base of the divisor as needed. Trivialize the incoming
+bundle there. Equivalently choose the trivialization to sufficiently
+high jet order since poles are bounded. Such choices exist étale
+locally on the smooth base, by smoothness of the finite jet torsors.
+We use the usual gluing of modifications on the punctured formal
+neighbourhood, as in \cite[\S8.2]{II} and \cite{Zhu}.
+
+At $P=t^d$, after an integral change of frames, our point is
+$P^\lambda$. Translate on the left by an ordered product of root
+elements $x_\alpha(v_\alpha(t))$, for
+$b_\alpha=\langle\alpha,\lambda\rangle>0$, with
+$\deg v_\alpha<d b_\alpha$. At the origin of this $a$-dimensional
+space the differentials give a basis of
+\[
+  \fg[[t]]\big/\big(\fg[[t]]\cap\Ad(t^{d\lambda})\fg[[t]]\big),
+\]
+by root-space decomposition. Integral translations allow any given
+point on that orbit. On the ordered base replace $P^\lambda$ in
+the $i$th intermediate lattice by
+$\big(\prod_{j=1}^i(t-t_j)\big)^\lambda$, keeping the same left
+factor throughout. This is a chain of successive top steps. Over
+the fixed first end and ordered legs, the target chain space is
+smooth of dimension $a$ by iteration of the open orbit charts.
+The tangent map is injective since composition to the final lattice
+is already injective on our $a$ parameters. Hence the map to chains
+is étale there. This also proves smoothness over the second end
+and divisor, since the ordered chain space is smooth over that end
+and the legs. In detail, the fibre differential over fixed divisor
+is surjective, the source and target are smooth over $D$, and the
+relative Jacobian criterion applies. The same reasoning with the
+ends reversed gives the inverse-orbit coordinates when the other
+end is fixed.
+
+For clarity, the coordinates can be used for arbitrary integral
+translates in an infinitesimal calculation. Near the identity a
+loop factors by the big cell into the unipotent radical for positive
+$b_\alpha$ and the opposite parabolic (including the zero roots).
+The latter stabilizes $P^\lambda$. In the positive radical one
+successively reduces the root coordinates modulo $P^{b_\alpha}$,
+right multiplying by stabilizer elements, in order of increasing
+height. The corrections in later coordinates come from strictly
+higher roots. Monic division gives representatives of degree
+$<db_\alpha$. The same calculation at the reverse end uses the
+opposite radical. Thus one may calculate the germ with actual
+matrices of loops, changing either frame by integral loops. These
+operations only require bounded jets.
+
+Choose a large framing divisor $Q$ away from $u$ as in
+\cite[Lemma 9.6, Step 1]{II}, using a pole bound for the composite
+modification. A framing at one end transports uniquely to the other.
+Take étale charts of the spaces of framed bundles at the two ends.
+At fixed framed ends and divisor an infinitesimal change of the
+identification off the divisor would be a section of
+$\Hom(V(E_0),V(E_1))(m[u]-Q)$ for a faithful representation $V$
+and a sufficiently large pole bound $m$. This space vanishes by
+choice of $Q$. The injectivity into final lattices then gives
+unramifiedness into $Y_0\times B$. Étale locally we can factor
+through a closed immersion into an étale neighbourhood of that
+product, giving $\Gamma\subset M'$ as required. Pulling back to
+ordered legs gives the étale chart of chains over the second end,
+since the two framings determine each other. The same construction
+allows auxiliary parameters carried unchanged at the two ends, by
+taking a product with the diagonal and making an étale base change
+as in \cite[Lemma 9.7]{II}.
+\end{proof}
+
+\subsection*{Residues and the moving divisor}
+For the rest of the geometric calculation work over the algebraically
+closed residue field $k$ and use a normalized invariant form $\kk$
+which is perfect on $\fg$ in \eqref{pairs}. Write
+$O=k[[t]]$, $L=k((t))$. If the incoming Higgs field is $a(t)\,dt$,
+a simultaneous outgoing field in the frame of $g$ is
+\begin{equation}\label{extend}
+                  a_1(t)=\Ad(g^{-1})a(t)\ \in\fg(O).
+\end{equation}
+If \eqref{extend} holds the two fields define a conormal for fixed
+divisor. For variable divisor the extra covector is determined by
+the logarithmic derivative. With one common sign convention its
+value at a variation of $g$ with first end fixed is
+\begin{equation}\label{moment}
+        \xi(\delta D)=
+        -\res_t \kk(a_1(t),g^{-1}\delta g)\,dt .
+\end{equation}
+Changing the convention negates every leg functional below. These
+formulas follow by taking the difference of the two transition
+cocycles on the punctured disc and applying Serre duality. More
+explicitly, away from the disc the paired terms cancel. The difference
+on the puncture in the second frame is represented by $g^{-1}\delta g$.
+Changes of integral frames pair to zero residue by \eqref{extend}.
+For a fixed divisor the tangent vectors in \eqref{orbit} arise from
+left and right integral changes, so the expression factors through
+the tangent space of $D$.
+
+We will also use the necessary equations over $k[\epsilon]/(\epsilon^2)$
+when \eqref{out} is held fixed. Then $g$ varies at fixed divisor
+and fixed second end. The prescribed $a_1$ must extend back, and
+\eqref{moment} holds with the same prescribed $\xi$, evaluated on
+\emph{all} variations with the first end fixed at the resulting
+modification. Indeed annihilation of the latter directions for
+fixed divisor tests the polar part of $\Ad(g)a_1$ by residues
+against $\fg(O)$. Vanishing is precisely integrality, and testing
+the remaining directions gives \eqref{moment}. This argument uses
+free modules of finite jets and so is valid over the dual numbers.
+The additional incoming covector, if it exists, is unique by
+smoothness of $h_0$. We can therefore prove \eqref{out} just by
+eliminating such variations of $g$.
+
+\begin{lem}[Directions outside a Levi]\label{normal}
+Suppose $M$ is a Levi, $g\in M(L)$ and both fields in
+\eqref{extend} lie in $\fm(O)$. Write $\fg=\fm\oplus\fr v$
+with $\fr v$ the sum of the other root spaces. Suppose that
+$\ad(a(0))$ is invertible on $\fr v$. A tangent vector in the
+kernel of \eqref{out} is tangent to the $M$-orbit of modifications.
+\end{lem}
+\begin{proof}
+Put $\Lambda_0=\fg(O)$, $\Lambda_1=\Ad(g)\fg(O)$,
+$I=\Lambda_0\cap\Lambda_1$. Variations at the fixed second end
+and divisor are $\Lambda_1/I$ in the common frame. Extension back
+to first order requires $[a,v]\in\Lambda_0$ for a representative
+$v\in\Lambda_1$, by differentiating the change of lattice. The
+splitting into $\fm$ and $\fr v$ respects both lattices and $I$.
+On the second summand $\ad(a)$ preserves both lattices and has
+determinant a unit, computed on the first. Hence its inverse preserves
+both as well. Thus $v_{\fr v}\in I$. The remaining quotient is
+exactly the tangent of the $M$-orbit by the same integral-loop
+description. This uses no nondegeneracy on the centre of $M$.
+\end{proof}
+
+\section{Reduction to a single matrix block}
+Here $G$ is simply connected of one of the types in \eqref{pairs}.
+The simple coroots form a basis and the Cartan matrix has determinant
+$3,2,1$ respectively for $E_6,E_7,E_8$. Our form is normalized
+by squared root length two. On the torus it is the Cartan matrix,
+and opposite root vectors have unit pairing. In particular it is
+perfect on $\fg$, and on the full Lie algebra of a standard Levi.
+
+Consider a Higgs field regular everywhere on a geometric fibre and
+nonnilpotent somewhere. Select a smooth component open in $U$ on
+which nonnilpotence holds, with coordinate differential trivializing
+the dualizing sheaf. Conjugate the value at a point into a Borel.
+For this standard step the incidence map from the bundle of Borel
+Lie algebras is proper and contains the dense regular semisimple set
+in its image. Density follows by differentiating conjugation at a
+toral vector off the finitely many root hyperplanes. Writing the
+value as a toral vector plus positive roots, remove the components
+with nonvanishing root value by root conjugations in increasing
+height. The result is $h+n$, with $0\ne h\in\ft$, $n$ nilpotent and
+$[h,n]=0$.
+
+\begin{lem}\label{levi}
+The roots vanishing on $h$ form a Levi root system. After Weyl
+conjugation let $I$ be its simple nodes and $M$ its Levi. Either
+some integral cocharacter central in $M$ has nonzero pairing with
+$h$, or the following hold.
+\begin{enumerate}
+\item There is exactly one component of $I$ of type $A_{p-1}$.
+In the simple coroot basis $h$ is supported on this component,
+and its coefficient on either end node is nonzero.
+\item There is a dominant cocharacter $\lambda$ whose pairing with
+one chosen end node of this component is $1$, with the other roots
+of the simple system $I$ is zero, and with every simple root outside
+$I$ is strictly positive.
+\end{enumerate}
+\end{lem}
+\begin{proof}
+Choose a rational basis of the span of the vanishing roots from
+among those roots. Their integral span is the root lattice of the
+root system generated by their reflections, since each reflection
+changes a root by an integral multiple of its own root. The Gram
+determinant is a product of simply laced Cartan determinants. In
+ranks at most $6,7$ for $p=5$ and at most $7,8$ for $p=7$, the
+only irreducible factor with determinant divisible by $p$ is
+$A_{p-1}$ and there is room for at most one such factor. Hence
+$p^2$ does not divide this determinant. The index in the saturation
+has square dividing the determinant, by integrality of the root
+pairing. Every root in the rational span thus vanishes on $h$,
+by clearing denominators prime to $p$. A rational cocharacter
+annihilating this span and avoiding all other root hyperplanes
+can be moved to the closed dominant chamber. This proves the
+Levi assertion.
+
+Let $V_I$ be the span of the simple coroots in $I$. The centre of
+$\fm$ is its orthogonal $V_I^\perp$ in $\ft$ and the central
+cocharacters span it after differentiation, since the Cartan
+determinant of $G$ is prime to $p$. In case of zero pairing we
+have $0\ne h\in V_I\cap V_I^\perp$. The same determinant calculation
+puts $h$ on the unique singular component. On the path of $p-1$
+nodes the kernel is generated by $(1,2,\ldots,p-1)$ in order.
+
+Choose the first node of that path. Multiply its ambient fundamental
+coweight by an integer divisible by $\det C_G$ and congruent to $1$
+modulo $p$. This lies in the coroot lattice. On the path its
+difference from the first fundamental coweight of the path is a
+coroot combination because the index there is $p$. Subtract that
+combination. It has zero pairing on the other components of $I$.
+Finally add a large multiple of the sum of the omitted fundamental
+coweights times $\det C_G$. This gives the stated $\lambda$.
+\end{proof}
+
+We choose the point $u$ so that the centralizer of the toral part
+has smallest dimension on the selected component open. The dimension
+in question is the multiplicity of zero as a root of the characteristic
+polynomial of the adjoint operator. Indeed $\ad(n)$ is nilpotent
+and commutes with $\ad(h)$. Thus this minimum holds on a nonempty
+open. The operator $\ad(h+n)$ is invertible on $\fr v$. The map
+$G\times^M\fm\to\fg$ is étale here by the differential
+$(v,b)\mapsto[v,h+n]+b$ on $\fg/\fm\oplus\fm$.
+After passing to an étale neighbourhood and trivializing the
+$M$-torsor we can therefore take the whole field $a$ in $\fm$,
+with adjoint action invertible off $\fm$. At each nearby geometric
+point its toral part after $M$-conjugation is central in $\fm$.
+Indeed the multiplicity of zero is $\dim M$ and it is all contributed
+by $\fm$. We can move $u$ again in this neighbourhood. This choice
+is made on an open of the curve before taking a formal disc.
+
+If the first alternative of Lemma~\ref{levi} holds at any such
+point, use $d=1$, with a central cocharacter in $M$ pairing
+nontrivially with $h$. One may use a multiple of an omitted
+fundamental coweight by $\det C_G$. For $g=t^\lambda$ equation
+\eqref{extend} holds, \eqref{moment} gives the required nonzero
+leg covector, and Lemma~\ref{normal} leaves no variations since the
+cocharacter is central in $M$. This proves all chart conditions.
+
+\subsection*{The singular component}
+In the second alternative use $\lambda$ from Lemma~\ref{levi}.
+There is a homomorphism
+\[
+                       \iota:\GL_p\longrightarrow M
+\]
+which is the pinned $\SL_p$ of the path on the derived subgroup
+and takes $\diag(z,1,\ldots,1)$ to $\lambda(z)$. This follows by
+the semidirect product decomposition using this section of the
+determinant. The prescribed conjugation agrees on all pinned root
+groups. Here the derived subgroup of the standard Levi in a simply
+connected group has simply connected factors, also seen from its
+coroot basis. The other factors commute with $\iota$. On the torus
+the resulting cocharacter map contains the path coroots and
+$\lambda$.
+
+Define the matrix $A$ by
+\begin{equation}\label{pull}
+           \Tr(AZ)=\kk(a,d\iota(Z)),\qquad Z\in\fr{gl}_p .
+\end{equation}
+The trace pairing on all matrices is perfect, including in
+characteristic $p$. The map $a\mapsto A$ is equivariant for
+$\GL_p$ and sends $d\iota(Z)$ to $Z$ for $Z\in\fr{sl}_p$.
+For the latter assertion check opposite root vectors and each
+simple coroot paired with all diagonal matrices, using the prescribed
+root pairings of $\lambda$. This checks the scalar direction inside
+$\fr{sl}_p$ as well. The difference
+$\Ad(\iota(g))a-a$ lies in $d\iota(\fr{sl}_p)$ for $g\in\GL_p(L)$.
+Indeed the quotient of $\fm$ by the Lie algebra of this factor has
+trivial action, as one sees on the torus and root subgroups. The
+difference is thus recovered integrally from $gAg^{-1}-A$. In
+particular integrality and commutation tests on this block are
+valid for the full field. At fixed divisor, the variations inside
+$M$ are exactly those on the block. For the diagonal representative
+they are the root coordinates of the path with positive (or reversed
+negative) pairing with $\lambda$. All those root groups are carried
+isomorphically by $\iota$. Integral changes of frames give the same
+assertion at our chosen representatives.
+
+A central toral part gives a scalar in \eqref{pull}, equal to
+$c=\kk(h,d\lambda)$ at $u$. It is nonzero by the end coefficient of
+$h$. The nilpotent part in the path is regular. To see this directly,
+put $n$ in the nilradical of a Borel of $M$. If a simple component
+vanishes, the Borel orbit is contained in the corresponding proper
+linear hyperplane of that nilradical. Its infinitesimal stabilizer
+would have dimension at least $\rank G+1$, contradicting regularity
+of $a$. Thus on the path we have one Jordan block. The same
+regularity holds throughout the chosen open. After shrinking again,
+$A$ is cyclic with
+\begin{equation}\label{b}
+                   \det(y-A)=y^p-b,\qquad b(u)=c^p\ne0 .
+\end{equation}
+This identity holds on the reduced étale open, since the toral part
+is scalar at every geometric point. Cyclicity lifts from the residue
+field by using the first $p$ iterates of a cyclic vector. No choice
+of a $p$th root of the function $b$ has been made.
+
+\section{A moving eigenline or a collision}
+We now verify \eqref{out} and the leg condition. The differential
+$ db $ in this section is on the étale curve open, in the chosen
+trivialization of the dualizing line. Changing that trivialization
+multiplies $b$ by a $p$th power and preserves the dichotomy.
+
+\subsection{The case $db\ne0$ generically}
+Move $u$ so that $b(u)\ne0$ and $b'(u)\ne0$. Write $c^p=b(u)$
+in $k$ and $B(t)=b(t)-b(u)$. In a cyclic basis $v_i$ for $A-c$
+one has
+\[
+ (A-c)v_i=v_{i+1}\ (i<p),\qquad (A-c)v_p=B(t)v_1.
+\]
+Use one modification, replacing $v_1$ by $t v_1$ and leaving the
+other basis vectors fixed. We apply $\iota$ to this description.
+The displayed equations show integrality, since $B(0)=0$. The
+outgoing $A_1(0)-c$ is a single Jordan block. Its chain starts at
+$v_2$, runs to $v_p$, and ends at $B'(0)\cdot (t v_1)$ modulo
+$t$ in the new lattice.
+
+At the fixed second end the reverse modifications of the block
+are given by lines $\ell$ in the fibre of the second lattice $L_1$.
+For $L_0\supset L_1$ the line is $tL_0/tL_1$. Conversely one
+adjoins $t^{-1}$ times a lift of a generator. This description
+holds over dual numbers. The extension test forces $\ell$ to be
+invariant under $A_1(0)$, and the leg functional is the eigenvalue
+on $\ell$ times the coordinate differential. For the latter
+assertion, take a frame of $L_1$ adapted to $\ell$ and use the
+matrix $\diag(t-x,1,\ldots,1)$ to vary the leg at fixed first
+lattice, in the associated frames. Equations \eqref{moment} and
+\eqref{pull} give just its first diagonal pairing at $t=0$.
+At our point this value is $c\ne0$.
+
+Now hold \eqref{out} fixed. By Lemma~\ref{normal} it suffices to
+consider the variations of the line. The eigenvalue must stay
+\emph{equal to $c$ over the dual numbers}. Hence the line lies in
+the fixed free rank-one kernel of $A_1(0)-c$, and is constant.
+This proves injectivity. If $B'(0)=0$ the chain would break and
+the kernel would have dimension two. This explains the different
+test in the next case.
+
+\subsection{The case $db=0$}
+In a formal parameter all exponents of $b$ are divisible by $p$,
+so $b=h(t)^p$ in $k[[t]]$. Write $h(t)=c+\sum_{i\ge1}h_it^i$
+with $c\ne0$. Cyclicity of $A-h(t)$ gives an integral frame with
+\[
+                       A(t)=h(t)\,1+N
+\]
+for a constant regular nilpotent matrix $N$ of size $p$. Choose
+$r\in k$ different from $h_1$. In the commutative ring $k[N]$ set
+\begin{equation}\label{inv}
+            X=\psi(N),\qquad
+            \psi=\big(rT-h(T)+c\big)^{\langle-1\rangle},
+\end{equation}
+where the superscript denotes compositional inverse at zero.
+The inverse exists by successively solving for each coefficient
+with linear coefficient $r-h_1$. We only need it modulo $T^p$.
+Then $X$ is regular nilpotent since it is $N$ times a unit,
+and
+\begin{equation}\label{stationary}
+                   N+h(X)=c\,1+rX .
+\end{equation}
+
+Use $d=p$ and the modification
+\[
+                  g=\iota(t\,1-X).
+\]
+Its elementary divisors on the block are $(t^p,1,\ldots,1)$, by
+a cyclic basis for $X$. It is in the open relative position
+$p\lambda$. It commutes with the field by \eqref{pull}, since $X$
+is a polynomial in $N$. In these frames $a_1=a$, in particular
+$A_1=A$.
+
+\begin{lem}[Matrix coordinates]\label{matrix}
+In the block, at either fixed end, variations of the modification
+and divisor at this point are parametrized by matrices $X'$ near
+$X$ with divisor $\det(t\,1-X')$. A representative at the incoming
+end is $t\,1-X'$ and the reverse representative at the outgoing
+end is $(t\,1-X')^{-1}$.
+\end{lem}
+\begin{proof}
+At fixed incoming end the quotient of the free lattice by the
+modified lattice has dimension $p$, and the constant basis maps
+to a vector space basis by the presentation $t\,1-X$. This is
+open on deformations. In that basis multiplication by $t$ gives
+$X'$ and the kernel is generated by the columns of $t\,1-X'$.
+Indeed polynomial division by this monic matrix successively
+reduces to constant vectors, also in the completion for Artinian
+deformations since $X'$ is then nilpotent. Its determinant gives
+the divisor, and having a unit minor of size $p-1$ is open, so
+the quotient is cyclic as a module on the divisor. Conversely
+such presentations lie in \eqref{orbit}, by elementary row and
+column operations with that minor. At fixed outgoing end take
+the dual of the superlattice description, replacing $X'$ by its
+transpose. This proves the reverse chart. On mapping to $M$ the
+fixed-divisor root coordinates are preserved as proved after
+\eqref{pull}. The divisor coordinates are preserved as well.
+Equivalently the characteristic polynomial map at a cyclic matrix
+is smooth by the companion matrix section after a constant change
+of basis. Its fibre dimension is $p^2-p$, the dimension for the
+block in \eqref{orbit}.
+\end{proof}
+
+Consider the functional on the divisor at $P=t^p$ given by
+\begin{equation}\label{xi}
+                   \xi=c\,de_1-r\,de_2 .
+\end{equation}
+It pulls back on ordered legs to $c\sum_jdt_j\ne0$. Restricting
+instead to the small diagonal would give zero. For a matrix $X'$
+over a dual number algebra with characteristic polynomial $t^p$,
+the pullback evaluated on $H=\delta X'$ is
+\begin{equation}\label{e2}
+            \Tr((c\,1+rX')H).
+\end{equation}
+Indeed $e_1=\Tr X'$ and
+$2e_2=(\Tr X')^2-\Tr((X')^2)$, and $\Tr X'=0$ here.
+
+Writing $A_1(t)=\sum_{j\ge0}A_{1,j}t^j$, the right hand side of
+\eqref{moment} in the matrix chart is
+\begin{equation}\label{moment-x}
+ \res_t\Tr\big(A_1(t)(t\,1-X')^{-1}H\big)\,dt
+       =\Tr\left(\left(\sum_{j\ge0}A_{1,j}(X')^j\right)H\right).
+\end{equation}
+For this calculation first choose the representative
+$(t\,1-X')^{-1}$ at the \emph{fixed outgoing} end. It specifies
+a frame at the resulting incoming end. In those frames use
+$t\,1-X'-\delta X'$ to test movements at that \emph{fixed incoming}
+end. This is why the coefficients on the right stay those of
+the prescribed outgoing field as we test the kernel of \eqref{out}.
+The formula follows by the logarithmic derivative of the group
+homomorphism $\iota$ and the finite geometric expansion of the inverse.
+At $X$ the equality of \eqref{e2} and \eqref{moment-x} follows from
+\eqref{stationary}. Since the field extends, the functional factors
+through the divisor. All divisor directions occur by Lemma~\ref{matrix}.
+This proves \eqref{xi} on the full chart.
+
+If \eqref{out} is fixed to first order, Lemma~\ref{normal} and
+Lemma~\ref{matrix} reduce the tangent to $X'=X+\epsilon D_1$ with
+fixed characteristic polynomial $t^p$. The tests \eqref{e2} and
+\eqref{moment-x} must agree on \emph{arbitrary} $H$, including
+those which move the divisor. Since the trace pairing is perfect,
+\[
+                 N+h(X')=c\,1+rX'.
+\]
+The coefficient of $\epsilon$ gives
+\begin{equation}\label{der}
+ (r-h_1)D_1=\sum_{j\ge2}h_j
+              \sum_{i=0}^{j-1}X^iD_1 X^{j-1-i}.
+\end{equation}
+This sum is finite. Equivalently one may truncate $h$ at degree
+$p-1$ before differentiation because $(X')^p=0$. Left and right
+multiplication by $X$ are commuting nilpotents. The operator on
+the right is in the nilpotent ideal they generate in their
+commutative algebra, while $r-h_1$ is a unit. Hence $D_1=0$.
+This proves \eqref{out} without assuming that $D_1$ commutes
+with $X$.
+
+\section{The canonical test and arithmetic conclusion}
+
+\begin{prop}\label{regular}
+For \eqref{pairs}, in the setting of the test of Section 2, let
+$Y\to\cB$ be any separated smooth chart of finite presentation.
+Let $y\in V(f)_s$ for a function on $Y$. Suppose that $df_y$
+either does not descend to a Higgs field, or descends to one which
+is everywhere regular and is nonnilpotent somewhere. Then
+$(\Delta_{V(f)}K)_y=0$, using pullback to the chart.
+\end{prop}
+\begin{proof}
+In the first case the hypersurface is smooth over $\cB$ near $y$,
+so this follows from ULA. In the second case choose the point $u$
+on a component where the field is nonnilpotent, as above. All
+choices are over the algebraically closed residue field. The
+characteristic-zero version follows already from \cite[Theorem
+9.2]{II}. In \eqref{pairs} the central modification, the single
+cyclic modification or the collision gives the required conormal
+vector. Use Lemma~\ref{chart} for a framed chart. To handle the
+given chart pull it back along the framing torsor and take a common
+étale neighbourhood, étale over a product of the framed chart
+with affine space since the original chart is smooth over $\cB$.
+Carry the affine parameters unchanged as in Lemma~\ref{chart}.
+The conormal of the diagonal projects isomorphically on either
+cotangent factor, so \eqref{out} remains injective on tangents.
+Proposition~\ref{isolate} applies to the pulled-back function.
+Smooth pullback of $\Delta$ recovers the original stalk. Geometric
+points with larger residue fields can equally be treated by
+geometric extension of the valued base as in the valuative test,
+or by checking the closed points on each finite type chart.
+\end{proof}
+
+\begin{cor}\label{canonical}
+In the mixed-characteristic construction of \cite{II} for
+\eqref{pairs}, the chart of Lemma 9.14 there may be chosen so that
+for every perfect coefficient the ULA conclusion of Corollary 9.11
+there holds on the chart away from the canonical section.
+\end{cor}
+\begin{proof}
+First check the nilpotent geometry used in that construction.
+The integral base of \cite[\S4, Proposition 4.4.1]{Riche} inverts
+only the primes which are not very good for the simply connected
+factor. In all four cases $p$ is very good. Hence the principal
+nilpotent has a smooth commutative centralizer over the required
+base. The weight spaces of its Lie algebra for the principal
+grading have their characteristic-zero ranks by flatness and the
+torus decomposition over that connected localization. Therefore
+the proof of \cite[Proposition 9.12]{II} goes through over this
+base. Explicitly the Lie algebra after twisting by the canonical
+bundle construction is $\bigoplus_i\Omega^{-m_i}$, with $m_i$
+the exponents and $\Omega$ the dualizing sheaf. Positivity on
+every component kills $H^0$, and $H^2$ vanishes on a curve. The
+regular nilpotent germ, described by torsors under the centralizer,
+is smooth with tangent $H^1$ of that sum. The same vanishing of
+the tautological form as in that proposition makes the germ
+Lagrangian. Since $2$ is a unit, \cite[Lemmas 9.13--9.14]{II}
+give the homogeneous chart and function with isolated transverse
+intersection at the section.
+
+There is one further shrinking. The condition on $df$ that it
+descend to a Higgs field is closed on the chart, being vanishing
+on the relative tangent directions over the bundle stack. On
+this locus the field is a family. Failure of regularity somewhere
+is closed by properness of the family of curves, using the open
+minimum-rank centralizer condition in the Lie algebra. This bad
+locus misses the canonical section. It is invariant under changes
+of framing and fibre scaling in the homogeneous action. On the
+affine chart one can remove it by inverting an invariant element
+equal to one on the section, taking the weight-zero part as in
+\cite[Lemma 9.14]{II}. This is done over the original local base
+and preserves the rational section. On the resulting chart every
+descending differential is everywhere regular.
+
+Now apply the valuative criterion \cite[Corollary 3.10]{HS} to
+the map given by $f$ to the relative affine line. After any rank-one
+test with coordinate $z$ in the valuation ring, the tested family
+is the hypersurface $f-z=0$. Its relative differential is that of
+$f$. Away from the section the graph misses the nilpotent cone.
+The Hecke property holds on the entire family by
+\cite[Theorem 8.8]{II}. Apply Proposition~\ref{regular} or the
+characteristic-zero result, as appropriate for the closed point
+of the test. This proves the assertion, including tests with
+varying characteristic. The same open works for all coefficients.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{main}]
+For the simply connected simple groups of \eqref{pairs} let the
+parameter be elliptic. We specify the use of \cite{II} to make
+the dependence on its hypotheses explicit.
+
+\begin{enumerate}
+\item Use the involuted parameter of \cite[\S12]{II}. Its compact
+image has finite wild images. Indeed in a faithful representation
+the image is contained in a finite coefficient extension, preserves
+a lattice and has an open pro-$\ell$ subgroup. Finiteness of the
+coefficient extension also follows by applying Baire's theorem
+to the countably many closed subgroups cut out by finite coefficient
+extensions and taking finitely many cosets of an open one.
+The profinite lifting theorem of \cite{Wild} therefore gives the
+conclusion of \cite[Theorem 7.1]{II}, including the original
+residue field, the one branch divisor and the geometric image.
+Use the reduced generic branch divisor and its schematic closure.
+The subsequent auxiliary curve and smoothing constructions of
+\cite[\S7]{II} use this conclusion. Their divisions by auxiliary
+degrees use degrees chosen prime to the characteristic.
+\item The geometric generic fibre is in characteristic zero.
+Use \cite[\S\S6,8]{II} for the family with Frobenius and Hecke
+structure. For the calculation of the generic microstalk,
+\cite[Proposition 9.16]{II} applies, since our additional shrinking
+does not change the germ. The special-fibre input to the comparison
+in \cite[Proposition 10.9]{II} is precisely Corollary~\ref{canonical}.
+The sign change by a square in Lemma 10.5 there and the comparison
+of the anti-invariant part use $p\ne2$, true here. Thus Proposition
+10.9 gives nonzero Frobenius trace at a rational bundle.
+\item The trace and excursion calculation of \cite[\S\S11--12]{II}
+now applies on the original curve. In particular the involution
+in Corollary 11.13 there cancels the initial change of parameter,
+up to conjugacy. The nonzero cuspidal excursion summand follows as
+in the proof of Theorem 12.2 there. The characteristic uses
+specified in Remark 12.5 there have been replaced, including the
+regular germ and odd-characteristic checks above.
+\end{enumerate}
+
+For the other simple factors use \cite{III} for all classical
+types and \cite{II} for the remaining exceptional types in its
+range. For a semisimple group pass from these simply connected
+factors through the central isogeny as in \cite[\S\S10,13.1]{I}.
+For a reductive group pass first to the minimal Levi of the
+parameter. Its projection to the dual of the derived subgroup is
+elliptic by minimality. The semisimple result there and
+\cite[Lemma 10.7]{I} give a cuspidal joint eigenfunction on the
+Levi, including the central character. If the Levi is proper,
+\cite[Theorem 12.1]{I} supplies a noncuspidal joint eigenfunction
+on $G$. This transfer does not require a bound for the ambient
+group. Finally apply \cite[Proposition 10.5, Corollary 6.14 and
+\S13]{I} for the specified central lattice and necessity of the
+central character condition.
+\end{proof}
+
+\section*{What can be checked separately}
+The essential new tests are \eqref{out}, the use of the local
+summand in Proposition~\ref{isolate}, the two choices of frame
+in \eqref{moment-x}, and the restriction to the regular germ in
+Corollary~\ref{canonical}. The executable checks cover algebra
+inside these tests. The accompanying Lean files prove the
+nilpotent inversion, its two-sided linearization, the implication
+from maximality and outgoing injectivity to incoming surjectivity,
+and the kernel calculation for the cyclic chain. The finite
+checks enumerate standard Levi diagrams and test the derivative
+with arbitrary matrix directions. The algebraic geometry,
+sheaf operations and arithmetic deductions require separate review.
+
+\begingroup\small
+\begin{thebibliography}{99}
+\setlength{\itemsep}{2pt}
+\bibitem{I} B. Hu, \href{https://hexagonmath.org/pdf/2611.00398v1}{Automorphic realization of Langlands parameters for split groups over global function fields, I. Arithmetic foundations and the main theorems}, preprint, 12 November 2026.
+\bibitem{II} B. Hu, \href{https://hexagonmath.org/pdf/2611.00399v1}{Part II. The geometric construction}, preprint, 12 November 2026.
+\bibitem{III} B. Hu, \href{https://hexagonmath.org/pdf/2611.00402v1}{Part III. Classical groups}, preprint, 12 November 2026.
+\bibitem{HS} D. Hansen and P. Scholze, \href{https://arxiv.org/abs/2109.06766}{Relative perversity}, Commun. Amer. Math. Soc. 3 (2023), 631--668.
+\bibitem{Riche} S. Riche, \href{https://arxiv.org/abs/1411.3112}{Kostant section, universal centralizer, and a modular derived Satake equivalence}, Math. Z. 286 (2017), 223--261.
+\bibitem{Zhu} X. Zhu, \href{https://arxiv.org/abs/1603.05593}{An introduction to affine Grassmannians and the geometric Satake equivalence}, in Geometry of Moduli Spaces and Representation Theory (2017).
+\bibitem{Wild} \href{https://github.com/arhancanli/langlands-research/blob/3723d09/claims/wild.pdf}{Lifting wild local systems}, companion research draft, 22 December 2026, Theorem 1.
+\end{thebibliography}
+\endgroup
+\end{document}

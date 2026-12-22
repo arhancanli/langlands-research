@@ -1,0 +1,6 @@
+E6 mod 5: 36 positive roots, 6 singular subdiagrams, 2 exact centralizer diagrams, orbit dimensions [202]
+E7 mod 5: 63 positive roots, 11 singular subdiagrams, 1 exact centralizer diagrams, orbit dimensions [424]
+E7 mod 7: 63 positive roots, 1 singular subdiagrams, 1 exact centralizer diagrams, orbit dimensions [328]
+E8 mod 7: 120 positive roots, 4 singular subdiagrams, 1 exact centralizer diagrams, orbit dimensions [318]
+p=5: 5 eigenline tests, 60 invertible 25-direction Jacobians, 15 excluded slopes detected, first two divisor derivatives matched
+p=7: 7 eigenline tests, 126 invertible 49-direction Jacobians, 21 excluded slopes detected, first two divisor derivatives matched
