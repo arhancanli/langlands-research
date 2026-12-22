@@ -1,8 +1,10 @@
-# Langlands status, 22 December 2026, 10:00 Dubai
+# Langlands status, 22 December 2026, 10:26 Dubai
 
 These notes distinguish research proposals from formally replayed results. See [the research scope](PROGRAM.md) and the [arithmetic literature updates](GLOBAL.md).
 
 ## New candidates for review
+
+[When Hecke operators generate the excursion algebra](claims/20261222-generation.md) proposes a classification over every fixed finite field, equivalent to acceptability of a compact form of the target. It also describes the completed Hecke algebra when several parameters have the same Hecke values.
 
 [Unramified realization and the Whittaker coefficient](claims/20261222-realization.md) proposes [realization and spherical transfer](claims/realization.pdf#page=2) for split connected reductive targets over function fields under the full-support characteristic hypotheses, at hyperspecial level everywhere. A common adjoint eigenvector detects when the vacuum Whittaker coefficient can vanish on a nonzero eigenfunction. The [normalized family](claims/realization.pdf#page=7) off that locus allows infinitesimal coefficients. The geometric inputs and the transpose convention are specified for review.
 

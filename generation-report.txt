@@ -1,0 +1,35 @@
+Lean (version 4.35.0, arm64-apple-darwin24.6.0, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)
+56a005855ea17e0b0958f73ec801ae140b0a1679
+Replaying 15145 declarations from an empty kernel at trust level 0
+Axioms [Classical.choice, Quot.sound, propext]
+PASS QV.Generation.extend_mem
+PASS QV.Generation.recover_terms
+PASS QV.Generation.generate_quotient
+PASS QV.Generation.lift_quotient
+PASS QV.Generation.local_generation
+PASS QV.Generation.low_uniform
+PASS QV.Generation.no_alternating_three
+PASS QV.Generation.low_after_three
+PASS QV.Generation.low_after_two
+PASS QV.Generation.four_translates
+PASS QV.Generation.high_generate
+PASS QV.Generation.two_subgroups
+PASS QV.Generation.two_high_reflections
+PASS QV.Generation.code_zero
+PASS QV.Generation.mirror_product
+PASS QV.Generation.rotation_stabilizer
+PASS QV.Generation.unique_mirror
+PASS QV.Generation.high_val
+PASS QV.Generation.exact_high
+PASS QV.Generation.independent_stabilizers
+PASS QV.Generation.torsion_two
+PASS QV.Generation.torsion_three
+PASS QV.Generation.axis_fixed
+PASS QV.Generation.independent_axes
+PASS QV.Generation.cancel_scalar
+PASS QV.Generation.axes_generate
+PASS QV.Generation.large_axes
+PASS QV.Generation.three_axes
+PASS QV.Generation.squares_cross
+PASS QV.Generation.split_sign
+PASS QV.Generation.even_ring

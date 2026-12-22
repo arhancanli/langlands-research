@@ -178,6 +178,12 @@ p = 3 P = 4 relative errors, short 1.4743e-9 long 2.5514e-15 wrong sign 0.63049
 p = 5 P = 6 relative errors, short 3.6999e-13 long 6.6715e-18 wrong sign 0.0023993
 p = 11 P = 12 relative errors, short 4.2703e-17 long 3.7628e-22 wrong sign 1.4293e-7
 12 regularized sample controls passed. No theorem follows from truncation.
+## check_generation.py
+G2 all subgroups of T[n] for 1 <= n <= 36 total 2574 [('single', 2491), ('three quadrics', 18), ('two lines', 65)]
+SO4 all subgroups of T[n] for 1 <= n <= 36 total 2574 [('single', 2565), ('two lines', 9)]
+G2 exterior square and both connected root kernels passed
+interpolation and simultaneous power trace recurrence passed 352 terms
+negative controls passed for cusp, missing square, split doublet
 ## check_grid.py
 Q(zeta_8) exact displacement and trace tests 144
 Extraneous T-shift fails 144 matrix tests and 141 Fourier sign tests

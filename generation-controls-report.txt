@@ -1,0 +1,5 @@
+G2 all subgroups of T[n] for 1 <= n <= 36 total 2574 [('single', 2491), ('three quadrics', 18), ('two lines', 65)]
+SO4 all subgroups of T[n] for 1 <= n <= 36 total 2574 [('single', 2565), ('two lines', 9)]
+G2 exterior square and both connected root kernels passed
+interpolation and simultaneous power trace recurrence passed 352 terms
+negative controls passed for cusp, missing square, split doublet

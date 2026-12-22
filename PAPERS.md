@@ -4,6 +4,8 @@ These are unrefereed drafts. The Lean links list selected statements. Several ar
 
 ## Global function fields
 
+The Hecke generation draft proposes an exact classification for connected reductive targets. Its local test uses simultaneous Taylor coefficients on the full collection of parameters over a Hecke character. The review guide points to the disconnected centralizer calculation, both exceptional rank-two cases and the construction of finite counterexamples.
+
 The realization paper gives a proposed unramified transfer result directly on automorphic forms. The method uses the vacuum submodule, adjoint eigenvectors and a uniform denominator. The projective-line example distinguishes dimensions of actual eigenspaces from lengths in the filtration.
 
 The joint multiplicity draft proposes a measure class and an explicit generic count for each family of pure unramified Arthur parameters. Its review guide isolates the sign computation, the use of several places in the trace formula, and generation by both families of test vectors.
@@ -18,6 +20,7 @@ The principal component draft treats the whole rational function field case in s
 
 | Manuscript | Pages | Source | Review | Lean |
 |---|---:|---|---|---|
+| [When Hecke operators generate the excursion algebra](claims/generation.pdf) | 11 | [TeX](claims/generation.tex) | [Guide](claims/20261222-generation.md) | [Theorems](generation.roots) |
 | [Unramified realization and the Whittaker coefficient](claims/realization.pdf) | 11 | [TeX](claims/realization.tex) | [Guide](claims/20261222-realization.md) | [Theorems](realization.roots) |
 | [Joint spherical multiplicities from Arthur parameters](claims/plancherel.pdf) | 15 | [TeX](claims/plancherel.tex) | [Guide](claims/20261222-plancherel.md) | [Theorems](plancherel.roots) |
 | [A global triple on the Hilbert spectrum](claims/enhancement.pdf) | 15 | [TeX](claims/enhancement.tex) | [Guide](claims/20261222-enhancement.md) | [Theorems](enhancement.roots) |

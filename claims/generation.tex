@@ -1,0 +1,400 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=29mm,top=27mm,bottom=27mm,headheight=14pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs,xcolor,fancyhdr,microtype,enumitem}
+\definecolor{ink}{HTML}{172940}
+\definecolor{teal}{HTML}{086A68}
+\usepackage[colorlinks=true,linkcolor=teal,urlcolor=teal,citecolor=teal,pdftitle={When Hecke operators generate the excursion algebra},pdfauthor={Research draft}]{hyperref}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\footnotesize\color{teal}\textsc{Langlands research}\enspace / \enspace Excursion algebras}
+\fancyhead[R]{\footnotesize\color{ink}Review draft \enspace 22 December 2026}
+\fancyfoot[L]{\footnotesize\color{ink}When Hecke operators generate the excursion algebra}
+\fancyfoot[R]{\footnotesize\color{ink}\thepage}
+\renewcommand{\headrulewidth}{0.35pt}
+\setlength{\parskip}{3pt}
+\setlength{\parindent}{1em}
+\setlist{itemsep=3pt,topsep=4pt,leftmargin=1.6em}
+\setlength{\emergencystretch}{1.8em}
+\allowdisplaybreaks[2]
+\newtheorem{thm}{Theorem}
+\newtheorem{lem}[thm]{Lemma}
+\newtheorem{cor}[thm]{Corollary}
+\newtheorem{prop}[thm]{Proposition}
+\newcommand{\A}{\mathbb A}
+\newcommand{\C}{\mathbb C}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\OO}{\mathcal O}
+\newcommand{\GL}{\mathrm{GL}}
+\newcommand{\authnote}[1]{{\small\noindent\color{teal}#1\par}}
+\newcommand{\F}{\mathbb F}
+\newcommand{\SL}{\mathrm{SL}}
+\newcommand{\SO}{\mathrm{SO}}
+\newcommand{\Sp}{\mathrm{Sp}}
+\newcommand{\cusp}{\mathrm{cusp}}
+\newcommand{\disc}{\mathrm{disc}}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\LL}{\mathcal L}
+\newcommand{\bC}{\mathcal C}
+\newcommand{\U}{\mathbb U}
+\newcommand{\Spec}{\operatorname{Spec}}
+\newcommand{\Hom}{\operatorname{Hom}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\rank}{\operatorname{rk}}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\cO}{\mathcal O}
+\newcommand{\inv}{^{-1}}
+\newcommand{\mt}{\mathfrak m}
+\newcommand{\Frob}{\operatorname{Frob}}
+\newcommand{\ch}{\operatorname{ch}}
+\newcommand{\Tr}{\operatorname{tr}}
+\newcommand{\vol}{\operatorname{vol}}
+\newcommand{\wh}{\widehat}
+\newcommand{\Lie}{\operatorname{Lie}}
+\newcommand{\Ad}{\operatorname{Ad}}
+\newcommand{\Exc}{\operatorname{Exc}}
+\newcommand{\im}{\operatorname{im}}
+\newcommand{\gr}{\operatorname{gr}}
+\newcommand{\Sym}{\operatorname{Sym}}
+\newcommand{\Rep}{\operatorname{Rep}}
+\newcommand{\Wl}{W_X}
+\newcommand{\fj}{\mathfrak j}
+\newcommand{\fc}{\mathfrak c}
+\newcommand{\ft}{\mathfrak t}
+\newcommand{\fs}{\mathfrak s}
+\newcommand{\der}{\mathrm{der}}
+\newcommand{\wt}{\widetilde}
+\newcommand{\OOg}{\mathrm{O}}
+\begin{document}
+\begin{center}
+{\Large\bfseries\color{ink}When Hecke operators generate the excursion algebra\par}
+\medskip
+{\small\color{teal}A classification in terms of the compact form of the dual group}
+\end{center}
+\authnote{Research draft for independent review, 22 December 2026. The argument uses the preprint of Gaitsgory, Lin and Reeves on the excursion algebra.}
+
+\begin{abstract}
+We propose that the global Hecke algebra surjects onto the arithmetic excursion algebra for every smooth projective geometrically connected curve over a fixed finite field exactly when a compact form of the target is acceptable. The positive direction works in every dimension. The issue beyond point separation is an invariant ring on the Lie algebra of a possibly disconnected centralizer. Interpolation in the degree of a Weil element isolates homogeneous terms of characters on this Lie algebra. We give a generation argument for all groups on the list, including $G_2$ and $\SO_4$. In the negative direction, a finite witness can be realized with full geometric image over the prescribed field. We also give a finite jet test at a single parameter and identify the rational structure in the positive cases.
+\end{abstract}
+
+\section{Statement}
+Let $k=\overline{\Q}_\ell$ with $\ell\nmid q$, let $L$ be connected reductive over $k$, and let $X$ be smooth, projective and geometrically connected over $\F_q$. We use the arithmetic excursion algebra $B_X(L)=\Exc(X,L)$ of \cite{GLR}. In the split automorphic application $L$ is the dual group. Write
+\[
+ R_X(L)= k[H(V,v):V\in\Rep(L),\ v\in |X|]\ \subset\ B_X(L),\qquad
+ H(V,v)(\sigma)=\Tr_V\sigma(\Frob_v).
+\]
+Here $V$ is finite dimensional and algebraic. We use the character normalization of \cite[\S4.3]{GLR}. These are identities in the universal algebra, before taking an image on automorphic functions.
+
+A compact group $K$ is \emph{acceptable} if two homomorphisms from any finite group into $K$ that are conjugate on each element are conjugate by a single element of $K$. Fix a compact form of $L$ using a field isomorphism $k\simeq\C$ for algebraic arguments only.
+
+\begin{thm}\label{main}
+For each fixed $q$ and $\ell\nmid q$ the following are equivalent.
+\begin{enumerate}[label=(\roman*)]
+\item $R_X(L)=B_X(L)$ for every $X$ as above.
+\item The equality holds for every such curve.
+\item For every such curve the $H(V,v)$ separate the closed points of $\Spec B_X(L)$.
+\item The compact form of $L$ is acceptable.
+\item $L_{\der}$ is a direct product of groups on the list
+\[
+ \SL_n,\quad \Sp_{2n},\quad \SO_{2n+1},\quad G_2,\quad \SO_4 .
+\]
+The empty product is allowed. This is a condition on the derived group itself, including its central quotient.
+\end{enumerate}
+In (i) one may also include smooth geometrically connected varieties with the bounded ramification convention of \cite[\S4.1]{GLR} whenever the same tensor category of sheaves is used for $L$ and the general linear targets.
+\end{thm}
+
+The equivalence of (iv) and (v) is Yu's classification \cite[Theorem 1.1]{Yu}. For these compact forms the single conjugator exists even for arbitrary source groups. Clearly (i) implies (ii) and (ii) implies (iii). We prove the remaining implications below. The quantifier on $X$ matters. On $\mathbb P^1$ the geometric fundamental group is trivial and a degree-one point already gives the class functions of $L$.
+
+For $L=\GL_n$ the algebra equality is \cite[Theorem 4.4.2(b)]{GLR}. A direct replacement of the $\GL_n$ invariant theory by a statement about free groups would have a problem even on the positive list. Yu exhibits invariant functions of two $\SO_4$ variables outside the algebra generated by class functions of individual words \cite[\S4]{Yu}. The local calculation in this paper exploits the arithmetic restriction to the Frobenius transporter of a fixed geometric system.
+\section{Global reduction}
+\subsection{The inputs from the arithmetic excursion algebra}
+We use the following results of \cite{GLR} together.
+\begin{itemize}
+\item By \S\S3.6.5, 3.7 and 4.1, $B=B_X(L)$ is a finite product of reduced finite type algebras of the form $k[JF]^J$. Here one chooses a semisimple geometric system $\rho$, writes $J=Z_L(\rho)$, and lets $F$ be a Frobenius transporter for $\rho$. The group $J$ is reductive, possibly disconnected, and acts by conjugation. The identification is restriction of functions.
+\item By \S4.2.7, the closed points are the conjugacy classes of semisimple Weil systems allowed by the category. We write them as $\sigma:\Wl\to L(k)$, with reductive Zariski closure of the image. Geometric monodromy refers to the subgroup of degree zero. We take a Frobenius lift $w_0$ of degree one.
+\item By Theorem 4.4.2(a), $B$ is finite as a module over any one local Hecke algebra. Thus $R=R_X(L)$ is of finite type and $B$ is finite over $R$. Indeed $R$ is a submodule of a finite module over a Noetherian Hecke algebra at one place.
+\end{itemize}
+Transport to $\C$ after forming the algebraic groups never asserts analytic continuity of the Weil representations.
+
+\begin{lem}\label{words}
+For every $f\in k[L]^L$ and $\gamma\in\Wl$ the function $\sigma\mapsto f(\sigma(\gamma))$ lies in $R$.
+\end{lem}
+\begin{proof}
+Characters linearly span $k[L]^L$ by the algebraic Peter--Weyl decomposition. For a character of $V$ pull the tautological one-element excursion on $\GL(V)$ back along $L\to\GL(V)$. By \cite[Theorem 4.4.2(b)]{GLR} it is a polynomial in Frobenius characters. Their pullbacks are the corresponding characters of representations restricted to $L$. Equivalently the identity holds at each closed point by composition of systems, and then in $B$ by reducedness. Composition preserves the chosen tensor category.
+\end{proof}
+
+\begin{lem}\label{compact}
+Suppose (iv) holds. For a reductive algebraic group $D$, possibly disconnected, two morphisms $a,b:D\to L$ with $f\circ a=f\circ b$ for every $f\in k[L]^L$ are $L$-conjugate.
+\end{lem}
+\begin{proof}
+Take a compact form $U$ of $D$. It is Zariski dense since its Lie algebra complexifies to $\Lie D$ and it meets every component. Conjugate the two images of $U$ separately into the fixed compact form $K$ of $L$. We use \cite[Lemmas 3.4--3.5 and Theorems 3.6--3.7]{AT}. The elements are semisimple, so equality of characters implies elementwise $L$-conjugacy. On compact images an $L$-conjugator can be replaced by its compact factor. Indeed choose a faithful realization unitary on $K$ and write the conjugator as $kp$ with $k\in K$ and $p$ positive Hermitian. If $a(u)$ and its conjugate are unitary then $p^2$ commutes with $a(u)$, hence so does $p$. This applies simultaneously to any family with a common conjugator. Strong acceptability gives a single conjugator on $U$, and density gives the result on $D$.
+\end{proof}
+
+\begin{cor}\label{sep}
+Under (iv) the finite morphism $\Spec B\to\Spec R$ is bijective on closed points.
+\end{cor}
+\begin{proof}
+Surjectivity follows from integrality. Given two systems over a point, take the joint Zariski closure of their images in $L\times L$. It is reductive since its unipotent radical maps trivially to both reductive projections. By Lemma~\ref{words} the projections have equal values on every class function on the dense image and hence on the closure. Apply Lemma~\ref{compact}.
+\end{proof}
+
+A finite bijection on closed points alone leaves open the possibility of a cusp. We next describe exactly which further data enter the algebra equality.
+\section{The local algebra at any Hecke character}
+This section imposes no acceptability assumption. First take a single closed point $\sigma$ of $\Spec B$ and write
+\[
+ \begin{gathered}
+ F=\sigma(w_0),\qquad D_\sigma=\overline{\sigma(\Wl)},\qquad
+ D_0=\overline{\sigma(\ker\deg)},\\
+ J=Z_L(D_0),\qquad C=Z_L(D_\sigma),\qquad
+ \fj=\Lie J,\qquad\fc=\Lie C .
+ \end{gathered}
+\]
+Closures are Zariski closures. Both monodromy groups are reductive since $D_0$ is normal in $D_\sigma$. Their centralizers are reductive as well. For instance after passage to $\C$ choose a compact form of the subgroup inside a compact form of $L$. The centralizer of the dense compact form is stable by the corresponding Cartan involution and its identity component is reductive.
+
+\begin{lem}\label{slice}
+The completed local ring of $B$ at $\sigma$ is
+\[
+ k[[\fc]]^C = \prod_{r\geq 0} k[\fc]^C_r,
+\]
+where the subscript denotes the homogeneous degree. The restriction realizing this identification replaces $\sigma(w)$ by
+$\sigma(w)\exp((\deg w)x)$ for $x\in\fc$ formal.
+\end{lem}
+\begin{proof}
+The quotient $D_\sigma/D_0$ is reductive with a dense cyclic subgroup, hence diagonalizable. Consequently in the Jordan decomposition $F=F_sF_u$ the unipotent part $F_u$ belongs to $D_0$. It commutes with $J$. The automorphism $\Ad F$ on $\fj$ is therefore semisimple.
+
+The $J$-orbit of $F$ in $JF$ is closed. Choose $d_1,\ldots,d_m$ generating a Zariski dense subgroup of $D_0$. Such a finite set exists by taking component representatives, generators dense in a maximal torus of the identity component and one nonidentity element per root subgroup. The tuple $(d_1,\ldots,d_m,F)$ generates a Zariski dense subgroup of $D_\sigma$. Its $L$-orbit is closed by Richardson's criterion \cite[\S2.5, Proposition 2.16]{BMR} in characteristic zero. Fixing the first $m$ entries cuts out the $J$-orbit in question. Its stabilizer is $C$.
+
+Let $A=k[JF]$ and $I\subset A$ be the ideal of this orbit. Right translation to the identity identifies the tangent to the orbit with $(1-\Ad F)\fj$ and a complementary space with $\ker(1-\Ad F)=\fc$. The exponential map $x\mapsto F\exp x$ is $C$-equivariant and induces this normal isomorphism. All uses of the exponential are in truncated power series in characteristic zero.
+
+Put $U_r=I^r\cap A^J$. Exactness of invariants gives
+\[
+ U_r/U_{r+1} \simeq (I^r/I^{r+1})^J \simeq
+ (\Sym^r \fc^*)^C .
+\]
+For the second equality the orbit is a smooth closed subvariety of a smooth affine variety. Its associated graded sheaf is the symmetric algebra of the conormal bundle. An invariant section of the homogeneous bundle on $J/C$ is determined by its $C$-fixed value at $F$, and every such value gives a section by translation. The displayed maps are the homogeneous terms of restriction along $F\exp x$. It follows by induction on $N$ that restriction gives an isomorphism of algebras
+\[
+ A^J/U_N \ \xrightarrow{\ \sim\ }\
+ \bigoplus_{0\le r<N} k[\fc]^C_r
+\]
+with multiplication truncated at $N$.
+
+Here $U_1$ is the maximal ideal of the point. The invariant Rees algebra
+$\bigoplus_{r\geq0}U_r t^r=(\bigoplus_{r\geq0} I^r t^r)^J$ is finitely generated by reductive invariant theory. Choose a bound $b\ge1$ on the degrees of homogeneous generators. Counting the positive degree factors shows
+\[
+ U_1^r\subset U_r\subset U_1^{\lceil r/b\rceil}.
+\]
+This proves cofinality and the asserted completion. Since $\exp x$ commutes with the entire system, the transporter replacement indeed has the stated effect on every $w$.
+\end{proof}
+\subsection{Simultaneous calculation}
+Fix a closed point $y$ of $\Spec R$. Enumerate the finitely many points over it as $\sigma_i$ for $1\leq i\leq h$, and form
+\[
+ D=\overline{(\sigma_1,\ldots,\sigma_h)(\Wl)} \subset L^h,\qquad
+ a_i:D\to L,\qquad C_i=Z_L(a_i(D)),\qquad \fc_i=\Lie C_i .
+\]
+The $a_i$ are the projections. As before $D$ is reductive. Set $P=\prod_i k[\fc_i]^{C_i}$ with its simultaneous grading. Let $T\subset P$ be the graded $k$-algebra with diagonal unit generated by the tuples
+\begin{equation}\label{coeff}
+ \left([u^r] f(a_i(d)\exp(u x_i))\right)_{i=1}^h
+ \qquad (d\in D,\ f\in k[L]^L,\ r\geq 0).
+\end{equation}
+For a single system $\sigma$ we use $T_\sigma$ for this construction with $D=D_\sigma$ and one projection, even when there are other points over $y$.
+
+\begin{thm}\label{jets}
+Inside the product of the completed local rings at the $\sigma_i$, one has
+\[
+ \wh R_y=\prod_{r\geq0}T_r\quad\subset\quad
+ \prod_{r\geq0}P_r=\prod_i\wh B_{\sigma_i}.
+\]
+In particular $T_0=k$ diagonally. Equality $R_y=B\otimes_R R_y$ holds exactly when $h=1$ and $T_{\sigma_1}=k[\fc_1]^{C_1}$. For the latter test it suffices to check the degrees up to the largest degree of a homogeneous algebra generator in any finite homogeneous generating set of the invariant ring.
+\end{thm}
+\begin{proof}
+The image of
+\[
+ w\longmapsto ((\sigma_i(w))_i,\deg w)
+\]
+is Zariski dense in $D\times\mathbb G_a$. Indeed its closure is a subgroup projecting onto both factors. Its intersection with the additive factor is either the whole additive group or trivial. In the latter case projection to $D$ is an isomorphism in characteristic zero, giving a nonzero homomorphism from $D$ to $\mathbb G_a$, impossible by reductivity and finiteness of the component group.
+
+For $N\geq1$, project to $P_{<N}$ with truncated multiplication. Lemmas~\ref{words} and~\ref{slice} show that the image of $R$ contains
+\[
+ \left(f(a_i(d)\exp(t x_i))\bmod \deg_{x_i}\geq N\right)_i
+\]
+at all the indicated dense pairs $(d,t)$. This is a regular map on $D\times\mathbb A^1$ since only finitely many Taylor coefficients enter. The image of $R$ in the finite dimensional space $P_{<N}$ is a closed linear subspace. Thus all pairs give elements of this image. Interpolation at $N$ distinct values of $t$ gives the individual tuples \eqref{coeff} for $r<N$. Conversely every Hecke generator has expansion in $T_{<N}$ by taking $d$ to be the Frobenius tuple and $t$ its degree. This proves exact equality with $T_{<N}$ for each $N$. Degree zero consists of the common value at $y$.
+
+For completeness, finiteness gives
+$\wh R_y\otimes_R B=\prod_i\wh B_{\sigma_i}$
+by the semilocal completion theorem. Indeed distinct maximal ideals over $y$ are comaximal and their intersection modulo the ideal of $y$ is nilpotent. Completion preserves the inclusion of finite modules and has closed image. The image of $R$ is dense in that of $\wh R_y$ since elements outside the maximal ideal become units by finite geometric series at every order. The cofinality in Lemma~\ref{slice} now gives the displayed formula. Equality can be tested after completion by faithful flatness or Nakayama on the finite cokernel. In degree zero it forces $h=1$. In the remaining degrees the generator test follows by multiplication.
+\end{proof}
+
+An equivalent proof of sufficiency in the one-point case uses just a single truncation. Take $N$ large enough that the kernel of truncation lies in $\mt_y(B\otimes_R R_y)$. Such $N$ exists by the same cofinality and nilpotence. Surjectivity modulo this kernel implies surjectivity by Nakayama. This is the version addressed by the accompanying local algebra formalization.
+
+\begin{cor}\label{directions}
+For any $y$ as above the cotangent dimension of $R$ at $y$ equals the dimension of $T_+/(T_+)^2$, where $T_+=\bigoplus_{r>0}T_r$. In particular $T$ is finitely generated.
+\end{cor}
+\begin{proof}
+The quotient of the positive-degree series by the square of their ideal is finite dimensional by Theorem~\ref{jets} and Noetherianity of $R_y$. The homogeneous quotient injects into it since each degree of a product of positive-degree series lies in $(T_+)^2$. Lift a finite homogeneous basis of the homogeneous quotient. Degree induction shows the lifts generate $T$. They also generate the ideal of positive-degree series in the completion by grouping the terms according to a first generator. This proves the dimension assertion.
+\end{proof}
+\begin{prop}\label{bound}
+Choose finitely many characters $\chi_{V_j}$ generating $k[L]^L$ as an algebra and put $n_j=\dim V_j$. In \eqref{coeff} it suffices to use these characters, each with $1\leq r\leq n_j$, together with the unit. For each $j$ one can take at most $h n_j^2$ elements $d$, independent of $r$. In particular
+\[
+ \dim_k \mt_y/\mt_y^2\ \leq\ h\sum_j n_j^3 .
+\]
+\end{prop}
+\begin{proof}
+A finite character generating set exists by finite generation and linear spanning. Coefficients of a product are sums of products, so each character may be treated separately. For one representation $V$ of dimension $n$, let $X_i$ be the action of $x_i$ on $V$. Up to the factor $1/r!$ the coefficients are
+\[
+  \big(\Tr(V(a_i(d)) X_i^r)\big)_i .
+\]
+These depend linearly on a tuple in $\prod_i\operatorname{End} V$. Choose a basis of the span from the actual tuples. The coefficients of the characteristic polynomials of the $X_i$, taken simultaneously, are polynomials in the power traces for $1\leq r\leq n$ by Newton's identities. These traces come from $d=1$. Cayley--Hamilton in each slot now expresses all higher tuples in the indicated algebra with the same formulas in each slot. Apply Corollary~\ref{directions}.
+\end{proof}
+
+\section{The invariant ring for acceptable targets}
+In this section $D$ is \emph{any} reductive subgroup of $L$, possibly disconnected. Write $C=Z_L(D)$ and $\fc=\Lie C$. We want to show that
+\begin{equation}\label{goal}
+ k[\fc]^C =
+ k\big[[u^r] f(d\exp(u x)) : d\in D,\ f\in k[L]^L,\ r\geq 0\big]
+\end{equation}
+under (v). The brackets on the right mean ordinary algebra generation by the indicated polynomials in $x$. Denote that algebra by $T_D$.
+
+\subsection{Central tori and direct factors}
+Put $Z=Z(L)^\circ$. In the central isogeny
+\[
+ Z\times\prod L_j\longrightarrow L
+\]
+use the actual direct factors $L_j$ of $L_{\der}$. Its kernel meets $\prod L_j$ trivially. Take the full inverse image $\wt D$ and project to $D_j\subset L_j$. Each $D_j$ is reductive. The inverse image of $C$ is exactly $Z\times\prod Z_{L_j}(D_j)$, since commutators lie in the derived group and cannot be nontrivial kernel elements. Thus the invariant ring is the tensor product of the factor invariant rings and $k[\Lie Z]$.
+
+Characters of $L/L_{\der}$ give all linear coordinates on $\Lie Z$ by taking first terms at $d=1$. Every irreducible representation of $L_j$, trivial on the other factors, extends to $L$ after a twist on $Z$. Indeed the kernel projects injectively to $Z$ and the inverse scalar character on that finite subgroup extends to $Z$ by character group duality. For any $d_j\in D_j$ choose a lift in $\wt D$. Evaluating the extended character introduces a nonzero scalar and the exponential of a central linear form. Removing these degree by degree gives the required factor coefficients. This reduces \eqref{goal} to each listed factor.
+
+\subsection{Standard representations}
+For $\SL_n,\Sp_{2n},\SO_{2n+1}$ write the standard representation as a $D$-module
+\[
+ V=\bigoplus_a U_a\otimes M_a
+\]
+with distinct irreducible $U_a$. Write $x$ on each summand as $1\otimes x_a$. For each $r>0$, the standard character gives, after multiplying by $r!$,
+\[
+ \sum_a \chi_{U_a}(d)\Tr(x_a^r).
+\]
+Irreducible characters of $D$ are linearly independent, for example by restriction to a dense compact form and character orthogonality. Hence each $\Tr(x_a^r)$ belongs to $T_D$.
+For $\SL_n$ the ambient centralizer in $\GL_n$ is $\prod_a\GL(M_a)$. Intersecting with $\SL_n$ imposes the trace relation $\sum_a(\dim U_a)\Tr x_a=0$ on the Lie algebra and preserves the full conjugation action since a scalar corrects any determinant. Restriction to the trace hyperplane is surjective on invariants by exactness. The ordinary matrix invariants are generated by the power traces, by restriction to diagonal matrices, symmetric functions and Newton's identities.
+
+For the isometry groups a pair of distinct duals contributes one $\GL(M_a)$, with the action on the opposite slot determined by duality. On each self-dual isotypic summand the form is the tensor product of an invariant form on $U_a$ with a form on $M_a$. This follows from Schur's lemma, and the two symmetry signs multiply to the prescribed sign on $V$. The centralizer in the full isometry group thus has remaining factors $\OOg(M_a)$ or $\Sp(M_a)$. In odd orthogonal dimension multiplication by the central $-1$ corrects the determinant with no change in the conjugation action. For a full orthogonal or a symplectic factor, restriction to a Cartan subalgebra is injective by density of semisimple elements. The eigenvalues occur in pairs $\pm z_i$ with an extra zero in odd dimension. The full group allows all permutations and sign changes, so the even traces generate via the symmetric functions of the $z_i^2$. This also includes an orthogonal factor of dimension two. The argument proves \eqref{goal} in these cases.
+
+\subsection{Rank two, setup}
+It remains to treat $\SO_4$ and $G_2$. Let $S$ be a maximal torus of $C^\circ$. Restriction
+\[
+ k[\fc]^C\ \hookrightarrow\ k[\fs]^{N_C(S)/Z_C(S)},\qquad \fs=\Lie S ,
+\]
+is injective by semisimple density. A zero dimensional $S$ leaves only the constants. The following two subsections treat dimension one and dimension two.
+
+We use explicit coordinates for the groups. For $\SO_4$ take the quotient of $\SL_2\times\SL_2$ by the diagonal sign and the standard representation $2\otimes 2$. The standard representation and the two three-dimensional adjoint representations generate the character algebra. The dominant pairs $(a,b)$ have $a\equiv b\bmod 2$, and each such pair is a sum of $(1,1),(2,0),(0,2)$. Induction on highest weights in the corresponding tensor products gives the assertion.
+
+For $G_2$ take torus coordinates
+\[
+ (z_1,z_2,z_3),\qquad z_1z_2z_3=1 .
+\]
+The short roots are $z_i^{\pm1}$, the long roots $z_i/z_j$ for $i\ne j$. The Weyl group consists of coordinate permutations and simultaneous inversion. These are the usual $G_2$ roots in $\Z^3/\Z(1,1,1)$, with simple roots for example $z_2$ and $z_1/z_2$. The fundamental representation $V$ of dimension seven has weights $1,z_i^{\pm1}$, all simple. Here $1$ denotes the zero weight in multiplicative notation. Indeed the highest short root gives six extremal weights, and the dimension formula leaves one zero weight. The other fundamental representation is the adjoint. The weight list gives
+\[
+ \chi_{\wedge^2 V}=\chi_V+\chi_{\mathrm{Ad}},
+\]
+as seen by multiplying all unordered pairs of distinct weights. The two fundamental characters generate by the same highest weight induction.
+
+\subsection{One-dimensional centralizing torus}
+A faithful character trace at $d=1$ gives a nonzero quadratic term on $\fs$. In a primitive coordinate its coefficient is half the sum of the squares of the integral weights, with multiplicities. Thus $T_D$ contains the even polynomials on this line after restriction. If any linear coefficient is nonzero, the whole polynomial ring follows. We show that if every linear term vanishes then some element of $C$ inverts $S$. In that event even polynomials suffice.
+
+Here $D$ cannot be contained in a torus of $L$, since such a torus extends to a maximal torus centralizing $D$. The connected Levi $M=Z_L(S)$ therefore has semisimple rank one. The torus $S$ is the connected kernel of a root in a maximal torus of $M$. We prove
+\begin{equation}\label{symmetry}
+ f(ds)=f(ds^{-1}) \qquad(d\in D,\ s\in S,\ f\in k[L]^L).
+\end{equation}
+For a representation $U$ let $U_j$ be its $S$-weight spaces, regarded as $D$-modules. Vanishing of the first term means
+\begin{equation}\label{linear}
+ \sum_{j>0} j(\chi_{U_j}-\chi_{U_{-j}})=0
+\end{equation}
+on $D$. When only one absolute nonzero weight occurs, this gives the required symmetry for $\chi_U$. In $\SO_4$, $S$ is a torus in one $\SL_2$ factor, and each of the three generators has at most one absolute nonzero weight.
+
+In $G_2$ there are two possibilities up to the Weyl group.
+\begin{itemize}
+\item For $S=(1,t,t^{-1})$, the seven-dimensional representation has just one absolute nonzero weight.
+\item For $S=(t,t,t^{-2})$, the weights $\pm1$ have dimension two each, and $\pm2$ have dimension one each. Both two-dimensional spaces are irreducible under $D$. Indeed the Levi root $z_1/z_2$ acts by its standard root $\SL_2$ on each doublet, as seen from the two weights separated by that root with coroot pairings $\pm1$. Its connected center $S$ acts by a nonzero weight. The map $M\to\GL_2$ on either doublet is therefore a central isogeny. A reducible restriction to the reductive $D$ would split as two lines, placing $D$ inside the inverse image of a maximal torus. This inverse image is a torus, since a maximal torus above maps onto it and contains the central kernel. This contradicts the rank assumption. By independence of irreducible characters in \eqref{linear}, the two-dimensional terms and the one-dimensional terms must cancel separately.
+\end{itemize}
+We obtain equality for $\chi_V$ in both cases. Applying it also to $d^2,s^2$ gives equality for $\chi_{\wedge^2 V}$ by the exterior square trace formula. Hence the fundamental characters have the required symmetry, proving \eqref{symmetry}.
+
+Apply Lemma~\ref{compact} to the two morphisms $D\times S\to L$ given by $(d,s)\mapsto ds^{\pm1}$. A common conjugator centralizes $D$ and inverts $S$, as required. This finishes the one-dimensional case.
+\subsection{Full torus rank}
+Suppose $\dim S=2$. Then $T=S$ is a maximal torus of $L$ and $D\subset Z_L(T)=T$. Let $W$ be the Weyl group, $W_d$ the stabilizer of $d$ and $W_D=\bigcap_{d\in D}W_d$. The image of $N_C(T)$ in $W$ is $W_D$, since a representative centralizes $D$ precisely when its Weyl element fixes $D$ pointwise.
+
+For each $d$ restriction of $T_D$ to $\ft$ contains $k[\ft]^{W_d}$. Indeed a $W_d$-invariant homogeneous polynomial of degree $r$ specifies a jet at $d$ modulo order $r+1$ via $d\exp x$. Transport this jet around the finite orbit $Wd$. The specifications agree on repeated points. The Chinese remainder theorem realizes them by a regular function of $T$, and averaging over $W$ preserves them. Every $W$-invariant function of $T$ extends to a class function on $L$ by the character restriction theorem. Taking its term of degree $r$ gives the desired polynomial. Thus it suffices to generate $k[\ft]^{W_D}$ by all the $k[\ft]^{W_d}$.
+
+If $W_d=W_D$ for some $d$ we are done. This includes any cyclic $D$ and the case of a point with trivial stabilizer. Also, two distinct stabilizers each generated by a single reflection suffice. Their invariant linear forms span $\ft^*$ since the finite real reflection group preserves a positive definite inner product.
+
+\paragraph{The group $\SO_4$.}
+Here $W$ consists of the identity, the two coordinate reflections in the Lie coordinates of the cover, and $-1$. If $W_D$ is nontrivial then some $W_d$ equals $W_D$, by the subgroup lattice of the Klein group. If $W_D$ is trivial and no $W_d$ is trivial then both reflection subgroups occur as exact stabilizers. Otherwise $D$ is the union of the fixed subgroups in $D$ of $-1$ and of at most one reflection. They are proper and a group cannot be the union of two proper subgroups, as seen by multiplying elements in the two differences.
+
+\paragraph{The group $G_2$.}
+Call $d$ large here if $d^2\ne1$ and $d^3\ne1$. Its stabilizer is trivial or generated by a single reflection. Indeed inversion fixes only points killed by two, a three-cycle forces all coordinates equal, and a three-cycle times inversion has square a three-cycle. These exhaust the nonidentity rotations. Two distinct reflections have a nonidentity rotation as product.
+
+If there is a large element $u$, the large elements generate $D$. In fact for every $v\in D$ at least one of $v,vu,vu^2,vu^3$ is large. Otherwise consecutive terms must alternate between being killed by two and by three, as their quotient is $u$. Three consecutive terms $a,b,c$ in that order killed by $2,3,2$ would give $u^6=1$ from $b/a$ and $u^4=1$ from $c/a$, hence $u^2=1$, a contradiction. Either alternation contains this pattern. It follows that a common reflection stabilizing all large elements fixes $D$ pointwise. If there is no such common reflection, the preceding trivial-stabilizer or two-reflection arguments apply.
+
+If there are no large elements, $D$ is the union of its subgroups killed by two and by three. Thus it is killed by one of these primes. Every proper subgroup of $T[p]\simeq(\Z/p)^2$ is cyclic, so only two cases remain. Use Lie coordinates $(x_1,x_2,x_3)$ with $x_1+x_2+x_3=0$.
+\begin{itemize}
+\item For $D=T[2]$, $W_D=\{1,-1\}$. The stabilizer of $(1,-1,-1)$ is generated by inversion and the transposition of the last two coordinates. It fixes $x_1^2$, and permutations yield all $x_i^2$. Since $x_3^2-x_1^2-x_2^2=2x_1x_2$, these generate the even subring.
+\item For $D=T[3]$, let $\zeta$ be a primitive cube root. The stabilizer of $(1,\zeta,\zeta^{-1})$ is generated by inversion composed with the transposition of the last two coordinates. Its invariant line is spanned by $x_2-x_3$. Permuting the three coordinates gives the requisite independent lines.
+\end{itemize}
+This completes the full rank calculation and proves \eqref{goal}.
+
+\subsection{Conclusion of the positive direction}
+Under (v), Corollary~\ref{sep} and \eqref{goal} give both conditions of Theorem~\ref{jets} at every closed point of $\Spec R$. The finite cokernel vanishes at all maximal ideals and hence vanishes. This proves (i).
+
+\section{Finite witnesses over a prescribed field}
+\begin{lem}\label{cover}
+For any finite group $\Gamma$ and any $\F_q$, there exists a smooth projective geometrically connected curve $X/\F_q$ with a finite \'etale $\Gamma$-torsor $Y\to X$ having geometrically connected total space. One can take arbitrarily large genus.
+\end{lem}
+\begin{proof}
+By Rungtanapirom's Theorem A \cite{Run} applied to
+$\Gamma\times\operatorname{Gal}(\overline{\F}_q/\F_q)$ in dimension two, there is a smooth projective geometrically connected surface $Z/\F_q$ whose fundamental exact sequence is this split extension. The first projection gives a finite \'etale $\Gamma$-torsor $\pi:\wt Z\to Z$ with geometrically connected total space.
+
+Choose a projective embedding of $Z$ with very ample line bundle $H$. By Poonen's finite field Bertini theorem \cite[Theorem 1.1]{Poonen}, there are smooth hypersurface sections $X$ over $\F_q$ of arbitrarily large degree $m$. They are nonempty by ampleness. On the geometric surface $\wt Z_{\overline{\F}_q}$ the inverse image $Y$ is a divisor of the ample bundle $(\pi^*H)^m$. For all sufficiently large $m$,
+\[
+ H^1(\wt Z_{\overline{\F}_q},(\pi^*H)^{-m})=0
+\]
+by Serre duality and Serre vanishing. The divisor exact sequence now gives $H^0(Y_{\overline{\F}_q},\OO)=\overline{\F}_q$. Thus the smooth $Y$ is geometrically connected, and so is its image $X$. Adjunction on $Z$ gives unbounded genus as $m$ grows.
+\end{proof}
+
+If (iv) fails, choose a finite group $\Gamma$ and two elementwise conjugate homomorphisms into the compact form with no single conjugator. They remain nonconjugate in $L$ by the polar decomposition argument in Lemma~\ref{compact}. Transporting coefficients to $k$ preserves this fact. Compose both with the quotient of $\Wl$ from Lemma~\ref{cover}. Even its geometric subgroup maps onto $\Gamma$. These finite image continuous systems give two distinct closed points of $\Spec B$ with equal Frobenius characters everywhere. This contradicts (iii), proving Theorem~\ref{main}. The same counterexamples survive every finite extension of constants.
+\section{Rationality and use on modules}
+Write $\HH_{X,\Q}(L)$ for the algebraic restricted tensor product, with respect to the units, of the representation rings tensored with $\Q$. Use the split root datum to label the irreducible representations across coefficient fields. Let $B_{X,\Q}(L)$ be the model supplied by \cite[Theorem 5.1.2]{GLR}.
+
+\begin{cor}\label{rational}
+Under the positive conditions of Theorem~\ref{main},
+\[
+ \HH_{X,\Q}(L)\ \longrightarrow\ B_{X,\Q}(L)
+\]
+is surjective. In particular this model is uniquely characterized inside $B_X(L)$ by the rationality of the Frobenius characters. A $B_X(L)$-module admits a given $\Q$-form as a $B_{X,\Q}(L)$-module exactly when each of these operators preserves that form.
+\end{cor}
+\begin{proof}
+The map is defined over $\Q$ by the cited theorem. Its cokernel vanishes after scalar extension to $k$, hence already over $\Q$. The same argument works for every other rational form inside $B_X(L)$ containing these elements. Stability of a subspace is preserved under sums, products, and scalar multiples over $\Q$.
+\end{proof}
+
+This statement keeps the character normalization throughout. In a double-coset basis an identification with the representation ring may involve a choice of square root of $q$. The corollary requires the actions of the specified $H(V,v)$ to be rational on the proposed form. Rationality for a differently scaled set of operators requires checking the change of normalization.
+
+One further consequence is valid with arbitrary coefficients. If two actions of $B_X(L)$ on a given space coincide on all $H(V,v)$, then they agree on every excursion under the positive conditions. The same holds after any scalar extension, including extension to a nonreduced $k$-algebra. The infinitesimal assertion uses algebra generation, which is why the closed-point calculation alone would have been insufficient.
+
+\paragraph{Scope of the checks.}
+The Lean files accompanying this draft isolate finite-dimensional interpolation, local lifting, torsion and invariant calculations. The finite controls test the small Weyl groups and selected algebra identities. The reduction from arithmetic local systems, the geometry of the transporter, and the reductive group arguments are mathematical proofs for review. Neither the checks nor the claim of generation establish a general automorphic realization or the Langlands correspondence.
+
+\begingroup
+\small
+\begin{thebibliography}{9}
+\bibitem{AT} J. Adams and O. Ta\"ibi,
+\href{https://arxiv.org/abs/1611.05956}{Galois and Cartan cohomology of real groups}, \S3.
+\bibitem{BMR} M. Bate, B. Martin and G. R\"ohrle,
+\href{https://arxiv.org/abs/math/0408109}{A geometric approach to complete reducibility}, \S2.5.
+\bibitem{GLR} D. Gaitsgory, K. Lin and W. Reeves,
+\href{https://arxiv.org/abs/2602.11343v2}{On the excursion algebra}, 8 June 2026.
+\bibitem{Poonen} B. Poonen,
+\href{https://arxiv.org/abs/math/0204002}{Bertini theorems over finite fields}, Theorem 1.1.
+\bibitem{Run} N. Rungtanapirom,
+\href{https://arxiv.org/abs/1709.01835}{Godeaux--Serre varieties with prescribed arithmetic fundamental group}, Theorem A.
+\bibitem{Yu} J. Yu,
+\href{https://arxiv.org/abs/1806.06316v6}{Acceptable compact Lie groups}, Theorem 1.1 and \S4.
+\end{thebibliography}
+\endgroup
+\end{document}
