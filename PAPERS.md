@@ -15,10 +15,13 @@ The prescription paper treats arbitrary fixed number fields and function fields.
 
 ## Number fields
 
+[Frobenius moments from automorphic tensor products](claims/sieve.pdf) proposes two prime moments for pure systems subject to spacing and strong irreducibility. The proof varies polarized auxiliary factors, then the ground field. Its version for bounded mean square retains prime powers and gives a proposed exclusion in rank five with explicit weight gaps.
+
 [Excluding a plane and a triple in rank five](claims/bands.pdf) proposes a simultaneous potential automorphy argument over totally real fields. Two polynomial tests transport the partition between coefficient primes. The full five supplies the residual data for both pieces. A common specialization and a pole count would then exclude the split. The guide identifies the steps requiring independent review.
 
 | Manuscript | Pages | Source | Review | Lean |
 |---|---:|---|---|---|
+| [Frobenius moments from automorphic tensor products](claims/sieve.pdf) | 19 | [TeX](claims/sieve.tex) | [Guide](claims/20261222-sieve.md) | [Theorems](sieve.roots) |
 | [Excluding a plane and a triple in rank five](claims/bands.pdf) | 14 | [TeX](claims/bands.tex) | [Guide](claims/20261222-bands.md) | [Theorems](bands.roots) |
 
 ## Global function fields

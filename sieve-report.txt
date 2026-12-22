@@ -1,0 +1,41 @@
+Lean (version 4.35.0, arm64-apple-darwin24.6.0, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)
+56a005855ea17e0b0958f73ec801ae140b0a1679
+Replaying 9525 declarations from an empty kernel at trust level 0
+Axioms [Classical.choice, Quot.sound, propext]
+PASS QV.Sieve.center_cross
+PASS QV.Sieve.center_norm
+PASS QV.Sieve.all_equal
+PASS QV.Sieve.test_single
+PASS QV.Sieve.norm_sum_bound
+PASS QV.Sieve.weighted_bessel
+PASS QV.Sieve.zero_of_unbounded_mass
+PASS QV.Sieve.zero_pairing
+PASS QV.Sieve.range_fixed
+PASS QV.Sieve.fixed_sq
+PASS QV.Sieve.fixed_product
+PASS QV.Sieve.collapse
+PASS QV.Sieve.pull_bound
+PASS QV.Sieve.quotient_regular
+PASS QV.Sieve.test_variance
+PASS QV.Sieve.sum_bound
+PASS QV.Sieve.joint_variance
+PASS QV.Sieve.separated_add
+PASS QV.Sieve.adjacent_collision
+PASS QV.Sieve.close_comparison
+PASS QV.Sieve.sums_injective
+PASS QV.Sieve.four_spaced
+PASS QV.Sieve.different_width
+PASS QV.Sieve.next_dilation
+PASS QV.Sieve.marker_invariant
+PASS QV.Sieve.moment_transfer
+PASS QV.Sieve.exclude_line
+PASS QV.Sieve.complement_norm
+PASS QV.Sieve.plus_moment
+PASS QV.Sieve.unbounded_equal
+PASS QV.Sieve.telescope
+PASS QV.Sieve.congruent_one
+PASS QV.Sieve.enough_roots
+PASS QV.Sieve.lift_determinant
+PASS QV.Sieve.no_minus_one
+PASS QV.Sieve.norm_zero
+PASS QV.Sieve.kills_obstruction

@@ -584,6 +584,13 @@ h(K)=1 perturbation=2 long error=(2, 2), corrected, poles 3 and 6 on both sides
 h(K)=2 perturbation=0 long error=(0, 0), corrected, poles 3 and 6 on both sides
 h(K)=2 perturbation=1 long error=(1, 1), corrected, poles 3 and 6 on both sides
 h(K)=2 perturbation=2 long error=(2, 2), corrected, poles 3 and 6 on both sides
+## check_sieve.py
+Exact Gram matrices through 10 tests, with repeated-test control OK
+147968 permutation fixed-point products, with a nondisjoint failure OK
+Prime-power transport for every residue degree in degrees 1 to 64 OK
+1225 regular four by four tensors and 206 collisions, all predicted OK
+8298 triple tensor monodromy comparisons and the extra-place control OK
+1458 coefficient-field divisibility identities OK
 ## check_simultaneous.py
 Moment recurrences checked 924 longest initial gap 28
 First-index, self-adjointness and eventual-detection controls passed

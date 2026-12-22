@@ -1,8 +1,10 @@
-# Langlands status, 22 December 2026, 21:01 Dubai
+# Langlands status, 22 December 2026, 21:32 Dubai
 
 These notes distinguish research proposals from formally replayed results. See [the research scope](PROGRAM.md) and the [arithmetic literature updates](GLOBAL.md).
 
 ## New candidates for review
+
+[Frobenius moments from automorphic tensor products](claims/20261222-sieve.md) proposes first and second trace moments without a polarization assumption for pure systems with strong irreducibility and gaps at least the rank. A first moment argument would exclude the non-essentially-self-dual 1 + 4 split in rank five when the four has gaps of at least four.
 
 [Excluding a plane and a triple in rank five](claims/20261222-bands.md) proposes excluding an irreducible plane plus an irreducible three at every coefficient prime for regular algebraic cuspidal GL(5) over any totally real field. It leaves the line plus four case open.
 
