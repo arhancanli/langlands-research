@@ -15,6 +15,8 @@ The prescription paper treats arbitrary fixed number fields and function fields.
 
 ## Number fields
 
+[Excluding a split at one coefficient prime](claims/carve.pdf) proposes a criterion for ruling out a decomposition into independent special linear blocks. The proof carries determinant characters through disconnected components and treats planes together with higher-dimensional pieces. It gives a restricted test for a plane and a three-space over CM fields.
+
 [Potential automorphy by integral specialization](claims/rim.pdf) proposes to choose an ordinary comparison with finite inertia at every place away from the coefficient prime. An arithmetic argument with two independent determinant signs supplies integral points. Cyclic base change would then recover the original rank for systems satisfying the stated image, determinant and weight conditions.
 
 [Frobenius moments from automorphic tensor products](claims/sieve.pdf) proposes two prime moments for pure systems subject to spacing and strong irreducibility. The proof varies polarized auxiliary factors, then the ground field. Its version for bounded mean square retains prime powers and gives a proposed exclusion in rank five with explicit weight gaps.
@@ -23,6 +25,7 @@ The prescription paper treats arbitrary fixed number fields and function fields.
 
 | Manuscript | Pages | Source | Review | Lean |
 |---|---:|---|---|---|
+| [Excluding a split at one coefficient prime](claims/carve.pdf) | 15 | [TeX](claims/carve.tex) | [Guide](claims/20261222-carve.md) | [Theorems](carve.roots) |
 | [Potential automorphy by integral specialization](claims/rim.pdf) | 21 | [TeX](claims/rim.tex) | [Guide](claims/20261222-rim.md) | [Theorems](rim.roots) |
 | [Frobenius moments from automorphic tensor products](claims/sieve.pdf) | 19 | [TeX](claims/sieve.tex) | [Guide](claims/20261222-sieve.md) | [Theorems](sieve.roots) |
 | [Excluding a plane and a triple in rank five](claims/bands.pdf) | 14 | [TeX](claims/bands.tex) | [Guide](claims/20261222-bands.md) | [Theorems](bands.roots) |

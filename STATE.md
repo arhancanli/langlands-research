@@ -1,8 +1,10 @@
-# Langlands status, 22 December 2026, 22:49 Dubai
+# Langlands status, 22 December 2026, 23:34 Dubai
 
 These notes distinguish research proposals from formally replayed results. See [the research scope](PROGRAM.md) and the [arithmetic literature updates](GLOBAL.md).
 
 ## New candidates for review
+
+[Excluding a split at one coefficient prime](claims/20261222-carve.md) proposes to exclude a decomposition detected at one coefficient prime. A torus argument transports the partition, and a simultaneous lifting argument treats the pieces on a common field. The rank-five application retains conditions on the three-dimensional piece.
 
 [Potential automorphy by integral specialization](claims/20261222-rim.md) proposes a cuspidal realization in the original rank after a finite CM extension, simultaneously for finite lists. The proof assumes separated labels, normalized determinant and reciprocal roots, and independent special linear groups for each system and its ground conjugate.
 

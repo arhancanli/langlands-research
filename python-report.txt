@@ -53,6 +53,13 @@ Jordan partitions 1596 strict comparable pairs 146852
 raising-stable coordinate subspaces 156017
 signed chamber configurations 44 vertices 77940 connected components 5281
 two-direction equalities 10944
+## check_carve.py
+PASS subset and minimal-block tests 66962
+PASS cross-block pair comparisons 8808
+PASS short-block and merged-subset negative controls
+PASS simultaneous determinant and multiplier equations 34528
+PASS binary labels including both reflected halves 1806
+PASS constrained triples with positive and negative examples
 ## check_chambers.py
 Distinct-label configurations: 2103, cuspidal truncations: 7273
 Direct chamber and exact homogeneous ideal comparisons: 3420
