@@ -1,8 +1,10 @@
-# Langlands status, 22 December 2026, 14:46 Dubai
+# Langlands status, 22 December 2026, 15:12 Dubai
 
 These notes distinguish research proposals from formally replayed results. See [the research scope](PROGRAM.md) and the [arithmetic literature updates](GLOBAL.md).
 
 ## New candidates for review
+
+[Hecke detection in every characteristic](claims/20261222-index.md) proposes the constructible Hecke criterion and the Laumon consequence for connected reductive groups in all characteristics. A class with support at the diagonal detects entire families of modifications. The relative theorem applies to the nonnilpotent specialization step.
 
 [Short roots in characteristic three](claims/20261222-short.md) proposes cuspidal realization of every semisimple elliptic parameter for split G2 over a global function field in characteristic 3. A coadjoint test uses the short-root PGL3 and corrects the matrix calculation along two long roots.
 

@@ -1,0 +1,16 @@
+Highest coroot, unique direction of grade 2 and integral basis
+G2 d 6 p 2 nonzero toral vectors 3 degrees 4 4 divisible by p 3
+G2 d 6 p 3 nonzero toral vectors 8 degrees 4 6 divisible by p 2
+F4 d 16 p 2 nonzero toral vectors 15 degrees 12 16 divisible by p 15
+F4 d 16 p 3 nonzero toral vectors 80 degrees 12 18 divisible by p 80
+E6 d 22 p 2 nonzero toral vectors 63 degrees 32 40 divisible by p 63
+E6 d 22 p 3 nonzero toral vectors 728 degrees 32 54 divisible by p 242
+E6 d 22 p 5 nonzero toral vectors 15624 degrees 32 62 divisible by p 3024
+E7 d 34 p 2 nonzero toral vectors 127 degrees 54 70 divisible by p 127
+E7 d 34 p 3 nonzero toral vectors 2186 degrees 54 90 divisible by p 2186
+E7 d 34 p 5 nonzero toral vectors 78124 degrees 54 106 divisible by p 15624
+E8 d 58 p 2 nonzero toral vectors 255 degrees 112 128 divisible by p 255
+E8 d 58 p 3 nonzero toral vectors 6560 degrees 114 168 divisible by p 6560
+E8 d 58 p 5 nonzero toral vectors 390624 degrees 114 200 divisible by p 78624
+Root systems 39 exceptional nonzero vectors 494397
+Single-jet equations at p = 2,3,5,7,11 1626

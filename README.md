@@ -6,6 +6,8 @@ Research drafts, Lean 4 proofs and reproducible calculations on local converse t
 
 ## Main results under review
 
+[Hecke detection in every characteristic](claims/20261222-index.md) proposes the constructible Hecke criterion and the Laumon consequence for connected reductive groups in all characteristics. A class with support at the diagonal detects entire families of modifications. The relative theorem applies to the nonnilpotent specialization step.
+
 [Short roots in characteristic three](claims/20261222-short.md) proposes cuspidal realization of every semisimple elliptic parameter for split G2 over a global function field in characteristic 3. A coadjoint test uses the short-root PGL3 and corrects the matrix calculation along two long roots.
 
 [Homogeneous vanishing cycles](claims/20261222-micro.md) proposes a comparison of the full graded vanishing stalk and a two-fibre trace formula for every positive weight, including weights divisible by the residue characteristic. The chart and acyclicity assumptions are stated separately.
@@ -44,6 +46,7 @@ For split odd orthogonal and symplectic groups, the [all-ranks draft](claims/dis
 
 | Question | Manuscript | Evidence and open steps |
 |---|---|---|
+| Can a finite set of Hecke transforms detect nilpotent singular support in every characteristic? | [Hecke detection and the Laumon assertion](claims/index.pdf) | [Review guide](claims/20261222-index.md) |
 | Can split G2 parameters be realized in characteristic 3? | [Coadjoint realization test for split G2](claims/short.pdf) | [Review guide](claims/20261222-short.md) |
 | Can the microstalk comparison and trace work at every prime? | [Comparison and trace for arbitrary positive weight](claims/micro.pdf) | [Review guide](claims/20261222-micro.md) |
 | Where can small-characteristic realization be extended? | [Four exceptional group and prime pairs](claims/fusion.pdf) | [Review guide](claims/20261222-fusion.md) |
@@ -99,7 +102,7 @@ lake exe cache get
 python3 -I verify.py -j 2
 ```
 
-The [combined Lean report](lean-report.txt) records 2,022 selected theorems and 84,952 distinct declarations in their dependency closure, replayed together.
+The [combined Lean report](lean-report.txt) records 2,036 selected theorems and 84,968 distinct declarations in their dependency closure, replayed together.
 
 
 The [combined Python output](python-report.txt) records the numerical and exact examples. Run `shasum -a 256 -c SHA256SUMS` from the project root to check the research files against this snapshot.

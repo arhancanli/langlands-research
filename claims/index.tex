@@ -1,0 +1,1099 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=29mm,top=27mm,bottom=27mm,headheight=14pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs,xcolor,fancyhdr,microtype,enumitem}
+\definecolor{ink}{HTML}{172940}
+\definecolor{teal}{HTML}{086A68}
+\usepackage[colorlinks=true,linkcolor=teal,urlcolor=teal,citecolor=teal,pdftitle={Hecke detection in every characteristic},pdfauthor={Research draft}]{hyperref}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\footnotesize\color{teal}\textsc{Langlands research}\enspace / \enspace Singular support}
+\fancyhead[R]{\footnotesize\color{ink}Review draft \enspace 22 December 2026}
+\fancyfoot[L]{\footnotesize\color{ink}Hecke detection in every characteristic}
+\fancyfoot[R]{\footnotesize\color{ink}\thepage}
+\renewcommand{\headrulewidth}{0.35pt}
+\setlength{\parskip}{3pt}
+\setlength{\parindent}{1em}
+\setlist{itemsep=3pt,topsep=4pt,leftmargin=1.6em}
+\setlength{\emergencystretch}{1.8em}
+\allowdisplaybreaks[2]
+\newtheorem{thm}{Theorem}
+\newtheorem{lem}[thm]{Lemma}
+\newtheorem{cor}[thm]{Corollary}
+\newtheorem{prop}[thm]{Proposition}
+\newcommand{\A}{\mathbb A}
+\newcommand{\C}{\mathbb C}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\OO}{\mathcal O}
+\newcommand{\GL}{\mathrm{GL}}
+\newcommand{\authnote}[1]{{\small\noindent\color{teal}#1\par}}
+\newcommand{\F}{\mathbb F}
+\newcommand{\SL}{\mathrm{SL}}
+\newcommand{\SO}{\mathrm{SO}}
+\newcommand{\Sp}{\mathrm{Sp}}
+\newcommand{\cusp}{\mathrm{cusp}}
+\newcommand{\disc}{\mathrm{disc}}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\LL}{\mathcal L}
+\newcommand{\bC}{\mathcal C}
+\newcommand{\U}{\mathbb U}
+\newcommand{\Spec}{\operatorname{Spec}}
+\newcommand{\Hom}{\operatorname{Hom}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\rank}{\operatorname{rk}}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\cO}{\mathcal O}
+\newcommand{\inv}{^{-1}}
+\newcommand{\mt}{\mathfrak m}
+\newcommand{\Frob}{\operatorname{Frob}}
+\newcommand{\ch}{\operatorname{ch}}
+\newcommand{\Tr}{\operatorname{tr}}
+\newcommand{\vol}{\operatorname{vol}}
+\newcommand{\wh}{\widehat}
+
+\newcommand{\cB}{\mathcal B}
+\newcommand{\cF}{\mathcal F}
+\newcommand{\cG}{\mathcal G}
+\newcommand{\cP}{\mathcal P}
+\newcommand{\cD}{\mathcal D}
+\newcommand{\cH}{\mathcal H}
+\newcommand{\cN}{\mathcal N}
+\newcommand{\fg}{\mathfrak g}
+\newcommand{\fb}{\mathfrak b}
+\newcommand{\ft}{\mathfrak t}
+\newcommand{\fn}{\mathfrak n}
+\newcommand{\fu}{\mathfrak u}
+\newcommand{\fP}{\mathfrak p}
+\newcommand{\SSupp}{\operatorname{SS}}
+\newcommand{\Nil}{\operatorname{Nilp}}
+\newcommand{\Th}{\operatorname{Th}}
+\newcommand{\Ad}{\operatorname{Ad}}
+\newcommand{\ev}{\operatorname{ev}}
+\newcommand{\Bun}{\operatorname{Bun}}
+\newcommand{\pr}{\operatorname{pr}}
+\newcommand{\res}{\operatorname{Res}}
+\newcommand{\id}{\operatorname{id}}
+\newcommand{\eF}{\overline{\mathbb Q}_{\ell}}
+\newcommand{\ZZ}{\mathcal Z}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\HHom}{\operatorname{RHom}}
+\newcommand{\Gm}{\mathbb G_m}
+\newcommand{\ep}{\epsilon}
+\newcommand{\tsh}[1]{(#1)[2#1]}
+\begin{document}
+\begin{center}
+{\Large\bfseries\color{ink}Hecke detection in every characteristic\par}
+\medskip
+{\small\color{teal}The coadjoint nilpotent cone and a localized intersection class}
+\end{center}
+\authnote{Research draft for independent review, 22 December 2026.}
+
+\begin{abstract}
+We propose a proof of the Hecke singular support criterion for
+locally bounded constructible $\ell$-adic complexes in arbitrary
+characteristic. It includes reductive groups with no perfect
+invariant form on the Lie algebra. A finite list of minuscule and
+quasi-minuscule representations suffices. In particular it would
+remove the characteristic conditions from the constructible version
+of the Laumon assertion on Hecke eigensheaves.
+The key operation is to pull a Hecke transform back along its
+own open correspondence, keeping the leg. Along the diagonal
+of this fibre product a Gysin map followed by restriction computes
+a class with support. Its degree on a proper part of the critical
+locus can be computed after a deformation of two local jets.
+We give a relative version for specialization along valuation rings.
+We do not assume a dimension bound on the global nilpotent cone.
+\end{abstract}
+
+\section{Results}
+Let $k$ be algebraically closed, $\ell$ invertible in $k$,
+$G$ connected reductive, and $X$ a reduced projective Gorenstein
+curve over $k$. One can take $X$ smooth and connected throughout.
+Fix an effective Cartier divisor $D$ in the smooth locus, possibly
+empty, and use a trivialization on $D$ as level. Let
+\[
+       \cB=\Bun_{G,D}(X), \qquad
+       U\subset X^{\rm sm}-|D|
+\]
+with $U$ open dense in every component. We work with $\eF$
+coefficients and with complexes locally bounded constructible on
+smooth charts. A coadjoint Higgs field at $E$ is a section of
+$\fg_E^*\otimes\omega_X(D)$. Call it nilpotent if at geometric
+generic points of all components its value annihilates the Lie
+algebra of some Borel. Equivalently this holds everywhere, in
+local trivializations. Indeed the fibre condition is closed by
+properness of the flag variety. Write $\Nil$ for this cone in
+the classical cotangent stack. On smooth charts we use the
+image under cotangent pullback. All statements about singular
+support use this chart convention.
+
+For an algebraic representation $V$ of $\wh G$ write
+$H_V\cF$ for the ordinary moving Hecke transform on $\cB\times U$.
+The normalization of shifts and constant twists will not matter.
+Choose the following finite list $\mathcal L$ of representations.
+\begin{itemize}
+\item For each simple component take the quasi-minuscule
+representation given by the coroot of its highest long root.
+\item For a finite generating set of
+$X_*(T)/\Z\Phi^\vee$ take dominant minuscule representatives
+and the corresponding irreducibles. We allow central
+cocharacters in the term minuscule. One can include the duals.
+\end{itemize}
+Here $T$ is a maximal torus and $\Phi$ the roots. We take the
+convention that fixing the output bundle, the input lattices on
+the top orbit are translates of $t^\lambda G[[t]]$ for the label
+$\lambda$. Dualize the list for the opposite convention.
+
+\begin{thm}\label{main}
+The following are equivalent.
+\begin{enumerate}
+\item $\SSupp(\cF)\subset\Nil$.
+\item For every $V$, $\SSupp(H_V\cF)\subset\Nil\times 0_U$.
+\item For $V\in\mathcal L$,
+$\SSupp(H_V\cF)\subset T^*\cB\times 0_U$.
+\end{enumerate}
+Here $0_U$ is the zero section. There is no assumption on the
+characteristic other than invertibility of $\ell$.
+\end{thm}
+
+\begin{cor}\label{eigen}
+A locally bounded constructible Hecke eigensheaf has nilpotent
+singular support. It is enough that for the indicated representations
+the transforms be finite extensions of exterior products of locally
+bounded constructible complexes with lisse complexes on $U$.
+\end{cor}
+
+For smooth complete curves without level, compare
+\cite[Theorems 14.2.4, 14.4.4 and Corollaries 14.4.9--10]{AGK}.
+In particular the last corollary there is the conjecture of Laumon
+cited in that paper. Our statement is for the constructible
+$\ell$-adic theory with geometric nilpotence. It does not identify
+categories of arbitrary ind-objects or assert the Lagrangian
+property used elsewhere in \cite{AGK}. Even over a smooth curve
+a rational nilpotent element need not admit the required flag
+over the function field in a bad characteristic.
+
+There is a second setting in which we use the proof. Put
+$S=\Spec R$ for an absolutely integrally closed valuation ring
+of rank one with geometric points $s,\eta$. Allow $X/S$ flat,
+projective and Gorenstein with reduced geometric curve fibres,
+$D$ finite flat and $U$ as above fibrewise, and use the relative
+stack $\cB$. For a complex $L$ put
+\[
+ \Delta L=\operatorname{Cone}(i^* L\longrightarrow i^* Rj_*j^*L)
+\]
+where $i,j$ are the closed and generic fibre inclusions. By
+\cite[Theorem 4.1, Corollary 4.2]{HS}, for constructible complexes,
+vanishing is equivalent to universal local acyclicity (ULA)
+over $S$. We use the same operation chartwise.
+
+
+\begin{thm}\label{rel}
+In the relative setting suppose $\cF$ is ULA over $S$.
+Assume for $V\in\mathcal L$ a proper bounded moving Hecke
+transform with kernel constant up to normalization on the top
+orbit and whose transform of $\cF$ is a finite extension of
+\[
+                \cG_a\boxtimes_S L_a ,
+\]
+with $\cG_a$ ULA over $S$ and $L_a$ lisse on $U$.
+For $Y\to\cB$ smooth, $f$ a function on $Y$ and
+$y\in V(f)_s$, suppose $df_y$ lies outside the pullback of $\Nil$.
+Then
+\[
+                   \big(\Delta(\cF|_{V(f)})\big)_y=0 .
+\]
+Here and below $\cF$ also denotes a smooth pullback.
+\end{thm}
+
+The hypotheses on the kernels are part of the statement. In
+particular one may use the kernels and families of
+\cite[Lemmas 6.6, 8.5 and Theorem 8.8]{Hu}.
+This is a replacement for the nonnilpotent test of
+\cite[Theorem 9.2]{Hu}. It does not by itself construct an
+isolated Whittaker test at a bad prime. We treat that distinction
+at the end of the paper.
+
+\subsection*{Outline}
+Fix an output point and covector. On its space of modifications
+the differential along the opposite projection at fixed leg
+defines a section $r$ of a cotangent bundle. On its zero set
+there is a second number, the differential in the leg, called
+$c$ below. On $c\ne0$ the vanishing test on the Hecke transform
+gives zero. The issue is cancellation in this proper direct
+image. We show that the test on the original complex, multiplied
+by a localized intersection class of $r$, factors through
+the zero complex. We can work over an entire proper union of
+components of $r=0$. In particular neither projection in the
+cotangent correspondence needs to be unramified or even have
+discrete fibres. The calculation of the intersection class is
+over the residue field, including in the relative assertion.
+
+\section{Two operations on test functions}\label{tests}
+For Theorem~\ref{rel} use the operation $\mathcal D_Q(K)=\Delta_Q K$
+on the hypersurface $Q=V(f)$. For Theorem~\ref{main} we can use
+the very same operation. Given a function $f$ on a smooth chart
+over $k$, take the absolutely integrally closed valuation ring of
+a geometric trait above the henselian trait of the value of $f$
+in $\A^1$. Replace $f$ by $f-t$, with $t$ the pulled back coordinate.
+Then $\mathcal D_{V(f-t)}$ computes geometric vanishing cycles at
+this value. Indeed this is the strict local description of nearby
+cycles for a trait after passage to the geometric generic point.
+Equivalently one can use the rank-one tests of
+\cite[Corollary 3.10]{HS} for ULA of $f$, using arbitrary such
+base changes to $\A^1$. In either case the complexes and spaces
+from $k$ first pull back to $S$.
+
+We spell out the conventions for the calculation.
+\begin{enumerate}
+\item $\mathcal D$ commutes with proper direct image and smooth
+pullback. For any morphism $g$ over $S$ there is an exchange map
+\[
+                   g_s^*\mathcal D_Q(K)\longrightarrow
+                   \mathcal D_{Q'}(g^*K).
+\]
+This follows by applying the exchange for $Rj_*$ to the defining
+arrow. All cones here can be taken in the stable category.
+\item Use $[2d](d)$, also denoted $\tsh{d}$, for the Gysin
+normalization. If $i_0:B\to Q$ is a regular closed immersion of
+codimension $d$, its class gives, by tensoring and the projection
+formula, arrows
+\[
+ i_{0*}i_0^*K \xrightarrow{\rm Gys} K\tsh{d},
+           \qquad K\longrightarrow i_{0*}i_0^*K .
+\]
+They induce the same diagram on applying $\mathcal D$, with the
+outer terms identified by proper compatibility. These diagrams
+are natural under exchange when the pullback is again a regular
+immersion of the same codimension. Indeed pullback preserves the
+fundamental class by the zero excess case of
+\cite[Proposition 2.3.2]{Riou}. The exchange for the two outer
+terms uses proper base change for the closed immersion. One can
+also check the diagram by applying $g^*$ to the two displayed
+maps before forming specialization. The exchange for a composite
+with a closed direct image is the direct image of exchange on
+the closed subset, as follows by composing the adjunction maps.
+\item The class of a transverse sequence of immersions is their
+product \cite[Theorem 2.3.3]{Riou}. We use these statements with
+finite coefficients of order invertible on $S$ and then with
+$\ell$-adic coefficients. All classes in the proof are pulled
+from zero sections of bundles, smooth sections or effective
+Cartier divisors, or are products of these. The formulas apply
+over a valuation ring as well, by pullback of the indicated
+classes or finite presentation and passage to the limit.
+\end{enumerate}
+
+\subsection{The class with support}
+For a complex $A$ on $M$ carried by a closed subset $C$ and maps
+\[
+                         D_M\to A\to D_M\tsh{d},
+\]
+where $D_M$ is the constant complex with fibre $D$, form the
+following composite. The second map factors canonically through
+$R\underline\Gamma_C(D_M\tsh{d})$ by adjunction. We obtain a map
+\begin{equation}\label{class}
+                 D\longrightarrow R\Gamma_C(M,D_M)\tsh{d}.
+\end{equation}
+If the first map factors through an object with zero global
+sections, this composite is zero. The class is functorial for
+pullback, with support pulled back too. In detail, pullback of
+the counit for sections with support maps to the new counit by
+adjunction. If a map from the pulled-back middle object to a
+new supported middle object makes the diagrams commute at both
+ends, the two supported composites agree by that same adjunction.
+For calculations on a neighbourhood of $C$ we use excision. One
+must take the factorization with support before passing to
+global sections.
+
+\section{The calculation at a diagonal}\label{model}
+Let $Y$ be smooth over $S$, let $f$ be smooth near the test
+point, and suppose $K$ on $Y$ is ULA over $S$. Write $Y_0=V(f)$.
+Let $T_0$ be a smooth auxiliary scheme over $S$, and $E$ a
+vector bundle of rank $d$ there. On
+$Y\times_S (E\oplus E^\vee)$ take
+\[
+          Q=\{ f(y')+\langle r,w\rangle=0\},
+          \qquad w\in E,\quad r\in E^\vee .
+\]
+Let $i_0$ be the inclusion of $w=0$, with source
+$Y_0\times_S E^\vee$. Write $L=\mathcal D_Q(K)$ for the
+projection pullback of $K$ followed by specialization.
+Using proper compatibility for $i_0$, the Gysin and restriction
+arrows of Section~\ref{tests} give on this section
+\begin{equation}\label{modelarrows}
+ \mathcal D_{Y_0}(K)
+       \xrightarrow{\alpha} i_{0,s}^*L\tsh{d}
+       \xrightarrow{\beta} \mathcal D_{Y_0}(K)\tsh{d}.
+\end{equation}
+The outside terms are pulled back. In particular the second
+map uses exchange, as arbitrary closed restriction need not
+commute with $\mathcal D$. The middle term is supported at
+$r=0$, because outside $r=w=0$ the projection $Q\to Y$ is
+smooth. Fix $y\in (Y_0)_s$ and write $D_y=\mathcal D_{Y_0}(K)_y$.
+
+\begin{lem}\label{modelclass}
+On $\{y\}\times E_s^\vee$, the class \eqref{class} for
+\eqref{modelarrows} has on each diagonal cohomology block of
+$D_y$ the value
+\[
+                   (-1)^d\Th(E_s^\vee)\otimes \id .
+\]
+Here $\Th$ is the class of the zero section with support on that
+section. In particular if $D_y\ne0$, a pullback on which the
+zero-section class remains nonzero has nonzero supported composite.
+\end{lem}
+\begin{proof}
+First take one pair of coordinates. Compactify to
+\[
+            \bar Q=\{rw+f z^2=0\}\subset Y\times\PP^2_{[r:w:z]} .
+\]
+This is the pullback by $f$ of the blowup of
+$\A^1\times\PP^1$ at $(0,[0:1])$, using the ratio $[w:z]$
+for the second factor. For instance on $z=1$ the equation is
+$f=-rw$ and on $r=1$ it is $w=-fz^2$.
+The compactified section $B=\{w=f=0\}$ is
+$Y_0\times\PP^1_{[r:z]}$, the exceptional divisor.
+Its normal line has degree $-1$ on this projective line.
+The pullback of the universal divisor is regular since $f$ is
+smooth here. The complex $\mathcal D_{\bar Q}(K)$ is supported
+at $r=w=0$ in $z=1$ by smoothness of the projection elsewhere.
+This includes the two points at infinity where that projection
+is smooth.
+
+Use the two maps for $B$ on the compactification. Their
+ordinary composite on the section before specialization is
+multiplication by $c_1(\cO_B(-1))$, by self-intersection.
+After specialization and restriction to $y$ it is multiplication
+by the same class on the constant complex $D_y$ on $\PP^1$.
+For clarity, multiplication by the hyperplane class on a
+projective line over $S$ commutes with specialization by the
+projective bundle formula. Equivalently represent the class by
+a constant section of the projective line and use proper
+compatibility, with smooth compatibility on the product.
+Applying proper pushforward to the two maps gives the same
+calculation from the summand of the exceptional divisor in the
+blowup formula.
+
+As the middle object is supported at $r=0$, the composite
+from the unit of the projective line to its trace factors through
+cohomology with support at this point. It is $-\id_{D_y}$.
+Excision computes the supported composite on the affine
+$r$-chart and the trace of the supported generator is one.
+This proves the assertion in rank one. In fact the calculation
+works over $(Y_0)_s$ with $\mathcal D_{Y_0}(K)$ as coefficients,
+by the relative projective bundle formula.
+
+For a trivialized bundle apply the calculation successively.
+At the last pair use the smooth base $Y\times\A^{2d-2}$ and
+the function $f+\sum_{j<d}r_jw_j$ there. Pullback of $K$ to
+that base remains ULA. The inclusions $w_1=\dots=w_d=0$
+factor through the last section and the earlier ones with a
+free $r_d$. Gysin composes in one order and restriction in the
+other. The two innermost arrows thus give the class $-[0]$
+in $r_d$ tensored with the identity on the preceding test
+complex. More explicitly the preceding Gysin arrow comes by
+smooth pullback in $r_d$ and the preceding restriction goes to
+a complex carried, at the intermediate stage, by the earlier
+zero locus. Adjunction for these supports identifies the total
+factorization with the product with support in all $r_j=0$.
+This gives $(-1)^d$ by induction. Rank zero is the identity.
+
+Finally split the bounded complex of vector spaces $D_y$ into
+its cohomology in the derived category. For each diagonal block
+the supported class is a matrix over
+$H^{2d}_{0_{E^\vee}}(E_s^\vee,\eF(d))=H^0(T_{0,s},\eF)$
+by the Thom isomorphism. Its value can be checked on the
+trivializing opens. This proves the stated assertion without
+any global splitting of $E$.
+\end{proof}
+
+\section{A detection lemma for correspondences}\label{detect}
+We give the geometric argument with a moving parameter scheme
+$U$ smooth over $S$. Let $\cB_0,\cB_1$ be smooth stacks with
+affine diagonal. Suppose there is a proper map
+\[
+              \bar b:\bar Z\longrightarrow \cB_1\times_S U
+\]
+from a correspondence, a first projection $\bar a$ to $\cB_0$
+and an open $Z\subset\bar Z$ on which
+\[
+              (a,u): Z\to\cB_0\times_S U,\qquad
+                   b: Z\to\cB_1\times_S U
+\]
+are smooth of the same relative dimension $d$. We write $b$
+with the parameter included. We use the following local scheme
+version. Take an affine scheme $Y$ étale over $\cB_0$, replace
+the open $Z$ by its pullback to $Y$, and continue to call the two
+maps $a,b$, so $a$ now has target $Y$. Assume this open is
+quasi-projective over $S$ locally in the parameter and that $b$
+is representable and separated. We use $\bar Z$ itself, with its original
+first projection, in proper direct images.
+
+For a ULA complex $K$ on $\cB_0$ let
+\[
+          J=R\bar b_*(\bar a^*K\otimes \cP)
+\]
+with $\cP$ constant on the original open up to shifts and twists,
+which we suppress. Suppose $J$ is ULA over $S$. Take a test $f$ smooth on $Y$, a geometric
+closed-fibre point $y\in V(f)$ and a leg $u_0\in U_s$.
+Put $F=f\circ a$ and
+\[
+ W=(a,u)^{-1}(y,u_0),\qquad
+ E_W=T_{Z/(\cB_1\times U)}|_W,\qquad
+ r=d_bF|_W\in\Gamma(W,E_W^\vee).
+\]
+Thus $W$ is smooth of dimension $d$ and $d_b$ is the relative
+differential at fixed second end \emph{and} parameter.
+Let $C$ be a closed and open part of the zero set of $r$.
+Work on $M=W-(V(r)-C)$ and denote by $e_C(r)$ the class in
+$H^{2d}_C(M,\eF(d))$ obtained by pulling back the Thom class
+by $r$ there. We may use reduced supports.
+
+\begin{prop}\label{index}
+If $e_C(r)\ne0$ and
+\begin{equation}\label{inputvan}
+          \mathcal D_{V(F)}(b^*J)|_C=0 ,
+\end{equation}
+then $\mathcal D_{V(f)}(K)_y=0$.
+\end{prop}
+
+\begin{proof}
+Use the fibre product
+\[
+     B=Z\times_{\cB_1\times U}\bar Z
+       \xrightarrow{\ \pi\ } Z,\qquad (z,z')\mapsto z ,
+\]
+and the section $i_0:z\mapsto(z,z)$ with the second entry
+understood via the map from the chart to the original open.
+We use $\pi$ on $V(F)$ as well. Put $Q=V(F\circ\pi)$.
+The section restricted to $V(F)$ is a closed immersion into
+$Q$, regular of codimension $d$, since the second factor is
+smooth over the common base near its image. Let $A$ be
+$\mathcal D_Q$ of the integrand from the second factor. By
+proper base change and proper compatibility,
+\[
+                   R\pi_{s,*}A=\mathcal D_{V(F)}(b^*J).
+\]
+On $W$, the right hand side is supported in $V(r)$ by smoothness
+of $V(F)\to\cB_1\times U$ off this locus and ULA of $J$
+over $S$. This is where we use the ULA hypothesis on the transform.
+
+Write $D_y=\mathcal D_{V(f)}(K)_y$. By smooth compatibility
+along $a$ the maps at the section, restricted to $M$, give
+\begin{equation}\label{actual}
+ (D_y)_M\longrightarrow (R\pi_{s,*} A)|_M\tsh{d}
+       \longrightarrow i_{0,s}^*A|_M\tsh{d}
+       \longrightarrow (D_y)_M\tsh{d}.
+\end{equation}
+The first arrow applies $\mathcal D$ to the section Gysin
+map and then pushes forward. The second restricts to the section.
+The last uses exchange. In particular the first two arrows
+together are the pullback by $i_{0,s}$ of the specialized Gysin
+arrow. This follows from naturality of restriction along the
+section and $\pi\circ i_0=\id$. The first middle object vanishes
+by hypothesis. The second middle object is carried by $C$.
+Indeed locally at the section one has an étale change of the
+second factor to the chart $Z$. At $r\ne0$ the map from $Q$
+to that second factor is smooth, and the integrand there is
+pulled from the ULA complex $K$ by a smooth map.
+Consequently the supported composite in \eqref{actual}, using
+the second middle object, is zero.
+
+We next identify this zero class. We include the global details
+since verifying an equality of ordinary maps on trivializing
+opens of $M$ would not determine the class with support.
+We can pull back the first factor $Z$ by a smooth affine
+space bundle $T_0\to Z$ with $T_0$ affine, a torsor under a
+vector bundle. Here is one construction. For a quasi-projective
+scheme over an affine base use an ample invertible sheaf and
+finitely many generating sections of a common positive power
+whose nonvanishing loci are affine. The morphism to projective
+space defined by those sections is affine, as checked on the
+standard affine cover. Pull back the affine bundle of pairs
+of a point and a hyperplane missing it. Its total space over
+projective space is affine, by the Segre embedding. This gives
+the asserted cover. Cohomology with supports on the residue
+fibre is unchanged by the bundle, by homotopy invariance on
+$M$ and on its open complement and the localization sequence.
+Ordinary smooth base change also applies to \eqref{actual}.
+From now on pull back the bundles and loci over the first
+factor without changing their names.
+
+Near the section replace the second factor by the open chart
+$Z$ étale locally, preserving the section. This is legitimate
+for the pullback of the specialized Gysin arrow and the
+restriction arrow by étale excision. On
+$T_0\times_{\cB_1\times U}Z$ use $z,z'$ for the projected
+two points. The projection to $T_0$ is smooth of dimension $d$
+and the conormal of the section identifies with $E^\vee$,
+where $E$ is the pullback to $T_0$ of the relative tangent
+bundle for $b$. There is an affine neighbourhood of the
+section. Indeed this product is affine over $T_0\times_S Z$
+by the diagonal assumption and hence quasi-projective over
+$T_0$. Take a projective closure over $T_0$. A sufficiently
+positive twist of the ideal of the boundary, tensored by the
+pullback of the inverse twist on the section, has a section
+restricting to $1$ there, by relative Serre vanishing over the
+affine base. Its nonvanishing locus is affine and avoids the
+boundary. For bases without noetherian hypotheses this argument
+can be carried out on a finitely generated model of the
+quasi-projective presentation and section and pulled back.
+
+
+On this neighbourhood lift the conormal identification to
+a section $w$ of $E$ vanishing on the diagonal with
+differential in the second point equal to minus the identity.
+This uses projectivity of the module of sections of $E^\vee$.
+Shrink to an affine neighbourhood as above where $w=0$ defines
+exactly the section, by smooth coordinates at it. Since its
+components generate the ideal there, we can write
+\[
+          F(z)=f(a(z'))+\langle R(z,z'),w(z,z')\rangle .
+\]
+The expression is global on this affine neighbourhood since
+the map of modules onto the ideal is surjective. Differentiation
+in $z'$ gives $R(z,z)=d_b F(z)$. Thus $Q$ near the section
+maps to the model of Section~\ref{model} by
+$(a(z'),w,R)$ with the indicated auxiliary base $T_0$.
+It takes the integrand from $K$ on $Y$ and the section is the
+inverse image of $w=0$ with the same codimension. The map
+need have no smoothness property.
+
+Exchange now maps the pulled-back middle object of
+\eqref{modelarrows} to the second middle object of
+\eqref{actual}. It is the identity on the constant outside
+terms with the indicated identifications, since on the section
+the first coordinate is $a(z)$, smooth over $Y$. The two
+squares commute by the equal-codimension Gysin compatibility
+and the restriction compatibility of Section~\ref{tests}.
+Both middle objects on $M$ are carried by $C$. The class of
+\eqref{actual} is therefore the pullback of the class of
+\eqref{modelarrows} by $r$, as a class with support. By
+Lemma~\ref{modelclass}, if $D_y\ne0$ its diagonal blocks include
+a nonzero multiple of $e_C(r)$. This contradicts vanishing and
+proves the proposition.
+\end{proof}
+
+\begin{quote}\small
+One can specialize the argument to an isolated zero of $r$.
+Then the class is the local degree, including inseparable
+multiplicity. At the reverse end there can still be an entire
+family of critical modifications. The use of the full proper
+direct image in \eqref{actual} is what permits this asymmetry.
+\end{quote}
+
+\section{A small set of modifications}\label{jets}
+Now work over an algebraically closed field $k$ of any
+characteristic. We record the relevant facts about $G$,
+including two points where simply connectedness might otherwise
+enter the argument. Fix a negative Borel $B^-$ with torus $T$.
+
+\begin{lem}\label{borel}
+Every $\xi\in\fg^*$ annihilates the nilradical of some Borel.
+When this Borel is $B^-$ write $h=\xi|_{\ft}$.
+All toral restrictions arising by this procedure belong to one
+Weyl orbit and each member of that orbit occurs. In particular
+$\xi$ is nilpotent if and only if $h=0$.
+\end{lem}
+\begin{proof}
+First take a simply connected semisimple group. The incidence
+of pairs consisting of such a Borel and a functional projects
+properly to $\fg^*$. The projection is dominant. Indeed a toral
+functional nonzero on every coroot exists since coroots are
+primitive, and the orbit differential there pairs opposite
+root spaces perfectly. Together with toral variations these
+directions span. For a general group pull $\xi$ back along the
+simply connected cover of the derived group. Flags correspond
+and its root subgroups map isomorphically onto their images.
+This proves existence without requiring a separable isogeny.
+
+Any two Borels contain a common maximal torus. Identification
+of the two universal Cartans by that torus gives a Weyl
+element and compares the two restrictions. To realize a simple
+reflection, if $h(\alpha^\vee)=0$ the value is unchanged.
+Otherwise a negative simple root subgroup changes the value
+on $e_\alpha$ by an arbitrary multiple of $h(\alpha^\vee)$,
+keeping the toral part and annihilation of $\fn^-$ unchanged.
+Kill the value on $e_\alpha$ and use the adjacent Borel, which
+gives the reflected restriction. This proves the orbit assertion.
+\end{proof}
+
+\begin{lem}\label{choice}
+If $\xi$ is nonnilpotent, one can realize it in a flag as above
+and choose $\lambda$ from the list such that
+\[
+                          h(d\lambda)\ne0 .
+\]
+\end{lem}
+\begin{proof}
+If $h$ does not kill the coroot lattice, use the fact that
+the coroots of the long roots generate that lattice integrally
+in each irreducible component. In the dual root system the
+short roots span the root lattice. Indeed their span is Weyl
+stable and contains each short simple root. Reflecting a short
+simple root through an adjacent long one adds that long simple
+root with coefficient one. Propagate along single edges.
+This proves the assertion, including the simply laced case.
+Apply Lemma~\ref{borel} to reach the required highest coroot.
+
+Otherwise $h$ is a nonzero additive function on the quotient of
+the cocharacter lattice by the coroot lattice, since the
+differentials of cocharacters span $\ft$. Some chosen generator
+has nonzero value. Each class has a dominant minuscule
+representative. To see this, take a representative of smallest
+norm for a Weyl invariant positive definite form and make it
+dominant. If a positive root has pairing at least two,
+subtracting its coroot strictly decreases the norm. This
+uses the Euclidean reflection formula even in the presence of
+a central summand. The argument takes place in the real
+cocharacter space.
+\end{proof}
+
+\subsection{The section on a fixed fibre}
+Take a formal coordinate $t$ at a smooth leg and a trivialization
+of the output bundle. Let the coadjoint differential there be
+\[
+                  \theta=(\xi_0+t\xi_1+\cdots)\,dt .
+\]
+The space $W$ of modifications of exact position $\lambda$
+at the leg, with output fixed, is an orbit in the affine
+Grassmannian. Write
+\[
+ P=\langle T,U_\alpha:\langle\alpha,\lambda\rangle\le0\rangle ,
+       \qquad \fu_P=\bigoplus_{\langle\alpha,\lambda\rangle<0}
+                                \fg_\alpha .
+\]
+In the minuscule case $W=G/P$. In the quasi-minuscule case
+$\lambda=\gamma^\vee$ with $\gamma$ highest long, $W$ is a
+line bundle over $G/P$. Only $\gamma$ has pairing two, all
+other positive pairings being one. For the jet description
+see \cite[Lemmas 7.1--7.3]{NP}. It follows also from the
+stabilizer, the intersection of $G[[t]]$ with its conjugate
+by $t^\lambda$. Modulo the group of loops congruent to $1$
+modulo $t^2$, the stabilizer in the quasi-minuscule case is
+$P$ times its invariant hyperplane in the first jet Lie algebra
+omitting $e_\gamma$. This follows by taking root coordinates
+in the big cell at the identity, then translating by $P$.
+For minuscule labels the first jet is unnecessary.
+Thus representatives at fixed leg have the form
+\[
+       g=g_0 t^\lambda\quad\text{or}\quad
+       g=g_0 x_\gamma(-v t)t^\lambda,
+             \qquad g_0\in G.
+\]
+In the second formula $v$ is the line coordinate in a local
+trivialization. Both descriptions hold in families with a
+chosen coordinate and framing. In particular the open
+correspondence is smooth of equal relative dimension $d$ from
+both ends, with the leg included. At the other end use
+$-w_0\lambda$.
+
+At a point of $W$ consider the section $r=d_b(f\circ a)$ of
+Section~\ref{detect}, with $df$ pulled back from $\theta$.
+The zero conditions are
+\begin{align}
+       &\xi_0\big(\Ad(g_0)\fu_P\big)=0,                  \label{flag}\\
+       &\xi_1\big(\Ad(g_0)e_{-\gamma}\big)
+             - v\,\xi_0\big(\Ad(g_0)d\gamma^\vee\big)=0
+                     &&\text{in the quasi-minuscule case}. \label{jet}
+\end{align}
+On \eqref{flag}, set
+\begin{equation}\label{leg}
+                 c=\xi_0\big(\Ad(g_0)d\lambda\big).
+\end{equation}
+This is a regular function on the compatible flags, independent
+of the representative. Indeed the Levi centralizes $\lambda$
+and conjugation by the radical changes $d\lambda$ by an element
+of $\fu_P$. At a zero of $r$ the derivative of $f\circ a$ at
+fixed input when the leg moves is $\pm c$ in the chosen
+coordinate.
+
+
+Here is the tangent verification. With $O=k[[t]]$, the tangent
+space with input and leg fixed, in the output frame, is
+\[
+       \Ad(g)\fg(O)/
+         \big(\Ad(g)\fg(O)\cap\fg(O)\big).
+\]
+The differential on a representative $A$ is up to a common sign
+$\res\langle\theta,A\rangle$. This is Serre duality applied
+to the deformation of the gluing transition on the punctured
+disc. In particular the two filtrations by pole order give
+the simple poles on $\Ad(g_0)\fu_P$ and, in the second case,
+one extra pole from
+\[
+    t^{-2}\Ad(g_0)
+       (e_{-\gamma}-vt\,d\gamma^\vee-v^2t^2 e_\gamma).
+\]
+This is the integral rank-one root group formula. These vectors
+are a basis of the quotient, also in the relative tangent bundle
+over each flag chart. This proves \eqref{flag}--\eqref{jet} as
+equations of the section. Moving the point in $t^\lambda$
+has logarithmic derivative $\pm d\lambda/t$ times the velocity.
+Varying the integral frames adds integral terms or a variation
+with the input and leg fixed. The residue on the zero locus is
+therefore \eqref{leg} up to sign. The calculation also shows
+that the section on the fixed fibre is linear in the two jets,
+which may be varied freely for computing its localized class.
+We do not need to vary a global Higgs field.
+
+\begin{lem}\label{proper}
+Let $\xi_0$ be nonnilpotent and choose $\lambda$ by
+Lemma~\ref{choice}. The part
+\[
+                         C=V(r)\cap\{c\ne0\}
+\]
+is proper, open and closed in $V(r)$. Its class $e_C(r)$ has
+strictly positive integral degree, regarded in $\eF$.
+\end{lem}
+
+\begin{proof}
+On the projective variety of flags satisfying \eqref{flag},
+$c$ takes only finitely many geometric values. Hence its
+nonzero locus is open and closed there. Over it the line
+coordinate in \eqref{jet}, if present, is determined uniquely.
+This proves the properness and component assertions.
+
+First consider the minuscule choice. By construction in
+Lemma~\ref{choice}, $h$ vanishes on all coroots. Every compatible
+parabolic flag refines to a flag of the kind in
+Lemma~\ref{borel}, by applying that lemma in its Levi quotient.
+Thus $c$ has the same nonzero value on every compatible flag.
+Here $C=V(r)$ and $W=G/P$. By the simple pole description the
+homogeneous vector bundle $E_W$ has at the base flag just the
+weights of $\fu_P$. The weights of its dual are the tangent
+weights of $G/P$. Consequently its top Chern class is the top
+Chern class of $T(G/P)$. For example pull back to the full
+flag variety, where both bundles have filtrations by the
+corresponding line bundles. Pullback is injective with rational
+coefficients by multiplication by a relative ample class to
+the fibre dimension followed by fibre integration. The degree
+is $\chi(G/P)=|W_G/W_P|$ by Gauss--Bonnet and the Bruhat cells,
+where $W_G,W_P$ are the Weyl group and the Weyl group of the
+Levi. This also covers a central label with $d=0$.
+The localized Euler class maps to that top Chern class.
+
+For the quasi-minuscule choice we can compute with the simply
+connected group of the selected simple component. Indeed
+$\lambda$ is a coroot. The flags and the extra line of jets are
+unchanged under the central map to the corresponding component
+of $G$. The relative tangent quotients are identified too.
+This follows at $t^\lambda$ from the root spaces with nonzero
+pole order and everywhere by translation, or from the
+homogeneous bundle descriptions. Components other than the
+selected one have zero quotient. The section for $G$ becomes
+the one for the pulled-back jets on the simply connected group,
+by the residue calculation. So do the functions $c$.
+We deform these pulled-back jets. A toral deformation in the
+original dual Lie algebra could fail to have the property used next.
+
+Choose the Borel for which the highest coroot has nonzero
+pairing at $\xi_0$. Changing the frame, assume it is $B^-$.
+Replace $\xi_0$ by $\xi_0+\tau h'$ over $k[[\tau]]$, where
+$h'$ is toral and nonzero on every coroot, and keep $\xi_1$
+fixed. Such an $h'$ exists for the simply connected group.
+The compatible flags form a projective scheme over this trait.
+Select the open and closed part reducing to the nonzero
+values of $c$. Such a part exists by properness over a henselian
+local base, for example by proper base change on $H^0$ with
+constant two-element coefficients. On that part $c$ is a unit.
+Its graph by \eqref{jet} is proper and open and closed in the
+total zero locus. Indeed the compatible flag condition holds
+on the entire zero locus and the selected part is its inverse
+image. The chosen flag extends and gives one point on the
+generic graph.
+
+On the geometric generic fibre the toral part is nonzero on
+every coroot. The functional can be made toral by negative
+root groups, killing positive coefficients in increasing order
+of height. Each diagonal coefficient in this elimination is
+the corresponding coroot pairing. The compatible Borels form
+a finite reduced set. To see this, at any one of them the
+toral part is a Weyl translate, so use the same elimination
+within that Borel. The flag equations at a toral representative
+have diagonal derivative the nonzero coroot pairings by the
+opposite root brackets. For a compatible parabolic use a
+Borel refinement and the same calculation with roots outside
+the Levi. This also gives finite reduced parabolic flags.
+Equation \eqref{jet} has nonzero slope. Thus on the selected
+part every zero is transverse.
+
+For the specialization of degree, compactify $W$ to the
+projective line bundle of \cite[Lemma 7.3]{NP}. Pull back the
+Thom class of $E_W^\vee$ by the family of sections and restrict
+support to the selected open and closed part. Since this part
+is proper it is closed also in the compactification. By excision
+we get a class with that support on the compactification over
+the trait. Forget support there and integrate. The resulting
+element of $H^0(\Spec k[[\tau]],\eF)$ is constant, by smooth
+proper base change and trace. Its generic value counts a
+nonempty finite reduced set, with each point contributing one.
+The special value is the degree asserted in the lemma.
+\end{proof}
+
+\begin{lem}\label{nilflag}
+If $\xi_0$ is nilpotent the number \eqref{leg} is zero at all
+compatible flags, for every label on the list.
+\end{lem}
+\begin{proof}
+Refine the parabolic in \eqref{flag} to a Borel as in the
+minuscule case of Lemma~\ref{proper}. Its toral part is zero by
+Lemma~\ref{borel}, and the parabolic Levi centralizes $\lambda$.
+\end{proof}
+
+\section{The moving leg}\label{use}
+We explain the passage from bundles to the scheme setting
+of Proposition~\ref{index}. The stack of bundles with the given
+level is smooth by deformation theory on a curve. Its diagonal
+is affine, as one can see by taking a faithful representation.
+An isomorphism and its inverse are bundle maps with algebraic
+equations. Reduction to $G$ is a closed condition on
+isomorphisms, and one uses the affine schemes of sections on a
+projective flat curve. The tangent and cotangent descriptions
+use $H^1(X,\fg_E(-D))$ and its Serre dual, respectively.
+On a smooth chart a covector killing the relative directions
+descends to a unique such coadjoint field.
+
+Suppose we are given a smooth chart and a point as in
+Theorem~\ref{rel}, or a test of singular support on the field
+chart. If the differential does not descend, the hypersurface
+is smooth over $\cB$ there and the assertion follows by smooth
+pullback. Otherwise fix the coadjoint field $\theta$. Choose
+a geometric leg $u_0$ in $U$ where its value $\xi_0$ is
+nonnilpotent, and a label from Lemma~\ref{choice}. Such a leg
+exists by nonnilpotence, reducedness and density. Shrink in the
+leg variable around that point.
+
+One may add a framing divisor $Q$ away from the leg and level
+so large that at the chosen bundle there are no automorphisms
+preserving the frame, even infinitesimally. For instance make
+$H^0(\operatorname{End}(E_{\rm faithful})(-Q))=0$ by a high
+degree hyperplane section in the smooth locus. Over the
+valuation base choose such a section on the closed fibre and
+lift the hyperplane coefficients. Its divisor is finite flat
+by fibrewise regularity and properness. The condition on
+endomorphisms persists on an open neighbourhood. The framing
+map is smooth. Pull the original chart back by it, a smooth
+change which detects the stalk. Near the chosen lift add
+relative étale coordinates for the smooth chart over the
+framed bundle space. This makes it étale over
+$\cB_0=\Bun_{G,D+Q}\times\A^n$ for a suitable $n$.
+Here the affine coordinates belong to the chart and become
+part of the base of the correspondence. Carry them unchanged
+to $\cB_1=\cB_0$. The chart can be taken separated over $\cB_0$,
+since an affine chart over $S$ is separated over a target with
+separated diagonal. The test function is the original smooth
+pullback. We can take the new chart affine and restrict it
+to the open where the function is smooth. The ground field
+version can equally be applied after base change to the
+valuation test.
+
+
+Hecke modifications away from $D+Q$ transport the framings
+and affine coordinates. Thus with the proper correspondence
+oriented from $a$ to $b$, $J$ is the pullback of the moving
+Hecke transform for the opposite label $-w_0\lambda$. The
+quasi-minuscule labels are self-dual. If duals were omitted
+from the finite list, apply Lemma~\ref{choice} to the list
+of opposite labels at the start. They still generate the
+quotient and the argument uses the original list for $J$.
+In the relative setting the same observation applies to
+the kernel hypotheses. Properness is the usual bounded
+Hecke properness. The open $Z$ is quasi-projective over the
+affine chart times an affine open of $U$, by the flag and
+jet descriptions. More precisely trivializations along the
+first two infinitesimal orders give locally the spaces in
+Section~\ref{jets}. The flag space is projective and the
+extra coordinate gives an affine line torsor, affine over
+the flag space. Étale coordinates of $U$ or changes of the
+jet framing do not affect these properties. Consequently
+the hypotheses on the correspondence in Section~\ref{detect}
+hold. We need no resolution on the relative base.
+
+At any $z\in C$ of Lemma~\ref{proper}, the differential
+$dF$ vanishes on the kernel of $db$. Its descent to
+$\cB_1\times U$ has nonzero component in the $U$ direction,
+namely $\pm c$. Equivalently $V(F)\to\cB_1$ forgetting the
+leg is smooth there. This uses smoothness of $b$ and the
+nonzero derivative on the fibre of the composite to $\cB_1$.
+We apply this in the two settings separately.
+\begin{itemize}
+\item For the relative theorem, $b^*J$ on $V(F)$ near the
+point is a finite extension of smooth pullbacks of ULA
+complexes tensored by lisse factors. It is ULA over $S$
+there. Also $J$ is ULA over $S$. This gives \eqref{inputvan}.
+Proposition~\ref{index} and Lemma~\ref{proper} prove
+Theorem~\ref{rel}.
+\item For the field theorem, under condition (3), the singular
+support of $b^*J$ cannot contain $dF$. Indeed $b$ is smooth
+and the descended covector has nonzero leg component. The
+smooth pullback formula is \cite[Theorem 1.5(x)]{Bar}.
+It follows that $F$ is ULA for $b^*J$ at that point,
+since the same exclusion holds in a neighbourhood.
+\end{itemize}
+\noindent
+In the second case, apply Proposition~\ref{index} on any
+rank-one test for $f$, with $f-t$ in place of $f$. Since the
+original base is a field, $K$ and $J$ pulled back from it
+are ULA over $S$. The condition for $F$ just proved gives
+\eqref{inputvan} for the new test. Formation of the proper
+direct image and the identity of the section commute with
+this change. In particular we have not interchanged
+specialization with restriction to a fixed leg. The restriction
+to $W$ in \eqref{actual} takes place \emph{after} specialization
+with freely moving leg on both sides.
+
+We obtain ULA for the original $f$ whenever its differential is
+outside the indicated cone. More explicitly one restricts the
+chart to the locus of that open condition and applies the
+valuative criterion of \cite[Corollary 3.10]{HS} at all test
+points. All choices can be made over the geometric residue
+field of a test. Singular support and the nilpotent condition
+commute with such field extensions, by
+\cite[Theorem 1.5(xi)]{Bar} and the Borel incidence description.
+Equality of weak and ordinary singular support
+\cite[Theorem 1.5(vii)]{Bar} proves (3) implies (1) in
+Theorem~\ref{main}.
+
+\section{Preservation and the boundary}
+We supply the argument for (1) implies (2) to specify the
+meaning of nilpotence also at bad primes. Use the elementary
+singular support estimates for smooth pullback and proper
+direct image from \cite{Bei,Bar}, on smooth charts. For the
+proper estimate $p_\circ$ sends a cone in the source cotangent
+bundle to those target covectors whose pullback belongs to the
+cone at some point above them. This follows by proper base
+change in a transverse test. The same estimate applies on
+smooth stacks by change of chart.
+
+Allow first an input complex on $\cB\times U$ with singular
+support in $\Nil\times 0_U$, and act with the same moving leg.
+On the open orbit the cotangent relation for a possible output
+field $\theta_{\rm out}$, a leg covector and an input field
+$\theta_{\rm in}$ implies that the fields agree on the
+complement of the leg in the modification identification.
+Indeed deform the bundle by cocycles away from the leg,
+carrying the modification along unchanged. Pairing with
+these variations by residues gives equality there. One may
+take arbitrary principal parts at any other smooth unlevelled
+point. These give tangent vectors by gluing over dual numbers
+and detect all coefficients of the two differentials there.
+As the curve is reduced, equality on the dense smooth open
+suffices. Hence $\theta_{\rm out}$ is nilpotent.
+Variation at fixed input and leg gives \eqref{flag} for
+$\theta_{\rm out}$. Moving the leg at fixed input then
+identifies the leg covector up to sign with \eqref{leg}.
+It is zero by Lemma~\ref{nilflag}. This argument includes the
+minuscule case, where the orbit is proper over either end.
+
+For the quasi-minuscule case compactify \emph{from the input}
+by the projective line bundle of \cite[Lemma 7.3]{NP}, an
+equivariant resolution of the Schubert variety with a section
+over the identity modification carrying the flags. The same
+construction works in families with moving leg. For example
+the first-jet action is affine linear on the lines, extending
+to their projective completions, and coordinate changes act
+by rescaling the tangent variable. The morphism from the
+resolution is equivariant by equality on the dense open.
+The input projection is smooth. On the exceptional divisor
+the output projection agrees with the input projection including
+the leg. Thus a cotangent equality on the resolution there
+restricts on the divisor to equality of covectors on the two
+ends, because the divisor is smooth surjective over the input
+and the leg. In particular the leg component remains zero.
+
+
+The pushforward from the smooth resolution with the pulled-back
+input complex therefore has the required bound. Subtracting
+the contribution of the exceptional divisor by an open-closed
+triangle proves the bound for the open-orbit extension by zero.
+Indeed that contribution is the input tensored by the lisse
+cohomology of a smooth proper flag bundle. To pass to the
+Satake kernel use the same triangle, now for the open orbit
+and the identity stratum. Its restriction on the latter is
+lisse up to cohomological grading, by the local Grassmannian
+model in a coordinate and jet frame. This proves the claim for a
+quasi-minuscule step. The argument uses the triangle and requires
+no direct summand assertion on the boundary.
+
+Finally the direct sum of the listed representations is
+faithful on $\wh G$. Its kernel is central since each simple
+Lie factor acts nontrivially, and the chosen central characters
+generate the character group of the centre. All representations
+are summands of sums of tensor words using the list and its
+duals, by the matrix coefficient description for a faithful
+representation and semisimplicity in characteristic zero.
+Fixed-leg convolution with the same moving parameter realizes
+the tensor product by geometric Satake \cite{Zhu}. Starting
+with the smooth pullback of $\cF$ and iterating proves (2).
+The implication (2) to (3) is immediate. Corollary~\ref{eigen}
+follows by the smooth pullback estimate, lisse twists and
+triangles.
+
+\section{Range of the argument}
+The proof only uses the geometry at the allowed legs. For
+instance a curve obtained by gluing two components along a
+finite nonreduced divisor is allowed when the resulting reduced
+curve is Gorenstein and the legs avoid the gluing. Neither
+separability of the flag map nor invertibility of the degree
+of that map in the ground field was used. The positive integer
+in Lemma~\ref{proper} acts in $\eF$, which is essential to the
+argument as given.
+
+For use with a family as in \cite{Hu}, apply
+Theorem~\ref{rel} to $f-t$ after rank-one tests on the base of
+the function. It gives the ULA assertion away from descending
+nilpotent differentials by exactly the criterion of
+\cite[Corollary 9.11]{Hu}. It replaces the need for a separate
+root or collision calculation at each nonnilpotent stratum
+for that assertion. At a nilpotent field the function $c$
+vanishes on every compatible flag. Thus the proof does not
+supply the isolated intersection with the global nilpotent
+cone required by the next part of that construction.
+That is a separate obstruction to full automorphic realization.
+
+The new claims in this draft require review, especially the
+supported class comparison in Proposition~\ref{index} and the
+application to arbitrary valuation tests. The accompanying
+formal calculations concern diagrams with the stated support
+properties and elementary root operations. They do not
+formalize the sheaf-theoretic proof.
+\begingroup\small
+\begin{thebibliography}{9}
+\bibitem{AGK}
+D. Arinkin, D. Gaitsgory, D. Kazhdan, S. Raskin, N. Rozenblyum
+and Y. Varshavsky,
+\href{https://arxiv.org/abs/2010.01906v2}{The stack of local
+systems with restricted variation and geometric Langlands
+theory with nilpotent singular support}, Sections 14, 20 and
+Appendix D.
+\bibitem{Bar} O. Barrett,
+\href{https://arxiv.org/abs/2309.02587}{The singular support of
+an $\ell$-adic sheaf}, Theorem 1.5.
+\bibitem{Bei} A. Beilinson,
+\href{https://arxiv.org/abs/1505.06768}{Constructible sheaves
+are holonomic}.
+\bibitem{HS} D. Hansen and P. Scholze,
+\href{https://arxiv.org/abs/2109.06766}{Relative perversity},
+Sections 3 and 4.
+\bibitem{Hu} B. Hu,
+\href{https://hexagonmath.org/pdf/2611.00399v1}{Automorphic
+realization of Langlands parameters for split groups over
+global function fields, II. The geometric construction},
+12 November 2026, Sections 6, 8 and 9.
+\bibitem{NP} B. C. Ng\^o and P. Polo,
+\href{https://arxiv.org/abs/math/0005022}{R\'esolutions de
+Demazure affines et formule de Casselman--Shalika g\'eom\'etrique},
+Section 7.
+\bibitem{Riou} J. Riou,
+\href{https://www.numdam.org/item/AST_2014__363-364__301_0.pdf}{Classes de
+Chern, morphismes de Gysin, puret\'e absolue}, Ast\'erisque
+363--364 (2014), Sections 1 and 2.
+\bibitem{Zhu} X. Zhu,
+\href{https://arxiv.org/abs/1603.05593}{An introduction to
+affine Grassmannians and the geometric Satake equivalence}.
+\end{thebibliography}
+\endgroup
+\end{document}
