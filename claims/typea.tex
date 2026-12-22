@@ -1,0 +1,599 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=29mm,top=27mm,bottom=27mm,headheight=14pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs,xcolor,fancyhdr,microtype,enumitem}
+\definecolor{ink}{HTML}{172940}
+\definecolor{teal}{HTML}{086A68}
+\usepackage[colorlinks=true,linkcolor=teal,urlcolor=teal,citecolor=teal,pdftitle={The automorphic spectrum in split type A},pdfauthor={Research draft}]{hyperref}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\footnotesize\color{teal}\textsc{Langlands research}\enspace / \enspace Global function fields}
+\fancyhead[R]{\footnotesize\color{ink}Review draft \enspace 22 December 2026}
+\fancyfoot[L]{\footnotesize\color{ink}The automorphic spectrum in split type A}
+\fancyfoot[R]{\footnotesize\color{ink}\thepage}
+\renewcommand{\headrulewidth}{0.35pt}
+\setlength{\parskip}{3pt}
+\setlength{\parindent}{1em}
+\setlist{itemsep=3pt,topsep=4pt,leftmargin=1.6em}
+\setlength{\emergencystretch}{1.8em}
+\allowdisplaybreaks[2]
+\newtheorem{thm}{Theorem}
+\newtheorem{lem}[thm]{Lemma}
+\newtheorem{cor}[thm]{Corollary}
+\newtheorem{prop}[thm]{Proposition}
+\newcommand{\A}{\mathbb A}
+\newcommand{\C}{\mathbb C}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\OO}{\mathcal O}
+\newcommand{\GL}{\mathrm{GL}}
+\newcommand{\authnote}[1]{{\small\noindent\color{teal}#1\par}}
+\newcommand{\F}{\mathbb F}
+\newcommand{\SL}{\mathrm{SL}}
+\newcommand{\SO}{\mathrm{SO}}
+\newcommand{\Sp}{\mathrm{Sp}}
+\newcommand{\cusp}{\mathrm{cusp}}
+\newcommand{\disc}{\mathrm{disc}}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\LL}{\mathcal L}
+\newcommand{\bC}{\mathcal C}
+\newcommand{\U}{\mathbb U}
+\newcommand{\Spec}{\operatorname{Spec}}
+\newcommand{\Hom}{\operatorname{Hom}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\rank}{\operatorname{rk}}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\cO}{\mathcal O}
+\newcommand{\inv}{^{-1}}
+\newcommand{\mt}{\mathfrak m}
+\newcommand{\Frob}{\operatorname{Frob}}
+\newcommand{\ch}{\operatorname{ch}}
+\newcommand{\Tr}{\operatorname{tr}}
+\newcommand{\vol}{\operatorname{vol}}
+\newcommand{\wh}{\widehat}
+\newcommand{\PGL}{\mathrm{PGL}}
+\newcommand{\Gal}{\operatorname{Gal}}
+\newcommand{\Sym}{\operatorname{Sym}}
+\newcommand{\WD}{\operatorname{WD}}
+\newcommand{\Ind}{\operatorname{Ind}}
+\newcommand{\End}{\operatorname{End}}
+\newcommand{\Ad}{\operatorname{Ad}}
+\newcommand{\et}{\mathrm{\acute et}}
+\newcommand{\wt}{\widetilde}
+\newcommand{\mX}{\mathcal X}
+\newcommand{\mD}{\mathcal D}
+\newcommand{\mP}{\mathcal P}
+\newcommand{\mH}{\mathcal H}
+\newcommand{\mS}{\mathcal S}
+\newcommand{\st}{\mathrm{b}}
+\newcommand{\bPi}{\boldsymbol\Pi}
+\newcommand{\wideprod}{\mathop{\widehat{\bigotimes}}\nolimits'}
+\newcommand{\bigplus}{\mathop{\widehat{\bigoplus}}}
+\newcommand{\W}{\mathrm W}
+\newcommand{\AH}{\mathrm A}
+\begin{document}
+\begin{center}
+{\Large\bfseries\color{ink}The automorphic spectrum in split type A\par}
+\medskip
+{\small\color{teal}Packets, continuous support and restriction over global function fields}
+\end{center}
+\authnote{Proof draft for independent review, 22 December 2026. We specify the analytic and arithmetic inputs in each argument.}
+
+\begin{abstract}
+Let $H$ be split connected reductive with absolute simple factors of type A. We propose a description of $L^2(H(F)\backslash H(\A))$ over a global function field, for all central quotients and all levels. The construction first removes a central lattice. Parameters are pure Weil systems with an Arthur $\SL_2$. Over almost every parameter we obtain a product condition on the local labels. It applies at every discrete atom. At exceptional continuous points the support is governed by the self twists preserving individual global blocks. A specialization argument using finite generation over one spherical algebra gives actual automorphic subquotients at these points. We give the local rule with monodromy, a spherical count, the action of cuspidal excursion operators and a parameter transfer statement with targets of split type A.
+\end{abstract}
+
+\section{Results and conventions}
+Write $F=\F_q(X)$ for a smooth projective geometrically connected curve and $\A$ for its adeles. Choose an idele $a$ of degree one. This is possible because the point degrees have greatest common divisor one by the Weil estimates. Let $p_0$ be the characteristic of $F$. Fix $\ell\ne p_0$ and an isomorphism $\iota:\overline\Q_\ell\to\C$. We use normalized induction, unitary central characters and the reciprocity convention matching normalized general linear Satake. Our local parameters are Frobenius semisimplified. The Deligne $\SL_2$ for monodromy and the global Arthur $\SL_2$ are distinct.
+
+Let $H$ be split connected reductive of the type in the abstract, with split integral model and fixed pinning. Tori are allowed. Write $Z_0$ for the maximal central torus,
+\[
+ \Xi_0=a^{X_*(Z_0)},\qquad Y_H=H(F)\backslash H(\A)/\Xi_0 .
+\]
+For a split group $J$, $\wh J$ denotes its dual. For an abelian locally compact group we also use a hat for the unitary character group.
+
+Consider conjugacy classes of
+\begin{equation}\label{pa}
+   \psi: W_F\times\SL_2\longrightarrow\wh H(\overline\Q_\ell).
+\end{equation}
+Here $W_F$ is the global Weil group in the sense of the inverse image of $\Z$ in the absolute Galois group, with the geometric subgroup open. We require the Weil part to be continuous over a finite coefficient extension, unramified on a dense open, with reductive Zariski closure. At good places every eigenvalue of the Weil Frobenius in every algebraic representation must have $\iota$-absolute value one. We call this purity in this paper. The second factor acts algebraically. The projection to $\wh Z_0$ must correspond to a character trivial on $\Xi_0$. Call these the normalized parameters. Elliptic means that the centralizer modulo $Z(\wh H)$ is finite.
+
+\begin{thm}[Spectral description]\label{main}
+There is a measure class on the normalized parameters given by the compact families of \S\ref{sec:families} modulo the twists there. For a choice of representatives the Hilbert representation on $Y_H$ is
+\begin{equation}\label{answer}
+ L^2(Y_H)\simeq
+ \int^\oplus_\psi \left(\bigplus_{\eta\ \mathrm{allowed}}
+           \ \wideprod_v \pi_v(\psi,\eta_v)\right)\,d\nu(\psi).
+\end{equation}
+The local summands are irreducible, multiplicity free for each local packet and given by \S\ref{sec:local}. The labels are characters of the local component groups, trivial almost everywhere. For almost all parameters the rule is
+\begin{equation}\label{char}
+   \prod_v\eta_v(\mu_v)=1\quad \text{for all }\mu\in
+   \pi_0\bigl(Z_{\wh H}(\psi)/Z(\wh H)\bigr).
+\end{equation}
+The atoms are precisely the elliptic parameters. They give the full discrete spectrum, with the same rule at \emph{every} atom. Contributions to the multiplicity of a fixed representation are added over distinct parameters. The cuspidal terms are exactly the atoms with trivial Arthur factor. On the smooth cusp space the individual excursion operators act on each such summand by its parameter.
+\end{thm}
+
+\begin{thm}[All points of the support]\label{support}
+At any parameter replace the group tested in \eqref{char} by the subgroup preserving each individual global summand in the linear lift of \S\ref{sec:lift}. Take the union of the resulting product constituents over \emph{all} parameters. This is precisely the irreducible unitary support of $L^2(Y_H)$ in the sense of weak containment. Each parameter contributes. The smooth representation of each constituent in this union is a subquotient of automorphic forms on $Y_H$. Every parameter has a constituent realized as a subrepresentation of automorphic forms.
+
+In particular a pure parameter \eqref{pa} gives an automorphic realization with the prescribed local data at all places. This applies also to compositions with algebraic homomorphisms into $\wh H$, after central normalization. For an everywhere unramified parameter the hyperspecial product contributes a single line in its packet. Its contribution is a Hilbert eigenline precisely at an atom.
+\end{thm}
+
+The support assertion concerns sets and carries no multiplicity at a point of measure zero. The last section explains the scope of transfer and how to remove the lattice. Packets are defined by general linear restriction. No endoscopic character identity or comparison to an independently normalized system of transfer factors is asserted.
+
+\paragraph{Background.}
+The starting points are the general linear correspondence of L.~Lafforgue \cite{LL}, the analysis of M\oe glin and Waldspurger \cite{MW,SD}, and restriction along central morphisms, as studied in \cite{HS,LS,An,VL}. The companion \cite{P} gives the discrete special linear argument. Here we include the main steps, in particular the normalizations involved in passing through residual data. The additional issues are descent on a continuous integral, change of stabilizers on exceptional sets, arbitrary central amalgamations, and obtaining automorphic forms from a statement about support. We do not claim priority for the restriction method or its known special cases.
+
+\section{A split enlargement}\label{sec:group}
+Write $S=\prod_{i\in I}\SL_{n_i}$ for the simply connected cover of the derived group, with $f:S\to H$. Put $Z=Z(H)$, $T=\mathbb G_m^I$ and $N(z)_i=z_i^{n_i}$. Thus $Z_S=\ker N$. Work with group schemes, including when $p_0\mid n_i$. Set
+\[
+ R=(T\times Z)/\{(u,f(u)):u\in Z_S\},\qquad
+ c(z)=[z,1],\qquad d([z,b])=N(z).
+\]
+Then $dc=N$. The kernel of $d$ identifies with $Z$, by $b\mapsto[1,b]$. The group $R$ is a split torus. Indeed its characters form the subgroup of $X^*(T)\oplus X^*(Z)$ trivial on the indicated graph. A torsion character in it would come from $Z/f(Z_S)=H/H_{\rm der}$, a torus. Thus its character group is free. Write $D=d_*:X_*(R)\to X_*(T)$. Its kernel is $X_*(Z_0)$ and its image has finite index.
+
+Define the groups and maps
+\begin{align*}
+ B&=\prod_i\GL_{n_i}\times R, & j(z)&=((z_i I_{n_i})_i,c(z)),\\
+ G&=B/j(T), & p([g,r])&=\det(g)d(r)^{-1},\\
+ b(z)&=[(\diag(z_i,1,\ldots,1))_i,1]. &&
+\end{align*}
+Here $p:G\to T$ has section $b$. The center of $G$ identifies with $R$ by $r\mapsto[1,r]$, as is seen on the quotient by the center of $B$. We have
+\[
+              H=\ker p\subset G .
+\]
+In fact the map $(s,h)\mapsto[s,[1,h]]$ on $S\times Z$ has kernel $(u,f(u)^{-1})$ since $c(u)=[1,f(u)^{-1}]$. It covers $\ker p$ fppf locally, by writing $r=[z,h]$ and removing the scalars $z$ from $g$. These are the same quotient and kernel as for $S\times Z\to H$. All projections used from $B$ to $G$ or from $\wt H:=\ker(p:B\to T)$ to $H$ have kernel the split torus $j(T)$. They are surjective on points over $F$, $F_v$ and $\OO_v$ by vanishing of the Picard group there, hence also over $\A$. Nothing requires a local power subgroup to be open.
+
+\begin{lem}\label{adelic}
+For $\Xi_R=a^{X_*(R)}$, put
+\[
+ Y_G=G(F)\backslash G(\A)/\Xi_R,\qquad
+ C=T(F)\backslash T(\A)/d(\Xi_R),\qquad \Lambda=\wh C.
+\]
+The group $C$ is compact profinite, $\Lambda$ is countable, and the identity fibre of $Y_G\to C$ is $Y_H$. Haar measures can be chosen to integrate along fibres against probability Haar measure on $C$. The space $L^2(Y_G)$ identifies with the $j(T(\A))$-invariants on the analogous $B$-quotient by $\Xi_T\times\Xi_R$, with $\Xi_T=a^{X_*(T)}$ in the scalar matrices.
+\end{lem}
+\begin{proof}
+Compactness follows from compactness in degree zero and finite index of $D$. The quotient has a countable basis of open subgroups, as does the compact degree-zero group. The section $b$ lifts rational elements. To put a representative of an identity-fibre point into $H(\A)$, first remove a rational factor and then a central lattice factor. Any such factors whose product has trivial $p$-image must separately have trivial image because $T(F)\cap d(\Xi_R)=1$. This gives precisely $H(F)$ and $\Xi_0$.
+Over an open set with chosen representatives $t$ on the base the coordinates are $h b(t)$. Changes involve translations and rational conjugations preserving quotient measure by the product formula. This gives the disintegration. Finally $j(\Xi_T)$ together with $\Xi_R$ generates $\Xi_T\times\Xi_R$ in $B$, and $T(F)\backslash T(\A)/\Xi_T$ is compact. The pointwise surjections above identify the quotient by this last compact action with $Y_G$, with invariant measure after normalization.
+\end{proof}
+
+\section{Weil parameters and linear blocks}\label{sec:lift}
+Dualizing the split torus quotients gives
+\[
+ \wh G=\{(g,r)\in \prod_i\GL_{n_i}\times\wh R:
+             \det(g)\wh c(r)=1\},\qquad
+ \wh H=\wh G/\{((z_i I)_i,\wh d(z)^{-1}): z\in\wh T\}.
+\]
+These formulas follow on based root data, since passing to the quotient by $j(T)$ imposes its dual equations on a maximal torus, and $p$ is split with connected kernel. The projection to $\wh Z_0$ comes from $r$. Its kernel on $\wh R$ is the image of $\wh d$, with $\ker\wh d$ finite. The map $\wh H\to\prod_i\PGL_{n_i}$ is onto, with kernel the full center. For surjectivity, adjust determinants by scalars.
+
+\begin{lem}[Central lifting]\label{central}
+Any normalized parameter lifts to $\wh G$ through some dense open of $X$. Its $\wh R$ component $\theta$ may be taken finite and trivial on $\Xi_R$. Two such lifts, after choosing the same projected homomorphism, differ by a character in $\Lambda$ acting by
+\begin{equation}\label{tw}
+    ((\Phi_i),\theta)\longmapsto
+       ((\Phi_i\otimes\mu_i),\theta\,(\mu\circ d)^{-1}).
+\end{equation}
+The notation uses class field theory. Each linear $\Phi_i$ is completely reducible and pure at good places.
+\end{lem}
+\begin{proof}
+Shrink to a smooth affine open $U$ of definition. Let $\Gamma=\pi_1(\overline U)$ and $W_U=\Gamma\rtimes\langle\phi\rangle$ with $\phi$ a degree-one Frobenius lift. We use two vanishing facts for discrete constant coefficients,
+\[
+  H^2_{\rm cont}(\Gamma,\Q/\Z)=0,\qquad
+  H^1_{\rm cont}(\Gamma,\Q/\Z)/(\phi-1)=0 .
+\]
+For the first, group cohomology in degree two injects into \'etale cohomology with finite constant coefficients. In the cover spectral sequence the direct limit of degree-one cohomology vanishes by trivializing finite torsors. Use geometric affine vanishing away from $p_0$ \cite{St} and the Artin--Schreier sequence with affine coherent vanishing at $p_0$, followed by induction on the power. Continuous cochains on compact groups commute with these filtered limits.
+
+For the second assertion, at $r\ne p_0$ the geometric degree-one group with $\Q_r/\Z_r$ coefficients is $H^1(\overline U,\Q_r)$ modulo its integral lattice by the degree-two vanishing. Frobenius minus one is invertible on the vector space by the compactification sequence, the Weil theorem on $X$ and the Tate-twisted permutation module at the boundary. It is surjective on the quotient. At $p_0$, $H^2_{\et}(U,\Z/p_0^e)=0$ again by Artin--Schreier and induction. Hochschild--Serre and the cohomological dimension one of the finite field give vanishing of the degree-one Frobenius coinvariants of $H^1(\overline U,\Z/p_0^e)$. This uses the formula for continuous first cohomology of a procyclic group on a discrete torsion module. These degree-one groups are the continuous character groups of $\Gamma$.
+
+
+Choose a subtorus of $\wh R$ mapping by isogeny to $\wh Z_0$, using a rational complement on cocharacter spaces. Its preimage in $\wh G$ maps by a finite central isogeny onto $\wh H$. Indeed the preimage is connected with derived product $\prod_i\SL_{n_i}$ and the torus intersects $\wh d(\wh T)$ in a finite group. Lift the Weil action on $\Gamma$ set-theoretically through this isogeny. It is \'etale in coefficient characteristic zero, so a finite clopen partition and analytic local sections give a continuous lift over a finite extension. The defect is a finite cocycle in the central $\wh T$. The first vanishing, applied to its torsion coordinates, produces a continuous correcting cochain of finite image. The result is a homomorphism on $\Gamma$ into $\wh G$.
+
+Lift $\phi$ through the same isogeny. The failure of this lift to conjugate the corrected geometric lift as prescribed is a finite central character of $\Gamma$. By the second vanishing we can change the geometric lift by a finite character to remove that defect. These choices extend to $W_U$ since the quotient is infinite cyclic. The $\wh Z_0$ character has finite image. Indeed an abelian Weil character unramified on $U$ has finite geometric image by class field theory. To see the finiteness, its compact degree-zero source is a finite extension of a quotient of finitely many local unit groups, and the pro-$p_0$ parts have finite image in the units of a finite $\ell$-adic extension. The value on $a$ is normalized to one here. The isogeny and the finite corrections therefore give a finite $\theta$.
+
+The Arthur homomorphism lifts through the central isogeny by simple connectedness of $\SL_2$. It commutes with the Weil lift because any scalar commutator on this factor is an algebraic character of $\SL_2$. To make $\theta(a)$ trivial in $\wh R$ use a degree twist in $\wh T$ whose image under $\wh d$ is $\theta(a)$. Here $\theta(a)$ records the values on all cocharacters at $a$. A torsion preimage exists. Any two normalized lifts differ by a central Weil character whose $\wh d$-image has finite order and is trivial at $a$. Since $\ker\wh d$ is finite, this is precisely a character of $C$, giving \eqref{tw}. Conjugacy in $\wh H$ lifts to conjugacy in $\wh G$.
+
+The Zariski closure of the lifted Weil image maps onto the original reductive closure with kernel contained in a torus. Its unipotent radical is trivial. The commuting algebraic $\SL_2$ preserves complete reducibility. At good places purity in the projective factors gives absolute value one for ratios of eigenvalues of $\Phi_i$, and $\det\Phi_i$ is finite by the equation defining $\wh G$. Hence each absolute value is one.
+\end{proof}
+
+\begin{lem}\label{irr}
+An irreducible Weil summand $\rho$ of a linear lift, with its Arthur multiplicity space removed, can be written as
+\[
+   \rho=\rho^0 z^{\deg},\qquad |\,\iota(z)\,|=1 ,
+\]
+where $\rho^0$ extends to $\pi_1(U)$ with finite determinant whose character takes value one at $a$.
+\end{lem}
+\begin{proof}
+The determinant has finite geometric image by the character argument above. Its value at $a$ has complex absolute value one, by evaluating at one good point and using the finite geometric image. Take a degree root of this value of order $\dim\rho$ to obtain $z$. For the normalized system put $A=\rho^0(\phi)$. Its powers normalize the compact geometric image. Over a finite extension write the vector space as the sum of generalized eigenspaces grouped by $\ell$-adic absolute value. Every geometric matrix preserves each group. Indeed $A^k M A^{-k}$ stays bounded for all integers $k$ when $M$ is geometric. On a matrix block between distinct groups the conjugation operator has all eigenvalues of the same absolute value different from one. In one direction its powers tend to zero in operator norm, which forces a vector with bounded two-sided orbit to vanish. Irreducibility leaves one group, and the determinant forces absolute value one. All powers of $A$ are bounded by the Jordan formula, including the integral binomial coefficients for negative powers. Thus $\langle A\rangle$ has profinite closure. Its action extends to $\wh\Z$, compatibly with geometric conjugation by density. The powers of $\phi$ give a section of the profinite degree quotient by continuity from $\Z$, proving the assertion.
+\end{proof}
+
+We will use L.~Lafforgue \cite[Theorems VI.9--10, VII.3 and Corollary VII.5]{LL}, with local compatibility including monodromy. By Lemma~\ref{irr} and degree twisting, each block
+\[
+       \rho_{ih}\boxtimes\Sym^{d_{ih}-1}
+       \quad\text{of }\Phi_i
+\]
+gives a unitary cuspidal $\tau_{ih}$ of rank $m_{ih}=\dim\rho_{ih}$, tempered at all places, and a length $d_{ih}$. Conversely the same normalization of an arbitrary unitary cuspidal central character gives the corresponding Weil system. The replacement of $z$ by another root is harmless by twist compatibility. At a place of good reduction of the projected parameter a linear lift can have scalar inertia. This is accounted for in \S\ref{sec:spherical}.
+
+\begin{prop}\label{centralizer}
+Write $X_x$ for the stabilizer in $\Lambda$ of a normalized lift $x$ up to conjugacy. It identifies with the group in \eqref{char}. The parameter is elliptic precisely when there is one block for each $i$, counted with multiplicity. In that case it extends to a Galois parameter on the first factor.
+\end{prop}
+\begin{proof}
+Project a centralizing element into the product of projective groups, and choose linear representatives $B_i$. The convention for the resulting ratios is
+\[
+ \Phi_i(w)B_i\Phi_i(w)^{-1}=\mu_i(w) B_i .
+\]
+There is no ratio on the Arthur factor, and the equation in $\wh H$ requires $\wh d(\mu)=1$. These finite characters are continuous, by the commutator formula and finiteness of the range. Conversely any such tuple stabilizing the linear data is realized by intertwiners, which can be adjusted by scalars to lift into $\wh G$. The kernel modulo the center is the projective image of the ordinary linear centralizers. It is connected, being an image of a product of general linear groups on multiplicity spaces. Only finitely many ratios occur since they are one-dimensional constituents of the adjoint actions on the matrix spaces. The fibres in the projective groups are closed cosets of the connected kernel. This proves the component assertion and the ellipticity criterion. For one block in a factor the finite determinant of $\Phi_i$ forces the determinant of $\rho_{ih}$ finite, so Lemma~\ref{irr} uses a finite degree twist. The extensions descend to $\wh H$.
+\end{proof}
+
+\section{Linear spectral families}\label{sec:families}
+Let $x$ consist of the unordered blocks $(\tau_{ih},d_{ih})$ for each $i$ and a finite character $\theta$ of $R(F)\backslash R(\A)/\Xi_R$. Write $n_{ih}=m_{ih}d_{ih}$, so $\sum_h n_{ih}=n_i$. Let $J(\tau,d)$ denote the discrete general linear representation obtained from a length-$d$ string. At each place it is the unique quotient of the normalized induction
+\begin{equation}\label{string}
+   \tau_v|\det|^{(d-1)/2}\times\cdots\times\tau_v|\det|^{(1-d)/2}.
+\end{equation}
+For $d=1$ this is $\tau_v$. Set
+\begin{equation}\label{ind}
+ \bPi_x=\bigotimes_i\left(\mathop{\times}_{h}J(\tau_{ih},d_{ih})\right)
+                  \boxtimes\theta .
+\end{equation}
+Choose an order of the blocks for the induction model. Write the $\GL_{n_i}$ factor as $\Pi_i$. Require
+\begin{equation}\label{center}
+    \omega_{\Pi_i}(a)=1,\qquad
+    \prod_i\omega_{\Pi_i}(z_i)\,\theta(c(z))=1
+    \quad(z\in T(\A)).
+\end{equation}
+These are exactly the central equations for the lift by class field theory. Write $\mX$ for the data before dividing by $\Lambda$. The preceding section identifies $\mX/\Lambda$ with the normalized parameters.
+
+Use one base representative $\tau^0$ with $\omega_{\tau^0}(a)=1$ per cuspidal degree-twist class. Write $\tau_{ih}=\tau^0_{ih} z_{ih}^{\deg\det}$, now in complex notation. For fixed bases and lengths the compact parameter group is
+\begin{equation}\label{torus}
+       \prod_i\{(z_{ih})_h\in(S^1)^{r_i}:
+                             \prod_h z_{ih}^{\,n_{ih}}=1\},
+\end{equation}
+where $r_i$ is the number of blocks. The second equation of \eqref{center} is constant on this group. Divide by permutations among identical data and the finite groups of unramified degree self twists of the bases. The latter are finite by comparing central characters. Use the pushforward of Haar measure on each such family, counting every family once, including every connected component. This gives a $\sigma$-finite measure $m$ on a standard Borel space. It is invariant under $\Lambda$ because twists permute families and act on their coordinates by translations and permutations. The change of variables in a degree normalization has modulus one.
+
+Fix a nested cofinal sequence $K'_j$ of images in $G(\A)$ of product principal congruence levels on $B(\A)$, with equal depths within each place on every factor and with depth zero off a finite set. These are compact open by smoothness of the torus quotient.
+
+\begin{prop}[Linear input]\label{input}
+There is a spectral realization
+\begin{equation}\label{Gpl}
+             L^2(Y_G)\simeq\int^\oplus_{\mX}\bPi_x\,dm(x).
+\end{equation}
+For \emph{every} $x$, $\bPi_x$ is irreducible, with the local general linear parameters given by direct sum of the shifted tempered parameters in \eqref{string}. At every fixed compact open level only finitely many of the compact families in $\mX$ contribute. At $K'_j$ the dimension is constant on the entire family.
+\end{prop}
+\begin{proof}
+For the general linear part use \cite[II.2--3 and IV]{MW} and \cite[VI.2.7]{SD}. We detail how the data appear. The residual intervals in \cite{MW} are the strings \eqref{string}. The real exponent differences inside each interval are one, with the interval centered on the unitary axis. The periodic identifications in part IV are the unramified self twists. Fixing a central character trivial at $a$ imposes the weighted product in \eqref{torus}, and prescribing the remaining degree-zero central character selects the corresponding bases. In particular for one interval the finite set of remaining degree twists is retained, as on pp.~665--666 of \cite{MW}. The induced Hilbert spaces are identified under permutations by scattering operators. With the identifications already made, the generic fibre is one copy of the indicated induction. Indeed a permutation fixing different interval positions requires equality of two shifted discrete factors. For $r_i>1$ this is a null condition by the ratio calculation below. There are no such permutations for $r_i=1$. The measures of the residual affine spaces are in the indicated Haar classes. Replacing a density by an equivalent one uses a scalar isometry. Ordinary Fourier decomposition on the torus and Lemma~\ref{adelic} give \eqref{Gpl}. Taking trivial character of $j(T(\A))$ here is a compact projection and selects precisely \eqref{center}.
+
+The local factors $J$ are unitary, and induction of irreducible unitary representations of a general linear Levi is irreducible by Bernstein \cite[Corollary on p.~51 and \S8.2]{B}. The Langlands multisegment of this product is the sum of those of the factors. Indeed the representation for that sum occurs as a constituent by \cite[Proposition 2.5(5) and Theorem 2.6]{LM}, applied successively. Thus its Weil--Deligne parameter is the indicated direct sum. This also gives independence of ordering. Irreducibility of the restricted tensor product follows by taking finite tensor factors and their fixed reference vectors outside an increasing finite set.
+
+For finiteness, refine the level through $B$ to product principal congruence groups. Compact invariants of induction are read on a maximal compact by Iwasawa decomposition and averaging. A nonzero invariant requires invariants on the Levi at the induced principal level since the principal level is normal in the maximal compact. The same holds for the quotient \eqref{string} by exactness of compact invariants. At these levels there are finitely many normalized cuspidal bases by the finite-dimensionality of the cusp space modulo the degree lattice, and finitely many torus characters by compactness. Only finitely many partitions occur. For $K'_j$, constancy of the space in the compact induction model follows directly from \eqref{ind} since all degree twists are trivial on the standard compact of $B$.
+\end{proof}
+
+\section{Local packets, including collisions}\label{sec:local}
+Write $X_{v,x}$ for the unitary characters $\xi$ of $T(F_v)$ such that $\bPi_{x,v}\otimes(\xi\circ p)\simeq\bPi_{x,v}$. Necessarily $\xi\circ d=1$ by the center of $G$. Write $X_x^{\st}\subset X_x$ and $X_{v,x}^{\st}\subset X_{v,x}$ for the subgroups of twists fixing \emph{every} $\tau_{ih}$ or $\tau_{ih,v}$, respectively, using coordinate $i$ for block $ih$. In particular the superscript refers to the chosen decomposition into global blocks, also at a local place. There are restriction maps $X_x\to X_{v,x}$ and $X_x^{\st}\to X_{v,x}^{\st}$.
+
+\begin{lem}\label{ratio}
+The local group $X_{v,x}$ is the component group of the centralizer modulo the center for the local parameter obtained by localization with monodromy, retaining the Arthur factor. For $m$-almost every $x$,
+\[
+      X_x=X_x^{\st},\qquad X_{v,x}=X_{v,x}^{\st}\quad\text{at all }v.
+\]
+The groups on the right are constant in an ordered family.
+\end{lem}
+\begin{proof}
+The local linear system is a sum of tempered Weil--Deligne representations times Arthur strings. From the shifted direct sum of Proposition~\ref{input} one recovers this system. Decompose into irreducible essentially tempered Weil--Deligne summands, retaining the Deligne factor. The largest real exponent identifies the longest length and its full tempered multiplicity space. Subtract its whole string and repeat. This operation commutes with unitary twisting. Thus the self twists for the induced representation are exactly the self twists for the linear system with both factors retained, subject to $\xi\circ d=1$. The centralizer argument of Proposition~\ref{centralizer} now applies verbatim to the two commuting $\SL_2$ factors. In particular the group is finite. Localization respects the ratios by twist compatibility and Frobenius semisimplification.
+
+The blockwise stabilizers do not depend on the unramified phases. A twist in either larger group satisfies $\xi_i^{n_i}=1$, since $dc=N$, and analogously globally. If it fails to preserve a local block, some irreducible constituent must match across two different positions $h,k$ of the same $i$. At a Frobenius lift the eigenvalue lists of the unshifted local data are finite. The match forces
+\[
+          (z_{ih}/z_{ik})^{\deg v}\ \in E
+\]
+for a fixed finite set $E$, using the $n_i$-th roots of unity and the ratios of those eigenvalues. For global coincidences use one good place and the same calculation. On \eqref{torus} the ratio character surjects onto the circle even on the identity component. Vary just positions $h,k$ by $(t^{n_{ik}},t^{-n_{ih}})$. Hence the indicated set has Haar measure zero, including on each component. There are only countably many places and families. This proves the assertions.
+\end{proof}
+
+\paragraph{Block operators.}
+Fix the local components of a nontrivial character of $\A/F$ for all Whittaker models. For $\xi\in X_{v,x}^{\st}$ use multiplication by $\xi_i(\det g)$ on the Whittaker model of the generic tempered $\tau_{ih,v}$. Denote this by $A_{\xi,i,h}$. On a vector-valued section in \eqref{string} use
+\begin{equation}\label{normal}
+          f(g)\longmapsto \xi_i(\det g)
+                           A_{\xi,i,h}^{\otimes d_{ih}} f(g).
+\end{equation}
+Pass to the quotient. On \eqref{ind} repeat the rule, using the resulting block operators on values of sections. Take the tensor over $i$ and identity on the $\theta_v$ factor. Denote the result by $T_{\xi,v}$. The covariance on a Levi follows by multiplication of determinants. On every stage the operators satisfy the group law and
+\[
+        \bPi_{x,v}(g) T_{\xi,v}
+                  =\xi(p(g))T_{\xi,v}\bPi_{x,v}(g).
+\]
+On a general linear stage use its determinant here. The unique maximal submodule of a standard module is preserved because the twisted quotient is equivalent. These operators are unitary. Any such smooth self intertwiner on an irreducible admissible unitary quotient preserves its invariant Hermitian form up to a positive factor, and finite order forces that factor to equal one. In the compact model these operators are independent of $z$, as the defining multipliers commute with degree twists and the model of each $J$ can be kept fixed up to scalar twisting.
+
+\begin{prop}\label{lab}
+The local Hilbert restriction to $H(F_v)$ has one irreducible summand for every character $\eta_v$ of $X_{v,x}$, with no repetitions. For generic $x$ the summands are the joint eigenspaces of the operators just defined. At an exceptional $x$ these operators admit an extension to $X_{v,x}$, and any such extension may be used for testing on $X_{v,x}^{\st}$. We write $\pi_v(\psi,\eta_v)$ for the corresponding space, with the chosen lift, order and normalizations understood.
+\end{prop}
+\begin{proof}
+An honest action of the full local group can be obtained using a second presentation of each $\Pi_{i,v}$. Group all the tempered terms of Proposition~\ref{input} by equal real exponent. At a given exponent the normalized product before shifting is irreducible tempered and generic. The full self twist group preserves each such tempered product. Order the exponents decreasingly and use the standard module of these products with their shifts. Its unique quotient is $\Pi_{i,v}$ by the local classification. Multiplication on the Whittaker models and on sections as in \eqref{normal} descends to an action of the full group. On the subgroup $X_{v,x}^{\st}$ this action and the one above differ by a character by Schur's lemma. Extend its inverse or the character itself, as needed to make the two agree, to the finite abelian group $X_{v,x}$. Such extensions exist by elementary character duality. At almost every $v$ choose an extension trivial on the spherical vector whenever both normalizations have this property on the subgroup. This is possible since the action on the spherical line is then a character trivial on the subgroup.
+
+Consider the bounded commutant of $H(F_v)$. Conjugation on it factors through
+\[
+ G(F_v)/(H(F_v)Z_G(F_v))=T(F_v)/d(R(F_v)).
+\]
+This quotient is compact Hausdorff. The valuation image of $d$ has finite index, and its unit image is compact, with the image closed by split coordinates. The Fourier components, formed weakly using matrix coefficients, are zero except at self twists, and at these are one-dimensional by Schur's lemma. Uniqueness of Fourier coefficients of the continuous scalar matrix coefficients implies that they span the commutant. The extended operators in distinct characters are independent. Hence the commutant is the group algebra of $X_{v,x}$, and its minimal projections are precisely the nonzero joint character projections. This proves the assertion.
+\end{proof}
+
+At almost all $v$ the entire inducing datum is spherical and the additive character has conductor $\OO_v$. Any self twist is unramified there by the inertia description, so it acts trivially on the spherical line in the above Whittaker normalizations. Restricted tensor products can thus use the trivial label outside a finite set for each elementary tensor. The Hilbert product decomposes as the orthogonal sum over all tuples of labels trivial almost everywhere. Each constituent is irreducible by the finite tensor argument and distinct tuples give inequivalent representations within the packet.
+
+\begin{cor}\label{locmatch}
+Two such local restrictions have a common irreducible constituent if and only if their local parameters with both $\SL_2$ factors are conjugate in $\wh H$.
+\end{cor}
+\begin{proof}
+If there is a common constituent, the ratio of central characters on $R(F_v)$ is trivial on $\ker d(F_v)$, where this denotes the kernel on points. It descends continuously to $d(R(F_v))$ by the valuation and compact unit decomposition, and extends to $T(F_v)$ by abelian duality. Twist one of the representations to make the central characters agree. On the nonzero space of bounded $H(F_v)$-intertwiners, Fourier analysis for the same compact quotient now gives a nonzero intertwiner up to a further character. Local correspondence and recovery of strings imply conjugacy. Conversely conjugate projected parameters have linear lifts differing by a character of $\wh T$ on the Weil source, trivial on both algebraic simple factors. In automorphic notation it acts by \eqref{tw}. The character is unitary by the tempered Weil parts, so the local induced representations are twists of one another and have the same restriction.
+\end{proof}
+
+\section{The action of global stabilizers}\label{sec:twist}
+Let $M_\mu$ be multiplication on $Y_G$ by $\mu(p(g))$. Under \eqref{Gpl} this transports fibres by \eqref{tw}. The next statement fixes a scalar in this transport. Put
+\[
+                 T_{\mu,x}=\wideprod_v T_{\mu_v,v}
+                       \qquad(\mu\in X_x^{\st}).
+\]
+The good reference vectors are fixed so the product is defined.
+
+\begin{lem}\label{scalar}
+The spectral transports may be chosen unitary and measurable, with the group law off a single invariant null set. At all atoms and almost everywhere in each family, the action of $M_\mu$ on a fixed fibre for $\mu\in X_x^{\st}$ equals $T_{\mu,x}$.
+\end{lem}
+\begin{proof}
+First use the representation of unitary cuspidal data by cusp forms. Multiplication by $\mu_i(\det g)$ commutes with passage to the global Whittaker function, with the same multiplier on that function. The global Whittaker embedding factors into the local models with the standard good vectors \cite[Appendix B]{LL}. On a fixed cuspidal factor the operator is therefore exactly the tensor of the $A_{\mu_v,i,h}$. The choice of scalar in a Whittaker embedding cancels. Multiplication on the $R$ character changes $\theta$ to $\theta(\mu\circ d)^{-1}$ and contributes no scalar on a fixed factor.
+
+For residual factors we spell out the compatibility with \cite[II.1--3 and IV]{MW}. On inducing sections with values in cuspidal automorphic spaces multiply by the outer determinant character evaluated at the section argument and by the tensor of the multiplications on the inducing spaces. Use the same $\mu_i$ for every rank inside factor $i$. Evaluation of the inducing forms at the identity removes the inner multipliers. The pseudo-Eisenstein sum over rational parabolic cosets intertwines the multiplication since rational determinants have character one. The same holds for its integrals over exponent variables. The standard intertwining integrals use arguments $w^{-1}u g$ with $w$ rational and $u$ unipotent. Their determinants give the same scalar as $g$, and the interchanges of inducing spaces simply permute the inner multipliers. This identity continues meromorphically. The normalizing factors use pairs with one contragredient, hence are unchanged by simultaneous twist.
+
+In particular the spectral maps on pp.~647--649 of \cite{MW}, formed from sums of evaluations of normalized and ordinary intertwiners on the residual affine spaces, carry the action through, including the normalized reversals giving the string quotients. On an interval the action descends from \eqref{normal} by this reversal. For several intervals one obtains exactly the action on the outer induction when each interval is preserved. The periodic identifications of part IV are multiplications by degree characters and commute with the displayed operations. Between different data the construction transports the corresponding spaces to the twisted spaces. Possible changes of order act through the intertwining operators already considered. Thus multiplication is a measurable transport on \eqref{Gpl} and on fixed ordered data it gives the claimed tensor. Equivalence of the spectral densities to our invariant choice of measure causes no scalar on a stabilized fibre. Global unitarity gives fibrewise unitarity for this choice. The group law follows from that of the multipliers by uniqueness of decomposable operators. Since $\Lambda$ is countable, we can discard one invariant null set for all identities, retaining every atom.
+\end{proof}
+
+\section{Restriction and the integral over orbits}\label{sec:orbit}
+Set $K_j=K'_j\cap H(\A)$ and $U_j=p(K'_j)$. Thus $U_j$ is the product of principal groups in the units of $T$, with full units at depth zero, and $K'_j=K_j b(U_j)$. After dropping finitely many indices, $U_j\to C$ is injective. Indeed the only rational units everywhere are the constants, and positive depth at one place removes the nonidentity ones.
+
+\begin{lem}[One character at a principal level]\label{unique}
+In a local or adelic irreducible unitary $\bPi$ of the above sort, the subspace of $K_j$-invariants, if nonzero, transforms by a single character of $U_j$ under $b$. Two twists of $\bPi$ by characters of $T$ having $K'_j$-invariants must have the same character on $U_j$. In particular
+\[
+ \mX_j=\{x:\bPi_x^{K'_j}\ne 0\},\qquad
+ \{\mu:\mu\mX_j\cap\mX_j\ne\varnothing\}\subseteq U_j^\perp\subset\Lambda,
+\]
+where $U_j^\perp$ is finite. Locally use the analogous local notation.
+\end{lem}
+\begin{proof}
+For any $g\in G(\A)$ and $u\in U_j$, there are $k,k'\in K'_j$ with $p(k)=p(k')=u$ and $kg=gk'$. Lift $g$ to $B$ and use the Cartan factorization into a standard compact element, a diagonal and a second standard compact element. The diagonal commutes with a diagonal lift of $b(u)$. Conjugate this lift by the first compact factor and by the inverse of the second respectively. The levels in $B$ are normal in the standard compact, proving the assertion. It works also locally.
+
+The space in question decomposes under the compact abelian quotient $K'_j/K_j=U_j$. If two character spaces occur, some matrix coefficient between vectors in them is nonzero at some $g$ by irreducibility. Evaluating at $kg=gk'$ forces equality on $u$ by unitarity. This proves uniqueness and the twist assertion. For global characters the annihilator is finite because $U_j$ is open in a compact group.
+\end{proof}
+
+Let $\mathcal R$ be restriction to the identity fibre on the union of the principal-level spaces. It is defined on continuous representatives, since right invariance at open level makes functions on the discrete double quotient. Use inner products conjugate-linear in the first variable.
+
+\begin{lem}\label{fourier}
+Restriction at level $K'_j$ maps boundedly onto $L^2(Y_H)^{K_j}$ and
+\begin{equation}\label{gram}
+     \langle\mathcal R f,\mathcal R h\rangle=
+           \sum_{\mu\in\Lambda}\langle f,M_\mu h\rangle .
+\end{equation}
+Only $U_j^\perp$ can contribute at this level.
+\end{lem}
+\begin{proof}
+On the preimage of $U_j$ the two functions are determined by their restrictions, using $b(U_j)$. Conversely any $K_j$-invariant vector extends constantly along this coordinate, by zero elsewhere. This is well defined by injectivity on $U_j$ and gives $K'_j$-invariance by normalization of $K_j$. Its norm squared is $\vol(U_j)$ times the original norm squared. Disintegration gives the restriction bound $[C:U_j]^{1/2}$. The sum of the characters in $U_j^\perp$ is $[C:U_j]\,1_{U_j}$. All other pairings vanish by right translation by $b(U_j)$. This proves \eqref{gram}.
+\end{proof}
+
+Let $\mD$ be a Borel set meeting each orbit exactly once. Such a set exists by Lemma~\ref{unique}. Choose the least $j$ meeting an orbit, then minimize a fixed injective Borel code into $\R$ over the finitely many points at that level. The resulting set is Borel since each comparison amounts to countably many Borel tests. Equip $\mD$ with $\nu=m|_{\mD}$. Another choice yields the same measure under the natural identification by partitioning into countably many translations. For every nonnegative measurable function $F$ we have
+\begin{equation}\label{weight}
+  \int_{\mX}F\,dm=
+    \int_{\mD}\frac1{|X_x|}\sum_{\lambda\in\Lambda} F(\lambda^{-1}x)\,dm(x).
+\end{equation}
+Indeed after changing variables on each term the weight at $y$ is $\sum_\lambda 1_{\mD}(\lambda y)/|X_y|=1$. In particular an invariant exceptional null set discards a null set of representatives, and conversely.
+
+\begin{prop}\label{orbit}
+There is an $H(\A)$-equivariant unitary isomorphism
+\begin{equation}\label{reduction}
+           L^2(Y_H)\simeq
+           \int^\oplus_{\mD}\bPi_x^{X_x}\,dm(x).
+\end{equation}
+Here the action in the superscript is the spectral transport of Lemma~\ref{scalar}.
+\end{prop}
+\begin{proof}
+For $f$ at a fixed level write
+\[
+                Af(x)=|X_x|^{-1/2}
+                             \sum_{\lambda\in\Lambda}(M_\lambda f)_x
+                \quad (x\in\mD).
+\]
+We use \eqref{Gpl} to denote spectral components by subscripts. Each sum is finite since only points in $\mX_j$ can supply inputs and every such orbit intersection is finite with finite stabilizer. It lands in the invariant space by the group law.
+
+For two vectors at the same level, use \eqref{weight} on each of the finitely many terms in \eqref{gram}. Fibrewise unitary transport by $\lambda$ takes their integrand at $\lambda^{-1}x$ to
+\[
+         \left\langle (M_\lambda f)_x,(M_{\lambda\mu}h)_x\right\rangle .
+\]
+When both inputs are nonzero, $\mu\in U_j^\perp$ by Lemma~\ref{unique}. Thus both sums may be taken over all of $\Lambda$ with pointwise finite support. Reindexing the second variable by $\lambda\mu$ gives exactly
+\[
+         \langle\mathcal R f,\mathcal R h\rangle
+                    =\int_{\mD}\langle Af(x),Ah(x)\rangle\,dm(x).
+\]
+There is no exchange of an infinite conditionally convergent series here. Formula \eqref{weight} applies to each integrable pairing by Cauchy--Schwarz, and the outer sum over $\mu$ is finite. Consequently $\mathcal R f\mapsto Af$ is well defined and isometric on a dense subspace. It intertwines $H(\A)$ by the two formulas on smooth vectors, allowing refinement of the level after translation.
+
+For surjectivity let $u$ be a square-integrable field of invariants on $\mD$. Multiply it by $|X_x|^{-1/2}$ and extend by zero to $\mX$. Apply the orthogonal projector to $K'_j$-invariants in \eqref{Gpl}. The field stays supported on $\mD$. Applying $A$ gives, on each fibre there, the $X_x$-average of the $K'_j$ projection of $u(x)$. These converge in the direct integral to $u$ by dominated convergence, since the $K'_j$ shrink to the identity and both operations are contractions. This proves \eqref{reduction}.
+\end{proof}
+
+By Lemmas~\ref{ratio} and \ref{scalar}, almost everywhere the fixed space in \eqref{reduction} consists exactly of the product constituents obeying \eqref{char}. The choice of a measurable decomposition into labels presents no issue on these families. Use ordered compact models before the finite identifications, with a Borel ordering when needed. The finite local character projections on the generic set are constant in those models, and the tensor projections can be taken as strong limits on the countable set of places. This proves the integral assertion of Theorem~\ref{main}.
+
+\section{Atoms and cuspidal operators}\label{sec:atoms}
+\begin{lem}\label{noatoms}
+On each ordered family the projected Satake class at any one place good for all the linear inducing data has finite fibres. A positive-dimensional family has no discrete constituent on the right side of \eqref{reduction}.
+\end{lem}
+\begin{proof}
+At a good place $v$ put $e=\deg v$. Project further to $\prod_i\PGL_{n_i}$. In each factor the Satake multiset is a union of fixed nonzero lists multiplied by $z_{ih}^e$, one list for each block, including the shifts in \eqref{string}. Its determinant is fixed by \eqref{torus}. For a given projective class there are consequently only finitely many scalar choices of a linear multiset. Matching just one nonzero entry of each block gives finitely many choices of each phase. This proves the first assertion.
+
+An irreducible unitary subrepresentation has a vector fixed by some $K_j$. On the contributing families this space is finite dimensional fibrewise, as shown just below. At a place outside the level, the spherical algebra is central in the $K_j$ corner and acts by a character on those fixed vectors of the irreducible representation. Indeed that corner acts irreducibly by compression and one can apply Schur's lemma for bounded operators. For any given family choose the place also good for all its inducing data. The action there on the hyperspecial vectors in a fibre is by the projected class, by normalized Satake and restriction, as detailed in \S\ref{sec:spherical}. Its prescribed value has Haar measure zero in every positive-dimensional family by the first assertion. There are only countably many families. This excludes discrete subrepresentations on their union.
+\end{proof}
+
+For the finite-dimensionality used here, a nonzero $K_j$-fixed space has a single $U_j$-character by Lemma~\ref{unique}. This character extends to $C$ by injectivity of $U_j\to C$ and abelian duality. Twisting it away makes the space equal to the $K'_j$-fixed space. This proves admissibility of the restriction, also locally by extending the character to $T(F_v)$. It proves, in addition, that all fixed vectors at level $K_j$ can be studied in a finite list of ordered compact families up to twist. Indeed we can use those meeting $\mX_j$ by Proposition~\ref{input}.
+
+The zero-dimensional families have one block in each factor. By Proposition~\ref{centralizer} they give exactly the elliptic parameters. For each, at least one product passes the test, for instance all trivial labels with the chosen normalizations. In view of \eqref{weight} and Lemma~\ref{noatoms} this proves the assertion about atoms and the discrete multiplicity formula. Any particular representation contributes at a fixed level where it has a nonzero vector, so its multiplicity is finite by the finite-family assertion.
+
+\begin{prop}\label{cusp}
+The cuspidal spectrum consists of the atoms with all $d_{ih}=1$. On each such term the excursion character is the Galois projection of the chosen lift, with scalar action of each operator.
+\end{prop}
+\begin{proof}
+Parabolics correspond under our central morphisms, and their unipotent radicals map isomorphically. Restriction carries cuspidal functions to cuspidal functions. Conversely the extension in Lemma~\ref{fourier} carries a cuspidal function to a cuspidal function. In a constant term the integration does not move the determinant coordinate. At $h b(t)$ in the cell the integral is the original constant term, and outside it the integral is zero, using rational conjugation to pass between parabolic representatives. The same correspondence for $B\to G$ detects cuspidality on pullback. Thus the cusp subspace is obtained by applying the restriction map to the product cuspidal summands on $B$, with the central equations imposed. This is precisely the indicated set of atoms by \cite{MW}. Finite-level cuspidal vectors exhaust the cusp Hilbert space by density.
+
+For excursions use V.~Lafforgue \cite[Proposition 12.5 and its proof]{VL}, for both normal-image morphisms
+\[
+                   B\ \longleftarrow\ \wt H\ \longrightarrow\ H .
+\]
+The induced map $\wt H\to H$ is the quotient by $j(T)$, so pullback from $H$ is injective on functions. Take as lattice in the center of $\wt H$ the one generated by $j(\Xi_T)$ and $\Xi_0$ inside $R$. Its center is the preimage of the center of $H$, equivalently the central pairs $(z,r)$ with $N(z)=d(r)$. On cocharacters this lattice is full by subtracting $(z,c(z))$, and it maps into the chosen lattices on both sides. The derived group of $\wt H$ is $S$, and the quotient $\wt H\to H$ induces an isomorphism on adjoint groups. We work on the split adelic components. For clarity, the extra everywhere locally trivial torsors in the general formulation cause no enlargement here. For $G$, $H$ or $\wt H$ one can see injectivity of localization on the neutral fibre as follows. For $G$, the central extension by the split $T$ from $B$ and $H^1(F,B)=1$ give an injection at the neutral class into a product of Brauer groups, with local detection by Brauer reciprocity. The section of $p$ gives trivial kernel on $H^1(F,H)\to H^1(F,G)$. For $\wt H$ use the determinant section in $B$.
+
+On $B$ each cusp constituent occurs once for the lattice and the excursion operators commute with all translations. Their scalars agree with the linear parameter by good-place Hecke compatibility and Chebotarev on each general linear factor and the torus. The proof of the cited proposition intertwines the individual operators for representations pulled back through the dual morphism. Here one must account for the direction of the maps. The dual of $\wt H\to H$ is the closed normal inclusion $\wh H\hookrightarrow\wh{\wt H}$, with torus quotient. Every excursion function on $\wh H$ extends to an excursion function on $\wh{\wt H}$. Indeed for a nonempty set of legs, fixing one coordinate to the identity identifies double-diagonal invariants with simultaneous conjugation invariants on the remaining legs. Restriction of regular functions is onto before taking invariants. It stays onto by linear reductivity in characteristic zero, since conjugation by $\wh{\wt H}$ on $\wh H$ is inner there. The empty test is scalar. Thus apply a lifted test on $\wt H$ and its pullback along $\wh B\to\wh{\wt H}$ on $B$. The image in $\wh{\wt H}$ of the linear system satisfying \eqref{center} belongs to $\wh H$ and equals the inclusion of $\psi$, by dualizing the commuting square with $G$. The injection from $H$ and the spanning by restrictions above give the asserted scalar action, even if one abstract representation occurs for different parameters.
+\end{proof}
+
+Together these arguments prove Theorem~\ref{main}.
+
+\section{Exceptional parameters and the full support}\label{sec:full}
+For each ordered family put
+\[
+       P_x=\frac1{|X_x^{\st}|}\sum_{\mu\in X_x^{\st}}T_{\mu,x},
+       \qquad V_x=P_x\bPi_x\big|_{H(\A)}.
+\]
+This is defined everywhere using the block operators. It is nonzero. Locally the trivial character of the full stabilizer is available by Proposition~\ref{lab} and supplies the good reference line almost everywhere. Their product belongs to $V_x$. Its full product description is the sum over tuples satisfying \eqref{char} for $X_x^{\st}$ alone.
+
+\begin{lem}\label{continuity}
+For every $j$, in each compact family the spaces $V_x^{K_j}$ are a fixed finite-dimensional space in the compact model. The matrices of every $K_j$-bi-invariant compactly supported Hecke operator on them vary continuously. Equivalent choices of order and normalized lift give equivalent $V_x$ as $H(\A)$-representations, including at the exceptional points.
+\end{lem}
+\begin{proof}
+On the standard compact of $B$ the actions in a family are independent of phases, including the action of the inverse image there of $K_j$. The defining operators of $P_x$ on the compact model commute with the identifications by phase twist. This proves constancy using the admissibility after Lemma~\ref{noatoms}. For a fixed group element of $H(\A)$ use a lift to $B(\A)$. The action on a compact-model smooth section is given by Iwasawa decomposition with phase dependence through the determinant degrees of Levi coordinates. On compact subsets these degrees take finitely many values. A matrix coefficient between fixed smooth vectors is therefore a Laurent polynomial in the phases. A bi-invariant compactly supported function gives a finite sum of compressed translations. This proves continuity.
+
+To compare two presentations, pair the compact families using the fixed permutation and twist. On a conull set their projected restrictions are unitarily equivalent by \eqref{Gpl}, Lemma~\ref{scalar} and \eqref{reduction}, or by using the same transports with both orders of the induction. The scattering intertwiners for reordering commute with the simultaneous twist for the same reason as in Lemma~\ref{scalar}. Consequently the traces of all the indicated Hecke operators agree on a dense set, and by continuity everywhere. Finite-dimensional unitary Hecke modules are determined by these traces. This can be seen on the finite-dimensional star algebra given by the joint image on the two spaces, testing its minimal central projections. As the spaces in question are sums of irreducibles with finite-dimensional fixed spaces at each level, this identifies the representations. We use here the elementary corner fact recorded next.
+\end{proof}
+
+For a compact open $K$ put $e=e_K$ for normalized averaging. The nonzero $K$-fixed vectors of an irreducible unitary representation form a topologically irreducible representation of the corner $eC^*(H(\A))e$, by generating and compressing. Two irreducibles with equivalent nonzero corner representations are equivalent. Indeed matching matrix coefficients on the fixed subspaces for compressed translations gives an isometry of the spans of their translates. The smooth algebraic version uses the idempotent $e$ in the compactly supported locally constant convolution algebra $\HH$. An irreducible $e\HH e$-module $W$ determines a unique smooth irreducible with these fixed vectors. The generated module $\HH e\otimes_{e\HH e}W$ has $e$-part $W$, and the sum of submodules with zero $e$-part is its unique maximal proper submodule. These arguments apply also to the irreducible summands of $V_x$ since admissibility identifies their smooth irreducibility with the Hilbert assertion.
+
+\begin{prop}\label{supp}
+The irreducible unitary representations weakly contained in $L^2(Y_H)$ are exactly the summands of the $V_x$.
+\end{prop}
+\begin{proof}
+Fix $j$. Represent the corner of the automorphic Hilbert space at $K_j$ and take its operator-norm closure $A_j$. For every test function $h$ in the smooth corner,
+\begin{equation}\label{max}
+        \|h\|_{A_j}=\max_x\|h|V_x^{K_j}\|.
+\end{equation}
+The maximum may be taken on the finite list of compact families contributing to $\mX_j$. Indeed any other nonzero $K_j$-space can be twisted there by Lemma~\ref{unique}. By \eqref{reduction} the left side is the essential supremum over $\mD$, using Lemma~\ref{ratio}. The same essential supremum holds on $\mX$ by countability of translations and Lemma~\ref{continuity}. Each nonempty relatively open subset of a compact parameter group has positive Haar measure. Thus continuity on the finite list gives the actual maximum, proving \eqref{max}. A zero corner can simply be discarded. In particular every summand is weakly contained, by using all $j$ and norm density of the union of the smooth corners.
+
+Conversely, take an irreducible weakly contained representation and a nonzero $K_j$-fixed space. Its corner representation factors through $A_j$. By \eqref{max} this unital algebra embeds in a finite product of algebras of continuous matrix functions on the compact parameter groups with nonzero spaces. Every irreducible representation of $A_j$ occurs in a point evaluation of this product. Indeed a unit vector in that irreducible gives a pure state. Extend it to a state of the product by positive Hahn--Banach extension, and take an extreme extension in the compact convex set of extensions. Purity of the restriction implies purity of the extension. A pure state of the product is a vector state at a point, as follows by first restricting its irreducible representation to the center. The cyclic subspace of this vector under $A_j$ realizes the desired irreducible. It therefore occurs in the fixed space of a particular $V_x$. The corner fact gives the assertion.
+\end{proof}
+
+\section{Automorphic realization at points of measure zero}\label{sec:forms}
+We give first an argument valid for any split connected reductive group over $F$. By an automorphic representation in the subquotient sense we mean an irreducible smooth subquotient of the space of automorphic forms in the function-field convention of \cite[I.2]{SD}. The following argument is useful because the integral alone gives no evaluation on a null set.
+
+\begin{lem}[Specialization]\label{spec}
+Let $A$ be a commutative ring, $M$ a finite $A$-module, $B\subset\End_A M$ a unital $A$-subalgebra and $\mathfrak m\subset A$ an ideal. Let $W$ be a simple left $B$-module annihilated by $\mathfrak m$. Then $W$ is a subquotient of $M/\mathfrak m M$.
+\end{lem}
+\begin{proof}
+Write $J$ for the kernel of $B$ on the indicated fibre. If $b\in J$, then $bM\subset\mathfrak m M$. Write the images of a finite generating tuple as a matrix over $\mathfrak m$ times this tuple. Applying the adjugate of the corresponding $bI$ minus that matrix gives a monic equation for $b$ in $B$ with all lower coefficients in $\mathfrak m$, by faithfulness on $M$. Thus $b$ acts nilpotently on $W$. For $w\in W$, if $bw\ne0$, choose $c\in B$ with $cbw=w$. Then $cb\in J$ fixes a nonzero vector, impossible. Hence $JW=0$.
+
+Choose images $u_i$ of a generating tuple in $M/\mathfrak m M$ and a nonzero $w\in W$. Choose a minimal subset of the tuple such that every element killing its members kills $w$. Such a subset exists by the first part and is nonempty. Removing one member $u_i$ gives an element $b$ killing all other chosen members with $bw\ne0$. Thus $abu_i=0$ implies $abw=0$ for every $a\in B$. Mapping $abu_i$ to $abw$ gives a surjection from a submodule of this single fibre onto $W$.
+\end{proof}
+
+\begin{prop}[A support-to-forms principle]\label{forms}
+Let $J$ be split connected reductive over $\F_q$ with a cocompact central lattice $\Xi$, and put $Y=J(F)\backslash J(\A)/\Xi$. Every irreducible unitary representation weakly contained in $L^2(Y)$ is admissible and has smooth part an automorphic subquotient on $Y$.
+\end{prop}
+\begin{proof}
+Take a full principal level $K$ with nonzero fixed space and a place $u$ off the level. Put $M=C_c(Y/K,\C)$, and let $A$ be the spherical algebra at $u$. By Xue \cite[Proposition 1]{Xue}, $M$ is finite over $A$, after scalar extension in the point basis. The corner Hecke algebra acts through a subalgebra $B\subset\End_A M$, since $A$ is central there. Any smooth corner operator killing $M$ kills the Hilbert space at this level by density.
+
+The ring $A$ is Noetherian by Satake. Evaluation on a finite list of generators embeds $B$ into a finite sum of copies of $M$, so $B$ is finite over $A$. In any irreducible weakly contained representation with nonzero $K$-part the compressed algebra acts topologically irreducibly, and the smooth corner factors through $B$. Since $A$ acts by scalars, the orbit span of any nonzero fixed vector under $B$ is finite dimensional and dense in the $K$-part. Thus this part is finite dimensional. Varying the principal level proves admissibility.
+
+Use the contragredient of the given representation. It is also weakly contained because complex conjugation on the automorphic Hilbert space commutes with translations and takes the operator norm inequality to the conjugate representation. Its finite-dimensional $K$-space $W$ is simple and factors through $B$. Its central $A$-character therefore gives an ideal $\mathfrak m$ with residue field $\C$. Lemma~\ref{spec} shows that $W$ is a subquotient of the finite-dimensional $M/\mathfrak m M$. Dualizing with the linear anti-involution $h(g)\mapsto h(g^{-1})$ of the Hecke algebra gives the desired corner as a subquotient of $(M/\mathfrak m M)^*$. Here we use the bilinear integral pairing, so this dual embeds in functions on $Y/K$ with their usual right translation action. The weights of the discrete points are nonzero. The functions so obtained have finite-dimensional orbit under the corner algebra.
+
+We check the automorphic condition. Lift such a function to the adelic quotient without $\Xi$. For each standard parabolic $P=LN$ use its constant term on $N(\A)L(F)\backslash J(\A)$. Evaluating the constant term on the Levi times representatives in the standard maximal compact gives a finite collection of Levi functions by Iwasawa decomposition and the level. The representatives may have identity component at $u$. Their $L(\OO_u)$-invariance and the local constant term identity transport the finite-dimensional $A$-orbit to a finite-dimensional orbit under the Satake image of $A$ in the spherical algebra of $L$ at $u$. Here one normalizes the constant term by the modulus, which only twists the central translations by a character. By Satake, invariants of the Levi Weyl group in the torus algebra are finite over invariants of the full Weyl group. Hence the entire Levi spherical orbit is finite dimensional. In particular central translations by cocharacters at $u$ span a finite-dimensional space. They have full rank on the degree lattice of the split Levi center, and the remaining degree-zero quotient modulo rational points and the level is compact. Smoothness then gives finite-dimensional span for all adelic central translations of the constant term. One can use the same level on the right here since central Levi translation acts on the left of the constant term space. The resulting commuting operators have finitely many simultaneous generalized characters, so a product of character differences annihilates the constant term. This implies the automorphic criterion of Bernstein and Lapid \cite[\S9.1]{BL}, even before taking its cuspidal projection.
+
+Finally the corner subquotient is the corner of a smooth subquotient. Generate from the two nested corner submodules realizing it, and use exactness of averaging. Their generated spaces have exactly the original $K$-parts by compression. Apply the unique simple quotient argument following Lemma~\ref{continuity} to the generated quotient. This proves the proposition.
+\end{proof}
+
+In our application the $K_j$ may be replaced for this proof by sufficiently small full principal levels of $H$ inside them. Admissibility holds at every such level by cofinality of the $K_j$. This proves the subquotient statement of Theorem~\ref{support}.
+
+\begin{prop}[An embedded constituent]\label{embed}
+For each $x$, some irreducible summand of $V_x$ embeds on its smooth vectors into automorphic forms on $Y_H$.
+\end{prop}
+\begin{proof}
+We explain why a singular value of an Eisenstein family does not obstruct this assertion. Realize the factors $J(\tau_{ih},d_{ih})$ in their discrete automorphic spaces and use the Eisenstein map $E_s$ for \eqref{ind} on $B$, with all the block exponents varied on a complex line through the given point $s=0$. At this stage we allow arbitrary degree twists, before imposing the lattice and the $j(T)$ equations at the special value. Choose a real direction strictly inside a convergence chamber for the outer induction in each nontrivial factor. All vector spaces are identified in the compact model. By \cite[Theorem 2.3(2)]{BL} for each fixed smooth section there is a polynomial denominator in the unramified characters independent of the evaluation point. For any finite set of sections one can choose a common denominator, and a line on which it is not identically zero. Take a direction with rationally independent coordinates in the open convergence cone so this holds for every nonzero Laurent polynomial. For a factor with one block one can just use the translated discrete forms.
+
+There is a fixed smooth section $v$ with $E_s(v)$ not identically zero on this line. For example take nonzero inducing forms translated to have nonzero evaluation at the identity. Start with a section having this value there. At a fixed point far inside absolute convergence cut its compact restriction by shrinking compact open neighborhoods of the identity flag at one place. At the identity of $B(\A)$ every nonidentity rational parabolic coset eventually disappears, since its flag differs already over that completion. The identity term remains, and the original absolutely convergent sum dominates the tails. A single such section therefore suffices. Shrinking by a flag cutoff preserves the required inducing covariance.
+
+Let $k$ be the minimum order at $s=0$ of the scalar functions $E_s(v)(g)$, over $g\in B(\A)$, ignoring identically zero values. It exists by the common denominator for $v$ and the nonvanishing just proved. This is a lower bound for \emph{every} fixed smooth section. Indeed $v$ generates $\bPi_x$ by irreducibility at zero. At a product principal compact level $K$ choose finitely many $K$-averaged translates of $v$ giving a basis of the invariant space at zero. In the compact model that space is constant, and the translates depend holomorphically on the exponents, including after compact averaging. Their coordinate matrix stays invertible near zero. Thus every fixed vector of that level is a holomorphic linear combination of those averaged translates near zero. Eisenstein summation intertwines the translations and averaging, first by convergence and then by continuation. A compact average on a fixed smooth vector is a finite sum, with the same expression locally in $s$. This proves the bound. The same argument applies to holomorphic families at fixed level.
+
+Taking the coefficient of $s^k$ now gives a nonzero $B(\A)$-intertwiner on the specialized induction. Indeed the lower bound eliminates the terms from derivatives of the action matrices. The image has the prescribed central equations at zero and consists of smooth functions with finite-dimensional orbit at every fixed corner, by admissibility. The argument with constant terms in Proposition~\ref{forms} gives the automorphic condition. Descend to $G$, then restrict to $H$. The resulting map is nonzero because translating the original vector moves any nonzero evaluation to the identity. On the entire line the Eisenstein sum for each $\mu\in X_x^{\st}$ intertwines the block operator with multiplication by $\mu\circ p$, by the direct computation in Lemma~\ref{scalar}. The operators are constant in the compact model. Taking the coefficient and restricting therefore factors the map through $P_x$. The image on $H$ is again automorphic by admissibility and the same criterion. Since the smooth part of $V_x$ is the algebraic sum of its irreducibles by finite-dimensionality at each level, some summand embeds.
+\end{proof}
+
+\section{Spherical test, transfer and removal of the lattice}\label{sec:spherical}
+\begin{prop}\label{sphere}
+Locally the $H(\OO_v)$-space of $\bPi_{x,v}$ is a line for unramified $\psi_v$ and zero otherwise. Here unramified includes vanishing Deligne monodromy. Its Satake class in the line case is
+\begin{equation}\label{sat}
+        \psi\left(\Frob_v,\diag(q_v^{1/2},q_v^{-1/2})\right)_{\rm ss}.
+\end{equation}
+When $\psi$ is everywhere unramified the tensor of these lines belongs to $V_x$.
+\end{prop}
+\begin{proof}
+Apply the local Lemma~\ref{unique} at depth zero. A character of the units extends to $T(F_v)$. Thus a vector fixed by $H(\OO_v)$ gives a spherical twist on $G$, with a unique twisting character on the units. Such a twist is spherical precisely when all its general linear blocks and its torus character are unramified. In fact compact averaging and Iwasawa decomposition give the necessary condition on the inducing data, and conversely the spherical Langlands quotient and normalized induction have their usual spherical lines. This proves necessity on the projected data. Conversely for unramified projected data the inertia image of the linear lift lies in the central $\wh T$. Its character is Frobenius invariant, so it extends to the local Weil group by prescribing value one on a Frobenius lift. The character has finite inertia image by local class field theory. Twisting it away removes inertia and gives the required spherical model. The class there is the union of the shifted general linear lists and the torus component, projected to $\wh H$. To see normalized Satake directly, use the spherical principal series with that class on $G$. Its restriction to $H$ is induction from the restricted torus character by $G(F_v)=B_G(F_v)H(F_v)$ for a standard Borel $B_G$. The unipotent radicals and hence modulus characters agree. Compact averaging passes this assertion about the spherical line to its spherical subquotient. This gives \eqref{sat}.
+
+In the everywhere unramified case every local self twist is unramified by the same twisted model. Suppose the fixed global additive character has conductor ideal $\varpi_v^{s_v}\OO_v$ locally, the largest fractional ideal of triviality. For a rank $m$ spherical inducing block the spherical Whittaker vector is nonzero at
+\[
+           \diag(\varpi_v^{s_v(m-1)},\ldots,\varpi_v^{s_v},1).
+\]
+Indeed left translation of the argument by this element puts the model at conductor $\OO_v$ where the spherical Whittaker value at one is nonzero \cite{CS}. For a preserved block the scalar in \eqref{normal} on the spherical quotient is consequently $\xi_i(\varpi_v)^{s_v d\,m(m-1)/2}$. The outer induction multiplies these scalars, by evaluation of the spherical section at one. The preliminary local twist to a spherical model commutes with the block normalizations. This follows immediately from multiplication of Whittaker functions by determinant characters and the corresponding rule on sections.
+
+For $\mu\in X_x^{\st}$ the central character of each fixed $\tau_{ih}$ forces $\mu_i^{m_{ih}}=1$. Thus $\mu_i^{d_{ih}m_{ih}(m_{ih}-1)/2}$ is trivial or everywhere unramified quadratic. The divisor $\sum_v s_v v$ is the negative of a canonical divisor since the global character comes from a rational differential. Every unramified quadratic character $\epsilon$ is trivial on a canonical class. We recall the proof. For a degree character use even degree. Otherwise the corresponding double cover $X'\to X$ is geometrically connected and \'etale, of genus $2g-1$ if $X$ has genus $g$. In
+\[
+       \sum_{D\ge 0}\epsilon(D)t^{\deg D}=\zeta_{X'}(t)/\zeta_X(t)
+\]
+the left side has no terms above $2g-2$ by Riemann--Roch and character cancellation. In degree $2g-2$ every class has $g-1$ sections in dimension except the canonical class, which has $g$. Counting effective divisors gives leading coefficient $\epsilon(K_X)q^{g-1}$. The zeta numerators on the right give $q^{2g-1}/q^g$. Thus $\epsilon(K_X)=1$, also in characteristic two. This proves that the product of the local scalars is one for every tested twist, as required.
+\end{proof}
+
+\begin{cor}
+For prescribed joint hyperspecial classes at all places the dimension of the Hilbert joint eigenspace in $L^2(Y_H)^{H(\OO)}$ is the number of normalized everywhere unramified elliptic parameters giving these classes by \eqref{sat}. In the cuspidal space impose also trivial Arthur factor. The joint spherical spectrum as a closed set is given by \eqref{sat} for all normalized everywhere unramified parameters. Each such character has a nonzero simultaneous eigenfunction among automorphic forms.
+\end{cor}
+\begin{proof}
+The line assertion, Theorem~\ref{main} and the finite-fibre argument of Lemma~\ref{noatoms} give the eigenspaces. For support use \eqref{max} and the hyperspecial projection inside a principal corner. The images come from finitely many compact families. Projection onto the hyperspecial space has continuous matrices and locally constant rank there, so the set is already closed in the product of the local spectra. For the last assertion take $K=H(\OO)$ in the proof of Proposition~\ref{forms}. The desired character is a simple factor of a finite-dimensional module of spherical automorphic functions. The corner is commutative, so the corresponding simultaneous generalized eigenspace contains an eigenvector. This final step only produces a function, which need not be square integrable.
+\end{proof}
+
+\paragraph{Transfer with specified source parameter.}
+Let $J$ be split connected reductive and let $\psi_J$ be a specified semisimple Weil--Arthur parameter with the purity property above. Let $r:\wh J\to\wh H$ be an algebraic homomorphism. The composite is semisimple by reductivity of the image of a reductive group, and is pure by testing representations. Its projection to $\wh Z_0$ has finite geometric image. If needed, multiply by a central unitary degree character to normalize at $a$. Indeed the connected dual center maps isogenously onto $\wh Z_0$, so the desired unitary value lifts to a unitary value. Undo this twist after applying Proposition~\ref{embed}. Thus an automorphic constituent exists with the local packets given by the composite at every place, and the full collection in the support is described by Proposition~\ref{supp}. For local compatibility, Weil--Deligne specialization commutes with $r$. The logarithm of the unipotent inertia is carried by the differential, and Frobenius semisimplification commutes with algebraic homomorphisms by Jordan decomposition. In particular the local classes with both simple factors retained, and their specializations as in \eqref{sat}, are the specified images. Ellipticity gives a discrete realization modulo the lattice. Trivial Arthur factor in addition gives a cuspidal one. This is transfer for supplied parameters. It does not construct a parameter for an arbitrary representation of a group outside our source classification or assert endoscopic trace identities.
+
+\paragraph{The full Hilbert space.}
+For $H(F)\backslash H(\A)$ without a lattice, first take Fourier series on the discrete central lattice $\Xi_0$. Its unitary dual is a compact torus with probability Haar measure. This gives the integral of the twisted quotient spaces with transformation law $f(g\xi)=\chi(\xi)f(g)$. Indeed choose measurable representatives for the discrete central translations and use ordinary Plancherel on the lattice in each fibre. Every $\chi$ extends to a unitary degree character on $H(\A)$ since $Z_0\to H/H_{\rm der}$ is an isogeny. One can choose these extensions measurably by taking roots in Smith coordinates. Multiplication by an extension identifies the corresponding fibre with the twist of Theorem~\ref{main}. A different extension only relabels the normalized parameters. This completes Theorem~\ref{support} and the description before imposing $\Xi_0$.
+
+
+\section{Three tests of the formula}
+\paragraph{A central product.}
+For $H=(\SL_2\times\SL_2)/\mu_2^{\rm diag}$ the center is the image of $Z_S$ and $R\simeq T/\mu_2^{\rm diag}$. In the character lattice of $T$ the characters of $R$ are the pairs with even sum. The map $d$ comes from the two squares. Thus $\ker\wh d$ is the diagonal copy of the signs in $\wh T$. A global self twist must be a \emph{common} quadratic self twist of the two factors. The product test couples the factors. Imposing the separate special linear tests can remove allowed tuples. For example when a common involution is the full stabilizer, a pair of negative local values on it has positive product. The calculation of the lattice also applies when $p_0=2$.
+
+\paragraph{A continuous point with extra symmetry.}
+Take $H=\SL_2$, two length-one blocks of rank one, and characters $i^{\deg}$ and $i^{-\deg}$, where $i^2=-1$ in $\C$. Their product is one. The quadratic degree character exchanges the positions. Here $X_x$ has order two, but $X_x^{\st}=1$. At an odd-degree place the local stabilizer has order two and at an even-degree place it is trivial. A tuple with a single nontrivial value on the global involution at one odd-degree place lies in the support by Proposition~\ref{supp}. An odd-degree place exists by the degree gcd. Testing against the entire exceptional stabilizer would discard this tuple for that lift. The point is nonelliptic, so this does not add an atom.
+
+\paragraph{The adjoint case.}
+For $H=\PGL_n$, $R=T/\mu_n$ and $d$ is an isomorphism. All stabilizers are trivial. One can twist the $R$ factor away uniquely, after which the linear representation has trivial central character. The formula gives precisely the ordinary general linear spectrum with that central condition. At the opposite extreme $H=\SL_n$ gives $d(z)=z^n$, recovering the discrete selection rule of \cite{P}.
+
+\paragraph{Verification scope.}
+The accompanying Lean modules treat the determinant fibre, the Cartan character argument, measurable selection and integration, the stabilizer normalization, phase separation and the specialization lemma. The passage from the general linear spectral theorem to Lemma~\ref{scalar}, the geometric inputs and the realization on automorphic forms are written arguments. The finite examples in the accompanying checks cannot decide them.
+
+\clearpage
+\begingroup
+\small
+\begin{thebibliography}{99}
+\bibitem{B} J.~N. Bernstein,
+\href{https://www.math.tau.ac.il/~bernstei/Publication_list/publication_texts/Bernstein-P-invar-SLN.pdf}{$P$-invariant distributions on $\GL(N)$ and the classification of unitary representations of $\GL(N)$ (non-Archimedean case)}, 1984.
+\bibitem{BL} J. Bernstein and E. Lapid,
+\href{https://arxiv.org/abs/1911.02342}{On the meromorphic continuation of Eisenstein series}, Theorem 2.3 and \S9.1.
+\bibitem{LM} E. Lapid and A. M\'inguez,
+\href{https://arxiv.org/abs/1411.6310}{On parabolic induction on inner forms of the general linear group over a non-archimedean local field}, \S2.
+\bibitem{P} \href{https://github.com/arhancanli/langlands-research/blob/34b5558/claims/packets.pdf}{Discrete Arthur packets for special linear groups}, companion proof draft, 22 December 2026.
+\bibitem{SD} C. M\oe glin and J.-L. Waldspurger, \href{https://doi.org/10.1017/CBO9780511470905}{Spectral Decomposition and Eisenstein Series}, Cambridge Tracts in Mathematics 113, 1995.
+\bibitem{Xue} C. Xue, \href{https://epiga.episciences.org/6572}{Finiteness of cohomology groups of stacks of shtukas as modules over Hecke algebras, and applications}, \'Epijournal de G\'eom\'etrie Alg\'ebrique 4 (2020), Article 6.
+\bibitem{An} Y. An,
+\href{https://arxiv.org/abs/1810.11752}{A note on the multiplicity of $\SL(n)$ over function fields}, 2018.
+\bibitem{CS} W. Casselman and J. Shalika,
+\href{https://archive.numdam.org/item/CM_1980__41_2_207_0/}{The unramified principal series of $p$-adic groups. II. The Whittaker function}, Compositio Math. 41 (1980), 207--231.
+\bibitem{HS} K. Hiraga and H. Saito, On $L$-packets for inner forms of $\SL_n$, Mem. Amer. Math. Soc. 215 (2012), no.~1013.
+\bibitem{LS} J.-P. Labesse and J. Schwermer, \href{https://arxiv.org/abs/1812.03033}{Central morphisms and cuspidal automorphic representations}, \S\S4--5.
+\bibitem{LL} L. Lafforgue,
+\href{https://www.laurentlafforgue.org/math/fulltext.pdf}{Chtoucas de Drinfeld et correspondance de Langlands}, Invent. Math. 147 (2002), 1--241.
+\bibitem{VL} V. Lafforgue,
+\href{https://arxiv.org/abs/1209.5352v10}{Chtoucas pour les groupes r\'eductifs et param\'etrisation de Langlands globale}, \S12.
+\bibitem{MW} C. M\oe glin and J.-L. Waldspurger,
+\href{https://www.numdam.org/item/10.24033/asens.1595.pdf}{Le spectre r\'esiduel de $\GL(n)$}, Ann. Sci. \'Ecole Norm. Sup. (4) 22 (1989), 605--674, especially pp.~645--649 and 664--666.
+\bibitem{St} The Stacks Project,
+\href{https://stacks.math.columbia.edu/tag/0A5B}{Cohomology of torsion sheaves on curves}, Lemma 59.83.2 and references there.
+\end{thebibliography}
+\endgroup
+\end{document}

@@ -15,6 +15,8 @@ The prescription paper treats arbitrary fixed number fields and function fields.
 
 ## Global function fields
 
+The split type A paper treats discrete packets and continuous families in the same integral. It explains the extra twists that can arise at special parameters. Its specialization argument for automorphic subquotients applies more broadly to split connected reductive groups.
+
 The special linear packet draft proposes the discrete spectrum in every rank over every global function field. Local self twists determine the selection rule. The paper keeps separate the occurrences of one representation under different parameters and checks the spherical conductor sign.
 
 The Hecke generation draft proposes an exact classification for connected reductive targets. Its local test uses simultaneous Taylor coefficients on the full collection of parameters over a Hecke character. The review guide points to the disconnected centralizer calculation, both exceptional rank-two cases and the construction of finite counterexamples.
@@ -33,6 +35,7 @@ The principal component draft treats the whole rational function field case in s
 
 | Manuscript | Pages | Source | Review | Lean |
 |---|---:|---|---|---|
+| [The automorphic spectrum in split type A](claims/typea.pdf) | 21 | [TeX](claims/typea.tex) | [Guide](claims/20261222-typea.md) | [Theorems](typea.roots) |
 | [Discrete Arthur packets for special linear groups](claims/packets.pdf) | 14 | [TeX](claims/packets.tex) | [Guide](claims/20261222-packets.md) | [Theorems](packets.roots) |
 | [When Hecke operators generate the excursion algebra](claims/generation.pdf) | 11 | [TeX](claims/generation.tex) | [Guide](claims/20261222-generation.md) | [Theorems](generation.roots) |
 | [Unramified realization and the Whittaker coefficient](claims/realization.pdf) | 11 | [TeX](claims/realization.tex) | [Guide](claims/20261222-realization.md) | [Theorems](realization.roots) |

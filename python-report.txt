@@ -549,6 +549,13 @@ q=13 node branches=2 #X=14 tr H1(X,U)=0 tr H1(C)=0
 q=169 node branches=2 #X=150 tr H1(X,U)=52 tr H1(C)=52
   #Y=80 #Y/center=184 rational sextic roots=[3, 4, 6, 9, 36, 153]
   Absolute twisted trace distribution [(20, 8), (44, 4), (52, 4)]
+## check_typea.py
+Orbit pairings: 1008 incorrect full-stabilizer divisors detected: 554
+Central quotient lattices: 220 coupled sign test passed
+Degree grids: 3456 global exchange counts / sizes: [(2, 4), (2, 8), (2, 12), (2, 24), (2, 48), (2, 96), (2, 192)]
+Cartan products modulo 4 : 55296
+Local string and twist checks: 49360 nonidentity symmetries: 20
+Specialization over a length-three ring: 256 kernel elements, simple quotient test passed
 ## check_vertical.py
 translate 100000001 m 2 residue abs 0.02742657 cutoffs (8, 42, 84) errors ['3.42523', '3.31939e-54', '3.27349e-56'] filter value error 3.44739e-55 log reciprocal 25.4995 wrong turn log cost 2.92433e+9 missing height log drift -73.6827
 translate -100000001 m 3 residue abs 0.01496339 cutoffs (8, 42, 84) errors ['1.01525', '8.11952e-40', '3.49822e-58'] filter value error 1.61543e-56 log reciprocal 26.0998 wrong turn log cost 2.92433e+9 missing height log drift -110.524

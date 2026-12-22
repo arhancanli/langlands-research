@@ -1,0 +1,50 @@
+Lean (version 4.35.0, arm64-apple-darwin24.6.0, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)
+56a005855ea17e0b0958f73ec801ae140b0a1679
+Replaying 27109 declarations from an empty kernel at trust level 0
+Axioms [Classical.choice, Quot.sound, propext]
+PASS QV.TypeA.same_refl
+PASS QV.TypeA.same_symm
+PASS QV.TypeA.same_trans
+PASS QV.TypeA.same_down
+PASS QV.TypeA.fibre_exists
+PASS QV.TypeA.fibre_injective
+PASS QV.TypeA.conjugate_image
+PASS QV.TypeA.cartan_intersection
+PASS QV.TypeA.cartan_character
+PASS QV.TypeA.cyclic_coefficient
+PASS QV.TypeA.principal_character_unique
+PASS QV.TypeA.arrows_between
+PASS QV.TypeA.domain_unique
+PASS QV.TypeA.finite_stabilizer
+PASS QV.TypeA.level_finite
+PASS QV.TypeA.domain_exists
+PASS QV.TypeA.domain_measurable
+PASS QV.TypeA.character_from_section
+PASS QV.TypeA.finite_level_chars
+PASS QV.TypeA.finite_overlap_from_cartan
+PASS QV.TypeA.root_mul
+PASS QV.TypeA.root_ne
+PASS QV.TypeA.orbitSum_invariant
+PASS QV.TypeA.fold_invariant
+PASS QV.TypeA.fold_image
+PASS QV.TypeA.orbit_inner
+PASS QV.TypeA.orbit_sum_gram
+PASS QV.TypeA.fold_gram
+PASS QV.TypeA.weight_inv
+PASS QV.TypeA.weight_stabilizer
+PASS QV.TypeA.domain_weight
+PASS QV.TypeA.measurable_weight
+PASS QV.TypeA.weighted_integral
+PASS QV.TypeA.orbit_integral
+PASS QV.TypeA.two_places
+PASS QV.TypeA.diff_surj
+PASS QV.TypeA.phase_null
+PASS QV.TypeA.avoid_countable
+PASS QV.TypeA.end_polynomial_lift
+PASS QV.TypeA.scalar_polynomial
+PASS QV.TypeA.specialization_nilpotent
+PASS QV.TypeA.specialization_fixed_zero
+PASS QV.TypeA.specialization_kernel
+PASS QV.TypeA.remove_coordinates
+PASS QV.TypeA.cyclic_subquotient
+PASS QV.TypeA.specialization_subquotient

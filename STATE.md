@@ -1,8 +1,10 @@
-# Langlands status, 22 December 2026, 11:48 Dubai
+# Langlands status, 22 December 2026, 12:24 Dubai
 
 These notes distinguish research proposals from formally replayed results. See [the research scope](PROGRAM.md) and the [arithmetic literature updates](GLOBAL.md).
 
 ## New candidates for review
+
+[The automorphic spectrum in split type A](claims/20261222-typea.md) proposes a full Hilbert decomposition for all split type A groups over global function fields, including arbitrary central quotients and levels. It gives a support rule at exceptional parameters and a separate argument for realizing automorphic forms.
 
 [Finiteness of global packet multiplicities](claims/20261222-rigidity.md) proposes finiteness of Lapid's global multiplicity in every degree over every global field, including nonalgebraic number field cusps. A bound depending only on the degree is proposed for global function fields and for the specified regular classes over CM and totally real fields. The [general number field uniform bound](claims/rigidity.pdf#page=2) remains open in this argument.
 
