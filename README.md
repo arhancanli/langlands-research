@@ -6,6 +6,8 @@ Research drafts, Lean 4 proofs and reproducible calculations on local converse t
 
 ## Main results under review
 
+[Exterior cubes after potential automorphy](claims/20261223-polebound.md) proposes holomorphy at one for twisted exterior cubes after potential automorphy. Its application would force a four-dimensional summand of a reducible rank-six cusp without a multiplier to have equal outer gaps at some embedding.
+
 [Irreducibility tests in rank six](claims/20261223-sixfold.md) proposes to exclude two triples at every prime and three planes without an ordinary multiplier, to prove natural density-one irreducibility with an ordinary multiplier, and to propagate a reciprocal tensor action at every prime.
 
 [Solvable base change through rank six](claims/20261223-every.md) proposes strong isobaric base change through rank six for every intermediate field of a solvable Galois extension of totally real or CM fields. The rank-six argument drops the two weight tests in the earlier draft. It uses a new pole-order contradiction and separate potential automorphy inputs. The global proof awaits independent review.
@@ -96,6 +98,7 @@ For split odd orthogonal and symplectic groups, the [all-ranks draft](claims/dis
 
 | Question | Manuscript | Evidence and open steps |
 |---|---|---|
+| Number fields | [Exterior cubes and the plane plus four partition](claims/polebound.pdf) | [Review guide](claims/20261223-polebound.md) |
 | Number fields | [Irreducibility tests for two triples and three planes](claims/sixfold.pdf) | [Review guide](claims/20261223-sixfold.md) |
 | Can the rank-six base change argument dispense with both weight tests? | [Solvable base change through rank six](claims/every.pdf) | [Review guide](claims/20261223-every.md) |
 | When does a rank-six cusp have base change to a nonnormal intermediate field? | [Solvable base change in rank six](claims/sextic.pdf) | [Review guide](claims/20261223-sextic.md) |
@@ -177,7 +180,7 @@ lake exe cache get
 python3 -I verify.py -j 2
 ```
 
-The [combined Lean report](lean-report.txt) records 2,726 selected theorems and 87,379 distinct declarations in their dependency closure, replayed together.
+The [combined Lean report](lean-report.txt) records 2,773 selected theorems and 87,467 distinct declarations in their dependency closure, replayed together.
 
 
 The [combined Python output](python-report.txt) records the numerical and exact examples. Run `shasum -a 256 -c SHA256SUMS` from the project root to check the research files against this snapshot.

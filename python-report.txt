@@ -456,6 +456,12 @@ PASS a quadratic self-twist witnesses the loss on restriction
 PASS solvable group of order 24, four scalar classes and orbit size six
 PASS reducible upper triangular example with scalar commutant
 PASS index two multiplies the test degree from six to twelve
+## check_polebound.py
+Cyclic orders through 96, accepted and rejected arrays 9312 10104
+Induction identity for all elements of groups of orders 9 16 24 60
+Exact twisted list identities, repeated roots allowed 5880
+Regular and singular labelled fours 62322 3723
+PASS
 ## check_poles.py
 Two gamma poles in one summand. Filtered contour controls
   J 0  common integral (0.9965169289 + 0.2179446108j)  max error 4.9097e-40

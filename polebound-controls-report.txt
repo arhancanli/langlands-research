@@ -1,0 +1,5 @@
+Cyclic orders through 96, accepted and rejected arrays 9312 10104
+Induction identity for all elements of groups of orders 9 16 24 60
+Exact twisted list identities, repeated roots allowed 5880
+Regular and singular labelled fours 62322 3723
+PASS

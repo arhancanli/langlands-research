@@ -1,0 +1,327 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=29mm,top=27mm,bottom=27mm,headheight=14pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs,xcolor,fancyhdr,microtype,enumitem}
+\definecolor{ink}{HTML}{172940}
+\definecolor{teal}{HTML}{086A68}
+\usepackage[colorlinks=true,linkcolor=teal,urlcolor=teal,citecolor=teal,pdftitle={Exterior cubes after potential automorphy},pdfauthor={Research draft}]{hyperref}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\footnotesize\color{teal}\textsc{Langlands research}\enspace / \enspace Number fields}
+\fancyhead[R]{\footnotesize\color{ink}Review draft \enspace 23 December 2026}
+\fancyfoot[L]{\footnotesize\color{ink}Exterior cubes after potential automorphy}
+\fancyfoot[R]{\footnotesize\color{ink}\thepage}
+\renewcommand{\headrulewidth}{0.35pt}
+\setlength{\parskip}{3pt}
+\setlength{\parindent}{1em}
+\setlist{itemsep=3pt,topsep=4pt,leftmargin=1.6em}
+\setlength{\emergencystretch}{1.8em}
+\allowdisplaybreaks[2]
+\newtheorem{thm}{Theorem}
+\newtheorem{lem}[thm]{Lemma}
+\newtheorem{cor}[thm]{Corollary}
+\newtheorem{prop}[thm]{Proposition}
+\newcommand{\A}{\mathbb A}
+\newcommand{\C}{\mathbb C}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\OO}{\mathcal O}
+\newcommand{\GL}{\mathrm{GL}}
+\newcommand{\authnote}[1]{{\small\noindent\color{teal}#1\par}}
+\newcommand{\F}{\mathbb F}
+\newcommand{\SL}{\mathrm{SL}}
+\newcommand{\SO}{\mathrm{SO}}
+\newcommand{\Sp}{\mathrm{Sp}}
+\newcommand{\cusp}{\mathrm{cusp}}
+\newcommand{\disc}{\mathrm{disc}}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\LL}{\mathcal L}
+\newcommand{\bC}{\mathcal C}
+\newcommand{\U}{\mathbb U}
+\newcommand{\Spec}{\operatorname{Spec}}
+\newcommand{\Hom}{\operatorname{Hom}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\rank}{\operatorname{rk}}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\cO}{\mathcal O}
+\newcommand{\inv}{^{-1}}
+\newcommand{\mt}{\mathfrak m}
+\newcommand{\Frob}{\operatorname{Frob}}
+\newcommand{\ch}{\operatorname{ch}}
+\newcommand{\Tr}{\operatorname{tr}}
+\newcommand{\vol}{\operatorname{vol}}
+\newcommand{\wh}{\widehat}
+\begin{document}
+\begin{center}
+{\Large\bfseries\color{ink}Exterior cubes after potential automorphy\par}
+\medskip
+{\small\color{teal}Cyclic twists and the plane plus four partition in rank six}
+\end{center}
+\authnote{Research draft for independent review, 23 December 2026. The results are proposed proofs. Sections 2--4 give the analytic argument separately from the application to Galois irreducibility.}
+
+\begin{abstract}
+We propose a bound at one for the exterior cube of a strongly irreducible six-dimensional Galois representation realized by a regular algebraic cusp over a Galois extension. We do not require automorphy downstairs. On every cyclic subgroup, conjugate twists pair up. The subgroup of squares bounds how much vanishing can occur on the fixed twists. This gives an absolute bound of one on each finite Fourier sum and a strict upper bound at the identity. We apply it to the exterior square of a hypothetical four-dimensional summand of a rank-six cusp. Without an ordinary multiplier a plane and a four would force a positive pole order. In particular the four must have symmetric labelled jumps at some embedding.
+\end{abstract}
+
+\newcommand{\Gal}{\operatorname{Gal}}
+\newcommand{\End}{\operatorname{End}}
+\newcommand{\Ad}{\operatorname{Ad}}
+\newcommand{\Ind}{\operatorname{Ind}}
+\newcommand{\Sym}{\operatorname{Sym}}
+\newcommand{\HT}{\operatorname{HT}}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\rbar}{\overline r}
+
+\section{Results}
+
+Let $F$ be totally real or CM. We use CM for a totally imaginary quadratic extension of a totally real field. Write $G_F=\Gal(\overline{\Q}/F)$, use geometric Frobenius and let $q_v$ be the residue cardinality at a finite place. A strong representation is absolutely irreducible on every open subgroup. We use the normalization of the Galois attachment in \cite[\S2]{Six}, with the twist by $|\det|^{(1-n)/2}$ in rank $n$ on the local parameter side.
+
+\begin{thm}\label{bound}
+Suppose $r:G_F\to\GL_6(\overline{\Q}_p)$ is continuous, strong, de Rham with distinct labelled jumps and unramified outside a finite set. Fix $\iota:\overline{\Q}_p\simeq\C$. Suppose that over a finite Galois extension $Z/F$, with $Z$ totally real or CM, $r|_{G_Z}$ is the attachment of a regular algebraic cusp. Write $D$ for its good lists on $F$, dividing the arithmetic roots by $q_v^{h}$ with $h$ chosen to give unitary determinant $\omega$. For any unitary Hecke character $\nu$ of $F$, the partial product
+\[
+                       L^S(s,\wedge^3D\otimes\nu)
+\]
+continues meromorphically to one and is holomorphic there. It is a unit unless $\omega\nu^2=1$, in which case its order of vanishing is at most one. Here and below $S$ may be taken to be any sufficiently large finite omission set, including infinity.
+\end{thm}
+
+A unit is a meromorphic germ with neither zero nor pole. The normalization exists by the algebraic Hecke description of the determinant \cite[App.~A.2]{BLGGT}. The assertion uses no compatible system downstairs.
+
+\begin{thm}\label{partition}
+Let $\pi_{\rm alg}$ be a regular algebraic cuspidal representation of $\GL_6(\A_F)$. Suppose its unitary normalization $\pi$ admits no ordinary multiplier, meaning there is no Hecke character $m$ with $\pi^\vee m\simeq\pi$. If one semisimple Galois attachment is reducible, then every attachment consists of a strong plane and a strong four. Their labelled lists are independent of the choice of coefficient prime and embedding, using consistent complex labels. At some embedding of $F$ the four sorted jumps $i<j<k<l$ satisfy
+\[
+                              i+l=j+k .
+\]
+\end{thm}
+
+In particular there is a test on the six labelled jumps alone. At each embedding list every possible deletion of a pair. If every remaining four at every embedding has unequal outer gaps, then all attachments are irreducible under the hypothesis on multipliers. In this test one may keep only deletions whose sums are the labelled jumps of the plane determinant if it is known. Odd total for a remaining four suffices to exclude that four. The condition is sufficient and imposes no restriction on a chosen coefficient prime.
+
+
+For example the six jumps $0,1,3,7,15,31$ have all pair sums distinct, so every deletion passes this test. Reflection around any center preserves the condition. The test is most relevant to CM infinity types. When the entire list is symmetric and the removed pair has the same center, the test on that complement necessarily fails. The theorem does not rule out a four with repeated pair sums.
+
+\paragraph{Scope and inputs.}
+The cuspidal problem of classifying poles of the exterior cube of $\GL_6$ has been addressed by Yamana \cite{Yam}, following Ginzburg and Rallis \cite{GR}. Our question concerns a product over a field where no cusp for $D$ is given. A quotient of holomorphic products coming from Brauer induction could have a pole from zeros in its denominator. We control this issue by analyzing the orders of all cyclic twists. The application uses \cite[Thm.~C]{Six} and the proposed exclusions of \cite{Sixfold}, including input from \cite{DF,Tile,Every}. It also uses the potential automorphy theorem \cite[Thm.~5.13]{Mat}. No general exterior-square transfer from an unknown four-dimensional Galois summand is assumed.
+
+\section{The two estimates for a cusp}\label{cusp}
+
+For ordinary and virtual lists let $o$ denote the order of pole of a partial product at one. Thus $o$ is additive under direct sum and negative at a zero. Products of lists mean all pairwise products and $D^\vee$ uses reciprocal roots. We use the same notation over extensions by raising roots to the residue degree. All identities start in a right half-plane of absolute convergence. For the lists of Theorem~\ref{bound}, boundedness by a power of $q_v$ follows from the realization over $Z$ by taking powers at good places.
+
+
+Let $P$ be a unitary cuspidal representation of $\GL_6$ over any number field and $\mu$ a unitary character. Put
+\[
+                 \delta=\omega_P\mu^2,\qquad
+                 a=o(\wedge^3P\otimes\mu).
+\]
+We need only the following inequalities.
+\begin{equation}\label{signs}
+\begin{array}{c|c}
+  \delta & \text{order at one}\\
+  \hline
+  1 & -1\le a\le0\\
+  \text{nontrivial quadratic} & 0\le a\le1\\
+  \delta^2\ne1 & a=0
+\end{array}
+\end{equation}
+The upper bounds follow from \cite[Thm.~3.2]{GR}. Additional good omissions multiply by holomorphic polynomials. For the lower bounds use the product nonvanishing of Shahidi \cite[Thm.~3.2.3]{ShS} in the form
+\begin{equation}\label{product}
+                          a+o(\delta)\ \ge\ 0 .
+\end{equation}
+The Hecke product has pole order one for $\delta=1$ and zero otherwise. It is important to keep this second factor.
+
+Here are the details of the application of \eqref{product}. Use the split simply connected $E_6$ with the node over the middle of the chain of five deleted. The Levi is
+\[
+       B=\{(g,t)\in\GL_6\times\GL_1:\det g=t^3\}.
+\]
+In the cocharacter lattice $\sum m_i=3m_0$, the five successive differences and the deleted coroot $(-1,-1,-1,0,0,0\mid -1)$ form an integral basis with the required Cartan pairings. The twenty permutations of this last vector and the highest coroot $(-1,-1,-1,-1,-1,-1\mid -2)$ give all twenty-one weights of the dual radical. Thus on the product dual group the two grades are $\wedge^3g^\vee\,t^{-1}$ and $(\det g)^{-1}t^{-2}$. Restrict $P^\vee\boxtimes\mu^{-1}$ to $B$. As explained in \cite[\S4]{Sextic}, the common maximal upper unipotent gives a nonzero Whittaker coefficient on a restricted cuspidal vector, by translation and choice of the generic character. Constant terms vanish since the corresponding unipotent radicals agree. The derived Lie algebras agree as well, and the central character on restriction is unitary. A generic cuspidal constituent with that coefficient has the restricted unramified inducing parameters. Indeed the ambient group is its Borel times $B$, with unchanged Borel modulus upon restriction. The two partial factors in \eqref{product} follow.
+
+For a common enlargement of the omission sets, the Whittaker unfolding \cite[proof of Thm.~5.1]{ShE} gives the reciprocal of the two partial factors at $1+z,1+2z$, times the omitted local integrals. At each omitted place one can use the open cell modulo the parabolic and a Levi vector with Whittaker value one. Choose the smooth section on the integration coordinates with compact support and integral one after multiplying by the Fourier character. This makes the omitted local integral one and works at extra spherical places. At infinity use smooth meromorphic continuation \cite[Thm.~1]{Lap}. After clearing poles the maps on smooth sections are continuous at fixed finite level. Negative Laurent coefficients at zero vanish on compact-finite vectors by regularity on the unitary axis and therefore on their completion by density, also after taking the Whittaker coefficient over the compact unipotent quotient. This gives \eqref{product} with the stated omission convention. These are the same product and omission arguments as in \cite[\S4]{Sextic}, here retaining the case of the trivial second factor. An imaginary central norm twist can be absorbed through its cube into the twisting character.
+
+\section{Orders on cyclic subgroups}\label{cyclic}
+
+Start with the data of Theorem~\ref{bound}. For every solvable subgroup $H\subset\Gal(Z/F)$ there is a cusp realizing $r$ over $Z^H$ with its actual Galois restriction. This is \cite[Prop.~6.5.13(2)]{ACC}, using strong irreducibility on $G_Z$. The intermediate fields are totally real or CM and the labelled jumps descend. In the analytic normalization the descended cusps are unitary by their determinants. None has a nontrivial self-twist. Indeed such a twist is finite by determinants, gives the corresponding Galois self-twist by comparison and is trivial by Schur's lemma on its kernel.
+
+Brauer induction and the Frobenius cycle formula give meromorphic continuation to one for the product of Theorem~\ref{bound}. For a cycle of length $f$ on the cosets of $H$, the eigenvalues in the list are raised to the $f$th power and the inducing character evaluated on the return action. This formula commutes with forming the exterior cube before tensoring by the inducing character. The product downstairs is thus a product with integer exponents of the meromorphic twisted cubes of the descended cusps. We take omissions large enough for these finitely many comparisons, as well as the extra fields and twists below. In particular the downstairs order is integral.
+
+Put $\eta=\omega\nu^2$. If $\eta$ has infinite order, it remains of infinite order on every finite extension, even after multiplying by the square of any finite inducing character. Each Brauer factor is a unit by \eqref{signs}. Suppose henceforth that $\eta$ has finite order. Let $F_\eta/F$ be its cyclic class field and set
+\[
+                       L=ZF_\eta,\qquad G=\Gal(L/F).
+\]
+We allow $F_\eta=F$.
+
+
+\subsection{Cusps for the cyclic tests}
+
+For each cyclic $C\subset G$ put $K=L^C$. Let $H$ be its image in $\Gal(Z/F)$ and $K_0=Z^H$. Then $K= L^C$ is cyclic over $K_0$. In fact the subgroup of $G$ over $K_0$ embeds in the abelian group $H\times\Gal(F_\eta/F)$. It is the product of $C$ and the kernel of restriction to $Z$, since $C$ surjects onto $H$. The kernel is cyclic, proving the assertion about the quotient. Apply cyclic base change \cite{AC} to the cusp over $K_0$. It remains cuspidal over $K$ by absence of self-twists by characters of the cyclic extension. This gives a unitary cusp with lists $D_K$. This step is purely automorphic since $K$ itself may be neither totally real nor CM.
+
+Write $T=\wedge^3D\otimes\nu$ and use subscripts for restrictions. For $\psi\in\widehat C$ regard $\psi$ as a finite character over $K$ and put
+\[
+                   a_C(\psi)=o(T_K\otimes\psi).
+\]
+The character $\eta_K$ is trivial on $G_L$, so is also a character of $C$. The symmetry on twists is
+\begin{equation}\label{reflect}
+      \sigma(\psi)=(\eta_K\psi)^{-1},\qquad a_C(\sigma\psi)=a_C(\psi).
+\end{equation}
+Indeed $(\wedge^3D_K)^\vee=\wedge^3D_K/\omega_K$ by taking complements. Thus the two twisted lists are dual and give conjugate Euler products on the real axis by unitarity. The equality follows by continuation. In particular $\sigma$ is an involution and its fixed characters are exactly those with $\eta_K\psi^2=1$.
+
+
+\subsection{An absolute bound}
+
+\begin{lem}\label{norm}
+For every cyclic $C\subset G$ all the orders $a_C(\psi)$ vanish off the fixed set of $\sigma$, and
+\[
+                    \sum_{\psi\in\widehat C}|a_C(\psi)|\le1 .
+\]
+On the fixed set every order is nonpositive.
+\end{lem}
+\begin{proof}
+The sign assertions before taking sums are immediate from \eqref{signs}. The orders on fixed characters are $-1$ or $0$, and those on all other characters are nonnegative. By Artin formalism for $L/K$ the sum of all orders is $o(T_L)$, which is $-1$ or $0$ since $\eta_L=1$ and $D_L$ is cuspidal.
+
+The sum over the fixed set is at least $-1$. This is clear if it is empty. Otherwise choose a fixed $y$. All fixed twists are $y\psi$ with $\psi^2=1$. Hence their sum of orders equals
+\[
+                       o\big((T_K\otimes y)_{L^{C^2}}\big)
+\]
+by the quadratic or trivial change from $K$ to $L^{C^2}$. Here $C^2$ is the subgroup of squares. The realizing cusp over $L^{C^2}$ exists by the preceding argument and the exceptional character there is trivial. Use the first line of \eqref{signs}.
+
+Consequently the sum off the fixed set is at most one. It is a sum of nonnegative integers paired with equal partners by \eqref{reflect}. It must vanish. The remaining orders are nonpositive with total at least $-1$, proving the lemma.
+\end{proof}
+
+One can use the known cuspidal pole criterion in place of part of this argument. The proof given here distinguishes what is required from holomorphy and what is required from nonvanishing. In particular a zero when the exceptional character is trivial has not been discarded.
+
+\section{Descent of the bound}\label{descend}
+
+For $g\in G$ put $C_g=\langle g\rangle$. There is an identity of class functions
+\begin{equation}\label{avg}
+             |G|\,1_G=\sum_{g\in G}\sum_{\psi\in\widehat C_g}
+                       \overline{\psi(g)}\,\Ind_{C_g}^G\psi .
+\end{equation}
+Indeed at $x\in G$ the inner sum is
+\[
+  \frac1{|C_g|}\sum_{\substack{u\in G\\u^{-1}xu\in C_g}}
+     \sum_{\psi\in\widehat C_g}\psi(g)^{-1}\psi(u^{-1}xu)
+    =\#\{u\in G:u^{-1}xu=g\}.
+\]
+Summation over $g$ proves the identity.
+
+For clarity on the complex coefficients, apply \eqref{avg} at each Frobenius power to the negative logarithmic derivative. Multiply by the power trace of $T$, with the usual logarithmic and norm weights. The sum for an induced character is the negative logarithmic derivative over the fixed field by the cycle formula used above. Continue the equality from absolute convergence and take residues at one. Thus with $d=o(T)$ we get
+\[
+           |G|d=\sum_{g\in G} b_g,\qquad
+           b_g=\sum_{\psi\in\widehat C_g}\overline{\psi(g)}\,a_{C_g}(\psi).
+\]
+By Lemma~\ref{norm}, $|b_g|\le1$. At the identity $b_1=o(T_L)\le0$. Therefore $-1\le d<1$. By integrality, $d$ is zero or minus one.
+
+If $d=-1$, every $b_g$ is $-1$. For each $g$ exactly one fixed character can have order $-1$, and it must take value one on $g$. Since $g$ generates $C_g$, this is the trivial character. Its fixedness implies $\eta|_{C_g}=1$. This holds for every $g$, so $\eta$ itself is trivial. This proves Theorem~\ref{bound}.
+
+\paragraph{Why strong irreducibility occurs.}
+In the analytic calculation, one needs the cuspidal inputs after change to the cyclic test fields, including the top field. Strong irreducibility ensures this via the absence of self-twists in the descents. The calculation would not justify the same assertion for an arbitrary isobaric change. For instance two triples introduce individual Hecke factors in the cube.
+
+
+\section{The four-dimensional summand}\label{test}
+
+Consider Theorem~\ref{partition} with a reducible member. We rely on \cite[Thm.~1]{Sixfold} for the exclusion of two triples and of three planes in the absence of an ordinary multiplier. By \cite[Thm.~C(3)]{Six}, at every prime the arithmetic member has the form
+\[
+               V=A\oplus W,\qquad \dim A=2,\qquad \dim W=4,
+\]
+with the claimed strength and with independent standard actions of the connected derived group $\SL_2\times\SL_4$. The two determinants are independent of the choice, and the polynomial of the plane is common on a density-one set of good places. To see why the latter comparison suffices here, observe that a Zariski-generic torus element on every component has only one pair with the prescribed determinant. Indeed the plane and four can vary independently with fixed determinants. Additional coincidences are proper closed conditions. This is the selection argument of \cite[\S8]{Six}.
+
+If $F$ is totally real, first pass to a quadratic CM field. Cuspidality follows from \cite[Thm.~C(1)]{Six} and cyclic base change. The groups persist on restriction and rule out any ordinary multiplier upstairs. In fact the standard $\SL_4$ has no invariant bilinear form and cannot pair with the independent plane. The labels upstairs are pulled back, so a symmetric four upstairs gives one downstairs.
+
+Write $\pi_{\rm alg}=\pi|\det|^s$, $w=5-2s$ and $R$ for the good unitary lists of $\pi$. The arithmetic roots are $q_v^{w/2}$ times these. Divide all sublists by the same factor and continue to use $A,W$ in this analytic convention. Write
+\begin{equation}\label{notation}
+        R=A+W,\qquad a=\det A,\quad b=\det W,\quad
+        D=\wedge^2W,\qquad \rho=b/a^2.
+\end{equation}
+Both determinants are unitary, by the plane assertion of \cite[Thm.~C(3)]{Six} and the central character of $\pi$.
+
+\subsection{Labelled lists}
+
+At a coefficient prime chosen as in \cite[\S2]{Sixfold}, realize $A$ over a Galois CM extension $E/F$ by the individual plane construction there. Indeed the dualized coefficient conjugation
+\[
+                     U^\dagger=({}^\gamma U)^\vee c_p^w
+\]
+fixes both summands by dimension. Here $c_p$ is inverse cyclotomic, and $\gamma$ acts by a lift of arithmetic Frobenius chosen to be complex conjugation on the fixed coefficient and normal ground fields. The plane has its determinant as ordinary multiplier. This step does not require duality of $V$.
+
+The realization of the plane over $E$ gives a regular algebraic binary cusp. At every other coefficient choice its attachment agrees with the restriction of that choice's plane. In fact the common polynomials just discussed agree by the power rule on a density-one set upstairs. The pullback of the exceptional set still has density zero, by the norm inequality and bounded number of places above a place. Apply Chebotarev and semisimplicity. The labelled lists of this cusp are constant across choices by \cite[Thm.~1.2.1]{AHTW}. Pullback to the embeddings of $E$ detects each labelled list over $F$. Thus the lists of $A$ and by subtraction of $W$ are constant. We will also use the resulting weakly compatible systems on $E$. No such conclusion about all the good polynomials of the pieces on $F$ is required.
+
+
+\subsection{Realizing the exterior square}
+
+Suppose for contradiction that the jumps of $W$ satisfy $i+l\ne j+k$ at every embedding. The six pair sums are then distinct. Indeed in increasing order the first two are $i+j,i+k$, the middle two are $i+l,j+k$ in some order, and the last two are $j+l,k+l$. The arithmetic exterior square is regular.
+
+Over $E$ the plane is the system of the cusp just obtained with the fixed arithmetic normalization. Remove that system from the restricted six. The good polynomials of the complement are quotients of polynomials in a common number field. Divisibility follows at each good place by using a coefficient place away from it and the agreement on $G_E$. The labels are given by subtraction, and the required de Rham and crystalline conditions pass to direct summands. This is a regular weakly compatible system in the sense of \cite[\S5.1]{BLGGT}.
+
+In every complex realization its good roots satisfy reciprocal symmetry of weight $w$. Indeed this holds for the full system and for the binary system by arithmetic conjugation of regular algebraic cusps and unitarity after the weight shift, as in \cite[\S3]{Every}. For the plane the weight is $w$ since the analytic determinant is unitary. Subtract the multisets. Consequently the exterior square is reciprocal of weight $2w$. Its ordinary pairing by exterior product has arithmetic multiplier $\det W$, with the arithmetic shift restored. It is strong at every prime since $\wedge^2$ of the standard $\SL_4$ is irreducible. In particular the action is irreducible on the connected derived group.
+
+Apply \cite[\S3]{Wedge} to this exterior-square system over $E$. Its hypotheses are the regularity, reciprocity, irreducibility and ordinary duality just checked. This potential automorphy argument uses the residual multiplier correction of \cite[Lemma~5.3.3]{BCGNT} and \cite[Thm.~5.13]{Mat}. It gives a choice of coefficient prime and a Galois CM extension $L_1/\Q$ such that the exterior square over $EL_1$ is realized by a regular algebraic cusp. Crucially $EL_1/F$ is Galois since $E/F$ is. Use this coefficient choice from now on. The plane still has its realization over $E$. Thus $D$ in \eqref{notation} has the hypotheses of Theorem~\ref{bound} on the original field, with arithmetic representation the exterior square at this new prime. We have $\det D=b^3$.
+
+\subsection{Standard products for the pieces}
+
+For every unitary character $\xi$ over $F$,
+\begin{equation}\label{piece}
+                    o(\xi D)=0,\qquad
+                    o(\xi\End A)=o(\xi)={\bf1}_{\xi=1}.
+\end{equation}
+For the standard product of $D$ use Brauer induction and solvable descent as in \S\ref{cyclic}, now with $EL_1/F$. Each descended unitary cusp gives a standard unit by \cite{JS,Co}. For the plane use the field $E/F$. A pole on one inducing term requires a self-twist by the restriction of $\xi$ times the inducing character. This twist must be finite by determinants, and then trivial by strong irreducibility and comparison. Its restriction to $G_E$ therefore forces $\xi$ to factor through $\Gal(E/F)$ if any terms contribute. In that case the signed count of the inducing characters inverse to the appropriate restriction of $\xi$ is $\mathbf1_{\xi=1}$ by Frobenius reciprocity. This proves \eqref{piece}. We need no simultaneous realization of $A$ and $D$ on the same field.
+
+\section{The forced pole}
+
+Use $S(T)=\Sym^2 T$ and $X(T)=\wedge^2 T$ for lists in this section. As $\pi$ has no ordinary multiplier, both twisted squares of $R$ and of $R^\vee$ are units at one for any unitary twist. In fact their product is the appropriate Rankin product, with no pole by the assumption. Neither factor vanishes \cite[Thm.~1.1]{Sh}. For the plane,
+\[
+          X(A)=a,\qquad S(A)/a=\End A-1.
+\]
+Thus every unitary twist of $S(A)$ has order zero by \eqref{piece}. These statements hold for the dual plane as well.
+
+
+Subtracting the two square operations cancels the mixed list $AW$ exactly. This gives the virtual identity
+\begin{equation}\label{sub}
+             S(W)=S(R)-X(R)-S(A)+a+D .
+\end{equation}
+It supplies meromorphic continuation in the calculation without requiring any automorphic Rankin product between the two summands. Applying it and its dual gives
+\begin{equation}\label{twoorders}
+       o\big(S(W)/a\big)=1,\qquad
+       o\big((b/a)S(W^\vee)\big)={\bf1}_{b=a^2}.
+\end{equation}
+For the second equality note that $bD^\vee=D$ by complementation of pairs and the leftover character is $(b/a)a^{-1}=\rho$.
+
+The final list identity is
+\begin{equation}\label{edges}
+                      \wedge^3D=b S(W)+b^2 S(W^\vee).
+\end{equation}
+View the six roots of $D$ as the edges between four vertices with vertex values $z_i$. An edge carries $z_i z_j$. Of the twenty choices of three edges, the four stars give $b z_i^2$, the four triangles give $b^2/z_i^2$, and the twelve paths give each $b z_i z_j$ twice. These are exactly the roots on the right since $bD^\vee=D$. Equal values cause no problem because the identities count positions.
+
+Twist \eqref{edges} by $\nu=(ab)^{-1}$. By \eqref{twoorders},
+\[
+                 o(\wedge^3D\otimes\nu)=1+{\bf1}_{b=a^2}.
+\]
+The exceptional character in Theorem~\ref{bound} is $b^3/(ab)^2=\rho$. Every possibility, including the nontrivial quadratic case, contradicts that theorem. This concludes the proof of Theorem~\ref{partition}.
+
+\section{Verification and remaining cases}
+
+The Lean files accompanying this note verify the finite character involution, the sum over square-trivial twists, the paired-order bound, the induction identity, the strict average and the contradiction under explicit order hypotheses. They also check the four-root identities and the labelled collision test. The finite controls separately exercise the order restrictions and the induction weights on examples. These checks leave the global analytic estimates, automorphy statements, compatibility and realization arguments for mathematical review.
+
+Theorem~\ref{partition} does not dispose of a four with symmetric jumps at even one label. Its exterior square then has a repeated jump at that label. The regularity hypothesis of the potential automorphy step cannot be dropped in the argument just given. A general all-prime result for rank six would also have to address members with an ordinary multiplier.
+
+\small
+\begin{thebibliography}{BCGNT}
+\bibitem[AC]{AC} J. Arthur and L. Clozel, \emph{Simple algebras, base change, and the advanced theory of the trace formula}, Annals of Mathematics Studies 120 (1989).
+\bibitem[ACC]{ACC} P. Allen et al., \href{https://arxiv.org/abs/1812.09999v2}{Potential automorphy over CM fields}, Ann. of Math. 197 (2023), 897--1113.
+\bibitem[AHTW]{AHTW} L. A'Campo, B. Hevesi, J. Thorne and D. Whitmore, \href{https://arxiv.org/abs/2607.11763v1}{Local-global compatibility of automorphic Galois representations over CM fields at $p$}, preprint (2026).
+\bibitem[BCGNT]{BCGNT} G. Boxer, F. Calegari, T. Gee, J. Newton and J. Thorne, \href{https://doi.org/10.1017/fmp.2024.29}{The Ramanujan and Sato--Tate conjectures for Bianchi modular forms}, Forum Math. Pi 13 (2025), e10.
+\bibitem[BLGGT]{BLGGT} T. Barnet-Lamb, T. Gee, D. Geraghty and R. Taylor, \href{https://arxiv.org/abs/1010.2561v4}{Potential automorphy and change of weight}, Ann. of Math. 179 (2014), 501--609.
+\bibitem[Co]{Co} J. W. Cogdell, \href{https://people.math.osu.edu/cogdell.1/pcmi-www.pdf}{$L$-functions and converse theorems for $\GL_n$}, IAS/Park City Math. Series 12 (2007), 97--177.
+\bibitem[DF]{DF} L. Dieulefait and N. Freitas, \href{https://hexagonmath.org/pdf/2612.04350v1}{Potentially crystalline representations are potentially diagonalizable}, preprint (December 2026).
+\bibitem[Ev]{Every} \href{https://github.com/arhancanli/langlands-research/blob/f933950/claims/every.pdf}{Solvable base change through rank six}, companion research draft (23 December 2026).
+\bibitem[GR]{GR} D. Ginzburg and S. Rallis, \href{https://www.cambridge.org/core/journals/compositio-mathematica/article/exterior-cube-lfunction-for-gl6/DB155CD282AB11515CA7E7263B5AC820}{The exterior cube $L$-function for $\GL(6)$}, Compos. Math. 123 (2000), 243--272.
+\bibitem[JS]{JS} H. Jacquet and J. Shalika, On Euler products and the classification of automorphic representations I, II, Amer. J. Math. 103 (1981), 499--558 and 777--815.
+\bibitem[Lap]{Lap} E. Lapid, \href{https://math.nyu.edu/~tschinke/princeton/papers/.aim05/submitted/lapid.pdf}{A remark on Eisenstein series}, in \emph{Eisenstein Series and Applications}, Progr. Math. 258 (2008).
+\bibitem[Mat]{Mat} K. Matsumoto, \href{https://arxiv.org/abs/2312.01551v3}{On the potential automorphy and the local-global compatibility for the monodromy operators at $p\ne l$ over CM fields}, version 3 (29 November 2025).
+\bibitem[Sx]{Sextic} \href{https://github.com/arhancanli/langlands-research/blob/131a50d/claims/sextic.pdf}{Solvable base change in rank six}, companion research draft (23 December 2026).
+\bibitem[Sh]{Sh} F. Shahidi, \href{https://doi.org/10.2140/pjm.1997.181.311}{On non-vanishing of twisted symmetric and exterior square $L$-functions for $\GL(n)$}, Pacific J. Math. 181 (1997), 311--322.
+\bibitem[ShE]{ShE} F. Shahidi, \href{https://www.math.purdue.edu/~fshahidi/articles/Shahidi\%20\%5B1981\%2C\%2059pp\%5D---On\%20certain\%20L-functions.pdf}{On certain $L$-functions}, Amer. J. Math. 103 (1981), 297--355.
+\bibitem[ShS]{ShS} F. Shahidi, \href{https://www.math.purdue.edu/~fshahidi/articles/Shahidi\%20\%5B1990\%2C\%2023pp\%5D---Automorphic\%20L-functions\%2C\%20a\%20survey.pdf}{Automorphic $L$-functions, a survey}, in \emph{Automorphic Forms, Shimura Varieties, and $L$-Functions}, vol.~I (1990), 415--437.
+\bibitem[Six]{Six} D. Goel, \href{https://github.com/david44hello/paper_rank6-big-image/blob/37a75ef339e4e28f9e7a7f005ca8f3fec60d9c91/paper/rank6_big_image_v1.pdf}{Exterior cubes break the rank-six Galois irreducibility barrier}, preprint, version 1 (2026).
+\bibitem[Ir]{Sixfold} \href{https://github.com/arhancanli/langlands-research/blob/69f4661/claims/sixfold.pdf}{Irreducibility tests in rank six}, companion research draft (23 December 2026).
+\bibitem[Tile]{Tile} \href{https://github.com/arhancanli/langlands-research/blob/f49f679/claims/tiled.pdf}{Potential automorphy for ternary systems}, companion research draft (23 December 2026).
+\bibitem[W]{Wedge} \href{https://github.com/arhancanli/langlands-research/blob/49e00c4/claims/wedge.pdf}{The exterior-square test in rank five}, companion research draft (23 December 2026).
+\bibitem[Ya]{Yam} S. Yamana, \href{https://doi.org/10.1007/s00209-014-1366-7}{On poles of the exterior cube $L$-functions for $\GL_6$}, Math. Z. 279 (2015), 267--270.
+\end{thebibliography}
+\end{document}

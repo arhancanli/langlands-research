@@ -1,7 +1,7 @@
 Lean (version 4.35.0, arm64-apple-darwin24.6.0, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)
 56a005855ea17e0b0958f73ec801ae140b0a1679
-Compiled 605 source modules, selected 2726 theorems
-Replaying 87379 declarations from an empty kernel at trust level 0
+Compiled 615 source modules, selected 2773 theorems
+Replaying 87467 declarations from an empty kernel at trust level 0
 Axioms [Classical.choice, Quot.sound, propext]
 PASS QV.Adelic.bounded_index_cover
 PASS QV.Adelic.central_cancel
@@ -496,6 +496,53 @@ PASS QV.Cube.units_orth
 PASS QV.Cube.wave_critical
 PASS QV.Cube.wave_shift
 PASS QV.Cube.wave_size
+PASS QV.Cubic.away_le
+PASS QV.Cubic.away_zero
+PASS QV.Cubic.centered_test
+PASS QV.Cubic.class_partition
+PASS QV.Cubic.collision
+PASS QV.Cubic.complement_sums
+PASS QV.Cubic.cube_four
+PASS QV.Cubic.cubic_obstruction
+PASS QV.Cubic.cyclic_orders
+PASS QV.Cubic.descent_order
+PASS QV.Cubic.difference_square
+PASS QV.Cubic.double_reflect
+PASS QV.Cubic.dual_contribution
+PASS QV.Cubic.dual_edges
+PASS QV.Cubic.dual_sum
+PASS QV.Cubic.edge_det
+PASS QV.Cubic.edge_expansion
+PASS QV.Cubic.exceptional_dual
+PASS QV.Cubic.fixed_character
+PASS QV.Cubic.fixed_fiber
+PASS QV.Cubic.fixed_lower
+PASS QV.Cubic.fixed_sum
+PASS QV.Cubic.forbidden_complement
+PASS QV.Cubic.force_positive
+PASS QV.Cubic.fourier_bound
+PASS QV.Cubic.fourier_identity
+PASS QV.Cubic.induction_formula
+PASS QV.Cubic.local_delta
+PASS QV.Cubic.no_pole
+PASS QV.Cubic.nonfixed_iff
+PASS QV.Cubic.norm_one
+PASS QV.Cubic.odd_total
+PASS QV.Cubic.only_fixed
+PASS QV.Cubic.orbit_pair
+PASS QV.Cubic.pole_formula
+PASS QV.Cubic.pole_nonpositive
+PASS QV.Cubic.reflected
+PASS QV.Cubic.remove_plane
+PASS QV.Cubic.remove_virtual
+PASS QV.Cubic.same_center
+PASS QV.Cubic.scale_sym
+PASS QV.Cubic.shift_ratio
+PASS QV.Cubic.shifted_cube
+PASS QV.Cubic.strict_sum
+PASS QV.Cubic.symmetric
+PASS QV.Cubic.total_lower
+PASS QV.Cubic.unit_adjoint
 PASS QV.Cut.OrbitDistance.align
 PASS QV.Cut.OrbitDistance.cut_min
 PASS QV.Cut.OrbitDistance.cut_strict

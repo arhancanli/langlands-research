@@ -1,8 +1,10 @@
-# Langlands status, 23 December 2026, 06:14 Dubai
+# Langlands status, 23 December 2026, 06:35 Dubai
 
 These notes distinguish research proposals from formally replayed results. See [the research scope](PROGRAM.md) and the [arithmetic literature updates](GLOBAL.md).
 
 ## New candidates for review
+
+[Exterior cubes after potential automorphy](claims/20261223-polebound.md) proposes holomorphy at one for twisted exterior cubes after potential automorphy. Its application would force a four-dimensional summand of a reducible rank-six cusp without a multiplier to have equal outer gaps at some embedding.
 
 [Irreducibility tests in rank six](claims/20261223-sixfold.md) proposes to exclude two triples at every prime and three planes without an ordinary multiplier, to prove natural density-one irreducibility with an ordinary multiplier, and to propagate a reciprocal tensor action at every prime.
 
