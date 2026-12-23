@@ -1,7 +1,7 @@
 Lean (version 4.35.0, arm64-apple-darwin24.6.0, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)
 56a005855ea17e0b0958f73ec801ae140b0a1679
-Compiled 594 source modules, selected 2675 theorems
-Replaying 87270 declarations from an empty kernel at trust level 0
+Compiled 605 source modules, selected 2726 theorems
+Replaying 87379 declarations from an empty kernel at trust level 0
 Axioms [Classical.choice, Quot.sound, propext]
 PASS QV.Adelic.bounded_index_cover
 PASS QV.Adelic.central_cancel
@@ -2138,6 +2138,57 @@ PASS QV.Simul.test_obstruction
 PASS QV.Simul.vector_nilpotent
 PASS QV.Simul.witness_kernel
 PASS QV.Simul.witness_subquotient
+PASS QV.Sixfold.adjoint_tensor
+PASS QV.Sixfold.all_three
+PASS QV.Sixfold.binary_pole
+PASS QV.Sixfold.both_positive
+PASS QV.Sixfold.centered_tensor
+PASS QV.Sixfold.common_extension
+PASS QV.Sixfold.compare_sums
+PASS QV.Sixfold.cube_bound
+PASS QV.Sixfold.cube_exclusion
+PASS QV.Sixfold.cube_identity
+PASS QV.Sixfold.cube_lower
+PASS QV.Sixfold.descend_transpose
+PASS QV.Sixfold.descent
+PASS QV.Sixfold.disjoint_gaps
+PASS QV.Sixfold.end_four
+PASS QV.Sixfold.equal_triples
+PASS QV.Sixfold.euler_lower
+PASS QV.Sixfold.euler_product
+PASS QV.Sixfold.exchange
+PASS QV.Sixfold.exterior_of_exterior
+PASS QV.Sixfold.exterior_remove_plane
+PASS QV.Sixfold.exterior_triples
+PASS QV.Sixfold.fixed_by_labels
+PASS QV.Sixfold.force_pole
+PASS QV.Sixfold.gap_obstruction
+PASS QV.Sixfold.hit_table
+PASS QV.Sixfold.large_overlap
+PASS QV.Sixfold.large_pairs
+PASS QV.Sixfold.large_triples
+PASS QV.Sixfold.mixed_control
+PASS QV.Sixfold.mixed_square
+PASS QV.Sixfold.multiplicity
+PASS QV.Sixfold.opposite_exponents
+PASS QV.Sixfold.products_compl
+PASS QV.Sixfold.reciprocal_triple
+PASS QV.Sixfold.reciprocal_weight
+PASS QV.Sixfold.recovery
+PASS QV.Sixfold.row_counts
+PASS QV.Sixfold.same_phase
+PASS QV.Sixfold.small_block
+PASS QV.Sixfold.split_fixed
+PASS QV.Sixfold.square_exclusion
+PASS QV.Sixfold.square_identity
+PASS QV.Sixfold.square_lower
+PASS QV.Sixfold.summable_mixed
+PASS QV.Sixfold.summable_phase
+PASS QV.Sixfold.tensor_exterior
+PASS QV.Sixfold.ternary_partition
+PASS QV.Sixfold.transfer_unit
+PASS QV.Sixfold.triples_overlap
+PASS QV.Sixfold.twisted_cube
 PASS QV.Sparse.adelic_reduction
 PASS QV.Sparse.all_indices
 PASS QV.Sparse.block_bounds

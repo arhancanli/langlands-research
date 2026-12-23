@@ -1,8 +1,10 @@
-# Langlands status, 23 December 2026, 05:39 Dubai
+# Langlands status, 23 December 2026, 06:14 Dubai
 
 These notes distinguish research proposals from formally replayed results. See [the research scope](PROGRAM.md) and the [arithmetic literature updates](GLOBAL.md).
 
 ## New candidates for review
+
+[Irreducibility tests in rank six](claims/20261223-sixfold.md) proposes to exclude two triples at every prime and three planes without an ordinary multiplier, to prove natural density-one irreducibility with an ordinary multiplier, and to propagate a reciprocal tensor action at every prime.
 
 [Solvable base change through rank six](claims/20261223-every.md) proposes strong isobaric base change through rank six for every intermediate field of a solvable Galois extension of totally real or CM fields. The rank-six argument drops the two weight tests in the earlier draft. It uses a new pole-order contradiction and separate potential automorphy inputs. The global proof awaits independent review.
 

@@ -662,6 +662,15 @@ Torsion and free shift controls 35568
 Triangular Hecke model 702 cyclic witnesses, 6 at central value zero, no joint eigenvector
 Weil-Deligne and diagonal power ranks 1573 pairs, 935 disagreements if the Arthur term is dropped
 Recovered complete shifted block lists 7314
+## check_sixfold.py
+Equal-product configurations including repetitions 2415
+Large determinant classes in pairs and triples 1296 1129
+Exact powered square and cube identities 1375
+Newton recursions of length seven 2187
+Orthogonal transfer identities 144
+Disjoint equal-sum labelled pairs 406
+Tensor grids with generic ratios 144
+PASS
 ## check_sparse.py
 Cyclotomic monomials through total degree 9, all distinct: 715
 Finite vector identities, wrong lower sign rejected: 160

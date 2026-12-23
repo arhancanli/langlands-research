@@ -1,0 +1,8 @@
+Equal-product configurations including repetitions 2415
+Large determinant classes in pairs and triples 1296 1129
+Exact powered square and cube identities 1375
+Newton recursions of length seven 2187
+Orthogonal transfer identities 144
+Disjoint equal-sum labelled pairs 406
+Tensor grids with generic ratios 144
+PASS

@@ -15,6 +15,8 @@ The prescription paper treats arbitrary fixed number fields and function fields.
 
 ## Number fields
 
+[Irreducibility tests in rank six](claims/sixfold.pdf) proposes an all-prime exclusion of two triples. Equal determinants determine an unordered pair of cubics even with repeated roots. When the triples are exchanged at the chosen coefficient prime, an exterior cube dominates zeta. The draft also treats three planes, gives a proposed density-one result with ordinary essential self-duality and addresses the tensor of a plane and a rotation triple.
+
 [Solvable base change through rank six](claims/every.pdf) proposes an answer to the rank-six base-change part of Goel’s Open Question 8.1. It includes the balanced cases, compares the orders of two virtual squares and gives a second moment with prime powers weighted by the number of top constituents fixed by Frobenius.
 
 [Solvable base change in rank six](claims/sextic.pdf) proposes an intermediate-field theorem in rank six under two tests on averages of weights. The three eliminations use only allowed twists of known analytic products. The paper also treats first and second moments in Frobenius classes.
@@ -45,6 +47,7 @@ The prescription paper treats arbitrary fixed number fields and function fields.
 
 | Manuscript | Pages | Source | Review | Lean |
 |---|---:|---|---|---|
+| [Irreducibility tests in rank six](claims/sixfold.pdf) | 13 | [TeX](claims/sixfold.tex) | [Guide](claims/20261223-sixfold.md) | [Theorems](sixfold.roots) |
 | [Solvable base change through rank six](claims/every.pdf) | 17 | [TeX](claims/every.tex) | [Guide](claims/20261223-every.md) | [Theorems](every.roots) |
 | [Solvable base change in rank six](claims/sextic.pdf) | 11 | [TeX](claims/sextic.tex) | [Guide](claims/20261223-sextic.md) | [Theorems](sextic.roots) |
 | [Adelic maximality for cohomology and polarizable automorphic systems](claims/adelic.pdf) | 12 | [TeX](claims/adelic.tex) | [Guide](claims/20261223-adelic.md) | [Theorems](adelic.roots) |

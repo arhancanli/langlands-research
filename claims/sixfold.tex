@@ -1,0 +1,407 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=29mm,top=27mm,bottom=27mm,headheight=14pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs,xcolor,fancyhdr,microtype,enumitem}
+\definecolor{ink}{HTML}{172940}
+\definecolor{teal}{HTML}{086A68}
+\usepackage[colorlinks=true,linkcolor=teal,urlcolor=teal,citecolor=teal,pdftitle={Irreducibility tests in rank six},pdfauthor={Research draft}]{hyperref}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\footnotesize\color{teal}\textsc{Langlands research}\enspace / \enspace Number fields}
+\fancyhead[R]{\footnotesize\color{ink}Review draft \enspace 23 December 2026}
+\fancyfoot[L]{\footnotesize\color{ink}Irreducibility tests in rank six}
+\fancyfoot[R]{\footnotesize\color{ink}\thepage}
+\renewcommand{\headrulewidth}{0.35pt}
+\setlength{\parskip}{3pt}
+\setlength{\parindent}{1em}
+\setlist{itemsep=3pt,topsep=4pt,leftmargin=1.6em}
+\setlength{\emergencystretch}{1.8em}
+\allowdisplaybreaks[2]
+\newtheorem{thm}{Theorem}
+\newtheorem{lem}[thm]{Lemma}
+\newtheorem{cor}[thm]{Corollary}
+\newtheorem{prop}[thm]{Proposition}
+\newcommand{\A}{\mathbb A}
+\newcommand{\C}{\mathbb C}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\OO}{\mathcal O}
+\newcommand{\GL}{\mathrm{GL}}
+\newcommand{\authnote}[1]{{\small\noindent\color{teal}#1\par}}
+\newcommand{\F}{\mathbb F}
+\newcommand{\SL}{\mathrm{SL}}
+\newcommand{\SO}{\mathrm{SO}}
+\newcommand{\Sp}{\mathrm{Sp}}
+\newcommand{\cusp}{\mathrm{cusp}}
+\newcommand{\disc}{\mathrm{disc}}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\LL}{\mathcal L}
+\newcommand{\bC}{\mathcal C}
+\newcommand{\U}{\mathbb U}
+\newcommand{\Spec}{\operatorname{Spec}}
+\newcommand{\Hom}{\operatorname{Hom}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\rank}{\operatorname{rk}}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\cO}{\mathcal O}
+\newcommand{\inv}{^{-1}}
+\newcommand{\mt}{\mathfrak m}
+\newcommand{\Frob}{\operatorname{Frob}}
+\newcommand{\ch}{\operatorname{ch}}
+\newcommand{\Tr}{\operatorname{tr}}
+\newcommand{\vol}{\operatorname{vol}}
+\newcommand{\wh}{\widehat}
+\begin{document}
+\begin{center}
+{\Large\bfseries\color{ink}Irreducibility tests in rank six\par}
+\medskip
+{\small\color{teal}Two triples, three planes and ordinary essential self-duality}
+\end{center}
+\authnote{Research draft for independent review, 23 December 2026. The global arguments are proposed proofs. The final section gives the scope of the machine checks.}
+
+\begin{abstract}
+For a regular algebraic cuspidal representation of rank six over a totally real or CM field we propose to exclude two ternary summands at every coefficient prime. Equal determinants give a unique unordered partition at each good place. Split coefficient primes then control the action of complex conjugation on the two polynomials. When the two triples are exchanged, a twisted exterior cube dominates zeta coefficient by coefficient. We also exclude three planes in the absence of an ordinary multiplier. With an ordinary multiplier we propose irreducibility at every choice above a set of rational primes of natural density one. We treat the tensor of a plane and a rotation triple at every prime for reciprocal systems over CM fields.
+\end{abstract}
+
+\newcommand{\Gal}{\operatorname{Gal}}
+\newcommand{\End}{\operatorname{End}}
+\newcommand{\Ad}{\operatorname{Ad}}
+\newcommand{\HT}{\operatorname{HT}}
+\newcommand{\Sym}{\operatorname{Sym}}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\rbar}{\overline r}
+
+\section{Statements}
+
+Let $F$ be totally real or CM, the latter meaning a totally imaginary quadratic extension of a totally real field. Let $\pi_{\rm alg}$ be a regular algebraic cuspidal representation of $\GL_6(\A_F)$ and $\pi$ its unitary normalization. A member is a semisimple characteristic-zero Galois attachment at any prime $p$ and isomorphism $\iota:\overline{\Q}_p\simeq\C$. Use absolute irreducibility throughout. Strong irreducibility means irreducibility on every open subgroup. A plane has dimension two and a triple has dimension three. An ordinary multiplier is a Hecke character $m$ with $\pi^\vee m\simeq\pi$. This duality does not involve the conjugation of the ground field.
+
+\begin{thm}\label{parts}
+No member has partition $3+3$. If there is no ordinary multiplier and even one member is reducible, every member has partition $2+4$. In this case the two summands are strong, with independent standard connected derived actions of $\SL_2$ and $\SL_4$.
+\end{thm}
+
+\begin{thm}\label{density}
+Suppose there is an ordinary multiplier. Above a set of rational primes of natural density one, every member is irreducible. If a member is reducible at any prime, then above a set of natural density one every member is strongly irreducible, has connected derived group the standard $\Sp_6$ or $\SO_6$, and has absolutely irreducible reduction on $G_{F(\zeta_p)}$.
+\end{thm}
+
+Here $G_D=\Gal(\overline{\Q}/D)$ for a number field $D$. The extra hypothesis in the second sentence avoids, among other things, irreducible inductions with reducible restriction. The following statement will be one input.
+
+
+\begin{thm}\label{tensor}
+Over a CM field take a regular semisimple weakly compatible system of rank six as in \cite[\S5.1]{BLGGT}. Assume uniform potential unipotence of inertia at the fixed bad places away from the coefficient characteristic. Suppose for some integer $w$ and in every complex realization the good roots satisfy
+\begin{equation}\label{rec}
+              \{\overline\alpha\}=\{q_v^w/\alpha\}
+\end{equation}
+as multisets. If one member has connected derived action the tensor of the standard plane of $\SL_2$ and the standard triple of $\SO_3$, then every member is strongly irreducible with that action.
+\end{thm}
+
+\paragraph{Relation to previous results.}
+We build on Goel's analysis \cite[Theorems A--D]{Six}. In particular we use his propagation of the partition and determinants, and his classification of connected derived groups. Theorem~\ref{parts} narrows the three possibilities in his Theorem C(3) to one. We give no exclusion of $2+4$ here without a multiplier. His Theorem B gives all-prime results for certain symmetric-square poles, and Theorem A concerns polarized cusps over $\Q$ or imaginary quadratic fields, with a separate dyadic input. For polarized cusps in general there is already the cofinite theorem of Hui \cite[Thm.~1.4(i)]{Hui}. The point of Theorem~\ref{density} is the ordinary symmetry, which over CM fields need not relate $\pi^c$ to $\pi^\vee$ at all.
+
+The density argument needs infinitely many irreducible members before applying \cite[Thm.~E]{Next} and \cite[Thm.~2.1]{Image} in the orthogonal case. We obtain these even if the first several members examined are reducible. For the tensor action compare \cite[Prop.~9.1]{Six} and \cite[Thms.~F and G]{Next}. Condition~\eqref{rec} suffices for the argument here, with neither an a priori supply of large irreducible members nor a parallel gap assumption. This covers pure systems of integral weight, as well as the indicated automorphic systems by unitarity after a shift.
+
+\paragraph{Dependencies.}
+We rely on recent manuscripts including \cite{AHTW,Six,G5,Next,Image}. We use the realization constructions of \cite[\S\S3--5]{Every} and \cite{Tile,Tower}, including their dependence on \cite{DF}. We do not assume their conclusions about rank-six base change. In particular \S\ref{common} spells out how to realize two unequal ranks together. No conjecture of purity at finite places, sign compatibility or an automorphic realization over $F$ for a proper summand is assumed. These manuscript inputs and our use of them require independent checking.
+
+\section{Normalizations and the coefficient operation}\label{setup}
+
+Use geometric Frobenius and $c_p=\eps_p^{-1}$ of labelled Hodge--Tate number one. For the cusp write $\pi_{\rm alg}=\pi|\det|^s$ with $s$ real and $w=5-2s\in\Z$. The roots of the arithmetic member $V$ at a good place $v$ are those of the unitary list $R$ of $\pi_v$ multiplied by $q_v^{w/2}$. The analytic list of any summand uses the same division by $q_v^{w/2}$. For analytic roots put $z^\#=1/\bar z$. Unitarity and the spherical generic bound give
+\begin{equation}\label{local}
+       R^\#=R,\qquad q_v^{-1/2}<|z|<q_v^{1/2}\quad(z\in R).
+\end{equation}
+We suppress $v$ in list identities. Addition denotes disjoint union and multiplication denotes tensor product. Dual lists take reciprocals. Write $T_k$ for the sum of $k$th powers in a list $T$ and $\End T=TT^\vee$.
+
+The ambient systems and their ground and coefficient translates are available by \cite[\S2]{Six}, using \cite{Clo,HLTT,AHTW}. In particular at a good place above $p$ the unramified semisimplified comparison and \eqref{local} imply zero monodromy, hence crystallinity. Uniform potential unipotence follows from the common local semisimple comparison away from $p$. We use multiplicity one of constituents on every finite restriction, from distinct labelled jumps. A de Rham determinant unramified away from a finite set is algebraic Hecke by \cite[App.~A.2]{BLGGT}. For a rank $j$ summand divide its arithmetic determinant by $q_v^{jw/2}$ in the analytic list. Its modulus is $q_v^h$ for $h\in\frac12\Z$ independent of $v$, by algebraicity and the logarithmic unit theorem.
+
+
+\paragraph{Reduction to a CM field.}
+For Theorems~\ref{parts} and \ref{density} assume some member is reducible. We use \cite[Thm.~C(1)]{Six}. There are no lines even on finite restriction and no nontrivial self-twists of the cusp. Every plane or triple is strong. Indeed any splitting on a finite normal extension gives a transitive permutation of equal-size blocks, hence lines in these prime dimensions. Over a totally real field make a quadratic CM change. It is cuspidal by the same theorem and \cite{AC}. A pair of triples or three planes remains such, and the presence of an ordinary multiplier persists. In the case of no multiplier the proposed exclusions are needed only for the two partitions in \cite[Thm.~C(2),(3)]{Six} with independent derived groups. Their derived groups persist on restriction, so ordinary duality still cannot occur there. An irreducibility conclusion on restriction suffices downstairs, also for reduction on the cyclotomic kernel. The connected derived group does not change. This reduces the assertions to CM fields.
+
+\subsection{Frobenius acting on coefficients}
+
+Fix a normal number field containing the coefficient fields, the normal closure of $F$, and the value fields of all possible arithmetic determinants of summands. The last collection is finite. One proof, as in \cite[\S3]{Every}, transfers each rank $j$ determinant to a root of the exterior polynomial at a reference prime by Chebotarev. On the joint closure with the character the projection to the reference group has trivial kernel since the character has to be one at any point over the identity. Thus the character descends to the group and is among the finitely many torus weights on the identity component. There are only finitely many extensions across the component group.
+
+Choose $p$ large and unramified so that arithmetic Frobenius at a chosen place of this normal field acts as a fixed complex conjugation. Choose $\iota$ compatibly. We may enlarge the data as below and impose finitely many Dirichlet density-one conditions. Write $\gamma$ for a lift of this Frobenius on the coefficient side. On arithmetic constituents put
+\[
+                U^\dagger=({}^\gamma U)^\vee c_p^w .
+\]
+The full $V$ is fixed by \eqref{rec} and Chebotarev. This operation induces an involution on its summands. Indeed $\gamma$ acts by conjugation on ground embeddings, its square fixes the labels, and the labelled lists distinguish the summands. A fixed $U$ satisfies
+\begin{equation}\label{ht}
+             \HT_{c\tau} U=w-\HT_\tau U ,
+\end{equation}
+where $c$ on the left means ground conjugation. In particular its analytic determinant is unitary. For an exchanged pair the analytic determinants go to each other by $\#$. Thus if either determinant is unitary the two are equal. The determinant statement uses the specified action on the finite field of values in arithmetic normalization. For individual polynomials of exchanged pieces one needs more care.
+
+\subsection{Potential automorphy inputs at this prime}\label{inputs}
+
+A realization of $U$ over $Z/F$ means a regular algebraic cusp over $Z$ with attachment $U|_{G_Z}$ at the chosen coefficient place. In the assertions below $Z/F$ is Galois CM and the attached restriction is irreducible. We record exactly the portions of \cite[\S4]{Every} we use.
+\begin{enumerate}[label=\textup{(\roman*)}]
+\item All fixed planes and triples in a member have simultaneous realizations over one such $Z$.
+\item A fixed plane or fixed irreducible four admitting an ordinary multiplier has an individual realization. This allows an imprimitive four. The auxiliary fields in this individual construction may avoid prescribed finite normal data after $p$ is chosen.
+\item For exchanged planes $U,U'$ with equal arithmetic determinant $\alpha$, the representation $UU'/\alpha$ has an individual realization if strong and regular.
+\end{enumerate}
+
+For (i) take the construction of \cite[\S4, last subsection]{Every} with the ambient rank six over $F$. That construction uses the ambient system, the strong pieces fixed by $\dagger$, and no mismatched descent. To clarify the prime choice, for every possible list tile a finite interval by translates and reflections of it, using \cite[Thm.~5]{Mey} for triples. Repeating a tiling with its reflection balances both orientations. Choose one common even multiple for the counts and for twice the possible orders of
+\[
+              \det U\,(\det U)^c c_p^{-jw}.
+\]
+These orders are finite by \eqref{ht} and bounded by the preceding finiteness. Choose the auxiliary primes of \cite[\S\S3--7]{Tile} before $p$, imposing the same cyclotomic conjugation and independent imaginary quadratic splitting as there. The residual induction, crystalline tiling and simultaneous choices of marked varieties use only this finite list of possibilities. They yield (i) after cyclic separation. This is where we rely on the contact result \cite[Thm.~1.2]{DF}. Applying a theorem for separate weakly compatible systems directly to the summands would require additional information.
+
+For (ii) and (iii) we recall some details also needed later. Use \cite[Prop.~5.3.2]{BLGGT} on the ambient system. In particular the reduction of each irreducible constituent is absolutely irreducible on $G_{F(\zeta_p)}$. For strong tests inside tensor constructions use the rational sum of all coefficient and ground translates, with the cyclotomic character and the necessary tensor constructions, on a normal field containing $F$. Here the constructions include
+\[
+                  V\otimes V^\vee,\qquad
+                (V\otimes V)\otimes(\wedge^2 V)^\vee .
+\]
+They are semisimple in characteristic zero. Proposition 5.2.2 of \cite{BLGGT} applies to the sum with repetitions. As in \cite[\S4]{Every}, its parts (2) and (6) give absolute residual irreducibility on the derived image for every strong test, hence on the cyclotomic kernel. The connected center acts by scalars on each test and irreducibility on the simply connected image suffices. This argument uses the tensor ambient space even when a test varies with $p$.
+
+
+In (iii) the test is ordinarily self-dual with determinant one. Coefficient conjugation exchanges the two planes up to duality and the common power of $c_p$. Dividing by the determinant gives $\gamma$-conjugate equal to the dual. For any such strong determinant-one test of weight zero in the displayed constructions there is a split rational prime $u$ with residual matrices the identity at every place above $u$ and $u\not\equiv 1\bmod p$. Indeed the central element in \cite[\S4, residual input]{Every} can be taken simultaneously for all the translates. One starts with a generator cyclotomic value, passes to the connected group and lifts through the central isogeny by bounded powers, then removes the simply connected coordinate by \cite[Prop.~5.2.2(2)]{BLGGT}. The remaining value has order tending to infinity, while a connected center acts trivially on each determinant-one strong test. Apply Chebotarev to the finite residual and cyclotomic data over $\Q$. This gives strong decomposed genericity in \cite[Def.~5.9]{Mat}.
+
+The local crystalline comparison in both (ii) and (iii) is that of \cite[Prop.~3.30, Lemma~6.19]{Mat} as applied in \cite[\S4]{Every}. Namely $F_v/\Q_p$ at $v\mid p$ is unramified quadratic, the labelled spreads are bounded before $p$ is chosen, and coefficient Frobenius induces the nontrivial action on each embedded $F_v$. For the test $r$ the isomorphism ${}^\gamma r\simeq r^\vee c_p^{w_r}$ gives, after finite local restriction, connection on a crystalline lifting component
+\[
+                        r^c\sim r^\vee c_p^{w_r},
+        \qquad w_r=w\ \text{in (ii)},\quad w_r=0\ \text{in (iii)}.
+\]
+Potential diagonalizability follows in the same range. The hypotheses persist after further finite restriction. These facts give (iii) by \cite[Thm.~5.13]{Mat} with trivial multiplier. For (ii) one also removes the residual ordinary multiplier. We give details below, since this step will be used twice.
+
+\subsection{A common field for a plane and a four}\label{common}
+
+\begin{prop}\label{joint}
+Suppose $V=A\oplus W$ with irreducibles of dimensions two and four, and that $V$ admits an ordinary multiplier. At the primes chosen above $A$ and $W$ have simultaneous realizations over one Galois CM extension of $F$.
+\end{prop}
+
+\begin{proof}
+Both summands are fixed by $\dagger$ and ordinary duality, by their dimensions. The multiplier on the plane equals its determinant, since their ratio is a self-twist, necessarily finite and then trivial by strong irreducibility. Thus the four also admits an ordinary multiplier. We will apply (ii) first to $A$ and later to $W$.
+
+Fix an odd rational prime $u$ split in the ground normal closure and good for the original cusp before choosing $p$. Take either test $r$ of dimension $j$ and its arithmetic multiplier $\chi$. At places over $u$ the multiplier is unramified by the duality and its value is a product of two roots. Since $\chi^j=(\det r)^2$ it has modulus $u^w$ there. Divide each root by either square root of the local value of $\chi$. All the possible normalized values are drawn from a fixed finite set of algebraic numbers, with absolute values strictly between $u^{-1/2}$ and $u^{1/2}$ by \eqref{local}. No ratio is $u$, even across different places and signs. We may and do preserve these inequalities of algebraic numbers modulo $p$ by excluding finitely many rational primes.
+
+
+Put the normal closures of the residual fields of both tests and their multipliers, $F$, and $\Q(\zeta_p)$ in a single Galois field $D/\Q$. The Frobenius class of $u$ is available on these data. Here one takes the actual residual action on each test, unramified at $u$. For the plane choose by \cite[Lemma~5.3.3]{BCGNT} a totally real Galois extension $P/\Q$ disjoint from $D$, split at $u$, on which, after composition with $F$, the Teichm\"uller lift of $\bar\chi^{-1}$ has a finite order square root $\psi$ unramified over $u$. Apply \cite[Thm.~5.13]{Mat} to $A\psi$ over $FP$.
+\begin{itemize}
+\item The residual multiplier is trivial and the preceding ratio test gives strong decomposed genericity. Reduction remains irreducible on the cyclotomic kernel by disjointness.
+\item We have $FP\not\subset (FP)^+(\zeta_p)$. Indeed $\Gal(\overline{\Q}/\Q)$ contains an element acting by conjugation on the ground normal closure and trivially on $P$ and $\zeta_p$. Use unramifiedness of the ground normal closure at $p$, total ramification of the cyclotomic extension and the stipulated disjointness.
+\item The regularity, potential diagonalizability and local connection condition persist after killing the finite twist locally. We took $p$ beyond all the numerical bounds.
+\end{itemize}
+The theorem supplies a Galois CM extension $L/\Q$ disjoint from $DP$ and any additional prescribed data. Untwisting gives a realization of $A$ over $E=FPL$. This also proves (ii) for the plane alone. The same construction works for the four alone.
+
+The realization over $E$ is nondihedral because $A$ is strong. Apply \cite[Thm.~1]{Tower} to this binary cusp with symmetric-power exponent one. Take its odd-degree totally real field $B_0$ with normal closure $N$ disjoint from $DPL$. Put
+\[
+                     H=PLN,\qquad X=FH .
+\]
+Then $H/\Q$ is Galois, disjoint from $D$, and $X$ is CM and Galois over $F$. Every further CM extension Galois over $EB_0$ has the required realization of $A$, by the power rule at good places and Chebotarev.
+
+We apply the individual construction for $W$ over $X$. The ratio test needs a rational prime split in $X$. Prescribe the Frobenius of $u$ on $D$ and the identity on $H$, using the product Galois group. Chebotarev supplies an odd $u'\ne p$ with this class, outside any fixed bad set. It splits in $X$, has $u'\equiv u\bmod p$ by the cyclotomic component, and reproduces the original residual matrices and multiplier values up to conjugacy and repetition across places. To see the last assertion, at the various primes over $u'$ the restrictions of the Frobenius elements to $D$ run through conjugates of the chosen element, all realized over $u$. No ratio of roots after division by a square root of the residual multiplier can equal $u'$.
+
+The cyclotomic restriction remains irreducible by disjointness. The exclusion $X\not\subset X^+(\zeta_p)$ follows by the same automorphism argument, using the automorphism acting by complex conjugation on both $H$ and the ground normal closure and fixing $\zeta_p$. Its restriction to $X$ is the CM involution. This argument still applies after the further totally real extension for removing the multiplier. Local connection is preserved since ground conjugation restricts to the original involution and we may pass to larger finite local fields. Thus the same two steps, with $u'$ and avoidance containing $DH$, give the realization of $W$ over
+\[
+                         Z=XP'L'
+\]
+with $P',L'$ Galois over $\Q$ and successively disjoint. The residual restriction remains irreducible even for an imprimitive $W$. Finally $Z/F$ is Galois, so $Z/EB_0$ is Galois as well. The plane is realized there, as required.
+\end{proof}
+
+
+\section{The two pole tests}\label{poles}
+
+Use partial Euler products throughout, with the infinite places and one sufficiently large finite set omitted. A unit at one is a meromorphic germ of order zero there. For unitary cusps use the standard and Rankin--Selberg theorems \cite{JS,Co}. At one a Rankin product has a simple pole for contragredient cusps and otherwise is a unit. Both twisted squares are nonvanishing there \cite{Sh}. They are units at real points greater than one for unitary twists \cite[\S2.3]{Six}. Additional good omissions do not change these conclusions by \eqref{local}. An ordinary multiplier of a unitary cusp is unitary by determinants.
+
+\begin{lem}\label{diagonal}
+Suppose $V$ splits into at least two pieces which are simultaneously realized over one Galois CM extension $Z/F$ as above. Suppose the analytic determinants of the pieces are unitary. This is impossible. For one such piece $U$ its partial endomorphism product is a unit on $\Re s>1$ and has a simple pole at one.
+\end{lem}
+\begin{proof}
+Apply integral Brauer induction to the trivial character of $\Gal(Z/F)$ using linear characters of solvable subgroups. For a subgroup $J$ in this expression, descend each realization to $Z^J$ with the prescribed Galois restriction by \cite[Prop.~6.5.13(2)]{ACC}. The required irreducibility on $G_Z$ holds by construction. Normalize each cusp using the original division by $q_v^{w/2}$, with the appropriate rank correction in the arithmetic attachment. Its central character is unitary and hence so is the cusp. Good local products downstairs are products with integer exponents of the partial products over these intermediate fields with the inducing twists, by the Frobenius cycle formula. See also \cite[\S5]{Every}.
+
+For the product of one piece against the dual of another there is no pole. The labelled jumps are disjoint, so equality even up to the finite inducing character is impossible. For the diagonal product a self-twist by the inducing character must be trivial by Schur on $G_Z$ and comparison. By Frobenius reciprocity the total coefficient of trivial inducing characters is one. This gives the last assertion and a pole of order the number of pieces for $\End R$, contradicting the simple pole for the original cusp in the first assertion.
+\end{proof}
+
+\begin{lem}\label{positive}
+Let $T$ be a good list whose Euler product converges absolutely far to the right and continues holomorphically at all real points $s>1$ and meromorphically at one. Suppose $T_k(v)$ is real and at least one at every retained place and every positive power $k$. Then the product has a pole at one.
+\end{lem}
+\begin{proof}
+At each retained place the formal expansion is
+\[
+ \prod_{z\in T}(1-zX)^{-1}=
+ \exp\left(\sum_{k\ge1}T_k(v)\frac{X^k}{k}\right)
+ =\frac{1}{1-X}\exp\left(\sum_{k\ge1}(T_k(v)-1)\frac{X^k}{k}\right).
+\]
+Each coefficient is at least one. Thus the global Dirichlet series has nonnegative coefficients and dominates the corresponding partial Dedekind zeta series term by term. By Landau's theorem it converges on the real interval $s>1$. The zeta comparison proves the claim. This reasoning allows the initial analytic input to give only holomorphy. Starting directly with the logarithmic derivative would require attention to zeros.
+\end{proof}
+
+\section{Two triples at every coefficient prime}\label{triples}
+
+Assume one member has partition $3+3$. By \cite[Thm.~C(2)]{Six} every member has that partition, with a common unordered pair of arithmetic determinants. Work at a prime chosen as in \S\ref{setup} and write $R=B+C$ for the two analytic lists with determinants $b,c$. If both summands are fixed by $\dagger$, use \S\ref{inputs}(i) and Lemma~\ref{diagonal}. Thus assume they are exchanged. After interchanging the names if necessary we have
+\begin{equation}\label{dettr}
+            |b_v|=q_v^h,\qquad c_v=b_v^\#,\qquad
+            c_v/b_v=q_v^{-2h},\qquad h\in\tfrac12\Z_{\ge0}.
+\end{equation}
+
+\subsection{Large determinant}
+
+Let $h>0$. At a fixed place $v$, both $B$ and $C^\#$ are triples of positions in $R$ with product $b_v$, by \eqref{local} and \eqref{dettr}. They share at least two positions. Indeed give each position weight $2\log_{q_v}|z|$ in $(-1,1)$. The total is zero and the two sums are both at least one. If the intersection has size at most one, so does the complement of the union. The sum of the two sums equals the weight of the intersection minus that of the complement of the union, strictly less than two. This is impossible. If one entry changes, equality of the products forces equality of the changed entries. Hence $C=B^\#$ as multisets. The argument allows multiplicities.
+
+\subsection{Equal determinants}
+
+Suppose $h=0$, so $b=c$. Here equality of the two products gives a different rigidity statement.
+
+
+\begin{lem}\label{descent}
+At every good place the two arithmetic cubic polynomials, as an unordered pair, are independent of the member away from the residue characteristic. Both have coefficients in the fixed normal number field of \S\ref{setup}.
+\end{lem}
+\begin{proof}
+Fix the six positions in the arithmetic list and the common arithmetic determinant. Any other choice of three positions with this same product meets one of the original two triples in at least two positions. If an entry changes it must have the same value. The complement is then fixed as a multiset as well. This gives the uniqueness of the unordered pair without a genericity assumption.
+
+Call the fixed normal field $M$. At a rational prime $l$ split completely in $M$, different from the residue characteristic of the given place, take the corresponding member. Every coefficient automorphism over $\Q_l$ fixes the full member up to isomorphism by good comparison, since its good polynomials have coefficients in $\Q_l$. It fixes every ground embedding. Thus it preserves the labelled jumps of each summand separately, and those jumps distinguish the two summands. Both cubics therefore have coefficients in $\Q_l$ under this embedding. This works with every choice of the embedding at $l$.
+
+Let $M'$ be a finite normal extension of $\Q$ containing $M$ and the six roots at this one place. For each element of $\Gal(M'/M)$, Chebotarev gives a prime of $M'$ with this Frobenius, over some rational $l$ as just considered. The underlying $l$ splits completely in $M$. Both arithmetic cubics are fixed by this Frobenius, by uniqueness and the split-prime argument. Hence both have coefficients in $M$. The same $M$ works for all good places, although $M'$ can vary.
+\end{proof}
+
+Now go back to the original choice of $p$ acting by complex conjugation on $M$. In the arithmetic list $\gamma$ takes each cubic to its complex conjugate. Since $\dagger$ exchanges them, applying the dual and $q_v^w$ then gives the other cubic. Dividing roots by the positive real $q_v^{w/2}$ yields $C=B^\#$ at every retained place. There is no need for $\gamma$ to act by conjugation on a chosen ordering of the six roots.
+
+\subsection{The exterior cube}
+
+In either case let $t=c/b$ and use the identity
+\[
+                 \wedge^3R/b=1+t+B^\vee C+tBC^\vee.
+\]
+It follows from $\wedge^2B=bB^\vee$ and the same formula for $C$. At each positive power the trace on the right is
+\[
+              1+t_v^k+|(B^\vee)_k|^2+t_v^k|B_k|^2\ \ge\ 1.
+\]
+Apply \cite[Thm.~3.2]{GR}. For $h>0$ the twist by $b^{-1}$ evaluates the unitary twisted cube at the shifted argument $s+h$. For $h=0$ the exceptional character is $\omega_\pi b^{-2}=1$, whereas the possible pole requires a nontrivial quadratic character. In both cases the partial cube is holomorphic on the real interval $s\ge1$. Additional finite good omissions only multiply by holomorphic polynomials. This contradicts Lemma~\ref{positive}. It proves the first assertion of Theorem~\ref{parts}.
+
+
+\section{Three planes}\label{three}
+
+Suppose the chosen member is $A+U+U'$ with three planes, and write $a,b,c$ for their determinants in analytic lists. If all three are fixed by $\dagger$, use \S\ref{inputs}(i) and Lemma~\ref{diagonal}. Otherwise name them so that $A$ is fixed and $U,U'$ are exchanged. Thus $a$ is unitary, $c=b^\#$, and after a possible interchange $|b_v|=q_v^h$ for $h\in\tfrac12\Z_{\ge0}$.
+
+\subsection{Two nonunitary determinants}
+
+Suppose $h>0$. Then both $U$ and $(U')^\#$ have product $b_v$. In each pair both positions have modulus strictly greater than one, since the product has modulus at least $q_v^{1/2}$ and either factor has smaller modulus than $q_v^{1/2}$. At most three of the six positions have modulus greater than one by \eqref{local}. Thus the pairs meet and equality of products gives $U'=U^\#$. Consequently $A=A^\#$ as well. This is a local conclusion at every retained place.
+
+Put $B=U+U'$. At each power the list
+\begin{equation}\label{subtract}
+       \frac{\wedge^2B}{b}
+          =1+\frac cb+U^\vee U'
+          =\frac{\wedge^2R-AR+\Sym^2 A}{b}
+\end{equation}
+has trace $1+q_v^{-2hk}+|(U^\vee)_k|^2$. For the last equality use $R=A+B$ and $\Sym^2 A=A^2-a$. We show that the product on the right is holomorphic and nonzero in a neighborhood of every real $s\ge1$.
+
+The first term uses the twisted square theorem with positive shift $h$. The fixed plane has an individual realization by \S\ref{inputs}(ii), since its determinant gives an ordinary multiplier. By Lemma~\ref{diagonal}, its endomorphism product is a unit in $\Re s>1$. For $T=A,R$ we have $T=T^\#$, so the coefficients in the negative logarithmic derivative of the endomorphism product are $(\log q_v)|T_k|^2$. Positivity and Landau give convergence for real arguments strictly greater than one. Therefore
+\[
+                      2|A_k R_k|\le |A_k|^2+|R_k|^2
+\]
+gives absolute convergence of the logarithm for $AR/b$ in $\Re s>1-h$. The same holds for $\Sym^2 A/b$ by the bound $|A_k|^2+1$. This proves the assertion for \eqref{subtract}. Lemma~\ref{positive} gives the contradiction. In particular the mixed term did not require base change of $\pi$ to the realization field of $A$.
+
+\subsection{Consequences without a multiplier}
+
+Suppose there is no ordinary multiplier and some member has three planes. By \cite[Thm.~C(3)]{Six} the partition persists at all primes and the plane determinant ratios have infinite order. At the chosen prime, the preceding argument leaves only $h=0$, so the exchanged determinants are equal. This is impossible. The same theorem of \cite{Six} gives precisely the remaining assertions of Theorem~\ref{parts} after the exclusion in \S\ref{triples}.
+
+\subsection{Two equal determinants}
+
+We now exclude $h=0$ at the chosen prime even in the presence of a multiplier. We have $b=c$. In arithmetic normalization let $\alpha$ be the common determinant. Consider
+\[
+                  T=U\otimes U'/\alpha
+\]
+in arithmetic notation. Its determinant is one, it is ordinarily self-dual, and its analytic roots are given by $UU'/b$. If the two increasing labelled pairs have jumps $r<s$ and $t<u$, then $r+s=t+u$ and the pairs are disjoint. Their gaps are unequal. Hence all four sums across the pairs are distinct, so $T$ is regular. The two connected derived projections are $\SL_2$, by strong irreducibility. Their joint action is a product. Indeed a graph would give projectively equivalent planes on the connected group. The irreducible binary actions are then related by a character on a finite restriction and their equal determinants make the character quadratic there. This contradicts disjoint labelled jumps. Thus $T$ is strong.
+
+
+Use \S\ref{inputs}(iii) to realize $T$ over $Z$, writing $\rho$ for the unitary cusp. There is no shift left in the roots since $\det T=1$. Thus $\rho$ is self-dual of trivial central character. It has no nontrivial self-twist by strong irreducibility. We adapt the transfer argument of \cite[\S4.2]{G5} to the tensor of two planes. The issue is whether the two adjoints can be exchanged.
+
+Let $D$ be Kim's exterior-square transfer of $\rho$ \cite[Thm.~5.3.1]{kim}, an isobaric sum of unitary cusps with the prescribed parameters at good places and at infinity. It is self-dual of determinant one. We have
+\begin{equation}\label{kim}
+       D=\Ad U+\Ad U',\qquad
+       1+\wedge^2D=\End T,\qquad \wedge^3D=2\Sym^2 T
+\end{equation}
+in good lists on $Z$, using $\Ad U=\End U-1$. For example if $x,y$ are the ratios in the two binary lists, $D$ has roots $1,1,x,x^{-1},y,y^{-1}$. Its second and third exterior traces are
+\[
+ \begin{split}
+     &(2+x+x^{-1})(2+y+y^{-1})-1,\\
+     &2\big(1+(1+x+x^{-1})(1+y+y^{-1})\big).
+ \end{split}
+\]
+The terms are the indicated traces by the binary tensor identities. Use the same calculation at every power. At each embedding the infinity exponents of $D$ are two zeros, the two gaps and their negatives, all integral with distinct nonzero entries.
+
+If $D$ has a character constituent, remove one such constituent. At every label its exponent is zero, since a character $\nu$ would force an exterior-square pole for $\rho$ twisted by $\nu^{-1}$ and hence a multiplier $\nu$ for $\rho$. The absence of self-twists forces $\nu=1$. Each remaining constituent then has distinct integral exponents at every label, so has a Galois attachment in the normalization of these good roots. Explicitly one applies the norm shift $(j-1)/2$ to a rank $j$ cusp of integral exponents before attachment. The net arithmetic shift is zero. Comparing the resulting sum, including the removed character, with $\wedge^2 T$ gives an invariant line. This contradicts the first identity of \eqref{kim}, since both traceless endomorphisms are irreducible triples on $G_Z$.
+
+We may thus assume $D$ has no character. The exterior square of $\rho$ has no pole at one, so the symmetric square has a simple pole. If $D$ were cuspidal, its exterior cube would have a double pole by \eqref{kim}, impossible by \cite[Thm.~3.2]{GR}. For every unitary $\nu$, the twisted exterior square of $D$ is a unit at one. Indeed by \eqref{kim} it is the $\nu$-twisted endomorphism product of $\rho$ divided by the product for $\nu$. Their poles cancel exactly by absence of self-twists. Expand on the constituents of $D$. Neither a constituent square nor a pairwise Rankin product can vanish at one. A binary constituent would give a pole on twisting by the inverse of its determinant. The only remaining partition is two ternary cusps. They cannot be dual to each other by the same pole test, so each is self-dual. Each has a zero at every label and therefore exactly one. Both are regular algebraic.
+
+Their attachments in net shift zero must then be the two adjoints by Chebotarev and the irreducibility of the adjoints. In particular one cusp has the labelled exponents of $\Ad U$. The outer gap parameter of this triple is the gap of $U$. It has to be the same at opposite labels. Indeed the unitary regular algebraic cusp has opposite exponent lists at conjugate labels by purity at infinity, and the list is symmetric around zero. On the other hand, $\dagger$ takes $U$ to $U'$, so at a label above $\tau$ the gap of $U'$ is the gap of $U$ at a label above $c\tau$. This implies equality of the two gaps at $\tau$, contradicting the unequal gaps proved above. This excludes the last three-plane case.
+
+
+\section{The tensor action at all primes}\label{factor}
+
+We prove Theorem~\ref{tensor}. Start with the structural calculation of \cite[\S\S9.1--9.2]{Six}, which uses the hypotheses on the system and no automorphy. We explain how to use either of the two possible outcomes at the chosen comparison prime.
+
+\paragraph{Structure.}
+On the full tensor member the factors have nonisomorphic centers and inner automorphisms, and the centralizer is scalar. The normalizer therefore gives an actual tensor of a plane with a representation into $\SO_3$. The centered derived weights are
+\[
+                          \pm x,\quad \pm(x+y),\quad \pm(x-y)
+\]
+for independent $x,y$. The common centered weights and zero-sum test on blocks give either the same strong action or a plane and a four. One can see the obstruction to permuting connected blocks at any prime by considering a coset permuting them. It would force a nonidentity root-of-unity ratio of bounded order between two roots on the entire coset. This closed condition transfers to the original representation and fails on its generic torus on every component. Three stable planes would require three simple factors since the three opposite pairs are nonparallel, exceeding the rank two. In the $2+4$ case the four is a tensor of two binary standards, the separate plane corresponding to the midpoints $\pm x$. The unique plane in the Hom from that plane to the four gives the second tensor factor, of determinant one by uniqueness of the multiplier on the four. In the notation of \cite[(9.2)]{Six} every member is thus
+\begin{equation}\label{grid}
+                        A\otimes C,\qquad
+          C\ \text{a rotation triple}\quad\text{or}\quad C=1+B
+\end{equation}
+where $B$ is a strong plane of determinant one. In the first case $C$ occurs in the endomorphisms as the Lie algebra of the second factor, and in the second $B$ occurs in the same ambient endomorphisms by the Hom description.
+
+\paragraph{Recovered polynomial.}
+At a density-one set of places the six roots have the form
+\[
+                        a,az,a/z,\quad b,bz,b/z .
+\]
+The only nonidentity ratios of multiplicity four among ordered pairs are $z$ and $z^{-1}$. Indeed adjacent entries along each row in geometric order give four of each. The extreme ratios occur twice. The five ratios across rows in a specified direction have counts $1,2,3,2,1$. Repeated entries and further coincidences occur on proper closed subsets of every component of the starting group, by independence of the two torus coordinates. This recovers $1,z,z^{-1}$ for every realization in \eqref{grid}, with polynomial in the good coefficient field. By \eqref{rec} conjugation sends the set of ratios to their inverses. It fixes the recovered polynomial and hence also the polynomial after removal of $1$.
+
+\paragraph{One realization.}
+Choose $p$ with coefficient Frobenius as in \S\ref{setup}, using the fixed coefficient data of the system and the hyperspecial conditions of \S\ref{inputs}. There is no requirement that the member at this prime be irreducible. Let $U=C$ for a rotation triple and $U=B$ in the split case. Then
+\[
+                  {}^\gamma U\simeq U\simeq U^\vee,\qquad \det U=1.
+\]
+The first isomorphism follows by the recovered polynomials, their coefficient conjugation and Chebotarev. The second is intrinsic. In the triple case the labels have the form $-k,0,k$ and in the plane case $-k,k$, with $k>0$ that can vary with the embedding. These follow from self-duality and regularity of the six. For clarity $A$ is also de Rham, as a summand in the split case and in the tensor of the six with $C$ in the rotation case. All spreads are bounded by the original differences.
+
+Now $U$ is a strong constituent of the endomorphism system. Use the determinant-one argument of \S\ref{inputs} with weight zero. The normal-field sum and its cyclotomic summand give residual irreducibility and the split prime with residual identity matrices. The comparison at $p$ applies because $\gamma$ fixes $U$ and $U$ is self-dual. The required hypotheses of \cite[Thm.~5.13]{Mat} follow exactly as in (iii). This gives a realization of $U$ over one Galois CM extension $Z/F$. There was no need to attach a separate compatible system to $U$ beforehand.
+
+\paragraph{Comparison.}
+In the split case the binary realization over $Z$ gives at the original full tensor prime a binary attachment which, together with a line, has the same good polynomial as the original rotation triple on restriction. Indeed use the recovered polynomial at the density-one set and apply the residue-degree power rule. The places above its complement still have density zero. Chebotarev contradicts strong irreducibility of that triple. Thus the chosen prime was a full tensor prime. Its ternary realization now has irreducible attachments at every prime by \cite[Thm.~A]{G5}. The same comparison with any proposed split prime gives a line in one of these attachments. This proves Theorem~\ref{tensor}.
+
+
+\section{From a positive set to natural density one}
+
+We prove Theorem~\ref{density}. We may suppose there is a reducible member and use the CM reduction of \S\ref{setup}. The arithmetic ordinary duality follows by comparison with the multiplier after the doubled shift. The multiplier is algebraic after that correction, by the infinity parameters as in \cite[\S2.2]{Six}.
+
+At every sufficiently large rational prime satisfying the conditions of \S\S\ref{setup}--\ref{inputs}, take the specified choice of coefficient embedding. If reducible, the member would have a pair of triples, three planes, or a plane and a four by \cite[Thm.~C(1)]{Six}. Sections \ref{triples} and \ref{three} exclude the first two possibilities. For the third apply Proposition~\ref{joint} and Lemma~\ref{diagonal}. Both determinants are unitary by fixedness. This proves irreducibility at the specified choice. A positive-density Chebotarev condition intersected with finitely many Dirichlet density-one conditions still supplies infinitely many distinct primes.
+
+An imprimitive irreducible member would give irreducibility everywhere by \cite[\S6.1]{Six}, contrary to our standing assumption. Hence these infinitely many members are strong. The ordinary multiplier and the list of actions \cite[(6.2)]{Six} leave the standards of $\Sp_6$ and $\SO_6$, a binary fifth symmetric power and a plane times a rotation triple. The fifth symmetric power propagates strong irreducibility everywhere by \cite[\S6.3]{Six}. The tensor case does so by Theorem~\ref{tensor}. Thus at infinitely many primes we have one of the two standard actions.
+
+If even one member has the symplectic standard action, apply \cite[Thm.~E]{Next} and \cite[Thm.~2.1]{Image}. Otherwise infinitely many coefficient places have a strong orthogonal member. After the preliminary fixed restriction making the starting image connected, these members are still irreducible. The inertia hypothesis holds by \S\ref{setup}, so the irreducible cubic condition follows by \cite[Thm.~E(2)]{Next}. We may again apply \cite[Thm.~2.1]{Image}. At every place above a set of rational primes of natural density one we obtain strong irreducibility, a full standard action and residual irreducibility even on the subgroup generated by elements of order $p$ of the image on the restricted field. This last subgroup lies in the image of the cyclotomic kernel. Indeed taking the quotient by the image of that kernel gives a quotient of a subgroup of $\F_p^\times$. This proves the residual assertion and finishes the proof.
+
+\section{Checks and limits}
+
+The accompanying Lean files contain 51 named results. \texttt{SixfoldOverlap} and \texttt{SixfoldSize} treat positions with multiplicities, including the two strict inequalities for large determinants. \texttt{SixfoldDescent} checks fixed labels and exchanges. \texttt{SixfoldExterior} checks the elementary symmetric identities, and \texttt{SixfoldEuler} proves coefficient domination from the Newton recursion. \texttt{SixfoldMass} and \texttt{SixfoldControl} prove the trace inequalities, a summability implication and residue comparisons given the indicated series and limits. The three remaining files treat labelled gaps, orders and generic tensor ratios. The finite controls also exhibit failures after weakening hypotheses.
+
+The formal results do not include the potential automorphy arguments, automorphic transfers, global comparison theorems, analytic continuation or the complete proofs of Theorems~\ref{parts}--\ref{tensor}. In particular the contact theorem in \S\ref{inputs}, the odd-degree extension in \S\ref{common} and the passage to natural density one, should be checked against the cited manuscripts. The unconditional irreducibility question at an arbitrary prescribed prime for a general rank-six cusp remains outside these conclusions.
+
+\small
+\begin{thebibliography}{BCGNT}
+\bibitem[AC]{AC} J. Arthur and L. Clozel, \emph{Simple algebras, base change, and the advanced theory of the trace formula}, Annals of Mathematics Studies 120 (1989).
+\bibitem[ACC]{ACC} P. Allen et al., \href{https://arxiv.org/abs/1812.09999v2}{Potential automorphy over CM fields}, Ann. of Math. 197 (2023), 897--1113.
+\bibitem[AHTW]{AHTW} L. A'Campo, B. Hevesi, J. Thorne and D. Whitmore, \href{https://arxiv.org/abs/2607.11763v1}{Local-global compatibility of automorphic Galois representations over CM fields at $p$}, preprint (2026).
+\bibitem[BCGNT]{BCGNT} G. Boxer, F. Calegari, T. Gee, J. Newton and J. Thorne, \href{https://doi.org/10.1017/fmp.2024.29}{The Ramanujan and Sato--Tate conjectures for Bianchi modular forms}, Forum Math. Pi 13 (2025), e10.
+\bibitem[BLGGT]{BLGGT} T. Barnet-Lamb, T. Gee, D. Geraghty and R. Taylor, \href{https://arxiv.org/abs/1010.2561v4}{Potential automorphy and change of weight}, Ann. of Math. 179 (2014), 501--609.
+\bibitem[Clo]{Clo} L. Clozel, Motifs et formes automorphes, in \emph{Automorphic Forms, Shimura Varieties, and $L$-Functions}, vol.~I, Perspectives in Math. 10 (1990), 77--159.
+\bibitem[Co]{Co} J. W. Cogdell, \href{https://people.math.osu.edu/cogdell.1/pcmi-www.pdf}{$L$-functions and converse theorems for $\GL_n$}, IAS/Park City Math. Series 12 (2007), 97--177.
+\bibitem[DF]{DF} L. Dieulefait and N. Freitas, \href{https://hexagonmath.org/pdf/2612.04350v1}{Potentially crystalline representations are potentially diagonalizable}, preprint (December 2026).
+\bibitem[Ev]{Every} \href{https://github.com/arhancanli/langlands-research/blob/f933950/claims/every.pdf}{Solvable base change through rank six}, companion research draft (23 December 2026).
+\bibitem[G5]{G5} D. Goel, \href{https://hexagonmath.org/pdf/2612.02014v1}{Rank-3 automorphic Galois representations are irreducible, breaking the rank-4 and rank-5 barrier}, manuscript (14 December 2026).
+\bibitem[GR]{GR} D. Ginzburg and S. Rallis, \href{https://www.cambridge.org/core/journals/compositio-mathematica/article/exterior-cube-lfunction-for-gl6/DB155CD282AB11515CA7E7263B5AC820}{The exterior cube $L$-function for $\GL(6)$}, Compos. Math. 123 (2000), 243--272.
+\bibitem[HLTT]{HLTT} M. Harris, K.-W. Lan, R. Taylor and J. Thorne, On the rigid cohomology of certain Shimura varieties, Res. Math. Sci. 3 (2016), article 37.
+\bibitem[Hui]{Hui} C.-Y. Hui, \href{https://arxiv.org/abs/2208.04002v2}{Monodromy of subrepresentations and irreducibility of low degree automorphic Galois representations}, version 2 (2023).
+\bibitem[Image]{Image} D. Goel, \href{https://hexagonmath.org/pdf/2612.04556v1}{Symplectic and orthogonal Galois images break the single-prime barrier up to rank six}, manuscript (17 December 2026).
+\bibitem[JS]{JS} H. Jacquet and J. Shalika, On Euler products and the classification of automorphic representations I, II, Amer. J. Math. 103 (1981), 499--558 and 777--815.
+\bibitem[Mat]{Mat} K. Matsumoto, \href{https://arxiv.org/abs/2312.01551v3}{On the potential automorphy and the local-global compatibility for the monodromy operators at $p\ne l$ over CM fields}, version 3 (29 November 2025).
+\bibitem[Mey]{Mey} A. Meyerowitz, \href{https://dmtcs.episciences.org/2282/pdf}{Tiling the line with triples}, Discrete Math. Theor. Comput. Sci. Proc. AA (2001), 257--274.
+\bibitem[GoII]{Next} D. Goel, \href{https://github.com/david44hello/paper_rank6-symplectic-member-strong-irreducibility/blob/e58ac90dea6dcdb6a03a172bb15e3de66ddd9a22/paper/rank6_symplectic_member_strong_irreducibility_v1.pdf}{One symplectic member forces strong irreducibility at almost every prime in rank six}, preprint (17 December 2026).
+\bibitem[Sh]{Sh} F. Shahidi, \href{https://doi.org/10.2140/pjm.1997.181.311}{On non-vanishing of twisted symmetric and exterior square $L$-functions for $\GL(n)$}, Pacific J. Math. 181 (1997), 311--322.
+\bibitem[Six]{Six} D. Goel, \href{https://github.com/david44hello/paper_rank6-big-image/blob/37a75ef339e4e28f9e7a7f005ca8f3fec60d9c91/paper/rank6_big_image_v1.pdf}{Exterior cubes break the rank-six Galois irreducibility barrier}, preprint, version 1 (2026).
+\bibitem[Tile]{Tile} \href{https://github.com/arhancanli/langlands-research/blob/f49f679/claims/tiled.pdf}{Potential automorphy for ternary systems}, companion research draft (23 December 2026).
+\bibitem[To]{Tower} \href{https://github.com/arhancanli/langlands-research/blob/ce00b74/claims/tower.pdf}{Galois base change in rank three}, companion research draft (23 December 2026).
+\bibitem{kim} H. H. Kim, \href{https://doi.org/10.1090/S0894-0347-02-00410-1}{Functoriality for the exterior square of \(\mathrm{GL}_4\) and the symmetric fourth of \(\mathrm{GL}_2\)}, J. Amer. Math. Soc. 16 (2003).
+\end{thebibliography}
+\end{document}
