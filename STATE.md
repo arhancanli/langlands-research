@@ -1,8 +1,10 @@
-# Langlands status, 23 December 2026, 07:37 Dubai
+# Langlands status, 23 December 2026, 08:16 Dubai
 
 These notes distinguish research proposals from formally replayed results. See [the research scope](PROGRAM.md) and the [arithmetic literature updates](GLOBAL.md).
 
 ## New candidates for review
+
+[Strong induction through rank six](claims/20261223-twists.md) proposes strong automorphic induction under joint regularity through input rank six for every intermediate field of a solvable Galois extension of totally real or CM fields. It removes the group and coefficient restrictions in the previous rank-six draft. A second theorem reduces the general cuspidal-top case over imaginary CM fields to separating twists.
 
 [Solvable induction in rank six](claims/20261223-angles.md) proposes strong automorphic induction under joint regularity through input rank five and four families in rank six, including abelian translations with nilpotent stabilizer. The argument detects relative twists by conditional second moments.
 

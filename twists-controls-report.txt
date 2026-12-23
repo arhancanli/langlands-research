@@ -1,0 +1,6 @@
+Eisenstein packet identities 11178 nonzero equality cases 624
+Fourier tests 36546 nonzero sharp bounds 1392 collision without separation cancels
+Finite union tests 186 exact constants at six thresholds
+Residue test 59 first p and roots 1429 (1294, 1105, 870, 1157, 301, 1077) q 5717
+Hecke tuples 720 isolated terms 1 equal-coordinate sign line killed
+Nonzero reduction kernel only at [5, 7]

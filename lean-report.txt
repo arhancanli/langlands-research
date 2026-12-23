@@ -1,7 +1,7 @@
 Lean (version 4.35.0, arm64-apple-darwin24.6.0, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)
 56a005855ea17e0b0958f73ec801ae140b0a1679
-Compiled 644 source modules, selected 2884 theorems
-Replaying 87723 declarations from an empty kernel at trust level 0
+Compiled 660 source modules, selected 2933 theorems
+Replaying 87810 declarations from an empty kernel at trust level 0
 Axioms [Classical.choice, Quot.sound, propext]
 PASS QV.Adelic.bounded_index_cover
 PASS QV.Adelic.central_cancel
@@ -2729,6 +2729,55 @@ PASS QV.Triples.square_b
 PASS QV.Triples.tested_card
 PASS QV.Triples.trace_max
 PASS QV.Triples.trace_min
+PASS QV.Twists.all_equations
+PASS QV.Twists.avoid_kernels
+PASS QV.Twists.class_bound
+PASS QV.Twists.class_floor
+PASS QV.Twists.coset_contradiction
+PASS QV.Twists.count_surjective_kernel
+PASS QV.Twists.denominator_left
+PASS QV.Twists.dist_lower
+PASS QV.Twists.energy_bound
+PASS QV.Twists.finite_intersection
+PASS QV.Twists.fraction_left
+PASS QV.Twists.frobenius_fixed
+PASS QV.Twists.frobenius_ratio
+PASS QV.Twists.frobenius_test
+PASS QV.Twists.injective_reduction
+PASS QV.Twists.integral_multiple
+PASS QV.Twists.lift_fixed
+PASS QV.Twists.lift_kernel
+PASS QV.Twists.lift_system
+PASS QV.Twists.lower_level
+PASS QV.Twists.meet_spec
+PASS QV.Twists.minor_test
+PASS QV.Twists.no_jump_ratio
+PASS QV.Twists.no_short_period
+PASS QV.Twists.nonzero_energy
+PASS QV.Twists.orbit_cover
+PASS QV.Twists.packet_bound
+PASS QV.Twists.packet_floor
+PASS QV.Twists.packet_mass
+PASS QV.Twists.permutation_trace
+PASS QV.Twists.proj_dot
+PASS QV.Twists.proj_mass
+PASS QV.Twists.raise_coprime
+PASS QV.Twists.relation_kernel
+PASS QV.Twists.root_cross
+PASS QV.Twists.root_sum
+PASS QV.Twists.saturated_test
+PASS QV.Twists.separate_classes
+PASS QV.Twists.separate_sum
+PASS QV.Twists.separated_proportion
+PASS QV.Twists.signal_energy
+PASS QV.Twists.simple_involution
+PASS QV.Twists.spherical_trace
+PASS QV.Twists.squared_add
+PASS QV.Twists.sum_by_place
+PASS QV.Twists.swap_law
+PASS QV.Twists.tests_row
+PASS QV.Twists.translate_ratio
+PASS QV.Twists.union_estimate
 PASS QV.TypeA.arrows_between
 PASS QV.TypeA.avoid_countable
 PASS QV.TypeA.cartan_character

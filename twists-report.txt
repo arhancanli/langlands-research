@@ -1,0 +1,53 @@
+Lean (version 4.35.0, arm64-apple-darwin24.6.0, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)
+56a005855ea17e0b0958f73ec801ae140b0a1679
+Replaying 21443 declarations from an empty kernel at trust level 0
+Axioms [Classical.choice, Quot.sound, propext]
+PASS QV.Twists.squared_add
+PASS QV.Twists.dist_lower
+PASS QV.Twists.proj_mass
+PASS QV.Twists.proj_dot
+PASS QV.Twists.packet_mass
+PASS QV.Twists.packet_bound
+PASS QV.Twists.root_sum
+PASS QV.Twists.root_cross
+PASS QV.Twists.signal_energy
+PASS QV.Twists.nonzero_energy
+PASS QV.Twists.energy_bound
+PASS QV.Twists.packet_floor
+PASS QV.Twists.count_surjective_kernel
+PASS QV.Twists.union_estimate
+PASS QV.Twists.avoid_kernels
+PASS QV.Twists.separated_proportion
+PASS QV.Twists.sum_by_place
+PASS QV.Twists.separate_classes
+PASS QV.Twists.class_bound
+PASS QV.Twists.class_floor
+PASS QV.Twists.coset_contradiction
+PASS QV.Twists.separate_sum
+PASS QV.Twists.permutation_trace
+PASS QV.Twists.lower_level
+PASS QV.Twists.simple_involution
+PASS QV.Twists.swap_law
+PASS QV.Twists.translate_ratio
+PASS QV.Twists.spherical_trace
+PASS QV.Twists.lift_fixed
+PASS QV.Twists.orbit_cover
+PASS QV.Twists.frobenius_fixed
+PASS QV.Twists.frobenius_ratio
+PASS QV.Twists.frobenius_test
+PASS QV.Twists.raise_coprime
+PASS QV.Twists.no_short_period
+PASS QV.Twists.integral_multiple
+PASS QV.Twists.fraction_left
+PASS QV.Twists.denominator_left
+PASS QV.Twists.injective_reduction
+PASS QV.Twists.meet_spec
+PASS QV.Twists.finite_intersection
+PASS QV.Twists.lift_kernel
+PASS QV.Twists.all_equations
+PASS QV.Twists.tests_row
+PASS QV.Twists.lift_system
+PASS QV.Twists.no_jump_ratio
+PASS QV.Twists.minor_test
+PASS QV.Twists.saturated_test
+PASS QV.Twists.relation_kernel

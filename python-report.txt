@@ -820,6 +820,13 @@ q=13 node branches=2 #X=14 tr H1(X,U)=0 tr H1(C)=0
 q=169 node branches=2 #X=150 tr H1(X,U)=52 tr H1(C)=52
   #Y=80 #Y/center=184 rational sextic roots=[3, 4, 6, 9, 36, 153]
   Absolute twisted trace distribution [(20, 8), (44, 4), (52, 4)]
+## check_twists.py
+Eisenstein packet identities 11178 nonzero equality cases 624
+Fourier tests 36546 nonzero sharp bounds 1392 collision without separation cancels
+Finite union tests 186 exact constants at six thresholds
+Residue test 59 first p and roots 1429 (1294, 1105, 870, 1157, 301, 1077) q 5717
+Hecke tuples 720 isolated terms 1 equal-coordinate sign line killed
+Nonzero reduction kernel only at [5, 7]
 ## check_typea.py
 Orbit pairings: 1008 incorrect full-stabilizer divisors detected: 554
 Central quotient lattices: 220 coupled sign test passed

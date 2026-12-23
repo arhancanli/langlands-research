@@ -6,6 +6,8 @@ Research drafts, Lean 4 proofs and reproducible calculations on local converse t
 
 ## Main results under review
 
+[Strong induction through rank six](claims/20261223-twists.md) proposes strong automorphic induction under joint regularity through input rank six for every intermediate field of a solvable Galois extension of totally real or CM fields. It removes the group and coefficient restrictions in the previous rank-six draft. A second theorem reduces the general cuspidal-top case over imaginary CM fields to separating twists.
+
 [Solvable induction in rank six](claims/20261223-angles.md) proposes strong automorphic induction under joint regularity through input rank five and four families in rank six, including abelian translations with nilpotent stabilizer. The argument detects relative twists by conditional second moments.
 
 [A mixed moment in rank six](claims/20261223-mixedmean.md) proposes mixed orthogonality for a plane and a larger system satisfying a block condition. In rank six without an ordinary multiplier it gives a second obstruction to a plane and a four. The totally real examples include jumps 0, 1, 2, B, B+1, B+2 for B at least five.
@@ -102,6 +104,7 @@ For split odd orthogonal and symplectic groups, the [all-ranks draft](claims/dis
 
 | Question | Manuscript | Evidence and open steps |
 |---|---|---|
+| Number fields | [Strong induction through rank six](claims/twists.pdf) | [Review guide](claims/20261223-twists.md) |
 | Number fields | [Solvable induction and relative twists](claims/angles.pdf) | [Review guide](claims/20261223-angles.md) |
 | Number fields | [A plane and a four with a common tensor factor](claims/mixedmean.pdf) | [Review guide](claims/20261223-mixedmean.md) |
 | Number fields | [Exterior cubes and the plane plus four partition](claims/polebound.pdf) | [Review guide](claims/20261223-polebound.md) |
@@ -186,7 +189,7 @@ lake exe cache get
 python3 -I verify.py -j 2
 ```
 
-The [combined Lean report](lean-report.txt) records 2,884 selected theorems and 87,723 distinct declarations in their dependency closure, replayed together.
+The [combined Lean report](lean-report.txt) records 2,933 selected theorems and 87,810 distinct declarations in their dependency closure, replayed together.
 
 
 The [combined Python output](python-report.txt) records the numerical and exact examples. Run `shasum -a 256 -c SHA256SUMS` from the project root to check the research files against this snapshot.

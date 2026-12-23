@@ -1,0 +1,437 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=29mm,top=27mm,bottom=27mm,headheight=14pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs,xcolor,fancyhdr,microtype,enumitem}
+\definecolor{ink}{HTML}{172940}
+\definecolor{teal}{HTML}{086A68}
+\usepackage[colorlinks=true,linkcolor=teal,urlcolor=teal,citecolor=teal,pdftitle={Strong induction through rank six},pdfauthor={Research draft}]{hyperref}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\footnotesize\color{teal}\textsc{Langlands research}\enspace / \enspace Number fields}
+\fancyhead[R]{\footnotesize\color{ink}Review draft \enspace 23 December 2026}
+\fancyfoot[L]{\footnotesize\color{ink}Strong induction through rank six}
+\fancyfoot[R]{\footnotesize\color{ink}\thepage}
+\renewcommand{\headrulewidth}{0.35pt}
+\setlength{\parskip}{3pt}
+\setlength{\parindent}{1em}
+\setlist{itemsep=3pt,topsep=4pt,leftmargin=1.6em}
+\setlength{\emergencystretch}{1.8em}
+\allowdisplaybreaks[2]
+\newtheorem{thm}{Theorem}
+\newtheorem{lem}[thm]{Lemma}
+\newtheorem{cor}[thm]{Corollary}
+\newtheorem{prop}[thm]{Proposition}
+\newcommand{\A}{\mathbb A}
+\newcommand{\C}{\mathbb C}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\OO}{\mathcal O}
+\newcommand{\GL}{\mathrm{GL}}
+\newcommand{\authnote}[1]{{\small\noindent\color{teal}#1\par}}
+\newcommand{\F}{\mathbb F}
+\newcommand{\SL}{\mathrm{SL}}
+\newcommand{\SO}{\mathrm{SO}}
+\newcommand{\Sp}{\mathrm{Sp}}
+\newcommand{\cusp}{\mathrm{cusp}}
+\newcommand{\disc}{\mathrm{disc}}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\LL}{\mathcal L}
+\newcommand{\bC}{\mathcal C}
+\newcommand{\U}{\mathbb U}
+\newcommand{\Spec}{\operatorname{Spec}}
+\newcommand{\Hom}{\operatorname{Hom}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\rank}{\operatorname{rk}}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\cO}{\mathcal O}
+\newcommand{\inv}{^{-1}}
+\newcommand{\mt}{\mathfrak m}
+\newcommand{\Frob}{\operatorname{Frob}}
+\newcommand{\ch}{\operatorname{ch}}
+\newcommand{\Tr}{\operatorname{tr}}
+\newcommand{\vol}{\operatorname{vol}}
+\newcommand{\wh}{\widehat}
+\begin{document}
+\begin{center}
+{\Large\bfseries\color{ink}Strong induction through rank six\par}
+\medskip
+{\large Separating embeddings by finite characters and returning to fixed level\par}
+\end{center}
+\authnote{Research draft for independent review, 23 December 2026. The proofs depend on recent preprints and companion arguments. The Lean proofs cover the specific steps described in the last section.}
+
+\newcommand{\Gal}{\operatorname{Gal}}
+\newcommand{\Ind}{\operatorname{Ind}}
+\newcommand{\Fix}{\operatorname{Fix}}
+\newcommand{\av}{\mathcal E}
+\newcommand{\orb}{\mathcal O}
+\newcommand{\tw}{\mathcal T}
+\newcommand{\Fr}{\operatorname{Fr}}
+\newcommand{\al}{\mathrm{alg}}
+\newcommand{\Fq}{\mathbf F}
+\newcommand{\pr}{\mathfrak p}
+
+\section{The claim and the two steps}
+
+Let $L/F$ be a solvable Galois extension of totally real or CM number fields, with $E$ an intermediate field. Set
+\[
+   G=\Gal(L/F),\qquad H=\Gal(L/E),\qquad \Omega=G/H,\qquad n=|\Omega|.
+\]
+Let $\sigma_{\al}$ be a regular algebraic cuspidal representation of $\GL_m(\A_E)$. Assume \emph{joint regularity}. At each embedding of $F$ the combined list of infinitesimal exponents at all its extensions to $E$ has $mn$ distinct entries. Put $N=mn$. By strong induction we mean a cusp over $F$ of rank $N$ with local parameters
+\begin{equation}\label{strong}
+         \bigoplus_{w\mid v}\Ind_{W_{E_w}}^{W_{F_v}}\phi_{\sigma_{\al},w}
+\end{equation}
+at every place $v$, including the Deligne operators at finite places.
+
+\begin{thm}\label{main}
+Under these assumptions strong induction exists for $1\le m\le6$.
+\end{thm}
+
+The input rank is bounded. Neither the extension degree nor the output rank is bounded. We use the joint regularity hypothesis of \cite[Theorem~C]{BC}. That result treats arbitrary rank subject to a Galois summand condition. The earlier argument \cite[Theorem~1]{Angles} proposed the assertion through rank five and for four families in rank six. The purpose here is to remove the group and coefficient restrictions in rank six. In particular, the double cover in \cite[\S8]{Angles} gives no exception to the argument below. This does not settle the general solvable functoriality conjecture \cite[Conjecture~8.2]{BC}.
+
+For a number field $D$ use $G_D$ for its absolute Galois group. A finite character $\chi$ of $E$ is \emph{separating} if its $n$ transported restrictions to $G_L$, indexed by $\Omega$, are distinct. We identify finite Hecke and Galois characters by class field theory, using geometric Frobenius.
+
+\begin{thm}\label{remove}
+Assume $F$ is imaginary CM and that the solvable base change of $\sigma_{\al}$ to $L$ is cuspidal. Let $m$ be arbitrary. Suppose strong induction exists for $\sigma_{\al}\otimes\chi$ for every separating character of sufficiently large prime order. Then strong induction exists for $\sigma_{\al}$.
+\end{thm}
+
+In fact the proof needs only characters ramified over rational primes completely split in a fixed normal field, with at most one ramified place of $E$ above each, and conductor supported on at most $1+\rank_\Z\OO_E^\times$ such places. One can exclude any fixed finite set of primes. The hypothesis for the twists includes the local comparison at the auxiliary places, which also follows from a weak match by \cite[Theorem~D]{BC}.
+
+We first give the rank-six argument with separating characters. In a cyclic descent the two unknown pieces might receive different characters. Varying the auxiliary character through its nonzero powers keeps that relative character fixed. A finite Fourier calculation then bounds from below the sum of squared traces of all the descents. This step uses only second moments of the original sixes and their planes.
+
+The second argument uses no trace estimate. We select residue characteristics $p$ and auxiliary places at which reduction modulo $p$ separates the full unramified parameters. At each auxiliary place the twisted induction contributes at Iwahori level with a character that disappears in the reduction. The selection of $p$ ensures that transfer to the fixed level preserves a nonzero vector. We recover characteristic zero at that level by varying $p$ and use cuspidal support to handle possible boundary cohomology.
+
+\section{The remaining configuration in rank six}\label{config}
+
+Work over an imaginary CM field $F$. We use the unitary normalization
+\[
+        \sigma_{\al}=\sigma|\det|^s,\qquad w=m-1-2s .
+\]
+Thus an arithmetic root at a good place is the root for $\sigma$ multiplied by $q^{w/2}$, where $q$ is the size of the residue field. Individual roots of $\sigma$ need not have absolute value one. In rank $b$ the algebraic cusp used for attachments and cohomology has shift $s+(b-m)/2$ from the unitary normalization. This keeps the same power $w/2$ in the arithmetic comparison and puts the exponents in the correct translate of $\Z$. At the end the prescribed induction of the original input has shift $s$.
+
+\subsection{Inputs from rank six}
+
+We recall precisely what is used from \cite[\S2]{Angles}. For $m\le5$ we use its Theorem~1. If $m=6$ and the change to $L$ is noncuspidal, the constituents are transitive of equal rank at most three. Use \cite[Theorem~C]{BC}, also applicable if the top is cuspidal with an irreducible Galois attachment at some coefficient prime. Here and throughout we use semisimple attachments.
+
+It remains to consider a cuspidal top having no irreducible attachment. It has no ordinary multiplier, meaning a character relating it to its contragredient without changing the ground field, by \cite[Theorem~2]{Sixfold}. The same holds downstairs. No attachment downstairs can be irreducible. At the first splitting in a cyclic tower of prime steps to $L$, an irreducible attachment would be induced by Clifford theory and distinct labelled jumps. Its self-twist by a character of the step would give a self-twist of the corresponding cusp by good comparison, splitting its base change \cite{AC}. This contradicts cuspidality upstairs.
+
+By \cite[Theorem~1]{Sixfold}, which uses \cite[Theorem~C]{Six}, the attachment over $E$ has the form
+\[
+                          V=A\oplus B .
+\]
+The plane $A$ and four $B$ are strong, meaning absolutely irreducible on every finite restriction, with independent connected derived actions of $\SL_2,\SL_4$ in their standard representations. In particular $V$ has no duality up to any character on any finite restriction. We use \cite[\S2]{Mixed} for the common good polynomials of $A$ over a number field, and the resulting regular reciprocal system. The polynomials of $B$ are then common as well. Neither weight criterion in that draft is required here. The arithmetic determinant of the plane gives a Hecke character whose normalization $a$, obtained by dividing by $q^w$ at good places, is unitary.
+
+\subsection{Descent for the twisted input}
+
+Let $p$ be a sufficiently large prime and $\chi$ a separating character of order $p$. The six at the top remains cuspidal after this twist. Follow a series
+\[
+        1=U_0\triangleleft U_1\triangleleft\cdots\triangleleft U_d=G
+\]
+with quotients of prime order. Over each $L^{U_j}$ we seek a cusp for each orbit in $\Omega$, with attachment the corresponding part of the restriction of
+\[
+                   R_\chi=\Ind_{G_E}^{G_F}(V\otimes\chi).
+\]
+On $G_L$ the conjugate sixes have pairwise disjoint labelled lists at every embedding. The plane and four pieces in those lists are therefore all distinct, and their permutation is intrinsic. This also gives the required distinctness of the cusps.
+
+Write $U'\triangleleft U$ for one step, $X'=L^{U'}$, $X=L^U$, and $\ell=[U:U']$. If a $U$-orbit splits over $U'$, the $\ell$ smaller orbits are joined by cyclic induction, giving the prescribed attachment by transitivity. Otherwise $U'$ is transitive on the orbit $\orb$. The cusp over $X'$ is invariant by comparison at good places. It admits a cuspidal descent to $X$ by \cite{AC}. Its attachment has two summands over $X'$, the sums of the twisted planes and of the twisted fours, respectively. They are irreducible by transitivity and multiplicity one on $G_L$. The archimedean places are complex and the disjoint lists ensure regular algebraicity with the specified shift.
+
+The two summands are stable over $X$ and extend by the actual induction on $\orb$. Each extension in the descent differs from this one by a character of $U/U'$, by Schur's lemma. Align the planes by a common twist. Denote the resulting cusp by $Y$. With $T_\chi,S_\chi$ the actual sums of twisted planes and twisted fours over $X$, its attachment is
+\begin{equation}\label{relative}
+                         T_\chi+x S_\chi,\qquad x\in\widehat{U/U'} .
+\end{equation}
+We must exclude $x\ne1$. This is the only step where separation of the character will be used.
+
+\subsection{The same discrepancy for all nonzero powers}
+
+Suppose $x\ne1$. Fix a normal number field containing the common arithmetic coefficients at good places of $V,A,B$ and the roots of unity of order $|G|$. It can be chosen before $p$ and $\chi$. Exclude its ramified rational primes. Since $p$ is totally ramified in $\Q(\mu_p)$, the intersection with that cyclotomic field is trivial over $\Q$. For $1\le j<p$ use an automorphism of $\C$ fixing the number field and raising $\mu_p$ to the $j$th power.
+
+After restoring the algebraic shift for $Y$, apply arithmetic conjugation \cite{Clo}, and return to unitary normalization. We obtain cusps $Y_j$ with good arithmetic lists
+\begin{equation}\label{allpowers}
+                       T_{\chi^j}+x S_{\chi^j} .
+\end{equation}
+To see this, an induced polynomial is formed by the cycles on the inducing embeddings. At a cycle of length $f$, use the polynomial at its return place with variable replaced by the $f$th power, evaluating the character there. All operations commute with conjugation on arithmetic coefficients. In particular no choice of an $f$th root needs to be fixed. The common weight at infinity is unchanged. The character $x$ is fixed, including for odd $\ell$. This argument uses no linear disjointness from the field of rationality of $Y$ itself.
+
+Each $Y_j$ has no nontrivial self-twist by a character of $U/U'$. For $Y$ this follows from cuspidality over $X'$, and inverse conjugation gives it for every $Y_j$. The $p-1$ cusps will be summed with multiplicity, so no distinctness assertion among them is needed.
+
+\section{A second moment on each class}\label{moments}
+
+Use a common finite omission set. For a number field $D$ denote by
+\[
+       \av_{D,b} f=\frac1b\sum_{q_v^h\le b}(\log q_v)f(v,h)
+\]
+the mean over finite places and positive powers. A normalized trace at $(v,h)$ is the sum of the $h$th powers of the roots in the unitary normalization. Characters and group elements are evaluated at the same power. Means below are taken as $b\to\infty$. Omitting additional fixed places has no effect for our products of at most two traces, by the strict spherical generic bound $|\alpha|<q_v^{1/2}$. For a sublist and a list pulled up to a larger field the same bound holds by the residue-degree power rule.
+
+We use the Rankin--Selberg means as in \cite[\S3]{Angles} and \cite[\S2]{Sieve}, based on \cite{JS,Co}. The product of a cuspidal trace and the complex conjugate of another has mean one for isomorphic unitary cusps and zero otherwise, in the absence of nonzero imaginary norm twists giving isomorphism. The latter are excluded here by the archimedean exponents. The use of the logarithmic derivative with Wiener--Ikehara includes prime powers. Real and imaginary parts of mixed coefficients are controlled by the two diagonal series.
+
+Choose $z$ in the image of $x$ with $\Re z\le-1/2$, possible by taking a root closest to $-1$. Write
+\[
+        D_z=\{g\in U:x(g)=z\},\qquad k(g)=|\orb^g|.
+\]
+For each point of $\orb$ exactly $|D_z|/|\orb|$ elements of the coset fix it, by transitivity of $U'$. Consequently
+\begin{equation}\label{fixedcount}
+           \frac1{|D_z|}\sum_{g\in D_z}k(g)=1.
+\end{equation}
+On $X$ let $\av_z$ denote the mean restricted to this coset and multiplied by $\ell$. Expansion in all characters of the cyclic quotient, with the absence of self-twists just proved, gives
+\begin{equation}\label{unit}
+                 \av_z |Y_j|^2\longrightarrow1\qquad(1\le j<p).
+\end{equation}
+We use the same letter for the cusp and its normalized power trace.
+
+\subsection{Moving the mean to a cyclic fixed field}
+
+For $g\in D_z$ set $C=\langle g\rangle$, $J=L^C$. On $J$ take $|C|$ times the mean restricted to $\Frob_v^h=g$ in $C$, and denote it by $\av_g$. For a function pulled back by the power rule this equals the normalized mean on the conjugacy class of $g$ on $X$, with multiplier $|U|/|[g]|$. Indeed a cycle of length $f$ on $U/C$ contributes $f$ if $f\mid h$ and the return element to the power $h/f$ is $g$. The multiplicity $f$ is the change in $\log q_v$. The resulting class function is
+\[
+            \Ind_C^U{\bf1}_{\{g\}}
+                =\frac{|Z_U(g)|}{|C|}{\bf1}_{[g]} .
+\]
+This proves the assertion even before passing to the limit. We can thus evaluate $\av_z$ by summing the $\av_g$ of a pulled-back function over all $g\in D_z$ with weight $1/|D_z|$.
+
+For each of the $k=k(g)$ fixed indices $i$, the corresponding copy $E_i$ of $E$ lies in $J$. On $J$ let $r_i,t_i$ denote the power traces of the corresponding untwisted six and plane. Let $a_i$ be the normalized determinant of the plane, and $u_i$ the transport of $\chi$ from $E_i$, both restricted to $J$. At a point of the class the numbers $u_i$ are $p$th roots of unity. By the trace on permuted blocks and \eqref{allpowers},
+\begin{equation}\label{sum}
+        Y_j=\sum_{i\in\orb^g}u_i^j y_i,\qquad y_i=z r_i+(1-z)t_i .
+\end{equation}
+Only the fixed blocks contribute, for each power separately.
+
+\subsection{Restricting to distinct character values}
+
+Let $D$ be the joint image of the $u_i$ on $G_J$. It is an abelian group of exponent dividing $p$ and has trivial common quotient with $C$, since $p>|G|$. Their joint image is the product. In $D$ write $D^*$ for the subset with pairwise distinct coordinates. For a pair of distinct fixed indices the ratio of the coordinates surjects onto $\mu_p$ by separation on $G_L$. Each equality thus costs a proportion $1/p$ in $D$. We assume $p>10n^2$ and $p>6$, so
+\[
+                M=\frac{|D^*|}{|D|}\ge1-\binom{k}{2}/p\ge9/10 .
+\]
+Let $\mathbf1_*$ denote the indicator of this condition at the given power. In the next formulas the mean is still normalized on the whole $g$ class.
+
+\begin{lem}\label{diagonal}
+At each fixed index,
+\begin{align*}
+         \av_g \mathbf1_*|r_i|^2,\quad \av_g \mathbf1_*|t_i|^2
+               &\longrightarrow M ,\\
+         \av_g \mathbf1_* r_i^2\overline{a_i}&\longrightarrow 0 .
+\end{align*}
+\end{lem}
+
+\begin{proof}
+Expand the restriction to $g$ and to $D^*$ by characters of $C\times D$. With the factor $|C|$ included, the coefficient of the trivial character is $M$.
+
+The untwisted six over $E_i$ has base change to $J$ by \cite[Theorem~1]{Every}. This is where base change through rank six to \emph{nonnormal} intermediate fields is needed. It stays cuspidal because the change to $L$ is cuspidal. A self-twist from $C\times D$ has order dividing six by determinants, hence is trivial on $D$. A nontrivial self-twist from $C$ would split the change to $L$. There is no contragredient match with the multiplier $a_i$ times any character of this finite group. Such a match would give a pairing on a finite restriction by comparison, impossible by the connected derived action. The Rankin--Selberg means now give the assertions for $r_i$.
+
+For the plane apply \cite[Theorem~2]{Tile} to its reciprocal system on $J$. It is strong, so has a cuspidal realization over a finite Galois CM extension. Here is the descent of the required mean. Write the trivial character of the realizing extension by Brauer induction as a signed sum of inductions of linear characters of solvable subgroups. On the field fixed by each such subgroup the plane is realized with its actual Galois restriction by \cite[Prop.~6.5.13(2)]{ACC}. The power rule, including the log weight on each cycle, makes this signed identity valid for the trace means with any finite twist $\nu$ of $G_J$. A contribution from a subgroup occurs exactly when its inducing character cancels the restriction of $\nu$. Indeed a self-twist of the plane on this field is trivial by Schur's lemma on the kernel of the twist and strength. If $\nu$ is nontrivial on the realizing field no cancellation can occur. Otherwise the signed count by Frobenius reciprocity is the inner product of the trivial character with $\overline\nu$. The desired assertion follows on expanding the indicator. This uses no joint automorphy field for the plane and the six.
+\end{proof}
+
+\section{Eliminating the discrepancy}\label{fourier}
+
+The plane satisfies $a_i\overline{t_i}=t_i$ at every good power, by reciprocity and its determinant. Drop the index for a moment. Put
+\[
+       d=|1-z|^2,\qquad u=(1-z)r,\qquad P=u+a\overline u.
+\]
+Then $|P|^2=2d|r|^2+2\Re(\overline a\,u^2)$ and
+$\Re(P\overline t)=2\Re(u\overline t)$. Completion of the square gives the pointwise formula
+\begin{equation}\label{square}
+ \begin{split}
+ |zr+(1-z)t|^2
+   &=(1-d/2)|r|^2+(d-1)|t|^2-\tfrac12\Re(\overline a\,u^2)\\
+   &\qquad+\tfrac14|P-2t|^2 .
+ \end{split}
+\end{equation}
+In fact its left side is $|r|^2+d|t|^2-2\Re(u\overline t)$. Since $d=2(1-\Re z)\ge3$, Lemma~\ref{diagonal} yields
+\[
+          \liminf_b\av_g \mathbf1_*|y_i|^2
+                  \ge \frac{dM}{2}\ge\frac{27}{20}>\frac43 .
+\]
+Both second moments in the lemma are limits. This matters because the coefficient of $|r|^2$ in \eqref{square} is negative.
+
+On the set of distinct $u_i$, orthogonality of powers gives
+\[
+    \sum_{j=0}^{p-1}\left|\sum_i u_i^j y_i\right|^2=p\sum_i|y_i|^2.
+\]
+The omitted term $j=0$ costs at most $k\sum_i|y_i|^2$ by Cauchy--Schwarz. On the complementary set retain only nonnegativity of the left side of the next inequality. Thus by \eqref{sum}
+\[
+                 \sum_{j=1}^{p-1}|Y_j|^2
+                  \ge(p-k)\mathbf1_*\sum_i |y_i|^2 .
+\]
+For all sufficiently large $b$, separately on each class, this gives
+\[
+           \av_g\sum_{j=1}^{p-1}|Y_j|^2
+                 \ge(p-k)\frac43 k \ge \frac65 p k .
+\]
+The bound is also valid at $k=0$. Average over the coset using \eqref{fixedcount} and pass to the limit. By \eqref{unit} we obtain $p-1\ge 6p/5$, a contradiction.
+
+This proves exact descent at every step for every separating character of sufficiently large prime order. We obtain a single cusp over $F$ matching the good arithmetic lists. Use \cite[Theorem~D]{BC} for the local comparison and restore the original shift. In the remaining rank-six case of \S\ref{config}, Theorem~\ref{remove} will therefore give the desired result.
+
+\section{Auxiliary primes from one good polynomial}\label{select}
+
+We now prove Theorem~\ref{remove} in arbitrary input rank. The case $n=1$ is immediate, so assume $n>1$. Fix a finite Galois extension $L_0/\Q$ containing $L$. It may be enlarged by any prescribed finite extension. Write
+\[
+                  R_\lambda=\Ind_{G_E}^{G_F}V_\lambda
+\]
+for the induction of an arithmetic attachment of $\sigma_{\al}$. The good polynomials at places away from $\lambda$ lie in a common number field and are independent of $\lambda$, by the cycle formula and comparison for $\sigma_{\al}$ \cite{Clo,AHTW,BC}. Choose a common bad set, enlarging it for ramification of $L_0$ and any fixed levels in use. We can define the good polynomials even at places above the residue characteristic of a given $\lambda$ by using any other coefficient. The $N$ jumps at every labelled embedding on restriction to $G_{L_0}$ are distinct integers. Indeed they are the lists at the prolongations of an embedding of $F$, with a common shift, by the labelled comparison \cite{AHTW}. We do not require any irreducibility of $R_\lambda$.
+
+\begin{lem}\label{oneprime}
+There is a good rational prime $t$ split completely in $L_0$ and a place of $F$ over $t$ at which the arithmetic roots $\alpha_1,\ldots,\alpha_N$ satisfy the following condition. For each $i\ne j$, the two numbers $t,\alpha_i/\alpha_j$ are multiplicatively independent.
+\end{lem}
+
+\begin{proof}
+The degrees of all the ratios are bounded by a constant $D_0$, since the splitting fields of the individual degree-$N$ polynomials have bounded degree over the common coefficient field. At a split prime the roots are those of the original cusps at residue size $t$. The strict bound for spherical generic unitary roots and their inverses gives
+\[
+                       t^{-1}<|\alpha_i/\alpha_j|<t.
+\]
+If $\beta=\alpha_i/\alpha_j$ is dependent with $t$, write $\beta^b=t^a$ with $b\ge1$ and $a$ integral, so $|a|<b$. Only finitely many such pairs are needed, uniformly in $t$. Indeed $a/b$ is a valuation of $\beta$ normalized to take value one on $t$, so its reduced denominator $b_0$ is at most $D_0$. With $a_0/b_0$ reduced, $\beta^{b_0}/t^{a_0}$ is a root of unity of degree at most $D_0$ and hence of bounded order. Raise to that order.
+
+Fix one coefficient place and consider the Zariski closure on $G_{L_0}$ of the pair $(R_\lambda,c_\lambda)$, where $c_\lambda$ is the inverse cyclotomic character with jump one. For each of the finitely many pairs exclude the closed condition that two indexed eigenvalues $\alpha_i,\alpha_j$, $i\ne j$, satisfy
+\[
+                            \alpha_i^b=c_\lambda^a\alpha_j^b .
+\]
+One can take the product of the differences over ordered unequal indices, a symmetric function in the eigenvalues.
+
+These conditions can be avoided simultaneously. Over the completed algebraic closure the Hodge--Tate cocharacter at one embedding lies in the closure and has weights the distinct jumps $h_i$ on $R_\lambda$ and one on $c_\lambda$. To recall why the cocharacter lies there, use Chevalley's line description for the algebraic subgroup in a rational representation of the ambient general linear groups. The representation is obtained by tensor operations, direct sums and subquotients in characteristic zero. On a local decomposition group the Hodge--Tate grading is functorial for these operations. In particular a stable line is graded and is preserved by the cocharacter. Equivalently one can use the Hodge--Tate decomposition on the tensor construction and vanishing of morphisms between distinct Tate degrees. This gives the line assertion after scalar extension. The equality on that cocharacter would require
+\[
+                            b(h_i-h_j)=a ,
+\]
+impossible since $0\le |a|<b$ and the two integers are distinct. A general point of the cocharacter avoids the whole finite union.
+
+There is consequently a nonempty open subset in the profinite group $G_{L_0}$ avoiding the union, by Zariski density and continuity. Use Chebotarev in a finite quotient, taking a place of $L_0$ of absolute degree one and outside all fixed exclusions. Such places suffice because the higher degree places have density zero. Its rational prime splits completely in $L_0$, and the place below in $F$ gives the assertion.
+\end{proof}
+
+\begin{lem}\label{sequence}
+For infinitely many rational primes $p$ with suitable coefficient identifications at $p$ there are arbitrarily large rational primes $q$ split completely in $L_0$ such that $q\equiv1\bmod p$ and, at a chosen place $v$ of $F$ over $q$, the $N$ good arithmetic roots are units and pairwise distinct after reduction.
+\end{lem}
+
+\begin{proof}
+Choose $t$ as in Lemma~\ref{oneprime}, and let $K$ be a number field containing the roots $\alpha_i$, the coefficient field and the fields of definition of the labelled weights needed below. Enlarge $K$ to be normal. Let $\mathcal B$ be the set of ratios for $i<j$. For all sufficiently large primes $e$ the classes of $t$ and each individual $\beta\in\mathcal B$ are linearly independent in $K^\times/K^{\times e}$. To see this take a finite set of places containing all the supports, and work in the finitely generated group of units outside this set. A root of an $e$th power relation is also such a unit. The two independent columns in integral coordinates on the free part have a nonzero minor, and its reduction stays nonzero for all large $e$. Passage to $K(\mu_e)$ preserves the assertion by the norm, since its degree over $K$ is prime to $e$.
+
+Take $e>|\mathcal B|$ with these properties. Over $K(\mu_e)$ adjoin $e$th roots of $t$ and of all the ratios. In the subgroup fixing $t^{1/e}$, the elements fixing also $\beta^{1/e}$ form a subgroup of index $e$ for each $\beta$, by Kummer theory. Their union cannot exhaust the subgroup. Choose an element fixing $t^{1/e}$ and moving every $\beta^{1/e}$. This argument does not require the ratios to be jointly independent.
+
+Chebotarev gives infinitely many places of degree one in $K(\mu_e)$ with this arithmetic Frobenius. Let $p$ be the prime below one of them, outside fixed exclusions and the supports of all values used. The place determines the coefficient identification. We have $p\equiv1\bmod e$ and, with $d=(p-1)/e$,
+\begin{equation}\label{residues}
+                  t^d=1,\qquad \beta^d\ne1\quad(\beta\in\mathcal B)
+                        \qquad\text{in the residue field}.
+\end{equation}
+Indeed for $y^e=\beta$ the equality $y^p=y$ is equivalent to $\beta^d=1$ after reduction. A nontrivial $e$th root of unity stays nontrivial since $p\ne e$.
+
+At the chosen coefficient identification use a stable lattice of $R_\lambda$ with residue characteristic $p$. A geometric Frobenius at the fixed place of Lemma~\ref{oneprime}, chosen in $G_{L_0}$ and raised to the power $d$, acts trivially on $\mu_p$ by \eqref{residues}. Its residual eigenvalues $\overline\alpha_i^d$ are pairwise distinct. Apply Chebotarev again on $G_{L_0}$ in the quotient given by the residual representation and $\mu_p$, this time prescribing geometric Frobenius. Degree-one places of $L_0$ in the prescribed class give arbitrarily large $q$ and the required places $v$. The roots are units by the invertible residual action. All choices may avoid any finite set including the primes already used.
+\end{proof}
+
+\subsection{A character supported on these places}
+
+Take the primes $p$ of the lemma sufficiently large, avoiding the class number of $E$ and the order of its roots of unity. For each such $p$ take
+\[
+                           r=1+\rank_\Z\OO_E^\times
+\]
+distinct $q>p$ as in the lemma. For each choose one place $w$ of $E$ over the indicated $v$. At the chosen places, the residue units modulo $p$th powers give $r$ lines over $\F_p$. The image of the global units has dimension at most $r-1$. A nonzero linear form annihilating it gives a character of order $p$ on the image of the local residue units in the ray class group for the product of the $w$. By the ray class exact sequence the remaining quotient is the class group. Its order is prime to $p$, so the character extends with order $p$ by projection to the primary part. This gives a Hecke character $\chi$ unramified away from the chosen places and tamely ramified at a nonempty subset. All infinite places are complex.
+
+The character is separating. At any one ramified $w$ the prime $v$ below splits completely in $L$. At a fixed place of $L$ over $v$, exactly one transported character has nontrivial inertia. As the place of $L$ varies above $v$ this distinguishes every index, by transitivity. At all auxiliary places the $p$th roots of unity giving the values of $\chi$ reduce to one in residue characteristic $p$.
+
+\section{Removing the auxiliary level}\label{level}
+
+We give the cohomological argument with particular attention to two issues. The residual representation can be reducible. The order of the character on the Iwahori can be divisible by the residue characteristic.
+
+\subsection{Fixed coefficients}
+
+Let $\Pi_\chi$ be the induced cusp supplied by the hypothesis of Theorem~\ref{remove}, in the algebraic shift of rank $N$ described in \S\ref{config}. Its weight is fixed by the common infinity type. Choose a neat product level $K_f$ on $\GL_N(\A_F^\infty)$, hyperspecial outside a fixed finite set, for the desired data away from the auxiliary places. This is possible by the strong match and smoothness. At fixed bad places the unramified twists of the original inputs can be taken into account by using common principal congruence subgroups, as detailed below. For each $p$, write $Q$ for the places $v$ of $F$ below the ramified places of $\chi$. At each such $v$ replace $(K_f)_v$ by the standard upper Iwahori $I_v$, giving a level $I_f$.
+
+At a fixed bad place any unramified twist before local induction extends to an unramified twist on the larger Weil group by taking a root of its uniformizer value. Inertia and the Deligne operator on each induced summand are unchanged, so the conductor exponents of the parameters are fixed. For the generic local components of the cusps $\Pi_\chi$, compatibility of conductor with local Langlands and the newvector theorem \cite{JPS} give vectors fixed by a principal congruence subgroup of fixed depth. The extra neatness condition can be imposed away from all varying levels.
+
+Use the locally symmetric spaces for $\GL_N/F$ with the fixed algebraic local system $\mathcal V$ for this weight and the standard Hecke convention of \cite[\S\S2.2,2.4]{ACC}. We recall the coefficient choices. Over a number field defining the algebraic representation choose lattices on representatives for the finitely many connected components at $K_f$. The arithmetic groups there preserve these lattices after inverting finitely many primes. Indeed the representatives are integral outside a fixed set, and the algebraic representation has an integral model away from a fixed set. Pull back the local system at smaller level. In residue characteristic $p$ one can equivalently use the $p$-integral coefficient lattice for the representation of the level at $p$. To identify these descriptions, at $p$ transport the lattice by the $p$-component of the adelic representative. The fixed representatives are integral there, and the extra changes of level are away from $p$. Hecke correspondences away from $p$ act on these local systems. For any fixed correspondence its rational matrices are independent of $p$ after scalar extension, with only finitely many possible denominator primes. Finite generation and change of coefficients here follow by using finite complexes from the Borel--Serre compactification \cite{BS}.
+
+\subsection{A twisted coefficient at the same Iwahori level}
+
+Fix $v\in Q$, of residue size $q$. It splits completely in $L$, and all input components above it are unramified before twisting. At $v$ the parameter of $\Pi_\chi$ is a direct sum of characters with tame restrictions of $p$-power order. On a uniformizer its arithmetic eigenvalues are those of the untwisted data multiplied individually by $p$th roots of unity. This follows from \eqref{strong} at the auxiliary place itself. Consequently these eigenvalues are integral units with pairwise distinct reductions by Lemma~\ref{sequence}. The parameter has zero monodromy.
+
+Let $I_v^+$ be the subgroup of $I_v$ reducing to the upper unipotent subgroup. In characteristic zero the space of $I_v^+$-invariants of the local representation is nonzero by \cite[Prop.~2.2.8]{ACC}. We need a subspace on which the characters for $I_v/I_v^+$ have $p$-power order. Use the intermediate subgroup cutting out just the maximal $p$-quotient of the diagonal residue units. The inducing characters are trivial on its diagonal. Proposition~2.2.8(1) gives a nonzero space of invariants there, and it suffices to work in that space. Equivalently, in the principal series the possible diagonal characters are permutations of the inducing restrictions, by finite Bruhat decomposition.
+
+Choose the commuting translations of \cite[\S2.2, (2.2.7)]{ACC}. They commute with the diagonal units, so after coefficient extension we can choose a common eigenvector in a diagonal character $\theta_v$. Write
+\[
+    D_{v,i}=\diag(\underbrace{\varpi_v,\ldots,\varpi_v}_{i},1,\ldots,1),
+                  \qquad 0\le i\le N ,
+\]
+and $U_{v,i}$ for the corresponding positive double cosets, with $U_{v,0}=1$. The translation eigenvalues of the individual coordinates, in the arithmetic normalization of \cite[Prop.~2.2.8(3)]{ACC}, have as multiset the arithmetic roots just described. More explicitly the $i$th coordinate translation is $U_{v,i}U_{v,i-1}^{-1}$ times an integral power of $q$. In that normalization the exponent for the $i$th uniformizer is
+\[
+                    -(N+1-2i)/2+(1-N)/2=i-N .
+\]
+The powers of $q$ disappear modulo $p$. Thus all prefix eigenvalues are units, and the successive ratios of their reductions form a tuple of distinct elements.
+
+Take the product character $\theta$ at the auxiliary places, inflated to $I_f$. Work over a finite extension of $\Q_p$ containing all eigenvalues and character values needed for this cusp and the fixed coefficient data, and denote its ring of integers by $\mathcal R$. Use on $I_f$ the local system $\mathcal V_{\mathcal R}$ together with the rank-one coefficient cancelling $\theta$ in the invariants. In characteristic zero the chosen eigenvectors give a nonzero cuspidal cohomology class with these coefficients by the cuspidal decomposition in the proof of \cite[Thm.~2.4.10]{ACC}. One can equivalently descend the corresponding character space from the level with $I_v^+$ at $v\in Q$ in characteristic zero. This use of descent precedes reduction.
+
+We describe the operators on the twisted local system to avoid division by the order of the diagonal torus in reduction. For $D=D_{v,i}$ the two characters on $I_v\cap D I_vD^{-1}$ agree because the diagonal reductions are unchanged by $D$ on the intersection. Use the identity on the character line for this identification. The resulting double coset is integral, defined by pullback, coefficient identification and transfer. On the chosen character space in characteristic zero it is the positive operator at $I_v^+$ above. Indeed representatives for
+\[
+                  I_v/(I_v\cap D I_vD^{-1})
+\]
+can be taken in the upper unipotent subgroup, with entries in the upper right $i$ by $N-i$ rectangle taken modulo $\varpi_v$. They also represent the quotient with $I_v^+$ in place of $I_v$. The representative sum therefore has the same action, with no factor from $I_v/I_v^+$.
+
+In the cohomology group containing the eigenclass take the quotient by $\mathcal R$-torsion. Its intersection with the chosen eigenline contains a generator primitive in the free quotient. Reducing the free quotient gives a nonzero eigenvector there modulo the maximal ideal. For precision, the reduction of the free quotient is a \emph{quotient} of the reduction of integral cohomology. The latter injects into cohomology of the reduced local system by the coefficient sequence. A lift of the primitive vector need not itself be an eigenvector after reduction.
+
+To pass from the quotient to a vector, take the commutative algebra generated on the reduced cohomology by the prefix operators at $Q$ and the spherical operators away from the bad set, $Q$ and $p$. The coefficients at $Q$ are now trivial since $\theta$ reduces to one. The prefix operators commute by addition of dominant translations. They act compatibly on the subquotient above by the integral construction. After residue field extension the algebra is finite dimensional and the indicated character occurs in the subquotient. Its generalized eigenspace in the whole module is nonzero, and the last nonzero power of the corresponding maximal ideal on that space gives an actual joint eigenvector. We have thus obtained a nonzero class $v_0$ at untwisted Iwahori level with all the stated eigenvalues. No exactness of invariants for a group of order divisible by $p$ was used.
+
+\subsection{Transfer to the hyperspecial subgroup}
+
+In residue characteristic $p$, since $q\equiv1\bmod p$, the Iwahori--Matsumoto presentation \cite{IM} at each $v\in Q$ becomes the group algebra of the extended affine Weyl group. Indeed the lengths give the product relations for length-additive words, the simple generators satisfy $T_s^2=(q-1)T_s+q$, and the length-zero elements act by the usual relations. These are identities of integral double cosets, so hold on the reduced cohomology. In particular the prefix translations are invertible and the coordinate translations permute by conjugation by the finite Weyl group.
+
+Write $\mathcal W=\prod_{v\in Q}S_N$. On $v_0$ the coordinate translations have pairwise distinct eigenvalues within each place, by the successive ratios above. Thus the vectors $T_w v_0$ for $w\in\mathcal W$ are nonzero simultaneous eigenvectors with distinct \emph{tuples}. They are linearly independent. To isolate any one of them, for each other tuple choose a separating coordinate and apply the corresponding operator minus the eigenvalue at that other tuple. The product kills all other vectors and acts by a nonzero scalar on the selected one.
+
+Let $\pi$ denote the projection from level $I_f$ to level $K_f$. By the finite Bruhat decomposition,
+\[
+              \pi^*\pi_* v_0=\sum_{w\in\mathcal W} T_w v_0\ne0 .
+\]
+Here $\pi_*$ is transfer without division by the degree, and the double cosets are the sums over right cosets. It follows that $\pi_*v_0$ is nonzero at the fixed level. Away from $Q$ the spherical operators commute with transfer. Their eigenvalues away from fixed exclusions and $p$ are the reductions of the desired ones, since every value of $\chi$ reduces to one and the cycle polynomials commute with reduction.
+
+\section{The return to characteristic zero}\label{return}
+
+\subsection{All good operators at one level}
+
+Take the direct sum of the cohomology groups at $K_f$ with the fixed algebraic local system over a number field containing the desired arithmetic coefficients. By finite generation, after inverting finitely many primes its integral model is free and computes cohomology after reduction and scalar extension. Indeed choose the integral model from the finite complex and exclude the torsion primes in all its cohomology groups. Equivalently, apply the coefficient exact sequence in each degree. Unlike the level $I_f$, this level is fixed for the whole sequence of $p$.
+
+For each spherical generator $T$ outside a common fixed finite set write $b_T$ for the value prescribed by the arithmetic polynomials of $R_\lambda$, using the Hecke normalization of \cite[\S2.2]{ACC}. These values are algebraic over a fixed number field and lie in a single such field, since the normalized coefficients of the Hecke polynomial use integer powers of the residue size. In any finite set of equations below we can clear denominators individually.
+
+\begin{lem}\label{lifting}
+There is a nonzero simultaneous eigenvector in this characteristic-zero cohomology with values $b_T$ for all the indicated generators.
+\end{lem}
+\begin{proof}
+If the common kernel of $T-b_T$ were zero, some finite subset of the equations would have zero common kernel. Indeed take a finite subset minimizing the remaining dimension and add one equation at a time. Stack the chosen equations as the rows of a single matrix $P$ over the number field. Since the map is injective it has a left inverse. Clear denominators to get a matrix identity $BP=dI$ over the integers of the field, with $d\ne0$, after also clearing the equations if needed. Therefore there is no nonzero kernel after reduction and any residue field extension outside finitely many primes.
+
+For all sufficiently large $p$ in Lemma~\ref{sequence}, the fixed finite tests are away from $p$ and all the auxiliary places, since their rational primes $q$ were chosen larger than $p$. The nonzero class at $K_f$ in \S\ref{level} then gives a nonzero kernel after reduction. This contradiction proves the lemma.
+\end{proof}
+
+\subsection{Why the result is cuspidal}
+
+Apply the characteristic-zero decomposition of Franke and Franke--Schwermer as explained in the proof of \cite[Thm.~2.4.10, pp.~53--54]{ACC}. We use the description there \emph{before} the exclusion of proper parabolics by residual irreducibility. An eigensystem at a fixed level comes from the cuspidal support of a parabolic induction. More explicitly the summands indexed by a parabolic have good systems from the unnormalized induction of cuspidal representations of its block factors, with the central normalization from the coefficient system. Rewriting in normalized induction absorbs real powers of the norm into the individual cusps. Thus Lemma~\ref{lifting} gives a list of cusps realizing the desired unramified data, with possible real shifts. We have made no absolute irreducibility assumption modulo $p$.
+
+Undo the overall algebraic shift of rank $N$. Make the solvable base change of this list to $L$ by successive cyclic changes \cite{AC}. Almost everywhere its lists agree with the $n$ transported copies of the cuspidal base change of $\sigma$. This follows by restriction of \eqref{strong} or directly by the power rule. These top cusps are distinct by the infinity types and are transitive under $G$.
+
+By uniqueness of cuspidal support at almost all places \cite{JS,BC}, the top lists of cusps agree with multiplicity, including the shifts. Each cusp downstairs contributes a nonempty invariant submultiset at the top. Invariance follows on the good lists and hence by the same uniqueness. By distinctness and transitivity there is only one cusp downstairs, which is unitary in our normalization. This proves the good match. Apply \cite[Theorem~D]{BC} for the strong match, and restore the norm twist of the input. This completes the proof of Theorem~\ref{remove}.
+
+\section{Totally real receiving fields}
+
+The preceding sections prove Theorem~\ref{main} over imaginary CM fields. For totally real $F$ use the three auxiliary imaginary quadratic changes in \cite[\S7]{Angles}, following \cite[\S5.4]{BC}. We recall the patching to specify why the assertion is over $F$ itself.
+
+Choose three imaginary quadratic fields over $\Q$, disjoint successively from the prior normal fields including the normal closure of $L$. At a fresh good rational prime for each field require ramification in that field and splitting in the others. The primes are unramified in $L$. Such square classes exist by weak approximation. Write $F_i,E_i,L_i$ for the corresponding composita and $\eta_i$ for the quadratic characters of $F$. Base change of the input to $E_i$ stays cuspidal by the ramification test for a self-twist. Joint regularity persists, and the desired local induction restricts to the local induction for the changed fields by Mackey's formula. We obtain cusps over $F_i$ realizing these lists. They agree on the pairwise composita and remain cuspidal on the triple compositum by the same ramification test. Each is invariant over $F$.
+
+For completeness the two descents for $F_i/F$ form a pair differing by $\eta_i$. For each $i,j$ their two pairs intersect by cyclic descent on the pairwise compositum. Indeed over $F_i$ the changes of the descents from $F_j$ differ from the specified cusp by at most the restriction of $\eta_j$, and both choices are available. A descent common to the first two pairs has no nontrivial self-twist from the group generated by the three characters, by cuspidality at the top. The third pair meets the first two. If it misses their common descent it must contain its two twists by $\eta_1,\eta_2$, which cannot differ by $\eta_3$ by that same absence of self-twists. This gives a common descent.
+
+Keep the first two choices fixed and choose the third to split at any prescribed additional good finite place. The common descent is determined by the first two pairs, so it agrees with the desired parameter there. This gives a weak match over $F$, and \cite[Theorem~D]{BC} supplies strong matching everywhere, including real places. This proves Theorem~\ref{main}. \hfill$\square$
+
+\section{Verification and scope}
+
+The proof of Theorem~\ref{remove} is independent of the rank-six analysis. It uses joint regularity in the selection of a good polynomial and in the cuspidal cohomology of the twists. The argument establishing the hypothesis of that theorem uses much more about the input. In particular \eqref{square} depends on the plane relation, and Lemma~\ref{diagonal} uses the six-dimensional base change of \cite{Every}. The method gives no general construction of automorphic induction with repeated infinity exponents. It also does not exclude a plane and a four in an attachment of the original cusp.
+
+The Lean files check the pointwise and limiting lower bounds, Fourier separation with one missing mode, the class bound and the contradiction between the averages, given the stated moments. They check finite kernel avoidance, the integer and residue calculations for selecting primes, and a count of the linear conditions on the ray character. At the level change they prove nonvanishing of the sum of translates given the operator relations. They also prove simultaneous lifting for an infinite family of integral matrix equations under the reduction hypotheses. These files do not construct Galois representations or cusps, establish any of the analytic continuations, construct cohomological correspondences or prove that the automorphic data give the input systems of equations. All these parts of the argument, including the use of the earlier drafts, require independent review.
+
+\small
+\begin{thebibliography}{BCGNT}
+\bibitem[AC]{AC} J. Arthur and L. Clozel, \emph{Simple algebras, base change, and the advanced theory of the trace formula}, Annals of Mathematics Studies 120 (1989).
+\bibitem[ACC]{ACC} P. Allen et al., \href{https://arxiv.org/abs/1812.09999v2}{Potential automorphy over CM fields}, Ann. of Math. 197 (2023), 897--1113.
+\bibitem[AHTW]{AHTW} L. A'Campo, B. Hevesi, J. Thorne and D. Whitmore, \href{https://arxiv.org/abs/2607.11763v1}{Local-global compatibility of automorphic Galois representations over CM fields at $p$}, preprint (2026).
+\bibitem[An]{Angles} \href{https://github.com/arhancanli/langlands-research/blob/e71110c/claims/angles.pdf}{Solvable induction in rank six}, companion research draft (23 December 2026).
+\bibitem[BC]{BC} D. Goel, \href{https://hexagonmath.org/pdf/2612.02004v1}{Langlands base change breaks the normality barrier in solvable extensions}, preprint (14 December 2026).
+\bibitem[BS]{BS} A. Borel and J.-P. Serre, Corners and arithmetic groups, Comment. Math. Helv. 48 (1973), 436--491.
+\bibitem[Clo]{Clo} L. Clozel, Motifs et formes automorphes, in \emph{Automorphic Forms, Shimura Varieties, and $L$-Functions}, vol.~I, Perspectives in Math. 10 (1990), 77--159.
+\bibitem[Co]{Co} J. W. Cogdell, \href{https://people.math.osu.edu/cogdell.1/pcmi-www.pdf}{$L$-functions and converse theorems for $\GL_n$}, IAS/Park City Math. Series 12 (2007), 97--177.
+\bibitem[Ev]{Every} \href{https://github.com/arhancanli/langlands-research/blob/f933950/claims/every.pdf}{Solvable base change through rank six}, companion research draft (23 December 2026).
+\bibitem[IM]{IM} N. Iwahori and H. Matsumoto, On some Bruhat decomposition and the structure of the Hecke rings of $\mathfrak p$-adic Chevalley groups, Publ. Math. IHES 25 (1965), 5--48.
+\bibitem[JPS]{JPS} H. Jacquet, I. Piatetski-Shapiro and J. Shalika, Conducteur des repr\'esentations du groupe lin\'eaire, Math. Ann. 256 (1981), 199--214.
+\bibitem[JS]{JS} H. Jacquet and J. Shalika, On Euler products and the classification of automorphic representations I, II, Amer. J. Math. 103 (1981), 499--558 and 777--815.
+\bibitem[Mi]{Mixed} \href{https://github.com/arhancanli/langlands-research/blob/461fb10/claims/mixedmean.pdf}{A mixed moment in rank six}, companion research draft (23 December 2026).
+\bibitem[Sieve]{Sieve} \href{https://github.com/arhancanli/langlands-research/blob/177bd40/claims/sieve.pdf}{Frobenius moments from automorphic tensor products}, companion research draft (22 December 2026).
+\bibitem[Six]{Six} D. Goel, \href{https://github.com/david44hello/paper_rank6-big-image/blob/37a75ef339e4e28f9e7a7f005ca8f3fec60d9c91/paper/rank6_big_image_v1.pdf}{Exterior cubes break the rank-six Galois irreducibility barrier}, preprint, version 1 (2026).
+\bibitem[Ir]{Sixfold} \href{https://github.com/arhancanli/langlands-research/blob/69f4661/claims/sixfold.pdf}{Irreducibility tests in rank six}, companion research draft (23 December 2026).
+\bibitem[Tile]{Tile} \href{https://github.com/arhancanli/langlands-research/blob/f49f679/claims/tiled.pdf}{Potential automorphy for ternary systems}, companion research draft (23 December 2026).
+\end{thebibliography}
+\end{document}
