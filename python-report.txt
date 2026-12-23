@@ -624,6 +624,14 @@ PASS (2, 1, 1, 1) 10 (1, ((-3, 48), (1, 0), (5, 80)))
 PASS (3, 2) 20 (1, ((-1, 8), (1, 0), (3, 24)))
 PASS (4, 1) 30 (-1, ((-1, 0), (3, 16)))
 PASS 120 elements, W irreducible on S5 and A5, all determinant-one reciprocal lifts and all powers
+## check_sextic.py
+PASS two plus four with independent roots and dual-square scaling
+PASS three plus three with both tensor orientations and the exact resultant
+PASS three planes, all four scaled rows and cofactors from six roots
+PASS weight-zero coefficient for 3311 cyclic character assignments
+PASS E6 Levi, all 72 roots and the 20 plus 1 radical weights
+PASS reciprocal permutation and vanishing sums, 125 of 15625 labellings
+PASS weight examples, shift and sign, balanced torsion obstruction
 ## check_short.py
 All 2744 ordered Jacobi triples over the integers
 Principal coadjoint orbit rank 12, all five height blocks, 54 singular-torus tests

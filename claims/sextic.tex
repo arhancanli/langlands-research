@@ -1,0 +1,390 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=29mm,top=27mm,bottom=27mm,headheight=14pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs,xcolor,fancyhdr,microtype,enumitem}
+\definecolor{ink}{HTML}{172940}
+\definecolor{teal}{HTML}{086A68}
+\usepackage[colorlinks=true,linkcolor=teal,urlcolor=teal,citecolor=teal,pdftitle={Solvable base change in rank six},pdfauthor={Research draft}]{hyperref}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\footnotesize\color{teal}\textsc{Langlands research}\enspace / \enspace Number fields}
+\fancyhead[R]{\footnotesize\color{ink}Review draft \enspace 23 December 2026}
+\fancyfoot[L]{\footnotesize\color{ink}Solvable base change in rank six}
+\fancyfoot[R]{\footnotesize\color{ink}\thepage}
+\renewcommand{\headrulewidth}{0.35pt}
+\setlength{\parskip}{3pt}
+\setlength{\parindent}{1em}
+\setlist{itemsep=3pt,topsep=4pt,leftmargin=1.6em}
+\setlength{\emergencystretch}{1.8em}
+\allowdisplaybreaks[2]
+\newtheorem{thm}{Theorem}
+\newtheorem{lem}[thm]{Lemma}
+\newtheorem{cor}[thm]{Corollary}
+\newtheorem{prop}[thm]{Proposition}
+\newcommand{\A}{\mathbb A}
+\newcommand{\C}{\mathbb C}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\OO}{\mathcal O}
+\newcommand{\GL}{\mathrm{GL}}
+\newcommand{\authnote}[1]{{\small\noindent\color{teal}#1\par}}
+\newcommand{\F}{\mathbb F}
+\newcommand{\SL}{\mathrm{SL}}
+\newcommand{\SO}{\mathrm{SO}}
+\newcommand{\Sp}{\mathrm{Sp}}
+\newcommand{\cusp}{\mathrm{cusp}}
+\newcommand{\disc}{\mathrm{disc}}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\LL}{\mathcal L}
+\newcommand{\bC}{\mathcal C}
+\newcommand{\U}{\mathbb U}
+\newcommand{\Spec}{\operatorname{Spec}}
+\newcommand{\Hom}{\operatorname{Hom}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\rank}{\operatorname{rk}}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\cO}{\mathcal O}
+\newcommand{\inv}{^{-1}}
+\newcommand{\mt}{\mathfrak m}
+\newcommand{\Frob}{\operatorname{Frob}}
+\newcommand{\ch}{\operatorname{ch}}
+\newcommand{\Tr}{\operatorname{tr}}
+\newcommand{\vol}{\operatorname{vol}}
+\newcommand{\wh}{\widehat}
+\begin{document}
+\begin{center}
+{\Large\bfseries\color{ink}Solvable base change in rank six\par}
+\medskip
+{\large\color{teal}A criterion using only the weights at infinity}
+\end{center}
+\authnote{Research draft for independent review, 23 December 2026. The argument uses recent preprints. No independent verification of the global theorem is claimed.}
+\newcommand{\Gal}{\operatorname{Gal}}
+\newcommand{\End}{\operatorname{End}}
+\newcommand{\BC}{\operatorname{BC}}
+\newcommand{\Res}{\operatorname{Res}}
+\newcommand{\Ind}{\operatorname{Ind}}
+\newcommand{\ord}{\operatorname{ord}}
+\newcommand{\Sym}{\operatorname{Sym}}
+\newcommand{\wt}{\operatorname{wt}}
+\newcommand{\ev}{\operatorname{ev}}
+\newcommand{\id}{\mathrm{id}}
+
+\begin{abstract}
+Let $L/F$ be a finite solvable Galois extension of CM fields. We propose strong isobaric base change to every intermediate field for a regular algebraic cuspidal representation of $\GL_6(\A_F)$ under a condition on its infinitesimal exponents. At one embedding no pair should have the average of all six. At a possibly different embedding the same should hold for triples. No irreducibility hypothesis on an attached Galois representation is required. In the three possible reducible cases we compare a cyclic descent with the prescribed spectrum using exterior squares, exterior cubes and endomorphisms. A grading on Hecke characters isolates the terms detected by pole orders. The method does not give unrestricted base change in rank six.
+\end{abstract}
+
+\section{The proposed theorem}
+A CM field here is totally imaginary and quadratic over its maximal totally real subfield. Use the infinitesimal-character convention for regular algebraicity of \cite[\S\S1--2]{BC}. Write $\pi_{\rm alg}=\pi|\det|^s$ with $\pi$ unitary and $s$ real. At an embedding $\tau$ the six distinct exponents of $\pi_{\rm alg}$ lie in $5/2+\Z$. Subtract $5/2$ and write the resulting list as $H_\tau$, with sum $h_\tau$. Equivalently use the six labelled Hodge--Tate weights, up to the global sign convention. All the tests below are invariant under translation of the entire list or simultaneous negation.
+
+\begin{thm}\label{main}
+Let $L/F$ be a finite solvable Galois extension of CM fields, $F\subseteq E\subseteq L$, and $\pi_{\rm alg}$ a regular algebraic cusp of rank six over $F$. Assume
+\begin{align}
+ &\exists\,\tau\quad 3(u+v)\ne h_\tau
+               \quad\text{for all distinct }u,v\in H_\tau,\label{pairs}\\
+ &\exists\,\tau'\quad 2(u+v+w)\ne h_{\tau'}
+               \quad\text{for all distinct }u,v,w\in H_{\tau'}.\label{triples}
+\end{align}
+Then there is a unique isobaric base change to $E$. At \emph{every} place of $E$ its local Langlands parameter is the restriction of the parameter below, including the monodromy operator at finite places. In the unitary normalization the constituents are unitary cusps. They correspond to the $\Gal(L/E)$-orbits of the constituents of $\BC_{L/F}\pi$, with one cusp per orbit. In particular the change is cuspidal whenever the change to $L$ is cuspidal.
+\end{thm}
+
+For instance, a sum $h_\tau$ coprime to six implies both tests. The list $0,1,2,3,4,7$ has sum $17$. The condition allows more than this congruence test. The list $0,1,2,3,4,14$ has sum $24$. The only way to make eight with two entries repeats $4$, and even the largest triple omitting $14$ sums to just nine. These are examples of the numerical criterion. The parallel list $0,1,2,3,4,5$ fails \eqref{pairs}. Over a totally real field the symmetry of regular exponents already forces an opposite pair after centering.
+
+\paragraph{Context.}
+Arthur and Clozel \cite[Ch.~III]{AC} give prime cyclic base change and descent. Goel \cite[Theorems A--B]{BC} gives the intermediate-field result through rank five and in arbitrary rank under a condition on the Galois summands of the cusps at the top. That condition requires at most one nonlinear irreducible summand per cusp at one coefficient prime. We use that paper's reduction to a primitive extension and its permutation identity. For the rank-six structure we use the separate manuscript \cite[Theorem C]{Six}. We do not assume that any of the putative reducible cases occurs.
+
+The issue arises when a cyclic descent has several nonlinear summands on its Galois side. Each can carry a different character of the cyclic group, whereas twisting the descent changes every summand together. We prove a criterion excluding this discrepancy in the partitions $2+4$, $3+3$ and $2+2+2$. The hypotheses in Theorem~\ref{main} allow one to use it before knowing the Galois partition. No conjectural analytic properties of the individual summands enter the proof.
+
+\section{A determinant version and its permanence}\label{sec:det}
+Fix a coefficient prime $p$ and an identification $\iota:\overline{\Q}_p\simeq\C$. Use geometric Frobenius and put $t=s-5/2$. Write $G_D$ for the absolute Galois group of a field $D$ and $V$ for the semisimple Galois representation of $\pi_{\rm alg}$. Its good roots, transported to $\C$, are those of $\pi$ multiplied by $q_v^{-t}$. If $W$ is a subrepresentation over a finite extension, write $[W]$ for the family of good lists with the shift removed. A determinant of rank $j$ in these lists is the algebraic Hecke character of $\det W$ multiplied by $|\cdot|^{-jt}$. The determinant character exists by de Rhamness and local algebraicity. We use the attachment, the weights, the rank correction and the comparison of good polynomials in \cite[\S2.3]{BC} and \cite[\S2]{Six}. At a place above $v$, the formal restriction of an unramified list raises every root to the residue degree.
+
+\begin{thm}\label{criterion}
+Allow $F$ and $L$ each to be totally real or CM. The conclusions of Theorem~\ref{main} hold without \eqref{pairs}--\eqref{triples} if the change to $L$ is noncuspidal. When it is cuspidal, the following condition at one coefficient choice suffices. For every $G_L$-subrepresentation $W\subset V|_{G_L}$ of dimension $j=2$ or $3$, the character
+\begin{equation}\label{ch}
+              (\det W)^6(\det V|_{G_L})^{-j}
+\end{equation}
+has infinite order.
+\end{thm}
+
+The powers in \eqref{ch} cancel the shift. A finite-order character in \eqref{ch} would have all labelled weights zero. At a label above $\tau$ this would give $6\sum_{u\in I}u=jh_\tau$ for the $j$-element sublist $I$ contributed by $W$. A label above every $\tau$ exists, so \eqref{pairs}--\eqref{triples} imply the criterion. The same argument works with an overall sign reversal. For a single regular algebraic cusp on a subfield with the same prescribed restriction over $L$, the criterion is unchanged by good comparison. In particular it survives the intermediate steps below.
+
+\paragraph{Why the top field suffices.}
+If $\BC_{L/F}\pi$ is noncuspidal, its constituents have the same rank at most three, by transitivity in \cite[Lemma~3.3]{BC}. This proves the first assertion by \cite[Theorem B]{BC}. If the change to $L$ is cuspidal and $V|_{G_L}$ irreducible, the same theorem applies. For the rest of the proof suppose
+\[
+             \pi_L=\BC_{L/F}\pi\ \text{is cuspidal},
+                 \qquad V|_{G_L}\ \text{is reducible}.
+\]
+Here base change to $L$ exists by cyclic towers. A weak realization of the prescribed data on any intermediate field has change $\pi_L$ over $L$ by isobaric strong multiplicity one and the composition of good local restrictions. It must therefore be cuspidal, since each summand has nonempty base change. A unitary cuspidal realization of a restriction in this argument is regular after restoring the original shift, by the infinity parameters over $L$.
+
+\begin{lem}\label{structure}
+At the base of any such step, the members of the Galois decomposition are defined individually over that base, and remain irreducible over every finite extension. The possibilities and the connected derived actions are
+\[
+\begin{array}{c|c}
+ 2+4 & \SL_2\times\SL_4\\
+ 3+3 & \SL_3\times\SL_3\ \text{or a standard and its dual on one }\SL_3\\
+ 2+2+2 & \SL_2\times\SL_2\times\SL_2 .
+\end{array}
+\]
+The factors in a product act in the respective standard representations. In either row containing planes there is no ordinary multiplier over $L$, and in the last row the plane determinants have pairwise ratios of infinite order.
+\end{lem}
+\begin{proof}
+First the attachment at the base of the step is reducible. Otherwise, on a prime cyclic tower up to $L$, consider the first splitting of this irreducible representation. The corresponding cuspidal automorphic change downstairs would have a nontrivial self-twist by the character of the step. Indeed Clifford theory gives a transitive sum of distinct irreducibles on the index-prime subgroup, with no repetitions by the distinct weights. At a splitting these are a full orbit, so the downstairs representation is induced and has the twist. Good comparison gives the automorphic self-twist, contrary to cuspidality at the top by cyclic base change.
+
+Apply \cite[Theorem C(1)]{Six} at the base. There are no lines on finite restriction, giving the three listed partitions. Throughout the argument an ordinary multiplier means a character $m$ with $P^\vee m\simeq P$, using no conjugation of the field. Such a duality on a cusp gives the corresponding Galois duality on restoring the shift. If a plane occurs below, a plane occurs at the top, by absence of lines. The top has either a single plane or three planes. A multiplier would pair the irreducibles by an involution with at least one fixed plane $B$. In unitary lists with $a=\det[B]$ one then has $a^2=m^2$ and $\omega_{\pi_L}^2=m^6$. This contradicts \eqref{ch} for $B$. In particular there is no multiplier below either, since a multiplier pulls back. The assertions in these two rows now follow from \cite[Theorem C(3)]{Six}. For the two triples use \cite[Theorem C(2) and \S\S4.4,7]{Six}. In that case no exclusion of ordinary duality is needed. This proves the lemma.
+\end{proof}
+
+In particular no two different constituents can be exchanged by a finite twist, by their disjoint labelled weights. Nor can any one of them have a nontrivial finite self-twist, by Schur's lemma on the kernel. These facts apply on every intermediate field. All uses of \cite{Six} concern a single coefficient choice. Its propagation results across primes and its integral image results are unnecessary.
+
+\section{The two spectra over a primitive extension}\label{sec:two}
+We prove Theorem~\ref{criterion} by the induction of \cite[\S4.3]{BC}. Keep $L$ fixed. For $P$ the normal closure of $E/F$ in $L$, induct lexicographically on $([P:F],[E:F])$, allowing the base to vary within $L$. For $F\subsetneq D\subsetneq E$ first change to $D$, then from $D$ to $E$. For the first change the normal degree cannot increase and the relative degree drops. For the second the normal degree is at most $[P:D]$. Each top restriction is unchanged. This deals with every imprimitive step. Prime cyclic steps are already known, and a primitive Galois extension with solvable group has prime degree.
+
+Assume the step primitive and nonnormal. The infinite completions do not change in $P/F$. Indeed for $F$ CM every intermediate field contains $F$ and is CM. For $F$ totally real, a CM field $E$ would give $F\subseteq E^+\subsetneq E$ and hence $E^+=F$ by primitivity, contradicting nonnormality. Thus $E$ and its normal closure are totally real in this case. Here we use that subfields of CM fields are totally real or CM. Put
+\[
+ G=\Gal(P/F)=N\rtimes H,\qquad H=\Gal(P/E).
+\]
+In the faithful primitive permutation action a minimal nontrivial normal subgroup $N$ is elementary abelian by solvability, and transitive by primitivity. Being abelian and transitive in a faithful action, it is regular. The stabilizer $H$ is nontrivial. Choose $J\triangleleft H$ of prime index $l$ and put
+\[
+        K=P^{N\rtimes J},\qquad M=P^J=KE .
+\]
+Both $K/F$ and $M/E$ are cyclic of degree $l$. Change to $K$ and then to $M$, using induction since the latter normal closure over $K$ has degree at most $|N||J|$. The resulting cusp is invariant over $E$ by its good lists. Let $Y$ be a unitary cuspidal cyclic descent to $E$. It has the prescribed infinity types there by restriction from $M$, because the infinite completions do not change in this step. Thus the same normalization permits its Galois attachment. Denote the \emph{prescribed} lists over $E$ by $R$, without positing automorphy there.
+
+\begin{lem}\label{twists}
+Write the decomposition of $V$ over $F$ as $\bigoplus_i V_i$. On $E$, in unitary lists, we have
+\begin{equation}\label{lists}
+            R=\sum_i A_i,\qquad Y=\sum_i x_i A_i,\qquad
+            A_i=[V_i|_{G_E}].
+\end{equation}
+Every $x_i$ is a character of $H/J$, hence extends to $G$ by the projection to $H$. A common twist can set any one $x_i$ to $1$.
+\end{lem}
+\begin{proof}
+Both attachments agree on $G_M$ by the prescribed change and good comparison. Its constituents are distinct, irreducible and individually stable over $G_E$ by Lemma~\ref{structure}. Each is therefore the same subspace on the two sides after identifying the restrictions. The two actions on that subspace differ by a scalar character of $G_E/G_M$ by Schur's lemma. Class field theory and the given extensions give the asserted characters. Twisting preserves the change to $M$.
+\end{proof}
+
+For a list $B$, set $B^\#=\{1/\bar z:z\in B\}$. At good places both $R$ and $Y$ are stable under $\#$, the former by unitarity downstairs and compatibility with powering, the latter by unitarity of the descent.
+
+\begin{lem}\label{unit}
+If the $x_i$ are not all equal, the determinant of the sum of the $A_i$ in each common twist class is unitary. The same holds for their determinants before restriction to $E$.
+\end{lem}
+\begin{proof}
+Choose a good place of $E$ whose Frobenius generates $H/J$ and at which the $l$-th powers of all six prescribed roots are distinct. We justify this simultaneous choice below. Label a root $z$ of $R$ by the value $x(z)$ of its twist. The $\#$-partner in $Y$ of $x(z)z$ is $x(z)z^\#$. On taking $l$-th powers, its underlying root in $R$ must be $z^\#$ by distinctness. Therefore $x(z^\#)=x(z)$. Evaluation at a generator separates the twists. The absolute value of the determinant in each class equals its inverse at this place. A Hecke character has modulus a real norm power, so one such place suffices, also before restriction.
+
+For existence, work on the coefficient side and start with any element of $G_E$ over a generator. Its coset by $G_M$ admits Zariski variation by the connected derived group in Lemma~\ref{structure}, unchanged by finite restriction. For a product of standards we can vary the matrices independently through fixed determinant fibres. On diagonal matrices no ratio of two distinct root positions then has constant $l$-th power. In the dual triple case the second matrix is a scalar times the contragredient of the first in suitable bases. Indeed the pairing line invariant under the connected derived group is preserved by the full group. On the determinant-one torus the six weights are the three coordinate weights and their negatives, pairwise distinct. The same avoidance follows on any translate. The required nonvanishing is a discriminant condition on the $l$-th powers. It holds on a nonempty relatively open set of the profinite coset by continuity. Chebotarev, applied after taking its conjugates, supplies a good place there. A common shift of the roots does not affect the discriminant test.
+\end{proof}
+
+\section{The analytic inputs}\label{sec:analytic}
+Products use a common finite set of omissions containing infinity, the ramified places in use and the coefficient places, enlarged over full rational primes as necessary. A unit is a meromorphic germ of order zero at $s=1$. All Euler product manipulations start far to the right. A virtual list is an integral formal difference of multisets of nonzero roots, with multiplication by tensor product. Its incomplete Euler product uses quotients for subtraction.
+
+For a unitary cusp $D$, the partial Rankin--Selberg product of $\End D=D D^\vee$ twisted by a unitary character has at most a simple pole at one, precisely for a self-twist, and otherwise is a unit. Both partial twisted squares are nonvanishing there, with a pole possible only for an ordinary duality. See \cite[\S2.5]{BC} and \cite[\S2.3]{Six}. In particular, nonvanishing of both squares \cite[Theorem~1.1]{Sh} and their product formula reduce the pole test to Rankin--Selberg. We give the additional exterior-cube argument since holomorphy alone would not suffice.
+
+\begin{lem}\label{cubeln}
+For a unitary cusp $D$ on $\GL_6$ over a number field and a unitary character $\nu$, assume $\omega_D\nu^2$ has infinite order. Then $L^S(s,\wedge^3D\otimes\nu)$ is a unit at one.
+\end{lem}
+\begin{proof}
+Holomorphy follows from Ginzburg--Rallis \cite[Theorem~3.2]{GR}. For nonvanishing use the product theorem of Shahidi \cite[Theorem~3.2.3]{ShS}. We give the Levi and the twist convention, following the restriction and omission argument for a different Levi in \cite[\S7.1]{G5}.
+
+Take the split simply connected group of type $E_6$, with chain $1,3,4,5,6$ and node $2$ attached to $4$. Delete node $2$. A model for the Levi is
+\[
+       B=\{(g,z)\in\GL_6\times\GL_1:\det(g)=z^3\}.
+\]
+In the cocharacter lattice with $\sum_i m_i=3m_0$ take the five retained simple coroots to be the consecutive coordinate differences, and the deleted coroot to be
+\[
+                   (-1,-1,-1,0,0,0\mid -1).
+\]
+These give a basis, by projection to the final coordinate. The retained simple roots are the consecutive differences of the dual coordinates. The deleted coroot pairs by $-1$ at the middle retained root and zero at the others. This identifies the integral Levi root datum. Its Weyl orbit on the deleted coroot has twenty weights, all of grade one. The highest coroot of coefficients $(1,2,2,3,2,1)$ gives $(-1,-1,-1,-1,-1,-1\mid -2)$ of grade two. These account for all $36-15=21$ roots in the radical. The adjoint representations on the two grades thus pull back along the dual map to
+\[
+        (\wedge^3 g^\vee) z^{-1},\qquad (\det g)^{-1}z^{-2}.
+\]
+Accordingly use $D^\vee\boxtimes\nu^{-1}$ on the product and restrict to $B$. With the opposite dual convention one instead uses $D\boxtimes\nu$.
+
+Here are the details needed for applying the product theorem. The two groups have the same maximal upper unipotent and the same unipotent radicals of corresponding standard parabolics. Choose a cuspidal vector with nonzero Whittaker coefficient at the identity for the pinned generic character. This is possible by genericity on the product, diagonal conjugation there and translation. On restriction the coefficient is unchanged and all proper constant terms vanish. The restriction has moderate growth, unitary central character and the required finiteness at compact subgroups and at the archimedean infinitesimal center, since the derived Lie algebras agree. Cuspidal finiteness gives a globally generic cuspidal constituent with that coefficient nonzero. At a good place, restriction of the unramified principal series gives the restricted inducing character with unchanged Borel modulus. In fact the product group is its Borel times $B$, and restriction of the spherical section gives the spherical section there. Thus the spherical Hecke character on the restricted vector, and on its nonzero projection, is the one given by the dual map.
+
+Shahidi's nonvanishing is for the product at one
+\begin{equation}\label{prod}
+     L^S(1,\wedge^3D\otimes\nu)\,L^S(1,\omega_D\nu^2).
+\end{equation}
+To explain the freedom in $S$, the open-cell unfolding of the Whittaker coefficient of the Eisenstein series gives the reciprocal of the product at $1+z,1+2z$ in the grade parameter, times the omitted local integrals \cite[proof of Theorem~5.1]{ShE}. At each omitted place use a section supported on the open cell modulo the parabolic, with Levi Whittaker value one times a compactly supported smooth function on the integration coordinates of integral one, correcting for the Fourier character. Its local integral is one, including at an additional omitted spherical place. For smooth sections at infinity use \cite[Theorem~1]{Lap}. After clearing possible local poles the continuation is continuous in these sections at fixed finite level. Negative Laurent coefficients at zero vanish on compact-finite sections by regularity on the unitary axis, hence vanish by density. This also applies to holomorphic families of sections by Taylor expansion and to the Fourier coefficient on the compact unipotent quotient. Consequently the reciprocal is regular at zero. An imaginary central norm twist can be removed and its cube absorbed in $\nu$. Finally the second factor of \eqref{prod} is a unit by the Hecke theorem, proving the claim.
+\end{proof}
+
+\begin{lem}\label{formal}
+Call a unitary character on $E$ allowed if it is the restriction of a unitary Hecke character on $F$.
+\begin{enumerate}[label=\textup{(\roman*)}]
+\item Every allowed twist of $\End Y-\End R$ is a unit at one.
+\item If a plane occurs, all allowed twists of the exterior squares of $Y,R$ and their duals are units at one.
+\item The allowed twists by $\nu$ of the exterior cubes of $Y$ or $R$ are units at one when the corresponding central character times $\nu^2$ has infinite order.
+\end{enumerate}
+Assertions about lists here and below concern their incomplete Euler products.
+\end{lem}
+\begin{proof}
+For $Y$ these are the preceding analytic inputs. A finite self-twist is impossible on its attachment by Lemma~\ref{structure} and \eqref{lists}. Every self-twist is finite by determinants. In (ii) an ordinary duality would give one over $L$ after base change, excluded by Lemma~\ref{structure}. Thus the twisted endomorphism product has just the trivial twist as a pole at one, with order one.
+
+For the prescribed lists $R$ use \cite[(4.6)--(4.7)]{BC}. For a character $\lambda$ of $N$, let $H_\lambda$ be its stabilizer in $H$ and $F_\lambda=P^{N\rtimes H_\lambda}$. Extend $\lambda$ to $\tilde\lambda$ trivial on $H_\lambda$. Fourier expansion on $N$ identifies
+\[
+       \C[G/H]\simeq\bigoplus_{[\lambda]\in H\backslash\widehat N}
+                 \Ind_{N\rtimes H_\lambda}^G\tilde\lambda .
+\]
+Indeed each Fourier line has that stabilizer character and the lines in its orbit give the indicated induction. The fields $F_\lambda$ are contained in $P^N$, so their normal degrees over $F$ are strictly smaller. All the required changes $\pi_{F_\lambda}$ are therefore known by induction, and are cuspidal. If $\nu$ comes from $\nu_0$ over $F$ and $D$ denotes one of the list operations, the identity gives
+\begin{equation}\label{perm}
+ L^S_E(s,D(R)\nu)=\prod_{[\lambda]}
+ L^S_{F_\lambda}(s,D(\pi_{F_\lambda})
+                          \nu_0|_{F_\lambda}\tilde\lambda).
+\end{equation}
+The notation for the omissions on both sides denotes all places above the same set. To check \eqref{perm}, tensor the good Frobenius matrix for $D(\pi)\nu_0$ with the permutation representation. A cycle of length $f$ contributes the local determinant using the $f$-th power of the matrix and the variable $q_v^{-fs}$. The same computation with a nontrivial return character gives the induced terms on the right. All the list operations commute with raising the roots to powers.
+
+Again the endomorphism products on the right can have poles only for trivial twisting character, since these cusps have the strongly irreducible summands of Lemma~\ref{structure} by good comparison. The number of trivial twisting characters, counted over the orbits, is $1_{\nu=1}$. For example if $\nu_0$ does not factor through $G$, neither its restriction to $E$ nor any of the twists on the right can be trivial, by further restriction to $P$. Otherwise the assertion is Frobenius reciprocity applied to $\nu_0\otimes\C[G/H]$. This gives the same order as for $Y$. In (ii) no cusp on the right can have an ordinary duality, by change to $L$. In (iii) infinite order persists on $L$ and hence on each $F_\lambda$ even with the finite twist. Lemma~\ref{cubeln} applies to each factor. This proves all three claims.
+\end{proof}
+
+\section{Using only terms of weight zero}\label{sec:weights}
+We give the cancellation argument in an additive quotient. This makes precise why no analytic information on a mixed tensor of two unknown constituents is needed. In each case let $\Gamma$ be the finitely generated abelian group of allowed unitary characters generated by the indicated determinants, twists and their inverses. Choose a homomorphism $d:\Gamma\to\Z$, with specified signs below, and put
+\[
+        H_+=\{\chi\in\Gamma:d(\chi)\ge 0\},\qquad
+        D=\Z[H_+] .
+\]
+We use $D$ for the coefficient ring from now on. Such homomorphisms kill the finite characters. Any specified nontorsion element can be made positive. For finitely many elements with pairwise nontorsion ratios one can arrange distinct degrees, by avoiding finitely many proper rational hyperplanes in the dual of the free quotient.
+
+Take the additive group of virtual families of good lists, using fixed omissions large enough for the finitely many generators and the initial data. We require absolute convergence of the associated products sufficiently far to the right. All the lists used here satisfy this by the usual local bounds and finite tensor operations. The ring $D$ acts by twisting and taking integral combinations. Let $\mathcal U_0$ be the subgroup of families $T$ for which every $T\chi$, $\chi\in H_+$, has a product with meromorphic continuation to a unit at one. We may take meromorphic continuation on $\C$ throughout. This is a $D$-submodule, since the twists form a monoid. In the quotient write $e$ for the class of the trivial line and use the list notation for other classes.
+
+\begin{lem}\label{detection}
+Let $g$ be an idèle class of $E$. The assignment
+\[
+ \phi_g(\chi)=
+ \begin{cases}\chi(g)&d(\chi)=0,\\0&d(\chi)>0\end{cases}
+\]
+extends to a ring homomorphism $D\to\C$. If $f e=0$ in the quotient for $f\in D$, then $\phi_g(f)=0$.
+\end{lem}
+\begin{proof}
+Nonnegative degrees give multiplicativity. If $d(\chi)=0$ its inverse belongs to $H_+$. Test $fe$ by $\chi^{-1}$. By the simple pole of zeta and nonvanishing of the remaining Hecke products, the coefficient of $\chi$ in $f$ is zero. This works for every degree-zero character. No such conclusion is needed at a positive degree.
+\end{proof}
+
+Below the use of a list such as $a^{-1}A$ in the quotient always refers to the class of the entire twisted list. It does not require $a^{-1}$ to act on the quotient. This distinction matters for the exterior cubes. All scalar operations on quotient equations will have coefficients in $D$.
+
+\section{Two different twists}\label{sec:pair}
+Assume first there are precisely two different twists in \eqref{lists}. Their groups of summands have ranks $2,4$ or $3,3$. Write
+\[
+        R=A+B,\qquad Y=A+xB,\qquad
+        a=\det A,\quad b=\det B .
+\]
+Here a common twist has been removed and $x\ne1$. In rank $2+4$ take $A$ to be the plane. The four may be a sum of two planes. Lemma~\ref{unit} makes $a,b$ unitary. Both are allowed since the summands come from $F$. Take $\Gamma=\langle a,b,x\rangle$.
+
+\subsection{A plane and a four}
+Put $r=b/a^2$. Its restriction to $L$ has infinite order since the character in \eqref{ch} for $A$ is $r^{-2}$ there. Choose $d(r)>0$. Put
+\[
+ U=(\wedge^2B)/a,\qquad N_0=AB/a,\qquad P_0=(b/a)A^\vee B^\vee.
+\]
+Use $\wedge^2(B^\vee)=(\wedge^2 B)/b$ and apply Lemma~\ref{formal}(ii) to four lists. Their classes in the quotient vanish, giving
+\begin{align*}
+ (\wedge^2 R)/a &=e+U+N_0=0,\\
+ (\wedge^2 Y)/a &=e+x^2U+xN_0=0,\\
+ (b/a)\wedge^2(R^\vee)&=re+U+P_0=0,\\
+ (x^2 b/a)\wedge^2(Y^\vee)&=x^2re+U+xP_0=0 .
+\end{align*}
+Subtract $x$ times the first equation from the second. Add $x$ times the difference of the fourth and $x$ times the third. All three unknowns cancel, leaving
+\begin{equation}\label{pairtest}
+                     (1-x)(1-x^2r)e=0 .
+\end{equation}
+At $g$ with $x(g)\ne1$, Lemma~\ref{detection} gives the contradiction $1-x(g)=0$.
+
+\subsection{Two triples}
+Put $r=b/a$. Now \eqref{ch} for $A$ is $r^{-3}$ on $L$. Again take $d(r)>0$. For $U=A^\vee B$, $V_0=AB^\vee$, use $\wedge^2 A=aA^\vee$ and the corresponding identity for $B$. In the quotient we have
+\begin{align*}
+ S=(\wedge^3 R)/a &= (1+r)e+U+rV_0=0,\\
+ T=(\wedge^3 Y)/a &= (1+x^3r)e+xU+x^2rV_0=0,\\
+ D_0=x(\End Y-\End R)&=(x^2-x)U+(1-x)V_0=0 .
+\end{align*}
+Indeed, for every $\chi\in H_+$ the exceptional characters in the two cube tests are $r\chi^2$ and $x^3r\chi^2$. Their degrees are strictly positive. Thus both cube equations hold by Lemma~\ref{formal}(iii), and the endomorphism equation holds by part (i). The combination
+\begin{equation}\label{tripletest}
+  (x^3r+x)S-(xr+1)T-xrD_0=(1-x)(x^3r^2-1)e
+\end{equation}
+cancels $U,V_0$. The left side is zero, and evaluation at the same kind of $g$ gives $x(g)-1=0$. This argument also covers the dual pair of triples. In particular it uses no independence of the two unknown tensor lists.
+
+\section{Three distinct twists}\label{sec:matrix}
+It remains to exclude three different twists on three planes. Let $a,b,c$ be their unitary determinants by Lemma~\ref{unit}. Use the group generated by these determinants and the twists in \eqref{lists}. By Lemma~\ref{structure} choose a degree separating $a,b,c$ and order the three planes by increasing degree. Remove the twist of the first. We then have
+\[
+ R=A+B+C,\qquad Y=A+xB+yC,\qquad u=b/a,\quad v=c/b ,
+\]
+where $x,y$ are distinct nontrivial characters of degree zero and $d(u),d(v)>0$. In the quotient put
+\[
+                 P_1=BC/a,\quad P_2=CA/a,\quad P_3=AB/a.
+\]
+Form the matrix over $D$
+\begin{equation}\label{mat}
+ Z=\begin{pmatrix}
+ 1&u&uv& u+uv+u^2v\\
+ 1&1&1&1+u+uv\\
+ xy&y&x&1+x^2u+y^2uv\\
+ z_1&z_2&z_3&0
+ \end{pmatrix},
+\end{equation}
+where
+\begin{align*}
+ z_1&=x(x-y)+vy(y-x),\\
+ z_2&=x(1-y)+uvxy(y-1),\\
+ z_3&=vy(1-x)+uvxy(x-1).
+\end{align*}
+Then $Z(P_1,P_2,P_3,e)^{\rm t}=0$. We verify the four equations. In order they are the expansions of
+\begin{equation}\label{matrixrows}
+   (bc/a)\wedge^2(R^\vee),\qquad
+   (\wedge^2R)/a,\qquad (\wedge^2Y)/a,\qquad
+   (cxy/a)(\End Y-\End R).
+\end{equation}
+Each vanishes by Lemma~\ref{formal}. In the dual square the coefficients of $BC/a,CA/a,AB/a$ are $1,b/a,c/a$ since $A^\vee=A/a$ and likewise for $B,C$. Its pure terms are $bc/a^2,c/a,b/a$. In the last row the terms on single planes cancel. For $BC$ the unscaled coefficient is
+\[
+          (x/y-1)/c+(y/x-1)/b .
+\]
+Multiplying by $cxy$ gives $z_1$. For $CA,AB$ the coefficients before scaling are $(1/y-1)/c+(y-1)/a$ and $(1/x-1)/b+(x-1)/a$, respectively. This gives the other two entries.
+
+Multiplying by the adjugate shows $(\det Z)e=0$, without division in the group ring. Choose $g$ with both $x(g),y(g)\ne1$, for instance above a generator of the prime cyclic quotient. Apply Lemma~\ref{detection}. Put $X=x(g)$ and $Y_0=y(g)$. Since $u,v$ both map to zero, expansion along the first row gives
+\[
+  0=\phi_g(\det Z)
+    =\det\begin{pmatrix}
+       1&1&1\\ Y_0&X&1\\ X(1-Y_0)&0&0
+      \end{pmatrix}
+    =X(X-1)(Y_0-1).
+\]
+This is impossible.
+
+\subsection*{Completion of the proof}
+All twists in Lemma~\ref{twists} therefore coincide. Untwisting the descent by their common character gives precisely $R$ at the good places. By \cite[Theorem D(2)]{BC} such a unitary weak match has all the required local parameters. In the cuspidal-top case this completes each primitive step and hence the induction. The orbit assertion in the remaining case was included in \cite[Theorem B]{BC}. Restore the original common norm twist. Isobaric uniqueness proves uniqueness at every stage. This proves Theorem~\ref{criterion}, hence Theorem~\ref{main}. \hfill$\square$
+
+\section{An application to Frobenius classes}
+Write $G_0=\Gal(L/F)$. Fix a nonempty union $C_0$ of conjugacy classes. For a good place $v$, let $A_v$ be the Satake matrix of $\pi$ and $\sigma_v$ geometric Frobenius in $G_0$. Use a common finite set of omissions $S$. We give the consequence for first and second moments separately.
+
+\begin{cor}\label{mom}
+Under Theorem~\ref{main} or \ref{criterion}, if $\pi_L$ is cuspidal, then
+\begin{align}
+ \sum_{\substack{v\notin S,\ j\ge1,\ q_v^j\le X\\\sigma_v^j\in C_0}}
+    |\Tr(A_v^j)|^2\log q_v &\sim \frac{|C_0|}{|G_0|}X,\label{ms}\\
+ \sum_{\substack{v\notin S,\ q_v\le X\\\sigma_v\in C_0}}
+    \Tr(A_v)\log q_v &=o(X).\label{first}
+\end{align}
+The first formula includes all prime powers. The second involves only primes.
+\end{cor}
+\begin{proof}
+This is the Brauer argument of \cite[\S7]{BC} with a positive test for the first moment. For $\rho$ a representation of $G_0$, express its character by integral Brauer induction from characters $\eta$ of subgroups $T$. For $D=\pi,\pi^\vee,\End\pi$ the incomplete tensor product with $\rho$ is a quotient of products over $L^T$ with the corresponding twists by $\eta$, by the cycle calculation in \eqref{perm}. Here the three lists over $L^T$ come from the actual change to $L^T$. This change is cuspidal. It admits no nontrivial self-twist by a character of $T$. Indeed the cyclic base change to the field of any prime order self-twist would split it on the way to $L$. A twist by an additional imaginary norm power can yield a self-twist only at zero frequency, by central characters.
+
+The standard factors are units on $\Re s\ge1$. The Rankin--Selberg factors are units there except for a simple pole at one when $\eta=1$. These are the usual pole and nonvanishing results \cite[\S2.5]{BC}. Hence the order of pole for $\End\pi$ at one is $\dim\rho^{G_0}$ by Frobenius reciprocity. The same count holds for the constant list by Hecke theory. This reasoning gives meromorphy, with no assertion about denominator zeros inside the strip.
+
+Expand $1_{C_0}$ in irreducible characters and take the resulting linear combination of negative logarithmic derivatives. For $\End\pi$ the coefficients are those of \eqref{ms}, since the unitary multiset is invariant under $\#$. The residue is the constant character coefficient $|C_0|/|G_0|$. Landau's theorem gives convergence to the right of one by nonnegativity, and Wiener--Ikehara gives \eqref{ms}. Apply the same argument to the nonnegative weights
+\[
+     1_{C_0}(\sigma_v^j)\big|1+z\Tr(A_v^j)\big|^2\log q_v,\qquad z=\pm1,\ \pm i .
+\]
+These use only the four lists just considered. All four residues are $2|C_0|/|G_0|$. Subtraction gives the $o(X)$ estimate for the complex first moment with powers. For $j\ge2$ the total unweighted logarithmic mass is $O_F(\sqrt X\log^2 X)$ by counting places above rational primes. Cauchy--Schwarz and \eqref{ms} therefore give $o(X)$ for the removed first moment. This step would not remove the higher powers from the second moment.
+\end{proof}
+
+\section{Scope and verification}
+The argument uses the stated results of \cite{BC,Six}, both recent preprints. In particular it depends on the structural statements about a reducible member and on the recovery of local parameters. These inputs and the application of the exceptional-group nonvanishing theorem should be reviewed separately. No base change in a balanced case is claimed from the cancellations when the required degree cannot be chosen. For example $r=1$, $x^2=1$ makes \eqref{pairtest} identically zero. Thus this identity gives no information in that example.
+
+The accompanying Lean files prove finite and algebraic parts of the argument. The statements \texttt{apply\_pair}, \texttt{apply\_triple} and \texttt{apply\_planes} take the displayed quotient equations and a coefficient test at degree zero as inputs. They use a monoid algebra, an actual homomorphism killing positive degrees, and linear algebra over a module. Other statements handle the preservation of the twist classes under the two permutations, the sum of logarithms on a block and integer weight tests. The proofs do not construct automorphic or Galois representations or establish analytic continuation. The independent finite examples in \texttt{check\_sextic.py} test identities of lists with multiplicities, the matrix and its specialization, and the $E_6$ root counts.
+
+\small
+\begin{thebibliography}{ShS}
+\bibitem[AC]{AC} J. Arthur and L. Clozel, \emph{Simple algebras, base change, and the advanced theory of the trace formula}, Annals of Mathematics Studies 120 (1989).
+\bibitem[BC]{BC} D. Goel, \href{https://hexagonmath.org/pdf/2612.02004v1}{Langlands base change breaks the normality barrier in solvable extensions}, preprint (14 December 2026).
+\bibitem[G5]{G5} D. Goel, \href{https://hexagonmath.org/pdf/2612.02014v1}{Rank-3 automorphic Galois representations are irreducible, breaking the rank-4 and rank-5 barrier}, manuscript (14 December 2026).
+\bibitem[GR]{GR} D. Ginzburg and S. Rallis, \href{https://www.cambridge.org/core/journals/compositio-mathematica/article/exterior-cube-lfunction-for-gl6/DB155CD282AB11515CA7E7263B5AC820}{The exterior cube $L$-function for $\GL(6)$}, Compos. Math. 123 (2000), 243--272.
+\bibitem[Lap]{Lap} E. Lapid, \href{https://math.nyu.edu/~tschinke/princeton/papers/.aim05/submitted/lapid.pdf}{A remark on Eisenstein series}, in \emph{Eisenstein Series and Applications}, Progr. Math. 258 (2008).
+\bibitem[Sh]{Sh} F. Shahidi, \href{https://doi.org/10.2140/pjm.1997.181.311}{On non-vanishing of twisted symmetric and exterior square $L$-functions for $\GL(n)$}, Pacific J. Math. 181 (1997), 311--322.
+\bibitem[ShE]{ShE} F. Shahidi, \href{https://www.math.purdue.edu/~fshahidi/articles/Shahidi\%20\%5B1981\%2C\%2059pp\%5D---On\%20certain\%20L-functions.pdf}{On certain $L$-functions}, Amer. J. Math. 103 (1981), 297--355.
+\bibitem[ShS]{ShS} F. Shahidi, \href{https://www.math.purdue.edu/~fshahidi/articles/Shahidi\%20\%5B1990\%2C\%2023pp\%5D---Automorphic\%20L-functions\%2C\%20a\%20survey.pdf}{Automorphic $L$-functions, a survey}, in \emph{Automorphic Forms, Shimura Varieties, and $L$-Functions}, vol.~I (1990), 415--437.
+\bibitem[Six]{Six} D. Goel, \href{https://github.com/david44hello/paper_rank6-big-image/blob/37a75ef339e4e28f9e7a7f005ca8f3fec60d9c91/paper/rank6_big_image_v1.pdf}{Exterior cubes break the rank-six Galois irreducibility barrier}, preprint, version 1 (2026).
+\end{thebibliography}
+\end{document}

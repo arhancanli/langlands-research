@@ -15,6 +15,8 @@ The prescription paper treats arbitrary fixed number fields and function fields.
 
 ## Number fields
 
+[Solvable base change in rank six](claims/sextic.pdf) proposes an intermediate-field theorem in rank six under two tests on averages of weights. The three eliminations use only allowed twists of known analytic products. The paper also treats first and second moments in Frobenius classes.
+
 [Adelic maximality for cohomology and polarizable automorphic systems](claims/adelic.pdf) gives deductions from a recent integral Mumford–Tate theorem. The automorphic argument uses cohomological tensor powers to propose a common connected monodromy representation at every coefficient prime and an exact simultaneous commutator image outside finitely many primes.
 
 [Irreducibility at every prime for polarizable regular algebraic cuspidal representations](claims/polar.pdf) proposes independence of tensor commutant dimensions under finite restriction. The proof uses a common cohomological tensor power and a compact-group integral. It isolates an all-prime comparison input and an extra integral theorem for reduction.
@@ -41,6 +43,7 @@ The prescription paper treats arbitrary fixed number fields and function fields.
 
 | Manuscript | Pages | Source | Review | Lean |
 |---|---:|---|---|---|
+| [Solvable base change in rank six](claims/sextic.pdf) | 11 | [TeX](claims/sextic.tex) | [Guide](claims/20261223-sextic.md) | [Theorems](sextic.roots) |
 | [Adelic maximality for cohomology and polarizable automorphic systems](claims/adelic.pdf) | 12 | [TeX](claims/adelic.tex) | [Guide](claims/20261223-adelic.md) | [Theorems](adelic.roots) |
 | [Irreducibility at every prime for polarizable regular algebraic cuspidal representations](claims/polar.pdf) | 14 | [TeX](claims/polar.tex) | [Guide](claims/20261223-polar.md) | [Theorems](polar.roots) |
 | [Irreducibility outside finitely many primes](claims/cofinite.pdf) | 12 | [TeX](claims/cofinite.tex) | [Guide](claims/20261223-cofinite.md) | [Theorems](cofinite.roots) |

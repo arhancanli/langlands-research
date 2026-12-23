@@ -1,0 +1,7 @@
+PASS two plus four with independent roots and dual-square scaling
+PASS three plus three with both tensor orientations and the exact resultant
+PASS three planes, all four scaled rows and cofactors from six roots
+PASS weight-zero coefficient for 3311 cyclic character assignments
+PASS E6 Levi, all 72 roots and the 20 plus 1 radical weights
+PASS reciprocal permutation and vanishing sums, 125 of 15625 labellings
+PASS weight examples, shift and sign, balanced torsion obstruction

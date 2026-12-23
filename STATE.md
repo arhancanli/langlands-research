@@ -1,8 +1,10 @@
-# Langlands status, 23 December 2026, 03:54 Dubai
+# Langlands status, 23 December 2026, 04:45 Dubai
 
 These notes distinguish research proposals from formally replayed results. See [the research scope](PROGRAM.md) and the [arithmetic literature updates](GLOBAL.md).
 
 ## New candidates for review
+
+[Solvable base change in rank six](claims/20261223-sextic.md) proposes strong base change to all intermediate fields under two weight tests. The proof compares cyclic descents by exterior powers and a test on the terms of degree zero. The general balanced case remains open.
 
 [Adelic maximality for cohomology and polarizable automorphic systems](claims/20261223-adelic.md) derives Larsen’s local maximality and Hui–Larsen’s adelic conclusions from a recent integral comparison for cohomology. It also proposes an exact joint commutator image for arbitrary ranks of polarizable regular algebraic cusps over the connectedness field. Both deductions need independent review.
 

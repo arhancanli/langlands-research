@@ -1,7 +1,7 @@
 Lean (version 4.35.0, arm64-apple-darwin24.6.0, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)
 56a005855ea17e0b0958f73ec801ae140b0a1679
-Compiled 574 source modules, selected 2588 theorems
-Replaying 87038 declarations from an empty kernel at trust level 0
+Compiled 583 source modules, selected 2628 theorems
+Replaying 87156 declarations from an empty kernel at trust level 0
 Axioms [Classical.choice, Quot.sound, propext]
 PASS QV.Adelic.bounded_index_cover
 PASS QV.Adelic.central_cancel
@@ -1956,6 +1956,46 @@ PASS QV.Rim.swap_transport
 PASS QV.Rim.transfer_finite
 PASS QV.Rim.transitive_on_branches
 PASS QV.Rim.transport_product
+PASS QV.Sextic.Grade.detects_from_orders
+PASS QV.Sextic.Grade.infinite
+PASS QV.Sextic.Grade.infinite_after_square
+PASS QV.Sextic.Grade.omit_positive
+PASS QV.Sextic.Grade.see_zero
+PASS QV.Sextic.Grade.zero_coefficients
+PASS QV.Sextic.apply_pair
+PASS QV.Sextic.apply_planes
+PASS QV.Sextic.apply_triple
+PASS QV.Sextic.block_modulus
+PASS QV.Sextic.cancel_four
+PASS QV.Sextic.common_block
+PASS QV.Sextic.compare_specialize
+PASS QV.Sextic.constant_det
+PASS QV.Sextic.coprime_test
+PASS QV.Sextic.cube_cancellation
+PASS QV.Sextic.cube_multipliers
+PASS QV.Sextic.detects_of_separates
+PASS QV.Sextic.determinant_ordering
+PASS QV.Sextic.extreme_plane
+PASS QV.Sextic.forced_pair
+PASS QV.Sextic.integral_shift
+PASS QV.Sextic.joint_witness
+PASS QV.Sextic.no_pair_shift
+PASS QV.Sextic.no_triple_shift
+PASS QV.Sextic.pair_constraint
+PASS QV.Sextic.pair_gap
+PASS QV.Sextic.pair_ratio
+PASS QV.Sextic.plane_relations
+PASS QV.Sextic.power_modulus
+PASS QV.Sextic.preserve_twist
+PASS QV.Sextic.same_permutation
+PASS QV.Sextic.separated_det
+PASS QV.Sextic.three_distinct_excluded
+PASS QV.Sextic.three_gap
+PASS QV.Sextic.triple_constraint
+PASS QV.Sextic.triple_gap
+PASS QV.Sextic.twisted_weights
+PASS QV.Sextic.two_triples
+PASS QV.Sextic.weighted_system
 PASS QV.Short.annihilator_projection
 PASS QV.Short.cubic_rescaling
 PASS QV.Short.descend_kernel

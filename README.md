@@ -6,6 +6,8 @@ Research drafts, Lean 4 proofs and reproducible calculations on local converse t
 
 ## Main results under review
 
+[Solvable base change in rank six](claims/20261223-sextic.md) proposes strong base change to all intermediate fields under two weight tests. The proof compares cyclic descents by exterior powers and a test on the terms of degree zero. The general balanced case remains open.
+
 [Adelic maximality for cohomology and polarizable automorphic systems](claims/20261223-adelic.md) derives Larsen’s local maximality and Hui–Larsen’s adelic conclusions from a recent integral comparison for cohomology. It also proposes an exact joint commutator image for arbitrary ranks of polarizable regular algebraic cusps over the connectedness field. Both deductions need independent review.
 
 [Irreducibility at every prime for polarizable regular algebraic cuspidal representations](claims/20261223-polar.md) proposes all-prime characteristic-zero irreducibility in every rank for polarizable regular algebraic cusps over totally real and CM fields. The residual argument covers all sufficiently large primes over a family of solvable extensions. Both deductions rely on recent comparison results identified in the guide.
@@ -90,6 +92,7 @@ For split odd orthogonal and symplectic groups, the [all-ranks draft](claims/dis
 
 | Question | Manuscript | Evidence and open steps |
 |---|---|---|
+| When does a rank-six cusp have base change to a nonnormal intermediate field? | [Solvable base change in rank six](claims/sextic.pdf) | [Review guide](claims/20261223-sextic.md) |
 | Which matrices can occur simultaneously at all large primes? | [Adelic maximality and commutator images](claims/adelic.pdf) | [Review guide](claims/20261223-adelic.md) |
 | Can irreducibility at one prime imply it at every prime? | [All primes for polarizable cusps](claims/polar.pdf) | [Review guide](claims/20261223-polar.md) |
 | Can the exceptional coefficient primes be reduced to a finite set? | [A single-prime argument in ranks four and five](claims/cofinite.pdf) | [Review guide](claims/20261223-cofinite.md) |
@@ -168,7 +171,7 @@ lake exe cache get
 python3 -I verify.py -j 2
 ```
 
-The [combined Lean report](lean-report.txt) records 2,588 selected theorems and 87,038 distinct declarations in their dependency closure, replayed together.
+The [combined Lean report](lean-report.txt) records 2,628 selected theorems and 87,156 distinct declarations in their dependency closure, replayed together.
 
 
 The [combined Python output](python-report.txt) records the numerical and exact examples. Run `shasum -a 256 -c SHA256SUMS` from the project root to check the research files against this snapshot.
