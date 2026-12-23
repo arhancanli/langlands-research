@@ -15,6 +15,8 @@ The prescription paper treats arbitrary fixed number fields and function fields.
 
 ## Number fields
 
+[A mixed moment in rank six](claims/mixedmean.pdf) proposes a common auxiliary factor for a plane and a larger summand. It gives a mixed-moment test for irreducibility and classifies all symmetric four-element block patterns, including half-integral centers.
+
 [Exterior cubes after potential automorphy](claims/polebound.pdf) proposes a cyclic character bound on pole orders when only a Galois extension carries a cusp. For a plane plus a four in rank six without an ordinary multiplier, the exterior cube of the exterior square would have a pole. The proposed argument excludes this whenever the four has distinct pair sums at every embedding.
 
 [Irreducibility tests in rank six](claims/sixfold.pdf) proposes an all-prime exclusion of two triples. Equal determinants determine an unordered pair of cubics even with repeated roots. When the triples are exchanged at the chosen coefficient prime, an exterior cube dominates zeta. The draft also treats three planes, gives a proposed density-one result with ordinary essential self-duality and addresses the tensor of a plane and a rotation triple.
@@ -49,6 +51,7 @@ The prescription paper treats arbitrary fixed number fields and function fields.
 
 | Manuscript | Pages | Source | Review | Lean |
 |---|---:|---|---|---|
+| [A mixed moment in rank six](claims/mixedmean.pdf) | 15 | [TeX](claims/mixedmean.tex) | [Guide](claims/20261223-mixedmean.md) | [Theorems](mixedmean.roots) |
 | [Exterior cubes after potential automorphy](claims/polebound.pdf) | 9 | [TeX](claims/polebound.tex) | [Guide](claims/20261223-polebound.md) | [Theorems](polebound.roots) |
 | [Irreducibility tests in rank six](claims/sixfold.pdf) | 13 | [TeX](claims/sixfold.tex) | [Guide](claims/20261223-sixfold.md) | [Theorems](sixfold.roots) |
 | [Solvable base change through rank six](claims/every.pdf) | 17 | [TeX](claims/every.tex) | [Guide](claims/20261223-every.md) | [Theorems](every.roots) |

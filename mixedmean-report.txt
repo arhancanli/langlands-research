@@ -1,0 +1,50 @@
+Lean (version 4.35.0, arm64-apple-darwin24.6.0, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)
+56a005855ea17e0b0958f73ec801ae140b0a1679
+Replaying 15541 declarations from an empty kernel at trust level 0
+Axioms [Classical.choice, Quot.sound, propext]
+PASS QV.Mixed.weighted_cauchy
+PASS QV.Mixed.fourth_bound
+PASS QV.Mixed.bound_on_trace
+PASS QV.Mixed.step_two
+PASS QV.Mixed.step_four
+PASS QV.Mixed.budget_step
+PASS QV.Mixed.fourth_sum
+PASS QV.Mixed.bernoulli_mean
+PASS QV.Mixed.bernoulli_second
+PASS QV.Mixed.bernoulli_fourth
+PASS QV.Mixed.bounded_moment
+PASS QV.Mixed.large_mass
+PASS QV.Mixed.zero_limit
+PASS QV.Mixed.fourth_small
+PASS QV.Mixed.small_error
+PASS QV.Mixed.weighted_limit
+PASS QV.Mixed.expansion
+PASS QV.Mixed.trace_bound
+PASS QV.Mixed.trace_sum
+PASS QV.Mixed.trace_limit
+PASS QV.Mixed.witness_exclusion
+PASS QV.Mixed.centered
+PASS QV.Mixed.centered_bound
+PASS QV.Mixed.discard
+PASS QV.Mixed.adjoint
+PASS QV.Mixed.plane_fourth
+PASS QV.Mixed.covering
+PASS QV.Mixed.witness_bound
+PASS QV.Mixed.no_sum
+PASS QV.Mixed.left_flip
+PASS QV.Mixed.right_flip
+PASS QV.Mixed.common_auxiliary
+PASS QV.Mixed.pile_starts
+PASS QV.Mixed.pile_progression
+PASS QV.Mixed.progression
+PASS QV.Mixed.plane_shifts
+PASS QV.Mixed.stop_2_3
+PASS QV.Mixed.stop_3_4
+PASS QV.Mixed.stop_3_8
+PASS QV.Mixed.stop_3_10
+PASS QV.Mixed.stop_close
+PASS QV.Mixed.permits
+PASS QV.Mixed.necessary
+PASS QV.Mixed.classification
+PASS QV.Mixed.finite_patterns
+PASS QV.Mixed.rectangle

@@ -334,6 +334,12 @@ Oriented surface relations in S4 1728, wrong-order controls detected 1152
 Inertia and residual exponent calculations 2880
 Four-root factorizations over prime-power residue rings 22510
 Collision models 2244, nontrivial jets missed by p-th powers 4488
+## check_mixedmean.py
+Rectangles through step 120, 6786 constructions and 354 obstructions
+Real six-jump lists, 10000 passing examples and the B=4 boundary
+Independent field-test models, 126 exact fourth moments and a pairwise-only counterexample
+Tensor permutations, 43360 basis and power comparisons including unequal ranks
+Unramified residue degrees, 48100 log-weight comparisons
 ## check_moments.py
 lambda 2.61803 geometric factor 0.6792851
  120  first  20  max error     490.3   raw weight norm   0.874   wrong 491.6

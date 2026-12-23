@@ -1,8 +1,10 @@
-# Langlands status, 23 December 2026, 06:35 Dubai
+# Langlands status, 23 December 2026, 07:00 Dubai
 
 These notes distinguish research proposals from formally replayed results. See [the research scope](PROGRAM.md) and the [arithmetic literature updates](GLOBAL.md).
 
 ## New candidates for review
+
+[A mixed moment in rank six](claims/20261223-mixedmean.md) proposes mixed orthogonality for a plane and a larger system satisfying a block condition. In rank six without an ordinary multiplier it gives a second obstruction to a plane and a four. The totally real examples include jumps 0, 1, 2, B, B+1, B+2 for B at least five.
 
 [Exterior cubes after potential automorphy](claims/20261223-polebound.md) proposes holomorphy at one for twisted exterior cubes after potential automorphy. Its application would force a four-dimensional summand of a reducible rank-six cusp without a multiplier to have equal outer gaps at some embedding.
 

@@ -1,0 +1,509 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=29mm,top=27mm,bottom=27mm,headheight=14pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs,xcolor,fancyhdr,microtype,enumitem}
+\definecolor{ink}{HTML}{172940}
+\definecolor{teal}{HTML}{086A68}
+\usepackage[colorlinks=true,linkcolor=teal,urlcolor=teal,citecolor=teal,pdftitle={A mixed moment in rank six},pdfauthor={Research draft}]{hyperref}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\footnotesize\color{teal}\textsc{Langlands research}\enspace / \enspace Number fields}
+\fancyhead[R]{\footnotesize\color{ink}Review draft \enspace 23 December 2026}
+\fancyfoot[L]{\footnotesize\color{ink}A mixed moment in rank six}
+\fancyfoot[R]{\footnotesize\color{ink}\thepage}
+\renewcommand{\headrulewidth}{0.35pt}
+\setlength{\parskip}{3pt}
+\setlength{\parindent}{1em}
+\setlist{itemsep=3pt,topsep=4pt,leftmargin=1.6em}
+\setlength{\emergencystretch}{1.8em}
+\allowdisplaybreaks[2]
+\newtheorem{thm}{Theorem}
+\newtheorem{lem}[thm]{Lemma}
+\newtheorem{cor}[thm]{Corollary}
+\newtheorem{prop}[thm]{Proposition}
+\newcommand{\A}{\mathbb A}
+\newcommand{\C}{\mathbb C}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\OO}{\mathcal O}
+\newcommand{\GL}{\mathrm{GL}}
+\newcommand{\authnote}[1]{{\small\noindent\color{teal}#1\par}}
+\newcommand{\F}{\mathbb F}
+\newcommand{\SL}{\mathrm{SL}}
+\newcommand{\SO}{\mathrm{SO}}
+\newcommand{\Sp}{\mathrm{Sp}}
+\newcommand{\cusp}{\mathrm{cusp}}
+\newcommand{\disc}{\mathrm{disc}}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\LL}{\mathcal L}
+\newcommand{\bC}{\mathcal C}
+\newcommand{\U}{\mathbb U}
+\newcommand{\Spec}{\operatorname{Spec}}
+\newcommand{\Hom}{\operatorname{Hom}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\rank}{\operatorname{rk}}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\cO}{\mathcal O}
+\newcommand{\inv}{^{-1}}
+\newcommand{\mt}{\mathfrak m}
+\newcommand{\Frob}{\operatorname{Frob}}
+\newcommand{\ch}{\operatorname{ch}}
+\newcommand{\Tr}{\operatorname{tr}}
+\newcommand{\vol}{\operatorname{vol}}
+\newcommand{\wh}{\widehat}
+\begin{document}
+\begin{center}
+{\Large\bfseries\color{ink}A mixed moment in rank six\par}
+\medskip
+{\large A common tensor factor for a plane and a larger summand\par}
+\end{center}
+\authnote{Research draft for independent review, 23 December 2026. The global arguments rely on recent preprints and companion manuscripts. The Lean files cover specified parts of the proof.}
+
+\newcommand{\Gal}{\operatorname{Gal}}
+\newcommand{\HT}{\operatorname{HT}}
+\newcommand{\Ind}{\operatorname{Ind}}
+\newcommand{\Ad}{\operatorname{Ad}}
+\newcommand{\avg}{\mathcal E}
+\newcommand{\cp}{c_p}
+\newcommand{\br}[1]{\overline{#1}}
+\newcommand{\WD}{\operatorname{WD}}
+
+\section{A test at all coefficient places}
+
+Let $F$ be totally real or imaginary CM. Let $\pi_{\rm alg}$ be a regular algebraic cuspidal representation of $\GL_6(\A_F)$, and $\pi$ its unitary normalization. Suppose there is no Hecke character $\mu$ with $\pi^\vee\otimes\mu\simeq\pi$. We call such a character an ordinary multiplier. A member means a characteristic-zero semisimple Galois attachment for any coefficient prime and any identification of its algebraic closure with $\C$. Irreducibility throughout is absolute, and strong means irreducible on every open subgroup.
+
+Call a set $H$ of $n$ distinct integer jumps \emph{admissible for the block test} if some nonempty finite disjoint union of translates of $H$ and $-H$ is also a disjoint union of intervals of $n$ consecutive integers. Either orientation may occur zero times. There can be gaps between intervals. This is the condition of \cite[\S6]{Wedge}.
+
+\begin{thm}\label{main}
+If some member is reducible, then all are sums of a strong plane and a strong four. The two sets of jumps at each embedding are independent of the member. For the four the following must both occur.
+\begin{enumerate}
+\item At some embedding its ordered jumps $i<j<k<l$ satisfy $i+l=j+k$.
+\item At some embedding its jumps fail the block test.
+\end{enumerate}
+In particular all members are irreducible if for every selection of four of the six jumps at each embedding, either no selected list is symmetric or every selected list passes the block test.
+\end{thm}
+
+The two embeddings need not be the same. A useful sufficient condition for the last assertion is that every four-element subset passes at each embedding. For example this holds if the six jumps at every embedding are spaced at least four apart. In that case use the four translates with shifts $0,1,2,3$. For symmetric lists there is a complete test below, including half-integral centers.
+
+\begin{prop}\label{rectangle}
+Translate a symmetric four so that its least jump is zero. The resulting list is $\{0,a,b,a+b\}$ with $0<a<b$. It passes precisely in the following cases.
+\[
+\begin{array}{ll}
+\toprule
+\text{First step}&\text{Permitted second steps}\\
+\midrule
+ a=1 & b=2\ \text{or}\ b\ge4\\
+ a=2 & b\ge4\\
+ a=3 & b=6\ \text{or}\ b\ge12\\
+ a\ge4 & b\ge a+4\\
+\bottomrule
+\end{array}
+\]
+\end{prop}
+
+\begin{cor}\label{real}
+Under the hypotheses at the start of this section, suppose $F$ is totally real. At each embedding it suffices to check the three quartets obtained by deleting a pair of opposite positions from the ordered six. If all three pass at every embedding, every member is irreducible. This holds, for instance, if at each embedding the six jumps are a translate of
+\[
+                          0,1,2,B,B+1,B+2,\qquad B\ge5 ,
+\]
+with $B$ allowed to vary.
+\end{cor}
+
+The first assertion about the partition uses \cite[Theorem~1]{Sixfold}, building on Goel \cite[Theorem~C]{Six}. Part (1) is the exterior-cube obstruction of \cite[\S5]{Pole}. The new argument for (2) will not use (1). In particular it applies when exterior squares have repeated jumps at every embedding. The list $0,1,3,4$ shows the limits of the combination. We give no general exclusion when the two necessary conditions both hold.
+
+\subsection{The analytic assertion}
+
+For a field $J$ write $G_J=\Gal(\overline\Q/J)$. Use geometric Frobenius and inverse cyclotomic character $\cp$ with labelled jump one. A regular weakly compatible system as in \cite[\S5.1]{BLGGT} is \emph{reciprocal of weight $w$} if for every good place $v$, of residue size $q_v$, and every complex realization, the arithmetic roots satisfy
+\[
+                    \{\overline z_i\}=\{q_v^w/z_i\}.
+\]
+We take $w$ integral. The normalized roots are $\alpha_i=z_i q_v^{-w/2}$. Fix one complex embedding of all the coefficients. The power trace of a system $U$ means
+\[
+    t_U(v,k)=\sum_i\alpha_i^k,\qquad
+    \avg_{J,x}(g)=\frac1x\sum_{q_v^k\le x}(\log q_v)g(v,k).
+\]
+Use positive $k$ and omit a fixed finite set of places. A finite order Hecke character $\nu$ is evaluated as $\nu(v)^k$. Pull functions up to a place of residue degree $f$ by replacing $k$ by $fk$.
+
+\begin{thm}\label{mixed}
+Let $F$ be imaginary CM. Let $A,W$ be reciprocal regular weakly compatible systems of ranks $2,n$ with $n\ge3$, possibly of different weights. Assume that conjugate labelled lists of each are related by $h\mapsto w-h$ for the corresponding weight. Assume the members of each are strong above a Dirichlet density-one set of rational primes. At every good place assume the normalized roots in the fixed complex realization have absolute values strictly less than $q_v^{1/2}$. Assume every labelled list of $W$ passes the block test, and
+\[
+                        \limsup_{x\to\infty}\avg_{F,x}(|t_W|^2)<\infty.
+\]
+Then for every finite order character $\nu$,
+\begin{align}
+   \avg_{F,x}(\nu\,t_W\overline{t_A})&\longrightarrow0,\label{mixedmean}\\
+   \liminf_{x\to\infty}\avg_{F,x}(|t_W|^2)&>0.\label{positive}
+\end{align}
+Consequently the union of the two normalized lists cannot be the good lists of a unitary cusp.
+\end{thm}
+
+The main issue is that automorphy of the two systems after \emph{different} nonsolvable field changes does not by itself provide a mixed Rankin--Selberg product. We will construct infinitely many common auxiliary factors on a single field reached by successive choices. A fourth moment of the plane alone then allows removal of the factors and the fields. No Ramanujan estimate for $W$ is assumed.
+
+\section{Recovering the systems over the original field}\label{recover}
+
+We deduce Theorem~\ref{main} from Theorem~\ref{mixed}. If $F$ is totally real, pass first to a quadratic imaginary CM extension. In the reducible case the original cusp has no nontrivial self-twist by \cite[Theorem~C(1)]{Six}, so cyclic base change \cite{AC} stays cuspidal. The independent connected derived actions of the standard $\SL_2$ and $\SL_4$ in \cite[Theorem~1]{Sixfold} persist on restriction. They exclude any bilinear pairing up to character on the sum, so there is still no ordinary multiplier. The labels of the summands are pulled back, and all the statements we need descend along the map of embeddings. We now work over an imaginary CM field.
+
+Write $\pi_{\rm alg}=\pi|\det|^s$, $w=5-2s$. The arithmetic roots are the unitary roots multiplied by $q_v^{w/2}$. Use \cite[Theorem~1 and \S2]{Sixfold} and \cite[Theorem~C(3)]{Six}. At every coefficient choice we have a strong plane $A$ and a strong four $W$ with unitary determinants after the common normalization. The plane polynomials are common on a density-one set of places. By the individual plane construction in \cite[\S2]{Sixfold} there is a coefficient choice at which the restriction of the plane to a Galois CM extension $D/F$ is realized by a regular algebraic cusp. Indeed the plane is fixed under the dualized coefficient conjugation by dimension and has its own determinant as multiplier.
+
+The argument of \cite[\S5]{Pole} gives agreement at \emph{every} coefficient choice over $D$. We detail an extra step to obtain all good polynomials over $F$. For each solvable $J\subset\Gal(D/F)$, use \cite[Prop.~6.5.13(2)]{ACC} to descend to a cusp over $D^J$ realizing the actual restriction of the chosen plane. All these fields are CM and the restriction upstairs remains irreducible. Over each $D^J$ and for any other coefficient choice, the attachment of this cusp and the restriction of the corresponding plane agree. Compare good characteristic polynomials with the residue-degree power rule on the common density-one set downstairs. Its inverse image still has density one since both the number of places above any place and the residue degrees are bounded. Semisimplicity and Chebotarev give the assertion.
+
+Outside a common finite set, choose a place of $D$ over $v$ and let $J$ be generated by its Frobenius. The place below it in $D^J$ has degree one over $v$. Thus the plane polynomial at $v$ itself is supplied by a fixed one of finitely many cusps, for every coefficient choice away from $v$. These polynomials lie in one number field. Quotienting the full polynomials gives those of the four. This argument includes repeated roots.
+
+The labelled lists are constant by pullback to $D$, using \cite[Thm.~1.2.1]{AHTW} and subtraction from the full list. De Rham and good crystalline conditions pass to summands. For the full system at a good coefficient place one uses the spherical support in the semisimplified comparison, since absence of a ratio equal to the residue size forces zero monodromy. Arithmetic conjugation and archimedean purity of the cusps give reciprocity and the relation between conjugate labels \cite{Clo}. The plane uses the same $w$ by its unitary determinant in the specified normalization. For $W$ subtract multisets. We have the two systems over $F$, and strict local bounds in the chosen realization follow from the spherical generic unitary lists of $\pi$.
+
+Let $t=t_A+t_W$. For a unitary cusp $P$ let $a_P$ denote its power traces. We use
+\begin{equation}\label{pnt}
+  \avg_{J,x}(a_P\overline{a_Q})\longrightarrow{\bf1}_{P\simeq Q}
+\end{equation}
+for unitary cusps with no equivalence under nonzero imaginary norm twists. See \cite[\S2]{Sieve} and \cite{JS,Co}. This is the logarithmic-derivative version with all prime powers. The proof uses the simple diagonal pole and nonvanishing on the line, first applying Wiener--Ikehara to the nonnegative diagonal coefficients. The real and imaginary parts of mixed coefficients are bounded in absolute value by the sum of the diagonal coefficients, so adding and subtracting that sum gives the mixed limits. The limits are unchanged by extra good-place omissions since the normalized roots at any such fixed place are strictly smaller in modulus than $q_v^{1/2}$.
+
+In particular $\avg_{F,x}(|t|^2)\to1$. By Lemma~\ref{plane} below, $\avg_{F,x}(|t_A|^2)\to1$. The inequality $|t_W|^2\le2(|t|^2+|t_A|^2)$ gives the required bounded mean. If all lists of $W$ pass, \eqref{mixedmean} with $\nu=1$ gives
+\[
+  \avg_{F,x}(|t_W|^2)=
+  \avg_{F,x}(|t|^2)-\avg_{F,x}(|t_A|^2)
+             -2\Re\avg_{F,x}(t_W\overline{t_A})\longrightarrow0.
+\]
+This contradicts \eqref{positive}. The same calculation proves the last sentence of Theorem~\ref{mixed} for an arbitrary unitary cusp with the specified lists. This proves the deduction.
+
+For Corollary~\ref{real}, at a real embedding the two conjugate prolongations to the quadratic CM field give the same labelled list for each restricted summand, by pullback. The reflection relation thus forces the plane to consist of one pair with sum $w$. By regularity of the full list its positions are opposite in the ordering. In the example, deleting respectively the outer, middle or inner pair gives rectangle steps $(1,B-1),(2,B),(1,B+1)$. All pass by Proposition~\ref{rectangle}. For $B=4$ the first test already fails, which limits this particular argument.
+
+
+\section{Removing auxiliary tests}\label{remove}
+
+We give all moment requirements before the construction of the cusps. Keep the hypotheses of Theorem~\ref{mixed}. For brevity put $a=t_A$ and $r=t_W$.
+
+\begin{lem}\label{plane}
+After fixed finite omissions the plane satisfies
+\[
+              \avg_{F,x}(|a|^2)\to1,\qquad
+              \limsup_x\avg_{F,x}(|a|^4)<\infty .
+\]
+\end{lem}
+
+\begin{proof}
+For the general plane take a realization over a Galois CM extension $D/F$ by \cite[\S3]{Wedge}, using the determinant pairing and strength at the chosen realization. As above, we have cusps with the prescribed attachment over all $D^J$ for solvable $J$. In the normalized lists all are unitary by their determinants. They have no nontrivial self-twist. Indeed a self-twist is finite by central characters and gives a Galois self-twist. An intertwiner is scalar on the kernel by strength, which forces triviality.
+
+Apply integral Brauer induction to the trivial character of $\Gal(D/F)$ with linear characters of solvable subgroups. By the Frobenius cycle formula, multiplying $|a|^2$ by an induced character and averaging gives the corresponding average on $D^J$ with the inducing character. Each cycle of length $f$ contributes $f$ when $f\mid k$, times the character of the return element raised to $k/f$. This is exactly the residue-degree rule, including the log weight. By \eqref{pnt} the only contributions to the signed limit are from trivial inducing characters. Their signed total is one by Frobenius reciprocity.
+
+For the fourth moment use just the cyclic subgroups $J$. At every unramified place at least one of these fields has a place of degree one over it. The nonnegative fourth-power sum downstairs is bounded by the sum of the corresponding sums on these finitely many fields, including all exponents. Write $P$ for the normalized plane cusp on one such field. Its adjoint lift is a unitary cusp by Gelbart--Jacquet \cite{GJ}, since a dihedral cusp would have a quadratic self-twist. At powers of good places
+\[
+                   |a_P|^2=1+a_{\Ad P},\qquad
+                   |a_P|^4\le2(1+|a_{\Ad P}|^2).
+\]
+Now use \eqref{pnt} and the prime ideal theorem. We choose the finite omissions to cover all these comparisons. Boundedness of the fourth mean persists under any further omissions by positivity.
+\end{proof}
+
+Let $g=\nu r\overline a$. At any of the fields used below, fixed finite omissions change its average and the two second means by $o(1)$. Indeed each local power sum in question is bounded before division by $O((1+\log x)x^\theta)$ with some $\theta<1$ at the fixed place. Upper bounds on the moments pass to every finite extension $J/F$ with a factor at most $[J:F]$. For a nonnegative function the total local degree weight for $k$ is bounded by the sum of the residue degrees, at most $[J:F]$.
+
+\begin{lem}\label{discard}
+Fix any one field of the construction. Suppose that for arbitrarily large real $s>0$ there is a real test $h$ with
+\[
+             \avg_x(gh)\to0,\qquad
+             \limsup_x\avg_x((h-s)^4)\le C s^3
+\]
+for a constant independent of $s$. Then $\avg_x(g)\to0$.
+\end{lem}
+\begin{proof}
+With $z=h-s$ two Cauchy--Schwarz inequalities give
+\[
+       |\avg_x(gz)|^4\le \avg_x(|r|^2)^2\avg_x(|a|^4)\avg_x(z^4).
+\]
+Hence $\limsup_x|\avg_x(g)|^4\ll 1/s$ by subtracting the tested mean and dividing by $s$. Let $s$ tend to infinity. All tests in the applications are bounded for each fixed choice, so their additional finite omissions can be restored before taking limits.
+\end{proof}
+
+We use a fixed number of successive field changes. At each step, for any fixed earlier choices, there will be a family of Galois children $J_i/J$ of degrees $e_i$ which are jointly linearly disjoint over $J$, with $\sum_i1/e_i=\infty$. In particular disjointness here applies to the entire preceding compositum. This will follow from finite avoidance for bounded-degree choices and from ramification and Dirichlet's theorem for prime cyclotomic choices.
+
+\begin{lem}\label{down}
+If the mean of $g$ tends to zero on every such child, it tends to zero on the parent.
+\end{lem}
+\begin{proof}
+For an unramified place let $f_i$ be its Frobenius order in the $i$th group and put $X_i(v,k)={\bf1}_{f_i\mid k}$. The mean of $g$ on $J_i$ equals the mean of $e_iX_i g$ on $J$ with compatible omissions. Fix a finite set of children and put
+\[
+                p_i=1/e_i,\quad h=\sum_i X_i,\quad s=\sum_i p_i .
+\]
+The first condition in Lemma~\ref{discard} follows. For the other condition use Chebotarev in the compositum. For each finite set the limiting joint moments of the $X_i$ are those of independent Bernoulli variables of means $p_i$. Here only bounded field tests occur in the moments, so terms with $k\ge2$ are negligible by prime counting. Each centered variable has second and fourth moments at most $p_i$. In expanding the fourth power, indices occurring just once give zero. Therefore
+\[
+       \lim_x\avg_x((h-s)^4)
+        \le s+6\sum_{i<j}p_i p_j \le s+3s^2\le4s^3\qquad(s\ge1).
+\]
+The sizes $s$ can be arbitrarily large, proving the assertion.
+\end{proof}
+
+
+\subsection{What suffices at the last field}
+
+We record the required automorphic input. A cusp realizing a representation uses the following arithmetic convention. In rank $b$, the arithmetic parameter is that of the cusp twisted by $|\det|^{(1-b)/2}$. In particular induction from rank $b$ to rank $b'$ requires the correction $|\det|^{(b'-b)/2}$ on the automorphic induction. A subsequent unitary normalization divides arithmetic roots by the power dictated by the determinant.
+
+\begin{prop}\label{common}
+At the end of a tower of the kind just specified there is a field $Z$ with an infinite sequence of pure weight-zero polarized systems $S_j$ of fixed rank $d=16n$. At a common coefficient realization each $S_j$ and each tensor $A S_j,W S_j$ over $Z$ is strong and realized by a regular algebraic cusp. We use juxtaposition for tensor products. The systems $S_i S_j$ for $i\ne j$ are regular, pure and polarizable, totally odd, and strong at that realization.
+\end{prop}
+
+Assume Proposition~\ref{common}. Write $h_j=|t_{S_j}|^2$, so $0\le h_j\le d^2$. The unitary good traces of the three cusps are $t_{S_j},a t_{S_j},r t_{S_j}$ by the determinant normalization. Apply \eqref{pnt} to get
+\[
+         \avg_{Z,x}(h_j)\to1,\qquad
+         \avg_{Z,x}(g h_j)\to0,\qquad
+         \avg_{Z,x}(|r|^2 h_j)\to1.
+\]
+For the middle assertion the ranks $nd,2d$ differ, even with the finite twist. The last limit at just one $j$ implies
+\[
+                 \liminf_x\avg_{F,x}(|r|^2)
+                 \ge \frac{1}{[Z:F]\,d^2}>0.
+\]
+
+For $i\ne j$ we have $\avg_{Z,x}(h_i h_j)\to1$. Indeed apply \cite[Thm.~2.1]{PT} to the product. Its irreducibility at the chosen prime gives just one summand, realized over a Galois CM extension. Use solvable descent and the signed Brauer argument of Lemma~\ref{plane} on this product, with strength excluding finite self-twists. The tensor systems have all good power traces by compatibility.
+
+Take $h=\sum_{j=1}^s h_j$ for positive integers $s$. The off-diagonal terms in the second moment of $h-s$ tend to zero. On the diagonal use $h_j^2\le d^2h_j$ to obtain
+\[
+ \limsup_x\avg_{Z,x}((h-s)^2)\le sd^2,\qquad
+ \limsup_x\avg_{Z,x}((h-s)^4)\le s^3d^6
+\]
+by $|h-s|\le sd^2$. Lemmas~\ref{discard} and \ref{down} now give \eqref{mixedmean}. This proves Theorem~\ref{mixed} subject to Proposition~\ref{common}.
+
+\section{Two ordinary comparisons}\label{ordinary}
+
+We prove Proposition~\ref{common}. We use the construction of \cite[\S\S3--5]{Sieve} for the ordinary comparison and \cite[\S\S6--9]{Wedge} for the transfer. We specify the simultaneous choices, the changes for a system that is induced, and the common factor in detail.
+
+\subsection{Putting the plane in rank four}
+
+Choose a real quadratic field disjoint from the normal closure of $F$ and let $H$ be its compositum with $F$. At a representative $\tau$ of each conjugate pair of embeddings of $F$ write the plane jumps as $x<y$ and put $k=y-x$. Take an algebraic character $\chi$ of $H$ with jumps $0,2k$ at the two prolongations of $\tau$ and the negatives at their conjugates. These are allowed CM types of paired sum zero. In general the constant paired sum condition makes the monomial trivial on a sufficiently small congruence subgroup of units, which is real with real-subfield norm one. One extends across a finite ray class quotient by taking roots. Such characters are pure of the paired weight. Use
+\[
+       U_1=W,\qquad U_2=\Ind_{H/F}(A|_{G_H}\chi),
+       \qquad n_1=n,\quad n_2=4.
+\]
+This puts both ranks above two as required by \cite[\S4.1]{BCGNT}. The second list is $x,x+k,x+2k,x+3k$, reflected at the conjugate embedding. It passes by translating by $0,\ldots,k-1$ and decomposing the resulting $4k$ consecutive positions into four-term intervals.
+
+The induced system is regular and weakly compatible. At unramified places use the induction cycle formula, with roots taken through the residue degree. The roots therefore retain reciprocity and the strict normalized bound. At the coefficient prime away from fixed bad places the local induction is from unramified extensions and preserves crystallinity. The two conjugate inducing terms are distinguished on restriction to any finite extension by their labels, and each is strong at the primes under consideration. Thus $U_2$ is irreducible there. The same reasoning applies upon restriction to any fixed field linearly disjoint from $H$ over $F$. It does split over $H$.
+
+
+\subsection{Field choices and the marked prime}
+
+We use the bounded-degree choices proved in \cite[\S3]{Sieve}. Over $\Q$ these give totally real solvable Galois fields with prescribed normal local completions, cyclic totally real fields of fixed degree with prescribed splitting, and totally real Galois fields split at specified primes carrying points on smooth geometrically integral varieties with prescribed nonempty local opens there and at infinity. The bounds may depend on the varieties and the local data, but hold under arbitrary additional finite normal avoidance. In each use we include the normal closure of the current field and all relevant earlier finite data, including $H$. This gives the required joint disjointness by iteration with the previous choices as additional avoidance. The bounded-choice assertion is important here, since a sequence of unrelated large degrees could have convergent sum of reciprocals.
+
+Balance each block pattern by adjoining a disjoint reflection, so both orientations occur equally often. By disjoint repetitions choose an even $m$ so that each pattern uses $m/2$ lists of either orientation, simultaneously for all embeddings of both systems. It then uses $m$ intervals on the other side by cardinality. Put
+\[
+                  b=\max(n,4),\quad e=\operatorname{lcm}(n,4),
+                  \quad d=(2n_1)(2n_2)=16n .
+\]
+Take successively large distinct primes $l_1\equiv1\bmod 2e$ and $l_2$ with $N=l_1l_2>100b+100$ prime to $e$. Keep them away from the fixed bad primes and all ramification in the initial normal fields, including the coefficients, ground fields and $\Q(\zeta_{4e})$. Form $K=F(\zeta_{l_1},\zeta_{l_2})$. These are the two prime cyclotomic stages, using reduced progressions. At each stage the ramification at the new prime gives disjointness from all preceding composita. In particular $K$ is disjoint from $H$ over $F$.
+
+Fix an odd rational prime $u$ split completely in the normal closure of $KH$ and good for both systems. This is done before selecting $p$. At places above $u$ divide the arithmetic roots of either system by any $n_i$th root of its local determinant. The resulting numbers have absolute values strictly between $u^{-1/2}$ and $u^{1/2}$, by reciprocity and the strict bound. Hence no ratio within a system, even across places and choices of roots, is $u$. Exclude a finite set of $p$ so all numbers are units and these inequalities of algebraic numbers with $u$ persist as non-equalities on reduction. Also exclude $p=u$.
+
+Choose $p>N$ arbitrarily large, in particular
+\[
+                    p>2(d^3+2mbd+1),
+\]
+with arithmetic Frobenius at a chosen place equal to complex conjugation on the fixed normal ground and coefficient data including $\Q(\zeta_{4e})$, and
+\[
+                    \operatorname{ord}_{l_1}(p)=2e,\qquad
+                    p\equiv1\bmod l_2 .
+\]
+We require good reduction and the density-one strength conditions. Apply \cite[Prop.~5.3.2]{BLGGT} on the \emph{fixed} field $K$ for each restricted system as well. Both chosen members are irreducible there, so the reductions remain absolutely irreducible on $G_{K(\zeta_p)}$. All these conditions are compatible by Chebotarev and the disjointness at $l_1,l_2$. Choose the $p$-adic identification compatibly with the fixed complex realization.
+
+On the good coefficients, conjugation sends the $j$th elementary symmetric function to $q_v^{jw}$ times the $(n_i-j)$th divided by the last, by reciprocity. Thus the square of coefficient Frobenius fixes the residual polynomials. Finite-field descent gives residual models over $\F_{p^2}$, as in \cite[\S4]{Sieve}. For $i=1,2$ use the character root lemma of \cite[\S3]{Sieve} successively on
+\[
+                \delta_i=\br{\cp}^{\,n_i(n_i-1)/2}/\det\br{U_i}.
+\]
+After two bounded choices per root we are on a field $K_0$ with $\beta_i^{n_i}=\delta_i$. These residual characters take values in $\F_{p^{2e}}^\times$, since $n_i$ divides $1+p^2+\cdots+p^{2(e-1)}$ by $p\equiv-1\bmod e$. Denote their finite Teichm\"uller lifts by $\widetilde\beta_i$. All these changes preserve irreducibility on the cyclotomic kernel by avoidance of the normal residual fields and $\zeta_p$. The starting $K$ is unramified at $p$ and the changes preserve disjointness from $\Q(\zeta_p)$.
+
+\subsection{Two markings}
+
+Apply \cite[\S5]{Sieve} with the following common data. Use a prime $q>p$ congruent to $1\bmod 4N$ outside the ramification of the avoidance field, and the same rational elliptic curve $Y_0$ of that construction for both ranks. It has good reduction at $p$, good ordinary reduction at $q$, and retains special linear images at $7,q$ over the avoidance data, with the $q$-division field disjoint also after adding the $7$-division field. Include these fields in further avoidance.
+
+For each $n_i$ take the normalized Dwork family of \cite[\S4]{BCGNT} for $N$. Mark at $p$ with $\br{U_i}\beta_i$ and at $q$ with the reduction of $\operatorname{Sym}^{n_i-1}H^1(Y_0)$. The residue fields of the projector are $\F_{p^{2e}}$ and $\F_q$. In neither case does $-1$ belong to the residue Frobenius subgroup modulo $N$, by the condition at $l_2$. Thus the markings require only the prescribed determinants, now exactly the inverse cyclotomic powers of exponents $n_i(n_i-1)/2$. The two marked curves are smooth and geometrically irreducible by \cite[Prop.~4.4.2]{BCGNT}. Use their product, so no comparison between their geometric monodromy groups is necessary.
+
+As in \cite[\S5]{Sieve}, take normal local extensions containing integral ordinary good points with their markings at $p,q$, trivializing residual comparison locally at $q$. At additional bad primes of the original systems take good points, possible since these primes avoid $N$. Use the composita for both factors. First take one bounded totally real solvable Galois choice $P/\Q$ realizing these completions. Then apply the point assertion to the restriction of scalars of this product from $K_0P$ to $\Q$, with the specified open conditions and unrestricted points at infinity, where the factors are complex. This is another bounded choice. Write $B$ for the resulting CM field after compositum with $K_0P$.
+
+
+The proof of \cite[\S5]{Sieve} now applies separately to each point. The $7$-image gives modularity over $B^+$ by \cite[Thm.~4]{FLHS} and excludes CM. Use \cite[Thm.~A]{NT} and \cite[Prop.~6.5.13]{ACC} for the corresponding symmetric powers over $B$. At $q$ the residual special linear image gives absolute irreducibility on the cyclotomic kernel, adequacy for $q$ large, and a scalar outside that kernel by the determinant on the binary image. The scalar test here concerns the auxiliary prime $q$. It also gives decomposed genericity. Apply \cite[Thm.~3.2.1 and Lemma~5.1.4]{BCGNT} to the ordinary good fibres. Comparing attachments at good places gives ordinary crystalline $p$-adic representations $C_i$ with regular algebraic cusps over $B$. They satisfy, for $V_i=U_i|_{G_B}\widetilde\beta_i$,
+\[
+          \br{C_i}\simeq\br{V_i},\qquad
+          \br{V_i}|_{G_{B(\zeta_p)}}\ \text{absolutely irreducible}.
+\]
+The $\HT$ lists of $C_i$ are $0,\ldots,n_i-1$. The cusps are spherical above $p$ and ordinary by \cite[Lemma~5.18]{Mat} and \cite[Thm.~1.2.1]{AHTW}. The crystalline roots there are pure of weight $n_i-1$. Away from $p$ the Weil--Deligne parameters have this purity by the hypersurface weight-monodromy input of \cite[Rem.~2.27 and proof of Thm.~5.16]{Mat}. These statements use the same normalized geometric summands as in the single comparison.
+
+\subsection{A split test prime for the induced system}
+
+We verify the required decomposed genericity at $p$ without a scalar hypothesis on the reduction of an induced system. In the compositum of the initial normal fields, $K$, the original normal residual fields and $\Q(\zeta_p)$, prescribe the Frobenius of $u$. Prescribe the identity on the totally real Galois fields adjoined after $K$ up to $B$. These prescriptions agree by successive disjointness. Choose by Chebotarev a rational prime $u_0$ realizing this class and avoiding all ramification and bad places. It splits completely in $B$. At its places the original residual lists and mod $p$ residue sizes come from those at $u$, allowing conjugation of the place. Divide each original list by a root of its determinant as before. Passing from such a list to the corresponding $\br{V_i}$ list multiplies by a scalar whose $n_i$th power is $u_0^{n_i(n_i-1)/2}$ at every place. Thus ratios across places only introduce $n_i$th roots of unity, already allowed in choosing $p$. No ratio is $u_0$ modulo $p$. This also handles inverse ratios. The argument requires no advance prescription on $\beta_i$ at $u_0$.
+
+\section{Parallel inductions}\label{induct}
+
+The following choices implement the construction of \cite[\S7]{Wedge} with two ranks. The induction on each side has rank $2mn_i$ and the separate variable tensor has rank $d$.
+
+Let $\Sigma$ contain $p$ and all rational primes of ramification of the $V_i,C_i$, their inductions from $B$ to $B^+$ and the fixed ground fields, excluding $u_0$. Adjoin a disjoint imaginary quadratic field $I$ split at $\Sigma,u_0$, then a disjoint totally real solvable Galois extension $\mathcal P_1/\Q$ split at $u_0$. Set
+\[
+                   E=B^+ I \mathcal P_1,\qquad Z_0=BE .
+\]
+The extension $Z_0/E$ is quadratic. Its nonidentity element restricts to conjugation on $B$. Take the completions for $\mathcal P_1$ large enough to split $Z_0/E$ above $\Sigma$, trivialize all local residual data there, make the representations crystalline over $p$, and make inertia unipotent and the mod $p$ cyclotomic character trivial elsewhere in $\Sigma$. Require each $p$-adic completion of $E$ to have at least two embeddings. All places over $\Sigma$ split over $E^+$. We use the rank-$2n_i$ representations
+\[
+           R_i=(\Ind_{B/B^+}V_i)|_{G_E},\qquad
+           D_i=(\Ind_{B/B^+}C_i)|_{G_E}
+\]
+for their monodromy partitions. Each has equal partitions at conjugate places.
+
+Take $L,M$ over $E$ by adjoining separate disjoint totally real cyclic extensions of $\Q$ of degrees $m,d$ respectively, split at $\Sigma,u_0$. Keep all previous fields, the normal residual data, $H$ and $\Q(\zeta_p)$ in avoidance. In particular the three indices of degrees $2,m,d$ are independent over $E(\zeta_p)$ and the reductions $\br{V_i}$ stay irreducible on $G_{Z_0LM(\zeta_p)}$.
+
+Choose quadratic characters $\xi$ of $B$, $\eta_L$ of $L$ and $\eta_M$ of $M$, the latter two from their maximal real subfields. Make them trivial over $\Sigma,u_0$. Use three new rational primes split completely in all preceding normal fields. At the first prime ramify $\xi$ at one place of $B$ and keep it trivial at the conjugate. At the second ramify the character on $L^+$ at just one place and keep it trivial at the other places over that prime. Do the same at the third for $M^+$. Each character is trivial over the primes designated for the others. Weak approximation for square classes suffices. On restriction to $G_{Z_0LM(\zeta_p)}$, the two, $m$ and $d$ translates are distinguished on these three separate sets of inertia groups.
+
+
+\subsection{Jumps and local components}
+
+Over $Z_0L$ choose algebraic characters $\phi_i,\psi_i$ of common reduction $\br{\xi\eta_L}$ on this field. Use restrictions inside products and set
+\[
+         A'_i=\Ind_{Z_0L/E}(V_i\phi_i),\qquad
+         D'_i=\Ind_{Z_0L/E}(C_i\psi_i).
+\]
+Here $A'_i$ denotes an induction for either $i$, distinct from the original plane $A$. We prescribe the jumps so that $A'_i,D'_i$ have identical regular lists and become connected locally at each $p$-place after finite extension.
+
+Fix one place of each conjugate pair of $E$ over $p$. There are $2m$ split prolongations to $Z_0L$, half over either place of $Z_0$. Divide them into two groups with $m/2$ over each place in each group. Keep these groups fixed for the completion. For an embedding through this place the $V_i$-lists in a group are $m/2$ each of a list and its reflection about half the weight. This uses the action of $Z_0/E$ on $B$. Use the balanced pattern fixed earlier, and a translate entirely above it. At one embedding put the first group in the lower pattern, and the second in the upper pattern. Exchange them at a second embedding. At further embeddings use either assignment. The translations of the two orientations prescribe the jumps of $\phi_i$. The starts of the intervals in the same patterns prescribe the jumps of $\psi_i$. The patterns may depend on the embedding. At conjugate embeddings impose paired sums minus the weight of $U_i$ for $\phi_i$ and $-(n_i-1)$ for $\psi_i$. Both total lists are then negated at the conjugate embedding. Choose the algebraic characters as above away from $u_0$ and correct their reductions by finite Teichm\"uller twists, unramified there. The $D'_i$ are locally pure of weight zero away from $p$, and the determinants of $A'_i$ have weight zero.
+
+For each induction the two groups are actual local summands of dimension $h=mn_i$. Their assignment precludes interior integral contacts of the Newton polygon with the averaged Hodge polygon. Indeed after a field of crystallinity distribute the $k$ least slopes, $0<k<2h$, between the two groups. Weak admissibility bounds their sum below by the average of the sums of the least jumps with this allocation. Equality with the total Hodge bound requires the optimal allocation at every embedding, unique by regularity. At the two specified embeddings the required numbers from the first group are $\min(k,h)$ and $\max(0,k-h)$, which differ. The argument persists on enlarging the local fields and at conjugate places. Thus by the empty-contact case of \cite[Thm.~1.2]{DF} we have, after finite local restriction,
+\begin{equation}\label{connect}
+                           A'_i\sim D'_i
+\end{equation}
+on a common crystalline lifting component with the prescribed jumps. This is the contact comparison of \cite[\S6]{Wedge}. We use it before choosing varying tensor weights.
+
+\subsection{A sequence with one reduction}
+
+Choose an algebraic character over $M$ with jumps $0,\ldots,d-1$ on the $d$ prolongations of each chosen place over $p$, constant through any one prolongation, and negatives at conjugates. A positive power $\lambda$ can be taken with $\lambda\lambda^c=1$, $\br\lambda=1$, crystalline over $p$ and unramified elsewhere. Indeed the product before taking a power is finite, as are the unwanted inertial parts. Form
+\[
+                        T_j=\Ind_{M/E}(\eta_M\lambda^j).
+\]
+Use a subsequence of positive exponents with each gap larger than every earlier width and every spread of the fixed lists involved. The $T_j$ are ordinary by splitting and the prescribed common ordering at each place. Pairing corresponding induced lines with their conjugates gives a symmetric polarization with multiplier one on $G_E$, since $\eta_M^c=\eta_M$ and $\eta_M^2=1$.
+
+Over $Z_0$ the reductions of $C_i T_j$ are absolutely irreducible on the cyclotomic kernel. Over $E$ this holds also for the common reduction of $A'_i T_j,D'_i T_j$. Indeed after restriction to $G_{Z_0LM(\zeta_p)}$ each summand is irreducible, and distinct summands have different inertia at one of the three designated primes. Transitivity on the indices gives irreducibility, with only the degree-$d$ index needed for $C_iT_j$. The same reasoning treats $T_j$ itself. All additional residual characters used in these inductions are trivial over $u_0$, which splits in the inducing fields. Thus the ratio test there persists.
+
+Take one final bounded totally real solvable Galois choice $\mathcal P_2/\Q$ with splitting at $u_0$ and avoidance of the preceding normal fields including all residual data and the distinguishing characters. Write
+\[
+                        Y=E\mathcal P_2,\qquad Z=BY .
+\]
+At $\Sigma$ trivialize local reductions, kill finite inertia away from $p$, and ensure crystallinity and \eqref{connect} above $p$. At all other primes with new ramification split the inducing fields locally and kill the finite inertia. This needs only finitely many prescriptions independent of $j$ by the choice of $\lambda$. By \cite[\S1.4]{BLGGT} the connections persist. The global residual assertions persist by disjointness and $\zeta_p\notin Y,Z$. We retain the notation for all restrictions. Over $\Sigma$ away from $p$, monodromy of $A'_i$ is $m$ copies of that of $R_i$, and for $D'_i$ it is $m$ copies of that of $D_i$, by splitting and the absence of monodromy on characters.
+
+The tower for Lemma~\ref{down} ends at $Z$. After $B$ it adjoins just $I,\mathcal P_1,\mathcal P_2$ successively. The fields $H,L,M$ serve only in constructing or separating representations. The prescriptions for a new bounded choice can depend on every previous choice. During the variation of this choice the prescriptions remain fixed, as required in \S\ref{remove}.
+
+
+\section{One common factor from three lifts}\label{three}
+
+At each place above $\Sigma$ away from $p$ denote the nilpotent monodromy operators of $R_i,D_i$ by $P_i,Q_i$, respectively. For operators on separate spaces write
+\[
+                             P\boxplus Q=P\otimes1+1\otimes Q .
+\]
+Choose a fresh rational prime split completely in all fixed normal fields including the residual fields and $\Q(\zeta_p)$, outside all ramification and the prescribed sets. Use a place $v_*$ of $Y$ over it and its distinct conjugate. For each $j$ construct three ordinary polarized cuspidal lifts of $\br T_j$ over $Y$, of rank $d$ with the components of $T_j$ above $p$. Suppressing $j$, prescribe the following monodromy up to Jordan type.
+\[
+\begin{array}{llll}
+\toprule
+\text{Places}& S_0&S_1&S_2\\
+\midrule
+\text{Over }\Sigma\text{ away from }p&
+ Q_1\boxplus Q_2 & P_1\boxplus Q_2 & Q_1\boxplus P_2\\
+v_*,v_*^c & (d)&(d)&(d)\\
+\text{Others away from }p &0&0&0\\
+\bottomrule
+\end{array}
+\]
+Here $(d)$ means one full block.
+
+To justify the lifts, $T_j$ over $Y$ is realized by a polarizable ordinary cusp by cyclic induction with the arithmetic correction \cite[Prop.~5.5 and Cor.~5.19]{Mat}. It is spherical over $p$ by split induction and unramified away from $p$ by the local choices and polarized compatibility. Use \cite[Prop.~5.17]{Mat} three times with dimension parameter $d$, multiplier trivial, and prescribed set the places over $\Sigma$ and the extra pair. This set is stable under conjugation and split over $Y^+$. The cyclotomic irreducibility and size hypotheses were verified above. At $p$ take the original lift, with dual conjugate by the polarization. At each prescribed place away from $p$ the reduction and residual cyclotomic character are trivial. Choose an integral nilpotent Jordan matrix $N_0$ of the indicated type and take inertia $\exp(p\,t_p N_0)$ in a tame coordinate $t_p$. Take diagonal geometric Frobenius with successive powers of $q_v$ along a block inducing conjugation by $q_v^{-1}$ on $N_0$. This is an integral lift with trivial reduction since $p>d$ and $q_v\equiv1\bmod p$. Types agree at paired places. The unipotent inertia condition is retained on the lifting component used in the proof of the proposition. The resulting cusps are spherical at $p$, crystalline there and pure of weight zero by polarized compatibility \cite[Thm.~2.1.1]{BLGGT} and the multiplier.
+
+\subsection{Two transfers for each index}
+
+Over $Z$ realize $C_i T_j$ by solvable base change to $ZM$, twist by the inducing character and cyclic induction down to $Z$. The residual checks give irreducibility both on the inducing field and after induction. The spread and ordering conditions give regularity and ordinarity, using \cite[Prop.~6.5.13]{ACC}, \cite[Prop.~5.5, Lemma~5.18 and Cor.~5.19]{Mat} and \cite[Thm.~1.2.1]{AHTW}. Apply \cite[Thm.~4.56]{Mat} over $Z$ with empty comparison set, in the direction
+\[
+                          C_i T_j \ \longrightarrow\ C_i S_i .
+\]
+Both have the same reduction. The target is ordinary by the separated blocks of jumps in one order at each place. Here and below, the residual cyclotomic irreducibility implies adequacy by the choice of $p$ and \cite[Prop.~4.11]{Mat}. We have finite ramification, exclusion of $\zeta_p$, and decomposed genericity at $u_0$. No monodromy agreement is used in this ordinary step.
+
+The resulting cusp is spherical over $p$. The crystalline roots of $C_i$ are pure by good reduction and those of $S_i$ by polarized comparison with its spherical cusp, checking the latter's good roots also at another coefficient prime. Thus all products at each fixed place have one absolute value. By \cite[Thm.~1.2.1]{AHTW} the Weil support is unramified with no ratio equal to the residue size, forcing zero monodromy.
+
+Next over $Y$ compare
+\begin{equation}\label{transfer}
+                        D'_i S_i\ \longrightarrow\ A'_i S_0 .
+\end{equation}
+The left side is automorphic by solvable change of $C_i S_i$ to $ZL$, twisting by $\psi_i$ and induction to $Y$. The induction is irreducible by reduction, hence so is the inducing representation. Regularity follows from the gaps, and sphericity above $p$ follows by split induction and crystallinity of the twist there. The left side is pure in the Weil--Deligne sense away from $p$ by purity of the factors and the constant weight correction. Hence it has full local comparison there by \cite[Prop.~2.26]{Mat}.
+
+The reductions agree and the same residual and field hypotheses hold for \eqref{transfer}. At $p$ use \eqref{connect} and $S_i\sim T_j\sim S_0$ with tensor preservation of connections \cite[\S1.4]{BLGGT}. More explicitly both polarized lifts use the component containing the ordinary crystalline point $T_j$ with distinct ordered weights, and the tensor lists are regular. Over $\Sigma$ away from $p$, compare the following pairs of operators with multiplicity $m$.
+\begin{align*}
+ Q_1\boxplus(P_1\boxplus Q_2)&\ \simeq\ P_1\boxplus(Q_1\boxplus Q_2),\\
+ Q_2\boxplus(Q_1\boxplus P_2)&\ \simeq\ P_2\boxplus(Q_1\boxplus Q_2).
+\end{align*}
+Exchange the first two coordinates in the first line and the outer two in the second. These conjugacies give equality of monodromy types in both comparisons with the very same $S_0$. At the new pair there are $2mn_i$ copies of the full block on both sides, and there is no other monodromy. Thus \cite[Thm.~4.52]{Mat} gives a regular algebraic cusp for $A'_i S_0$ for each $i$.
+
+
+\section{Separation and independence}\label{sep}
+
+By abelian induction from $ZL/Y$, the attachment $A'_i S_0$ has the self-twists of this extension. Separate it successively along a tower of prime cyclic steps by \cite[Lemma~5.2]{Mat}, using strong multiplicity one and cyclic base change \cite{AC}. Indeed at each step restriction of the induced representation is the sum of the conjugate inductions with that step removed. They are irreducible and distinct by irreducibility of the original induction. The automorphic self-twist yields a sum of conjugate cusps of those dimensions. Their attachments, with the rank correction, sum to this restriction by good comparison, so each accounts for one entire inducing term. The weights are regular subsets of the original lists. Over $ZL$ this gives $V_i\phi_i S_0$. Untwist $\phi_i$ and $\widetilde\beta_i$ and descend to $Z$ with the actual representation $U_i S_0$ by \cite[Prop.~6.5.13(2)]{ACC}. Its restriction upstairs is irreducible, as just seen.
+
+For $i=2$ use the quadratic extension $ZH/Z$. It still has degree two by avoidance, and $U_2 S_0$ is induced from $A\chi S_0$ there. Apply the same separation to this irreducible induction, remove $\chi$ and descend $A S_0$ by the same proposition. This gives the required two cusps over $Z$. Write $S_j=S_{0,j}|_{G_Z}$, varying the exponent.
+
+We recall the independence argument of \cite[\S9]{Wedge} with the additional plane. Over $Y$ the auxiliary lift is irreducible by reduction. On every open subgroup the restriction is semisimple, and the unipotent at the extra place retains a single full block. It cannot preserve a semisimple direct sum of two or more nonzero summands. This proves strength, also over $Z$.
+
+The connected derived image of $S_j$ is simple up to central isogeny. Otherwise on a simply connected cover the irreducible action factors as a tensor of two nontrivial actions of dimensions $c_1,c_2>1$. The logarithm of the unipotent lies in the derived Lie algebra since a torus has no nonidentity unipotents. On the tensor it is a sum of commuting nilpotents on the two factors, with index at most $c_1+c_2-1<c_1c_2$ by the binomial formula. This contradicts the full block. In the joint connected image with $A$ or $W$, the kernel of projection to the original representation contains the one-parameter unipotent subgroup just used, since the original representation is unramified there. By normality and simplicity its image on the second factor contains the whole second derived group. This gives strength of both tensors by strength of the original members.
+
+For $i\ne j$, a proper subdirect product on the derived Lie algebras for $S_i,S_j$ would be a graph of an isomorphism. Use the Hodge--Tate operator in the joint algebraic Lie algebra at one labelled embedding by Sen's theorem. The adjoint actions in this graph would have identical spectra. Those spectra lie in the respective differences of jumps by the inclusion into endomorphisms. Each has a nonzero eigenvalue since the operator with distinct jumps cannot be central in the connected irreducible action. But the minimum gap for the later list exceeds the full earlier width. Hence the derived actions are independent. The products are strong and the sum lists regular.
+
+Finally the $S_j$ are members of pure regular polarized systems by \cite[Thm.~2.1.1]{BLGGT} and restriction. Their symmetric conjugate pairings tensor to symmetric conjugate pairings. In the CM convention one takes the multiplier extension negative on complex conjugations for total oddness, adjusting by the quadratic character of the CM field over its real subfield as needed. The products are pure of weight zero. This proves Proposition~\ref{common} and finishes the analytic assertions. \hfill$\square$
+
+
+\section{Proof of the rectangle test}
+
+Reflection is a translate for $R=\{0,a,b,a+b\}$. Write $[s,t)$ for the integers from $s$ through $t-1$. The following sets of shifts give the positive cases. The right column lists the union as intervals with lengths divisible by four.
+\begin{center}
+\begin{tabular}{@{}lll@{}}
+\toprule
+Condition&Shifts&Union\\
+\midrule
+$b=2a$ & $[0,a)$ & $[0,4a)$\\
+$a=1,\ b\ge4$ & $\{0,2\}$ & $[0,4)\cup[b,b+4)$\\
+$a=2,\ b\ge4$ & $\{0,1\}$ & $[0,4)\cup[b,b+4)$\\
+$a=3,\ b\ge12$ & $[0,3)\cup[6,9)$ & $[0,12)\cup[b,b+12)$\\
+$a\ge4,\ b\ge a+4$ & $[0,4)$ & $\bigcup_{r\in R}[r,r+4)$\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+Normalize the first occupied position to zero. Each side must start a copy there. If $a\ge4$, coverage of $1,2,3$ by the interval starting at zero forces starts of translates at $1,2,3$ as well. If $1\le b-a\le3$, the translate starting at $b-a$ then hits $b$, already covered from zero.
+
+There are nine other obstructions. Let $T_j,U_j$ be indicators of starts of translates and intervals, respectively, and set them to zero for negative subscripts. At each position $j>0$ compute
+\[
+           f=T_{j-a}+T_{j-b}+T_{j-a-b},\qquad
+           g=U_{j-1}+U_{j-2}+U_{j-3}.
+\]
+Reject a history if either exceeds one. Otherwise one can occupy the position by setting $(T_j,U_j)=(1-f,1-g)$. Only if $f=g=0$ can one also leave it empty, with both indicators zero. Starting with $T_0=U_0=1$, no histories survive through the indicated positions.
+\[
+\begin{array}{c|rrrrrrrrr}
+(a,b)&(1,3)&(2,3)&(3,4)&(3,5)&(3,7)&(3,8)&(3,9)&(3,10)&(3,11)\\
+\hline
+j&3&3&4&5&9&9&9&10&39
+\end{array}
+\]
+The recurrence is necessary even for an infinite continuation. The finite reductions in \texttt{WedgeStop.lean} and \texttt{MixedShort.lean} verify the table. The constructions and exclusions exhaust all possibilities, proving Proposition~\ref{rectangle}. \hfill$\square$
+
+\section{Scope and review}
+
+The Lean proofs include the analytic contradiction from explicit bounds and a family of tests, the independent fourth-moment inequality with its moment hypotheses, the two matrix permutations for rank six, and the complete symmetric classification in the sequence model. These checks do not establish the existence of the auxiliary cusps or the prime number theorems.
+
+The rank-six application depends on the partition results in \cite{Six,Sixfold}. The additional exterior-cube test uses \cite{Pole}. The mixed-moment proof particularly requires the bounded choices of \cite{Sieve}, the simultaneous ordinary comparison, the contact theorem \cite{DF}, the prescribed monodromy lifts and both distinct transfer theorems of \cite{Mat}. Independent checks of these points would be valuable. The argument leaves the nonpassing lists with an exterior collision unresolved and says nothing new here about cusps with an ordinary multiplier.
+
+\small
+\begin{thebibliography}{BCGNT}
+\bibitem[AC]{AC} J. Arthur and L. Clozel, \emph{Simple algebras, base change, and the advanced theory of the trace formula}, Annals of Mathematics Studies 120 (1989).
+\bibitem[ACC]{ACC} P. Allen et al., \href{https://arxiv.org/abs/1812.09999v2}{Potential automorphy over CM fields}, Ann. of Math. 197 (2023), 897--1113.
+\bibitem[AHTW]{AHTW} L. A'Campo, B. Hevesi, J. Thorne and D. Whitmore, \href{https://arxiv.org/abs/2607.11763v1}{Local-global compatibility of automorphic Galois representations over CM fields at $p$}, preprint (2026).
+\bibitem[BCGNT]{BCGNT} G. Boxer, F. Calegari, T. Gee, J. Newton and J. Thorne, \href{https://doi.org/10.1017/fmp.2024.29}{The Ramanujan and Sato--Tate conjectures for Bianchi modular forms}, Forum Math. Pi 13 (2025), e10.
+\bibitem[BLGGT]{BLGGT} T. Barnet-Lamb, T. Gee, D. Geraghty and R. Taylor, \href{https://arxiv.org/abs/1010.2561v4}{Potential automorphy and change of weight}, Ann. of Math. 179 (2014), 501--609.
+\bibitem[Clo]{Clo} L. Clozel, Motifs et formes automorphes, in \emph{Automorphic Forms, Shimura Varieties, and $L$-Functions}, vol.~I, Perspectives in Math. 10 (1990), 77--159.
+\bibitem[Co]{Co} J. W. Cogdell, \href{https://people.math.osu.edu/cogdell.1/pcmi-www.pdf}{$L$-functions and converse theorems for $\GL_n$}, IAS/Park City Math. Series 12 (2007), 97--177.
+\bibitem[DF]{DF} L. Dieulefait and N. Freitas, \href{https://hexagonmath.org/pdf/2612.04350v1}{Potentially crystalline representations are potentially diagonalizable}, preprint (December 2026).
+\bibitem[FLHS]{FLHS} N. Freitas, B. V. Le Hung and S. Siksek, \href{https://arxiv.org/abs/1310.7088v4}{Elliptic curves over real quadratic fields are modular}, Invent. Math. 201 (2015), 159--206. Numbering in version 4.
+\bibitem[GJ]{GJ} S. Gelbart and H. Jacquet, \href{https://archive.numdam.org/articles/10.24033/asens.1355/}{A relation between automorphic representations of $\GL(2)$ and $\GL(3)$}, Ann. Sci. \'Ecole Norm. Sup. (4) 11 (1978), 471--542.
+\bibitem[JS]{JS} H. Jacquet and J. Shalika, On Euler products and the classification of automorphic representations I, II, Amer. J. Math. 103 (1981), 499--558 and 777--815.
+\bibitem[Mat]{Mat} K. Matsumoto, \href{https://arxiv.org/abs/2312.01551v3}{On the potential automorphy and the local-global compatibility for the monodromy operators at $p\ne l$ over CM fields}, version 3 (29 November 2025).
+\bibitem[NT]{NT} J. Newton and J. Thorne, \href{https://arxiv.org/abs/2212.03595v2}{Symmetric power functoriality for Hilbert modular forms}, Ann. of Math. 203 (2026), 283--347.
+\bibitem[PT]{PT} S. Patrikis and R. Taylor, \href{https://arxiv.org/abs/1307.1640}{Automorphy and irreducibility of some $l$-adic representations}, Compos. Math. 151 (2015), 207--229.
+\bibitem[Po]{Pole} \href{https://github.com/arhancanli/langlands-research/blob/011a283/claims/polebound.pdf}{Exterior cubes after potential automorphy}, companion research draft (23 December 2026).
+\bibitem[Sieve]{Sieve} \href{https://github.com/arhancanli/langlands-research/blob/177bd40/claims/sieve.pdf}{Frobenius moments from automorphic tensor products}, companion research draft (22 December 2026).
+\bibitem[Six]{Six} D. Goel, \href{https://github.com/david44hello/paper_rank6-big-image/blob/37a75ef339e4e28f9e7a7f005ca8f3fec60d9c91/paper/rank6_big_image_v1.pdf}{Exterior cubes break the rank-six Galois irreducibility barrier}, preprint, version 1 (2026).
+\bibitem[Ir]{Sixfold} \href{https://github.com/arhancanli/langlands-research/blob/69f4661/claims/sixfold.pdf}{Irreducibility tests in rank six}, companion research draft (23 December 2026).
+\bibitem[W]{Wedge} \href{https://github.com/arhancanli/langlands-research/blob/49e00c4/claims/wedge.pdf}{The exterior-square test in rank five}, companion research draft (23 December 2026).
+\end{thebibliography}
+\end{document}

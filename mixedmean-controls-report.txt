@@ -1,0 +1,5 @@
+Rectangles through step 120, 6786 constructions and 354 obstructions
+Real six-jump lists, 10000 passing examples and the B=4 boundary
+Independent field-test models, 126 exact fourth moments and a pairwise-only counterexample
+Tensor permutations, 43360 basis and power comparisons including unequal ranks
+Unramified residue degrees, 48100 log-weight comparisons
