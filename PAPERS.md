@@ -15,6 +15,8 @@ The prescription paper treats arbitrary fixed number fields and function fields.
 
 ## Number fields
 
+[Solvable induction in rank six](claims/angles.pdf) proposes a Frobenius class criterion for jointly regular induction over solvable extensions. In rank six it includes nonnormal prime degrees and three other group or coefficient conditions.
+
 [A mixed moment in rank six](claims/mixedmean.pdf) proposes a common auxiliary factor for a plane and a larger summand. It gives a mixed-moment test for irreducibility and classifies all symmetric four-element block patterns, including half-integral centers.
 
 [Exterior cubes after potential automorphy](claims/polebound.pdf) proposes a cyclic character bound on pole orders when only a Galois extension carries a cusp. For a plane plus a four in rank six without an ordinary multiplier, the exterior cube of the exterior square would have a pole. The proposed argument excludes this whenever the four has distinct pair sums at every embedding.
@@ -51,6 +53,7 @@ The prescription paper treats arbitrary fixed number fields and function fields.
 
 | Manuscript | Pages | Source | Review | Lean |
 |---|---:|---|---|---|
+| [Solvable induction in rank six](claims/angles.pdf) | 11 | [TeX](claims/angles.tex) | [Guide](claims/20261223-angles.md) | [Theorems](angles.roots) |
 | [A mixed moment in rank six](claims/mixedmean.pdf) | 15 | [TeX](claims/mixedmean.tex) | [Guide](claims/20261223-mixedmean.md) | [Theorems](mixedmean.roots) |
 | [Exterior cubes after potential automorphy](claims/polebound.pdf) | 9 | [TeX](claims/polebound.tex) | [Guide](claims/20261223-polebound.md) | [Theorems](polebound.roots) |
 | [Irreducibility tests in rank six](claims/sixfold.pdf) | 13 | [TeX](claims/sixfold.tex) | [Guide](claims/20261223-sixfold.md) | [Theorems](sixfold.roots) |

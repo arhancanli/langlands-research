@@ -1,8 +1,10 @@
-# Langlands status, 23 December 2026, 07:00 Dubai
+# Langlands status, 23 December 2026, 07:37 Dubai
 
 These notes distinguish research proposals from formally replayed results. See [the research scope](PROGRAM.md) and the [arithmetic literature updates](GLOBAL.md).
 
 ## New candidates for review
+
+[Solvable induction in rank six](claims/20261223-angles.md) proposes strong automorphic induction under joint regularity through input rank five and four families in rank six, including abelian translations with nilpotent stabilizer. The argument detects relative twists by conditional second moments.
 
 [A mixed moment in rank six](claims/20261223-mixedmean.md) proposes mixed orthogonality for a plane and a larger system satisfying a block condition. In rank six without an ordinary multiplier it gives a second obstruction to a plane and a four. The totally real examples include jumps 0, 1, 2, B, B+1, B+2 for B at least five.
 

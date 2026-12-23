@@ -1,0 +1,6 @@
+GL2 over three elements, 48 matrices. All 24 negative-determinant traces vanish.
+Cyclic translation groups, 3044 automorphisms including 1160 proper nonzero stable images
+Two-dimensional finite vector spaces, 2550 cyclic actions
+S4 coset checks for transitive V4 and A4
+Weight vectors, 2716 midpoint checks with repeats
+Rational two-class distributions, 30603 angular bounds
