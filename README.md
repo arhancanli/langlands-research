@@ -6,6 +6,8 @@ Research drafts, Lean 4 proofs and reproducible calculations on local converse t
 
 ## Main results under review
 
+[Inseparability of the principal coadjoint flag](claims/20261223-pinning.md) proposes a calculation of the principal flag stabilizer for smooth centre in every characteristic. It gives a finite jet criterion, the exact dimension difference on the canonical family, and a test function for all types. A Hecke support estimate remains open.
+
 [Strong induction through rank six](claims/20261223-twists.md) proposes strong automorphic induction under joint regularity through input rank six for every intermediate field of a solvable Galois extension of totally real or CM fields. It removes the group and coefficient restrictions in the previous rank-six draft. A second theorem reduces the general cuspidal-top case over imaginary CM fields to separating twists.
 
 [Solvable induction in rank six](claims/20261223-angles.md) proposes strong automorphic induction under joint regularity through input rank five and four families in rank six, including abelian translations with nilpotent stabilizer. The argument detects relative twists by conditional second moments.
@@ -104,6 +106,7 @@ For split odd orthogonal and symplectic groups, the [all-ranks draft](claims/dis
 
 | Question | Manuscript | Evidence and open steps |
 |---|---|---|
+| Function fields | [The principal flag in all characteristics](claims/pinning.pdf) | [Review guide](claims/20261223-pinning.md) |
 | Number fields | [Strong induction through rank six](claims/twists.pdf) | [Review guide](claims/20261223-twists.md) |
 | Number fields | [Solvable induction and relative twists](claims/angles.pdf) | [Review guide](claims/20261223-angles.md) |
 | Number fields | [A plane and a four with a common tensor factor](claims/mixedmean.pdf) | [Review guide](claims/20261223-mixedmean.md) |
@@ -189,7 +192,7 @@ lake exe cache get
 python3 -I verify.py -j 2
 ```
 
-The [combined Lean report](lean-report.txt) records 2,933 selected theorems and 87,810 distinct declarations in their dependency closure, replayed together.
+The [combined Lean report](lean-report.txt) records 2,953 selected theorems and 87,844 distinct declarations in their dependency closure, replayed together.
 
 
 The [combined Python output](python-report.txt) records the numerical and exact examples. Run `shasum -a 256 -c SHA256SUMS` from the project root to check the research files against this snapshot.

@@ -1,0 +1,833 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=29mm,top=27mm,bottom=27mm,headheight=14pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs,xcolor,fancyhdr,microtype,enumitem}
+\definecolor{ink}{HTML}{172940}
+\definecolor{teal}{HTML}{086A68}
+\usepackage[colorlinks=true,linkcolor=teal,urlcolor=teal,citecolor=teal,pdftitle={Inseparability of the principal coadjoint flag},pdfauthor={Research draft}]{hyperref}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\footnotesize\color{teal}\textsc{Langlands research}\enspace / \enspace Function fields}
+\fancyhead[R]{\footnotesize\color{ink}Review draft \enspace 23 December 2026}
+\fancyfoot[L]{\footnotesize\color{ink}Inseparability of the principal coadjoint flag}
+\fancyfoot[R]{\footnotesize\color{ink}\thepage}
+\renewcommand{\headrulewidth}{0.35pt}
+\setlength{\parskip}{3pt}
+\setlength{\parindent}{1em}
+\setlist{itemsep=3pt,topsep=4pt,leftmargin=1.6em}
+\setlength{\emergencystretch}{1.8em}
+\allowdisplaybreaks[2]
+\newtheorem{thm}{Theorem}
+\newtheorem{lem}[thm]{Lemma}
+\newtheorem{cor}[thm]{Corollary}
+\newtheorem{prop}[thm]{Proposition}
+\newcommand{\A}{\mathbb A}
+\newcommand{\C}{\mathbb C}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\OO}{\mathcal O}
+\newcommand{\GL}{\mathrm{GL}}
+\newcommand{\authnote}[1]{{\small\noindent\color{teal}#1\par}}
+\newcommand{\F}{\mathbb F}
+\newcommand{\SL}{\mathrm{SL}}
+\newcommand{\SO}{\mathrm{SO}}
+\newcommand{\Sp}{\mathrm{Sp}}
+\newcommand{\cusp}{\mathrm{cusp}}
+\newcommand{\disc}{\mathrm{disc}}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\LL}{\mathcal L}
+\newcommand{\bC}{\mathcal C}
+\newcommand{\U}{\mathbb U}
+\newcommand{\Spec}{\operatorname{Spec}}
+\newcommand{\Hom}{\operatorname{Hom}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\rank}{\operatorname{rk}}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\cO}{\mathcal O}
+\newcommand{\inv}{^{-1}}
+\newcommand{\mt}{\mathfrak m}
+\newcommand{\Frob}{\operatorname{Frob}}
+\newcommand{\ch}{\operatorname{ch}}
+\newcommand{\Tr}{\operatorname{tr}}
+\newcommand{\vol}{\operatorname{vol}}
+\newcommand{\wh}{\widehat}
+\begin{document}
+\begin{center}
+{\Large\bfseries\color{ink}Inseparability of the principal coadjoint flag\par}
+\medskip
+{\small\color{teal}The stabilizer in the positive radical and the size of the global obstruction}
+\end{center}
+\authnote{Research draft for independent review, 23 December 2026.}
+\newcommand{\fg}{\mathfrak g}
+\newcommand{\fb}{\mathfrak b}
+\newcommand{\cE}{\mathcal E}
+\newcommand{\cB}{\mathcal B}
+\newcommand{\cN}{\mathcal N}
+\newcommand{\cD}{\mathcal D}
+\newcommand{\wt}{\mathrm{wt}}
+\newcommand{\im}{\operatorname{im}}
+\newcommand{\Lie}{\operatorname{Lie}}
+\newcommand{\htg}{\operatorname{ht}}
+\newcommand{\coker}{\operatorname{coker}}
+\newcommand{\red}{\mathrm{red}}
+\newcommand{\QQ}{\overline{\mathbb Q}}
+\newcommand{\Bun}{\operatorname{Bun}}
+\newcommand{\Ad}{\operatorname{Ad}}
+
+\begin{abstract}
+For the pinned principal coadjoint vector we compute the full
+finite stabilizer in the opposite unipotent radical as a graded
+scheme. Its coordinates can require arbitrarily high Frobenius
+powers in the classical series. We compute exactly the difference
+between two spaces of fields on the canonical bundle, according
+as the annihilated flag is required over a geometric point or over
+the function field. We give a finite jet test for the second
+condition and a simultaneous choice of test function for the
+specialization problem in every characteristic. The outstanding
+sheaf implication concerns which of these jets must lift.
+\end{abstract}
+
+\section{The weights}
+Let $k$ be algebraically closed of characteristic $p>0$.
+Let $G$ be connected reductive with smooth centre. Work first
+with one irreducible root system. Write $U$ for the positive
+unipotent radical, $B^-$ for the negative Borel,
+$\fg_i$ for the height spaces of the Lie algebra with
+$\fg_0$ the Lie torus, $n_i=\dim\fg_i$ for $i>0$, and
+$h=1+\max_{\alpha>0}\htg(\alpha)$. Take Chevalley
+coordinates and put
+\[
+   \xi=\sum_{\alpha\ {\rm simple}}e_\alpha^*,\quad
+   H=\operatorname{Stab}_U(\xi),\quad
+   O=(U\cdot\xi)_{\red},
+\]
+\[
+   V_i=\fg_{1-i}^*,\quad
+   b_i:\fg_i\longrightarrow V_i,\quad
+   b_i(v)(w)=\xi([v,w]).
+\]
+We use the height grading on $U$. On $O$ scale covectors with
+an extra factor of weight one, fixing $\xi$. The map
+$u\mapsto u\xi-\xi$ has values in $\bigoplus_{i=1}^h V_i$
+with weights $i$. At weight $i$ its linear part is $\pm b_i$,
+and all nonlinear terms use smaller heights.
+
+\begin{thm}\label{weights}
+Let $J=\{j>0:\ker b_j\ne0\}$. For each $j\in J$ there is
+one kernel dimension. The following list specifies pairs
+$(j,m_j)$, with $m_j=j q_j$ and $q_j$ a positive power of $p$
+strictly greater than one.
+\begin{enumerate}
+\item In types $C_n,D_{n+1}$ at two, $n\ge3$, take all odd
+$3\le j\le n$ and double $j$ until it first exceeds $n$.
+The result is $m_j$.
+\item For the exceptional types the nonempty lists are
+\[
+\begin{array}{c|c|l}
+G&p&(j,m_j)\\ \hline
+ G_2&2&(3,6)\\
+ F_4,E_6&2&(3,6)\\
+ F_4,E_6,E_7&3&(4,12)\\
+ E_7&2&(3,6),(5,10),(9,18)\\
+ E_8&2&(3,24),(5,20),(9,18),(15,30)\\
+ E_8&3&(4,12),(10,30)\\
+ E_8&5&(6,30)
+\end{array}
+\]
+\item In every other case the list is empty.
+\end{enumerate}
+There are equivariant polynomial arcs $a_j:\A^1\to U$
+with argument of weight $j$ such that multiplication in
+a fixed order gives an isomorphism of pointed graded schemes
+\begin{equation}\label{stab}
+          \prod_{j\in J}\Spec k[z_j]/(z_j^{q_j})
+                         \ \xrightarrow{\ \sim\ }\ H .
+\end{equation}
+The assertion concerns the underlying scheme with action.
+We need no direct product law on $H$.
+The orbit $O$ is an affine space with multiplicity
+\begin{equation}\label{mult}
+                 n_i-{\bf1}_{i\in J}
+                            +{\bf1}_{i\in\{m_j:j\in J\}}
+\end{equation}
+at weight $i$. The quotient map $U\to O$ is finite flat
+radicial. The least Frobenius power on $U$ factoring
+through it is $Q=\max(\{1\}\cup\{q_j:j\in J\})$.
+\end{thm}
+
+The smooth centre assumption is relevant at $i=1$.
+For instance the list should not be used unchanged for
+$\SL_2$ in characteristic two.
+For several components the positive radicals commute,
+the weight-one map is injective on their sum and the
+calculations at weights above one are separate.
+
+We explain the application. For a curve of genus $g\ge2$
+the excess in the canonical vertical family due to the
+field of definition of the flag will be exactly
+\[
+                    2(g-1)\sum_{j\in J}(m_j-j).
+\]
+For $E_8$ at two this gives $120(g-1)$, with flag
+jets of length eight. For $C_4$ at two the jump occurs
+at six while the highest test has weight eight.
+Section~\ref{application} identifies a sufficient extra
+support estimate for the unramified restricted geometric
+Langlands question. We prove the algebraic and test-function
+parts of that reduction. We do not assert the estimate for
+arbitrary Hecke kernels.
+
+\section{Finding the first nonzero terms}\label{find}
+In this section assume all defective heights are prime to
+$p$, with nullity one. They will be verified in
+Section~\ref{roots}. No two indices $j$ in this set have
+a common positive multiple obtained from each by powers
+of $p$.
+
+Write $F_i$ for the component of $u\xi-\xi$ of weight $i$.
+The morphism $U\to O$ is one-to-one on geometric points.
+Indeed $\xi$ kills the Lie algebra of a unique Borel.
+For a translate of $B^-$ this follows from Bruhat decomposition,
+since a different Weyl translate contains a simple positive
+root space and $B^-$ preserves nonvanishing of the simple
+coefficients. Thus a geometric point of $H$ belongs to
+$U\cap B^-$.
+
+\begin{lem}\label{first}
+There are distinct integers $m_j\le h$ and equivariant
+arcs $a_j(z)$ with derivative spanning $\ker b_j$ such that
+\begin{equation}\label{firstterm}
+ F_i(a_j(z))=0\quad (i<m_j),\qquad
+ F_{m_j}(a_j(z))=\eta_j z^{q_j},
+ \quad \eta_j\notin\im b_{m_j}.
+\end{equation}
+Here $m_j=j q_j$ and $q_j\in\{p,p^2,\ldots\}$.
+If an equivariant arc of argument weight $j\in J$ has
+nonzero derivative and satisfies the vanishing and leading term
+of \eqref{firstterm} at a weight $m=j p^r$ with $r\ge1$ and nonzero
+projection to $\coker b_m$, then $m=m_j$.
+\end{lem}
+
+\begin{proof}
+Solve the equations in increasing order. For precision let
+$K_{i-1}$ be the reduced subgroup of $U$ killing the change
+in all weights below $i$. This is a subgroup because the
+action on differences is triangular, acting identically
+on each graded piece and increasing index in the error terms.
+In particular $F_i$ on $K_{i-1}$ is an additive homomorphism.
+It induces a homomorphism
+\[
+          \delta_i:K_{i-1}\longrightarrow V_i/\im b_i
+\]
+vanishing on the subgroup $U_{\ge i}$ of root coordinates of
+height at least $i$.
+
+We maintain polynomial coordinates on $K_{i-1}$ given by
+a product of one arc for each still active $j<i$ in $J$,
+and $U_{\ge i}$, ordered with the arcs in increasing $j$.
+Here a new $j$ becomes active after imposing the equation
+at $j$. Its initial arc is a product in roots of height $j$
+with the chosen kernel vector. An arc is removed when its
+first obstruction has been found. These products give
+coordinates whenever they give all the points, since one
+can read the parameters successively in the leading root
+spaces and divide out their arcs. All these operations
+are homogeneous polynomials. Initially the assertion just
+uses $U$ itself.
+
+If $\delta_i$ is nonzero choose the \emph{largest} active
+$j$ on whose arc it is nonzero. On that arc it is
+$\bar\eta z^{i/j}$ by weights, with $i/j$ integral. This is
+additive in $z$. Indeed multiplication of two points on the
+arc adds their leading parameters, with the error in active
+arcs of strictly greater height and $U_{\ge i}$. Their
+images vanish. Hence $i/j$ is a power of $p$ by the
+binomial formula. It exceeds one.
+
+The image is contained in $k\bar\eta$. Otherwise quotient
+by this line and repeat the largest-index argument. Two
+distinct active indices would reach $i$ by powers of $p$.
+For a smaller index $l$ with nonzero image one has $l\mid i$
+and therefore $l\mid j$. Multiply its arc by the $j$-arc
+with argument $c z^{j/l}$, choosing $c$ to cancel the
+image. This is possible over $k$, preserves lower
+equations, and leaves the derivative unchanged.
+The products still parametrize the group. In fact the
+successive leading coordinates give the same elimination
+algorithm, since each change is by terms of greater height.
+Record $m_j=i$ and keep the $j$-arc in its present form
+for \eqref{firstterm}. For the kernel of $\delta_i$ on
+geometric points drop precisely that arc.
+
+Now, whether or not $\delta_i$ was zero, on each remaining
+arc correct the value in $\im b_i$ by root coordinates
+of height $i$. A nonzero correction for argument weight
+$l$ has power $i/l$. At height $i$ itself the remaining
+choices are just $\ker b_i$. Introduce the new arc if
+needed. This proves the coordinate assertion at the
+next step, since the unipotent coordinates of height above
+$i$ are free. The description on geometric points suffices
+for reduced subgroups and the inverse polynomial operations
+just given. At $i=h$ the group $U_{\ge h}$ is trivial.
+There can be no active parameters left by uniqueness of
+the geometric stabilizer point.
+
+For the last assertion, an arc with nonzero derivative
+at $j$ staying in $K_{m-1}$ requires that $j$ be active
+there, by the leading coordinates. When $m$ is reached
+a nonzero projected term uses the unique obstructed
+index $l$, so $m/l$ is a power of $p$. Since $m/j$ is also a power of $p$ this forces $l=j$.
+\end{proof}
+
+\begin{lem}\label{group}
+The arcs of Lemma~\ref{first} give \eqref{stab} and
+\eqref{mult}, and the claimed Frobenius exponent.
+\end{lem}
+\begin{proof}
+Fix complements $L_i$ of $\ker b_i$ inside $\fg_i$.
+In $U$ take the product of a root-coordinate element
+with coordinates $v_i\in L_i$, followed by all the arcs
+in order of increasing $m_j$. As a parametrization
+\[
+                    (v,z)\longmapsto u
+\]
+this is a polynomial isomorphism. It is triangular
+in root heights with invertible linear parts since
+the derivatives supply the missing directions.
+
+At index $i$ the orbit expression has the form
+\begin{equation}\label{tri}
+      F_i(u)=\pm b_i(v_i)+
+           \sum_{m_j=i}\eta_j z_j^{q_j}
+          +P_i(v_{<i},(z_l)_{m_l<i}).
+\end{equation}
+Indeed arcs of larger terminal weight are on the right,
+where they can be ignored modulo higher weight. An
+arc ending at $i$ contributes just its displayed term
+in that weight, since every element on the left acts
+trivially on this graded piece. The polynomial $P_i$
+vanishes if $v_{<i}=0$ and $z_l^{q_l}=0$ for $m_l<i$,
+even in an arbitrary coefficient algebra. For the latter
+condition, \emph{every} component of the change by that
+arc is divisible by $z_l^{q_l}$ by homogeneity and
+\eqref{firstterm}. Thus the equations of $H$ are exactly
+$v=0$, $z_j^{q_j}=0$, by induction in \eqref{tri}.
+
+At each $i$ project $V_i$ onto the direct sum of $\im b_i$
+and the displayed extra line if present. The resulting
+map from $U$ to the product $D$ of those spaces is finite
+free of rank $\prod_j q_j$ and radicial. Indeed \eqref{tri}
+eliminates each $v_i$ and at the indicated indices adjoins
+a root of a monic pure power equation in $z_j$ over the
+previous algebra. The full orbit map therefore has closed
+image and is finite over that image. On coordinate rings
+the image algebra lies between $k[D]$ and $k[U]$. The
+geometric generic fibre over the image is a translate
+of $H$ scheme-theoretically, of length $\prod q_j$.
+Consequently $D$ and the image have the same function
+field. Since $D$ is normal the two coincide. This proves
+the assertion about the orbit and its weights.
+
+The fibre product $U\times_O U$ identifies with $U\times H$
+via multiplication. The relative $Q$-power Frobenius of $U$
+agrees on the two projections since it kills $H$ by
+\eqref{stab}. It factors through $O$ by faithfully flat
+descent. A smaller power fails on the fibre at the
+identity, by a coordinate of maximal exponent.
+\end{proof}
+
+\section{Root calculation}\label{roots}
+The first map $b_1$ is injective by independence of
+the simple differentials for smooth centre. For $i\ge2$
+write the matrix with rows $x$ of height $i$ and columns
+$y$ of height $i-1$. Each row lists the values of
+$b_i(e_x)$ on the $e_{-y}$. A nonzero entry requires
+$x-y$ simple and then has absolute value
+\[
+                    1+\max\{l\ge0:y+l x\text{ is a root}\}.
+\]
+The full-rank cases of types A, B and good primes and
+the signs for odd primes are as in \cite[Sections 4--5]{Dim}.
+We include the series calculation needed at two.
+
+\subsection{Two classical series}
+In $C_n$ label positions from the right by
+$a=n+1-i$, in $D_{n+1}$ by $a=n+1-i$ as well.
+Thus $1\le a\le n$ in C and $0\le a\le n$ in D.
+Denote the roots $e_i-e_l$ and $e_i+e_l$ by
+$D(a,b)$ and $S(a,b)$, with $b=n+1-l$.
+Here $a>b$ except that C allows $S(a,a)$.
+Their heights are $a-b$ for the differences and
+$a+b-1$ in C or $a+b$ in D for the sums.
+
+In characteristic two a difference row at height $i\ge2$
+is the pair
+$D(a-1,b)+D(a,b+1)$ in the column basis. These are
+independent, being the consecutive pairs on a path.
+In the sum columns a sum row gives
+\[
+                 S(a-1,b)+S(a,b-1),
+\]
+omitting invalid pairs. In C there are no further
+entries. The possible difference entry at $b=1$ for a
+sum with distinct positions has coefficient two.
+In D add $D(a,1)$ at $b=0$ and $D(a,0)$ at $b=1$.
+These rules follow by subtracting each possible simple root
+and using the entry formula.
+
+For clarity order the sum rows by increasing $a$.
+The first possible $a$ is $\lfloor i/2\rfloor+1$ in
+both series and the last is $\min(i,n)$. The column with
+the same $a$ occurs with coefficient one except at $a=i$.
+The preceding column occurs from the second row onwards,
+and also in the first row precisely for even $i$.
+Thus the projection to sum columns has independent rows
+unless $i$ is odd and $i\le n$, when its sole relation
+is the sum of all the rows. In D the extra difference
+columns in this sum are $D(i,1)+D(i-1,0)$, themselves
+the row of $D(i,0)$. This gives exactly the asserted
+nullity for all $i\ge2$.
+
+We next compare the last $s$ positions of C or the last
+$s+1$ positions of D with the full system, $3\le s\le n$.
+The smaller subsystem has top index $2s$. Consider its
+highest-root column in the cokernel of $b_{2s}$ of
+the large system. Its image is nonzero exactly when
+\begin{equation}\label{survive}
+                             n<2s .
+\end{equation}
+Indeed the column is $S(s,s)$ in C and $S(s,s-1)$ in D.
+If $n<2s$, the functional one on all sum columns and zero
+on the others annihilates the rows at height $2s$ and
+detects this column. If $n\ge2s$ sum all the sum rows.
+Only the specified sum column survives, and in D cancel
+the two extra difference columns by the row $D(2s,0)$.
+
+Fix an odd $j$ in the table and consider first the subsystem
+with $n=j$. Lemma~\ref{first} forces $m_j=2j$ since $m_j$
+is a strictly larger double or iterated double and $h=2j$.
+Proceed by induction from $s$ to $2s$ for $s=j,2j,4j,\ldots$.
+Suppose that in the subsystem with $n=s$ the weight is
+$m_j=2s$. Its arc has change only at the highest column.
+The same arc in every larger system has exactly the same
+change, extended by zero. Indeed roots in the subsystem
+have no coefficient outside its simple set. Acting on a
+negative root vector outside that subsystem cannot
+produce a positive simple vector, and inside it the
+calculation is unchanged. The acting roots have height
+at least three, so the toral and simple coefficients
+give no additional change.
+
+For $s\le n<2s$ apply \eqref{survive} and the last
+assertion of Lemma~\ref{first}. For $n=2s$ the change
+at $2s$ can be cancelled by coordinates of height $2s$.
+Thus $j$ is still active after this index, by the
+nonzero derivative of the resulting arc in $K_{2s}$.
+The only possible later multiple by a power of two up to
+$h=4s$ is $4s$. This proves the induction and the
+classical formula.
+
+\subsection{Exceptional diagrams}
+The signed height ranks of \cite[Section 5]{Dim} give
+the listed $J$, each with nullity one. To check the
+possible terminal indices, for each $j$ take the
+strictly larger $p$-power multiples at most $h$ for
+which $n_{i-1}>n_i$, with $n_h=0$. There is no other
+possibility because $p\mid i$ excludes $i\in J$.
+For odd $p$ this gives just the listed index. At two
+the only ambiguities are $j=3$ with possibilities
+$6,12$ in $F_4,E_6,E_7$, and $12,24$ in $E_8$.
+For $G_2$ the bound $h=6$ suffices.
+
+Here are explicit certificates for the ambiguities.
+Use simple coordinates on $F_4$ along the chain, long
+roots first. In type E use the order given by the
+central vertex, the arm of length one, the arm of
+length two, then the remaining arm, each arm ordered
+outwards. The words below list roots in the order in
+which they \emph{act} on the covector, with root
+parameter $z^{\htg(x)/3}$. In $E_7$ append a zero to
+the $E_6$ entries.
+\[
+\begin{array}{c|l|r}
+ &\text{successive roots}&m\\ \hline
+F_4&0120,\ 0111&6\\
+E_6&111000,\ 110010,\ 101010&6\\
+E_8&11100000,\ 11001000,\ 10101000,\ 21101100,&24\\
+   &11101110,\ 11001111,\ 10101111,\ 31212210,&\\
+   &31212111,\ 21212211,\ 21112221&
+\end{array}
+\]
+For reproducibility the finite calculation for each
+row is the following. Start with coefficient one at
+each simple root and zero elsewhere. At a step $x$
+replace the coefficient on $b\ne-x$ by
+\[
+             c_b+\sum_{r\ge1,\ b+rx\ \mathrm{root}}
+               \binom{d+r}{r}c_{b+rx},\qquad
+             d=\max\{l\ge0:b-lx\ \mathrm{root}\},
+\]
+modulo two, keeping all old entries for the right
+side. At $-x$ leave the entry unchanged since all toral
+coefficients and $c_x$ vanish. This is the root
+string formula for a root subgroup. Homogeneity allows
+$z=1$ in this computation. After the word, all negative
+entries through index $m-1$ are zero. Adjoining
+the entries at $m$ as one extra row to the matrix of
+$b_m$ raises its rank by one. These checks use only
+the displayed formulas and are implemented in
+\texttt{check\_pinning.py}, which also tests the
+other characteristic-two words. Lemma~\ref{first}
+therefore gives the stated choices. This proves
+Theorem~\ref{weights}.
+
+\section{Fields and finite jets}
+Let $X$ be a smooth projective connected curve over $k$
+of genus $g\ge2$, with canonical line $\omega$ and
+function field $K$. Use the canonical torus bundle
+$T_*$ of \cite[Section 4]{Pa}, so root bundles are
+$\omega^{\htg(\alpha)}$. Write $\cE_*$ for the induced
+$G$-bundle and $\theta_*$ for the field defined by $\xi$.
+All fields here take values in the coadjoint bundle tensored
+with $\omega$.
+
+\begin{prop}\label{vertical}
+Fix the positive reduction of $\cE_*$ and prescribe simple
+coefficients one. The reduced space of everywhere geometrically
+nilpotent fields with these coefficients is an affine space of
+dimension
+\[
+ d_{\rm geom}=\sum_{i=1}^h
+ (n_i-{\bf1}_{i\in J}+{\bf1}_{i\in\{m_j:j\in J\}})
+                      \dim H^0(X,\omega^i).
+\]
+The fields annihilating a Borel over $K$ form a closed subset
+of dimension $d_{\rm rat}=\sum_i n_i\dim H^0(X,\omega^i)$.
+The difference is $2(g-1)\sum_j(m_j-j)$.
+\end{prop}
+\begin{proof}
+Higher positive coefficients vanish by degree. A geometric
+annihilated Borel must be opposite to the positive reduction.
+Indeed otherwise a positive simple root vector conjugated
+by the positive Borel is annihilated by Bruhat decomposition,
+impossible because such a vector has nonzero simple part in
+that line and only higher corrections. Consequently at every
+point the field in a torus frame is in $O$. To see this,
+use the unique positive unipotent element carrying $B^-$
+to the opposite flag, and act by its inverse. This preserves
+the stipulated restriction to positive roots. The result
+kills $\fb^-$ and hence equals $\xi$.
+
+The space in question is thus the space of sections of the
+twist of $O$ by the height grading and $\omega$.
+Theorem~\ref{weights} gives its affine coordinates, also
+in families on reduced bases. A rational flag extends by
+properness and is opposite everywhere. Therefore the
+rational locus is the image of the sections of the twist
+of $U$. These sections have the indicated number of
+coordinates in ordered roots. Their map to the first
+affine space is finite. For example it is positively
+graded with only the origin over the origin. For such
+a map the homogeneous ideal from the target positive
+coordinates has radical the source irrelevant ideal.
+Lifting a finite homogeneous basis modulo that ideal
+gives finite generation as a module by induction on
+weight. The dimension formula follows, and subtraction
+uses Riemann--Roch in weights at least two.
+\end{proof}
+
+We need the flag test also on a positive Borel reduction
+which need not be split, with torus bundle $T_*$. The
+same degree argument kills higher positive coefficients
+by the height filtration. Require the same pinned simple
+coefficients. Use local trivializations of the reduction,
+with compatible frames of $\omega$. Then the field takes
+values in $O$. The local orbit descriptions are compatible
+with changes by the positive unipotent radical and the
+height twisting.
+
+\begin{thm}\label{jet}
+For such a geometrically nilpotent field the following
+conditions are equivalent.
+\begin{enumerate}
+\item Its annihilated Borel is defined over $K$.
+\item At every closed point there is an annihilated Borel
+over $k[t]/(t^Q)$ for a local uniformizer $t$, with
+$Q$ from Theorem~\ref{weights}.
+\item The preceding jet condition holds at all closed
+points of a dense open.
+\end{enumerate}
+Here the Borel on a jet must annihilate the field
+over the entire jet. The exponent $Q$ counts the
+constant term, so $Q=2$ is a first derivative test.
+\end{thm}
+\begin{proof}
+The first condition gives an everywhere defined section
+by properness. For the converse take a rational positive
+frame on an open, and let $u$ denote the unique element
+of $U(\overline K)$ carrying $\xi$ to the field in that
+frame. By Theorem~\ref{weights} each ordered coordinate
+$u_b$ has $u_b^Q=f_b\in K$, with $f_b$ a regular function
+on the open obtained by evaluating the factorization of
+Frobenius on the field.
+
+On a jet the opposite cell contains any annihilated flag,
+since it contains the closed point. The element of $U$
+given by the cell carries $\xi$ to the field on the
+jet by the same triangular argument as for a point.
+Consequently $f_b$ is constant on each tested jet:
+a $Q$-th power in the truncated ring of length $Q$ is
+constant.
+
+For $Q=p^r$ this implies $f_b\in K^Q$. In detail the case
+$r=0$ is automatic. For $r\ge1$ the linear coefficient
+vanishes on the open so $df_b=0$, giving $f_b=g_b^p$
+since a separating parameter is a $p$-basis of $K$.
+After shrinking, $g_b$ is regular and is constant to
+length $Q/p$ at every such point, by comparing coefficients
+after taking the $p$-th power. Induction proves the claim.
+Uniqueness of a $Q$-th root gives $u_b\in K$.
+\end{proof}
+
+A first derivative need not suffice even on a formal disc.
+Choose an arc in \eqref{firstterm} with $q_j>p$.
+In the orbit coordinates of Lemma~\ref{group} take only
+the line of weight $m_j$ with value $t^p$ times the projected
+$\eta_j$. All coefficients of the resulting field are
+$p$-th powers, so on first jets along the affine line the
+field is constant and the flags lift. In the triangular
+solution all earlier variables vanish, and at $m_j$
+one has $z_j^{q_j}=t^p$. There is no lift over $k((t))$.
+This example is local and makes no assertion that the
+field occurs in a Hecke singular support.
+
+\begin{lem}\label{closed}
+In a finite type family of fields which are geometrically
+principal everywhere on $X$, the locus of rational flags on
+geometric fibres is closed.
+\end{lem}
+\begin{proof}
+Here principal means annihilating the Lie algebra of a Borel
+with all opposite simple coefficients nonzero in a flag
+frame. Higher coefficients are allowed. The flag incidence
+is finite over the product with $X$ by properness and
+uniqueness on geometric points. Pull back a very ample
+line bundle on $X$ of degree $d$. The result is relatively
+ample for the incidence over the parameter space. Use the
+projective relative Hilbert scheme of subschemes with
+polynomial $d t+1-g$ for that line bundle. A section gives
+such a subscheme. Conversely the leading coefficient
+forces generic degree one over $X$ since the incidence
+is finite over $X$. This gives a rational flag, which
+extends by properness. The image of the Hilbert scheme
+proves closedness.
+\end{proof}
+
+\section{One test on the two fibres}\label{tests}
+Work over a mixed-characteristic discrete valuation ring
+as in \cite[Section 4]{Pa}, after the choice of a lift of
+the curve and theta characteristic. The modules
+\[
+ W_i=H^0(\omega^i),\quad A_i=W_i\otimes V_i,\quad
+ B_i=W_i\otimes\fg_i,\quad d_i=1\otimes b_i
+\]
+are understood over the trait for $1\le i\le h$.
+Cohomology commutes with base change. Write $\theta_*$ for
+the canonical field also on the lift, and
+$\mathcal U=H^0(X,U_{T_*})$ on either geometric fibre.
+Its root coordinates have spaces $B_i$. Use index $i$ on
+$A_i$ and $B_i$.
+
+\begin{prop}\label{balance}
+There is a free positively graded module $C'$ of total rank
+$\sum_i(\rank A_i-\rank B_i)$ and an integral homogeneous
+map $q:C'\to\bigoplus_i A_i$ with the following property
+on both geometric fibres:
+\begin{equation}\label{meet}
+       \theta_*+q(c)\in\mathcal U\theta_*
+                     \quad\Longrightarrow\quad c=0.
+\end{equation}
+\end{prop}
+
+\begin{proof}
+Use a free complement $D_i$ to the saturated image of
+$d_i$ at each index. At $j\in J$ take a summand $E_j$
+of the saturated image reducing to a complement of the
+special image inside the reduction of the saturation.
+Its rank is $\dim W_j$ by Smith normal form. In the
+special fibre at $m=m_j$ the image is already saturated
+and the projection of
+\[
+         \eta_j\otimes\{s^{q_j}:s\in W_{j,k}\}
+\]
+to the chosen complement is a linear subspace of
+dimension $\dim W_j$. This follows from perfectness of
+$k$, reducedness of the curve and
+$\eta_j\notin\im b_m$. Lift a basis to a summand
+$T_j\subset D_m$ and write $D_m=D'_m\oplus T_j$.
+Elsewhere put $D'_i=D_i$.
+
+Take variables $y_i\in D'_i$ at every weight and
+$x_j\in E_j$ at each $j\in J$. Their direct sum is
+$C'$ with exactly the stated rank. Write
+\begin{equation}\label{q}
+     q_i(c)=y_i+
+       \sum_{j=i} x_j+
+       \sum_{m_j=i} R\,\Delta_j(x_j)
+\end{equation}
+with the two sums over $J$. In chosen bases $\Delta_j$
+is coordinatewise $q_j$-th power from $E_j$ to $T_j$,
+and $R$ is an integer to be chosen. There is no overlap
+of the two sums.
+
+First solve \eqref{meet} over the residue field by increasing
+weight. Use the coordinates in the proof of
+Lemma~\ref{group} on $\mathcal U$. They make sense
+globally by homogeneity, with $v_i$ a tuple in $W_i$ and
+$z_j\in W_j$. At each step assume all lower variables
+of $C'$ vanish, all lower $v_i$ vanish, and all $z_j$
+with smaller terminal weight vanish. At an ordinary
+index the chosen complements and \eqref{tri} force the
+variables at that index to be zero. This includes
+$x_j$ at its initial weight, since there it complements
+the special image together with $D_j$.
+At a terminal index $m_j$ the last term of \eqref{q}
+is zero because $x_j=0$. Projecting to $T_j$ along
+the image and $D'_{m_j}$ gives $z_j^{q_j}=0$ by
+construction. Hence $z_j=0$ and then $v_{m_j}=0$ and
+$y_{m_j}=0$. This proves the induction for any $R$.
+
+Over characteristic zero work directly with ordered
+root coordinates. Prescribe all the $x_j$. Project
+the equation at $i$ to $\im d_i$ along $D_i$.
+The map $d_i$ is now injective, hence this determines
+the root coordinates of height $i$ from earlier ones
+and the prescribed variables. In particular the answer
+does not involve $R$. The projections to each $D'_i$
+determine the $y_i$. There remain just the equations
+\begin{equation}\label{param}
+                  R\,\Delta_j(x_j)=P_j((x_l)_l),
+\end{equation}
+where $P_j$ is weighted homogeneous of weight $m_j$,
+independent of $R$. These equations may couple the
+different missing indices.
+
+Introduce a scalar $s$ and impose
+$\Delta_j(x_j)=s P_j((x_l)_l)$ in weighted projective
+space on the $x$ coordinates. The image of the common
+zero scheme on the affine $s$-line is closed by
+properness and misses zero. It is therefore finite.
+Take a positive integer $R$ with $1/R$ outside it.
+The equations \eqref{param} now force all $x_j=0$,
+and the solved variables vanish as well. With $J$
+empty one simply uses the linear complements.
+For several factors solve first at weight one for
+the common torus, then separately in the commuting
+root systems. This proves the proposition.
+\end{proof}
+
+\section{The remaining sheaf estimate}\label{application}
+Here is the precise way in which the finite jet calculation
+could be used. We refer to the perverse specialization
+argument of \cite{Pa}, including its categorical inputs.
+Use the smooth chart $Y_0$ at $\cE_*$ of that paper,
+with coordinates $y_{1-i}^{\,0}$ of index $1-i$
+dual to $A_i$, and $y_1^{\,0}$ the positive part.
+Set $Y=Y_0\times C'$ and on it take
+\[
+        f=\langle\theta_*,y_1^{\,0}\rangle+
+                      \sum_i\langle q_i(c),y_{1-i}^{\,0}\rangle.
+\]
+Write $x=(\cE_*,0)$ for the marked chart point.
+The action has indices as above, multiplied by an
+integer prime to $p$ as in \cite[Section 4]{Pa}.
+
+\begin{cor}\label{attractor}
+On the geometric generic attractor of $x$ the only point
+where $df$ descends to a geometrically nilpotent field
+is $x$. On the special attractor the same holds when one
+requires in addition the length-$Q$ jet condition of
+Theorem~\ref{jet} on a dense open of the curve.
+\end{cor}
+\begin{proof}
+The scaling arc gives a positive reduction of torus
+bundle $T_*$, with the simple extension classes given
+by $y_1^{\,0}$, by the equivariant chart argument of
+\cite[Section 4]{Pa}. The field has simple coefficients
+one, since after scaling the field to fix $\theta_*$
+these coefficients have weight zero and their limits
+are the pinned ones. Higher positive coefficients
+vanish by degree. In characteristic zero the flag is
+rational by uniqueness and separability. On the special
+fibre apply Theorem~\ref{jet}. The flag is opposite
+everywhere and therefore splits the positive reduction.
+All simple extensions vanish, so the $Y_0$ coordinate
+is the marked point. There the field is
+$\theta_*+q(c)$ and the flag gives an element of
+$\mathcal U$ as in Proposition~\ref{vertical}.
+Proposition~\ref{balance} finishes the proof.
+\end{proof}
+
+\textbf{Sufficient estimate.}
+Use the notation of \cite[Sections 6--7]{Pa}: $P$ is the
+perversely normalized pullback of an object in the
+specialization kernel from the geometric generic bundle
+stack. It is enough to show that for every nonzero $a$
+of positive valuation the support of the nearby cycles
+of $P|_{f=a}$, where $df$ descends to an everywhere
+geometrically principal field, requires its annihilated
+flag to be rational. Equivalently for the purpose of
+this argument, one can use any closed invariant bound
+on all these supports which implies the jet condition
+on the special attractor. The latter requirement only
+involves the positive reductions of Theorem~\ref{jet}.
+
+Indeed under the first version impose this rationality
+requirement on the principal open of the closed
+nilpotent condition and include its entire complement
+in that condition. This is closed by Lemma~\ref{closed};
+the principal open is defined using properness of the curve.
+It is invariant by scaling and change of frame.
+The nonnilpotent and nondescent exclusions are those of
+\cite[Section 7]{Pa}. The intersection required in
+\cite[Theorem 2]{Pa} now follows from
+Corollary~\ref{attractor}. The dimension of $C'$ agrees
+with the reference dimension, and the function on the
+attractor is still the first term alone. The comparison
+of \cite[Proposition 6]{Pa} on the generic fibre therefore
+gives the same contradiction to a missing component as
+in that paper.
+
+In the six single-defect cases with $m_j=h=pj$ this
+estimate is supplied by \cite[Sections 5--6]{Jet}.
+In the remaining cases the present computation isolates
+the extra requirements. For example the one-dimensional
+test on the highest long root is already insensitive to
+the arc in $C_4$ at weight six: a field obtained by using
+that arc with $z^2=t$ has its first variation at weight
+six in the pinned frame at $t=0$, and no linear variation
+at weight eight. One needs additional sheaf information
+to exclude such directions. No new equivalence of
+categories is inferred from the root calculation alone.
+
+\section*{Verification}
+The accompanying script checks the binary words using
+Chevalley root strings, verifies the classical jumps
+through $C_{22}$ and $D_{23}$ and checks the variable
+counts. The Lean selection covers arithmetic of the weights,
+the dimension change, the Frobenius and triangular
+eliminations and field descent after the power tests.
+It does not formalize the classification of the stabilizers,
+the geometry of flag descent or any sheaf argument.
+
+\small
+\begin{thebibliography}{Dim}
+\bibitem{Dim} Companion draft,
+\href{https://github.com/arhancanli/langlands-research/blob/05bc489/claims/excess.pdf}{Dimension of the global nilpotent cone}.
+\bibitem{Jet} Companion draft,
+\href{https://github.com/arhancanli/langlands-research/blob/1984869/claims/firstjet.pdf}{First jets of nilpotent Hecke directions}.
+\bibitem{Pa} Companion draft,
+\href{https://github.com/arhancanli/langlands-research/blob/daa8bc9/claims/passage.pdf}{Geometric Langlands at several bad primes}.
+\end{thebibliography}
+\end{document}

@@ -1,8 +1,10 @@
-# Langlands status, 23 December 2026, 08:16 Dubai
+# Langlands status, 23 December 2026, 08:42 Dubai
 
 These notes distinguish research proposals from formally replayed results. See [the research scope](PROGRAM.md) and the [arithmetic literature updates](GLOBAL.md).
 
 ## New candidates for review
+
+[Inseparability of the principal coadjoint flag](claims/20261223-pinning.md) proposes a calculation of the principal flag stabilizer for smooth centre in every characteristic. It gives a finite jet criterion, the exact dimension difference on the canonical family, and a test function for all types. A Hecke support estimate remains open.
 
 [Strong induction through rank six](claims/20261223-twists.md) proposes strong automorphic induction under joint regularity through input rank six for every intermediate field of a solvable Galois extension of totally real or CM fields. It removes the group and coefficient restrictions in the previous rank-six draft. A second theorem reduces the general cuspidal-top case over imaginary CM fields to separating twists.
 

@@ -1,0 +1,24 @@
+Lean (version 4.35.0, arm64-apple-darwin24.6.0, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)
+56a005855ea17e0b0958f73ec801ae140b0a1679
+Replaying 7643 declarations from an empty kernel at trust level 0
+Axioms [Classical.choice, Quot.sound, propext]
+PASS QV.Principal.distinct_powers
+PASS QV.Principal.earlier_index_dvd
+PASS QV.Principal.divide_to_align
+PASS QV.Principal.first_exit
+PASS QV.Principal.unique_exit
+PASS QV.Principal.gain
+PASS QV.Principal.balance
+PASS QV.Principal.total_balance
+PASS QV.Principal.total_excess
+PASS QV.Principal.jet_constant
+PASS QV.Principal.equal_powers
+PASS QV.Principal.lift_point
+PASS QV.Principal.lift_chart
+PASS QV.Principal.adjust_arc
+PASS QV.Principal.subtraction
+PASS QV.Principal.kill_later
+PASS QV.Principal.first_component
+PASS QV.Principal.every_component
+PASS QV.Principal.block_exclusion
+PASS QV.Principal.global_induction

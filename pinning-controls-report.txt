@@ -1,0 +1,59 @@
+G2 p 2 jumps {3: 6} excess coefficient 6 jet length 2
+  word 3 to 6 0120 0111
+F4 p 2 jumps {3: 6} excess coefficient 6 jet length 2
+F4 p 3 jumps {4: 12} excess coefficient 16 jet length 3
+  word 3 to 6 111000 110010 101010
+E6 p 2 jumps {3: 6} excess coefficient 6 jet length 2
+E6 p 3 jumps {4: 12} excess coefficient 16 jet length 3
+  word 3 to 6 1110000 1100100 1010100
+  word 5 to 10 2110100 1110110 1100111 1010111
+  word 9 to 18 2121210 2121111 2111211 2110221
+E7 p 2 jumps {3: 6, 5: 10, 9: 18} excess coefficient 34 jet length 2
+E7 p 3 jumps {4: 12} excess coefficient 16 jet length 3
+  word 9 to 18 21212100 21211110 21112110 21102210
+  word 5 to 20 21101000 11101100 11001110 10101110 31212100 21212110 21211111 21112111 21102211
+  word 3 to 24 11100000 11001000 10101000 21101100 11101110 11001111 10101111 31212210 31212111 21212211 21112221
+  word 15 to 30 42213210 32213211 32212221 31213221
+E8 p 2 jumps {3: 24, 5: 20, 9: 18, 15: 30} excess coefficient 120 jet length 8
+E8 p 3 jumps {4: 12, 10: 30} excess coefficient 56 jet length 3
+E8 p 5 jumps {6: 30} excess coefficient 48 jet length 5
+C3 p 2 jumps {3: 6} excess coefficient 6 jet length 2
+D4 p 2 jumps {3: 6} excess coefficient 6 jet length 2
+C4 p 2 jumps {3: 6} excess coefficient 6 jet length 2
+D5 p 2 jumps {3: 6} excess coefficient 6 jet length 2
+C5 p 2 jumps {3: 6, 5: 10} excess coefficient 16 jet length 2
+D6 p 2 jumps {3: 6, 5: 10} excess coefficient 16 jet length 2
+C6 p 2 jumps {3: 12, 5: 10} excess coefficient 28 jet length 4
+D7 p 2 jumps {3: 12, 5: 10} excess coefficient 28 jet length 4
+C7 p 2 jumps {3: 12, 5: 10, 7: 14} excess coefficient 42 jet length 4
+D8 p 2 jumps {3: 12, 5: 10, 7: 14} excess coefficient 42 jet length 4
+C8 p 2 jumps {3: 12, 5: 10, 7: 14} excess coefficient 42 jet length 4
+D9 p 2 jumps {3: 12, 5: 10, 7: 14} excess coefficient 42 jet length 4
+C9 p 2 jumps {3: 12, 5: 10, 7: 14, 9: 18} excess coefficient 60 jet length 4
+D10 p 2 jumps {3: 12, 5: 10, 7: 14, 9: 18} excess coefficient 60 jet length 4
+C10 p 2 jumps {3: 12, 5: 20, 7: 14, 9: 18} excess coefficient 80 jet length 4
+D11 p 2 jumps {3: 12, 5: 20, 7: 14, 9: 18} excess coefficient 80 jet length 4
+C11 p 2 jumps {3: 12, 5: 20, 7: 14, 9: 18, 11: 22} excess coefficient 102 jet length 4
+D12 p 2 jumps {3: 12, 5: 20, 7: 14, 9: 18, 11: 22} excess coefficient 102 jet length 4
+C12 p 2 jumps {3: 24, 5: 20, 7: 14, 9: 18, 11: 22} excess coefficient 126 jet length 8
+D13 p 2 jumps {3: 24, 5: 20, 7: 14, 9: 18, 11: 22} excess coefficient 126 jet length 8
+C13 p 2 jumps {3: 24, 5: 20, 7: 14, 9: 18, 11: 22, 13: 26} excess coefficient 152 jet length 8
+D14 p 2 jumps {3: 24, 5: 20, 7: 14, 9: 18, 11: 22, 13: 26} excess coefficient 152 jet length 8
+C14 p 2 jumps {3: 24, 5: 20, 7: 28, 9: 18, 11: 22, 13: 26} excess coefficient 180 jet length 8
+D15 p 2 jumps {3: 24, 5: 20, 7: 28, 9: 18, 11: 22, 13: 26} excess coefficient 180 jet length 8
+C15 p 2 jumps {3: 24, 5: 20, 7: 28, 9: 18, 11: 22, 13: 26, 15: 30} excess coefficient 210 jet length 8
+D16 p 2 jumps {3: 24, 5: 20, 7: 28, 9: 18, 11: 22, 13: 26, 15: 30} excess coefficient 210 jet length 8
+C16 p 2 jumps {3: 24, 5: 20, 7: 28, 9: 18, 11: 22, 13: 26, 15: 30} excess coefficient 210 jet length 8
+D17 p 2 jumps {3: 24, 5: 20, 7: 28, 9: 18, 11: 22, 13: 26, 15: 30} excess coefficient 210 jet length 8
+C17 p 2 jumps {3: 24, 5: 20, 7: 28, 9: 18, 11: 22, 13: 26, 15: 30, 17: 34} excess coefficient 244 jet length 8
+D18 p 2 jumps {3: 24, 5: 20, 7: 28, 9: 18, 11: 22, 13: 26, 15: 30, 17: 34} excess coefficient 244 jet length 8
+C18 p 2 jumps {3: 24, 5: 20, 7: 28, 9: 36, 11: 22, 13: 26, 15: 30, 17: 34} excess coefficient 280 jet length 8
+D19 p 2 jumps {3: 24, 5: 20, 7: 28, 9: 36, 11: 22, 13: 26, 15: 30, 17: 34} excess coefficient 280 jet length 8
+C19 p 2 jumps {3: 24, 5: 20, 7: 28, 9: 36, 11: 22, 13: 26, 15: 30, 17: 34, 19: 38} excess coefficient 318 jet length 8
+D20 p 2 jumps {3: 24, 5: 20, 7: 28, 9: 36, 11: 22, 13: 26, 15: 30, 17: 34, 19: 38} excess coefficient 318 jet length 8
+C20 p 2 jumps {3: 24, 5: 40, 7: 28, 9: 36, 11: 22, 13: 26, 15: 30, 17: 34, 19: 38} excess coefficient 358 jet length 8
+D21 p 2 jumps {3: 24, 5: 40, 7: 28, 9: 36, 11: 22, 13: 26, 15: 30, 17: 34, 19: 38} excess coefficient 358 jet length 8
+C21 p 2 jumps {3: 24, 5: 40, 7: 28, 9: 36, 11: 22, 13: 26, 15: 30, 17: 34, 19: 38, 21: 42} excess coefficient 400 jet length 8
+D22 p 2 jumps {3: 24, 5: 40, 7: 28, 9: 36, 11: 22, 13: 26, 15: 30, 17: 34, 19: 38, 21: 42} excess coefficient 400 jet length 8
+C22 p 2 jumps {3: 24, 5: 40, 7: 28, 9: 36, 11: 44, 13: 26, 15: 30, 17: 34, 19: 38, 21: 42} excess coefficient 444 jet length 8
+D23 p 2 jumps {3: 24, 5: 40, 7: 28, 9: 36, 11: 44, 13: 26, 15: 30, 17: 34, 19: 38, 21: 42} excess coefficient 444 jet length 8
