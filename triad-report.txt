@@ -1,0 +1,45 @@
+Lean (version 4.35.0, arm64-apple-darwin24.6.0, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)
+56a005855ea17e0b0958f73ec801ae140b0a1679
+Replaying 6528 declarations from an empty kernel at trust level 0
+Axioms [Classical.choice, Quot.sound, propext]
+PASS QV.Trial.towardsInduction
+PASS QV.Trial.towardsRestriction
+PASS QV.Trial.roundTrip
+PASS QV.Trial.fourthDegreeLoop
+PASS QV.Trial.noFourthWeights
+PASS QV.Trial.twoDirections
+PASS QV.Trial.mass_add
+PASS QV.Trial.mass_mono
+PASS QV.Trial.mass_of_member
+PASS QV.Trial.singleton_obstruction
+PASS QV.Trial.three_distinct
+PASS QV.Trial.orbit_obstruction
+PASS QV.Trial.SixAction.twice_flip
+PASS QV.Trial.SixAction.rest_fixed
+PASS QV.Trial.SixAction.cyclic_neighbours
+PASS QV.Trial.SixAction.fixed_in_three
+PASS QV.Trial.SixAction.disjoint_cycles
+PASS QV.Trial.SixAction.cyclic_cases
+PASS QV.Trial.CubicData.restriction_excludes
+PASS QV.Trial.CubicData.induction_excludes
+PASS QV.Trial.CubicData.all_ranks
+PASS QV.Trial.balance_flip
+PASS QV.Trial.free_balance
+PASS QV.Trial.pairs_balance
+PASS QV.Trial.fixed_balance
+PASS QV.Trial.triples_balance
+PASS QV.Trial.fixed_laws
+PASS QV.Trial.double_laws
+PASS QV.Trial.adjacent_laws
+PASS QV.Trial.scalar_laws
+PASS QV.Trial.triple_fibre
+PASS QV.Trial.fixed_fibre
+PASS QV.Trial.pair_fibre
+PASS QV.Trial.free_fibre
+PASS QV.Trial.twisted_label
+PASS QV.Trial.restrict_sign
+PASS QV.Trial.exchanged_pair
+PASS QV.Trial.eval_injective
+PASS QV.Trial.piece_consistent
+PASS QV.Trial.eval_surjective
+PASS QV.Trial.right_translation

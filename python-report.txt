@@ -863,6 +863,14 @@ PASS p 2 depth 4 product entries 138 and reject missing root correction
 PASS p 3 depth 4 product entries 483 and reject missing root correction
 PASS p 5 depth 4 product entries 2811 and reject missing root correction
 PASS p 7 depth 4 product entries 9603 and reject missing root correction
+## check_triad.py
+PASS 6 subgroups, orbit indices, induction of characters, tensor square
+PASS stabilizer order 1 restriction rows [[1, 1, 1]]
+PASS stabilizer order 2 restriction rows [[1, 0, 1], [0, 1, 1]]
+PASS stabilizer order 3 restriction rows [[1], [1], [1]]
+PASS stabilizer order 6 restriction rows [[1, 0], [0, 1], [1, 1]]
+PASS costs at every extremal test rank for inputs 1 through 100000
+Finite controls only. No analytic continuation or automorphy is tested.
 ## check_triangle.py
 Lists checked 1836
 Explicit interval tilings and occupied positions 741 574466

@@ -1,8 +1,10 @@
-# Langlands status, 23 December 2026, 08:42 Dubai
+# Langlands status, 23 December 2026, 09:32 Dubai
 
 These notes distinguish research proposals from formally replayed results. See [the research scope](PROGRAM.md) and the [arithmetic literature updates](GLOBAL.md).
 
 ## New candidates for review
+
+[Base change and induction in every rank for cubic extensions](claims/20261223-triad.md) proposes strong base change and strong automorphic induction for arbitrary cubic number-field extensions in every rank, with no algebraicity condition. It gives all cuspidal fibres in the nonnormal case. The argument depends on the recent half-rank converse theorem.
 
 [Inseparability of the principal coadjoint flag](claims/20261223-pinning.md) proposes a calculation of the principal flag stabilizer for smooth centre in every characteristic. It gives a finite jet criterion, the exact dimension difference on the canonical family, and a test function for all types. A Hecke support estimate remains open.
 

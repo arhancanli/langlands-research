@@ -6,6 +6,8 @@ Research drafts, Lean 4 proofs and reproducible calculations on local converse t
 
 ## Main results under review
 
+[Base change and induction in every rank for cubic extensions](claims/20261223-triad.md) proposes strong base change and strong automorphic induction for arbitrary cubic number-field extensions in every rank, with no algebraicity condition. It gives all cuspidal fibres in the nonnormal case. The argument depends on the recent half-rank converse theorem.
+
 [Inseparability of the principal coadjoint flag](claims/20261223-pinning.md) proposes a calculation of the principal flag stabilizer for smooth centre in every characteristic. It gives a finite jet criterion, the exact dimension difference on the canonical family, and a test function for all types. A Hecke support estimate remains open.
 
 [Strong induction through rank six](claims/20261223-twists.md) proposes strong automorphic induction under joint regularity through input rank six for every intermediate field of a solvable Galois extension of totally real or CM fields. It removes the group and coefficient restrictions in the previous rank-six draft. A second theorem reduces the general cuspidal-top case over imaginary CM fields to separating twists.
@@ -106,6 +108,7 @@ For split odd orthogonal and symplectic groups, the [all-ranks draft](claims/dis
 
 | Question | Manuscript | Evidence and open steps |
 |---|---|---|
+| Do arbitrary cusps admit both transfers across a nonnormal cubic? | [Two converse arguments for cubic transfer](claims/triad.pdf) | [Review guide](claims/20261223-triad.md) |
 | Function fields | [The principal flag in all characteristics](claims/pinning.pdf) | [Review guide](claims/20261223-pinning.md) |
 | Number fields | [Strong induction through rank six](claims/twists.pdf) | [Review guide](claims/20261223-twists.md) |
 | Number fields | [Solvable induction and relative twists](claims/angles.pdf) | [Review guide](claims/20261223-angles.md) |
@@ -192,7 +195,7 @@ lake exe cache get
 python3 -I verify.py -j 2
 ```
 
-The [combined Lean report](lean-report.txt) records 2,953 selected theorems and 87,844 distinct declarations in their dependency closure, replayed together.
+The [combined Lean report](lean-report.txt) records 2,994 selected theorems and 87,964 distinct declarations in their dependency closure, replayed together.
 
 
 The [combined Python output](python-report.txt) records the numerical and exact examples. Run `shasum -a 256 -c SHA256SUMS` from the project root to check the research files against this snapshot.

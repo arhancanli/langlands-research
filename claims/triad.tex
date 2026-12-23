@@ -1,0 +1,396 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=29mm,top=27mm,bottom=27mm,headheight=14pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs,xcolor,fancyhdr,microtype,enumitem}
+\definecolor{ink}{HTML}{172940}
+\definecolor{teal}{HTML}{086A68}
+\usepackage[colorlinks=true,linkcolor=teal,urlcolor=teal,citecolor=teal,pdftitle={Base change and induction in every rank for cubic extensions},pdfauthor={Research draft}]{hyperref}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\footnotesize\color{teal}\textsc{Langlands research}\enspace / \enspace Number fields}
+\fancyhead[R]{\footnotesize\color{ink}Review draft \enspace 23 December 2026}
+\fancyfoot[L]{\footnotesize\color{ink}Base change and induction in every rank for cubic extensions}
+\fancyfoot[R]{\footnotesize\color{ink}\thepage}
+\renewcommand{\headrulewidth}{0.35pt}
+\setlength{\parskip}{3pt}
+\setlength{\parindent}{1em}
+\setlist{itemsep=3pt,topsep=4pt,leftmargin=1.6em}
+\setlength{\emergencystretch}{1.8em}
+\allowdisplaybreaks[2]
+\newtheorem{thm}{Theorem}
+\newtheorem{lem}[thm]{Lemma}
+\newtheorem{cor}[thm]{Corollary}
+\newtheorem{prop}[thm]{Proposition}
+\newcommand{\A}{\mathbb A}
+\newcommand{\C}{\mathbb C}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\OO}{\mathcal O}
+\newcommand{\GL}{\mathrm{GL}}
+\newcommand{\authnote}[1]{{\small\noindent\color{teal}#1\par}}
+\newcommand{\F}{\mathbb F}
+\newcommand{\SL}{\mathrm{SL}}
+\newcommand{\SO}{\mathrm{SO}}
+\newcommand{\Sp}{\mathrm{Sp}}
+\newcommand{\cusp}{\mathrm{cusp}}
+\newcommand{\disc}{\mathrm{disc}}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\LL}{\mathcal L}
+\newcommand{\bC}{\mathcal C}
+\newcommand{\U}{\mathbb U}
+\newcommand{\Spec}{\operatorname{Spec}}
+\newcommand{\Hom}{\operatorname{Hom}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\rank}{\operatorname{rk}}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\cO}{\mathcal O}
+\newcommand{\inv}{^{-1}}
+\newcommand{\mt}{\mathfrak m}
+\newcommand{\Frob}{\operatorname{Frob}}
+\newcommand{\ch}{\operatorname{ch}}
+\newcommand{\Tr}{\operatorname{tr}}
+\newcommand{\vol}{\operatorname{vol}}
+\newcommand{\wh}{\widehat}
+\begin{document}
+\begin{center}
+{\Large\bfseries\color{ink}Base change and induction in every rank\\[2pt]
+for cubic extensions\par}
+\medskip
+{\small\color{teal}Non-Galois transfer on $\GL_n$ by two applications of the converse theorem}
+\end{center}
+\authnote{Research draft for independent review, 23 December 2026. The global results are proposed proofs. The recent analytic input is isolated in \S\ref{analytic}.}
+
+\begin{abstract}
+We propose strong base change and strong automorphic induction between arbitrary number fields of relative degree three. There is no condition on the archimedean types, the ranks or the signatures of the fields. The two converse problems are smaller than each other in a precise sense. Restriction in rank $n$ needs induction from ranks up to $n/2$, while induction from rank $m$ needs restriction through rank $3m/2$. One round reduces rank by at least a quarter. Cyclic transfer resolves the cases in which poles could obstruct this procedure. We determine the two maps on all cuspidal fibres of a nonnormal cubic, and give applications to towers and finite-image tensor factors.
+\end{abstract}
+
+\newcommand{\Ind}{\operatorname{Ind}}
+\newcommand{\Res}{\operatorname{Res}}
+\newcommand{\Gal}{\operatorname{Gal}}
+\newcommand{\BC}{\operatorname{BC}}
+\newcommand{\AI}{\operatorname{AI}}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\sgn}{\operatorname{sgn}}
+\newcommand{\WT}{\mathcal W}
+\newcommand{\Nm}{\operatorname{N}}
+\newcommand{\std}{\mathrm{std}}
+\newcommand{\bo}{\boxplus}
+\newcommand{\triv}{\mathbf1}
+
+\section{Statements}
+
+Write $\WT_v$ for the local Weil group at infinity and for the product of the Weil group with the Deligne $\SL_2(\C)$ at a finite place. Write $\phi_v$ for the local Langlands parameter, using normalized induction and geometric Frobenius. Finite-index induction or restriction at a finite place acts on the Weil group, retaining the $\SL_2$ action. For an extension $E/F$ use the following operations on collections of local parameters:
+\begin{align}
+       (B_{E/F}\pi)_w&=\Res_{\WT_w}^{\WT_v}\phi_v(\pi),
+                                              &&w\mid v,\label{b}\\
+       (I_{E/F}\sigma)_v&=\bigoplus_{w\mid v}
+                  \Ind_{\WT_w}^{\WT_v}\phi_w(\sigma). &&\label{i}
+\end{align}
+Use the same notation for the representations specified by local Langlands. No automorphy is implicit in these definitions. A sum of constituents below is an isobaric sum, written $\bo$.
+
+\begin{thm}\label{main}
+Suppose $E/F$ is a cubic extension of number fields.
+\begin{enumerate}
+\item For each unitary cuspidal $\pi$ on $\GL_n(\A_F)$, $B_{E/F}\pi$ is an isobaric sum of unitary cuspidal representations of total rank $n$ over $E$.
+\item For each unitary cuspidal $\sigma$ on $\GL_m(\A_E)$, $I_{E/F}\sigma$ is an isobaric sum of unitary cuspidal representations of total rank $3m$ over $F$.
+\end{enumerate}
+Both statements hold at every place as written in \eqref{b}--\eqref{i}, including the nilpotent operator at ramified finite places. In the nonnormal case all these sums are multiplicity-free.
+\end{thm}
+
+A common real norm twist can be restored on both sides. For example, in the nonnormal case induction of the trivial character gives the trivial character and a dihedral cusp of rank two. Section~\ref{table} gives the complete description in the nonnormal case. A consequence is the following criterion, with $L$ the normal closure and $\sigma_L$ the cyclic base change.
+\begin{cor}\label{cusp}
+If $E/F$ is nonnormal, $I_{E/F}\sigma$ is cuspidal precisely when $\sigma_L$ has no constituent in common with $a\sigma_L$, for $a$ a three-cycle in $\Gal(L/F)$.
+\end{cor}
+
+The initial cases of cubic transfer have a long history. The nonnormal cubic change for $\GL_2$ and induction of characters go back to Jacquet, Piatetski-Shapiro and Shalika \cite{JPS,Cog}. The more recent work \cite{Go} treats intermediate fields of solvable extensions, proving base change through rank five in its regular algebraic setting, and results in arbitrary rank under conditions on Galois summands. Its cyclic inputs and strong local formulation are useful here. The present argument makes a different restriction, on the degree of a field step. It uses no global Galois representation attached to a cusp. In particular Maass forms, repeated infinitesimal exponents and simultaneous real and complex places are allowed.
+
+\paragraph{Induction parameter.}
+Give restriction in rank $n$ the cost $4n$ and induction from rank $m$ the cost $7m$. The main inequalities are
+\[
+        2m\le n\ \Longrightarrow\ 7m<4n,\qquad
+        2n\le3m\ \Longrightarrow\ 4n<7m .
+\]
+The consequence for the $L$-functions used in a converse theorem depends on which cusps can give poles. We determine this using just the normal closure and the ranks. When a pole would be possible, a separate construction requires an operation of lower cost or only cyclic transfer. This division lets us use the unrestricted converse theorem throughout.
+
+\section{Analytic inputs and local parameters}\label{analytic}
+
+\paragraph{Converse theorem.}
+We use the following recent result in precisely the unrestricted form of \cite[Thm.~A]{Ba} over number fields. See also \cite[Thm.~1.1]{Ch}. For rank $d\ge2$ take an irreducible generic restricted tensor product with automorphic central character and polynomial upper and lower bounds for the unramified roots. Use smooth moderate-growth globalizations at infinity and all the local factors. It suffices for cuspidal automorphy that its completed twists by every unitary cusp of ranks $1$ through $\lfloor d/2\rfloor$ are entire, bounded on vertical strips and satisfy the standard functional equations with the dual twists. Allowing arbitrary norm shifts of a test is equivalent by translation. We have stated the conditions on both sides of the equations. In small ranks this is classical. The proposed all-rank conclusions here depend on the general half-rank result. We do not require an extension with ramification restrictions on tests.
+
+\paragraph{Other inputs.}
+Use the completed Rankin--Selberg theory of cuspidal pairs \cite{RS,Cog,GS}, the compatibility of local Langlands with pair factors \cite{HT,He,Jac}, and isobaric uniqueness \cite{JS}. For unitary cusps the only potential poles of the completed product occur for a pair dual up to an imaginary norm power, hence of equal rank. Away from this case the product is entire and bounded on vertical strips. At one the pole for a dual pair is simple, and other unitary pairs are nonvanishing there. A finite product will suffice in every application. For rank one the usual Hecke theory is included.
+
+We use prime cyclic base change, descent, the description of the fibres and automorphic induction \cite[Ch.~III]{AC}. At ramified finite places use the compatibility with local parameters in \cite[Lem.~VII.2.6]{HT}, as in \cite[\S2.2]{Wa} and \cite[\S2.1]{Go}. More explicitly, for $D'/D$ cyclic of prime order $p$, with associated character $\xi$ of order $p$, we use the following facts.
+\begin{itemize}
+\item The change of a unitary cusp either stays cuspidal or splits into $p$ distinct conjugate cusps of the same rank. In the latter case the original cusp is the cyclic induction of any one of them.
+\item A fixed cusp upstairs descends, and the descents are exactly the $p$ distinct twists of one descent by the powers of $\xi$.
+\item Induction of a cusp with $p$ distinct conjugates is cuspidal. For a fixed cusp, induction is the sum of its descents by the local projection formula. The change back up in either case is the sum of the conjugates with multiplicities.
+\end{itemize}
+The descents are unitary when the cusp is unitary since the real exponent of the central character pulls back under norm. We use the operations additively. Thus a tower of cyclic extensions of prime degrees admits both operations with the given local parameters. Transitivity follows place by place, distributing sums over the factors of a local algebra.
+
+\begin{lem}\label{local}
+For a finite separable extension of number fields, the two candidates \eqref{b} and \eqref{i} from unitary cusps are irreducible generic restricted tensor products with unitary local factors and automorphic central characters. At good places their Satake roots have absolute values strictly between $q^{-1/2}$ and $q^{1/2}$, where $q$ is the residue size on the receiving side.
+\end{lem}
+\begin{proof}
+Recall the local unitary generic classification \cite[pp.~5--6 and \S2.6]{BH}. In parameter notation one takes a direct sum of irreducible tempered blocks and pairs
+\[
+             D|\cdot|^b\ \oplus\ D|\cdot|^{-b},
+                    \qquad D\ \text{irreducible tempered},\quad 0<b<1/2.
+\]
+At finite places $D$ consists of an irreducible unitary Weil representation times an irreducible algebraic representation of the Deligne group. At infinity use bounded Weil representations. Conversely every such list gives a unitary generic irreducible representation, including repeated blocks. The restricted or induced unitary Weil representations are unitary and decompose as sums of irreducibles. For induction take the orthogonal sum norm on the cosets. The real exponent pulls through restriction and induction unchanged with the normalized absolute values. The decomposition for the two members of a pair is therefore identical before the opposite shifts. This proves local admissibility and genericity, including induction from a complex place to a real place. At a good place all blocks are unramified with trivial Deligne action, giving the asserted bounds.
+
+In restriction the central character is $\omega_\pi\circ\Nm_{E/F}$. In induction it is
+\[
+           \omega_\sigma|_{\A_F^\times}\,\delta_{E/F}^{\,m},
+\]
+where $\delta_{E/F}$ is the sign character of the action on the embeddings of $E$ over $F$. Indeed in a coset model take first the sign of the permutation of the $m$-dimensional summands and then the product of the determinants of the returning maps. The latter is transfer of the determinant, which corresponds under local reciprocity to diagonal inclusion of multiplicative groups, also for the product over $w\mid v$. The sign is a global character by class field theory. Away from ramification and the bad places of the input both constructions are spherical.
+\end{proof}
+
+\begin{lem}[Completed adjunction]\label{adjunction}
+For unitary cusps $\pi$ over $F$ and $\sigma$ over $E$, the Euler products in a right half-plane satisfy
+\[
+       L_E(s,B_{E/F}\pi\times\sigma)
+            = L_F(s,\pi\times I_{E/F}\sigma).
+\]
+The same holds for the dual products. The products of local epsilon factors agree for an additive character over $F$ and its pullback under trace over $E$. Whenever one transfer is an isobaric sum of unitary cusps, this gives continuation and the standard functional equation for the product on the other side.
+\end{lem}
+\begin{proof}
+Write $P=\phi_v(\pi)$ and $Q=\phi_w(\sigma)$. The projection formula gives
+\[
+             P\otimes\Ind Q \simeq \Ind((\Res P)\otimes Q).
+\]
+The $L$-factor on the right is the one over $E_w$ of the representation inside the induction. At a finite place the monodromy kernel commutes with induction. The inertia invariants then form a cycle of length $f$, the residue degree, of copies of the original inertia invariants in that kernel. Its return map is the original Frobenius. Thus one substitutes $q_v^{-fs}=q_w^{-s}$ in the Euler polynomial. At infinity the only nonidentity field step is $\C/\R$. Induction of $(z/|z|)^j|z|_\C^b$ has factor $\Gamma_\C(s+b+|j|/2)$, including $j=0$ by the gamma duplication formula. See also \cite[\S6]{Go}. The bounds in Lemma~\ref{local} suffice for absolute convergence sufficiently far to the right.
+
+Use self-dual measures. By induction in virtual dimension zero for local constants \cite{De,Ta}, the epsilon quotient of the induced parameter by the parameter over $E_w$ equals the corresponding quotient for the trivial character raised to $nm$. This applies to Weil--Deligne parameters. In the correction to the Weil constant, the determinant on inertia invariants modulo the monodromy kernel is preserved by the same cycle calculation, using $\det(-\Frob)$ on the cycle. For the trivial character the product of the quotients is one by the global functional equations for the permutation Artin representation and the trivial character over $E$, whose completed products coincide. For the nonnormal cubic one can also use the decomposition \eqref{perm} below and the cyclic case of the functional equation. This proves the epsilon assertion. Dualizing commutes with the two finite-index operations. Finally a realized isobaric side supplies the claimed analytic properties by Rankin--Selberg theory.
+\end{proof}
+
+\section{The six-element group}\label{group}
+
+The cyclic cubic is covered by cyclic transfer. Henceforth let $E/F$ be nonnormal with normal closure $L$, and write
+\[
+ \Gal(L/F)=G=\langle a,b\mid a^3=b^2=1,\ bab=a^{-1}\rangle,
+\]
+where $H=\langle b\rangle=\Gal(L/E)$ and $A=\langle a\rangle=\Gal(L/K)$. Here $K/F$ is quadratic. Put $\eta=\delta_{E/F}$, the character of $K/F$, and $\eta_E=\eta\circ\Nm_{E/F}$, the character of $L/E$. Choose a nontrivial character $\chi$ of $L/K$. A subscript $L$ or $K$ on a representation means the corresponding cyclic or iterated cyclic base change when defined. Write $g\rho$ for transport of a representation on $L$ by $g\in G$. All assertions here are invariant under interchanging $a$ and $a^{-1}$.
+
+\begin{lem}\label{double}
+The following are identities of parameter collections, with $B=B_{E/F}$ and $I=I_{E/F}$:
+\begin{align}
+ B_{K/F} I\sigma &= I_{L/K}\sigma_L, \label{k}\\
+ B I\sigma &= \sigma\bo I_{L/E}(a\sigma_L),\label{back}\\
+ B I_{K/F}\omega &= I_{L/E}\omega_L,\label{across}\\
+ I B\pi &= \pi\bo I_{K/F}(\pi_K\otimes\chi),\label{std}\\
+ B_{L/F} I\sigma &= \sigma_L\bo a\sigma_L\bo a^2\sigma_L .\label{top}
+\end{align}
+In particular the right sides have automorphic realizations by cyclic transfer alone.
+\end{lem}
+\begin{proof}
+Restriction of induction is computed by the factors of the tensor product of fields. For clarity, the induced model consists of functions equivariant on the left by the inducing subgroup. Restrict the right translations to the second subgroup. Values on each double coset give a function on the second subgroup with the conjugated intersection as inducing subgroup. The functions on distinct double cosets extend independently by equivariance. At a completion use this formula on every field factor. Equivalently the local algebra of each global factor is a product over its places, so any further splitting of a double coset at a place is included. This works also at infinity, and commutes with the Deligne action.
+
+Here $K\otimes_F E=L$, giving \eqref{k} and \eqref{across}. Also $E\otimes_F E=E\times L$, with the second factor from the nonidentity double coset $HaH$, giving \eqref{back}. The three embeddings into $L$ give \eqref{top}. Finally
+\begin{equation}\label{perm}
+             \C[G/H]=\triv\oplus\Ind_A^G\chi .
+\end{equation}
+Indeed the two nontrivial eigenspaces of $a$ are exchanged by $b$. Restrict \eqref{perm} to each local Weil group and use the projection formula to give \eqref{std}.
+\end{proof}
+
+\begin{lem}\label{fixed}
+If a unitary cusp $\rho$ on $L$ is $G$-invariant it has exactly one $b$-fixed cuspidal descent to $K$. It therefore has two cuspidal descents to $F$ with cuspidal change to $L$, exchanged by $\eta$.
+\end{lem}
+\begin{proof}
+The three descents to $K$ are $\omega\chi^j$. Since $b$ acts on $K$ and $b\chi=\chi^{-1}$, its action on these labels is $j\mapsto c-j$ modulo three. This has a unique fixed point. Apply quadratic descent to the corresponding cusp. Any cuspidal descent to $F$ has cuspidal change to $K$, since further change of more than one summand cannot give a cusp.
+\end{proof}
+
+\section{Simultaneous induction}\label{proof}
+
+We prove Theorem~\ref{main} in order of the positive integer cost in \S1, for all unitary cusps at each cost. Rank-one restriction is the norm pullback. The twists in the converse argument range over \emph{all} unitary cuspidal representations of the indicated smaller ranks.
+
+\subsection{Restriction of a cusp of rank $n$}
+
+First suppose $\pi_L$ is cuspidal and $n\ge2$. For a test $\tau$ over $E$ of rank $m\le\lfloor n/2\rfloor$ we have $7m<4n$. Thus $I\tau$ has the asserted unitary isobaric realization. By Lemma~\ref{adjunction} the desired completed twist equals
+\[
+                     L_F(s,\pi\times I\tau).
+\]
+If any constituent of $I\tau$ were $\pi^\vee|\det|^{it}$, its change to $L$ would give a $G$-invariant cusp of rank $n$. Equation~\eqref{top} and uniqueness of isobaric support put that cusp in one of the three translates of $\tau_L$, each of total rank $m<n$. This is impossible. The same argument applies after taking duals. Every Rankin--Selberg factor therefore satisfies the entire continuation and strip conditions. Lemma~\ref{adjunction} supplies the equation and Lemma~\ref{local} supplies the other hypotheses of the converse theorem. It follows that $B\pi$ is a unitary cusp.
+
+Now let $\pi_L$ be noncuspidal. There are two possibilities.
+\begin{enumerate}
+\item If $\pi_K$ splits, $\pi=I_{K/F}\omega$ for a unitary cusp $\omega$. Use \eqref{across}.
+\item If $\pi_K$ is cuspidal, its change to $L$ consists of three distinct cusps permuted transitively by $a$. The involution $b$ permutes the three and has a fixed point $\rho$. It exchanges the other two by $bab=a^{-1}$. Choose a cuspidal descent $\sigma$ of $\rho$ to $E$. Its rank is $m=n/3$. The transfer $I\sigma$ is known since $7m<4n$. By \eqref{k} its change to $K$ is $I_{L/K}\rho=\pi_K$, so $I\sigma$ is a cusp. The only two descents are $\pi$ and $\pi\otimes\eta$. Replace $\sigma$ by $\sigma\otimes\eta_E$ if necessary to get $I\sigma=\pi$ exactly, using the projection formula. Now \eqref{back} gives $B\pi$.
+\end{enumerate}
+Every occurrence of a descent ambiguity in the second case is a twist of an entire cusp.
+
+\subsection{Induction of a cusp of rank $m$}
+
+If $\sigma_L$ is noncuspidal then $\sigma=I_{L/E}\rho$ for one constituent. By transitivity
+\[
+                     I\sigma=I_{K/F}I_{L/K}\rho.
+\]
+Suppose instead that $\sigma_L=\rho$ is a cusp. It is $b$-invariant. If $a\rho=\rho$, choose a descent $\pi$ over $F$ by Lemma~\ref{fixed}. Its rank is $m$, so $B\pi$ is known at cost $4m<7m$. This change is a cusp since its change to $L$ is $\rho$. One of $\pi,\pi\otimes\eta$ therefore has change $\sigma$, by the two distinct descents over $E$. Use that choice in \eqref{std}.
+
+It remains that $\rho,a\rho,a^2\rho$ are distinct. For each test $\tau$ over $F$ of rank $n\le\lfloor3m/2\rfloor$ the change $B\tau$ is known since $4n<7m$. The completed twist for $I\sigma$ equals
+\[
+                     L_E(s,B\tau\times\sigma).
+\]
+If $B\tau$ contained $\sigma^\vee|\det|^{it}$ then $\tau_L$ would contain its change $\rho^\vee|\det|^{it}$. The collection $\tau_L$ is $G$-invariant by its parameter formula and isobaric uniqueness. It would contain all three distinct translates of this cusp, of total rank $3m>n$. This again excludes every polar pair, also for the dual tests. Apply Lemmas~\ref{local}--\ref{adjunction} and the converse theorem in rank $3m$. The result is a unitary cusp.
+
+This finishes the existence induction. In particular the initial induction from characters uses tests of rank one only, and the first restriction in rank two uses just that induction. At no step was an unconstructed restriction used to identify an induced test. Multiplicities are determined next.
+
+\section{All cuspidal fibres in the nonnormal case}\label{table}
+
+Write $[V:U]$ for the multiplicity of the unitary cusp $U$ in a unitary isobaric sum $V$. Completed adjunction applied with the dual of $\sigma$ and pole orders at one gives
+\begin{equation}\label{mult}
+                       [B\pi:\sigma]=[I\sigma:\pi].
+\end{equation}
+Indeed all other pairs are nonzero and regular at one. One can equally use incomplete products omitting a common finite set and all infinite places, since the local factors removed from the unitary pairs are finite and nonzero at one. This last fact follows from the strict block bounds of Lemma~\ref{local}.
+
+Fix a $G$-orbit of unitary cusps on $L$, with representative $\rho$ of rank $r$ and stabilizer $T$. When $T$ has order two take the representative fixed by $b$. We list all cusps over $F$ and over $E$ whose change to $L$ meets this orbit. Label them by the ranks divided by $r$, using separate indices for distinct cusps of the same rank.
+
+\begin{thm}\label{matrix}
+With suitable orderings of the equal ranks, the matrix $M=([B\pi:\sigma])_{\pi,\sigma}$ is given by
+\[
+\renewcommand{\arraystretch}{1.65}
+\begin{array}{@{}ccccc@{}}
+\toprule
+T&\#G\rho&\text{rows over }F&\text{columns over }E&M\\
+\midrule
+1&6&6&2,2,2&\begin{pmatrix}1&1&1\end{pmatrix}\\[2pt]
+A&2&2,2,2&2&\begin{pmatrix}1\\1\\1\end{pmatrix}\\[5pt]
+H&3&3,3&1,1,2&\begin{pmatrix}1&0&1\\0&1&1\end{pmatrix}\\[5pt]
+G&1&1,1,2&1,1&\begin{pmatrix}1&0\\0&1\\1&1\end{pmatrix}\\[5pt]
+\bottomrule
+\end{array}
+\]
+There are no entries between different orbits. Induction of a column cusp has precisely the row cusps in that column with the displayed multiplicities.
+\end{thm}
+\begin{proof}
+First account for the cusps. For a cyclic step every free orbit of upper cusps gives one lower cusp, by cyclic induction and the criterion for a split change. A fixed upper cusp gives as many lower cusps as the degree of the step. Apply this first to $L/K$ and then to $K/F$. The action of $b$ on the $K$-cusps transports their upper orbits by $b$. Thus the $F$-cusps so obtained each have their full support upstairs in a single $G$-orbit. For the $E$-cusps use $L/E$ alone. The identities on passing back to $L$ exclude entries between distinct orbits. We give the details of the counts and the entries.
+\begin{enumerate}
+\item[$T=1$.] Over $K$ the two three-cycles give two cusps exchanged by $b$, hence one over $F$. Over $E$ there are three pairs giving three cusps. The top list of the $F$-cusp contains every translate once, so each pair must occur once in its restriction.
+\item[$T=A$.] The two upper cusps are exchanged by $b$. Each gives a triple of descents over $K$, and $b$ pairs one set of three with the other. Thus there are three cusps over $F$. The pair gives a single cusp over $E$, and each row must contain it once.
+\item[$T=H$.] Over $K$ the three translates yield a single $b$-fixed cusp, hence two descents over $F$. Over $E$ the fixed point gives two descents and the other two translates give one cusp. Each row must contain the latter once and one of the two descents. They choose different descents since the two rows are exchanged by $\eta$ and the two descents by $\eta_E$. Equivalently, by \eqref{mult} the total rank in either of the first two columns has to be $3r$.
+\item[$T=G$.] Over $K$ one descent is fixed by $b$ and the other two are exchanged, as in Lemma~\ref{fixed}. This gives two cusps of rank $r$ and one of rank $2r$ over $F$. Over $E$ the two descents have rank $r$. The two smaller rows choose different descents as above. The larger row is a quadratic induction and hence fixed by $\eta$. Its two entries are equal and sum to two.
+\end{enumerate}
+Finally use \eqref{mult}. This proves the theorem and finishes Theorem~\ref{main}.
+\end{proof}
+
+For example, in the third row of the table the induced representation of the rank-$2r$ cusp is the sum of the two rank-$3r$ cusps. The latter have different changes to $E$ even though they have the same change to $L$.
+
+\paragraph{Cuspidality without labels.}
+From \eqref{back} and \eqref{mult},
+\[
+   \sum_\pi [I\sigma:\pi]^2
+      =1+\langle \sigma_L,a\sigma_L\rangle_L ,
+\]
+where the inner product counts common constituents with multiplicities. We used cyclic adjunction in the second term, also given by Lemma~\ref{adjunction}. This proves Corollary~\ref{cusp}. Dually,
+\[
+   \sum_\sigma [B\pi:\sigma]^2
+      =1+\langle\pi_K,\pi_K\otimes\chi\rangle_K .
+\]
+The right sides are counts of summands by multiplicity-freeness. In particular two different ground-field cusps have identical base change only in the two-element orbit case, and two different cubic-field cusps have identical induction only in the six-element orbit case.
+
+\paragraph{A second check of the matrices.}
+On the free groups on the two sets of cusps let $P\pi=I_{K/F}(\pi_K\otimes\chi)$ and $Q\sigma=I_{L/E}(a\sigma_L)$. Write $S,D$ for the twists by $\eta,\eta_E$, respectively, using rows for inputs. Then
+\[
+ MM^{\mathsf t}=1+P,\qquad M^{\mathsf t}M=1+Q,\qquad SM=MD .
+\]
+Also $P^2=1+S+P$ and $Q^2=1+D+Q$. For the first square, restriction to $K$ after induction adds the $b$-translate, so the twists on the next induction are $\chi^2$ and $1$. Conjugation by $b$ changes $\chi^2$ to $\chi$. For the second square, the two terms before the last induction are $a^2\sigma_L$ and $aba\sigma_L=b\sigma_L=\sigma_L$. The former has the same induction as $a\sigma_L$. These identities and the sign actions are also checked on the four matrices in Lean.
+
+\section{Towers and finite tensor factors}\label{towers}
+
+\begin{cor}\label{tower}
+Let $D/C$ be a tower of number fields with each step cyclic of prime degree or of degree three. Then \eqref{b} and \eqref{i} are strong automorphic transfers in all ranks between the endpoints. They are additive on isobaric sums of unitary cusps, independent of the tower, and adjoint for the cuspidal multiplicity pairing.
+\end{cor}
+\begin{proof}
+Iterate Theorem~\ref{main} and prime cyclic transfer. Apply transitivity and \eqref{mult}, or take pole orders in Lemma~\ref{adjunction}. The local prescription makes the transfers independent of the tower.
+\end{proof}
+
+For a finite group $\Gamma$, the following criterion identifies exactly when \emph{every} nested pair of subgroups can be reached using these steps within $\Gamma$. It is only a criterion for the tower method.
+
+\begin{prop}\label{finite}
+The following conditions on $\Gamma$ are equivalent.
+\begin{enumerate}
+\item Every inclusion $H\le J\le\Gamma$ factors into steps that are normal of prime index or have index three.
+\item $\Gamma=P\times U$ up to isomorphism, where $P$ is nilpotent of order prime to six and $U$ is supersolvable of order $2^a3^b$ for $a,b\ge0$.
+\end{enumerate}
+Consequently if a finite Galois extension of number fields has such a group, there is strong base change and induction in all ranks between every two nested intermediate fields.
+\end{prop}
+\begin{proof}
+Suppose (2). Every subgroup splits into subgroups of the factors by coprimality, using powers of its elements. In a nilpotent group all maximal subgroups are normal of prime index, also inside every subgroup. Intersecting a normal series with cyclic factors of prime order with a subgroup shows that subgroups of $U$ are supersolvable. Their maximal subgroups have prime index, necessarily two or three. Indeed the first term of an ascending such series outside a maximal subgroup multiplies it to the whole group. This proves (1).
+
+Conversely all maximal subgroups of $\Gamma$ have prime index, so $\Gamma$ is supersolvable by Huppert's theorem \cite{Hup}. Let $p\ge5$ be the largest prime divisor, if any. Its Sylow subgroup $R$ is normal. To see this, take a normal subgroup of prime order at the bottom of a supersolvable series and use induction in the quotient. If the bottom prime differs from $p$, the inverse image of the normal Sylow subgroup has a unique Sylow $p$-subgroup by the Sylow count. The case of bottom prime $p$ is immediate.
+
+Take a complement $J$ to $R$ by Schur--Zassenhaus. On $R/\Phi(R)$, where $\Phi(R)$ is the Frattini subgroup, $J$ acts through a sum of one-dimensional representations over $\F_p$. Indeed a normal series as above gives a complete invariant flag and the action is semisimple by coprimality. Any nontrivial one-dimensional quotient would give a quotient of $\Gamma$ of the form $\F_p\rtimes J$ with nontrivial action. Pulling back the complement would give a nonnormal subgroup of index $p$, contradicting (1). Thus $J$ acts trivially on $R/\Phi(R)$, hence also on $R$. For the last implication, the automorphisms inducing the identity on this quotient act freely on the ordered lifts of a fixed basis, since all such lifts generate $R$. Their number of possible lifts is a power of $p$.
+
+We have split off a direct Sylow factor. Condition (1) persists on the complement, so induction gives (2). The field assertion follows by reversing subgroup chains and applying Corollary~\ref{tower}.
+\end{proof}
+
+As an example, the criterion applies to arbitrary products of $S_3$ and finite nilpotent groups. It does not cover a primitive quartic with group $A_4$, where an order-three subgroup is maximal of index four. In the converse method the exact obstruction at degree four is that the two allowed tests can have $n=2m$ and $m=n/2$ simultaneously. There is no choice of linear costs giving strict decrease in both directions at those ranks.
+
+\paragraph{Tensor factors.}
+Let $D/C$ be Galois with group $\Gamma$ as in Proposition~\ref{finite}. A representation $\lambda$ of $\Gamma$ gives a finite-image Weil representation at every place. For a unitary cusp $\pi$ over $C$ let $T_\lambda\pi$ be the collection of local tensor products with these Weil representations, in parameter notation.
+
+\begin{thm}\label{tensor}
+For any finite-dimensional complex representation $\lambda$ of $\Gamma$, $T_\lambda$ takes unitary isobaric sums to unitary isobaric sums with the specified local parameters everywhere. Suppose in addition that $\pi_D=B_{D/C}\pi$ is cuspidal. Then the cusps over $C$ with $\pi_D$ occurring in their change to $D$ are parametrized without repetition by
+\[
+                    \lambda\longmapsto T_\lambda\pi,\qquad
+                         \lambda\in\operatorname{Irr}(\Gamma).
+\]
+The change of this cusp to $D$ consists of $\dim\lambda$ copies of $\pi_D$. In parallel,
+\[
+             I_{D/C}\pi_D =
+                 \mathop{\boxplus}_{\lambda\in\operatorname{Irr}(\Gamma)}
+                       (T_\lambda\pi)^{\boxplus\dim\lambda}.
+\]
+\end{thm}
+\begin{proof}
+It suffices initially to treat an irreducible $\lambda$. A finite supersolvable group is monomial. For completeness one can pass to the faithful quotient and argue by induction on group order. If the image is abelian the claim holds. Otherwise take a normal subgroup immediately above the centre with cyclic quotient by the centre, using supersolvability of the central quotient. This subgroup is abelian and acts nonscalarly by faithfulness. Its weight spaces form one orbit, and the representation on a single weight space of its proper stabilizer is irreducible, inducing the original one. Induct on that subgroup and inflate across any kernel.
+
+Write $\lambda=\Ind_J^\Gamma\theta$ with $\theta$ a character, $C'=D^J$, and view $\theta$ as a character over $C'$ by class field theory. The local formula, with all places over a place summed, is
+\[
+              T_\lambda\pi =
+          I_{C'/C}\big((B_{C'/C}\pi)\otimes\theta\big).
+\]
+Hence the first assertion follows from Proposition~\ref{finite}. By local tensor identities these operators multiply as the representation ring does and $T_{\lambda^\vee}$ is adjoint to $T_\lambda$ by \eqref{mult} and the monomial formula.
+
+Now assume $\pi_D$ cuspidal. Then $B_{C'/C}\pi$ is cuspidal since its further change is. For $\lambda\ne\triv$ irreducible we have $\theta\ne\triv$, as induction of the trivial character contains the trivial character. A self-twist of $B_{C'/C}\pi$ by $\theta$ would force a split on changing to a prime cyclic subfield of the field cut out by $\theta$ over $C'$. Indeed take a power of $\theta$ of prime order. This contradicts cuspidality over $D$. By adjunction we obtain
+\[
+  \langle T_\lambda\pi,\pi\rangle_C={\bf1}_{\lambda=\triv},
+  \qquad
+  \langle T_\lambda\pi,T_\mu\pi\rangle_C
+       =\dim\Hom_\Gamma(\mu,\lambda)
+\]
+for irreducibles, the second equality by decomposing $\mu^\vee\otimes\lambda$. This proves cuspidality and distinctness. The change to $D$ is immediate from the local parameters, and the induction formula is the projection formula with the regular representation. Exhaustion follows by adjunction once more.
+\end{proof}
+
+Thus for example one gets all tensor products with irreducible finite representations of groups in Proposition~\ref{finite} for an arbitrary unitary cusp, even if its parameters at infinity are singular. The pole and cuspidality description in Theorem~\ref{tensor} uses the extra top cuspidality assumption.
+
+\section{Verification and scope}\label{verify}
+
+The primary mathematical checks for review are the hypotheses of the unrestricted half-rank theorem, the all-place statement of cyclic transfer, and the two different uses of a pole after passing to $L$. In particular, in the induction direction we count three \emph{distinct} cusps in the change of the test. In the other direction it is enough to bound the rank of a single translate of the change of the test. We do not infer either estimate from a conjecture about the Galois representation of the input.
+
+The Lean files prove a mutual induction theorem with explicit split cases and converse implications as hypotheses, the rank obstructions on multisets, the actions on the cyclic fibres, uniqueness constraints for the four tables and the matrix identities. They also give the linear isomorphism and translation identity in the abstract double-coset function model. They do not formalize the analytic hypotheses, automorphy, class field theory or the local correspondence. The separate finite checks test all subgroups of $S_3$, the induction formulas for the three characters of $S_3$, and the multiplicity matrices. They are consistency checks.
+
+The results here are proposed deductions from the cited theorems. They give no general transfer for nonnormal extensions of prime degree greater than three, or for arbitrary solvable normal closures.
+
+\small
+\begin{thebibliography}{JPS}
+\bibitem[AC]{AC} J. Arthur and L. Clozel, \emph{Simple algebras, base change, and the advanced theory of the trace formula}, Annals of Mathematics Studies 120 (1989).
+\bibitem[Ba]{Ba} S. Barez, \href{https://hexagonmath.org/pdf/2612.03098v1}{The global converse theorem for $\GL_n$ with twists through half the rank}, preprint (16 December 2026).
+\bibitem[BH]{BH} A. I. Badulescu and G. Henniart, \href{https://arxiv.org/abs/1605.06948v1}{Shintani relation for base change, unitary and elliptic representations}, preprint version (2016).
+\bibitem[Ch]{Ch} J. Chai, \href{https://hexagonmath.org/pdf/2612.04236v2}{A proof of Jacquet's global converse conjecture}, version 2 (December 2026).
+\bibitem[Co]{Cog} J. W. Cogdell, \href{https://people.math.osu.edu/cogdell.1/pcmi-www.pdf}{$L$-functions and converse theorems for $\GL_n$}, IAS/Park City Math. Series 12 (2007), 97--177.
+\bibitem[De]{De} P. Deligne, Les constantes des \'equations fonctionnelles des fonctions $L$, Lecture Notes in Mathematics 349 (1973), 501--597.
+\bibitem[Go]{Go} D. Goel, \href{https://hexagonmath.org/pdf/2612.02004v1}{Langlands base change breaks the normality barrier in solvable extensions}, preprint (14 December 2026).
+\bibitem[GS]{GS} S. Gelbart and F. Shahidi, Boundedness of automorphic $L$-functions in vertical strips, J. Amer. Math. Soc. 14 (2001), 79--107.
+\bibitem[He]{He} G. Henniart, Une preuve simple des conjectures de Langlands pour $\GL(n)$ sur un corps $p$-adique, Invent. Math. 139 (2000), 439--455. For induction see also \href{https://doi.org/10.24033/bsmf.2622}{Induction automorphe globale pour les corps de nombres}, Bull. Soc. Math. France 140 (2012), 1--17.
+\bibitem[HT]{HT} M. Harris and R. Taylor, \emph{The geometry and cohomology of some simple Shimura varieties}, Annals of Mathematics Studies 151 (2001).
+\bibitem[Hu]{Hup} B. Huppert, \emph{Endliche Gruppen I}, Springer (1967). See also N. P. Mukherjee and P. Bhattacharya, \href{https://doi.org/10.4153/CMB-1990-051-x}{On supersolvable groups and a theorem of Huppert}, Canad. Math. Bull. 33 (1990), 314--315.
+\bibitem[Ja]{Jac} H. Jacquet, \href{https://www.math.columbia.edu/~hj/PerfectRankinSelberg.pdf}{Archimedean Rankin--Selberg integrals}, Contemp. Math. 489 (2009), 57--172.
+\bibitem[JPS]{JPS} H. Jacquet, I. I. Piatetski-Shapiro and J. Shalika, Automorphic forms on $\GL(3)$ I, II, Ann. of Math. 109 (1979), 169--258. Also Rel\`evement cubique non normal, C. R. Acad. Sci. Paris S\'er. I 292 (1981), 567--571.
+\bibitem[JS]{JS} H. Jacquet and J. Shalika, On Euler products and the classification of automorphic representations I, II, Amer. J. Math. 103 (1981), 499--558 and 777--815.
+\bibitem[RS]{RS} H. Jacquet, I. I. Piatetski-Shapiro and J. Shalika, Rankin--Selberg convolutions, Amer. J. Math. 105 (1983), 367--464.
+\bibitem[Ta]{Ta} J. Tate, \href{https://www.math.ias.edu/~goresky/pdf/3-01Tate.pdf}{Number theoretic background}, Proc. Sympos. Pure Math. 33, part 2 (1979), 3--26.
+\bibitem[Wa]{Wa} J. Wang, \href{https://arxiv.org/abs/2609.38231}{Strong Artin conjecture for generalized octahedral representations in $\GL_3$}, preprint (2026).
+\end{thebibliography}
+\end{document}

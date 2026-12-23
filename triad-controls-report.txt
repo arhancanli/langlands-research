@@ -1,0 +1,7 @@
+PASS 6 subgroups, orbit indices, induction of characters, tensor square
+PASS stabilizer order 1 restriction rows [[1, 1, 1]]
+PASS stabilizer order 2 restriction rows [[1, 0, 1], [0, 1, 1]]
+PASS stabilizer order 3 restriction rows [[1], [1], [1]]
+PASS stabilizer order 6 restriction rows [[1, 0], [0, 1], [1, 1]]
+PASS costs at every extremal test rank for inputs 1 through 100000
+Finite controls only. No analytic continuation or automorphy is tested.

@@ -1,7 +1,7 @@
 Lean (version 4.35.0, arm64-apple-darwin24.6.0, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)
 56a005855ea17e0b0958f73ec801ae140b0a1679
-Compiled 665 source modules, selected 2953 theorems
-Replaying 87844 declarations from an empty kernel at trust level 0
+Compiled 673 source modules, selected 2994 theorems
+Replaying 87964 declarations from an empty kernel at trust level 0
 Axioms [Classical.choice, Quot.sound, propext]
 PASS QV.Adelic.bounded_index_cover
 PASS QV.Adelic.central_cancel
@@ -2678,6 +2678,47 @@ PASS QV.Tree.Geometry.realizes
 PASS QV.Tree.Geometry.same_character
 PASS QV.Tree.Geometry.satake_generator
 PASS QV.Tree.Geometry.satake_sphere
+PASS QV.Trial.CubicData.all_ranks
+PASS QV.Trial.CubicData.induction_excludes
+PASS QV.Trial.CubicData.restriction_excludes
+PASS QV.Trial.SixAction.cyclic_cases
+PASS QV.Trial.SixAction.cyclic_neighbours
+PASS QV.Trial.SixAction.disjoint_cycles
+PASS QV.Trial.SixAction.fixed_in_three
+PASS QV.Trial.SixAction.rest_fixed
+PASS QV.Trial.SixAction.twice_flip
+PASS QV.Trial.adjacent_laws
+PASS QV.Trial.balance_flip
+PASS QV.Trial.double_laws
+PASS QV.Trial.eval_injective
+PASS QV.Trial.eval_surjective
+PASS QV.Trial.exchanged_pair
+PASS QV.Trial.fixed_balance
+PASS QV.Trial.fixed_fibre
+PASS QV.Trial.fixed_laws
+PASS QV.Trial.fourthDegreeLoop
+PASS QV.Trial.free_balance
+PASS QV.Trial.free_fibre
+PASS QV.Trial.mass_add
+PASS QV.Trial.mass_mono
+PASS QV.Trial.mass_of_member
+PASS QV.Trial.noFourthWeights
+PASS QV.Trial.orbit_obstruction
+PASS QV.Trial.pair_fibre
+PASS QV.Trial.pairs_balance
+PASS QV.Trial.piece_consistent
+PASS QV.Trial.restrict_sign
+PASS QV.Trial.right_translation
+PASS QV.Trial.roundTrip
+PASS QV.Trial.scalar_laws
+PASS QV.Trial.singleton_obstruction
+PASS QV.Trial.three_distinct
+PASS QV.Trial.towardsInduction
+PASS QV.Trial.towardsRestriction
+PASS QV.Trial.triple_fibre
+PASS QV.Trial.triples_balance
+PASS QV.Trial.twisted_label
+PASS QV.Trial.twoDirections
 PASS QV.Triangle.above_threshold
 PASS QV.Triangle.adjacent
 PASS QV.Triangle.boundary_of_higher
