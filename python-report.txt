@@ -183,6 +183,13 @@ Nonzero rational idempotent pairs with a nonzero composite 3481
 Upper triangular module detects the need for a simple quotient
 Simultaneous conjugation tests 13824 failures of individual-to-tuple inference 2556
 Rational diagonal norm comparisons 4900
+## check_every.py
+PASS virtual square, dual terms and cyclic weight, including repeated roots
+PASS pole orders -8 and -4 for 4950 nontrivial cyclic twists
+PASS both sign cancellations and the two plane-duality formulas
+PASS 3723 equal-sum quartets, unequal-sum control and fixed plane
+PASS cyclic pole and fixed-point counts on 2561 orbits in S3 and S4
+PASS class normalization and fixed points of powers on 2340 coset tests
 ## check_excess.py
 G2 positive 6 maximal minor gcds greater than 1 (j,gcd) [(2, 2)]
  p 2 (j,loss) [(2, 1)] excess coefficient at least 2

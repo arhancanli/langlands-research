@@ -1,0 +1,51 @@
+Lean (version 4.35.0, arm64-apple-darwin24.6.0, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)
+56a005855ea17e0b0958f73ec801ae140b0a1679
+Replaying 21621 declarations from an empty kernel at trust level 0
+Axioms [Classical.choice, Quot.sound, propext]
+PASS QV.Every.cross_term
+PASS QV.Every.dual_mixed
+PASS QV.Every.norm_expansion
+PASS QV.Every.twice_difference
+PASS QV.Every.inverse_test
+PASS QV.Every.negative_order
+PASS QV.Every.impossible_order
+PASS QV.Every.order_values
+PASS QV.Every.common_sign
+PASS QV.Every.shifted_blocks
+PASS QV.Every.sign_end
+PASS QV.Every.sign_exterior
+PASS QV.Every.end_orders
+PASS QV.Every.plane_orders
+PASS QV.Every.fixed_planes
+PASS QV.Every.exchanged_planes
+PASS QV.Every.character_weight
+PASS QV.Every.coefficient
+PASS QV.Every.mass_nonneg
+PASS QV.Every.scaled_residue
+PASS QV.Every.square_residue
+PASS QV.Every.weighted_order
+PASS QV.Every.two_residues
+PASS QV.Every.trace_obstruction
+PASS QV.Every.all_fixed
+PASS QV.Every.unique_fixed_commutes
+PASS QV.Every.three_labels
+PASS QV.Every.multiplier_sign
+PASS QV.Every.plane_disjoint
+PASS QV.Every.plane_product
+PASS QV.Every.traceless_labels
+PASS QV.Every.carries_mul
+PASS QV.Every.carries_power
+PASS QV.Every.trace_fixed_blocks
+PASS QV.Every.derangement_power
+PASS QV.Every.generator_mem
+PASS QV.Every.character_test
+PASS QV.Every.pole_count
+PASS QV.Every.full_mean
+PASS QV.Every.scalar_on_kernel
+PASS QV.Every.ratio_centralizes
+PASS QV.Every.twist_scalar
+PASS QV.Every.scalar_unique
+PASS QV.Every.relative_character
+PASS QV.Every.no_self_twist
+PASS QV.Every.square_trivial
+PASS QV.Every.quotient_factor

@@ -1,8 +1,10 @@
-# Langlands status, 23 December 2026, 04:45 Dubai
+# Langlands status, 23 December 2026, 05:39 Dubai
 
 These notes distinguish research proposals from formally replayed results. See [the research scope](PROGRAM.md) and the [arithmetic literature updates](GLOBAL.md).
 
 ## New candidates for review
+
+[Solvable base change through rank six](claims/20261223-every.md) proposes strong isobaric base change through rank six for every intermediate field of a solvable Galois extension of totally real or CM fields. The rank-six argument drops the two weight tests in the earlier draft. It uses a new pole-order contradiction and separate potential automorphy inputs. The global proof awaits independent review.
 
 [Solvable base change in rank six](claims/20261223-sextic.md) proposes strong base change to all intermediate fields under two weight tests. The proof compares cyclic descents by exterior powers and a test on the terms of degree zero. The general balanced case remains open.
 

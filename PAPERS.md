@@ -15,6 +15,8 @@ The prescription paper treats arbitrary fixed number fields and function fields.
 
 ## Number fields
 
+[Solvable base change through rank six](claims/every.pdf) proposes an answer to the rank-six base-change part of Goel’s Open Question 8.1. It includes the balanced cases, compares the orders of two virtual squares and gives a second moment with prime powers weighted by the number of top constituents fixed by Frobenius.
+
 [Solvable base change in rank six](claims/sextic.pdf) proposes an intermediate-field theorem in rank six under two tests on averages of weights. The three eliminations use only allowed twists of known analytic products. The paper also treats first and second moments in Frobenius classes.
 
 [Adelic maximality for cohomology and polarizable automorphic systems](claims/adelic.pdf) gives deductions from a recent integral Mumford–Tate theorem. The automorphic argument uses cohomological tensor powers to propose a common connected monodromy representation at every coefficient prime and an exact simultaneous commutator image outside finitely many primes.
@@ -43,6 +45,7 @@ The prescription paper treats arbitrary fixed number fields and function fields.
 
 | Manuscript | Pages | Source | Review | Lean |
 |---|---:|---|---|---|
+| [Solvable base change through rank six](claims/every.pdf) | 17 | [TeX](claims/every.tex) | [Guide](claims/20261223-every.md) | [Theorems](every.roots) |
 | [Solvable base change in rank six](claims/sextic.pdf) | 11 | [TeX](claims/sextic.tex) | [Guide](claims/20261223-sextic.md) | [Theorems](sextic.roots) |
 | [Adelic maximality for cohomology and polarizable automorphic systems](claims/adelic.pdf) | 12 | [TeX](claims/adelic.tex) | [Guide](claims/20261223-adelic.md) | [Theorems](adelic.roots) |
 | [Irreducibility at every prime for polarizable regular algebraic cuspidal representations](claims/polar.pdf) | 14 | [TeX](claims/polar.tex) | [Guide](claims/20261223-polar.md) | [Theorems](polar.roots) |
