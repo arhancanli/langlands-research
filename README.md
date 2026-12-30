@@ -6,6 +6,8 @@ Research drafts, Lean 4 proofs and reproducible calculations on local converse t
 
 ## Main results under review
 
+[Common components of crystalline Frobenius graphs](claims/20261230-junction.md) proposes a common component with independent normalized Frobenius coordinates after local extension, for odd primes and regular types. For prescribed representations the criterion is equality of Newton–Hodge contact ranks, using recent work of Dieulefait and Freitas. The stack argument uses Wang’s interpolation theorem.
+
 [Spherical comparison for algebraic weights](claims/20261230-weights.md) proposes two explicit maps between full algebraic reductions with a common residual lowest character. The return maps are the same polynomial in the normalized Hecke operators. A separate parity criterion detects when a characteristic-zero component survives. No global automorphy lifting conclusion is claimed.
 
 [Solvable transfer with repeated weights](claims/20261230-orbitclass.md) proposes base change, induction and all finite quotient twists within specified cuspidal fibres of solvable extensions of totally real or CM fields. A nonmonomial twist in the first example doubles rank 600 to 1,200 with each weight repeated. The argument requires separation of distinct translates, one-prime irreducibility at the top and a stabilizer condition. It includes an independent comparison of monodromy ranks.
@@ -112,6 +114,7 @@ For split odd orthogonal and symplectic groups, the [all-ranks draft](claims/dis
 
 | Question | Manuscript | Evidence and open steps |
 |---|---|---|
+| When can different crystalline types share a special component? | [Newton–Hodge contacts and special components](claims/junction.pdf) | [Review guide](claims/20261230-junction.md) |
 | Can two algebraic weights be compared at spherical level? | [Two spherical maps and an Euler criterion](claims/weights.pdf) | [Review guide](claims/20261230-weights.md) |
 | When can induction retain repeated infinity weights? | [Singular fibres and nonmonomial twists](claims/orbitclass.pdf) | [Review guide](claims/20261230-orbitclass.md) |
 | Do arbitrary cusps admit both transfers across a nonnormal cubic? | [Two converse arguments for cubic transfer](claims/triad.pdf) | [Review guide](claims/20261223-triad.md) |
@@ -201,7 +204,7 @@ lake exe cache get
 python3 -I verify.py -j 2
 ```
 
-The [combined Lean report](lean-report.txt) records 3,090 selected theorems and 88,866 distinct declarations in their dependency closure, replayed together.
+The [combined Lean report](lean-report.txt) records 3,127 selected theorems and 89,336 distinct declarations in their dependency closure, replayed together.
 
 
 The [combined Python output](python-report.txt) records the numerical and exact examples. Run `shasum -a 256 -c SHA256SUMS` from the project root to check the research files against this snapshot.

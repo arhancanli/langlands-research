@@ -15,6 +15,8 @@ The prescription paper treats arbitrary fixed number fields and function fields.
 
 ## Number fields
 
+[Common components of crystalline Frobenius graphs](claims/junction.pdf) uses an ordered ordinary open, a rank-two family and symmetric powers to compare regular Hodge types after local extension. The selected special component has a single horizontal branch in each graph. The claim for prescribed representations uses a recent equal-type theorem.
+
 [Spherical comparison for algebraic weights](claims/weights.pdf) compares torsion cohomology after inverting one explicit polynomial at the places above p. A row operation in the Iwahori algebra and a valuation estimate identify the return maps. The Euler test specifies which support hypotheses would transfer a horizontal component.
 
 [Solvable transfer with repeated weights](claims/orbitclass.pdf) proposes a description of entire cuspidal fibres using projective representations of stabilizers. It allows repetitions of one translate, gives an integral criterion for more general cases and constructs Galois representations by induction from regular constituents. In the character example the one-prime irreducibility condition holds automatically.
@@ -61,6 +63,7 @@ The prescription paper treats arbitrary fixed number fields and function fields.
 
 | Manuscript | Pages | Source | Review | Lean |
 |---|---:|---|---|---|
+| [Common components of crystalline Frobenius graphs](claims/junction.pdf) | 13 | [TeX](claims/junction.tex) | [Guide](claims/20261230-junction.md) | [Theorems](junction.roots) |
 | [Spherical comparison for algebraic weights](claims/weights.pdf) | 10 | [TeX](claims/weights.tex) | [Guide](claims/20261230-weights.md) | [Theorems](weights.roots) |
 | [Solvable transfer with repeated weights](claims/orbitclass.pdf) | 14 | [TeX](claims/orbitclass.tex) | [Guide](claims/20261230-orbitclass.md) | [Theorems](orbitclass.roots) |
 | [Base change and induction in every rank for cubic extensions](claims/triad.pdf) | 11 | [TeX](claims/triad.tex) | [Guide](claims/20261223-triad.md) | [Theorems](triad.roots) |

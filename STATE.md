@@ -1,8 +1,10 @@
-# Langlands status, 30 December 2026, 09:34 Dubai
+# Langlands status, 30 December 2026, 09:55 Dubai
 
 These notes distinguish research proposals from formally replayed results. See [the research scope](PROGRAM.md) and the [arithmetic literature updates](GLOBAL.md).
 
 ## New candidates for review
+
+[Common components of crystalline Frobenius graphs](claims/20261230-junction.md) proposes a common component with independent normalized Frobenius coordinates after local extension, for odd primes and regular types. For prescribed representations the criterion is equality of Newton–Hodge contact ranks, using recent work of Dieulefait and Freitas. The stack argument uses Wang’s interpolation theorem.
 
 [Spherical comparison for algebraic weights](claims/20261230-weights.md) proposes two explicit maps between full algebraic reductions with a common residual lowest character. The return maps are the same polynomial in the normalized Hecke operators. A separate parity criterion detects when a characteristic-zero component survives. No global automorphy lifting conclusion is claimed.
 

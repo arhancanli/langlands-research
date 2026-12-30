@@ -1,0 +1,416 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=29mm,top=27mm,bottom=27mm,headheight=14pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs,xcolor,fancyhdr,microtype,enumitem}
+\definecolor{ink}{HTML}{172940}
+\definecolor{teal}{HTML}{086A68}
+\usepackage[colorlinks=true,linkcolor=teal,urlcolor=teal,citecolor=teal,pdftitle={Common components of crystalline Frobenius graphs},pdfauthor={Research draft}]{hyperref}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\footnotesize\color{teal}\textsc{Langlands research}\enspace / \enspace Number fields}
+\fancyhead[R]{\footnotesize\color{ink}Review draft \enspace 30 December 2026}
+\fancyfoot[L]{\footnotesize\color{ink}Common components of crystalline Frobenius graphs}
+\fancyfoot[R]{\footnotesize\color{ink}\thepage}
+\renewcommand{\headrulewidth}{0.35pt}
+\setlength{\parskip}{3pt}
+\setlength{\parindent}{1em}
+\setlist{itemsep=3pt,topsep=4pt,leftmargin=1.6em}
+\setlength{\emergencystretch}{1.8em}
+\allowdisplaybreaks[2]
+\newtheorem{thm}{Theorem}
+\newtheorem{lem}[thm]{Lemma}
+\newtheorem{cor}[thm]{Corollary}
+\newtheorem{prop}[thm]{Proposition}
+\newcommand{\A}{\mathbb A}
+\newcommand{\C}{\mathbb C}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\OO}{\mathcal O}
+\newcommand{\GL}{\mathrm{GL}}
+\newcommand{\authnote}[1]{{\small\noindent\color{teal}#1\par}}
+\newcommand{\F}{\mathbb F}
+\newcommand{\SL}{\mathrm{SL}}
+\newcommand{\SO}{\mathrm{SO}}
+\newcommand{\Sp}{\mathrm{Sp}}
+\newcommand{\cusp}{\mathrm{cusp}}
+\newcommand{\disc}{\mathrm{disc}}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\LL}{\mathcal L}
+\newcommand{\bC}{\mathcal C}
+\newcommand{\U}{\mathbb U}
+\newcommand{\Spec}{\operatorname{Spec}}
+\newcommand{\Hom}{\operatorname{Hom}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\rank}{\operatorname{rk}}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\cO}{\mathcal O}
+\newcommand{\inv}{^{-1}}
+\newcommand{\mt}{\mathfrak m}
+\newcommand{\Frob}{\operatorname{Frob}}
+\newcommand{\ch}{\operatorname{ch}}
+\newcommand{\Tr}{\operatorname{tr}}
+\newcommand{\vol}{\operatorname{vol}}
+\newcommand{\wh}{\widehat}
+\begin{document}
+\begin{center}
+{\Large\bfseries\color{ink}Common components of crystalline Frobenius graphs\par}
+\medskip
+{\small\color{teal}A comparison across different labelled Hodge types}
+\end{center}
+
+\authnote{Research draft for independent review. We use the rigid Weil--Deligne interpolation of Wang. The conclusion for prescribed representations also uses the recent component theorem of Dieulefait and Freitas.}
+
+\begin{abstract}
+For odd $p$ we study the finite modification of a framed crystalline ring obtained by adjoining the normalized elementary coefficients of crystalline Frobenius. We propose that two regular Hodge types with congruent ordered inertial characters have identical special graphs on a smooth open determined by these coefficients. For any finite list of regular types and any contact pattern of the Hodge and Newton polygons, we construct components meeting along a common special component after finite restriction. Its generic point has algebraically independent Frobenius coordinates, with a unique horizontal branch of each graph and multiplicity one. Using a recent equal-type theorem, the criterion for prescribed potentially crystalline representations is equality of the contact patterns. The proof uses a single rank-two Fontaine--Laffaille family and symmetric powers of unrestricted degree. In particular the starting residual point can have no internal contacts, although every normalized coordinate is invertible at the generic point of the common special component.
+\end{abstract}
+
+\newcommand{\kk}{\mathbf k}
+\newcommand{\Art}{\operatorname{Art}}
+\newcommand{\Ct}{\operatorname{Ct}}
+\newcommand{\cris}{\mathrm{cris}}
+\newcommand{\rig}{\mathrm{rig}}
+\newcommand{\red}{\mathrm{red}}
+\newcommand{\Spf}{\operatorname{Spf}}
+\newcommand{\Gal}{\operatorname{Gal}}
+\newcommand{\Zar}{\mathrm{Zar}}
+\newcommand{\ord}{\mathrm{ord}}
+\newcommand{\gr}{\operatorname{gr}}
+\newcommand{\bX}{\mathcal X}
+\newcommand{\bG}{\mathcal G}
+\newcommand{\res}{\operatorname{res}}
+\newcommand{\h}{\mathsf h}
+\newcommand{\D}{\mathrm D}
+\newcommand{\WD}{\mathrm{WD}}
+\newcommand{\Gm}{\mathbf G_m}
+\newcommand{\GK}{G_K}
+\newcommand{\Qp}{\Q_p}
+\newcommand{\Zp}{\Z_p}
+\newcommand{\ol}{\overline}
+
+\section{The statement}\label{statement}
+Fix an odd prime $p$ and a finite extension $K/\Qp$, of absolute ramification index $e_K$ and residue degree $f_K$. Let $\varpi_K$ be a uniformizer. We use the covariant $\D_{\cris}$ and Hodge--Tate weight $-1$ for the cyclotomic character $\varepsilon$. The local Artin map takes uniformizers to geometric Frobenius. We enlarge the finite coefficient field $E/\Qp$ as needed to include the images of the embeddings and fields of definition. Write $\OO,\pi,\kk$ for its ring of integers, uniformizer and residue field. All assertions about geometric components are made after a sufficiently large finite coefficient extension.
+
+A \emph{regular type} $\h$ is a list
+\[
+      h_{\tau,1}<h_{\tau,2}<\cdots<h_{\tau,n}
+             \qquad(\tau:K\hookrightarrow E)
+\]
+of integers at each label. Its pullback to a finite extension repeats a list at each extending label. Define
+\[
+ H_{\h}(d)=\frac1{[K:\Qp]}\sum_{\tau}\sum_{i=1}^d h_{\tau,i},
+ \qquad a_{\h,d}=\prod_\tau \tau(\varpi_K)^{\sum_{i=1}^d h_{\tau,i}}.
+\]
+In particular $v_p(a_{\h,d})=f_K H_{\h}(d)$, with $v_p(p)=1$.
+For a crystalline $V$ of type $\h$ let $\beta_i$ be the eigenvalues of $\varphi^{f_K}$ in one unramified factor of $\D_{\cris}(V)$, ordered by valuation. Define
+\[
+ N_V(d)=\frac1{f_K}\sum_{i=1}^d v_p(\beta_i),\qquad
+ \Ct(V)=\{0<d<n:N_V(d)=H_{\h}(d)\}.
+\]
+For a potentially crystalline representation compute these numbers over any field of crystallinity. Restriction raises the Frobenius eigenvalues to the relative residue degree and repeats the Hodge labels. Hence the polygons and contact ranks are unchanged. This is the convention of \cite{DF}.
+
+Fix a residual representation $\ol r:G_K\to\GL_n(\kk)$ and use its framed deformation ring $R^\square$. Let $R_{\h}$ denote the reduced $\OO$-flat crystalline quotient of this ring of type $\h$, with no determinant constraint. We omit empty rings when speaking of their points. Inside $R_{\h}[1/p]$ define
+\begin{equation}\label{graph}
+ u_{\h,d}=\frac{e_d(\beta_1,\ldots,\beta_n)}{a_{\h,d}}
+ \quad(1\leq d\leq n),\qquad
+ B_{\h}=R_{\h}[u_{\h,1},\ldots,u_{\h,n}].
+\end{equation}
+Here $e_d$ means elementary symmetric polynomial, so the functions are defined without ordering eigenvalues in a family. Kisin's universal periods give these functions after inverting $p$ \cite{Kis}. We prove finiteness below. The \emph{graph} means $\Spec B_{\h}$, a closed subscheme of
+$\Spec R^\square[U_1,\ldots,U_n]$ via $U_d\mapsto u_{\h,d}$. It has the same generic fibre as $\Spec R_{\h}$ over $\OO$. A horizontal component is the closure of an irreducible component of this generic fibre. By the component through a characteristic-zero point we mean the horizontal component through it. It is unique by the regularity of the crystalline generic fibre.
+
+On the common ambient special fibre set $U_0=1$ and take the open
+\begin{equation}\label{omega}
+ \Omega:\quad U_d\ne0\ \text{for all }d,\qquad
+                z_i=U_i/U_{i-1}\ \text{pairwise distinct}.
+\end{equation}
+The ordered inertial characters in this paper are the reductions of the characters
+\begin{equation}\label{inertia}
+       \theta_{\h,i}(\Art_K x)=\prod_\tau\tau(x)^{-h_{\tau,i}}
+                              \qquad (x\in\OO_K^\times).
+\end{equation}
+We write $\mu_p\subset K$ to mean that the $p$th roots of unity are present.
+
+\begin{thm}[Special comparison]\label{ordinary}
+Assume $\mu_p\subset K$. If $\h,\h'$ have the same reduced characters \eqref{inertia} at each rank, then
+\[
+ (\Spec B_{\h}/\pi)|_\Omega=(\Spec B_{\h'}/\pi)|_\Omega
+\]
+as subschemes of the same ambient space. They may be empty. On this open the special graphs are regular. At each generic point of a component meeting it, the $U_i$ are algebraically independent over $\kk$ in the residue field. Each full graph localized there is a discrete valuation ring with uniformizer $\pi$.
+\end{thm}
+
+For the next statement the initial $K$ need not contain $\mu_p$. On a further field we use the residual \emph{trivial} representation and a common frame in the sense that all reductions are the identity matrices.
+
+\begin{thm}[Existence for each contact pattern]\label{exist}
+Take any finite nonempty list of regular types of the same rank over $K$ and any subset $C\subset\{1,\ldots,n-1\}$. After a finite extension of $K$ there is a horizontal component for each pulled-back type, of contact set $C$, such that their graphs contain a common irreducible component $Z$ of the special fibres. At its generic point the conclusions about coordinates and local rings in Theorem~\ref{ordinary} hold. These choices can be continued under every further finite extension, in the sense made explicit in Section~\ref{restriction}.
+\end{thm}
+
+\begin{thm}[Prescribed components, using \cite{DF}]\label{given}
+For a finite nonempty list of potentially crystalline representations $V_j$ of $G_K$ of the same rank and regular types, the following conditions are equivalent.
+\begin{enumerate}[label=(\alph*)]
+\item All $\Ct(V_j)$ agree.
+\item After a finite extension of $K$ the representations are crystalline and residually trivial, and their prescribed horizontal components in the respective graphs contain a common irreducible component of the special fibres meeting $\Omega$.
+\end{enumerate}
+When (a) holds the conclusion holds over every further finite extension of a sufficiently large initial one, with the generic point as in Theorem~\ref{ordinary}. Conversely, for (b) to imply (a) a single common point in the special fibre of the horizontal closures suffices.
+\end{thm}
+
+\paragraph{What is being compared.}
+Different regular types give disjoint crystalline conditions in characteristic zero. The assertion concerns a common component in characteristic $p$ with the \emph{normalized} coordinates retained. A statement only in the unrestricted special Galois ring would lose the order in \eqref{omega}. A point in a punctured special spectrum need not give a continuous representation of the local Galois group into a discrete field. We use algebraic stacks to perform the calculation at genuine finite-field points and justify the passage to completed rings separately. For related constructions of Hecke functions on moduli stacks with genericity hypotheses see Lee \cite{Lee}.
+
+\section{Finiteness and contacts}\label{finite}
+We first recall a boundedness argument, including the distinction between the closed point and the generic points of the special fibre.
+
+\begin{lem}\label{bounded}
+Let $A$ be a complete Noetherian local reduced $\OO$-flat algebra with finite residue field. Finite-extension points, meaning local maps into rings of integers in finite extensions of $E$, detect equality in $A[1/p]$. If $b\in A[1/p]$ is integral-valued at all such points, $A[b]$ is finite over $A$.
+\end{lem}
+\begin{proof}
+It suffices to work modulo each minimal prime, since the ring embeds into the finite product and products of monic equations suffice. For a domain use a finite injection $S=\OO[[x_1,\ldots,x_r]]\hookrightarrow A$ given by completing $\pi$ to a system of parameters. Finiteness follows by completeness and the finite residue field, and injectivity by dimension. A nonzero principal ideal of $A$ meets $S$ nontrivially, by the minimal polynomial of its generator. Power series in $S$ are detected by finite-extension evaluations on the open unit polydisc. Each evaluation extends to $A$ after a finite coefficient extension by lying over and integrality. This proves the detection assertion.
+
+The minimal polynomial of $b$ over $\operatorname{Frac}S$ has coefficients in $S[1/p]$ by normality. At every such evaluation each root of the polynomial is obtained from $A[1/p]$ by lying over $S[1/p,b]$, presented by this monic polynomial. Hence its coefficients are bounded by one throughout the open polydisc. Taking Gauss norms on closed polydiscs with radii tending to one gives coefficients in $S$. This is the boundedness argument of \cite[Lemma 2.2]{DF}.
+\end{proof}
+
+At finite-extension points weak admissibility gives $N_V(d)\geq H_{\h}(d)$ for all $d$, with equality at the endpoints. Indeed one can work after enlarging coefficients and take the Frobenius subobject of the first $d$ slopes, choosing a stable subspace within an equal-slope block. Its Hodge sum is at least the sum of the lowest $d$ weights at each label. In particular each summand in $e_d(\beta)/a_{\h,d}$ has nonnegative valuation. It follows from Lemma~\ref{bounded} that $B_{\h}$ is finite. It is $\OO$-flat and reduced by its definition as a subring.
+
+\begin{lem}[Unit test]\label{unit}
+At a finite-extension point, $u_{\h,d}$ is a unit exactly at a contact, including the final endpoint $d=n$. The set of contacts is constant on every horizontal component and can be read at its unique closed point.
+\end{lem}
+\begin{proof}
+Write $\nu_i=v_p(\beta_i)/f_K$. At an internal contact weak admissibility at the two neighbors gives
+\[
+ \nu_d\leq H_{\h}(d)-H_{\h}(d-1)
+         < H_{\h}(d+1)-H_{\h}(d)\leq \nu_{d+1}.
+\]
+The strict inequality uses regularity. Thus precisely one product in the elementary sum is a unit after division, with the others of positive valuation. Outside contact every product has positive valuation. At $n$ there is just one term. Now the coordinate ring of the horizontal closure is a finite domain over a complete local ring, and so is local. Every finite-extension point reduces to its unique closed point, proving constancy. This use of a single trace at each rank relies on the strict gap. For repeated weights \cite[Proposition 2.3]{DF} instead uses the characteristic polynomial of a normalized exterior power.
+\end{proof}
+
+On a horizontal component the status of each $u_{\h,d}$ as a unit at the closed point is thus fixed. Nevertheless an element of the maximal ideal may be a unit after localization at a smaller prime over $\pi$. Our construction will use exactly this phenomenon.
+
+\section{Graphs on the crystalline stack}\label{stack}
+Here and below we use the Emerton--Gee stack $\bX$ of rank $n$ for $K$ and its closed crystalline substack $\bX_{\h}$ of the given labelled type and trivial inertial type. We specify the inputs because the change from formal neighborhoods to punctured spectra is important.
+\begin{itemize}
+\item By \cite[Proposition 4.8.10 and Theorem 4.8.12]{EG}, $\bX_{\h}$ is a flat $p$-adic formal algebraic stack of finite type over $\Spf\OO$. At a finite residue field point its framed versal ring is $R_{\h}$, compatibly with $R^\square$ for the ambient problem. In particular a deformation with a frame factors through $\bX_{\h}$ on Artin rings precisely via the corresponding closed quotient. One can see the quotient by pulling the closed substack back to the framed versal morphism, as in the proof of Proposition 4.8.10 there.
+\item By \cite[Theorem 5.2.1]{Wang}, the rigid generic fibre of the bounded potentially semistable stack with trivial inertial type has a Weil--Deligne morphism interpolating the usual one at finite-extension points. We restrict to the crystalline locus and take the coefficients of the Frobenius characteristic polynomial. A common Tate twist first puts the weights in a bounded effective interval. Undo the twist on the functions. We use the eigenvalues of the linear power of crystalline Frobenius on the covariant module throughout. If periods are taken on the dual, take the dual matrix, with reciprocal eigenvalues, to return to this convention. No smoothness theorem for the Weil--Deligne morphism is required.
+\item In the complete framed rings we also use Kisin \cite[Theorem 2.5.5 and Corollary 2.7.7]{Kis}, applied to the dual when periods are defined by equivariant homomorphisms, and the generic regularity of crystalline rings \cite[Theorem 3.3.8]{Kis}. All the Frobenius functions agree after pullback to a common formal neighborhood by Lemma~\ref{bounded}.
+\end{itemize}
+
+\begin{prop}\label{chart}
+There is a finite $\OO$-flat graph over $\bX_{\h}$, meaning a formal stack $\bG_{\h}$ flat over $\OO$, finite over $\bX_{\h}$, and closed in $\bX_{\h}\times\widehat{\mathbf A}^n_{\OO}$, with the hat denoting $\pi$-adic completion. Its pullback on the completed framed base is the finite algebra $B_{\h}$, with the indicated coordinates. When there are several points over the same residual representation the finite algebra includes all of them.
+\end{prop}
+\begin{proof}
+On a smooth affine chart $\Spf A$ of $\bX_{\h}$ take the subalgebra of $A[1/\pi]$ generated over $A$ by the rigid functions $u_{\h,d}$. This definition uses the generic fibre of an affine formal scheme topologically of finite type, hence an affinoid. Formation of the subalgebra commutes with flat base change, by the image description in $A[1/\pi]$.
+
+We describe the comparison at any maximal ideal of $A$. Every such ideal contains $\pi$. Pass to its completion and, if needed, make a finite unramified coefficient extension to identify a residual point and frame. The complete local ring of the chart and the framed versal ring admit a common complete local ring $D$ formally smooth over each, with identical underlying deformations up to isomorphism. Indeed take the completed fibre product of the two presentations with a chosen isomorphism at their common residual point. Over the chart this amounts to a choice of frame lifting the residual frame. Over the framed deformation it amounts to a lift to the smooth chart with the identification. These are formally smooth problems on Artin local algebras, with finite dimensional relative tangent spaces. The completed local rings are power series extensions, after aligning residue fields. In particular both projections are faithfully flat. This argument uses the representability of the diagonal and the framed description of the completed stack. It works equally after passing to a finite graph.
+
+The ring $D$ is reduced and $\OO$-flat since it is formally smooth over $R_{\h}$. The two systems of functions on $D[1/\pi]$ agree by their common values on finite-extension points. The subalgebra on $D$ is therefore $D\otimes_{R_{\h}} B_{\h}$. It is finite by Lemma~\ref{bounded}. Faithfully flat descent gives finiteness locally at each maximal ideal of $A$. Concretely, each of the finitely many generators satisfies a monic equation at that localization, hence in a neighborhood after clearing denominators. Thus finiteness holds on the chart. The algebra is $\OO$-flat by its inclusion in $A[1/\pi]$ and already complete by finiteness. Flat compatibility gives descent on the smooth groupoid, with the polynomial coordinates giving the closed immersion. The common completed presentation also identifies the entire framed pullback, since both finite algebras with their coordinates give the same quotient after faithful flat base change.
+\end{proof}
+
+\section{Finite points on the open}\label{finitepoints}
+Assume $\mu_p\subset K$ and fix a lift $\Phi_K\in G_K$ of $\Art_K(\varpi_K)$ in the abelianization. At a point of the graph over a finite residue field with coordinates in $\Omega$, enlarge the residue field to split the necessary eigenvalues.
+
+\begin{prop}\label{flag}
+The completed framed graph at such a point is the deformation space of a representation with a stable ordered full flag. The diagonal characters have inertia \eqref{inertia}, and their values at $\Phi_K$ lift the ordered $z_i$. In particular these finite residue field points are exactly the residual representations with such a flag and these residual diagonal data. The graph in the special fibre is smooth over the open torus of ordered distinct $z_i$ there.
+\end{prop}
+\begin{proof}
+First characterize the characteristic-zero lifts in this completion. The graph is flat and reduced, and finite-extension points are dense in the sense of Lemma~\ref{bounded}. The completed framed graph here is a local factor of $B_{\h}$, already complete. All the coordinates are units for every lift. Lemma~\ref{unit} makes every rank a contact. In particular the Frobenius slopes are strictly increasing. The subobject of the first $d$ slopes has Newton sum $H_{\h}(d)$, so its induced Hodge sum is the minimum allowed by the labels. Weak admissibility forces equality and the subobject is weakly admissible. At each label the first $d$ jumps occur, since the sum is minimal at every label. The crystalline equivalence gives the corresponding subrepresentations, nested by the slope order. This is the ordinary criterion, see also \cite[Lemma 3.31]{Mat}.
+
+For the $i$th diagonal crystalline character $\psi_i$ the rank-one formula is
+\[
+  \psi_i(\Art_K x)=\prod_\tau\tau(x)^{-h_{\tau,i}}\quad(x\in\OO_K^\times),
+ \qquad
+  \beta_i=\psi_i(\Phi_K)\prod_\tau\tau(\varpi_K)^{h_{\tau,i}}.
+\]
+In the elementary sum for $u_{\h,d}$ all products except the first $d$ eigenvalues have positive valuation after normalization. Thus
+\begin{equation}\label{pivots}
+ \overline{u}_{\h,d}=\prod_{i\leq d}\overline{\psi_i(\Phi_K)},
+ \qquad
+ z_i=\overline{\psi_i(\Phi_K)}.
+\end{equation}
+Intersecting the flag with the lattice gives a saturated flag and the indicated residual data. The existence of a lift follows from the nonzero flat reduced completed ring. Distinct $z_i$ determine the flag uniquely once the order is given. Indeed the characteristic polynomial of the matrix of $\Phi_K$ has separated residual roots. Over a complete local base, Hensel factorization gives ordered linear factors, hence pairwise orthogonal projectors onto rank-one summands. A stable flag with the specified ordered graded eigenvalues is necessarily the corresponding sequence of partial sums. In particular the flag condition and the prescribed inertia on the graded lines define a closed quotient of the framed deformation ring, by imposing preservation of these partial sums and the diagonal equations. This also describes the flag problem over Artin rings.
+
+Conversely start with a residual flag as stated. The diagonal characters lift with fixed inertia and free unramified parameters $\psi_i(\Phi_K)$ by local class field theory. The framed flag problem is formally smooth over these parameters. To check this, consider a small extension with square-zero kernel killed by the maximal ideal. Lift the flag as a flag of direct summands, work in a basis adapted to it and lift the matrices with the required diagonal. The multiplicative error is a continuous two-cocycle with coefficients in the strictly upper triangular adjoint module tensored with the small kernel. This module has a filtration with factors $\ol\psi_i\ol\psi_j^{-1}$ for $i<j$, by the distance from the diagonal. Each factor has zero $H^2$ by local Tate duality, since the residual cyclotomic character is trivial and the two values at $\Phi_K$ differ. The whole obstruction group vanishes. Correct the lifts by a one-cochain. Restoring the frame gives the desired lifting property. This argument also shows the existence of characteristic-zero lifts of the residual flag.
+
+Every such characteristic-zero flag lift is crystalline. The diagonal characters are crystalline by the rank-one formula. Induct on the length of the flag, adding a last quotient $\psi_j$ to the preceding crystalline subrepresentation $V_{j-1}$. For $D=V_{j-1}\otimes\psi_j^{-1}$ all labelled jumps are strictly negative. We have $H^2(K,D)=0$ by the same duality argument, as a cyclotomic ratio in characteristic zero would persist on reduction. The local Euler characteristic formula and the Bloch--Kato dimension formula \cite{BK} give
+\[
+ \dim_E H^1(K,D)=[K:\Qp]\dim_E D+\dim_E H^0(K,D)
+               =\dim_E H^1_f(K,D)
+\]
+because $\operatorname{Fil}^0\D_{\mathrm{dR}}(D)=0$. All extension classes are therefore crystalline. This proves the claim without a restriction on the size of the gaps.
+
+Finally the coordinate functions on the flag ring are given integrally by
+\begin{equation}\label{coordinates}
+ \frac{1}{a_{\h,d}}
+ \sum_{\substack{S\subset\{1,\ldots,n\}\\ |S|=d}}
+       \prod_{i\in S}\left(\psi_i(\Phi_K)\prod_\tau\tau(\varpi_K)^{h_{\tau,i}}\right).
+\end{equation}
+Every scalar coefficient is integral, and after reduction just the initial subset contributes, as an identity of functions. Embed the flag ring and the completed graph as closed quotients of the completed ambient framed ring with the $U_d$ adjoined, using \eqref{coordinates} for the flag. They have the same finite-extension points by the preceding two directions. Both quotients are reduced and flat over $\OO$, so their ideals coincide by Lemma~\ref{bounded}. In particular the completed framed graph is formally smooth over the diagonal parameters. On the special fibre these parameters are the $z_i$ by the integral calculation. Passing through smooth charts as in Proposition~\ref{chart}, this proves smoothness over the indicated torus at finite-type points. The nonsmooth locus on a finite type chart would contain a closed point if nonempty, so the result holds throughout the open.
+\end{proof}
+
+\section{Passage to punctured spectra}\label{puncture}
+\begin{proof}[Proof of Theorem~\ref{ordinary}]
+First compare the algebraic special graphs of the stacks, in $\bX_{\kk}\times\Omega$. Both are closed there and reduced by Proposition~\ref{flag}. Their finite-field points, allowing every finite extension, agree as embedded objects by the flag description and the equality of the ordered inertial characters. For an explicit check, pull the second closed condition back to a finite type smooth chart of the first special graph. Its defining ideal vanishes at every closed point of the chart, hence is zero since the chart is reduced and Jacobson. Reverse the roles to get equality of the substacks. This reasoning only uses finite type charts of the special graphs, with no Jacobson assertion on a formal deformation ring.
+
+We explain carefully the effect on the two framed spectra. The versal map from the special framed base of type $\h$ is effective by \cite[Corollary 4.8.13]{EG}, so we have an actual map
+\[
+             \Spec (R_{\h}/\pi)\longrightarrow\bX_\kk.
+\]
+Pull back the \emph{entire} special graph of type $\h'$ to this affine base, before imposing $\Omega$. This gives a finite algebra, canonically presented by
+\begin{equation}\label{pullback}
+   (R_{\h}/\pi)\otimes_{R^\square/\pi}(B_{\h'}/\pi)
+\end{equation}
+with the specified coordinates. Indeed both presentations are finite over the complete local ring $R_{\h}/\pi$. On every Artin quotient by a power of its maximal ideal the given map is the framed versal deformation with those coefficients. Factoring through the closed crystalline condition for $\h'$ means imposing the ideal of $R_{\h'}$ in $R^\square$, and the finite graph over it is given by Proposition~\ref{chart}. This identifies the finite algebras at every such thickness compatibly with the coordinate functions. Completeness proves \eqref{pullback}. If the residual point does not support $\h'$, the pullback is empty, which has the same interpretation. In particular we have made no effectiveness assertion for the unrestricted framed spectrum.
+
+For type $\h$ itself the pullback gives $B_{\h}/\pi$. Now restrict to $\Omega$. Equality on the stacks says that the special graph of $\h$ on this open factors scheme-theoretically through the graph of $\h'$ inside the ambient affine space on the common framed base. The reverse inclusion is identical. Taking the open \emph{after} the finite pullback is essential. At the closed point of the framed base the entire open can be absent.
+
+For regularity work on a smooth chart as in Proposition~\ref{chart}, using the common complete power series extension $D$. After reduction, pullback of the finite graph to $D/\pi$ is faithfully flat over $B_{\h}/\pi$. From the chart side the same operation consists of base change by completion at a closed point, a possible separable residue field enlargement, and a formal power series extension. These are regular maps, since the special chart is of finite type over the perfect field $\kk$ and the local rings are excellent. More explicitly, the completion of the chart at the point is a regular morphism from the local ring, and a formal power series extension is obtained by completing the corresponding local polynomial ring. Regularity of these maps persists on the finite graph by base change. The special graph on the chart is smooth over the open torus by Proposition~\ref{flag}. Regularity on the pullback therefore holds at every prime of $\Omega$ and descends by faithfully flat local descent. This argument allows passage to an unramified coefficient extension first to choose a chart over the residual point.
+
+Let $\mathfrak q$ be a minimal prime of $B_{\h}/\pi$ in $\Omega$. Its local ring is now a field. At a point above it in the common pullback the map from the coordinate ring of the open torus is flat, by the same chart description and smoothness. This coordinate ring is a domain and the localized pullback is nonzero, so the map is injective. It factors through the field at $\mathfrak q$. This gives algebraic independence of the $z_i$ and equivalently of the $U_i$. The full graph localized at $\mathfrak q$ has maximal ideal $(\pi)$ with $\pi$ a nonzero divisor. It is a one-dimensional regular local ring, hence a discrete valuation ring. In particular there is exactly one horizontal component through that prime and the special multiplicity is one.
+\end{proof}
+
+\paragraph{Coefficient enlargements.}
+All these statements can be checked after finite extension of coefficients. The framed lifting rings commute with such extension by the universal property and the reduced flat crystalline condition detected on finite-extension points. Finite flat scalar extension also commutes with adjoining the specified elements inside the generic fibre. On reduction this just extends the residue field, and the open in Theorem~\ref{ordinary} is geometrically regular there. When choosing geometric components below one can first split the finitely many components involved. Alternatively one can keep a common geometric special point and select the unique branches through its generizations anew. We spell out the choices under restriction next.
+
+\section{Restriction and the marked coordinates}\label{restriction}
+For $L/K$ finite let $f$ be its relative residue degree. Use the pulled-back type on $L$, denoted by the same letter when clear. Write $a_{K,d},a_{L,d}$ for the denominators in \eqref{graph}. The scalar
+\begin{equation}\label{constant}
+ b_d=\frac{a_{K,d}^{\,f}}{a_{L,d}}=
+ \prod_{\tau:K\hookrightarrow E}
+ \tau\left(\frac{\varpi_K^{\,f}}{\operatorname{N}_{L/K}\varpi_L}\right)^{\sum_{i\leq d}h_{\tau,i}}
+       \quad\text{belongs to }\OO^\times .
+\end{equation}
+For two types with equal residual characters \eqref{inertia}, the reductions of $b_d$ coincide. The unit inside the product explains why the comparison does not require compatible choices of uniformizers.
+
+\begin{lem}\label{power}
+Restriction induces a map from the $K$ graph to the $L$ graph for the restricted residual representation. In the corresponding map of rings
+\[
+                     u_{L,d}\ \longmapsto\ b_d\,u_{K,d}^{\,f}\pmod{\pi}.
+\]
+The congruence holds in $B_{\h,K}/\pi$, including nilpotents.
+\end{lem}
+\begin{proof}
+The underlying map of crystalline rings exists by restriction at all finite-extension points, flatness and Lemma~\ref{bounded}. The pullback on the generic fibre uses the eigenvalues $\beta_i^f$. To compute the elementary functions put $P(T)=\prod_i(1-\beta_iT)$. Then
+\[
+               \prod_{\zeta^f=1}P(\zeta T)=\prod_i(1-\beta_i^f T^f).
+\]
+Use characteristic zero for this polynomial identity, even when $p$ divides $f$. Comparing coefficients at $T^{df}$ expresses $e_d(\beta^f)$ as $e_d(\beta)^f$ plus a sum of terms
+\[
+             c\prod_{\ell=1}^{f}e_{j_\ell}(\beta),
+  \qquad 0\leq j_\ell\leq n,\quad \sum j_\ell=df,\quad
+                    (j_\ell)_\ell\ne(d,\ldots,d)
+\]
+where $e_0=1$. The initial coefficient is one since $\prod_{\zeta^f=1}\zeta=(-1)^{f-1}$. Grouping by monomial gives rational integer coefficients, by invariance and integrality of the roots of unity. No division by $f$ is involved.
+
+Divide by $a_{L,d}$. In every other term the scalar $\prod_\ell a_{K,j_\ell}/a_{L,d}$ has strictly positive valuation because the successive increments of $H_{\h}$ are strictly increasing. Indeed a supporting line of slope strictly between the adjacent increments at $d$ gives strict inequality on every other integer rank. For an endpoint there are no other terms. Substituting the $u_{K,j}$ now proves membership in $B_{\h,K}$ and the congruence. The polynomial calculation agrees with the map on the generic fibre by detection at points, hence respects every relation in the graph.
+\end{proof}
+
+\begin{cor}\label{propagate}
+Suppose all types have equal reduced ordered characters and $\mu_p\subset K$. Assume horizontal components have been chosen through a common point on the special graphs where the coordinates are algebraically independent. Then after any further finite restriction their images lie on horizontal components with a common irreducible component of the special fibres meeting $\Omega$. The same holds when the initial coordinates just have all $z_i$ nonzero and pairwise ratios of infinite multiplicative order.
+\end{cor}
+\begin{proof}
+It is convenient to view the common point as valued in a common extension field of $\kk$. Restriction on the underlying framed ring is the same for every type. Formula \eqref{constant} and Lemma~\ref{power} give the same image on the marked coordinates, so it is still a common point. The new $z_i$ are nonzero constants times $z_i^f$, and the constants lie in a finite field. Thus the image belongs to $\Omega$. The new reduced inertial characters still agree by the norm formula for restriction.
+
+For each type the image of the original horizontal component is contained in a horizontal component, by irreducibility and the image of its generic point. At the common special image point, Theorem~\ref{ordinary} gives a regular special local ring. The full local ring is regular as well, since $\pi$ is regular and the quotient is regular local. More explicitly, lifting a minimal generating set of the special maximal ideal and adding $\pi$ gives an embedding dimension at most the special dimension plus one, which is the dimension of the full ring. Thus there is only one horizontal and only one special component at this point. The special open is identical for all types, so the closures of these special components in the common ambient space agree. Each horizontal component contains that entire special component, by taking the generic point of the latter in the local spectrum and then its closure. The new generic point has independent coordinates by Theorem~\ref{ordinary}.
+\end{proof}
+
+When further coefficients are needed, choose a common prime over the original special point by extending its common residue field. At such a prime the same uniqueness applies. If a characteristic-zero point has already been selected on a horizontal component, enlarge coefficients to make the point rational first. Its component then remains irreducible under finite coefficient extension. Indeed the generic fibre of this component is regular and connected. Under a finite Galois coefficient extension the disjoint components of its regular base change are permuted transitively, by descent of idempotents. A rational point singles out a Galois-fixed component, forcing just one. Passing to horizontal closures gives the assertion since scalar extension is flat. To arrange the choices simultaneously, first take a finite Galois extension containing the fields of one finite-extension point per initial horizontal component, using Lemma~\ref{bounded}. After this extension every resulting component has a rational point, by transitivity and the conjugates of these points. So none splits further. Lift the common special point over this field and choose precisely the branches through it, then take characteristic-zero witnesses on these branches. The construction below supplies a common special point over every required coefficient field.
+
+\section{A family for every pattern}\label{witness}
+The following construction uses the Fontaine--Laffaille range only in rank two. Symmetric powers will be taken on the Galois side after making this family.
+
+\begin{lem}\label{FL}
+Over $\Zp[[X]]$ there is a continuous rank-two representation of $G_{\Qp}$ whose finite-extension specializations are crystalline with jumps $0,1$ and characteristic polynomial of crystalline Frobenius
+\[
+                            T^2-XT+p .
+\]
+\end{lem}
+\begin{proof}
+Use the filtered free module on $e_1,e_2$ with $\operatorname{Fil}^0$ the whole module, $\operatorname{Fil}^1$ generated by $e_2$ and $\operatorname{Fil}^2=0$. The divided Frobenius columns are $Xe_1+e_2,-e_1$, a basis. In particular the underlying Frobenius has matrix
+\[
+                        \begin{pmatrix}X&-p\\1&0\end{pmatrix}.
+\]
+To verify that the family gives a representation over the indicated base, apply the exact covariant form of Fontaine--Laffaille theory on the finite quotients by powers of $(p,X)$. In the conventions of the contravariant period functor $T_{\cris}^*$ take its $\Zp$-linear dual, using the Pontryagin dual for torsion, with \emph{no} additional Tate twist. This ensures that $\D_{\cris}$ of the resulting rational representation is the given filtered module. The range $[0,1]$ lies in $[0,p-2]$. See \cite{FL} and the Artin coefficient argument of \cite[Section 2.2]{GL}, where the extra twist used for a different convention can be removed.
+
+Here are details of the scalar compatibility. For a finite quotient $A$ the coefficient action is carried along by functoriality. Tensoring the displayed filtered module by a finite $A$-module commutes with the covariant functor by taking a finite presentation and using exactness. All filtrations in this tensor construction are split by the displayed basis, so the presentation is exact also on the filtration pieces. Reduction of the resulting representation modulo the maximal ideal therefore has dimension two. Its $\Zp$-length is twice that of $A$ by length preservation, so a surjection from $A^2$ is an isomorphism. Taking compatible bases and inverse limits gives the desired continuous representation. The same tensor argument applies to a local specialization into $\OO'/p^r$ for any finite extension with integers $\OO'$, since it factors through a finite quotient. Taking the limit in $r$ and using integral Fontaine--Laffaille comparison gives the assertion at finite-extension points.
+\end{proof}
+
+\begin{lem}\label{powerfamily}
+Let $\xi,\eta$ be the roots in Lemma~\ref{FL}. The elementary sum of order $d$ on the eigenvalues
+$\xi^{l-1-j}\eta^j$, $0\leq j<l$, divided by $p^{d(d-1)/2}$, belongs to $\Zp[X]$. For $0\leq d\leq l$ its reduction is
+\[
+                             X^{d(l-d)} .
+\]
+\end{lem}
+\begin{proof}
+On a $d$-element subset $S\subset\{0,\ldots,l-1\}$ both $\sum_{j\in S}j$ and $\sum_{j\in S}(l-1-j)$ are at least $D=d(d-1)/2$. Cancel $(\xi\eta)^D$ term by term. The resulting sum is symmetric with integral coefficients, by the involution $j\mapsto l-1-j$ on the indexing set. It is thus polynomial in $\xi+\eta=X$ and $\xi\eta=p$. To reduce evaluate at $\xi=X,\eta=0$. Only $S=\{0,\ldots,d-1\}$ remains, and its exponent of $X$ is $d(l-1)-2D=d(l-d)$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{exist}]
+Adjoin $0,n$ to $C$ and regard consecutive endpoints $a,a+l$ as a block of length $l$. First use the auxiliary type $\h^0=(0,1,\ldots,n-1)$ over $\Qp$. Let $W$ be the family from Lemma~\ref{FL}. For block $b=(a,a+l)$ use
+\begin{equation}\label{blocks}
+       \operatorname{Sym}^{l-1}W\ \otimes\ \varepsilon^{-a}
+                        \ \otimes\ \operatorname{unr}(Y_b),
+ \qquad Y_b=1+T_b ,
+\end{equation}
+where the $T_b$ are separate variables and the unramified character takes geometric Frobenius to $Y_b$. It is continuous since it is continuous modulo every power of the maximal ideal, with finite image there. Take the direct sum over the blocks over $\OO[[X,(T_b)_b]]$. Its finite-extension points are crystalline of type $\h^0$, since each block supplies exactly the jumps $a,\ldots,a+l-1$. The framed map factors through the crystalline quotient by Lemma~\ref{bounded}. The formulas below for the coordinates at points then give identities in the family ring after inverting $p$, with integral values in the ring itself.
+
+Over $\Qp$ take $\varpi_{\Qp}=p$. At total rank $a+d$, $1\leq d\leq l$ in this block, the normalized elementary sum reduces to
+\begin{equation}\label{residue}
+  \ol u_{a+d}=
+        \left(\prod_{c<b}Y_c^{l_c}\right) Y_b^{d} X^{d(l-d)}
+        \quad\text{in }\kk[[X,(T_b)_b]].
+\end{equation}
+Indeed expand the elementary sum of a direct sum by the numbers of indices used from each block. In a block starting at $a$ the guaranteed power of $p$ for $d$ indices is $ad+d(d-1)/2$ by Lemma~\ref{powerfamily}. It is the sum of the first $d$ jumps there. To minimize the total one must use every preceding block completely and then the initial $d$ positions in the current block, with no later block. Every other allocation contributes a strictly higher power of $p$. This proves both integrality and \eqref{residue}.
+
+At the closed origin the contact set is exactly $C$. Over the fraction field of the special parameter ring all the coordinates are nonzero. Their consecutive ratios in block $b$ are
+\begin{equation}\label{distinct}
+                    z_{a+d}=Y_b X^{l+1-2d}.
+\end{equation}
+Ratios of two different entries have infinite multiplicative order. Within a block the exponents differ. Across blocks the independent $Y_b$ distinguish them even when both exponents are zero. This argument applies also to singleton blocks. We do not assert algebraic independence of all $n$ coordinates in this small family.
+
+Take a finite extension $K_0/K$ containing $\mu_p$ where the residual representation of the auxiliary family becomes trivial, and the reduced characters \eqref{inertia} for every given type and for $\h^0$ become trivial on inertia. Such a choice is possible by taking the kernels of finitely many residual characters extended by local class field theory and of the finite residual representation. Lemma~\ref{power} carries \eqref{residue} to this field. The zeros at the origin and the nonzero distinct ratios at the special generic parameter survive. We therefore have a point $x$ in $\Omega$ on the special graph of the pulled-back $\h^0$ with the trivial residual frame. In terms of rings this is the composite into the special parameter ring and then its fraction field. Its closure contains the image of the closed origin.
+
+Theorem~\ref{ordinary} puts $x$ on the special graphs for all the prescribed types. At $x$ each full graph is regular local by the argument of Corollary~\ref{propagate}. There is one special component there, common to the types, and one horizontal component of each type containing it. Write $Z$ for the closure of this special component in the common ambient scheme. The closed origin just constructed is a point of $Z$, so by Lemma~\ref{unit} every chosen horizontal component has contact set $C$. Passing from $x$ to the generic point of $Z$ gives algebraic independence of all the coordinates by Theorem~\ref{ordinary}. This passage is needed even when \eqref{distinct} suffices to avoid every equality. The assertion about further extensions follows from Corollary~\ref{propagate}.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{given}]
+For necessity take a common special point. The closure of this point on any one of the horizontal components is contained in them all and contains its closed point. The vanishing pattern of the common coordinates there gives equality of the contact sets by Lemma~\ref{unit}.
+
+For sufficiency first make all the given representations crystalline and residually trivial and apply Theorem~\ref{exist} to their types and common contact set. Make the coefficient choices of Section~\ref{restriction}. On each selected horizontal component take a characteristic-zero point $W_j$. It has the same labelled jumps and contacts as the corresponding $V_j$ over the current field. By \cite[Theorem 1.2]{DF} after finite restriction these two points lie on a common geometric crystalline component. The change of frame or lattice is allowed after further restriction by \cite[Section 2.1]{DF}. Take a compositum for the finite list. Restriction preserves the component relation by the induced maps on crystalline rings and the regularity of their generic fibres. Since the graph has that same generic fibre, the component containing the image of $W_j$ now contains the prescribed $V_j$. Corollary~\ref{propagate} carries along the common special point of the selected components and provides the common special component over this field. The same proof works over every further finite extension.
+\end{proof}
+
+\section{Normalization for spherical comparison}\label{hecke}
+Write $h_{\tau,i}=\lambda_{\tau,n+1-i}+i-1$. These $\lambda_\tau$ are dominant. Equality of the ordered reductions in \eqref{inertia} for two types implies equality of the residual lowest algebraic characters of \cite{Weights}, since the shifts $i-1$ are the same. Let $q_K=p^{f_K}$. Suppose at a spherical characteristic-zero point the square-root Satake variables are $\alpha_i$, with the local compatibility convention $\beta_i=q_K^{(n-1)/2}\alpha_i$. Then the normalized minuscule eigenvalue of \cite{Weights} is
+\[
+ \frac{q_K^{d(n-d)/2} e_d(\alpha)}
+        {\prod_{\tau}\tau(\varpi_K)^{\sum_{i\leq d}\lambda_{\tau,n+1-i}}}
+    = \left(\frac{\operatorname N_{K/\Qp}\varpi_K}{q_K}\right)^{d(d-1)/2}
+                    u_{\h,d}.
+\]
+The prefactor is a unit independent of the type. Thus the two normalizations yield the same common generic special point after this single coordinate change. Algebraic independence implies that the spherical denominator in \cite[Theorem 1]{Weights} is a unit at that point. The calculation by itself gives no compatibility between Galois and Hecke operators on a patched complex. Such compatibility, dimensions of support, and the behavior at places away from $p$ remain separate global problems.
+
+\section{Checks and dependence on the literature}\label{checks}
+The comparison and construction use \cite{EG,Kis,Wang}. In particular we invoke the rigid interpolation theorem in the indicated preprint of Wang. We have not verified that paper or the component theorem in \cite{DF} independently. The latter is needed for the passage to prescribed characteristic-zero representations. Section~\ref{finite} includes a proof of the boundedness argument used here. Neither the component argument nor any application to automorphy is certified by a test on a finite number of examples.
+
+The Lean modules \texttt{JunctionPower}, \texttt{JunctionGap}, \texttt{JunctionFibre}, \texttt{JunctionContact}, \texttt{JunctionRegular} and \texttt{JunctionOrder} supply 37 selected statements. They include cancellation of the two root powers for all subsets, specialization for every block size, strict convexity in the restriction formula, algebraic independence after scaled powers, the unit test given the valuations of the summands, ordered eigenline calculations, and the local ring argument from a principal regular parameter to a discrete valuation ring. The construction of the moduli stacks, integral comparison theory, and the passage from charts to the common graph are written arguments.
+
+\begin{thebibliography}{99}
+\bibitem{BK}
+S. Bloch and K. Kato, $L$-functions and Tamagawa numbers of motives, in \emph{The Grothendieck Festschrift}, vol.~I, 1990, especially Section~3.
+\bibitem{DF}
+L. Dieulefait and N. Freitas, \href{https://hexagonmath.org/pdf/2612.04350v1}{Potentially crystalline representations are potentially diagonalizable}, preprint, version 1.
+\bibitem{EG}
+M. Emerton and T. Gee, \href{https://arxiv.org/abs/1908.07185}{Moduli stacks of étale $(\varphi,\Gamma)$-modules and the existence of crystalline lifts}, Chapters 3--5 and Appendix A.
+\bibitem{FL}
+J.-M. Fontaine and G. Laffaille, Construction de représentations $p$-adiques, Ann. Sci. École Norm. Sup. 15 (1982), 547--608.
+\bibitem{GL}
+H. Gao and T. Liu, \href{https://arxiv.org/abs/1204.4704}{A note on potential diagonalizability of crystalline representations}, Section 2.2.
+\bibitem{Kis}
+M. Kisin, Potentially semi-stable deformation rings, J. Amer. Math. Soc. 21 (2008), 513--546.
+\bibitem{Lee}
+H. Lee, \href{https://arxiv.org/abs/2402.14011v2}{Spectral mod $p$ Satake isomorphism for $\GL_n$}, version 2.
+\bibitem{Mat}
+K. Matsumoto, \href{https://arxiv.org/abs/2312.01551v3}{On the potential automorphy and the local-global compatibility for the monodromy operators at $p\ne\ell$ over CM fields}, version 3.
+\bibitem{Wang}
+S. Wang, \href{https://arxiv.org/abs/2608.07936v1}{On the Emerton--Gee stack of potentially semistable representations}, version 1.
+\bibitem{Weights}
+\emph{Spherical comparison for algebraic weights}, \href{https://github.com/arhancanli/langlands-research/blob/2e78dd5bd61d3611da73550361e15091395e1f71/claims/weights.pdf}{research draft}, 30 December 2026.
+\end{thebibliography}
+\end{document}

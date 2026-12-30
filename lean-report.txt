@@ -1,7 +1,7 @@
 Lean (version 4.35.0, arm64-apple-darwin24.6.0, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)
 56a005855ea17e0b0958f73ec801ae140b0a1679
-Compiled 692 source modules, selected 3090 theorems
-Replaying 88866 declarations from an empty kernel at trust level 0
+Compiled 699 source modules, selected 3127 theorems
+Replaying 89336 declarations from an empty kernel at trust level 0
 Axioms [Classical.choice, Quot.sound, propext]
 PASS QV.Adelic.bounded_index_cover
 PASS QV.Adelic.central_cancel
@@ -1297,6 +1297,43 @@ PASS QV.Jet.square_derivative
 PASS QV.Jet.top_coefficient
 PASS QV.Jet.total_height
 PASS QV.Jet.zero_derivative_iff_rational_flag
+PASS QV.Junction.block_contact
+PASS QV.Junction.block_factorization
+PASS QV.Junction.block_separation
+PASS QV.Junction.block_step
+PASS QV.Junction.branch_contact
+PASS QV.Junction.cancel_pair
+PASS QV.Junction.closed_contact
+PASS QV.Junction.contact_break
+PASS QV.Junction.contact_coefficient
+PASS QV.Junction.contact_under_power
+PASS QV.Junction.divide_to_zero
+PASS QV.Junction.eigenline
+PASS QV.Junction.exposed_of_increments
+PASS QV.Junction.exposed_of_strict
+PASS QV.Junction.flag_order
+PASS QV.Junction.gap_unit
+PASS QV.Junction.graph_domain
+PASS QV.Junction.graph_dvr
+PASS QV.Junction.inverse_scale
+PASS QV.Junction.mixed_excess
+PASS QV.Junction.no_second_branch
+PASS QV.Junction.power_independent
+PASS QV.Junction.prefix_gap
+PASS QV.Junction.prefix_minimum
+PASS QV.Junction.prefix_unique
+PASS QV.Junction.rank_sum
+PASS QV.Junction.rank_sum_eq
+PASS QV.Junction.recover_ordered
+PASS QV.Junction.reflected_range
+PASS QV.Junction.reflected_sum
+PASS QV.Junction.restricted_independent
+PASS QV.Junction.scale_X
+PASS QV.Junction.scale_injective
+PASS QV.Junction.selection_gap
+PASS QV.Junction.symmetric_reduction
+PASS QV.Junction.transition_agreement
+PASS QV.Junction.unique_minimum
 PASS QV.Mesh.accumulation
 PASS QV.Mesh.average
 PASS QV.Mesh.avg_block

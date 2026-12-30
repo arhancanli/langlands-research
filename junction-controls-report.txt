@@ -1,0 +1,5 @@
+Symmetric matrix powers 900 normalized coefficients 6750
+Contact patterns 511 direct sums with powers 16352
+Uniformizer-sensitive comparisons 34776 missing-unit failures 3582
+Strict support inequalities 42672 repeated-weight counterexamples 3
+Ordered projectors modulo 25 9000

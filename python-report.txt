@@ -315,6 +315,12 @@ E8 d 58 p 3 nonzero toral vectors 6560 degrees 114 168 divisible by p 6560
 E8 d 58 p 5 nonzero toral vectors 390624 degrees 114 200 divisible by p 78624
 Root systems 39 exceptional nonzero vectors 494397
 Single-jet equations at p = 2,3,5,7,11 1626
+## check_junction.py
+Symmetric matrix powers 900 normalized coefficients 6750
+Contact patterns 511 direct sums with powers 16352
+Uniformizer-sensitive comparisons 34776 missing-unit failures 3582
+Strict support inequalities 42672 repeated-weight counterexamples 3
+Ordered projectors modulo 25 9000
 ## check_mesh.py
 Q(sqrt(2)), p=7, exponent 80514720, 12 prime generators
 p=7, H=2, r=1, independent coordinates=2058
