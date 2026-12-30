@@ -1,0 +1,452 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=29mm,top=27mm,bottom=27mm,headheight=14pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs,xcolor,fancyhdr,microtype,enumitem}
+\definecolor{ink}{HTML}{172940}
+\definecolor{teal}{HTML}{086A68}
+\usepackage[colorlinks=true,linkcolor=teal,urlcolor=teal,citecolor=teal,pdftitle={Spherical comparison for algebraic weights},pdfauthor={Research draft}]{hyperref}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\footnotesize\color{teal}\textsc{Langlands research}\enspace / \enspace Number fields}
+\fancyhead[R]{\footnotesize\color{ink}Review draft \enspace 30 December 2026}
+\fancyfoot[L]{\footnotesize\color{ink}Spherical comparison for algebraic weights}
+\fancyfoot[R]{\footnotesize\color{ink}\thepage}
+\renewcommand{\headrulewidth}{0.35pt}
+\setlength{\parskip}{3pt}
+\setlength{\parindent}{1em}
+\setlist{itemsep=3pt,topsep=4pt,leftmargin=1.6em}
+\setlength{\emergencystretch}{1.8em}
+\allowdisplaybreaks[2]
+\newtheorem{thm}{Theorem}
+\newtheorem{lem}[thm]{Lemma}
+\newtheorem{cor}[thm]{Corollary}
+\newtheorem{prop}[thm]{Proposition}
+\newcommand{\A}{\mathbb A}
+\newcommand{\C}{\mathbb C}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\OO}{\mathcal O}
+\newcommand{\GL}{\mathrm{GL}}
+\newcommand{\authnote}[1]{{\small\noindent\color{teal}#1\par}}
+\newcommand{\F}{\mathbb F}
+\newcommand{\SL}{\mathrm{SL}}
+\newcommand{\SO}{\mathrm{SO}}
+\newcommand{\Sp}{\mathrm{Sp}}
+\newcommand{\cusp}{\mathrm{cusp}}
+\newcommand{\disc}{\mathrm{disc}}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\LL}{\mathcal L}
+\newcommand{\bC}{\mathcal C}
+\newcommand{\U}{\mathbb U}
+\newcommand{\Spec}{\operatorname{Spec}}
+\newcommand{\Hom}{\operatorname{Hom}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\rank}{\operatorname{rk}}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\cO}{\mathcal O}
+\newcommand{\inv}{^{-1}}
+\newcommand{\mt}{\mathfrak m}
+\newcommand{\Frob}{\operatorname{Frob}}
+\newcommand{\ch}{\operatorname{ch}}
+\newcommand{\Tr}{\operatorname{tr}}
+\newcommand{\vol}{\operatorname{vol}}
+\newcommand{\wh}{\widehat}
+\begin{document}
+\begin{center}
+{\Large\bfseries\color{ink}Spherical comparison for algebraic weights\par}
+\medskip
+{\small\color{teal}A two-sided identity in characteristic $p$ and a lifting criterion}
+\end{center}
+
+\authnote{Research draft for independent review. The local calculation and the commutative algebra have separate hypotheses. Neither asserts the existence of a point on a global deformation space.}
+
+\begin{abstract}
+For $\GL_n$ over a finite extension of $\Q_p$, consider two algebraic coefficient lattices with the same residual lowest character on the integral torus. Their reductions can be reducible. We give two explicit spherical correspondences in characteristic $p$. We propose that their two composites are evaluations of the same polynomial in the normalized minuscule operators, and that the correspondences intertwine these operators after inverting this polynomial. The factors lost are read off from equalities of adjacent labelled weights. The calculation uses a lower row operation in each rank-one subgroup and the ordinary characteristic-zero Satake formula. It works at the level of compact induction, so it also compares torsion in cohomology. As an application, at a generic special prime of finite support in the special fibre, a parity hypothesis on one horizontal support forces horizontal support for the other weight. We specify what this would require in an automorphy argument.
+\end{abstract}
+
+\newcommand{\kk}{\mathbf k}
+\newcommand{\Fr}{\mathbf f}
+\newcommand{\wt}{\mathrm{wt}}
+\newcommand{\id}{\mathrm{id}}
+\newcommand{\len}{\operatorname{length}}
+\newcommand{\red}{\mathrm{red}}
+\newcommand{\ev}{\operatorname{ev}}
+\newcommand{\spc}{\mathrm{sp}}
+\newcommand{\gen}{\mathrm{gen}}
+\newcommand{\cH}{\mathcal H}
+\newcommand{\dom}{\mathrm{dom}}
+\newcommand{\ba}{\overline}
+\newcommand{\cP}{\mathcal P}
+\newcommand{\DVR}{\mathcal O}
+\newcommand{\e}{\mathbf e}
+
+\section{The comparison}\label{statement}
+Let $F$ be a finite extension of $\Q_p$, with ring of integers $\OO_F$, uniformizer $\varpi$, residue field $\Fr$ of size $q$, and valuation $v_F(\varpi)=1$. Use a sufficiently large finite coefficient field $E/\Q_p$ containing all embeddings of $F$ and a square root of $q$. Write $\OO,\pi,\kk$ for its ring of integers, uniformizer and residue field. Put
+\[
+ G=\GL_n(F),\qquad K=\GL_n(\OO_F),\qquad
+ I=\{g\in K:g\bmod\varpi\text{ is upper triangular}\}.
+\]
+We allow $n\geq 1$. We use decreasing coweights $a_1\geq\cdots\geq a_n$, called dominant. Write
+\[
+ t_a=\diag(\varpi^{a_i}),\qquad
+ \omega_j=(1^j,0^{n-j}),\qquad
+ \delta=\sum_{j<n}\omega_j=(n-1,\dots,0).
+\]
+The terms \emph{regular} and \emph{deep} mean adjacent differences at least one and at least two, respectively. The last coordinate can be negative.
+
+For each embedding $\tau:F\hookrightarrow E$, choose a dominant integral highest weight $\lambda_\tau$ relative to the upper Borel. Use the tensor product $V_\lambda$ of the corresponding algebraic representations with the action $\rho_\lambda$ via the embeddings. Take $L_\lambda$ a product of algebraic highest weight lattices defined over $\OO$ for the split group schemes, with their weight decompositions. This includes the Weyl lattices and their costandard analogues. The extreme weight spaces are free of rank one. In particular
+$W_\lambda=L_\lambda/\pi L_\lambda$ factors through $\GL_n(\Fr)$. Put
+\[
+ h_{\lambda,\tau,i}=\lambda_{\tau,n+1-i},\qquad
+ d_{\lambda,i}=\prod_\tau \tau(\varpi)^{h_{\lambda,\tau,i}},
+ \qquad \alpha_\lambda(a)=\prod_i d_{\lambda,i}^{a_i}.
+\]
+Use the character
+\[
+ \chi_\lambda((u_i)_i)=
+ \overline{\prod_{\tau,i}\tau(u_i)^{h_{\lambda,\tau,i}}}
+ \qquad (u_i\in\OO_F^\times)
+\]
+on the diagonal torus, inflated to $I$ via reduction. We identify it with a character of $(\Fr^\times)^n$. The set
+\[
+ J_\lambda=\{i<n:h_{\lambda,\tau,i}=h_{\lambda,\tau,i+1}
+                      \text{ for every }\tau\}
+\]
+uses actual integral equalities at every label. Equality of the residual characters at two indices alone need not put the index in $J_\lambda$.
+
+Fix a generator $e_\lambda$ of the reduced lowest line and the projection $q_\lambda:W_\lambda\to\kk$ onto it with $q_\lambda(e_\lambda)=1$. Upper triangular elements of $\GL_n(\Fr)$ act on this quotient by $\chi_\lambda$, and lower triangular elements act on the line by the same character. All tensor factors have the same choice of positive roots.
+
+The normalized spherical kernel $S_a^\lambda$ has support $K t_a K$ and value
+$\rho_\lambda(t_a)/\alpha_\lambda(a)$ at $t_a$. It preserves the lattice. We write bars for reduction of integral kernels and set
+\[
+ T_{\lambda,j}=\overline S_{\omega_j}^\lambda,\qquad
+ T_\lambda=(T_{\lambda,1},\dots,T_{\lambda,n}).
+\]
+The $T_{\lambda,j}$ commute and $T_{\lambda,n}$ is invertible. Suppose
+$\chi_\lambda=\chi_\mu$. For regular $a$ write $X_{\lambda\mu}(a)$ for the kernel from $W_\mu$ to $W_\lambda$ on $K t_a K$ with value $e_\lambda q_\mu$. Section~\ref{kernel} checks these definitions. Let
+\[
+ m=2n+1,\quad b=m\delta,\quad
+ \cH=\kk[s_1,\ldots,s_{n-1},s_n^{\pm1}],\quad s_0=1,
+ \qquad r_i=\frac{s_{i-1}s_{i+1}}{s_i^2}.
+\]
+The following expression lies in $\cH$ after multiplication:
+\begin{equation}\label{poly}
+ P=\left(\prod_{i<n}s_i\right)^{2m}
+       \prod_{i\in J_\lambda}(1-r_i)
+       \prod_{i\in J_\mu}(1-r_i).
+\end{equation}
+It is nonzero in every residue characteristic.
+
+\begin{thm}[Two-sided spherical comparison]\label{main}
+Put $X=X_{\lambda\mu}(b)$ and $Y=X_{\mu\lambda}(b)$. With multiplication in composition order, the proposed identities are
+\begin{align}
+ XY&=P(T_\lambda), & YX&=P(T_\mu). \label{return}\\
+ X_{\lambda\mu}(b+\omega_j)Y
+   &=X X_{\mu\lambda}(b+\omega_j)=P(T_\lambda)T_{\lambda,j}. \label{shift}
+\end{align}
+The second identity holds also with the roles interchanged. In particular after inverting $P$, $X$ is an isomorphism intertwining all normalized minuscule operators, with inverse $P(T_\mu)^{-1}Y$. The assertion applies to the corresponding compact inductions and their images under additive functors, with the arrows reversed for a contravariant functor.
+\end{thm}
+
+Here the localization assertion for modules means that the maps extend from the two $P$-localizations, and become linear over $\cH[1/P]$ there. In a derived category one can use the identities on cohomology, or restrict to summands where both denominators act invertibly. We use no localization of a noncommutative ring. For $n=1$ both products are the identity, since the reduced characters agree, and the normalized central translations match.
+
+The open set has an elementary description. Write $z_i=s_i/s_{i-1}$ wherever all the $s_i$ are units. Then $P$ is invertible exactly when all $s_i$ are units and $z_i\ne z_{i+1}$ for each $i\in J_\lambda\cup J_\mu$. The strict power remaining at each $s_i$, $i<n$, follows from $2m-4>0$ for $n\geq2$. In particular points with algebraically independent $s_i$ suffice. No assertion of optimality of the exponent or of the open set is needed.
+
+\paragraph{Relation to change of weight.}
+For irreducible smooth weights the Hecke bimodule and its inverse Satake transform have been studied in much greater generality by Abe, Herzig and Vignéras \cite{AHV}. Their change of weight theorem and the mod $p$ Satake theory are close precedents. For trivial coefficients see also Cass and Xu \cite{CX}. Here the two objects are the full reductions of algebraic coefficient lattices with their specified lifts of the spherical operators. They can have large length. Passing to a Jordan--Hölder constituent in cohomology can lose both extensions and torsion. Our purpose is a formula on the entire pair, with an explicit common denominator. We make no claim that the irreducible cases are new.
+
+\section{Kernels and positive translations}\label{kernel}
+Use objects $(J,V)$ consisting of an open compact and a coefficient module. A kernel from $(J_2,V_2)$ to $(J_1,V_1)$ is a compactly supported function with
+\[
+ f(j_1 g j_2)=j_1 f(g)j_2\in\Hom(V_2,V_1).
+\]
+The right hand side uses the two given actions. For a composite with middle subgroup $J$, use
+\[
+ (f*h)(g)=\sum_{xJ\in G/J} f(x)h(x^{-1}g)
+         =\sum_{Jy\in J\backslash G}f(gy^{-1})h(y).
+\]
+Both sums are finite after dropping zero terms. The rule is associative by rearranging coset sums. It involves no division by the order of any subgroup in the coefficient field. For smooth coefficients it realizes the maps of compact inductions, using left covariance of the induced functions and right translation. The same formulas work over $\OO$ for the indicated continuous algebraic coefficients, or at each finite precision. The identity has support $J$ and value the identity at $1$.
+
+On a weight line the ratio $\rho_\lambda(t_a)/\alpha_\lambda(a)$ acts by a product of powers of the $\tau(\varpi)$ with nonnegative exponents. Indeed the other weights differ from the lowest by sums of positive roots at the respective labels. For regular $a$, at least one exponent is positive on every other weight space. Thus the integral kernel exists by using $\rho_\lambda(g)/\alpha_\lambda(a)$ throughout $K t_a K$, and
+\[
+ \overline S_a^\lambda(t_a)=e_\lambda q_\lambda
+       \qquad (a\text{ regular}).
+\]
+After scalar extension to $E$, the kernels of the form $\rho_\lambda(g)f(g)$ with $f$ scalar spherical multiply just as the scalar functions do. The integrality and the injection into the characteristic-zero kernels imply commutativity of the $S_a^\lambda$. This also explains the normalization of the central unit.
+
+For the two weights let $\chi$ be their common lowest character. Use the intermediate object $(I,\kk(\chi))$. Define
+\begin{itemize}
+\item $A_\lambda:(K,W_\lambda)\to(I,\kk(\chi))$ on $K$ with value $q_\lambda$ at $1$,
+\item $B_{\lambda,a}:(I,\kk(\chi))\to(K,W_\lambda)$ on $K t_a I$ with value $e_\lambda$ at $t_a$, for regular $a$,
+\item $U_a$ on $I t_a I$ for $(I,\kk(\chi))$ with value $1$ at $t_a$, for dominant $a$.
+\end{itemize}
+These prescriptions are consistent. For $B_{\lambda,a}$ the group $K\cap t_a I t_a^{-1}$ reduces to the lower Borel, and diagonal reductions are unchanged by conjugation. For $U_a$ the two Iwahori characters agree on the required intersection. We use $N$ for the upper unitriangular group, $\bar N$ for the lower one, and $\bar N_1$ for the subgroup of $\bar N(\OO_F)$ reducing to the identity.
+
+\begin{lem}\label{trans}
+For regular $a$ and dominant $d$,
+\begin{align*}
+ B_{\lambda,a} A_\mu &= X_{\lambda\mu}(a),&
+ X_{\lambda\lambda}(a)&=\overline S_a^\lambda,\\
+ B_{\lambda,a} U_d&=B_{\lambda,a+d},&
+ U_a U_d&=U_{a+d}.
+\end{align*}
+The last identity allows any dominant $a$.
+\end{lem}
+\begin{proof}
+For the first composite, the support is contained in $K t_a K$. At $t_a$, a possible right $I$-coset representative is $x=t_a k\in K t_a I$ with $k\in K$. Then
+$k\in(K\cap t_a^{-1} K t_a)I=I$ by regularity. There is one contribution $e_\lambda q_\mu$. This proves existence of the prescribed mixed kernel as well.
+
+Write $I=B(\OO_F)\bar N_1$ with $B$ upper triangular. Conjugation by $t_a$ takes $B(\OO_F)$ into $I$, and conjugation by $t_d^{-1}$ takes $\bar N_1$ into $\bar N_1$. Hence $J t_a I t_d I=J t_{a+d}I$ for $J=K$ or $I$. In the sum over left $I$-cosets inside $I t_d I$ use representatives $y=t_d u$ with $u\in\bar N_1$. At $t_{a+d}$ the condition on $y$ becomes
+\[
+ t_d u^{-1}t_d^{-1}\in (t_a^{-1}Jt_a I)\cap\bar N(F)=\bar N_1 .
+\]
+For the equality, absorb the upper factor of $I$ in $t_a^{-1}Jt_a$ and use
+$t_a^{-1}Jt_a\cap\bar N(F)\subset\bar N_1$ for the stated $J,a$. Thus $I y=I t_d$. Its term gives the required value.
+\end{proof}
+
+Put $H_{\lambda,a}=A_\lambda B_{\lambda,a}$. In particular
+\begin{equation}\label{H}
+ H_{\lambda,\delta+d}=H_{\lambda,\delta}U_d,\qquad
+ \supp H_{\lambda,\delta}\subset K t_\delta I.
+\end{equation}
+
+\section{Eliminating the other cells}\label{cells}
+Here $n\geq2$. The following argument keeps the residual torus character, including when adjacent characters differ. Fix the adjacent transposition $s=(i,i+1)$ with its permutation matrix. Write $n_s(u)$ and $\bar n_s(u)$ for the corresponding upper and lower elementary unipotents. Choose lifts of $\Fr$ in $\OO_F$ including $0$. Define
+\[
+ (L_s h)(g)=\sum_{u\in\Fr}h(\bar n_s(\widetilde u)g),\qquad
+ c_s=\sum_{v\in\Fr^\times}\chi_i(-1/v)\chi_{i+1}(v).
+\]
+The choice of lifts does not affect the sum for functions with left $I$-character $\chi$.
+
+\begin{lem}[Row operation]\label{row}
+For every right convolution $h=U_\delta h_0$ with left $I$-character $\chi$,
+\[
+                 L_s h(g)=c_s h(sg).
+\]
+\end{lem}
+\begin{proof}
+It suffices to prove the formula for $U_\delta$ by the expression of convolution using left cosets of the middle subgroup. Both sides vanish outside $K t_\delta I$. Remove the common right character and write $g=k t_\delta$ with $k\in K$. Only the reduction $k_0$ of $k$ matters. In fact $K\cap t_\delta I t_\delta^{-1}$ reduces onto the lower Borel, and the kernel of reduction in $K$ lies in $\ker\chi\subset I$. Thus $U_\delta(k t_\delta)$ is zero unless $k_0$ is an upper triangular times a lower triangular matrix. This condition is equivalent to nonvanishing of all trailing principal minors $\Delta_j$ on rows and columns $j,\ldots,n$. In that case
+\[
+ U_\delta(k t_\delta)=
+       \prod_{j=1}^n \chi_j(\Delta_j(k_0)/\Delta_{j+1}(k_0)),
+       \qquad \Delta_{n+1}=1.
+\]
+This follows by triangular elimination from the bottom. The ratio is the product of the two diagonal entries in position $j$ in the triangular factorization.
+
+Left multiplication by $\bar n_s(u)$ changes just one of these minors, replacing $\Delta_{i+1}$ by $\Delta_{i+1}+uD$ for $D=\Delta_{i+1}(s k_0)$. The minors of $s k_0$ at $j\leq i$ acquire a factor $-1$, and those at $j>i+1$ are unchanged. If one of the fixed minors vanishes both sides are zero. If $D=0$ the left side is $q$ times a constant, hence zero, and the right side vanishes. Otherwise $v=(\Delta_{i+1}+uD)/D$ runs once through $\Fr$. At $v=0$ the summand is zero. For $v\ne0$ the ratios of the two changed pivots relative to $s k_0$ are $-1/v$ and $v$. Summation gives $c_s$.
+\end{proof}
+
+\begin{lem}[Support on translations]\label{pure}
+For every $b'=m\delta+d$ with $d$ dominant,
+\[
+              U_\delta H_{\lambda,b'}=\sum_\gamma c_\gamma U_\gamma
+\]
+with a finite set of deep $\gamma$. This statement holds separately for each weight and $b'$.
+\end{lem}
+\begin{proof}
+We first bound the support. By \eqref{H}, every group element in it can be written $x t_{b'-\delta}u$ with $u\in I$ and $x\in Kt_\delta Kt_\delta K$. Both $x$ and $\varpi^{2(n-1)}x^{-1}$ are integral. By lower triangular Iwasawa decomposition write
+$x=k t_e v$, where $k\in K$, $v\in\bar N(F)$, and $e$ is an integral tuple in no prescribed order. The two bounds, applied to the diagonals of the triangular matrix and its inverse, give
+\[
+  0\leq e_j\leq2(n-1),\qquad v_F(v_{ji})\geq-2(n-1)\quad (j>i).
+\]
+Since $b'-\delta$ has each gap at least $2n$, the conjugate
+$t_{b'-\delta}^{-1}v t_{b'-\delta}$ belongs to $\bar N_1$. Thus the support is in a finite union of sets $K t_\gamma I$, with
+$\gamma=e+b'-\delta$ of gaps at least two.
+
+On such a set the $I$-double cosets are represented by $w t_\gamma$, $w\in S_n$. Indeed reduction gives the double quotient of $\GL_n(\Fr)$ by the upper and opposite Borels. If $w\ne 1$, choose $i$ such that $w^{-1}(i)>w^{-1}(i+1)$. For $u\ne0$ in $\Fr$ use the block factorization with unit lifts
+\[
+ \begin{pmatrix}1&0\\ \widetilde u&1\end{pmatrix}
+ =
+ \begin{pmatrix}-1/\widetilde u&1\\0&\widetilde u\end{pmatrix}
+ \begin{pmatrix}0&1\\1&0\end{pmatrix}
+ \begin{pmatrix}1&1/\widetilde u\\0&1\end{pmatrix}.
+\]
+Moving the last factor past $w$ gives a lower unipotent, and then past $t_\gamma$ an element of $\bar N_1$. It follows for $h=U_\delta H_{\lambda,b'}$ that
+\[
+ L_s h(w t_\gamma)=h(w t_\gamma)+c_s h(s w t_\gamma).
+\]
+Comparison with Lemma~\ref{row} gives $h(w t_\gamma)=0$. This uses no division by $c_s$. On the remaining cell the value at $t_\gamma$ determines the kernel. Distinct dominant $\gamma$ have disjoint Cartan double cosets, finishing the proof.
+\end{proof}
+
+\section{The spherical symbols}\label{symbol}
+Use $z_1,\ldots,z_n$ as independent variables and embed $\cH$ in the Laurent polynomial ring on them by $s_j\mapsto z_1\cdots z_j$. For any integral tuple write $z^a=\prod_i z_i^{a_i}$ and put
+\[
+                  F_\lambda(z)=\prod_{i\in J_\lambda}(1-z_{i+1}/z_i).
+\]
+We will only use the following part of the spherical algebra.
+
+\begin{prop}\label{satake}
+The map $\cH\to\operatorname{End}(\mathrm{c\text{-}Ind}_K^G W_\lambda)$ defined by $s_j\mapsto T_{\lambda,j}$ is injective. For deep $a$, the element $\overline S_a^\lambda$ lies in this copy of $\cH$ and its Laurent symbol is
+\begin{equation}\label{deep}
+                           z^a F_\lambda(z).
+\end{equation}
+\end{prop}
+\begin{proof}
+Work first in characteristic zero and remove the algebraic action from the kernels. Use the usual square-root Satake normalization, with $\rho_i=(n+1-2i)/2$. The scalar function for $S_a^\lambda$ is $\alpha_\lambda(a)^{-1}1_{K t_a K}$. For regular $a$ its Satake transform is
+\begin{equation}\label{mac}
+ \frac{q^{\langle\rho,a\rangle}}{\alpha_\lambda(a)}
+ \sum_{w\in S_n}\prod_i \beta_{w(i)}^{a_i}
+      \prod_{i<j}\frac{\beta_{w(i)}-q^{-1}\beta_{w(j)}}{\beta_{w(i)}-\beta_{w(j)}} .
+\end{equation}
+This is Macdonald's formula, for example \cite[Theorem 4.1 and Lemmas 4.2--4.3]{Cass}. The variables are chosen so that for $\omega_j$ the formula, including its stabilizer factor, gives
+$q^{\langle\rho,\omega_j\rangle}e_j(\beta)/\alpha_\lambda(\omega_j)$, where $e_j$ is elementary symmetric. This minuscule case also follows by triangularity since there is no smaller dominant coweight of the same total degree. In particular these generators with the inverse of the last one give the entire scalar spherical algebra over $E$.
+
+In the rational function field, take the Gauss valuation extending the coefficient valuation $v$ and make the substitution
+\[
+             \beta_i=q^{-\rho_i}d_{\lambda,i}z_i,\qquad
+             B_i=v(\beta_i),\qquad Q=v(q)>0.
+\]
+The $z_i$ and their residues are independent. We have $B_{i+1}-B_i\geq Q$ with equality exactly for $i\in J_\lambda$. All summands of the normalized minuscule expression except the first $j$ indices have positive valuation. The remaining summand is $z_1\cdots z_j$. This fixes the signs of the exponents in the substitution.
+
+For the identity permutation in \eqref{mac} the prefactor times the monomial is $z^a$. The remaining product reduces to $F_\lambda$. Indeed only an adjacent pair with $B_{i+1}-B_i=Q$ can give a nonconstant factor and then $d_{\lambda,i+1}=d_{\lambda,i}$ as elements of $E$. For a general permutation $w$, the product of fractions loses at most $Q$ in valuation per inversion and loses nothing on the other pairs. We give the full cost of the permuted monomial for clarity. With indices starting at one, $a_i+2i$ is decreasing in the weak sense. The rearrangement inequality gives
+\begin{align*}
+ \sum_i a_i(B_{w(i)}-B_i)
+ &\geq 2\sum_i i(B_i-B_{w(i)})\\
+ &=2\!\!\!\sum_{\substack{i<j\\ w(i)>w(j)}}(B_{w(i)}-B_{w(j)})
+ \ \geq\ 2Q\,\ell(w).
+\end{align*}
+For the middle equality, compare the counts of smaller entries and of preceding entries of each permuted value. Thus every $w\ne 1$ gives a term of strictly positive valuation. The full expression is integral for the Gauss valuation with the asserted nonzero residue.
+
+It remains to justify working in the spherical algebra itself. Write the characteristic-zero expression as a polynomial in the normalized minuscule generators and the inverse of the last. Its coefficients are integral. Otherwise multiply by the least power of $\pi$ clearing denominators, in Laurent normal form. The reduced right side is a nonzero polynomial in the independent products $z_1\cdots z_j$ and the left side reduces to zero, a contradiction. Both sides are therefore equal as integral kernels and can be reduced. Alternatively, to see directly that \eqref{deep} belongs to $\cH$, every term of the product drops any single adjacent gap by at most two.
+
+Finally, distinct Laurent monomials in the $s_j$ correspond bijectively to dominant $a$, with exponents $a_j-a_{j+1}$ for $j<n$ and $a_n$ at the last generator. The corresponding integral products have top Cartan term $S_a^\lambda$ with coefficient one. Indeed, after removing the action this is the ordinary triangular Satake calculation, whose leading orbit sum has coefficient $q^{\langle\rho,a\rangle}$ before normalization. The factors $\alpha_\lambda$ multiply at the top coweight. All other terms lie below $a$ in dominance order, by triangularity. For a relation after reduction, choose a maximal $a$ among its terms. At $t_a$ this top coefficient cannot vanish since the normalized action is the identity on the lowest line. This proves injectivity, including at the walls.
+\end{proof}
+
+\section{Identification of the return maps}\label{ident}
+We can now determine the unknown coefficients of Lemma~\ref{pure}. Write
+$U_\delta H_{\mu,b'}=\sum_\gamma c_\gamma U_\gamma$ for $b'=m\delta+d$, $d$ dominant. For any deep $c$, multiply on the left by $B_{\mu,c}$ and on the right by $A_\mu$. Lemma~\ref{trans} gives the identity
+\[
+          \overline S_{c+\delta}^\mu\,\overline S_{b'}^\mu
+           =\sum_\gamma c_\gamma\,\overline S_{c+\gamma}^\mu .
+\]
+Read it in the faithful spherical algebra of Proposition~\ref{satake} and cancel the nonzero Laurent polynomial $z^c F_\mu$. This proves
+\begin{equation}\label{read}
+                 \sum_\gamma c_\gamma z^\gamma=z^{\delta+b'} F_\mu .
+\end{equation}
+In particular the coefficients were determined by using just one spherical corner. The cancellation took place in a polynomial domain before any action on cohomology.
+
+\begin{proof}[Proof of Theorem~\ref{main}]
+Let $a'=b+d'$ with $d'$ dominant. Insert the result just obtained into the mixed product:
+\begin{align*}
+ X_{\lambda\mu}(a')X_{\mu\lambda}(b')
+ &= B_{\lambda,a'-\delta}\,U_\delta H_{\mu,b'} A_\lambda\\
+ &=\sum_\gamma c_\gamma\,\overline S_{a'-\delta+\gamma}^\lambda.
+\end{align*}
+All the indicated indices are deep. The symbol of this last expression is, by \eqref{read},
+\[
+            z^{a'+b'}F_\lambda F_\mu .
+\]
+At $a'=b'=b$ the symbol is $P$. Adding $\omega_j$ to either factor multiplies the symbol by $s_j$. This gives \eqref{return} and \eqref{shift} in both orders.
+
+Write $P_\lambda=P(T_\lambda)$, $P_\mu=P(T_\mu)$. Associativity gives $P_\lambda X=X P_\mu$ and $P_\mu Y=Y P_\lambda$. If $Y'=X_{\mu\lambda}(b+\omega_j)$, then
+\[
+ P_\lambda T_{\lambda,j} X=(X Y')X
+       =X(Y' X)=X P_\mu T_{\mu,j}.
+\]
+Consequently $P_\lambda (T_{\lambda,j}X-XT_{\mu,j})=0$. The two denominator identities allow passage to the localizations, where the displayed relation gives equivariance and \eqref{return} gives the claimed inverse. Everything used here is an identity of sums and composites of kernels.
+\end{proof}
+
+\paragraph{A check in rank two.}
+For the reduction of $\operatorname{Sym}^r$ over $\Q_p$, $J$ is empty for $r>0$ and equals $\{1\}$ for $r=0$. Two such weights $r,s$ have the same lowest character precisely when $r\equiv s\bmod(p-1)$. Taking $r=0$ and $s=p-1$, the product at $(5,0)$ in either order is
+\[
+                    T_1^{10}-T_2 T_1^8.
+\]
+The factor $1-T_2/T_1^2$ remains even though both residual torus characters are trivial. When $r=s=0$ it is squared. This example is useful for distinguishing the integral equalities defining $J$ from congruences of characters.
+
+\section{Cohomology and products of places}\label{coh}
+For example, take a bounded below complex $D$ of smooth $\kk[G]$-modules. For a finite dimensional smooth $K$-module $W$ the coefficient cohomology can be written
+\[
+ R\Gamma(K,W\otimes_\kk D)
+   \ \simeq\
+ R\operatorname{Hom}_{G}(\mathrm{c\text{-}Ind}_K^G W^\vee,D).
+\]
+Here $W^\vee$ denotes the linear dual with contragredient action. Tensoring with these finite dimensional modules is exact and has an exact adjoint. Compact induction from the open subgroup is exact, so restriction preserves injectives. These facts give the displayed derived adjunction. Use the transpose kernel $f^\natural(g)=f(g^{-1})^\vee$ on the dual coefficients. The reversal of composition from taking the dual is reversed again by precomposition in the derived Hom. In degree zero this gives the usual coset sum on $K$-invariants with coefficients. The construction works in positive degrees and commutes with endomorphisms of $D$. It does not require exactness of $K$-invariants.
+
+For a finite product of places use the external products of the $X$'s and of the $Y$'s. The denominator becomes the product of the local $P$'s. To test a single minuscule operator shift one factor and leave the others fixed. All away actions commuting with the local correspondences persist. The same identities pass to diagrams in which the comparison maps and the operators are all retained, including a common limit of finite diagrams with compatible maps. Independently choosing two limits with unspecified identifications would not justify this inference.
+
+\section{When a horizontal component survives}\label{lift}
+We isolate a commutative algebra consequence for uses in which the denominator vanishes at the closed residual point. The only localization needed can be at a different prime of a ring acting on cohomology after a limit has been taken.
+
+Let $S$ be a Noetherian $\OO$-algebra, and let $C_\lambda,C_\mu$ be bounded complexes of finite projective $S$-modules with an action of a common commutative $S$-algebra $A$, finite over $S$, on the cohomology of the complexes and their derived reductions. Write
+\[
+ C_{\nu,0}=C_\nu\otimes^{\mathbf L}_{\OO}\kk,\qquad
+ M_\nu^i=H^i(C_\nu),\qquad D_\nu^i=H^i(C_{\nu,0}).
+\]
+These reductions are cones of multiplication by $\pi$. Assume $A$ acts compatibly with their cohomology exact sequences, as happens for compatible chain actions. It suffices to have these sequences in finite $A$-modules. One may take $A$ to be the image of a common polynomial algebra in the product of endomorphism rings of all the finite modules involved, including both reductions. This image is finite over $S$ by Noetherianity.
+
+Fix a prime $\mathfrak q\subset A$ containing $\pi$. Assume
+\begin{enumerate}[label=(\roman*)]
+\item $(D_\nu^i)_{\mathfrak q}$ has finite length over $A_{\mathfrak q}$ for both weights and all $i$.
+\item The two localized reductions have the same length in each degree. In particular this holds if the maps of Theorem~\ref{main} act there, equivariantly for all the other generators, with $P\notin\mathfrak q$. To use this implication it is enough to have the maps before localization as maps commuting with the common away operators and satisfying the two-sided identities for the remaining generators. First invert $P$, then localize at $\mathfrak q$.
+\end{enumerate}
+Define the horizontal degree set
+\[
+ B_\nu=\{i:(M_\nu^i)_{\mathfrak q}[1/\pi]\ne0\}.
+\]
+By a \emph{horizontal prime} we mean one avoiding $\pi$.
+
+\begin{thm}[Euler transfer]\label{euler}
+Under (i) and (ii), if $B_\mu$ is nonempty and contained in a single parity, then $B_\lambda$ contains a degree of that parity. More precisely, for $R=A_{\mathfrak q}$ and
+\[
+ N_\nu^i=(M_\nu^i)_{\mathfrak q}\big/
+                (M_\nu^i)_{\mathfrak q}[\pi^\infty]
+\]
+one has
+\begin{equation}\label{eulerformula}
+  \sum_i(-1)^i\len_R(N_\lambda^i/\pi N_\lambda^i)
+  =\sum_i(-1)^i\len_R(N_\mu^i/\pi N_\mu^i).
+\end{equation}
+In particular a nonzero right hand side suffices for some horizontal prime of $\lambda$ contained in $\mathfrak q$.
+\end{thm}
+\begin{proof}
+The localized cone sequence, suppressing the weight and localization on $M,D$, is
+\[
+ 0\longrightarrow M^i/\pi M^i\longrightarrow D^i
+ \longrightarrow M^{i+1}[\pi]\longrightarrow0.
+\]
+For $M=M^i$ put $T=M[\pi^\infty]$. The module $T$ has finite length. It is killed by a power of $\pi$ by Noetherianity, and $T/\pi T$ injects into $M/\pi M$ since $\pi x\in T$ implies $x\in T$. The successive quotients of its $\pi$-adic filtration are images of $T/\pi T$. Multiplication by $\pi$ on the finite length module $T$ has kernel and cokernel of equal length. Its kernel is $M[\pi]$. Consequently
+\[
+ \len_R(M/\pi M)-\len_R(M[\pi])
+    =\len_R\big((M/T)/\pi(M/T)\big).
+\]
+By Nakayama the latter is positive exactly when $M[1/\pi]\ne0$. Taking alternating sums in the cone sequences now gives \eqref{eulerformula}. The asserted parity on the known side prevents cancellation. A nonzero localized module after inverting $\pi$ has a prime in its support, and contraction gives the final assertion.
+\end{proof}
+
+\begin{cor}[Component test]\label{component}
+Suppose the support of each weight has dimension at most $D$ and $\dim A/\mathfrak q=D-1$, with $D$ finite. Under the hypotheses and parity condition of Theorem~\ref{euler}, the $\lambda$ support contains $V(\mathfrak p)$ for a horizontal prime $\mathfrak p\subsetneq\mathfrak q$ with $\dim A/\mathfrak p=D$. In particular suppose the $\lambda$ support is known to lie in a closed ambient locus of dimension at most $D$, with a unique horizontal component of dimension $D$ through $\mathfrak q$. Then it contains this entire component.
+\end{cor}
+\begin{proof}
+Extend a chain above $\mathfrak q$ by the strict containment coming from Theorem~\ref{euler}. The resulting lower bound $D$ is the upper bound as well. A support of a finite module is closed. Any proper enlargement of $V(\mathfrak p)$ to an irreducible closed subset would increase its dimension.
+\end{proof}
+
+In practice an upper bound $D-1$ on the special supports and $\dim A/\mathfrak q=D-1$ give (i), since no strictly smaller prime can then occur in those supports below $\mathfrak q$. A sufficient way to verify parity is a unique horizontal component of the known support through that point and a single cohomological degree at its generic point, provided every horizontal prime in that support below $\mathfrak q$ has dimension $D$. The latter follows from the same chain argument. These conditions concern actual supports. A comparison of the reductions at a closed eigenpacket with no dimension or parity information does not give them.
+
+\paragraph{A warning on torsion.}
+For the two-term complex $\OO\xrightarrow{\pi}\OO$, the reduction has two nonzero cohomology groups, but the horizontal support is empty. This is why the sign in the test matters. It is equally possible for two horizontal groups of opposite parity to cancel. No irreducibility or generic multiplicity is obtained from the operator identities alone.
+
+\section{Review and scope}\label{review}
+For an application to change of Hodge type in a patching argument one would need, at a minimum, the following information.
+\begin{enumerate}
+\item A single construction with the two coefficient systems, the common residual character, the normalized actions, and the mixed maps retained on the reductions. The two sets of auxiliary coordinates must be identified.
+\item A prime in the common special support where $P$ is a unit. It need not be the closed point of the original local ring. The chamber calculation does not produce this prime.
+\item A dimension bound on torsion support, a horizontal witness satisfying the parity test, and control of which horizontal components pass through the chosen prime. This includes places away from $p$. A map to a Galois deformation ring has to be checked on the actual support.
+\end{enumerate}
+The local theorem and Theorem~\ref{euler} have no conjectural arithmetic inputs. Their combination is a criterion, and does not here give an unrestricted automorphy lifting theorem.
+
+\paragraph{Machine checks.}
+The six Lean files with names beginning \texttt{WeightChamber}, \texttt{WeightShear}, \texttt{WeightSatake}, \texttt{WeightProducts}, \texttt{WeightEuler} and \texttt{WeightTransport} supply 37 selected statements. They cover the integer chamber bound, the finite permutation descent, the shear sum given the pivot rule, the two by two factorization, the inversion estimate, the formal product and localization identities, the length calculation for a saturated submodule, Nakayama detection, and the parity calculation given the reduction lengths. The program does not construct the local group kernels, prove the full Satake formula, or formalize the paper end to end.
+
+The independent finite controls use actual cyclic quotient lattices in rank two over $\Q_2,\Q_3,\Q_5$. They compare the full matrices of the two mixed products with a count of paths on the tree. They also exhaust the row operation on $\GL_3(\F_2)$ and $\GL_3(\F_3)$ for residue-field-valued diagonal characters, evaluate rational Satake sums through rank six, and test Euler arrays. Incorrect versions omitting a factor or treating all characters as trivial fail. These calculations are diagnostics for the proof.
+
+\begin{thebibliography}{9}
+\bibitem{AHV}
+N. Abe, F. Herzig and M.-F. Vignéras,
+\href{https://arxiv.org/abs/1805.00244}{Inverse Satake isomorphism and change of weight}, arXiv:1805.00244.
+\bibitem{CX}
+R. Cass and Y. Xu,
+\href{https://arxiv.org/abs/2211.16226}{Geometrization of the Satake transform for mod $p$ Hecke algebras}, arXiv:2211.16226.
+\bibitem{Cass}
+B. Casselman,
+\href{https://personal.math.ubc.ca/~cass/research/pdf/S.pdf}{Symmetric powers and the Satake transform}, Sections 3--4, especially p.~12.
+\end{thebibliography}
+\end{document}

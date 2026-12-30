@@ -1,7 +1,7 @@
 Lean (version 4.35.0, arm64-apple-darwin24.6.0, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)
 56a005855ea17e0b0958f73ec801ae140b0a1679
-Compiled 685 source modules, selected 3053 theorems
-Replaying 88202 declarations from an empty kernel at trust level 0
+Compiled 692 source modules, selected 3090 theorems
+Replaying 88866 declarations from an empty kernel at trust level 0
 Axioms [Classical.choice, Quot.sound, propext]
 PASS QV.Adelic.bounded_index_cover
 PASS QV.Adelic.central_cancel
@@ -2995,6 +2995,43 @@ PASS QV.Vertical.turn_window
 PASS QV.Vertical.two_scales
 PASS QV.Vertical.uniform_jet
 PASS QV.Vertical.vertical_gamma
+PASS QV.Weights.adjacent_left_descent
+PASS QV.Weights.chamber_bound
+PASS QV.Weights.crossing_sum
+PASS QV.Weights.euler_survival
+PASS QV.Weights.horizontal_length
+PASS QV.Weights.horizontal_strict
+PASS QV.Weights.inverse_denominator
+PASS QV.Weights.inversion_bound
+PASS QV.Weights.inversion_positive
+PASS QV.Weights.length_to_image
+PASS QV.Weights.lower_contraction
+PASS QV.Weights.lower_factor
+PASS QV.Weights.open_middle
+PASS QV.Weights.panel_cancel
+PASS QV.Weights.panel_initial
+PASS QV.Weights.panel_support
+PASS QV.Weights.parity_survival
+PASS QV.Weights.permutation_cost
+PASS QV.Weights.positive_excess
+PASS QV.Weights.product_gap
+PASS QV.Weights.read_translation
+PASS QV.Weights.reduced_exact
+PASS QV.Weights.reduced_surjective_iff
+PASS QV.Weights.return_bijective
+PASS QV.Weights.return_intertwines
+PASS QV.Weights.return_product
+PASS QV.Weights.saturated_length
+PASS QV.Weights.scalar_in_radical
+PASS QV.Weights.shear_convolution
+PASS QV.Weights.shear_elimination
+PASS QV.Weights.shear_rule
+PASS QV.Weights.shift_product
+PASS QV.Weights.special_euler
+PASS QV.Weights.sum_shear
+PASS QV.Weights.translate_denominator
+PASS QV.Weights.triple_slide
+PASS QV.Weights.vertical_cancellation
 PASS QV.Wild.change_scale
 PASS QV.Wild.coefficient_period
 PASS QV.Wild.constants_intersection

@@ -1,0 +1,5 @@
+GL2 full matrix comparisons 756 coset pairs before varying weights 13088
+Zero matrices 603 omitted-factor failures 117
+GL3 row identities 180048 untwisted-scalar failures 69984
+Rational Satake sums 62 permutation terms 25180 uncorrected failures 52
+Euler arrays 5832 nonempty purely vertical arrays 158

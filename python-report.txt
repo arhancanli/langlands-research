@@ -925,6 +925,12 @@ No prefix at position 39 for steps 3 11
 Pair sums on ordered quartets: 66045 cases, 62322 regular
 Transvection differences over F_2: 1536 checks
 Transvection differences over F_3: 17496 checks
+## check_weights.py
+GL2 full matrix comparisons 756 coset pairs before varying weights 13088
+Zero matrices 603 omitted-factor failures 117
+GL3 row identities 180048 untwisted-scalar failures 69984
+Rational Satake sums 62 permutation terms 25180 uncorrected failures 52
+Euler arrays 5832 nonempty purely vertical arrays 158
 ## check_wild.py
 Residue degree checks 204 Frobenius iterates 432
 Failures after dropping the fixed-field hypothesis 856
