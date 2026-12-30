@@ -1,4 +1,4 @@
-# Langlands status, 23 December 2026, 09:32 Dubai
+# Langlands status, 30 December 2026, 08:58 Dubai
 
 These notes distinguish research proposals from formally replayed results. See [the research scope](PROGRAM.md) and the [arithmetic literature updates](GLOBAL.md).
 
