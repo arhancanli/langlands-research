@@ -1,8 +1,10 @@
-# Langlands status, 30 December 2026, 08:58 Dubai
+# Langlands status, 30 December 2026, 09:13 Dubai
 
 These notes distinguish research proposals from formally replayed results. See [the research scope](PROGRAM.md) and the [arithmetic literature updates](GLOBAL.md).
 
 ## New candidates for review
+
+[Solvable transfer with repeated weights](claims/20261230-orbitclass.md) proposes base change, induction and all finite quotient twists within specified cuspidal fibres of solvable extensions of totally real or CM fields. A nonmonomial twist in the first example doubles rank 600 to 1,200 with each weight repeated. The argument requires separation of distinct translates, one-prime irreducibility at the top and a stabilizer condition. It includes an independent comparison of monodromy ranks.
 
 [Base change and induction in every rank for cubic extensions](claims/20261223-triad.md) proposes strong base change and strong automorphic induction for arbitrary cubic number-field extensions in every rank, with no algebraicity condition. It gives all cuspidal fibres in the nonnormal case. The argument depends on the recent half-rank converse theorem.
 

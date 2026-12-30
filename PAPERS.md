@@ -15,6 +15,8 @@ The prescription paper treats arbitrary fixed number fields and function fields.
 
 ## Number fields
 
+[Solvable transfer with repeated weights](claims/orbitclass.pdf) proposes a description of entire cuspidal fibres using projective representations of stabilizers. It allows repetitions of one translate, gives an integral criterion for more general cases and constructs Galois representations by induction from regular constituents. In the character example the one-prime irreducibility condition holds automatically.
+
 [Base change and induction in every rank for cubic extensions](claims/triad.pdf) proposes both transfers in every rank over arbitrary number fields and determines the four multiplicity matrices over a nonnormal cubic. The rank bounds in the two converse problems decrease after a round trip. The argument uses recent unrestricted converse results and remains under review.
 
 [Strong induction through rank six](claims/twists.pdf) proposes to remove the earlier restrictions on the solvable group and coefficient field while retaining joint regularity. Finite character powers separate the summands. Transfer from Iwahori level then returns to the original weight and level.
@@ -57,6 +59,7 @@ The prescription paper treats arbitrary fixed number fields and function fields.
 
 | Manuscript | Pages | Source | Review | Lean |
 |---|---:|---|---|---|
+| [Solvable transfer with repeated weights](claims/orbitclass.pdf) | 14 | [TeX](claims/orbitclass.tex) | [Guide](claims/20261230-orbitclass.md) | [Theorems](orbitclass.roots) |
 | [Base change and induction in every rank for cubic extensions](claims/triad.pdf) | 11 | [TeX](claims/triad.tex) | [Guide](claims/20261223-triad.md) | [Theorems](triad.roots) |
 | [Strong induction through rank six](claims/twists.pdf) | 14 | [TeX](claims/twists.tex) | [Guide](claims/20261223-twists.md) | [Theorems](twists.roots) |
 | [Solvable induction in rank six](claims/angles.pdf) | 11 | [TeX](claims/angles.tex) | [Guide](claims/20261223-angles.md) | [Theorems](angles.roots) |

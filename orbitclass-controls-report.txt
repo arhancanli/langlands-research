@@ -1,0 +1,5 @@
+PASS binary tetrahedral group, derived subgroup of size 8, trace norms 1, plane action
+PASS four lines, one plane, singular impostor rejected, nonsplit multiplier detected
+PASS 4800 fixed incidences, predicted ranks 600 and 1200
+PASS 7314 narrow multisets, boundary ambiguity, 961 sign pairs
+PASS 35959 monodromy configurations, 4165 distinct maximal decompositions

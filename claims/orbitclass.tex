@@ -1,0 +1,441 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=29mm,top=27mm,bottom=27mm,headheight=14pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs,xcolor,fancyhdr,microtype,enumitem}
+\definecolor{ink}{HTML}{172940}
+\definecolor{teal}{HTML}{086A68}
+\usepackage[colorlinks=true,linkcolor=teal,urlcolor=teal,citecolor=teal,pdftitle={Solvable transfer with repeated weights},pdfauthor={Research draft}]{hyperref}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\footnotesize\color{teal}\textsc{Langlands research}\enspace / \enspace Number fields}
+\fancyhead[R]{\footnotesize\color{ink}Review draft \enspace 30 December 2026}
+\fancyfoot[L]{\footnotesize\color{ink}Solvable transfer with repeated weights}
+\fancyfoot[R]{\footnotesize\color{ink}\thepage}
+\renewcommand{\headrulewidth}{0.35pt}
+\setlength{\parskip}{3pt}
+\setlength{\parindent}{1em}
+\setlist{itemsep=3pt,topsep=4pt,leftmargin=1.6em}
+\setlength{\emergencystretch}{1.8em}
+\allowdisplaybreaks[2]
+\newtheorem{thm}{Theorem}
+\newtheorem{lem}[thm]{Lemma}
+\newtheorem{cor}[thm]{Corollary}
+\newtheorem{prop}[thm]{Proposition}
+\newcommand{\A}{\mathbb A}
+\newcommand{\C}{\mathbb C}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\OO}{\mathcal O}
+\newcommand{\GL}{\mathrm{GL}}
+\newcommand{\authnote}[1]{{\small\noindent\color{teal}#1\par}}
+\newcommand{\F}{\mathbb F}
+\newcommand{\SL}{\mathrm{SL}}
+\newcommand{\SO}{\mathrm{SO}}
+\newcommand{\Sp}{\mathrm{Sp}}
+\newcommand{\cusp}{\mathrm{cusp}}
+\newcommand{\disc}{\mathrm{disc}}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\LL}{\mathcal L}
+\newcommand{\bC}{\mathcal C}
+\newcommand{\U}{\mathbb U}
+\newcommand{\Spec}{\operatorname{Spec}}
+\newcommand{\Hom}{\operatorname{Hom}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\rank}{\operatorname{rk}}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\cO}{\mathcal O}
+\newcommand{\inv}{^{-1}}
+\newcommand{\mt}{\mathfrak m}
+\newcommand{\Frob}{\operatorname{Frob}}
+\newcommand{\ch}{\operatorname{ch}}
+\newcommand{\Tr}{\operatorname{tr}}
+\newcommand{\vol}{\operatorname{vol}}
+\newcommand{\wh}{\widehat}
+\begin{document}
+\begin{center}
+{\Large\bfseries\color{ink}Solvable transfer with repeated weights\par}
+\medskip
+{\small\color{teal}Cuspidal fibres, induction and finite-image tensor products}
+\end{center}
+
+\authnote{Research draft for independent review. The proof and its corollaries use published theorems and recent preprints. Section~\ref{review} separates the inputs.}
+
+\begin{abstract}
+Let $L/F$ be solvable Galois, with both fields totally real or CM. Fix a regular algebraic cuspidal representation over $L$, in unitary normalization. Suppose distinct Galois translates have disjoint infinitesimal exponents and one attached Galois representation is irreducible. We propose a description of the entire cuspidal fibre over every intermediate field, allowing repetitions of each translate. It applies when the stabilizer is cyclic, when it is abelian with vanishing extension obstruction, or when it embeds in a nilpotent quotient of a subnormal overgroup. Under these hypotheses we obtain base change, induction, and tensoring by every representation of the finite Galois group, with the local parameters at all places. The ambient group can have nonmonomial representations. A more general integral criterion allows virtual differences of regular inductions. We also show how to descend full local monodromy when it is known over the top field. The rank-one starting case requires no general irreducibility theorem. We explain separately what the new all-rank irreducibility preprint would imply for arbitrary regular input.
+\end{abstract}
+
+\newcommand{\Ind}{\operatorname{Ind}}
+\newcommand{\Res}{\operatorname{Res}}
+\newcommand{\Gal}{\operatorname{Gal}}
+\newcommand{\BC}{\operatorname{BC}}
+\newcommand{\AI}{\operatorname{AI}}
+\newcommand{\Stab}{\operatorname{Stab}}
+\newcommand{\Irr}{\operatorname{Irr}}
+\newcommand{\id}{\mathrm{id}}
+\newcommand{\rk}{\operatorname{rk}}
+\newcommand{\Art}{\operatorname{Art}}
+
+\newcommand{\WD}{\mathrm{WD}}
+\newcommand{\LLC}{\operatorname{rec}}
+\newcommand{\ac}{\overline{\Q}_{\ell}}
+\newcommand{\cc}{\mathcal C}
+\newcommand{\rr}{\mathcal R}
+\newcommand{\ggp}{\mathcal G}
+\newcommand{\vphi}{\varphi}
+\newcommand{\bOmega}{\Omega}
+
+\section{The question and the result}\label{intro}
+Let $G=\Gal(L/F)$ be a finite solvable group. For $U\leq G$ put $F_U=L^U$ and let $\Gamma_U$ be its absolute Galois group, viewed inside $\Gamma_G$ using a common algebraic closure. Then $\Gamma_1$ is the absolute Galois group of $L$. Subfields of a CM field are totally real or CM. We use arbitrary general linear groups and finite positive isobaric sums of unitary cusps. Fixing unitary normalizations costs no generality for a common real norm twist.
+
+For $H\leq U$, strong base change from $F_U$ to $F_H$ restricts the local parameter at $v$ to every $w\mid v$. Strong induction prescribes at $v$ the sum over $w$ of the induced local parameters. For tensoring by a complex representation of $U$, inflate to $\Gamma_U$ and tensor its local parameters with the given ones. At a finite place use Frobenius-semisimple parameters for the Weil group times the auxiliary $\SL_2(\C)$. This retains monodromy. At infinity use the real or complex Weil group.
+
+The classical transfers of Arthur and Clozel \cite{AC} give both directions along towers of cyclic fields. The extension $L/F_U$ always has such a tower. Write $B_U$ for base change to $L$ and $I_U$ for induction from $L$. Isobaric uniqueness and the parameter formulas give independence of the tower. An inclusion $H\le U$ need not provide a tower from $F_U$ to $F_H$.
+
+Choose a unitary cusp $\theta$ over $L$ of rank $d$ and $t\in\frac12\Z$ such that $\theta|\det|^{t+(d-1)/2}$ is regular algebraic. At each embedding $\tau$ write $E_\tau(\theta)$ for the infinitesimal exponents before this twist, using the $z$-exponents on $\C^\times$ and restricting from the real Weil group when necessary. The translated list $E_\tau(\theta)+t$ consists of distinct integers. Put
+\[
+  \Omega=G\theta,\qquad T=\Stab_G(\theta).
+\]
+Elements of $\Omega$ are isomorphism classes. We will use the separation condition
+\begin{equation}\label{sep}
+  E_\tau(x)\cap E_\tau(y)=\varnothing\qquad
+  (x,y\in\Omega,\ x\ne y,\ \tau:L\hookrightarrow\C).
+\end{equation}
+It counts a translate only once. For instance two copies of the same character have identical exponents, and still meet this condition if they are the only entries.
+
+Fix a prime $\ell$ and an identification $\iota:\ac\simeq\C$. Let $V_x$ denote the Galois representation of the regular algebraic twist of $x$, in the conventions of \S\ref{input}. For the main argument we assume
+\begin{equation}\label{irr}
+                           V_\theta\ \text{is irreducible}.
+\end{equation}
+This is automatic for a character. Define $\rr(U)$ to be the irreducible continuous $\ac$-representations of $\Gamma_U$ whose restriction to $\Gamma_1$ is supported on the $V_x$, $x\in\Omega$. Define $\cc(U)$ to be the unitary cusps over $F_U$ whose change to $L$ contains an element of $\Omega$. In either definition one can work a single $U$-orbit at a time.
+
+\begin{thm}\label{main}
+Assume \eqref{sep} and \eqref{irr}, and any one of the following conditions.
+\begin{enumerate}[label=\textup{(\roman*)}]
+\item $T$ is cyclic.
+\item $T$ is abelian and $V_\theta$ extends to $\Gamma_T$.
+\item There is a subnormal $S\leq G$ containing $T$ and a homomorphism from $S$ to a finite nilpotent group which is injective on $T$.
+\end{enumerate}
+Then, simultaneously at every $U\leq G$, matching the good local polynomials in the common normalization gives a bijection
+\[
+                            \rr(U)\ \longleftrightarrow\ \cc(U).
+\]
+It carries restriction, induction and tensoring by finite representations of $U$ to the three strong operations above, after additive extension. Every irreducible summand occurs with its actual representation-theoretic multiplicity. The assertion includes singular cusps and isobaric sums with repeated constituents.
+\end{thm}
+
+Here and below tensoring refers to representations of the specified finite quotient. Thus the assertion at $U$ concerns $U$ itself, including its nonmonomial irreducibles. In (iii) the stabilizer can be a nilpotent retract of $G$ or a subnormal nilpotent subgroup. No condition on the ranks of the outputs is imposed.
+
+\begin{cor}\label{regular}
+Let $\pi$ be a regular algebraic cusp in unitary normalization over $F$. Take $\theta$ in $B_G\pi$ and assume \eqref{irr}. If $T$ is abelian or satisfies \textup{(iii)}, all conclusions of Theorem~\ref{main} apply to its entire fibre. For $T$ abelian, the cusps over $F$ in the fibre are indexed, using $\pi$ as origin, by the characters of $T$. If $\lambda$ is any representation of $G$, the multiplicities in the lift of $\pi\otimes\lambda$ are precisely those in $\lambda|_T$.
+\end{cor}
+
+Indeed $B_G\pi$ has distinct exponents in the aggregate. Its cusps form one $G$-orbit by successive prime cyclic transfer. Restriction of the attached Galois representation to $\Gamma_1$ therefore contains $V_\theta$ once. Its isotypic subspace supplies the required extension, by \eqref{irr}. The multiplicity formula follows from the stabilizer description in \S\ref{little}.
+
+\section{The inputs for regular representations}\label{input}
+For every unitary cusp $P$ of rank $a$ with $P|\det|^{t+(a-1)/2}$ regular algebraic, put
+\[
+       r_t(P)=r_{\ell,\iota}\!\left(P|\det|^{t+(a-1)/2}\right).
+\]
+We use geometric Frobenius. The Galois representation here is semisimple. On the automorphic side we use the usual unitary normalization throughout. The good polynomial of $r_t(P)$ is that of the Satake parameter of $P$ multiplied by $q_v^{-t}$ on each root. Indeed the arithmetic attachment includes a shift $(1-a)/2$. The use of the same $t$ in different ranks is essential.
+
+Here are the external facts used below.
+\begin{enumerate}
+\item For a regular algebraic cusp over a totally real or CM field there is a semisimple attachment as above \cite{HLTT,Sch}. At finite places away from $\ell$, Varma's comparison \cite[Corollary~9.3]{Va} identifies the semisimplified Weil support with that obtained from $\LLC(P_v)|\cdot|^t$. We will use this without assuming the full comparison of monodromy operators.
+\item At infinity a unitary cusp as above has parameters whose restrictions to $\C^\times$ are characters $z^u\bar z^{-u}$ \cite{Clo}. Here $u+t$ is integral. In particular pullback to a larger field retains the lists, at the embeddings over the original one. We use also the converse check on an intermediate cusp. If its change to $L$ has these characters and the combined lists are distinct, its own twist by $t+(a-1)/2$ is regular algebraic. This follows from the infinitesimal character convention, including at real places. See \cite[\S2.2]{BC} for the normalizations.
+\item If the base is totally real, Caraiani and Le Hung \cite[Theorem~1.1]{CLH} give trace zero for a complex conjugation on $r_t(P)$ in even rank, and trace $\pm1$ in odd rank. Their $L$-algebraic representation is $P|\det|^t$. It suffices to use an odd coefficient prime for this calculation.
+\item Across a prime cyclic extension, base change of a unitary cusp is either cuspidal or the sum of a free orbit of cusps. Invariant cusps upstairs have cuspidal descents differing by twists by characters of the cyclic quotient. Induction of a free orbit representative is cuspidal and induction of the change of a cusp is the sum of its twists. We use the strong local formulas \cite{AC,HT,He}, in particular \cite[Lemma~VII.2.6]{HT} for the cyclic comparison. All uses along towers are additive. These facts imply that the support of $B_U P$ for a cusp is one $U$-orbit, with constant multiplicity. Indeed at a cyclic step the constituents are transitive, and going farther to $L$ commutes with conjugation, by the local formulas and uniqueness \cite{JS}.
+\end{enumerate}
+A restriction of a semisimple Galois representation to a finite-index subgroup stays semisimple. For a normal subgroup, translates of any simple submodule of a simple representation span the latter. For the general case pass to a normal core and average a projection. The same averaging gives semisimplicity if a restriction to a finite-index normal subgroup is semisimple. In particular finite-index inductions here are semisimple. We can compare at good places using Chebotarev and Brauer--Nesbitt, also in the Grothendieck group. Different $x\in\Omega$ have different $V_x$, since equality would identify the cusps by \cite{JS}. Conjugation is compatible with the attachment by the same argument.
+
+\begin{lem}[Descent of a single regular orbit]\label{descent}
+Let $K\leq G$ and let $R$ be an irreducible representation of $\Gamma_K$ restricting to the sum of the $V_x$ with $x$ in a single $K$-orbit $O$, each once. Assume \eqref{irr} and that \eqref{sep} holds within $O$. There is a unique unitary cusp $P_R$ on $F_K$ whose change to $L$ is the sum of $O$ and whose attachment $r_t(P_R)$ is $R$.
+\end{lem}
+
+\begin{proof}
+Use induction on $|K|$. The start at $1$ is the definition of $V_x$. Take $J\lhd K$ with $K/J$ cyclic of prime order $p$. The summands of $R|_{\Gamma_J}$ are the sums indexed by the $J$-orbits in $O$. Each sum is irreducible because a submodule must be a sum of some of the distinct simple $\Gamma_1$-submodules. Each gives a unique regular cusp on $F_J$ by induction, and uniqueness makes these cusps equivariant under $K/J$.
+
+If there are $p$ orbits, induce one such cusp to $F_K$ by prime cyclic transfer. The result is cuspidal. Its change to $L$ is the prescribed list, so it has the regular algebraic twist in the right rank. Good comparison identifies its attachment with the induction of the corresponding $\Gamma_J$-summand. This induction maps onto $R$ by reciprocity and has its dimension.
+
+If there is just one orbit, descend the invariant cusp to $F_K$. Again the change to $L$ ensures regularity. The attachment and $R$ have isomorphic irreducible restrictions to $\Gamma_J$. Their intertwining line carries a character of $K/J$, so one quotient twist gives the desired attachment. Under class field theory the twist is an allowed cyclic descent. Uniqueness follows from the good polynomials.
+\end{proof}
+
+This proof uses the Galois representation of a descended cusp only after verifying its infinity type. The same guard will be important for nonregular outputs.
+
+\begin{cor}[Consequence of two recent preprints]\label{recent}
+On using Barez's Theorem~A \cite{Ir}, strong base change holds for regular algebraic cusps of every rank to every intermediate field, and strong cuspidal induction holds when the combined lists above each embedding are distinct. These conclusions use no condition on $T$.
+\end{cor}
+
+\begin{proof}
+For a regular input, every top constituent has a regular algebraic twist by the preceding infinity check. Apply \cite[Theorem~A]{Ir} to each in that twist at a common prime. This implies condition (H) of Goel \cite[\S1.2]{BC}, so his Theorems B and C give the assertions. Explicitly, in rank $a$ above an input normalized in rank $n$ the correction in (1.3) there is $(a-n)/2$. Thus the irreducibility assertion is being applied in rank $a$.
+\end{proof}
+
+The corollary records a consequence of the cited work. Our question is what happens when several copies over $L$ coincide, so the regularity test on the induced representation fails. Theorem~\ref{main} and the proof below use \eqref{irr} directly and do not use Corollary~\ref{recent}.
+
+\section{An integral criterion for singular fibres}\label{gram}
+In this section assume \eqref{irr}. We allow the lists for distinct elements of $\Omega$ to overlap. Write $[R]$ for a representation class. The free group $\Z[\rr(U)]$ has inner product $\dim\Hom_{\Gamma_U}$ on actual representations, extended bilinearly. Use the analogous multiplicity product on $\Z[\cc(U)]$.
+
+For a subnormal $K\le U$, take an $R\in\rr(K)$ satisfying Lemma~\ref{descent} on its orbit. Associate the pair
+\begin{equation}\label{gens}
+      X_{K,R}=\Ind_{\Gamma_K}^{\Gamma_U}R,\qquad
+      Y_{K,R}=\AI_{F_K/F_U}P_R .
+\end{equation}
+The second entry is defined along a prime cyclic tower. To get such a tower, refine the subnormal chain by composition series of the solvable successive quotients. The entries have matching good polynomials. The restriction of the first to $\Gamma_1$ consists of translates of $V_x$. The change of the second to $L$ gives the corresponding cusps with the same multiplicities by the local induction formula. All its constituents lie in $\cc(U)$. Let $\mathcal D(U)$ be the integral span of the first entries.
+
+\begin{lem}[Isometry]\label{iso}
+The association \eqref{gens} defines a linear isometry from $\mathcal D(U)$ into $\Z[\cc(U)]$. Every irreducible class in $\mathcal D(U)$ maps to a single positive cusp.
+\end{lem}
+
+\begin{proof}
+First consider cusps obtained by Lemma~\ref{descent} over $F_K$. Across a subnormal inclusion $J\le K$, the change of such a cusp is the list furnished by the lemma for the irreducible pieces of $R|_{\Gamma_J}$. Indeed the $J$-orbits remain regular and the good polynomials agree. In particular the multiplicity pairing of two such changes agrees with the Galois $\Hom$ dimension. This observation includes conjugate fields and cusps.
+
+Take another pair $(K',R')$. Both Mackey formulas use
+\[
+        g\in K\backslash U/K',\qquad J_g=K\cap {}^gK'.
+\]
+The intersection is subnormal in both groups by intersecting their chains. On the Galois side the pairing is
+\begin{equation}\label{mackey}
+  \sum_g \dim\Hom_{\Gamma_{J_g}}
+       \bigl(R|_{\Gamma_{J_g}},\,{}^gR'|_{\Gamma_{J_g}}\bigr).
+\end{equation}
+Use any lift of $g$ for the conjugation. On the automorphic side, induction and restriction along the indicated towers are adjoint on multiplicities. At a prime cyclic step this follows from the descent and fibre alternatives in \S\ref{input}. In the free-orbit case the induction of each orbit member is the same cusp. In the fixed case it is the sum of all cyclic descents.
+
+For clarity the middle Mackey identity for the automorphic side is
+\[
+ \BC_{F_K/F_U}Y_{K',R'} =
+ \boxplus_{g\in K\backslash U/K'}
+ \AI_{F_{J_g}/F_K}
+       \BC_{F_{J_g}/F_{{}^gK'}}({}^gP_{R'}).
+\]
+At good places this is the orbit decomposition of the restricted induced parameter. Equivalently, decompose
+$F_K\otimes_{F_U} F_{K'}$ into its field factors $F_{J_g}$ using the embeddings labelled by $g$. In a completion, the factors split further over the places of $F_{J_g}$, which accounts for residue degrees. All transfers in this formula exist along prime cyclic towers. Isobaric uniqueness proves the identity. Apply adjunction once on each side and use the first paragraph of the proof. This gives exactly \eqref{mackey}.
+
+Consequently the two matrices of pairwise products of the generators agree. Any integral relation maps to a vector of squared norm zero. The isometry is therefore well defined. For an irreducible class in the span the image has integral coefficients and squared norm one. It is a single cusp with sign. Its rank is the positive dimension of that class, so the sign is positive.
+\end{proof}
+
+\begin{thm}[Integral span criterion]\label{criterion}
+If $\mathcal D(U)=\Z[\rr(U)]$, the isometry is onto and identifies the two bases by their good polynomials. If this equality holds for every $U\leq G$, all three conclusions on strong operations in Theorem~\ref{main} hold.
+\end{thm}
+
+\begin{proof}
+For $x\in\Omega$, induction of $V_x$ from $\Gamma_1$ is a generator, with image $I_U x$. A cusp meeting $x$ over $L$ has positive multiplicity in $I_U x$ by cyclic adjunction. Its occurrence in the image of an irreducible is forced by expanding the Galois induction in irreducibles and applying Lemma~\ref{iso}. This proves exhaustion. Distinct irreducibles map to orthogonal cusps. Each match holds on good polynomials because every generator has this property and virtual differences cancel. Conversely equality of the good polynomials determines the semisimple representation and the automorphic list.
+
+Restriction, induction and finite tensor product preserve the allowed top support. Their decompositions on the Galois side give actual positive lists on the automorphic side, with the desired good parameters. Every member has a presentation as a signed list of inductions from regular cusps. Section~\ref{local} proves the remaining all-place assertion.
+\end{proof}
+
+For example the multiplicity of a cusp corresponding to $R$ in $I_U x$ is exactly the multiplicity of $V_x$ in $R|_{\Gamma_1}$. More generally for $H\le U$ the restriction matrix has entries $\dim\Hom_{\Gamma_H}(S,R|_{\Gamma_H})$, and induction has the transpose matrix. Thus the result computes fibres even when the top multiplicities exceed one.
+
+\section{Determination at all places}\label{local}
+
+We give a direct comparison for the signed presentations used here. For the restriction and induction assertions one can alternatively apply Goel \cite[Theorem~D]{BC}. The direct method also treats the finite twists and explains how to determine individual real signs when the total list has repetitions.
+
+\subsection{Good comparisons at other coefficient primes}
+Fix one presentation of a cusp in the image of Lemma~\ref{iso} by an integral sum of the $Y_{K,R}$. For a new coefficient prime $p$ and $\iota_p:\overline{\Q}_p\simeq\C$, attach to each regular $P_R$ the representation $r_t(P_R)$ at this prime. Induce as in \eqref{gens}, and take the same signed sum. This defines a virtual class. Its good polynomials in arithmetic normalization are those of the cusp. Different presentations give the same class by Chebotarev. The construction only uses attachments to regular inputs of the presentations.
+
+In any weak match from Theorem~\ref{criterion}, this construction gives the corresponding identity of virtual classes at $p$. Indeed the two sides have equal good polynomials. Frobenius on the embeddings in induction is a union of cycles. The determinant on a cycle of length $f$ contributes the upstairs determinant with variable $X^f$. The normalization is common since $q_w=q_v^f$. All finite twists use $\iota_p^{-1}$ on their character values. This argument does not require \eqref{irr} at the new prime.
+
+\subsection{Recovering the finite blocks}
+At a finite $v$ take $p$ different from its residue characteristic. Apply the semisimple Weil comparison of \cite{Va} to each regular inducing cusp. Restriction, finite tensor and induction commute with semisimple Weil support. For induction this follows by the same local double coset formula as for Galois representations, using the finite-index Weil subgroups, and by keeping the auxiliary $\SL_2$ on every copy. Equivalently one restricts to the Weil group, takes the semisimplification and uses exactness of finite-index induction on its Grothendieck group. The cyclic towers already identify the parameters of our generators at every finite place. Removing the common $|\cdot|^t$ therefore gives equality of the semisimple Weil supports of the two positive sides.
+
+We recall the recovery argument of \cite[Lemma~2.2]{BC} with a useful endpoint formula. The unitary generic classification \cite{BH} gives a direct sum of
+\[
+        A|\cdot|^b\otimes\operatorname{Sp}(h),\qquad
+        -\tfrac12<b<\tfrac12,
+\]
+where $A$ is irreducible unitary on the Weil group and $\operatorname{Sp}(h)$ denotes the $h$-dimensional irreducible of $\SL_2$. The class of these sums is closed under the three operations, since finite-index induction, restriction and tensoring by a finite-image factor preserve unitary Weil representations. The real exponent of each irreducible support term is determined by the absolute value of its determinant. Group the terms by the resulting $A$.
+
+For one fixed $A$ the unknown strings are $a,a+1,\ldots,a+n$ with $n=h-1$ and $|2a+n|<1$. Choose an exponent $x$ of maximal absolute value in the support multiset. In any string containing it we have
+\[
+        n\leq 2|x| < n+1,\qquad
+        a=\begin{cases}x-n& x\ge0,\\x & x<0.\end{cases}
+\]
+Indeed the entire string lies in $[-|x|,|x|]$, and its centre lies in the indicated open interval. Thus the length and location of the string are forced. Remove it once and repeat. This works even for ties and repeated strings. We recover full equality of the local automorphic parameters, including the special factors. We make no deduction identifying the Galois monodromy operator itself.
+
+The open interval is essential. Two singleton strings at $-1/2$ and $1/2$ would have exactly the support of a single string of length two centred at zero.
+
+\subsection{Infinity, with multiplicities}
+At a complex place, or on restriction to $\C^\times$ at a real place, the match follows by passing to $L$. More explicitly, restriction of each generator to $\Gamma_1$ at the original $\ell$ detects the actual multiplicities of the $V_x$. The corresponding list of $x$ is its base change over $L$ at infinity. After restriction or induction, the coset decomposition of the list is the same on both sides. Tensoring by a representation of $U$ repeats the list by its dimension. Pullback of real parameters to $\C^\times$ loses only the choices of signs of fixed characters.
+
+Let $j\in W_\R$ be a lift of conjugation with $j^2=-1$ and let $c$ be the corresponding complex conjugation in the absolute Galois group. For a regular inducing cusp $P$ over a totally real field,
+\begin{equation}\label{trace}
+        \Tr\bigl(\LLC(P_v)(j)\bigr)
+           = \iota_p\!\left(\Tr\bigl(r_t(P)(c)\bigr)\right)
+\end{equation}
+at any odd $p$. To see this, every nonfixed pair of characters of $\C^\times$ has trace zero at $j$. The only possible fixed character is trivial, since the characters are $z^u\bar z^{-u}$ with distinct $u$. In even rank there is no fixed character and both traces vanish by \cite{CLH}. In rank $2r+1$ there is exactly one. Then $t$ is integral and all $u$ are integers. Thus each induced pair has determinant $-1$ at $j$, since its character at $-1$ is one. If the line has sign $e$, the determinant is $(-1)^r e$. The determinant of $r_t(P)$ corresponds by class field theory and good comparison to the algebraic character $\omega_P|\cdot|^{(2r+1)t}$, where $\omega_P$ is the central character. Its value at $c$ gives the same determinant, as the norm power has value one at $-1$. An involution in dimension $2r+1$ with this determinant and trace $\pm1$ has trace $e$. This proves \eqref{trace}.
+
+Induction preserves \eqref{trace}. In each case sum over fixed cosets, corresponding exactly to real places above $v$. Complex places occur in exchanged pairs of trace zero. This formula extends additively to signed presentations and multiplicatively to finite twists. A real-to-real restriction merely takes the same $j$. Taking traces of the virtual identity at $c$ now gives matching traces at $j$. For the trivial character on $\C^\times$ let the total multiplicity be $m$. If the trace at $j$ is $a$, the two sign multiplicities are $(m+a)/2$ and $(m-a)/2$. This proves the assertion at each real place and finishes Theorem~\ref{criterion}.
+
+\section{The stabilizer and its projective representations}\label{little}
+We now prove Theorem~\ref{main}. Fix $U\leq G$ and an orbit representative $x\in\Omega$ for the action of $U$. Put $T_x=\Stab_G(x)$, $J=U\cap T_x$, and $V=V_x$. We work over $\ac$.
+
+\subsection{Reduction to a finite group}
+The standard Clifford argument takes an irreducible representation of $\Gamma_U$ meeting $V$ to its $V$-isotypic part. The part is stable and irreducible over $\Gamma_J$. Indeed the distinct translates lie in different isotypic spaces, so a proper submodule would generate a proper submodule on induction. Conversely induction of an irreducible $\Gamma_J$-module isotypic over $V$ is irreducible. Any nonzero submodule would meet an isotypic component and hence contain it, then contain all translates. These two operations are mutually inverse.
+
+Choose one intertwiner on $V$ for each of the finitely many cosets of $\Gamma_1$ in $\Gamma_J$, taking the identity at $1$. Extending by the given action on $\Gamma_1$ gives a continuous projective action $A$ on $V$. Schur's lemma gives a normalized cocycle $\alpha$ on $J$ with
+\[
+              A(g)A(h)=\alpha(\bar g,\bar h) A(gh).
+\]
+In fact the intertwiners implement conjugation on $\Gamma_1$, so the discrepancy is scalar and unchanged when representatives are multiplied by $\Gamma_1$ with the prescribed extension rule. On a $\Gamma_J$-module $W$ as above the multiplicity space $\Hom_{\Gamma_1}(V,W)$ has the action $f\mapsto W(g) f A(g)^{-1}$. This factors through $J$ with multiplier $\alpha^{-1}$. Evaluation recovers $W$ as the tensor product with $A$. Thus the irreducibles are parametrized by the irreducible projective representations $\rho$ of $J$ with this multiplier. Their dimensions give the multiplicities of each $V_y$ on the corresponding orbit. For a genuine extending action the multiplier is trivial. Tensoring by a finite representation $\lambda$ of $U$ acts on this parameter by $\rho\mapsto \rho\otimes\lambda|_J$.
+
+\begin{lem}\label{line}
+Suppose $\rho$ is induced from a projective line on $D\le J$ with the restricted multiplier. If there is a subnormal $K\le U$ such that
+\begin{equation}\label{cut}
+                       K\cap T_x=D
+\end{equation}
+and the distinct members of $Kx$ have disjoint lists, the corresponding irreducible belongs to $\mathcal D(U)$. In fact it is a single generator.
+\end{lem}
+
+\begin{proof}
+Let $\chi$ be the inducing projective line. The factors cancel in $W_D=A|_{\Gamma_D}\otimes\chi$, a genuine extension of $V$. The projective induction formula, tensored with $A$, gives the original irreducible at $\Gamma_U$ as $\Ind_{\Gamma_D}^{\Gamma_U}W_D$. One can see this without making choices of induced cocycle conventions. The inducing line in the multiplicity space gives a $\Gamma_D$-submodule isomorphic to $W_D$, and its translates over $J/D$ are precisely the direct summands of the induced model. The dimensions are $d[J:D]$ over $J$ and $d[U:D]$ after induction to $U$.
+
+In the first stage $\Ind_{\Gamma_D}^{\Gamma_K}W_D$, the restriction to $\Gamma_1$ is a sum indexed by $K/D$. By \eqref{cut} these are pairwise distinct $V_y$ for $y\in Kx$. Thus the first stage is irreducible and satisfies Lemma~\ref{descent}. Now induce from $\Gamma_K$ to $\Gamma_U$ and use induction in stages. The corresponding automorphic operation is available along a cyclic tower starting from the regular cusp at $F_K$.
+\end{proof}
+
+The equality \eqref{cut} is exact. With $D\subsetneq K\cap T_x$ the list would contain a second copy of $E_\tau(x)$. The order of the two stages is what allows the final output to have this repetition.
+
+\subsection{Finding the lines and the intermediate subgroups}
+Under (i) the projective action of $T$ on $V_\theta$ can be made genuine. If a lift $s$ of a generator has order $m$ modulo $\Gamma_1$, the $m$-th power of the intertwiner differs from the action of $s^m$ by a scalar. Rescale it by an $m$-th root of the inverse scalar and extend using powers of $s$. Thus (i) implies (ii). In (ii) conjugation and restriction give a genuine action for $J$. Every irreducible of the abelian group $J$ is one-dimensional. Take $D=J$ and $K=U$ in Lemma~\ref{line}.
+
+For (iii), $J$ is nilpotent. We include the projective point, since $V$ need not have any genuine extension to $\Gamma_J$. For a normalized cocycle $c$ on $J$ put $m=|J|$ and $a(g)=\prod_{u\in J} c(g,u)$. Multiplying its cocycle identities over $u$ gives
+\[
+                 c(g,h)^m a(gh)=a(g)a(h).
+\]
+Choose $b(g)^m=a(g)$, with $b(1)=1$. Replacing $c(g,h)$ by $c(g,h)b(gh)/(b(g)b(h))$ gives a cocycle with values in $\mu_m$. The corresponding central extension of $J$ by $\mu_m$ is finite nilpotent, since a central kernel adds at most one to the nilpotency class. Lift the projective representation to this extension with the prescribed scalar action on $\mu_m$.
+
+Every irreducible representation of a finite nilpotent group in characteristic zero is monomial \cite[\S8]{Ser}. To recall a proof, pass to a faithful quotient. In a nonabelian nilpotent group choose a noncentral element central modulo the centre. Together with the centre it generates a normal abelian subgroup. Its action cannot be scalar by faithfulness. A weight space for one of its characters has proper stabilizer, and induction from that stabilizer recovers the original representation by transitivity on the weight spaces. Iterate in smaller groups. In the resulting monomial model the central kernel fixes each line, hence lies in the inducing subgroup. Projecting the line system to $J$ gives the required $D$ and projective line, undoing the scalar change of cocycle.
+
+Conjugate the overgroup and homomorphism in (iii) to obtain $S_x$ containing $T_x$ and $f:S_x\to P$ injective on $T_x$, with $P$ nilpotent. Every subgroup of a finite nilpotent group is subnormal, by successive normalizers. Thus $B=f^{-1}(f(D))$ is subnormal in $S_x$ and in $G$. It satisfies $B\cap T_x=D$. Taking $K=U\cap B$ gives \eqref{cut} and subnormality in $U$. No simultaneous retraction of the various $U$ is needed. This proves the integral criterion for every $U$, finishing the theorem.
+
+\begin{cor}\label{size}
+For the orbit of $x$ the rank of the cusp indexed by $\rho$ is $d[U:J]\dim\rho$, and the list over $L$ consists of $\dim\rho$ copies of each $y\in Ux$. In particular the rank of a cusp after tensoring by an irreducible $\lambda$ of $U$ is multiplied by $\dim\lambda$ with the output still cuspidal exactly when $\rho\otimes\lambda|_J$ is irreducible.
+\end{cor}
+This follows by evaluation on the multiplicity space. For two cusps the pole order at one of the Rankin--Selberg product with the second dualized is the dimension of the corresponding intertwiner space. Additivity gives the same statement for sums and all transfers above. Here we use the simple pole and nonvanishing on the line of one for unitary cuspidal pairs \cite{Co,Sh}.
+
+\section{Galois representations of the singular cusps}\label{companions}
+
+There is an extra conclusion for the hypotheses of Theorem~\ref{main}. Lemma~\ref{line} gives a \emph{single} generator, even for the cusps with repeated exponents. We can take advantage of positivity at the very beginning of the construction.
+
+\begin{prop}\label{members}
+Every cusp $P$ in Theorem~\ref{main} has genuine semisimple attachments $R_{P,p}$ at every coefficient prime $p$, for each choice of coefficient embedding. They match the good polynomials with scale $q_v^{-t}$ and have the prescribed semisimple Weil supports at every $v\nmid p$. Their restrictions to $\Gamma_1$ are the sums of the corresponding attachments of the top cusps with the actual multiplicities. At any $p$ at which the attachment of $\theta$ is irreducible, $R_{P,p}$ is irreducible.
+
+Using \cite[Theorem~1.2.1]{AHTW} gives de Rham representations at $v\mid p$, with the same semisimple Weil comparison there. The Hodge--Tate multiset at $\tau$ is
+\[
+          \{-u-t:u\in E_{\iota_p\tau}(P)\},
+\]
+with repetitions and with cyclotomic weight $-1$.
+\end{prop}
+
+\begin{proof}
+Induce the $p$-adic attachment of the regular cusp in the single generator presentation. This is a genuine semisimple representation and is independent of the presentation by good comparison. Restricting to $\Gamma_1$ gives the stated formula by Chebotarev. If the top attachment at $p$ is irreducible, the regular inducing representation at $p$ restricts to the same multiplicity-free orbit pattern of distinct irreducibles as at $\ell$. Its restrictions to all subgroups occurring in the Mackey calculation again decompose according to their orbits. The proof of \eqref{mackey} with this generator against itself therefore computes the norm at $p$ as one. This argument does not require transferring an extension cocycle from one prime to another.
+
+The prime-to-$p$ comparison was proved in \S\ref{local}. For the $p$-adic comparison use \cite{AHTW} on the regular inducing cusp. In the totally real case one may first make a quadratic CM extension split at all $p$-adic places and ramified at a new spherical finite place. The resulting change is cuspidal, since a self-twist by that quadratic character is impossible at the new place. Good comparison gives the restriction of the original attachment. The completions at $p$ have been preserved, giving the assertion over the real field too.
+
+For a finite local extension $D/C$, induction of a de Rham representation is de Rham and the filtration at an embedding of $C$ is the direct sum over its extensions to $D$. Indeed projection onto the identity coset identifies the invariants with coefficients in $B_{\mathrm{dR}}$ with the original invariants viewed over $C$, compatibly with filtration. For the Weil--Deligne comparison take a finite Galois extension of $C$ over which all conjugate summands are semistable. On the period module the coset summands are permuted by descent, with the identity summand carrying the original action of the stabilizer. The Frobenius correction defining the linear Weil action acts within each summand, and its exponent on $W_D$ uses the same absolute residue power as on $W_C$. This is precisely the induced Weil action. The monodromy operator acts summand by summand. Thus semisimple support commutes with this induction as well. Finally the weight formula for the regular cusp follows by translating its infinitesimal exponents, as in \cite[\S2.3]{BC}. Induction concatenates the lists.
+\end{proof}
+
+\begin{lem}[Descent of monodromy]\label{max}
+Let $D_0$ and $D_1$ be Frobenius-semisimple Weil--Deligne parameters on the same local field with isomorphic semisimple Weil supports. Suppose that after removing one common real twist the centres of all blocks of $D_0$ are strictly between $-1/2$ and $1/2$. Write $N_i$ for their monodromy operators. Then
+\[
+       \sum_{h\ge1}\rank N_1^h\ \le\ \sum_{h\ge1}\rank N_0^h.
+\]
+Equality holds exactly for isomorphic parameters. In particular equality of the Jordan types after finite local restriction suffices.
+\end{lem}
+
+\begin{proof}
+Work one unitary Weil type and one residue class of real exponents modulo $\Z$ at a time. Shift that class to integer grades. The blocks become integer intervals $[l,r]$. For $D_0$ the sums $l+r$ of any two intervals differ by at most one, because the centres lie in a common open interval of length one. Consequently its intervals are nested. Two incomparable intervals with $l<l'$ and $r<r'$ would give a difference of at least two.
+
+Let $b(i)$ be the support multiplicity at grade $i$ and $C_a(i,j)$ the number of intervals of $D_a$ covering both $i$ and $j$, for $i\le j$. Nesting gives
+\[
+      C_1(i,j)\le \min(b(i),b(j))=C_0(i,j).
+\]
+On a string, the rank of the composite of $j-i$ successive arrows between these grades is the dimension of the unitary type if it covers both grades, and zero otherwise. Sum over every $i<j$ and every type, weighting by this dimension. This gives the inequality. Equality forces equality term by term. The diagonal is known from the supports, and the multiplicity of the interval $[i,j]$ is
+\[
+      C_a(i,j)-C_a(i-1,j)-C_a(i,j+1)+C_a(i-1,j+1).
+\]
+Thus the full parameters agree. Finite local restriction keeps all ranks of powers of monodromy, since the nilpotent is unchanged up to nonzero scaling.
+\end{proof}
+
+\begin{cor}\label{pass}
+At a finite place $v$ of $F_U$ in the range of Proposition~\ref{members}, full Frobenius-semisimple local--global compatibility for the individual top cusps in $B_U P$ at one $w\mid v$ implies it for $R_{P,p}$ at $v$. It even suffices that the sum of the ranks of the positive powers of monodromy agrees at $w$.
+\end{cor}
+
+\begin{proof}
+Use the restriction formula for the attachments and strong base change to $L$. The parameters over $F_U$ have equal semisimple Weil supports. For the automorphic one the required strict bounds follow from the unitary generic classification after the common twist is removed. The asserted equality at $w$ yields equality of the two rank sums at $v$, so Lemma~\ref{max} applies.
+\end{proof}
+
+For the example below the top cusps are characters, hence have zero monodromy. The consequence is full compatibility for every member, even though the higher-rank cusp has repeated weights. The proof for a general top cusp retains the local hypothesis in Corollary~\ref{pass}.
+
+\section{A nonmonomial twist which stays cuspidal}\label{example}
+
+Here is an infinite family in which the top datum is a character. Neither the all-rank irreducibility preprint nor any other manuscript in this repository is needed for this example.
+
+Write $Q_8=\{\pm1,\pm i,\pm j,\pm k\}$ and $B=Q_8\rtimes C_3$, where the generator cycles $i,j,k$. The natural two-dimensional representation $\lambda_0$ of $B$ on the standard complex model of the unit quaternions restricts irreducibly to $Q_8$. For instance use unit quaternions, with the generator represented by $-(1+i+j+k)/2$. The squared character norm on $Q_8$ is $(4+4)/8=1$. The group $B$ has no quotient of order two. Indeed any map to $C_2$ kills the generator of order three and gives the same value to $i,j,k$, so $ij=k$ forces all three images to be trivial. Thus $\lambda_0$ cannot be induced from a character of an index-two subgroup.
+
+For an integer $s\ge1$, let $N=(\F_5^2)^s$, with the diagonal action of $Q_8$ given on each plane by
+\[
+   i=\begin{pmatrix}2&0\\0&3\end{pmatrix},\qquad
+   j=\begin{pmatrix}0&1\\-1&0\end{pmatrix}.
+\]
+They square to $-1$ and anticommute. Define
+\[
+   G=B\times(N\rtimes Q_8),\quad
+   T=\{(q,(0,q)):q\in Q_8\},\qquad
+   \lambda=\lambda_0\circ\operatorname{pr}_B.
+\]
+The representation $\lambda$ is still nonmonomial. A pair of inducing lines would descend to the quotient $B$ since the kernel acts trivially. Its restriction to $T$ is irreducible. Projection to the final $Q_8$ is injective on $T$, giving (iii). On the other hand $T$ is not subnormal in $G$. The diagonal element labelled by $-1$ inverts $N$, so $[N,T]=N$. Descending any proposed subnormal chain from $G$ to $T$, each next normal subgroup containing $T$ would have to contain $N$.
+
+\paragraph{Realizing the fields and the character.}
+These groups occur over imaginary CM fields with $L$ CM. For completeness, embed $G$ in a symmetric group $S_m$ via its regular action. A monic rational polynomial of degree $m$ can be chosen with all roots real and distinct, and square-free reductions at three large primes of cycle types
+\[
+             (m),\qquad (m-1,1),\qquad (2,1,\ldots,1).
+\]
+Use the existence of finite-field irreducibles and weak approximation of the coefficients at these primes and at a real-rooted polynomial with simple roots. The Galois group is transitive, doubly transitive by the second type, and contains a transposition, hence is $S_m$. Let $L^+$ be its splitting field. Adjoin an imaginary quadratic field to $L^+$ and to $(L^+)^G$, obtaining $L$ and $F$ respectively. The resulting group is $G$.
+
+Put $M=L^T$. For each conjugate pair of embeddings of $F$ choose one. Above it assign distinct positive integer exponents to the embeddings of $M$, and assign their negatives above the conjugate embedding. A common positive multiple gives a unitary algebraic Hecke character $\xi$ with these exponents. Indeed on a unit the product of the prescribed characters is a product of integral powers of conjugates of $u/\bar u$, a root of unity. One multiple kills these values on all units. Extend the resulting character on principal fractional ideals to the ideal group using divisibility of the circle, with the inverse convention to the infinite component. This gives a character unramified at finite places.
+
+Now $\theta=\xi\circ N_{L/M}$ has stabilizer exactly $T$, and distinct translates have disjoint exponent lists. For a fixed embedding of $L$ they correspond to distinct embeddings of $M$ over the same embedding of $F$. Here $d=1$, $t=0$, and the Galois extension of $V_\theta$ to $\Gamma_T$ is supplied by $\xi$.
+
+\begin{prop}\label{binary}
+For these fields there is a regular unitary cusp $\pi$ in rank $24\cdot 5^{2s}$ with a strong tensor lift by the nonmonomial $\lambda$, cuspidal of rank $48\cdot 5^{2s}$. Every exponent in its infinity list occurs exactly twice. There are four regular cusps and one singular cusp in the fibre over $F$.
+\end{prop}
+
+\begin{proof}
+Use the trivial multiplicity representation relative to the extension given by $\xi$ to specify $\pi$. The tensor parameter on $T$ is the irreducible two-dimensional representation. The dimension and multiplicities follow from Corollary~\ref{size}, since $Q_8$ has four linear characters and one irreducible of dimension two. The latter is induced from a faithful character of $\langle i\rangle$. In this presentation use $K$ equal to the inverse image of $\langle i\rangle$ under the projection to the final $Q_8$. The first regular lift has rank $24\cdot5^{2s}$ over a quadratic extension of $F$. The final quadratic induction gives the singular cusp.
+\end{proof}
+
+At $s=1$ the two ranks are $600$ and $1200$. A test based solely on infinity types could also accept a sum of two different regular cusps, with exactly the same repeated exponents. The stabilizer characters distinguish these possibilities at $i$ or $j$. For instance the sum of the trivial character and the linear character fixing $i$ and negating $j$ has value $2$ at $i$, whereas the two-dimensional character has value zero.
+
+\paragraph{Analytic consequence.}
+More generally for any fibre in Theorem~\ref{main} with $d[U:J]>1$, the completed standard product of a cusp in that orbit twisted by any finite representation of $U$ is entire, with the standard functional equation. All its constituents have rank at least $d[U:J]$. This follows from the actual isobaric description and standard cuspidal $L$-function theory \cite{GJ}. It applies to every finite quotient twist in the example over $F$, including the nonmonomial ones. When $B_G\pi$ itself is cuspidal we have $T=G$. Thus this application leaves open the general nonmonomial question for the cuspidal-top case of \cite[Question~8.3]{BC}.
+
+\section{Verification and scope}\label{review}
+
+\paragraph{Dependencies.}
+Theorem~\ref{main} assumes one-prime irreducibility only over $L$. The proof uses the regular algebraic attachment, the semisimple Weil comparison, the trace theorem for complex conjugation, prime cyclic transfer with its local description, and isobaric uniqueness. It does not assume automorphy of a Galois representation of singular weight. The character case of Proposition~\ref{binary} uses class field theory for \eqref{irr}. Removing \eqref{irr} in arbitrary rank by \cite{Ir}, or invoking Corollary~\ref{recent}, brings in a recent claim using synthetic arithmetic cohomology. We have not independently verified that proof.
+
+\paragraph{Formal checks.}
+The file \texttt{orbitclass.roots} selects 59 Lean results. The subgroup constructions in \texttt{OrbSubnormal} and \texttt{OrbSeparation} verify the normalizer, intersection and simple-list arguments. The linear maps in \texttt{OrbInduction} and \texttt{OrbAdjunction}, together with the previously checked double coset model in \texttt{TripMackey}, implement induction in stages and reciprocity on covariant functions. The cocycle and central extension calculations are in \texttt{OrbScalar} and \texttt{OrbExtension}. The signed isometry, sign of a norm-one class, and exhaustion under the indicated positivity premise are in \texttt{OrbGram} and \texttt{OrbExhaustion}. The endpoint and real sign calculations are in \texttt{OrbSegments} and \texttt{OrbSigns}. In particular the block uniqueness theorem is proved for arbitrary finite multisets with real endpoints and lengths. \texttt{OrbMaximum} checks nested coverage, maximality of each composite, rigidity of a weighted sum and inversion of the interval multiplicities. These lemmas concern abstract integer intervals. These results leave the automorphic applications and the projective representation argument as written mathematics.
+
+\paragraph{Limits.}
+The integral condition has to hold over each intermediate field for the full conclusion. Spanning over the rationals alone does not suffice for the norm-one argument. We have not proved this integral generation for arbitrary stabilizers. If a single regular character is trivial and fixed by all of $G$, the complete conclusion would include strong Artin reciprocity for that group. Even with regular starting data, distinct translates can have coinciding exponents. In that situation Lemma~\ref{line} still applies to an individual inducing subgroup with disjoint lists, but Theorem~\ref{main} cannot be used on the basis of the stabilizer alone.
+
+\small
+\begin{thebibliography}{HLTT}
+\bibitem[AC]{AC} J. Arthur and L. Clozel, \emph{Simple algebras, base change, and the advanced theory of the trace formula}, Annals of Mathematics Studies 120 (1989).
+\bibitem[AHTW]{AHTW} L. A'Campo, B. Hevesi, J. Thorne and D. Whitmore, \href{https://arxiv.org/abs/2607.11763v1}{Local-global compatibility of automorphic Galois representations over CM fields at $p$}, preprint (2026).
+\bibitem[BC]{BC} D. Goel, \href{https://hexagonmath.org/pdf/2612.02004v1}{Langlands base change breaks the normality barrier in solvable extensions}, preprint (14 December 2026).
+\bibitem[BH]{BH} A. I. Badulescu and G. Henniart, \href{https://arxiv.org/abs/1605.06948v1}{Shintani relation for base change, unitary and elliptic representations}, preprint version (2016).
+\bibitem[CLH]{CLH} A. Caraiani and B. V. Le Hung, \href{https://arxiv.org/abs/1409.2158}{On the image of complex conjugation in certain Galois representations}, Compos. Math. 152 (2016), 1476--1488.
+\bibitem[Clo]{Clo} L. Clozel, Motifs et formes automorphes, in \emph{Automorphic Forms, Shimura Varieties, and $L$-Functions}, vol.~I, Perspectives in Math. 10 (1990), 77--159.
+\bibitem[Co]{Co} J. W. Cogdell, \href{https://people.math.osu.edu/cogdell.1/pcmi-www.pdf}{$L$-functions and converse theorems for $\GL_n$}, IAS/Park City Math. Series 12 (2007), 97--177.
+\bibitem[GJ]{GJ} R. Godement and H. Jacquet, \emph{Zeta functions of simple algebras}, Lecture Notes in Mathematics 260, Springer (1972).
+\bibitem[HLTT]{HLTT} M. Harris, K.-W. Lan, R. Taylor and J. Thorne, On the rigid cohomology of certain Shimura varieties, Res. Math. Sci. 3 (2016), article 37.
+\bibitem[HT]{HT} M. Harris and R. Taylor, \emph{The geometry and cohomology of some simple Shimura varieties}, Annals of Mathematics Studies 151 (2001).
+\bibitem[He]{He} G. Henniart, Une preuve simple des conjectures de Langlands pour $\GL(n)$ sur un corps $p$-adique, Invent. Math. 139 (2000), 439--455. For induction see also \href{https://doi.org/10.24033/bsmf.2622}{Induction automorphe globale pour les corps de nombres}, Bull. Soc. Math. France 140 (2012), 1--17.
+\bibitem[Ir]{Ir} S. Barez, \href{https://hexagonmath.org/pdf/2612.09242v1}{Irreducibility of automorphic Galois representations over totally real and CM fields}, preprint, version 1 (December 2026).
+\bibitem[JS]{JS} H. Jacquet and J. Shalika, On Euler products and the classification of automorphic representations I, II, Amer. J. Math. 103 (1981), 499--558 and 777--815.
+\bibitem[Sch]{Sch} P. Scholze, \href{https://arxiv.org/abs/1306.2070}{On torsion in the cohomology of locally symmetric varieties}, Ann. of Math. 182 (2015), 945--1066.
+\bibitem[Ser]{Ser} J.-P. Serre, \emph{Linear representations of finite groups}, Graduate Texts in Mathematics 42, Springer (1977).
+\bibitem[Sh]{Sh} F. Shahidi, \href{https://doi.org/10.2140/pjm.1997.181.311}{On non-vanishing of twisted symmetric and exterior square $L$-functions for $\GL(n)$}, Pacific J. Math. 181 (1997), 311--322.
+\bibitem[Va]{Va} I. Varma, \href{https://doi.org/10.1017/fms.2024.7}{Local-global compatibility for regular algebraic cuspidal automorphic representations when $\ell\ne p$}, Forum Math. Sigma 12 (2024), e21.
+\end{thebibliography}
+\end{document}
