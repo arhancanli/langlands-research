@@ -15,6 +15,8 @@ The prescription paper treats arbitrary fixed number fields and function fields.
 
 ## Number fields
 
+[Automorphy lifting by change of weight over CM fields](claims/switch.pdf) proposes nonpolarized lifting for $p>2n$ with a potentially unramified witness and the residual conditions in Section 1. A first theorem for $p>n$ compares matching contacts. A quadratic induction removes that condition in doubled rank. The potential automorphy corollary uses Matsumoto’s residual theorem. See the [review guide](claims/20261231-switch.md) for the hypotheses and unverified steps.
+
 [Common components of crystalline Frobenius graphs](claims/junction.pdf) uses an ordered ordinary open, a rank-two family and symmetric powers to compare regular Hodge types after local extension. The selected special component has a single horizontal branch in each graph. The claim for prescribed representations uses a recent equal-type theorem.
 
 [Spherical comparison for algebraic weights](claims/weights.pdf) compares torsion cohomology after inverting one explicit polynomial at the places above p. A row operation in the Iwahori algebra and a valuation estimate identify the return maps. The Euler test specifies which support hypotheses would transfer a horizontal component.
@@ -63,6 +65,7 @@ The prescription paper treats arbitrary fixed number fields and function fields.
 
 | Manuscript | Pages | Source | Review | Lean |
 |---|---:|---|---|---|
+| [Automorphy lifting by change of weight over CM fields](claims/switch.pdf) | 17 | [TeX](claims/switch.tex) | [Guide](claims/20261231-switch.md) | [Theorems](switch.roots) |
 | [Common components of crystalline Frobenius graphs](claims/junction.pdf) | 13 | [TeX](claims/junction.tex) | [Guide](claims/20261230-junction.md) | [Theorems](junction.roots) |
 | [Spherical comparison for algebraic weights](claims/weights.pdf) | 10 | [TeX](claims/weights.tex) | [Guide](claims/20261230-weights.md) | [Theorems](weights.roots) |
 | [Solvable transfer with repeated weights](claims/orbitclass.pdf) | 14 | [TeX](claims/orbitclass.tex) | [Guide](claims/20261230-orbitclass.md) | [Theorems](orbitclass.roots) |

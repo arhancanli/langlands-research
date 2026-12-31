@@ -1,0 +1,7 @@
+Opposite orders: 4104 merges, 49248 interior ranks
+Same order and insufficient separation negative controls passed
+Genericity after independent rotations: 16040 tests
+Old inputs failing with a trivial extra factor: 582
+Two specializations: 4802 tests, 4116 unequal lengths
+Horizontal cancellation and vertical torsion controls passed
+Spherical normalization exponents: 779 tests

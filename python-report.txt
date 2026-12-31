@@ -816,6 +816,14 @@ E8 at 5 genus 2 orbit 2368 tangent rank 2357 lost 11
 Unimodular sectors and end orientations 8191
 Orbit-weighted pairs of stalk sums 576
 Spanning-arrow comparisons 1210
+## check_switch.py
+Opposite orders: 4104 merges, 49248 interior ranks
+Same order and insufficient separation negative controls passed
+Genericity after independent rotations: 16040 tests
+Old inputs failing with a trivial extra factor: 582
+Two specializations: 4802 tests, 4116 unequal lengths
+Horizontal cancellation and vertical torsion controls passed
+Spherical normalization exponents: 779 tests
 ## check_tame.py
 48 root systems with unique dominant representative in the alcove
 Integral in the simply connected group: A2 A4 A6 A8 A10 A12 B3 B4 B7 B8 B11 B12 D4 D5 D8 D9 D12 E6 E8 F4 G2

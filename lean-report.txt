@@ -1,7 +1,7 @@
 Lean (version 4.35.0, arm64-apple-darwin24.6.0, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)
 56a005855ea17e0b0958f73ec801ae140b0a1679
-Compiled 699 source modules, selected 3127 theorems
-Replaying 89336 declarations from an empty kernel at trust level 0
+Compiled 706 source modules, selected 3163 theorems
+Replaying 89442 declarations from an empty kernel at trust level 0
 Axioms [Classical.choice, Quot.sound, propext]
 PASS QV.Adelic.bounded_index_cover
 PASS QV.Adelic.central_cancel
@@ -2660,6 +2660,42 @@ PASS QV.Sweep.special_axis
 PASS QV.Sweep.special_translation
 PASS QV.Sweep.zero_image
 PASS QV.Sweep.zero_stabilizer
+PASS QV.Switch.alloc_mem
+PASS QV.Switch.alloc_nonempty
+PASS QV.Switch.block_bound
+PASS QV.Switch.box_full
+PASS QV.Switch.box_mem
+PASS QV.Switch.cancellation_two_branches
+PASS QV.Switch.choice_le
+PASS QV.Switch.choice_lt_somewhere
+PASS QV.Switch.choice_strict_sum
+PASS QV.Switch.common_exponent
+PASS QV.Switch.cost_exchange
+PASS QV.Switch.cost_min_first
+PASS QV.Switch.cost_min_last
+PASS QV.Switch.cost_more
+PASS QV.Switch.cost_swap
+PASS QV.Switch.cost_zero
+PASS QV.Switch.cycle_comparison
+PASS QV.Switch.cycle_detects
+PASS QV.Switch.cycle_single
+PASS QV.Switch.double_full
+PASS QV.Switch.euler_single_degree
+PASS QV.Switch.forget_exponent
+PASS QV.Switch.four_decomposition
+PASS QV.Switch.four_full
+PASS QV.Switch.horizontal_relation
+PASS QV.Switch.interior_strict
+PASS QV.Switch.marked_relation
+PASS QV.Switch.merged_attained
+PASS QV.Switch.merged_le
+PASS QV.Switch.merged_strict
+PASS QV.Switch.no_contact
+PASS QV.Switch.no_shared_allocation
+PASS QV.Switch.pull_pow
+PASS QV.Switch.relation_patched
+PASS QV.Switch.translated_sep
+PASS QV.Switch.two_specializations
 PASS QV.Tame.adjust_equivariant
 PASS QV.Tame.adjust_image
 PASS QV.Tame.at_vertex

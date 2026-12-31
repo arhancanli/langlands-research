@@ -6,6 +6,8 @@ Research drafts, Lean 4 proofs and reproducible calculations on local converse t
 
 ## Main results under review
 
+[Automorphy lifting by change of weight over CM fields](claims/20261231-switch.md) proposes nonpolarized lifting for regular potentially crystalline representations in rank $n$ for $p>2n$, and potential automorphy under residual hypotheses. The lifting argument uses an automorphic witness with zero monodromy at $p$, a common Hecke algebra for three complexes and a quadratic induction. It depends on both local companion drafts and recent preprints.
+
 [Common components of crystalline Frobenius graphs](claims/20261230-junction.md) proposes a common component with independent normalized Frobenius coordinates after local extension, for odd primes and regular types. For prescribed representations the criterion is equality of Newton–Hodge contact ranks, using recent work of Dieulefait and Freitas. The stack argument uses Wang’s interpolation theorem.
 
 [Spherical comparison for algebraic weights](claims/20261230-weights.md) proposes two explicit maps between full algebraic reductions with a common residual lowest character. The return maps are the same polynomial in the normalized Hecke operators. A separate parity criterion detects when a characteristic-zero component survives. No global automorphy lifting conclusion is claimed.
@@ -114,6 +116,7 @@ For split odd orthogonal and symplectic groups, the [all-ranks draft](claims/dis
 
 | Question | Manuscript | Evidence and open steps |
 |---|---|---|
+| Can both weights and local components change in CM lifting? | [Change of weight and potential automorphy](claims/switch.pdf) | [Review guide](claims/20261231-switch.md) |
 | When can different crystalline types share a special component? | [Newton–Hodge contacts and special components](claims/junction.pdf) | [Review guide](claims/20261230-junction.md) |
 | Can two algebraic weights be compared at spherical level? | [Two spherical maps and an Euler criterion](claims/weights.pdf) | [Review guide](claims/20261230-weights.md) |
 | When can induction retain repeated infinity weights? | [Singular fibres and nonmonomial twists](claims/orbitclass.pdf) | [Review guide](claims/20261230-orbitclass.md) |
@@ -204,7 +207,7 @@ lake exe cache get
 python3 -I verify.py -j 2
 ```
 
-The [combined Lean report](lean-report.txt) records 3,127 selected theorems and 89,336 distinct declarations in their dependency closure, replayed together.
+The [combined Lean report](lean-report.txt) records 3,163 selected theorems and 89,442 distinct declarations in their dependency closure, replayed together.
 
 
 The [combined Python output](python-report.txt) records the numerical and exact examples. Run `shasum -a 256 -c SHA256SUMS` from the project root to check the research files against this snapshot.

@@ -1,8 +1,10 @@
-# Langlands status, 30 December 2026, 09:55 Dubai
+# Langlands status, 31 December 2026, 23:15 Dubai
 
 These notes distinguish research proposals from formally replayed results. See [the research scope](PROGRAM.md) and the [arithmetic literature updates](GLOBAL.md).
 
 ## New candidates for review
+
+[Automorphy lifting by change of weight over CM fields](claims/20261231-switch.md) proposes nonpolarized lifting for regular potentially crystalline representations in rank $n$ for $p>2n$, and potential automorphy under residual hypotheses. The lifting argument uses an automorphic witness with zero monodromy at $p$, a common Hecke algebra for three complexes and a quadratic induction. It depends on both local companion drafts and recent preprints.
 
 [Common components of crystalline Frobenius graphs](claims/20261230-junction.md) proposes a common component with independent normalized Frobenius coordinates after local extension, for odd primes and regular types. For prescribed representations the criterion is equality of Newton–Hodge contact ranks, using recent work of Dieulefait and Freitas. The stack argument uses Wang’s interpolation theorem.
 
