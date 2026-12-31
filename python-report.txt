@@ -824,6 +824,13 @@ Old inputs failing with a trivial extra factor: 582
 Two specializations: 4802 tests, 4116 unequal lengths
 Horizontal cancellation and vertical torsion controls passed
 Spherical normalization exponents: 779 tests
+## check_systems.py
+Signed induction in S3 verified on all six elements and 100 block counts
+Split restriction: 9 invariant and 18 obstructed labelings
+Cyclic preimages cover symmetric groups through degree 5
+Component norms and cyclotomic order: 560 cases
+Moving tensor monodromy and recovering strings: 271 partitions
+Strict determinant bound: 19530 lists and 6 excluded endpoints
 ## check_tame.py
 48 root systems with unique dominant representative in the alcove
 Integral in the simply connected group: A2 A4 A6 A8 A10 A12 B3 B4 B7 B8 B11 B12 D4 D5 D8 D9 D12 E6 E8 F4 G2

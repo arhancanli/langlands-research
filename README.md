@@ -6,6 +6,8 @@ Research drafts, Lean 4 proofs and reproducible calculations on local converse t
 
 ## Main results under review
 
+[Potential automorphy of regular compatible systems](claims/20261231-systems.md) deduces simultaneous potential automorphy over totally real and CM fields from the proposed change of weight theorem and cited inputs. The consequences include density-one irreducibility and full local compatibility for regular algebraic cusps, and a density-one weight–monodromy assertion for pure regular geometric systems.
+
 [Automorphy lifting by change of weight over CM fields](claims/20261231-switch.md) proposes nonpolarized lifting for regular potentially crystalline representations in rank $n$ for $p>2n$, and potential automorphy under residual hypotheses. The lifting argument uses an automorphic witness with zero monodromy at $p$, a common Hecke algebra for three complexes and a quadratic induction. It depends on both local companion drafts and recent preprints.
 
 [Common components of crystalline Frobenius graphs](claims/20261230-junction.md) proposes a common component with independent normalized Frobenius coordinates after local extension, for odd primes and regular types. For prescribed representations the criterion is equality of Newton–Hodge contact ranks, using recent work of Dieulefait and Freitas. The stack argument uses Wang’s interpolation theorem.
@@ -116,6 +118,7 @@ For split odd orthogonal and symplectic groups, the [all-ranks draft](claims/dis
 
 | Question | Manuscript | Evidence and open steps |
 |---|---|---|
+| Can every regular system be decomposed over one potential automorphy field? | [Simultaneous potential automorphy and the pole at one](claims/systems.pdf) | [Review guide](claims/20261231-systems.md) |
 | Can both weights and local components change in CM lifting? | [Change of weight and potential automorphy](claims/switch.pdf) | [Review guide](claims/20261231-switch.md) |
 | When can different crystalline types share a special component? | [Newton–Hodge contacts and special components](claims/junction.pdf) | [Review guide](claims/20261230-junction.md) |
 | Can two algebraic weights be compared at spherical level? | [Two spherical maps and an Euler criterion](claims/weights.pdf) | [Review guide](claims/20261230-weights.md) |
@@ -207,7 +210,7 @@ lake exe cache get
 python3 -I verify.py -j 2
 ```
 
-The [combined Lean report](lean-report.txt) records 3,163 selected theorems and 89,442 distinct declarations in their dependency closure, replayed together.
+The [combined Lean report](lean-report.txt) records 3,194 selected theorems and 89,517 distinct declarations in their dependency closure, replayed together.
 
 
 The [combined Python output](python-report.txt) records the numerical and exact examples. Run `shasum -a 256 -c SHA256SUMS` from the project root to check the research files against this snapshot.

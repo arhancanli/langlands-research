@@ -1,7 +1,7 @@
 Lean (version 4.35.0, arm64-apple-darwin24.6.0, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)
 56a005855ea17e0b0958f73ec801ae140b0a1679
-Compiled 706 source modules, selected 3163 theorems
-Replaying 89442 declarations from an empty kernel at trust level 0
+Compiled 714 source modules, selected 3194 theorems
+Replaying 89517 declarations from an empty kernel at trust level 0
 Axioms [Classical.choice, Quot.sound, propext]
 PASS QV.Adelic.bounded_index_cover
 PASS QV.Adelic.central_cancel
@@ -2696,6 +2696,37 @@ PASS QV.Switch.pull_pow
 PASS QV.Switch.relation_patched
 PASS QV.Switch.translated_sep
 PASS QV.Switch.two_specializations
+PASS QV.Systems.block_count
+PASS QV.Systems.brauer_average
+PASS QV.Systems.brauer_one
+PASS QV.Systems.character_transfer
+PASS QV.Systems.character_transfer_nontrivial
+PASS QV.Systems.character_transfer_order
+PASS QV.Systems.common_weight
+PASS QV.Systems.cyclic_cover
+PASS QV.Systems.cyclic_gluing
+PASS QV.Systems.cyclic_power_traces
+PASS QV.Systems.endpoint_fails
+PASS QV.Systems.intertwiner_inverse
+PASS QV.Systems.moved_monodromy
+PASS QV.Systems.no_cross_ratio
+PASS QV.Systems.on_cyclic_preimages
+PASS QV.Systems.push_power
+PASS QV.Systems.rank_from_intertwiner_le
+PASS QV.Systems.ratios_excluded
+PASS QV.Systems.recover_color
+PASS QV.Systems.scalar_of_full_span
+PASS QV.Systems.simple_pole
+PASS QV.Systems.sum_conjugate
+PASS QV.Systems.swapped
+PASS QV.Systems.tensor_intertwines
+PASS QV.Systems.total_conjugateSum
+PASS QV.Systems.tower_recovery
+PASS QV.Systems.trace_of_grouping
+PASS QV.Systems.transfer_invariant
+PASS QV.Systems.transferred_scalar
+PASS QV.Systems.two_above
+PASS QV.Systems.weight_bound
 PASS QV.Tame.adjust_equivariant
 PASS QV.Tame.adjust_image
 PASS QV.Tame.at_vertex

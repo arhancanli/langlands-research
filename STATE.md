@@ -1,8 +1,10 @@
-# Langlands status, 31 December 2026, 23:15 Dubai
+# Langlands status, 31 December 2026, 23:51 Dubai
 
 These notes distinguish research proposals from formally replayed results. See [the research scope](PROGRAM.md) and the [arithmetic literature updates](GLOBAL.md).
 
 ## New candidates for review
+
+[Potential automorphy of regular compatible systems](claims/20261231-systems.md) deduces simultaneous potential automorphy over totally real and CM fields from the proposed change of weight theorem and cited inputs. The consequences include density-one irreducibility and full local compatibility for regular algebraic cusps, and a density-one weight–monodromy assertion for pure regular geometric systems.
 
 [Automorphy lifting by change of weight over CM fields](claims/20261231-switch.md) proposes nonpolarized lifting for regular potentially crystalline representations in rank $n$ for $p>2n$, and potential automorphy under residual hypotheses. The lifting argument uses an automorphic witness with zero monodromy at $p$, a common Hecke algebra for three complexes and a quadratic induction. It depends on both local companion drafts and recent preprints.
 

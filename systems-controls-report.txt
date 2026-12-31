@@ -1,0 +1,6 @@
+Signed induction in S3 verified on all six elements and 100 block counts
+Split restriction: 9 invariant and 18 obstructed labelings
+Cyclic preimages cover symmetric groups through degree 5
+Component norms and cyclotomic order: 560 cases
+Moving tensor monodromy and recovering strings: 271 partitions
+Strict determinant bound: 19530 lists and 6 excluded endpoints

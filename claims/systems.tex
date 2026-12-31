@@ -1,0 +1,370 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=29mm,top=27mm,bottom=27mm,headheight=14pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs,xcolor,fancyhdr,microtype,enumitem}
+\definecolor{ink}{HTML}{172940}
+\definecolor{teal}{HTML}{086A68}
+\usepackage[colorlinks=true,linkcolor=teal,urlcolor=teal,citecolor=teal,pdftitle={Potential automorphy of regular compatible systems},pdfauthor={Research draft}]{hyperref}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\footnotesize\color{teal}\textsc{Langlands research}\enspace / \enspace Number fields}
+\fancyhead[R]{\footnotesize\color{ink}Review draft \enspace 31 December 2026}
+\fancyfoot[L]{\footnotesize\color{ink}Potential automorphy of regular compatible systems}
+\fancyfoot[R]{\footnotesize\color{ink}\thepage}
+\renewcommand{\headrulewidth}{0.35pt}
+\setlength{\parskip}{3pt}
+\setlength{\parindent}{1em}
+\setlist{itemsep=3pt,topsep=4pt,leftmargin=1.6em}
+\setlength{\emergencystretch}{1.8em}
+\allowdisplaybreaks[2]
+\newtheorem{thm}{Theorem}
+\newtheorem{lem}[thm]{Lemma}
+\newtheorem{cor}[thm]{Corollary}
+\newtheorem{prop}[thm]{Proposition}
+\newcommand{\A}{\mathbb A}
+\newcommand{\C}{\mathbb C}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\OO}{\mathcal O}
+\newcommand{\GL}{\mathrm{GL}}
+\newcommand{\authnote}[1]{{\small\noindent\color{teal}#1\par}}
+\newcommand{\F}{\mathbb F}
+\newcommand{\SL}{\mathrm{SL}}
+\newcommand{\SO}{\mathrm{SO}}
+\newcommand{\Sp}{\mathrm{Sp}}
+\newcommand{\cusp}{\mathrm{cusp}}
+\newcommand{\disc}{\mathrm{disc}}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\LL}{\mathcal L}
+\newcommand{\bC}{\mathcal C}
+\newcommand{\U}{\mathbb U}
+\newcommand{\Spec}{\operatorname{Spec}}
+\newcommand{\Hom}{\operatorname{Hom}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\rank}{\operatorname{rk}}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\cO}{\mathcal O}
+\newcommand{\inv}{^{-1}}
+\newcommand{\mt}{\mathfrak m}
+\newcommand{\Frob}{\operatorname{Frob}}
+\newcommand{\ch}{\operatorname{ch}}
+\newcommand{\Tr}{\operatorname{tr}}
+\newcommand{\vol}{\operatorname{vol}}
+\newcommand{\wh}{\widehat}
+\begin{document}
+\begin{center}
+{\Large\bfseries\color{ink}Potential automorphy of regular compatible systems\par}
+\vspace{6pt}
+{\large Simultaneous descent, the pole at one and local monodromy\par}
+\end{center}
+\authnote{Research draft, 31 December 2026. This paper is a deduction from a proposed lifting theorem. The lifting theorem and its local inputs require independent review.}
+\newcommand{\Ct}{\mathrm{Ct}}
+\newcommand{\WD}{\mathrm{WD}}
+\newcommand{\Fss}{\mathrm{F\text{-}ss}}
+\newcommand{\rec}{\mathrm{rec}}
+\newcommand{\HT}{\mathrm{HT}}
+\newcommand{\Ind}{\operatorname{Ind}}
+\newcommand{\Res}{\operatorname{Res}}
+\newcommand{\Gal}{\operatorname{Gal}}
+\newcommand{\End}{\operatorname{End}}
+\newcommand{\BC}{\mathrm{BC}}
+\newcommand{\AI}{\mathrm{AI}}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\kk}{\mathbf k}
+\newcommand{\oQ}{\overline{\Q}}
+\newcommand{\cR}{\mathcal R}
+\newcommand{\cT}{\mathcal T}
+\newcommand{\ssm}{\mathrm{ss}}
+\newcommand{\Spn}{\mathrm{Sp}}
+\newcommand{\Ad}{\mathrm{Ad}}
+\newcommand{\Sym}{\operatorname{Sym}}
+\newcommand{\im}{\operatorname{im}}
+\begin{abstract}
+Assuming the change of weight theorem of the companion paper, we give a simultaneous potential automorphy argument for arbitrary finite lists of regular weakly compatible systems over totally real or CM fields. It allows reducible systems, assumes no purity or polarization, and uses only distinctness of labelled jumps. The pieces descend to weakly compatible systems on the original field. We deduce irreducibility of the attachments of a regular algebraic cusp for a density-one set of rational primes by comparing pole orders. Moving a tame nilpotent operator to an auxiliary polarized factor gives full local compatibility on a density-one set. The argument also gives a density-one form of weight--monodromy for regular geometric systems. We distinguish these conclusions from statements at every coefficient prime.
+\end{abstract}
+
+\section{Results and their dependence on lifting}\label{main}
+Let $F$ be totally real or imaginary CM and put $G_F=\Gal(\overline F/F)$. Take regular weakly compatible systems over $F$ in the sense of \cite[\S 5.1]{BLGGT}. Thus the coefficient field $M$ is a number field, the members $r_\lambda$ are continuous semisimple $\overline M_\lambda$-representations and the good characteristic polynomials are in $M[X]$ and independent of $\lambda$. Outside a fixed finite set of places $S$, the members are unramified away from their residue characteristic and crystalline above it. They are de Rham at every place of that characteristic, with prescribed finite lists of labelled jumps. Regular means that at every embedding the jumps are distinct. We allow enlargements of $S$ and $M$, using a common coefficient field for a finite list. All irreducibility assertions are absolute. We use geometric Frobenius and the cyclotomic character $\eps_p$ has Hodge--Tate weight $-1$.
+
+\paragraph{The lifting input.}
+Throughout we use part (b) of Theorem 1 of \cite{Lift}. Here is precisely the assertion needed, for an imaginary CM field $K$ and $p>2a$. A rank $a\ge2$ finitely ramified regular potentially crystalline representation $r$ is automorphic if
+\begin{itemize}
+\item $\zeta_p\notin K$, $\overline r$ is absolutely irreducible and decomposed generic and its image on $G_{K(\zeta_p)}$ is adequate,
+\item there is a cohomological cuspidal witness with the same reduction and zero automorphic monodromy at every place above $p$.
+\end{itemize}
+The resulting cohomological cusp has full local compatibility above $p$ and at any designated set away from $p$ where the witness is compatible and the two Galois monodromy partitions agree. There is no weight comparison in this version. It is essential below to allow a nonordinary target. This is the step taken from an unverified manuscript, including its two local comparisons. All the results below using it are implications from this input.
+
+For a regular algebraic cusp $\Pi$ let $r_\iota(\Pi)$ denote the attachment for $\iota:\oQ_p\simeq\C$. Full compatibility at $v$ in rank $a$ means
+\[
+ \iota\WD(r_\iota(\Pi)|_{G_{F_v}})^{\Fss}
+       \simeq \rec^T_v(\Pi_v):=\rec_{F_v}(\Pi_v|\det|_v^{(1-a)/2}).
+\]
+In the following statements density of rational primes means Dirichlet density.
+
+\begin{thm}[Simultaneous decomposition]\label{pa}
+Given a finite list of regular weakly compatible systems $\cR_j$ over $F$ and a finite extension $D/\Q$, there exists an imaginary CM field $L$, Galois over $\Q$ and linearly disjoint from $D$ over $\Q$, with the following properties. After coefficient enlargement there are decompositions over $F$
+\[
+                    \cR_j=\bigoplus_i \cT_{ji}
+\]
+into regular weakly compatible systems. Over $E=FL$ each $\cT_{ji}$ is the system attached to a regular algebraic cuspidal representation of $\GL_{\dim\cT_{ji}}(\A_E)$. For a density-one set of rational primes $p$, at every $\lambda\mid p$ each $\cT_{ji,\lambda}$ remains irreducible over $E$.
+\end{thm}
+
+\begin{thm}[Cuspidal systems]\label{cusp}
+For a regular algebraic cuspidal representation of $\GL_n(\A_F)$ there is a density-one set of rational primes $p$ for which, for every $\iota:\oQ_p\simeq\C$, the attachment is irreducible and full compatibility holds at every finite place, including those above $p$.
+\end{thm}
+
+\begin{thm}[Local parameters of systems]\label{local}
+For a regular weakly compatible system there is a density-one set of rational primes such that the Frobenius-semisimple Weil--Deligne parameters at every finite place, including monodromy, have common algebraic isomorphism classes across the corresponding coefficient places. We compare using common embeddings of the enlarged coefficient field. If the system is pure of weight $w$ and its members are subquotients of the étale cohomology of smooth proper varieties with Tate twists, the parameters are pure of weight $w$ for all primes in this set at every place away from the coefficient characteristic.
+\end{thm}
+
+The last assertion is a form of the weight--monodromy conjecture for the indicated systems. It does not treat unrestricted cohomology. In particular a repeated Hodge--Tate weight is an obstruction to applying the proof. A common algebraic class in Theorem~\ref{local} refers to a parameter over $\oQ$ up to isomorphism, transported by embeddings extending the given coefficient embeddings. A finite simultaneous coefficient enlargement suffices for the finitely many exceptional local data.
+
+\paragraph{Relation to other work.}
+Theorem~\ref{pa} follows the strategy for pure regular polarized systems of Patrikis and Taylor \cite[Theorem 2.1]{PT}. We use the residual image theorems of \cite{BLGGT}, a simultaneous variant of Qian's construction \cite{Qian} and the local transfer argument of Matsumoto \cite[Theorem 5.22]{Mat}. Our use of two auxiliary primes differs from a direct use of Qian's ordinary residual theorem because an ordinary cusp can have nonzero monodromy at $p$. We arrange good reduction in the family there. The density-one conclusion for irreducibility is weaker in its prime quantifier than the recent all-prime assertion in \cite{Barez}. We give a separate pole calculation which uses no synthetic arithmetic cohomology.
+
+\section{A scalar for every constituent}\label{scalar}
+Call a residual representation \emph{fully decomposed generic} if there is a rational prime $\ell\ne p$ splitting completely in the ground field at which the representation is unramified and no ratio of Frobenius eigenvalues at any place over $\ell$ is $\ell$ modulo $p$, including the ratio of an eigenvalue to itself. This is \cite[Definition 5.9]{Mat}.
+
+\begin{lem}\label{simscalar}
+For a density-one set of rational primes $p$, all irreducible summands of every $r_{j,\lambda}$ at $\lambda\mid p$ have irreducible reduction on $G_{F(\zeta_p)}$. There is a single prime witnessing full decomposed genericity for all these summands. It may be taken outside any fixed finite set.
+\end{lem}
+\begin{proof}
+The first assertion is \cite[Proposition 5.3.2]{BLGGT}. For the second, enlarge coefficients as in Lemma 5.3.1 there to take models. Form one rational system over $\Q$ consisting of the cyclotomic character and the direct sum, over all the systems and coefficient places above $p$, of
+\[
+       \Ind_{G_F}^{G_\Q}\Res_{M_\lambda/\Q_p} r_{j,\lambda}.
+\]
+Here restriction of scalars is on the vector space. This is weakly compatible. At a good rational prime $v$ a cycle of length $f$ on the induction cosets replaces a polynomial $\det(1-X\Frob_w)$ by $\det(1-X^f\Frob_w)$ for the corresponding place $w$ of $F$. The product over coefficient embeddings is rational. At $p$ the jumps form the union over embeddings, and induction from unramified local extensions preserves crystallinity. We add the rational ramification primes to the fixed exceptional set. This rational system need not be regular.
+
+Let $\Gamma$ be the compact image in the algebraic monodromy group $G$, and $\Gamma^0=\Gamma\cap G^0$. Its index $d$ is independent of $p$ by the component theorem recalled in \cite[\S 5.2]{BLGGT}. Put $Z=Z(G^0)^0$ and let $S$ be the simply connected cover of the derived group. The cokernel on $\Q_p$-points of $S\times Z\to G^0$ has exponent dividing a bounded integer $A$ by the central isogeny argument there. On the density-one set of Proposition 5.2.2 of that paper the inverse image of $\Gamma^0$ under this map on rational points is the direct product of its two projections. In particular a central factor can be taken by itself in the image.
+
+Choose $\gamma\in\Gamma$ whose cyclotomic coordinate generates $\F_p^\times$ on reduction. Then $\gamma^{dA}$ lifts, and the central factor gives $z\in\Gamma^0$ central in $G^0$ with cyclotomic coordinate that of $\gamma^{dA}$, since characters kill $S$. Now take
+\[
+               z_0=\prod_{g\in\Gamma/\Gamma^0}gzg^{-1}.
+\]
+Representatives do not affect the factors and the factors commute. This element is central in $\Gamma$ and has residual cyclotomic order at least $(p-1)/(d^2 A)$. Discard finitely many primes so the order is greater than one. This last product is useful when a summand splits on the connected component.
+
+In each induced block the finite permutation of the coset summands is trivial on $G^0$, since the subgroup preserving all the summands is closed of finite index. A lift of $z_0$ thus lies in the absolute Galois group of the normal closure of $F$. On each original irreducible summand it acts by a scalar by Schur's lemma, since it is itself in the image of the ground-field group and commutes with it. The same is true in every translated block and after reduction on the corresponding lattices. Apply Chebotarev to the finite quotient retaining the permutations, the reductions of the summands and their translates, and the cyclotomic coordinate. The resulting split primes have the required property at every place. The inverse convention for Frobenius does not affect the conclusion.
+\end{proof}
+
+\section{Simultaneous residual witnesses}\label{witness}
+The following construction supplies witnesses on one field before invoking the lifting input. We give the details to avoid assuming that a prior automorphic witness has base change to an arbitrary later extension.
+
+\begin{prop}\label{residual}
+Let $F$ be totally real or imaginary CM and $p$ an odd prime. Let $\overline s_j$ be a finite list of residual representations of $G_F$ of dimensions $a_j\ge2$ over $\overline{\F}_p$, absolutely irreducible on $G_{F(\zeta_p)}$, with $p>2a_j$. Fix $\iota:\oQ_p\simeq\C$. For any prescribed avoidance field $D/\Q$ there is an imaginary CM field $L$ Galois over $\Q$, disjoint from $D$, on which all the following hold with $E=FL$.
+\begin{enumerate}
+\item Each $\overline s_j|_{G_E}$ has a cohomological cuspidal witness for $\iota$ whose local parameters above $p$ have zero monodromy.
+\item At a prescribed finite set of rational primes $T$ away from $p$, the witnesses can be required to have zero monodromy and full compatibility at all places above $T$.
+\end{enumerate}
+The avoidance field may include all the initial residual normal closures and $\Q(\zeta_p)$.
+\end{prop}
+\begin{proof}
+Enlarge $D$ to a Galois field including the normal closure of $F$, all the prescribed avoidance data and the residual normal closures with $\zeta_p$. Use one non-CM elliptic curve $C/\Q$. By \cite[Corollary 7.2.4]{ACC} applied to $\{a_j-1\}_j$ with empty set of prescribed good primes, there are Galois fields $D_2$ and $B$, with $D_2$ disjoint from $D$, $B$ totally real disjoint from $DD_2$, such that all the required symmetric powers of $H^1(C)$ are cuspidal automorphic over any totally real extension of $B$ disjoint from $D_2$. We use the cohomological normalization. We choose the Dwork modulus and the switching prime \emph{after} these fields.
+
+\paragraph{The two coefficient primes.}
+Use \cite[Lemma 2.3 and \S 4]{Qian} to choose an odd integer $N>100\max_j a_j+100$ prime to the $a_j$, to $p$, to the primes in $T$, and to every prime ramified in $DD_2B$. Require that $-1\notin\langle p\rangle$ modulo $N$ and that the order of $p$ modulo $N$ be a multiple of a sufficiently divisible even integer. Indeed the exclusion of $-1$ is precisely the half-order condition in that lemma for even order. We can make $N$ large by excluding the small primes. In each rank use Qian's coefficient field $\Q(\zeta_N)$, with the real cyclotomic subfield in rank two. At the chosen prime above $p$ the residue field then contains $\F_{p^2}$, the fields of definition of the residual representations and the required $a_j$th roots of their nonzero elements. The real subfield has the same residue degree under our condition.
+
+Choose a sufficiently large auxiliary prime $q\equiv1\bmod (N\prod_j a_j)$ outside $T\cup\{p\}$ where $C$ has good ordinary reduction and its mod $q$ image is $\GL_2(\F_q)$. Require $q$ unramified in $DD_2B(\zeta_N)$. The positive density and image facts are those used in \cite[Proposition 4.1]{Qian}. The field $D_q$ cut out by $H^1(C,\F_q)$ is disjoint from $DD_2B(\zeta_N)$. Indeed for $q>3$ every nontrivial quotient of $\GL_2(\F_q)$ has nontrivial abelianization: a perfect quotient would kill the determinant abelianization in the sense that the kernel surjects by determinant. If the kernel contains $\SL_2$ the quotient is abelian, and otherwise the kernel is central by simplicity of $\mathrm{PSL}_2$ and perfectness of $\SL_2$. A central kernel has only square determinants. Thus a nontrivial intersection would contain a nontrivial subfield of $\Q(\zeta_q)$, ramified at $q$. Also $\Q(\zeta_N)$ is disjoint from $DD_2B$ by ramification. These observations give joint, successive disjointness.
+
+\paragraph{Determinants and markings.}
+Work first over $F(\zeta_N)$. For each rank $a=a_j$ use the unnormalized Dwork sheaf $V$ of \cite[\S 3]{Qian} with the two residual markings
+\[
+          \chi_p\,\overline s_j,\qquad
+          \chi_q\,\Sym^{a-1}H^1(C,\F_q).
+\]
+Here, for each of the two coefficient primes, $\chi$ is to be chosen with $a$th power the determinant of the residual sheaf divided by the determinant before twisting. The determinant sheaf comes from the ground field. At $p$ the quotient takes values in $a$th powers by \cite[Lemma 3.9]{Qian} and our residue field choice. We recall a detail at $q$ because the residue field here, though containing all the required roots of unity, is only $\F_q$. At a good odd place of norm $Q$ the determinant formula in the proof of that lemma, equations (3.1) and (3.2), is
+\[
+       Q^{-a} \left(\prod_j g(v,b_j)\right)^a
+                  Q^{a(N-1)/2-a(a-1)/2},
+\]
+where the product is over the $a$ Gauss factors of the chosen character. It belongs as a product of Gauss sums before the outer power to the local cyclotomic coefficient field, with the real-field calculation in rank two as in that proof. The determinant of the symmetric power is $Q^{a(a-1)/2}$. Consequently their ratio is the $a$th power of $Q^{(N-1)/2-a}\prod_j g(v,b_j)$, a unit at the coefficient prime for $v\nmid q$. Chebotarev gives the desired power condition on the residual character.
+
+Apply \cite[Lemma 2.1]{Qian} successively to obtain both character roots in each rank after adjoining totally real Galois fields over $\Q$, each disjoint from the preceding normal compositum including $DD_2B(\zeta_N)D_q$. Let their compositum be $B_1$. Over $K=FB B_1(\zeta_N)$ all determinant identifications now exist. The scheme of the two markings with these determinants over the corresponding parameter line $t^N\ne1$ is smooth geometrically connected by \cite[Proposition 3.8]{Qian}. The residue characteristics are distinct, are prime to $2N$, and $q$ can be taken arbitrarily large. Both satisfy the condition on the subgroup generated modulo $N$.
+
+\paragraph{One field.}
+Take the product over $j$ of the restrictions of scalars of these marking spaces from $K$ to $\Q$. This is smooth geometrically connected. Its real locus is nonempty since $K$ is totally imaginary and the factors have complex points. Apply \cite[Proposition 4.2]{Qian}, with the full real locus at infinity and the geometric local open conditions
+\[
+                 v(t_j)>0\quad\text{for all }j
+         \quad\text{at every place over }p,q\text{ or }T
+\]
+on every conjugate factor. They are Galois invariant, open and nonempty by the finite étale covers over the parameter lines. These are geometric local conditions, so they permit ramification of the field of the point. We obtain a totally real Galois field $B_2/\Q$ disjoint from all the preceding normal data, with simultaneous marked points over
+\[
+         E=FL,\qquad L=BB_1B_2\Q(\zeta_N).
+\]
+In particular $L$ is Galois CM disjoint from $D$. Also $E$ is disjoint from $D_2$ and $D_q$ over $\Q$ by the successive disjointness, and $E^+$ contains $B$.
+
+\paragraph{Automorphy and the places over $p$.}
+The symmetric powers for $C$ are now automorphic over $E^+$ and hence over $E$ by \cite[Proposition 6.5.13]{ACC}. Their residual images on $G_{E(\zeta_q)}$ are irreducible, since they contain the respective symmetric-power images of $\SL_2(\F_q)$ and $q>a$. They are ordinary at $q$ and their polarizable automorphic witnesses are ordinary, as in the last step of the proof of \cite[Theorem 1.1]{Qian}. The residual generic prime can be taken with scalar Frobenius and determinant different from $1$ in $D_q$, split in the normal closure of $E$, by disjointness. This last disjointness holds because the normal closure of $F$ was included in $D$. Twisting by any of the residual characters retains the eigenvalue ratios and absolute irreducibility. Also $\zeta_q\notin E$.
+
+For each $j$, the specialization $V_{q,t_j}$ is regular ordinary at $q$ by \cite[Lemma 3.11]{Qian}. Its reduction has the marked automorphic witness, twisting by the finite order lift of $\chi_q$. Equivalently untwist the target first. The ordinary theorem \cite[Theorem 4.56]{Mat} with empty comparison set applies by adequacy for large $q$ and gives a cohomological cusp for $V_{q,t_j}$. Use the identification at $q$ inducing on the Dwork coefficient field the same complex embedding as the one chosen via $\iota$ at $p$.
+
+The specializations form a compatible family by the Dwork construction, as in \cite[\S\S 3--4]{Qian}. At $p$ and at $T$ the hypersurfaces have good reduction, since $t_j$ reduces to zero and $N$ is invertible. Thus the $q$-adic representations there are unramified with eigenvalues of a common Weil weight. Compatibility up to semisimplification and the absence of a ratio of absolute value the residue cardinality force the automorphic local parameters to have trivial inertia and zero monodromy. In particular they are spherical. At $p$ the member of the attached system equals $V_{p,t_j}$ by the good polynomials and semisimplicity, the latter also following from the irreducible residual marking. At $T$ it too is unramified. Untwisting the automorphic cusp by the finite order lift of $\chi_p$ gives the desired witness. Finite order twists may change inertia but preserve vanishing of monodromy and full compatibility at $T$.
+
+The choice at $p$ in this construction is good reduction. There is no assertion of ordinarity for $V_{p,t_j}$ and no need to transfer ordinarity between coefficient primes.
+\end{proof}
+
+\begin{cor}\label{single}
+For a finite list of $p$-adic representations as in Proposition~\ref{residual}, suppose the representations lifting the given reductions are finitely ramified, regular and potentially crystalline above $p$, that $p\ge2(a_j+1)$, $\zeta_p\notin F$, and the reductions are decomposed generic. They become simultaneously cuspidal automorphic over an $E$ as there, with full compatibility at $p$.
+\end{cor}
+\begin{proof}
+Take the avoidance field to include all residual normal closures and $\Q(\zeta_p)$. Thus the residual images, including their cyclotomic coordinates, are unchanged. Generic primes persist by prescribing trivial Frobenius on $L$. Adequacy follows by \cite[Proposition 4.11]{Mat}. Apply the lifting input separately on this one imaginary CM field. Rank-one summands can always be added by algebraic class field theory.
+\end{proof}
+
+\section{Descent of the pieces}\label{pieces}
+We explain the automorphic inputs at all coefficient primes. We use the semisimple attachments to regular algebraic cusps over totally real or imaginary CM fields, the good polynomial and rationality theorems, and local comparison up to semisimplification \cite{Clo,HLTT,Sch,Va,AHTW}. In particular these give regular weakly compatible systems. At a place of the coefficient characteristic we use the de Rham and weight theorem \cite[Theorem 1.2.1 and Corollary 1.2.2]{AHTW}. For spherical cuspidal data the parameter has zero monodromy and trivial inertia, so this comparison gives crystallinity. The system can be taken over a number field using the algebraic normalization of the good polynomials. At a totally real base these inputs can also be applied after quadratic CM base change split at the place of interest. One can choose a quadratic extension avoiding any self-twist and get cuspidal base change. Its attachment is the restriction by the good polynomials, and comparison at a split place gives the stated local conclusions. We always identify the algebraic data using embeddings compatible with the chosen complex realization. Conjugating the coefficient data uses the corresponding algebraic conjugate cusps.
+
+Choose a sufficiently large $p$ as in Lemma~\ref{simscalar}, unramified in $F$ and below none of the exceptional places. Take one coefficient place above $p$ and identify the algebraic closures. Decompose each member at this place into irreducibles. Every constituent is finitely ramified, crystalline regular at $p$ and defined over a finite coefficient extension. Take $p\ge2(n+1)$ for every rank $n$ in the list. Apply Corollary~\ref{single} to all the constituents at once, including the residual avoidance conditions. If only rank-one constituents occur, take a disjoint imaginary quadratic extension of $\Q$. The chosen constituents stay irreducible over $E=FL$ by the avoidance. We have obtained the required field and the automorphic realizations at $p$.
+
+Fix one of the systems $\cR$ and write $s_i$ for its chosen constituents. Put $G=\Gal(E/F)$ and $F_H=E^H$. For every solvable $H\le G$, including $H=1$, we have cusps $\Pi_{i,H}$ with
+\[
+                       r_\iota(\Pi_{i,H})=s_i|_{G_{F_H}},
+\]
+by solvable descent \cite[Proposition 6.5.13(2)]{ACC}. Rank one is understood separately. Every intermediate field is totally real or CM, since a normal closure may be taken CM with central conjugation. After one finite enlargement of coefficients let $A_{i,H,\lambda}$ denote the systems of these cusps. Comparing polynomials at the first place, then at all places, gives
+\begin{align}
+           r_\lambda|_{G_{F_H}} &\simeq \bigoplus_i A_{i,H,\lambda},
+                          \label{allH}\\
+           A_{i,H,\lambda}|_{G_E}&\simeq A_{i,1,\lambda}.
+                          \label{nest}
+\end{align}
+Indeed equality at good places of the fixed algebraic polynomials persists under any coefficient embedding, including the residue-degree power operation on restriction. Apply Chebotarev and Brauer--Nesbitt. Restrictions to finite index remain semisimple. This argument also gives $G$-stability of the isomorphism class of each $A_{i,1,\lambda}$, using its stability at the first place.
+
+\begin{lem}[Distinguishing the groups of summands]\label{colours}
+For every $\lambda$, there are $G_F$-subrepresentations $T_{i,\lambda}$ of $r_\lambda$ giving a direct sum decomposition, such that
+\[
+                  T_{i,\lambda}|_{G_{F_H}}\simeq A_{i,H,\lambda}
+                    \quad\text{for every solvable }H\le G .
+\]
+\end{lem}
+\begin{proof}
+Every irreducible constituent of $r_\lambda|_{G_E}$ occurs once. Indeed a repetition would repeat a Hodge--Tate weight at any embedding of $E$. Thus the sets of irreducibles in $A_{i,1,\lambda}$ are disjoint, and each has a canonical isotypic sum inside the restriction. By stability each sum is preserved by $G_F$. This defines the $T_{i,\lambda}$. In \eqref{allH} the $i$th summand has exactly this underlying subspace, by \eqref{nest} and multiplicity one on restriction. This proves the assertion even if one of the summands is reducible.
+\end{proof}
+
+Now choose a finite exceptional set containing the original exceptional set, the ramification of $E/F$ and the places below all exceptions of the systems in \eqref{allH}. For a remaining finite place $v$ of $F$ take a place $u$ over it in $E$. Its decomposition group $H$ is cyclic. The place $u|_{F_H}$ has degree one over $v$. Hence the polynomial for $T_{i,\lambda}$ at $v$ away from the coefficient characteristic is exactly the polynomial there for $A_{i,H,\lambda}$. It is independent of $\lambda$. Different choices give the same polynomial by comparison at any allowable coefficient place. The de Rham and crystalline assertions descend here by the direct summand description inside $r_\lambda$. The labelled weights can be read after restriction to $E$, where they are independent by the automorphic systems. This proves weak compatibility for $\cT_i=(T_{i,\lambda})_\lambda$ and all of Theorem~\ref{pa} except its last sentence. In particular the descent used no assertion that every prime of a cuspidal system gives an irreducible representation.
+
+\section{Counting the pieces of a cusp}\label{poles}
+We use the preceding construction at any sufficiently large initial $p$ in the density-one set for the regular system of a cusp $\Pi$ of rank $n$. The choice of $\lambda\mid p$ is arbitrary. Write $m$ for the number of constituents, of ranks $a_i$. In this section all good local parameters of the automorphic representations are first in the arithmetic normalization $\rec^T$. We then divide their Frobenius eigenvalues by the appropriate real power of the residue cardinality to pass to the unitary normalization.
+
+\begin{lem}\label{weight}
+If the normalization for $\Pi$ divides by $Q^{w/2}$ at a place of norm $Q$, the same $w$ works for every $\Pi_{i,H}$.
+\end{lem}
+\begin{proof}
+For each regular algebraic cusp the exponent $w$ is integral, by purity of the infinity type \cite{Clo}. Equivalently the two labelled exponents paired by complex conjugation have constant integral sum in the arithmetic convention. This assertion concerns the archimedean type and the absolute value of the central character. It gives the absolute value $Q^{nw/2}$ of the determinant of the good arithmetic parameter. It does not assert purity of the individual good roots.
+
+Choose a good place of $F$ splitting completely in $E$. The eigenvalue lists of all the pieces over any $F_H$ above it partition the original list. Write $w_i$ for the exponent of one piece. Each unitary Satake root of the original cusp has absolute value strictly between $Q^{-1/2}$ and $Q^{1/2}$ by the bounds for generic unitary representations, for example \cite[Proposition 2.19]{Mat}. Taking the product on the sublist gives
+\[
+                  Q^{-a_i/2}< Q^{a_i(w_i-w)/2}<Q^{a_i/2}.
+\]
+Hence $|w_i-w|<1$ and the integral exponents are equal. A closed bound at the endpoints would not suffice.
+\end{proof}
+
+Write $P$ and $P_{i,H}$ for the respective unitary forms and use $\widetilde{\phantom P}$ for contragredient. Choose a Brauer expression for the trivial character of $G$
+\[
+       1_G=\sum_\alpha b_\alpha\Ind_{H_\alpha}^G\chi_\alpha
+\]
+with solvable $H_\alpha$, one-dimensional $\chi_\alpha$ and $b_\alpha\in\Z$. Omit a common finite set of places $S$ containing all exceptions and the places over $p$, and use $S_H$ for those above $S$. We have
+\begin{equation}\label{RS}
+ L^S(s,P\times\widetilde P)=
+ \prod_\alpha\prod_{i,j}
+ L^{S_{H_\alpha}}\!\left(s,(P_{i,H_\alpha}\otimes\chi_\alpha)
+                  \times\widetilde P_{j,H_\alpha}\right)^{b_\alpha}.
+\end{equation}
+Here local class field theory identifies the finite order characters on the right. Indeed at the first coefficient place tensor the Brauer identity by $r_\iota(\Pi)\otimes r_\iota(\Pi)^\vee$, and use restriction and the tensor identity. At an unramified place taking determinants gives the identity of Euler factors, by the Frobenius-cycle description from Section~\ref{scalar}. Lemma~\ref{weight} ensures the ratios of unitary parameters are exactly the corresponding arithmetic ratios, including when the two ranks differ. This gives \eqref{RS} first in a common right half plane and then by meromorphic continuation.
+
+The pole and nonvanishing theorems for Rankin--Selberg products of unitary cusps give a simple pole on the left at $1$. Each right factor is nonzero there and has a pole of order one precisely if $P_{i,H_\alpha}\otimes\chi_\alpha\simeq P_{j,H_\alpha}$. We use the partial $L$-function version, see \cite{JS,Sh}. Restricting the corresponding isomorphism of Galois representations to $G_E$ forces $i=j$ by multiplicity one. In that case the intertwiner is scalar over $G_E$ by irreducibility at the chosen first prime. It then forces the finite character to be trivial. Conversely those diagonal terms do contribute. Thus the pole order on the right is
+\[
+  m\sum_{\chi_\alpha=1} b_\alpha
+    =m\left\langle \sum_\alpha b_\alpha\Ind_{H_\alpha}^G\chi_\alpha,1_G\right\rangle_G
+    =m.
+\]
+It follows that $m=1$. This proves the irreducibility assertion of Theorem~\ref{cusp}. All coefficient embeddings are covered by the image argument and, if needed, by the finitely many algebraic conjugates of the data. Applying this assertion to each $\Pi_{i,1}$ and taking a finite intersection of the density-one sets proves the remaining assertion of Theorem~\ref{pa}.
+
+\section{Transferring tame monodromy}\label{move}
+This section treats the monodromy assertion in Theorem~\ref{cusp}. It uses the device in \cite[proof of Theorem 5.22]{Mat} of realizing a prescribed partition on a polarized auxiliary factor. We give the argument because the representation whose partition is being tested can be nonordinary.
+
+\begin{prop}\label{test}
+Let $F$ be totally real or imaginary CM, $n\ge2$, $p>2n^2$, $\zeta_p\notin F$. Let $r=r_\iota(\Pi)$ be attached to a regular algebraic cuspidal representation, and suppose $r$ is regular potentially crystalline at every place over $p$. Suppose the reduction on $G_{F(\zeta_p)}$ is absolutely irreducible and $\overline r$ is fully decomposed generic. Then full compatibility holds at every place away from $p$.
+\end{prop}
+\begin{proof}
+Fix one place $v\nmid p$. It suffices to realize the restriction of $r$ to a finite CM extension as a cuspidal attachment with compatibility at one place over $v$. This is \cite[Proposition 2.21]{Mat}. In particular we may make the following preliminary extensions separately for each $v$. No passage from automorphy over one field to arbitrary larger fields is assumed.
+
+We can arrange that $F$ is imaginary CM with the places over $p$ and the rational prime under $v$ split over $F^+$. Use disjoint quadratic or solvable extensions as in \cite[Corollary 4.43 and Lemma 4.44]{Mat}. We keep the residual image and full genericity by disjointness from the normal closure of the residual and cyclotomic fields. Apply \cite[Theorem 5.16]{Mat} with the primes $p$ and the one below $v$ in its test set. This gives, after an additional disjoint extension, a cuspidal witness with attachment $s$ of rank $n$ such that
+\begin{itemize}
+\item $\overline s=\overline r$, and $s$ is regular crystalline ordinary above $p$,
+\item at the places above $v$ and $p$ the witness is unramified, its parameter agrees with the attached parameter and the latter is pure.
+\end{itemize}
+Write $K$ for the current field. The chosen original place is tracked through the extensions.
+
+Choose an odd rational prime $\ell$ away from the test primes giving full decomposed genericity over $K$. By \cite[Lemma 5.20 and Remark 5.21]{Mat}, take a cyclic CM extension $M/K$ of degree $n$ and an algebraic character $\theta$ with
+\[
+                          D=\Ind_{G_M}^{G_K}\theta .
+\]
+Here $D$ is crystalline ordinary at $p$ with consecutive jumps separated by more than the entire width of every labelled list of $r$ and $s$. The inducing character satisfies $\theta\theta^c=1$, and $D$ has a symmetric pairing with $D^c$ to the trivial character. The residual tensor $\overline r\otimes\overline D$ stays irreducible on $G_{K(\zeta_p)}$. We impose the splitting and residual triviality conditions at all places over $\ell$ in that lemma. Thus the resulting tensor is decomposed generic: repeating each old eigenvalue $n$ times is permissible precisely because we used the full test. The local lists of jumps of $r\otimes D$ and $s\otimes D$ are regular. The representation induced from the character is polarized cuspidal automorphic by \cite[Proposition 5.5 and Corollary 5.19]{Mat}. It has zero monodromy and is pure at every finite place, since $\theta$ comes from a weight zero algebraic character.
+
+As in the preparation in \cite[proof of Theorem 5.22]{Mat}, enlarge $K$ solvably, disjoint from the relevant normal extensions, and replace $M$ by its compositum. Ensure that $D$ is unramified away from $p$ and the residual representations at the places under test are trivial there, with $r$ unipotently ramified. These prescriptions concern finitely many ramified places and the test places; at the latter also impose norm $1\bmod p$. The prime $\ell$ can be kept split, since $D$ was unramified there. We can assume the cusps for $s,D$ base change by \cite[Proposition 6.5.13]{ACC}, as their restrictions remain irreducible. The good conditions on $s$ and $D$ above $p$ persist. We continue to use $K,M,r,s,D$ for these objects.
+
+Take a place $u$ over $v$ and write $\mathcal P$ for the monodromy partition of $r_u$. Use \cite[Proposition 5.17]{Mat} with rank $n$, multiplier $1$, the ordinary polarized induction for $D$, and test set consisting of $p$-adic places and $u,u^c$. The rank bound holds with $d=n$. At $p$ prescribe exactly the original ordinary crystalline local data of $D$. At $u$ prescribe the partition $\mathcal P$ and at $u^c$ the same partition, using the dual local choice. At these two places the reductions are trivial. To see the availability of the local lifts, take direct sums of unramified twists of special blocks of the prescribed sizes. The Frobenius steps reduce to $1$ since the norm is $1\bmod p$. One can scale a Jordan basis so the exponentials giving tame inertia are trivial on reduction. Thus the lifts meet the unipotent condition. All test places split over $K^+$. The proposition supplies another polarized ordinary cuspidal attachment $D'$ with the following properties:
+\[
+   \overline{D'}\simeq\overline D,\qquad
+   \HT(D'_w)=\HT(D_w)\ (w\mid p),\qquad
+   \operatorname{part} N(D'_u)=\mathcal P .
+\]
+Its parameters are pure, with zero monodromy above $p$, by the polarized theorem \cite[Theorem 2.28]{Mat}. We do not require $r_{u^c}$ to have partition $\mathcal P$.
+
+Consider the three representations of dimension $n^2$
+\[
+                    s\otimes D,\qquad s\otimes D',\qquad r\otimes D .
+\]
+They have the same absolutely irreducible residual representation. On the cyclotomic kernel it is adequate since $p>2n^2$ and, if using the bound $p\ge 2(n^2+1)$ of \cite[Proposition 4.11]{Mat}, one may instead use the following sharper observation. The image of $\overline D$ has order prime to $p$, being monomial with cyclic permutation group of order $n$ and prime-to-$p$ diagonal kernel. Hence the subgroup generated by the $p$-elements of the joint image acts on the tensor through copies of the first rank $n$ space. Its irreducible constituents have dimensions at most $n$, which suffices in that proposition. Every tensor is regular potentially crystalline at $p$.
+
+The first tensor is automorphic by solvable base change to $M$, twisting by $\theta$ and automorphic induction back with the correction $|\det|^{n(n-1)/2}$, by \cite[Proposition 5.5]{Mat}. Irreducibility of the induction implies irreducibility of the inducing representation. Its local parameters above $p$ have zero monodromy. Apply the lifting input with empty tame comparison set to obtain a cusp for the second tensor.
+
+At $u$ the second tensor is pure as a Weil--Deligne representation, being the tensor of two pure parameters. Consequently the cusp just obtained has full compatibility at $u$ by \cite[Proposition 2.26]{Mat}. Above $p$ it has full compatibility by lifting and zero monodromy by crystallinity. At $u$ the nilpotent operators of the second and third tensors have the forms
+\[
+                       1\otimes N(D'_u),\qquad N(r_u)\otimes 1.
+\]
+Their Jordan partitions agree, by conjugating one of the matrices and swapping tensor factors. They need not have the same Frobenius. Use the lifting input a second time with comparison set $\{u\}$ and target $r\otimes D$. This gives full compatibility at $u$ for the third tensor.
+
+Finally $r\otimes D$ is the irreducible induction of $r|_{G_M}\otimes\theta$. Apply \cite[Lemma 5.2]{Mat}, then untwist. We have a cuspidal realization of the restriction of $r$ with full compatibility at a place over $v$. Proposition 2.21 of that paper proves the claim over the original field.
+\end{proof}
+
+\begin{proof}[Completion of Theorem~\ref{cusp}]
+The rank-one case is class field theory. Otherwise intersect the density-one set for irreducibility with that of Lemma~\ref{simscalar} and remove finitely many primes so that the bound and roots of unity conditions hold, and the cusp is spherical at all places above $p$. The hypotheses of Proposition~\ref{test} now hold for every coefficient embedding. The comparison above $p$ follows from \cite[Corollary 1.2.2]{AHTW}, since the automorphic monodromy there is zero. The proposition handles all other places. The set of coefficient primes was chosen before fixing the place being tested.
+\end{proof}
+
+\section{Local parameters and weights}\label{WD}
+We finish the proof of Theorem~\ref{local}. Use the field of Theorem~\ref{pa}. Apply Theorem~\ref{cusp} to the finitely many $\Pi_{i,H}$ for cyclic $H\le G$ and intersect their density-one sets. Enlarge the coefficient field so all their good polynomials and labelled data are defined over it.
+
+\paragraph{Algebraic parameters of the cusps.}
+For any one cusp in this list, fix a place $u$ and consider the traces of Weil elements on the kernels of the powers of monodromy of $\rec^T_u$. These traces lie in the field of the good polynomials. Indeed choose one of the coefficient primes in the density-one set and $\iota$. If $\sigma\in\operatorname{Aut}(\C)$ fixes the good polynomials, the semisimple attachments formed with $\iota$ and $\sigma\iota$ are isomorphic, by their good polynomials. Apply full compatibility for both at $u$. All the stated traces are fixed by $\sigma$, so belong to the field. This also gives the comparison for any embeddings of that field.
+
+\paragraph{Recovering a Weil--Deligne parameter.}
+Recall that the characters of $\ker N^a$ for all $a$ determine a Frobenius-semisimple Weil--Deligne representation. Indeed the successive differences give the characters of
+$K_a=\ker N^a/\ker N^{a-1}$. The map $N$ from $K_{a+1}$ to $K_a$ is injective up to the known Weil norm twist. Removing the character of its image leaves the generating Weil representation of the strings of length exactly $a$ at their top ends. This is the special-block decomposition, or follows by semisimplicity and splitting the layers. The Weil action on a Frobenius-semisimple parameter is semisimple, since inertia is finite and a power of Frobenius centralizes it. In particular traces determine the relevant characters. The classes are algebraic when these traces are algebraic: each Frobenius characteristic polynomial follows from power sums, and after separating eigenvalues of a power centralizing inertia, an unramified twist on each eigenspace reduces the Weil action to a finite group representation. All needed scalar roots and finite group representations can be taken over $\oQ$.
+
+Fix any $v$ of $F$ and a place above it in $E$. For $g\in W_{F_v}$ let $H$ be generated by its image in $\Gal(E/F)$. At the resulting place of $F_H$ the local Weil group contains $g$. Under restriction the kernel filtration of $N$ is unchanged. This also holds for the parameter associated at the coefficient characteristic by the potentially semistable comparison, and Frobenius semisimplification does not change the characters of these kernels. Consequently the trace of $g$ on each kernel for $T_{i,\lambda}$ is given by the corresponding trace for $\Pi_{i,H}$ by Lemma~\ref{colours}. This is independent of the coefficient place in the chosen set. This use of cyclic subgroups compares ramified places, where one cannot usually find a cyclic subgroup containing the entire decomposition group. The preceding reconstruction proves the claim on common algebraic parameters. A finite field enlargement suffices since only finitely many places are outside the common unramified data. At a good place of coefficient characteristic one can use the spherical cusp descriptions over the cyclic subfields, or the same trace argument with another coefficient characteristic.
+
+\paragraph{Geometric weights.}
+Suppose now the given system is pure of weight $w$ at good places and satisfies the geometric hypothesis. Let $v$ be away from the coefficient characteristic. At a place over $v$ in $E$ each member of each $\cT_i$ is a subquotient of the stated geometric cohomology. By the weight spectral sequence the eigenvalues of a Frobenius lift are Weil numbers of integral weights, a priori varying. The same applies to positive powers with inertia factors, by finite restriction. Apply \cite[Proposition 2.26 and Remark 2.27]{Mat}. The local parameter of the cusp is pure, and full compatibility implies purity of the attached parameter. The weight equals $w$: the absolute determinant exponent of the cusp is fixed by its good places, where its roots are a sublist of the restricted pure system. Equivalently one can use its algebraic determinant character. The monodromy filtration and the test of the Weil weights on its graded terms are unchanged under finite restriction with the residue-degree power convention. Purity therefore holds over $F_v$ on every summand, with the same $w$, and hence on their sum. This proves Theorem~\ref{local}.
+
+\section{Verification boundaries}\label{audit}
+Three issues deserve particular scrutiny. First, the lifting input from \cite{Lift} uses a common marked special component and a comparison of fixed algebraic weights in patching. A failure of that input would remove the nonordinary case of the present argument. Second, the simultaneous construction in Proposition~\ref{residual} uses the determinant calculation and the geometric connectedness of the two-marking covers. The choices of the two disjointness fields for symmetric powers precede the choices of both the Dwork modulus and the auxiliary coefficient prime. Third, the polarized lift in Proposition~\ref{test} is only required to match one partition at one member of a pair of conjugate places. Imposing the target partitions at both members could be inconsistent.
+
+The accompanying 31 Lean statements prove parts of the transfer of a central element, its scalar action under a spanning hypothesis, recovery of labels on orbits and in towers, detection on cyclic preimages, the averaging and signed pole calculation, equality of ranks for the transferred nilpotent operators, and the strict weight comparison. They do not formalize the construction of Galois representations, automorphy lifting, the global analytic theorems or the passage to the hypotheses of those statements. The finite controls include cases where restriction splits an irreducible object, where an endpoint bound would allow a different weight, and where a signed induction identity involves nontrivial cancellation. No finite test can establish a density-one result.
+
+\begin{thebibliography}{99}
+\bibitem{ACC} P. B. Allen et al., \href{https://arxiv.org/abs/1812.09999v2}{Potential automorphy over CM fields}, Ann. of Math. 197 (2023), 897--1113.
+\bibitem{AHTW} L. A'Campo, B. Hevesi, J. Thorne and D. Whitmore, \href{https://arxiv.org/abs/2607.11763v1}{Local-global compatibility of automorphic Galois representations over CM fields at $p$}, version 1.
+\bibitem{Barez} S. Barez, \href{https://hexagonmath.org/pdf/2612.09242v1}{Irreducibility of automorphic Galois representations over totally real and CM fields}, version 1.
+\bibitem{BLGGT} T. Barnet-Lamb, T. Gee, D. Geraghty and R. Taylor, \href{https://arxiv.org/abs/1010.2561v4}{Potential automorphy and change of weight}, Ann. of Math. 179 (2014), 501--609.
+\bibitem{Clo} L. Clozel, Motifs et formes automorphes, in \emph{Automorphic Forms, Shimura Varieties, and $L$-Functions}, vol. I, Perspectives in Math. 10 (1990), 77--159.
+\bibitem{HLTT} M. Harris, K.-W. Lan, R. Taylor and J. Thorne, On the rigid cohomology of certain Shimura varieties, Res. Math. Sci. 3 (2016), article 37.
+\bibitem{JS} H. Jacquet and J. Shalika, On Euler products and the classification of automorphic representations I, II, Amer. J. Math. 103 (1981), 499--558 and 777--815.
+\bibitem{Lift} \emph{Automorphy lifting by change of weight over CM fields}, \href{https://github.com/arhancanli/langlands-research/blob/d8fd3a0d433494ed6b7d2d4d3afa39013560fb3f/claims/switch.pdf}{research draft}, 31 December 2026.
+\bibitem{Mat} K. Matsumoto, \href{https://arxiv.org/abs/2312.01551v3}{On the potential automorphy and the local-global compatibility for the monodromy operators at $p\ne\ell$ over CM fields}, version 3.
+\bibitem{PT} S. Patrikis and R. Taylor, \href{https://arxiv.org/abs/1307.1640}{Automorphy and irreducibility of some $l$-adic representations}, Compos. Math. 151 (2015), 207--229.
+\bibitem{Qian} L. Qian, \href{https://doi.org/10.1007/s00222-022-01161-6}{Potential automorphy for $\GL_n$}, Invent. Math. 231 (2023), 1239--1275. Numbering in the published version.
+\bibitem{Sch} P. Scholze, On torsion in the cohomology of locally symmetric varieties, Ann. of Math. 182 (2015), 945--1066.
+\bibitem{Sh} F. Shahidi, On non-vanishing of $L$-functions, Bull. Amer. Math. Soc. 2 (1980), 462--464.
+\bibitem{Va} I. Varma, \href{https://doi.org/10.1017/fms.2024.7}{Local-global compatibility for regular algebraic cuspidal automorphic representations when $\ell\ne p$}, Forum Math. Sigma 12 (2024), e21.
+\end{thebibliography}
+\end{document}
