@@ -1,0 +1,5 @@
+S4 descent: 3125 signed sums, 225 multiplicity-free restrictions, 216 rejected, 9 honest, 6 with a three-element orbit
+Repeated-type control: nonnegative on every cyclic restriction, trivial multiplicity -1
+Segments: 15504 multisets, 2848 unique unlinked supports, 12656 linked with a strict rank loss
+Twisted poles: 9 exact pairings including the two-dimensional twist
+Split switching prime: 616 determinant exponent identities

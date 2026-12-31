@@ -1,7 +1,7 @@
 Lean (version 4.35.0, arm64-apple-darwin24.6.0, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)
 56a005855ea17e0b0958f73ec801ae140b0a1679
-Compiled 714 source modules, selected 3194 theorems
-Replaying 89517 declarations from an empty kernel at trust level 0
+Compiled 722 source modules, selected 3221 theorems
+Replaying 90286 declarations from an empty kernel at trust level 0
 Axioms [Classical.choice, Quot.sound, propext]
 PASS QV.Adelic.bounded_index_cover
 PASS QV.Adelic.central_cancel
@@ -439,6 +439,33 @@ PASS QV.Cofinite.summed_strict
 PASS QV.Cofinite.symmetric_expansion
 PASS QV.Cofinite.twist_exponents
 PASS QV.Cofinite.two_planes
+PASS QV.Companions.compare_local
+PASS QV.Companions.conjugated_pairing
+PASS QV.Companions.count_orbits_le
+PASS QV.Companions.decomposition_solvable
+PASS QV.Companions.difference_one
+PASS QV.Companions.fixed_sum
+PASS QV.Companions.generic_ranks
+PASS QV.Companions.global_norm
+PASS QV.Companions.honest_descent
+PASS QV.Companions.local_intersection
+PASS QV.Companions.local_pairing
+PASS QV.Companions.minimum_covers
+PASS QV.Companions.norm_counts_orbits
+PASS QV.Companions.one_local_model
+PASS QV.Companions.pair_brauer
+PASS QV.Companions.pair_induction
+PASS QV.Companions.positive_indicator
+PASS QV.Companions.projector_trace
+PASS QV.Companions.recover_endpoint
+PASS QV.Companions.representative
+PASS QV.Companions.signed_descent
+PASS QV.Companions.through_dominates
+PASS QV.Companions.through_iff
+PASS QV.Companions.through_le
+PASS QV.Companions.unique_generic
+PASS QV.Companions.unit_coefficient
+PASS QV.Companions.unlinked_of_restriction
 PASS QV.Cube.abs_card
 PASS QV.Cube.all_contribute
 PASS QV.Cube.average_phase

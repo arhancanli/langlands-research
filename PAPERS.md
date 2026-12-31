@@ -15,6 +15,8 @@ The prescription paper treats arbitrary fixed number fields and function fields.
 
 ## Number fields
 
+[Companions by descent from potential automorphy](claims/companions.pdf) uses an orbit count to prove positivity of an integral virtual descent. It treats ordinary inputs at distinct primes and gives a functional equation and a twisted pole formula for systems with a common field of potential automorphy.
+
 [Potential automorphy of regular compatible systems](claims/systems.pdf) gives a simultaneous residual construction and a signed pole count. Its nonordinary lifting input is the change of weight draft. The local conclusions include monodromy for a density-one set of coefficient primes.
 
 [Automorphy lifting by change of weight over CM fields](claims/switch.pdf) proposes nonpolarized lifting for $p>2n$ with a potentially unramified witness and the residual conditions in Section 1. A first theorem for $p>n$ compares matching contacts. A quadratic induction removes that condition in doubled rank. The potential automorphy corollary uses Matsumoto’s residual theorem. See the [review guide](claims/20261231-switch.md) for the hypotheses and unverified steps.
@@ -67,6 +69,7 @@ The prescription paper treats arbitrary fixed number fields and function fields.
 
 | Manuscript | Pages | Source | Review | Lean |
 |---|---:|---|---|---|
+| [Companions by descent from potential automorphy](claims/companions.pdf) | 13 | [TeX](claims/companions.tex) | [Guide](claims/20270101-companions.md) | [Theorems](companions.roots) |
 | [Potential automorphy of regular compatible systems](claims/systems.pdf) | 13 | [TeX](claims/systems.tex) | [Guide](claims/20261231-systems.md) | [Theorems](systems.roots) |
 | [Automorphy lifting by change of weight over CM fields](claims/switch.pdf) | 17 | [TeX](claims/switch.tex) | [Guide](claims/20261231-switch.md) | [Theorems](switch.roots) |
 | [Common components of crystalline Frobenius graphs](claims/junction.pdf) | 13 | [TeX](claims/junction.tex) | [Guide](claims/20261230-junction.md) | [Theorems](junction.roots) |

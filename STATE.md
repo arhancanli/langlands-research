@@ -1,8 +1,10 @@
-# Langlands status, 31 December 2026, 23:51 Dubai
+# Langlands status, 01 January 2027, 00:08 Dubai
 
 These notes distinguish research proposals from formally replayed results. See [the research scope](PROGRAM.md) and the [arithmetic literature updates](GLOBAL.md).
 
 ## New candidates for review
+
+[Companions by descent from potential automorphy](claims/20270101-companions.md) proposes descent of a compatible system from a single irreducible cuspidal restriction. It gives an ordinary application at different input primes, canonical generic local parameters and a twisted pole formula. The ordinary argument uses the cited literature independently of the change of weight draft.
 
 [Potential automorphy of regular compatible systems](claims/20261231-systems.md) deduces simultaneous potential automorphy over totally real and CM fields from the proposed change of weight theorem and cited inputs. The consequences include density-one irreducibility and full local compatibility for regular algebraic cusps, and a density-one weight–monodromy assertion for pure regular geometric systems.
 

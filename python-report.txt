@@ -97,6 +97,12 @@ Orbit spans over F_2: 15 nonzero vectors
 Orbit spans over F_3: 80 nonzero vectors
 Orbit spans over F_5: 624 nonzero vectors
 Negative controls for missing inertia and characteristic two passed
+## check_companions.py
+S4 descent: 3125 signed sums, 225 multiplicity-free restrictions, 216 rejected, 9 honest, 6 with a three-element orbit
+Repeated-type control: nonnegative on every cyclic restriction, trivial multiplicity -1
+Segments: 15504 multisets, 2848 unique unlinked supports, 12656 linked with a strict rank loss
+Twisted poles: 9 exact pairings including the two-dimensional twist
+Split switching prime: 616 determinant exponent identities
 ## check_cubic.py
 exact local p=5, r=2, f=1, |R|=25, sign=+1, z=20, pairs=8000
 exact local p=7, r=2, f=1, |R|=49, sign=+1, z=42, pairs=74088

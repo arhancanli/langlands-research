@@ -1,0 +1,397 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=29mm,top=27mm,bottom=27mm,headheight=14pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs,xcolor,fancyhdr,microtype,enumitem}
+\definecolor{ink}{HTML}{172940}
+\definecolor{teal}{HTML}{086A68}
+\usepackage[colorlinks=true,linkcolor=teal,urlcolor=teal,citecolor=teal,pdftitle={Companions by descent from potential automorphy},pdfauthor={Research draft}]{hyperref}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\footnotesize\color{teal}\textsc{Langlands research}\enspace / \enspace Number fields}
+\fancyhead[R]{\footnotesize\color{ink}Review draft \enspace 1 January 2027}
+\fancyfoot[L]{\footnotesize\color{ink}Companions by descent from potential automorphy}
+\fancyfoot[R]{\footnotesize\color{ink}\thepage}
+\renewcommand{\headrulewidth}{0.35pt}
+\setlength{\parskip}{3pt}
+\setlength{\parindent}{1em}
+\setlist{itemsep=3pt,topsep=4pt,leftmargin=1.6em}
+\setlength{\emergencystretch}{1.8em}
+\allowdisplaybreaks[2]
+\newtheorem{thm}{Theorem}
+\newtheorem{lem}[thm]{Lemma}
+\newtheorem{cor}[thm]{Corollary}
+\newtheorem{prop}[thm]{Proposition}
+\newcommand{\A}{\mathbb A}
+\newcommand{\C}{\mathbb C}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\OO}{\mathcal O}
+\newcommand{\GL}{\mathrm{GL}}
+\newcommand{\authnote}[1]{{\small\noindent\color{teal}#1\par}}
+\newcommand{\F}{\mathbb F}
+\newcommand{\SL}{\mathrm{SL}}
+\newcommand{\SO}{\mathrm{SO}}
+\newcommand{\Sp}{\mathrm{Sp}}
+\newcommand{\cusp}{\mathrm{cusp}}
+\newcommand{\disc}{\mathrm{disc}}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\LL}{\mathcal L}
+\newcommand{\bC}{\mathcal C}
+\newcommand{\U}{\mathbb U}
+\newcommand{\Spec}{\operatorname{Spec}}
+\newcommand{\Hom}{\operatorname{Hom}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\rank}{\operatorname{rk}}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\cO}{\mathcal O}
+\newcommand{\inv}{^{-1}}
+\newcommand{\mt}{\mathfrak m}
+\newcommand{\Frob}{\operatorname{Frob}}
+\newcommand{\ch}{\operatorname{ch}}
+\newcommand{\Tr}{\operatorname{tr}}
+\newcommand{\vol}{\operatorname{vol}}
+\newcommand{\wh}{\widehat}
+\begin{document}
+\begin{center}
+{\Large\bfseries\color{ink}Companions by descent from potential automorphy\par}
+\medskip
+{\small\color{teal}Multiplicity one, ordinary representations and poles of twisted products}
+\end{center}
+\authnote{AI-assisted research draft for independent review. The ordinary argument uses the stated literature, including preprints. It is independent of the proposed nonordinary change of weight theorem.}
+\newcommand{\Gal}{\operatorname{Gal}}
+\newcommand{\WD}{\operatorname{WD}}
+\newcommand{\End}{\operatorname{End}}
+\newcommand{\Ind}{\operatorname{Ind}}
+\newcommand{\Res}{\operatorname{Res}}
+\newcommand{\rec}{\operatorname{rec}}
+\newcommand{\HT}{\operatorname{HT}}
+\newcommand{\Sym}{\operatorname{Sym}}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\oQ}{\overline{\Q}}
+\newcommand{\cR}{\mathcal R}
+\newcommand{\Fss}{\mathrm{F\text{-}ss}}
+\newcommand{\ssm}{\mathrm{ss}}
+\newcommand{\id}{\mathbf{1}}
+\newcommand{\cP}{\mathcal P}
+\newcommand{\cA}{\mathcal A}
+\newcommand{\cD}{\mathcal D}
+\newcommand{\ur}{\mathrm{ur}}
+
+\begin{abstract}
+A single regular Galois representation which becomes cuspidal automorphic and remains irreducible over one Galois extension of totally real or CM fields has companions over the original field at every coefficient prime. We give a descent argument which works even if the other members split over the auxiliary field. The squared norm of a virtual descent counts the orbits on its restricted constituents. This proves positivity without any condition on the component group. We construct canonical generic local parameters, distinguish them from the monodromy of individual attachments and obtain a functional equation and a pole formula for twisted products. We apply the argument to ordinary representations, allowing distinct input primes. For a pair of unequal ranks only the larger member needs to be irreducible at the prime used in the pole formula.
+\end{abstract}
+
+\section{Statements}
+Let $F$ be totally real or imaginary CM and let $G_F=\Gal(\overline F/F)$. Use geometric Frobenius. In the arithmetic normalization of local Langlands we put
+\[
+ \rec^T_v(\pi_v)=\rec_{F_v}\bigl(\pi_v|\det|_v^{(1-n)/2}\bigr)
+ \quad\text{in rank }n.
+\]
+The cyclotomic character $\eps_p$ has Hodge--Tate weight $-1$. Irreducibility means absolute irreducibility. For a regular algebraic cuspidal representation $\Pi$ let $r_\iota(\Pi)$ denote its semisimple attachment at $\iota:\oQ_p\simeq\C$.
+
+\begin{thm}[Companions]\label{main}
+Suppose $r:G_F\to\GL_n(\oQ_p)$ is continuous and that for a finite Galois extension $E/F$, with $E$ totally real or CM,
+\[
+               r|_{G_E}\simeq r_\iota(\Pi)
+               \quad\text{is irreducible}
+\]
+for a regular algebraic cusp $\Pi$ over $E$. Then $r$ belongs to a regular weakly compatible system $\cR=(R_\lambda)_\lambda$ over $F$, unique up to coefficient enlargement and isomorphism with the initial coefficient embedding fixed. Moreover:
+\begin{enumerate}
+\item For every solvable subgroup $H\le G=\Gal(E/F)$ there is a regular algebraic cusp $\Pi_H$ over $F_H=E^H$ such that the restrictions $R_\lambda|_{G_{F_H}}$ are its attachments for all $\lambda$. We take $\Pi_1=\Pi$.
+\item For each $\lambda$ the constituents of $R_\lambda$ correspond to the $G$-orbits on the irreducible constituents of the attachment of $\Pi$ at $\lambda$. Restriction of a constituent is precisely the multiplicity-one sum over its orbit.
+\item There are generic Frobenius-semisimple parameters $\Phi_v$ at all finite places of $F$. They restrict to $\rec^T_w(\Pi_{H,w})$ for all $H$ as above and $w\mid v$. Their Weil semisimplifications agree with those of the Galois parameters at every $\lambda$, including in the residue characteristic of $v$. They are independent of the chosen field of potential automorphy.
+\end{enumerate}
+\end{thm}
+
+Weak compatibility has the meaning of \cite[\S5.1]{BLGGT}. There is one number field of coefficients $M$ and one finite exceptional set of places of $F$. The representations are semisimple at all coefficient places, with fixed labelled Hodge--Tate weights, de Rham above the coefficient characteristic and crystalline there outside the exceptional set. Away from that characteristic and the exceptional set they are unramified with common Frobenius polynomials in $M[X]$. Coefficients may be enlarged. A place together with a compatible embedding is understood when realizing the system over a local algebraic closure. The parameters in part (3) are defined in the chosen complex realization, with algebraic models as explained below.
+
+The distinction in part (3) matters. Full equality for $R_\lambda$ including monodromy at $v$ holds if and only if it holds for the corresponding attachment of $\Pi$ at a place above $v$. We do not assume this in the construction. Analytic statements below use $\Phi_v$, including its monodromy. They do not replace it by the parameter of an arbitrary exceptional coefficient prime.
+
+Here is the application which requires no initial system or polarizability. For a finite family choose an identification $\iota_i:\oQ_{p_i}\simeq\C$ for each input. Write $\overline r_i$ for semisimplified reduction. Decomposed genericity means there is a rational prime $\ell\ne p_i$ splitting completely in $F$, unramified for the residual representation at every place above it, at which no ratio of Frobenius eigenvalues with distinct indices equals $\ell$ modulo $p_i$ at any of these places \cite[Definition 4.22]{Mat}.
+
+\begin{thm}[Ordinary inputs]\label{ord}
+Let $r_i:G_F\to\GL_{n_i}(\oQ_{p_i})$ be a finite list of continuous finitely ramified representations. For each $i$ assume:
+\begin{enumerate}
+\item $n_i\ge2$, $p_i$ is odd, $p_i>n_i$ and $\zeta_{p_i}\notin F$;
+\item $\overline r_i$ is decomposed generic and its restriction to $G_{F(\zeta_{p_i})}$ is irreducible with adequate image;
+\item at every place over $p_i$ the representation is ordinary in the sense of \cite[Definition 3.32]{Mat}.
+\end{enumerate}
+Given any finite avoidance field $D/\Q$ there is a single imaginary CM Galois extension $L/\Q$ disjoint from $D$ over $\Q$ such that all the hypotheses of Theorem~\ref{main} hold for $E=FL$ and the respective inputs. One can replace the adequacy hypothesis by $p_i\ge2(n_i+1)$, retaining irreducibility.
+\end{thm}
+
+Ordinarity here includes the regularity and the local algebraicity of the rank-one quotients in their flag order. It allows nonzero monodromy. The coefficient primes can be different, and the weights need not be parallel. A rank-one algebraic character can be included separately by class field theory. The single-input case with the last numerical bound already has the required potential automorphy by \cite[Proposition 5.15]{Mat}. The proof in Section~\ref{sim} explains how to obtain a common field, using the ordinary specialization in \cite{Qian}. Two separate fields of potential automorphy cannot simply be replaced by their compositum.
+
+The analytic consequence is Theorem~\ref{analytic} in Section~\ref{products}. For instance, let $J/F$ be Galois, totally real or CM, and suppose the assumptions of Theorem~\ref{ord} still hold on restriction to $J$. A pair of the resulting systems admits a completed Rankin--Selberg product twisted by any complex representation of $\Gal(J/F)$. The product in unitary normalization has meromorphic continuation and functional equation. For an irreducible twist of dimension greater than one it is holomorphic and nonzero on $\Re s=1$. In the remaining cases we identify the possible pole at $1$ by a Galois multiplicity.
+
+\paragraph{Comparison.}
+The model for the first theorem is the construction in \cite[Theorem 5.5.1]{BLGGT} for totally odd polarized representations. There the extension is chosen to preserve the algebraic monodromy components, so individual constituents can be treated separately. We allow an action on them and compute one norm before decomposing. We make neither a purity assertion nor a general automorphy assertion over $F$. The argument also applies to any independently established source of the hypotheses of Theorem~\ref{main}. In particular any extension of Theorem~\ref{ord} to arbitrary potentially crystalline local data via the proposed theorem of \cite{Lift} would depend on that additional input.
+
+\section{An integral descent criterion}\label{positivity}
+Let $\Gamma$ be a group, $N$ a normal subgroup of finite index, $G=\Gamma/N$ and $\Gamma_H$ the inverse image of $H\le G$. Use finite-dimensional representations over an algebraically closed field $k$ of characteristic zero, in the continuous category for profinite groups. Work in the Grothendieck group, with its integral pairing in which the simple objects are orthonormal. For semisimple objects the pairing is the dimension of the intertwining space. Restriction to a subgroup of finite index and induction from such a subgroup preserve semisimplicity. For restriction one may first pass to the normal core and sum the translates of a simple submodule. For induction, restriction to the core is semisimple by the coset formula, and a projection there can be averaged over the finite quotient. These arguments also show that the usual tensor and Frobenius reciprocity identities used below hold with these pairings. In the tensor identities a finite-image factor suffices.
+
+\begin{lem}[Positivity with permuted constituents]\label{positive}
+Let $V$ be an integral virtual representation of $\Gamma$. Suppose $V|_N$ is an actual multiplicity-free representation with set of simple constituents $X$. Suppose $V|_{\Gamma_H}$ is actual for the subgroups in a Brauer expression
+\[
+             \id_G=\sum_j b_j\Ind_{H_j}^G\chi_j,\qquad
+             b_j\in\Z,\quad \dim\chi_j=1 .
+\]
+Then $V$ is actual and multiplicity-free. Its simple constituents are in bijection with $G\backslash X$, each restricting to the sum on the corresponding orbit.
+\end{lem}
+\begin{proof}
+Conjugation preserves the virtual restriction, hence permutes $X$. Inner conjugation by $N$ does not affect the classes. Write $A_j$ for the semisimple representative of $V|_{\Gamma_{H_j}}$. By Schur's lemma the $N$-commutant has basis the projectors onto the respective isotypic spaces. Conjugation by $\Gamma_{H_j}$ permutes these projectors, with the original action on $X$. Consequently
+\[
+ \End_N(A_j)\simeq k[X]|_{H_j}.
+\]
+In particular no scalar factor from an individual choice of intertwiner enters the action on the projectors. By the tensor identity and reciprocity,
+\begin{align*}
+ \langle V,V\rangle_\Gamma
+ &=\sum_j b_j\langle\Ind_{\Gamma_{H_j}}^\Gamma(A_j\otimes\chi_j),V\rangle_\Gamma\\
+ &=\sum_j b_j\dim\Hom_{\Gamma_{H_j}}(A_j\otimes\chi_j,A_j)\\
+ &=\sum_j b_j\dim\Hom_{H_j}(\chi_j,k[X])\\
+ &=\dim k[X]^G=\#(G\backslash X).
+\end{align*}
+Here a character on $H_j$ is inflated to its preimage when required. The equality on the third line is the usual action on intertwining maps, with no dual on the displayed source character.
+
+Write $V=\sum_i a_i[S_i]$ on distinct simple classes of $\Gamma$, allowing negative $a_i$. For every orbit choose a member $x$. Its multiplicity on restriction is
+\[
+                 1=\sum_i a_i[S_i|_N:x].
+\]
+At least one term with positive coefficient meets this orbit. A simple $S_i$ can meet at most one orbit, since the sum of the $N$-isotypic spaces in any orbit is $\Gamma$-stable. This assertion uses the full set of $N$-types of $S_i$, which might at first include types outside $X$. Hence
+\[
+ \#(G\backslash X)\ \le\ \#\{i:a_i>0\}\ \le\
+                \sum_i a_i^2=\#(G\backslash X).
+\]
+Every nonzero coefficient must be $+1$. This also excludes cancellation among terms invisible in the restricted support. Each orbit has one contributing simple and each type in it has multiplicity one, as claimed.
+\end{proof}
+
+\paragraph{A version with cyclic tests.}
+For an already integral virtual $V$ the same conclusion holds assuming only that the restrictions to the preimages of cyclic subgroups are actual, still with multiplicity one over $N$. Extend the rule
+\[
+                 (S,T)\longmapsto[\Hom_N(S,T)]
+\]
+bilinearly on semisimple classes. The action by conjugation factors through $G$. The dimension of the $G$-invariants of the resulting virtual class for $(V,V)$ is $\langle V,V\rangle_\Gamma$. At $g\in G$ its trace can be calculated after restriction to the preimage of $\langle g\rangle$. There the projector argument gives precisely $\#X^g$. The average is again the number of orbits. This proof does not construct an integral virtual $V$ from cyclic data alone.
+
+The norm argument uses integrality. Restriction just to cyclic subgroups, with repeated types at the bottom, can miss a negative coefficient. For the Klein four-group $C_2\times C_2$, take the sum of the three nontrivial characters minus the trivial character. At every subgroup of order two this restricts to twice the nontrivial character. Its degree is two, so restriction to the identity has a repeated type. This example drops both the multiplicity condition and the stronger restriction condition in Lemma~\ref{positive}.
+
+\section{Constructing the companions}\label{construction}
+Put $\Gamma=G_F$ and $N=G_E$. All intermediate fields are totally real or CM. Indeed a normal closure lies in a totally real field or a CM field with central complex conjugation. For every solvable subgroup $H\le G$, apply \cite[Proposition 6.5.13(2)]{ACC} to obtain
+\[
+                r_\iota(\Pi_H)\simeq r|_{G_{F_H}} .
+\]
+The hypothesis on irreducibility holds over $E$ itself. For $n=1$ this and the theorem follow from algebraic class field theory, so we may assume $n\ge2$.
+
+\paragraph{The automorphic systems.}
+Use the rationality and conjugation results for regular algebraic cusps and the semisimple Galois attachments \cite{Clo,HLTT,Sch}. At finite places we use \cite{Va} away from the coefficient characteristic and \cite[Theorem 1.2.1 and Corollary 1.2.2]{AHTW} at that characteristic. These give the common Weil semisimplification, the labelled de Rham weights and crystallinity at a spherical place of coefficient characteristic. For crystallinity one uses trivial inertia and the bound by the zero automorphic monodromy. For a totally real field one may pass to a quadratic CM extension split at the place in question. Choose the extension avoiding the finitely many quadratic self-twists, so that cyclic base change stays cuspidal. The restriction of the attachment agrees with the new attachment by good polynomials and semisimplicity. Comparison at the split place then gives the same local statements. This also treats the labelled weights.
+
+Enlarge a coefficient field $M\subset\C$ to contain the rationality fields in the arithmetic normalization, the normal closures required for the embedding labels, and the values of all finite characters in the Brauer formula. Let $\lambda_0$ together with its embedding be induced by $\iota^{-1}$ on $M$. For each $\lambda$ let $A_{H,\lambda}$ denote the semisimple attachment of $\Pi_H$ in this system. We may use one finite exceptional set in $F$ for the entire finite collection of cusps, their induction data and the ramification of $E/F$. The embeddings into $\C$ used to compare algebraic polynomials are compatible with the fixed $M\subset\C$.
+
+\paragraph{A virtual object over the ground field.}
+Choose an integral Brauer expression as in Lemma~\ref{positive} with all $H_j$ solvable. Define
+\[
+ V_\lambda=\sum_j b_j\Ind_{G_{F_{H_j}}}^{G_F}
+                      (A_{H_j,\lambda}\otimes\chi_{j,\lambda}).
+\]
+At $\lambda_0$ the formula is $[r]$ by the tensor identity. We claim
+\begin{equation}\label{restricted}
+             V_\lambda|_{G_{F_H}}=[A_{H,\lambda}]
+        \qquad\text{for every solvable }H\le G\text{ and every }\lambda .
+\end{equation}
+All terms have algebraic good traces independent of the embedding. To see this even after restricting an induction, a power of a good Frobenius acts on the induction cosets, and only fixed cosets enter its trace. Each contribution is the trace of an appropriate power of a Frobenius of the inducing field, with the corresponding character factor. Such traces are determined by the good polynomials. For a fixed $\lambda$ compare at places avoiding the exceptional set and both coefficient characteristics. Equality at $\lambda_0$ therefore implies equality of traces at $\lambda$. Chebotarev density and Brauer--Nesbitt, applied after moving negative terms to the other side, give \eqref{restricted}.
+
+The restriction $A_{1,\lambda}$ is multiplicity-free. Two copies of an irreducible summand would repeat a labelled Hodge--Tate weight at any embedding of $E$. Lemma~\ref{positive} gives an actual multiplicity-free semisimple $R_\lambda$ representing $V_\lambda$. Its constituents and restrictions have the asserted descriptions. This proof does not require the irreducibility of $A_{1,\lambda}$ for $\lambda\ne\lambda_0$.
+
+\paragraph{One solvable subgroup at a time.}
+At any finite place $v$ take $u\mid v$ in $E$ and set $D_u\le G$ equal to its decomposition group. It is solvable. The wild inertia is a finite group of prime-power order, the tame inertia quotient is cyclic and the residue quotient is cyclic. For $w=u|_{F_{D_u}}$ there is an identification
+\[
+                       (F_{D_u})_w=F_v
+\]
+inside $E_u$, since $D_u=\Gal(E_u/F_v)$. Consequently $R_\lambda|_{G_{F_v}}$ identifies with the local restriction of $A_{D_u,\lambda}$ at $w$. This one observation handles the good Frobenius polynomials, the ramification bound, de Rhamness and crystallinity outside the fixed bad set. The labelled weights agree across all $\lambda$ by restriction to $E$ and are regular there. We obtain a weakly compatible system, recovering $r$ at $\lambda_0$. Two such systems have the same good polynomials after coefficient enlargement by the comparison at $\lambda_0$. The semisimple representations then agree at every coefficient place by the same density argument. This proves uniqueness. We use arithmetic data over the fixed number field throughout, so no topological identification between completions of different residue characteristics enters the argument.
+
+\section{Local parameters}\label{local}
+A Frobenius-semisimple Weil--Deligne representation has a semisimple Weil part and a nilpotent operator $N$. We write the former alone with superscript $\ssm$. Recall two properties of the segment description of local Langlands for $\GL_n$ \cite{Ze,He,Mat}. After fixing one irreducible Weil representation up to integral powers of the norm, each special block is an integer interval on that line. A generic representation corresponds to a system of intervals without linked pairs. This means that for any two intervals $[l_i,r_i],[l_j,r_j]$ satisfying $l_i<l_j$ and $r_i<r_j$, we have $r_i+1<l_j$. Multiplicities and containment are allowed. We give details of the combinatorial reconstruction to distinguish it from the stronger purity criterion.
+
+\begin{lem}\label{segments}
+The semisimple Weil part determines at most one generic parameter. If a parameter becomes generic on restriction to a finite extension, it is already generic.
+\end{lem}
+\begin{proof}
+On a single line let $c(x)$ count the intervals containing $x$ and let $B(a,b)$ count those covering $[a,b]$ for integers $a\le b$. For an unlinked family,
+\[
+                      B(a,b)=\min_{a\le x\le b}c(x).
+\]
+Indeed take a minimizing $x$ and an interval $[l,r]$ through it. If $r<b$, then every interval covering $r+1$ starts at or before $l$, for otherwise it would be linked with $[l,r]$. These intervals all contain $x$ and omit the chosen interval from their list. This contradicts minimality. The argument at $l-1$ excludes $l>a$. Consequently the intervals through $x$ are exactly those covering $[a,b]$. The multiplicity of $[a,b]$ itself equals
+\[
+             B(a,b)-B(a-1,b)-B(a,b+1)+B(a-1,b+1).
+\]
+This proves uniqueness. On restriction an irreducible Weil representation splits semisimply, and its norm twists restrict to the same twists of its constituents. A linked pair on a common line therefore gives a linked pair over the extension by following one of those constituents. Other intervals cannot remove that pair.
+\end{proof}
+
+\paragraph{Definition and comparison.}
+For the place $u$ used in Section~\ref{construction} set
+\[
+                  \Phi_v=\rec^T_w(\Pi_{D_u,w}).
+\]
+This is generic by global cuspidality. By \eqref{restricted} and the local comparison for attachments, its semisimplification is the Weil semisimplification at every coefficient place. In particular the initial representation $r$ determines that part and hence, by Lemma~\ref{segments}, the whole chosen generic parameter. This proves independence of $u$, of the Brauer expression and of the field $E$.
+
+For clarity, the common semisimple Weil traces are algebraic. Take $\sigma\in\operatorname{Aut}(\C/M)$. For the same cusp $\Pi_{D_u}$ use first $\iota$ and then $\sigma\iota$. Its attachments are isomorphic by the good arithmetic polynomials, since $\sigma$ fixes their coefficients. Comparing their local Weil parts with the same $\rec^T$ gives invariance of each trace under $\sigma$. The fixed field is $M$. The semisimple Weil part then has an algebraic model. Indeed finite inertia is centralized by a power of Frobenius, whose eigenvalues are algebraic by the power traces. On each eigenspace an unramified twist reduces to a finite group representation. Reassembling the intervals gives an algebraic model of $\Phi_v$. A common finite enlargement of $M$ for bad local data suffices, since at the other places the spherical polynomials already have coefficients in $M$.
+
+For any solvable $H$ and any $w'\mid v$ in $F_H$ take $u$ over $w'$. By solvable base change \cite[Proposition 6.5.13]{ACC}, the parameter of the cusp over $F_{D_u}$ restricts at $u$ to the parameter of $\Pi$. This uses both the Galois equality at the initial coefficient place and the uniqueness of the cuspidal realization by strong multiplicity one. In particular $\Phi_v|_{W_{(F_H)_{w'}}}$ becomes generic over $E_u$. It is generic already by Lemma~\ref{segments}. Its semisimplification is that of $\rec^T_{w'}(\Pi_{H,w'})$ by \eqref{restricted}. Uniqueness gives the claimed equality. This argument needs no normality of $H\cap D_u$ inside $D_u$.
+
+For any $\lambda$, full Galois comparison at $v$ implies full comparison upon restriction. Conversely, if the comparison holds at $u$ for the top attachment, the Frobenius-semisimplified Galois parameter at $v$ becomes generic over $E_u$. Restriction of Weil--Deligne representations commutes with Frobenius semisimplification up to isomorphism, also in the potentially semistable construction at the coefficient characteristic. Lemma~\ref{segments} gives full comparison at $v$. This proves all assertions of Theorem~\ref{main}.
+
+\paragraph{Infinite places and the unitary normalization.}
+We describe the compatible parameters needed for global products. At a complex place choose the local parameter of $\Pi$ at a lift. At a real place use the same decomposition-group construction as at finite places. In either case apply the arithmetic twist. To see compatibility, first restrict to $\C^\times$. The characters there are determined by the labelled weights and the purity relation at infinity for a regular algebraic cusp \cite{Clo}. They agree by base change to the common top, or directly by the labelled weights above each embedding. At a real place the non-invariant pairs of characters have unique two-dimensional inductions to $W_\R$. Regularity leaves at most one conjugation-invariant character, so the determinant determines the remaining sign. The determinant of $r$ is a finitely ramified de Rham character, hence comes from an algebraic Hecke character by the rank-one theorem \cite{Ser}. Its restrictions coincide with the determinants in the arithmetic normalization by good polynomials and class field theory. This proves the sign agreement and also independence of the construction at infinity.
+
+There is one integer $w$ for a given system with the following convention. At a finite place of norm $Q$ the arithmetic parameter has determinant of absolute value $Q^{nw/2}$ on geometric Frobenius. Its unitary normalization is
+\[
+                         P_v=\Phi_v|\cdot|_v^{w/2}.
+\]
+The same twist is made at infinity. Indeed the integral sum of the paired exponents in the arithmetic infinity type gives this power by the central character and purity at infinity. Equivalently, use the algebraic determinant over $F$ and its restriction to $E$. On each $F_H$ the resulting parameters are those of a unitary normalization $P_H$ of $\Pi_H$. This does not require the individual good eigenvalues to have a common absolute value.
+
+\section{A common field for ordinary inputs}\label{sim}
+We prove Theorem~\ref{ord}. We detail the simultaneous choices, since we will use two different initial coefficient primes in the analytic application. The individual ingredients are those of \cite[\S\S2--4]{Qian}, \cite[Corollary 7.2.4]{ACC} and \cite[Theorem 4.56]{Mat}. Throughout, enlarge $D$ to a Galois field containing the normal closures of $F$, the residual fields of all inputs and $\Q(\zeta_{p_i})$ for all $i$. All disjointness in this construction is over $\Q$.
+
+\paragraph{A sufficient field, then the moduli.}
+Fix one non-CM elliptic curve $C/\Q$. Apply \cite[Corollary 7.2.4]{ACC} to the set of all $n_i-1$, with avoidance field $D$ and empty set of requested good primes. Obtain Galois fields $D_2,B$ where $D_2$ is disjoint from $D$ and $B$ is totally real disjoint from $DD_2$. Over any totally real extension of $B$ disjoint from $D_2$ all the required symmetric powers of $H^1(C)$ are cuspidal automorphic.
+
+For each distinct $p_i$ apply \cite[Lemma 2.3]{Qian} once with a sufficiently divisible even residue degree requirement, excluding the following primes in choosing its modulus:
+\begin{itemize}
+\item all the $p_i$, all prime divisors of the $n_i$, all primes of bad reduction of $C$ and all primes ramified in $DD_2B$;
+\item the primes at most $100\max_i n_i+100$ and those dividing any previously chosen modulus.
+\end{itemize}
+Take the product $N$ of the moduli. It is odd and satisfies the size and coprimality requirements in every rank. For each $p_i$, its order modulo $N$ is a multiple of the prescribed degree, and $-1$ is outside $\langle p_i\rangle$ modulo $N$, since this holds on the factor chosen for $p_i$. Thus even in rank two the real cyclotomic coefficient field has the full residue degree. Take the required degrees large enough that the residue field contains $\F_{p_i^2}$ and all $n_i$th roots of all nonzero elements of a field of definition of $\overline r_i$. In particular $\Q(\zeta_N)$ is disjoint from $DD_2B$ by ramification.
+
+Now choose one large prime
+\[
+                   q\equiv1\pmod{N\prod_i n_i}
+\]
+different from the $p_i$, unramified in $DD_2B(\zeta_N)$, with $C$ good ordinary and the image on $H^1(C,\F_q)$ equal to $\GL_2(\F_q)$. Existence follows by the density and image results used in \cite[Proposition 4.1]{Qian}. Write $D_q$ for this residual field. It is disjoint from $DD_2B(\zeta_N)$. Indeed every nontrivial quotient of $\GL_2(\F_q)$ for $q>3$ has a nontrivial abelian quotient. A normal kernel containing $\SL_2$ gives the assertion immediately. Otherwise its intersection with $\SL_2$ is central by simplicity modulo the center and perfectness. Its commutators with $\SL_2$ are then central, hence trivial by perfectness. The kernel therefore consists of scalars and its determinant lies in the squares. Thus a nontrivial intersection would contain a nontrivial subfield of $\Q(\zeta_q)$, impossible by ramification at $q$.
+
+\paragraph{Two markings for each input.}
+Use the Dwork sheaf $V_i$ of rank $n_i$ in \cite[\S3]{Qian}. The coefficient field is cyclotomic, with the real subfield in rank two. Choose the prime of this coefficient field at $p_i$ using $\iota_i$ and one fixed complex embedding, and the prime at $q$ using an identification with $\C$ giving the same complex realization. The two residual markings for $V_i$ are to be of the form
+\[
+              \alpha_i\overline r_i,\qquad
+              \beta_i\Sym^{n_i-1} H^1(C,\F_q).
+\]
+Here and below representations are restricted to the indicated ground field. We explain the twists over extensions of $F(\zeta_N)$. The determinant of the sheaf is constant geometrically. At $p_i$ the ratio of this residual determinant to the input determinant takes values in $n_i$th powers by \cite[Lemma 3.9]{Qian} and the residue field choice.
+
+At $q$ the residue field is just $\F_q$. For $n=n_i$, at an odd good place of norm $Q$ away from $q$, the determinant calculation in \cite[equations (3.1) and (3.2)]{Qian} reads
+\[
+             Q^{-n}\Big(\prod_{j=1}^n g(v,b_j)\Big)^n
+                         Q^{n(N-1)/2-n(n-1)/2}.
+\]
+The product of Gauss sums belongs to the completed coefficient field by that calculation, including its real-field argument for $n=2$. The symmetric-power determinant is $Q^{n(n-1)/2}$. Division gives the $n$th power of $Q^{(N-1)/2-n}\prod_jg(v,b_j)$, a $q$-adic unit. By Chebotarev the residual determinant ratio takes values in $n$th powers. The condition on $q$ ensures the required roots of unity in $\F_q$.
+
+Apply \cite[Lemma 2.1]{Qian} successively to take the two character roots $\alpha_i,\beta_i$ for each input. At each step the auxiliary extension is totally real Galois disjoint from the entire preceding normal compositum, initially containing $DD_2B(\zeta_N)D_q$. Write $B_1$ for the compositum of the root fields so obtained. Over $K=FBB_1(\zeta_N)$ use the isomorphisms on determinants and the spaces of two markings in \cite[Proposition 3.8]{Qian}. Each is smooth geometrically connected over $K$. Indeed $p_i,q$ are distinct odd primes away from $N$, $q>10$ and the half-order exclusions hold, trivially so at $q$ of order one. The product of the restrictions of scalars from $K$ to $\Q$ is therefore smooth geometrically connected.
+
+\paragraph{One point for the whole list.}
+Apply \cite[Proposition 4.2]{Qian} to this product. The real locus is nonempty since $K$ is totally imaginary. At the specified finite places impose geometric local open conditions on the parameters $t_i$ of all conjugate factors,
+\[
+                 v(t_i)<0\quad(v\mid p_i),\qquad
+                 v(t_i)>0\quad(v\mid q).
+\]
+These open sets are invariant under the required local Galois groups and are nonempty over the local algebraic closures by the finite étale marking covers of the parameter lines. At any given input prime the other factors have their own independent conditions. Taking all preceding normal data as avoidance gives a totally real Galois field $B_2$ disjoint from them and marked specializations over
+\[
+             E=FL,\qquad L=BB_1B_2\Q(\zeta_N).
+\]
+In particular $L$ is Galois CM disjoint from $D$, $E^+$ contains $B$, and the normal closure of $E$ is disjoint from $D_2$ and $D_q$. All these follow by the successive choices relative to the whole preceding compositum.
+
+\paragraph{From $q$ back to the input primes.}
+The symmetric powers are automorphic over $E^+$ and hence over $E$ by \cite[Proposition 6.5.13]{ACC}, since their residual images on $G_{E(\zeta_q)}$ contain the irreducible symmetric powers of $\SL_2(\F_q)$ for $q$ large. The witnesses are ordinary by the argument at the end of \cite[proof of Theorem 1.1]{Qian}. Their reductions are decomposed generic by a scalar of determinant different from $1$ in $\Gal(D_q/\Q)$, using disjointness from the normal closure of $E$ and Chebotarev. Also $\zeta_q\notin E$, and the images on the cyclotomic kernel are adequate by \cite[Proposition 4.11]{Mat}.
+
+The specialization $V_{i,q,t_i}$ is ordinary by \cite[Lemma 3.11(3)]{Qian}. Untwist it by the finite order lift of $\beta_i$ so that the untwisted symmetric power is the residual witness. Finite order twists preserve Galois ordinarity since one may shrink the open subgroup of units in its definition. Apply \cite[Theorem 4.56]{Mat} with empty tame comparison set, then twist back. The automorphic realization at $q$ gives the realization of $V_{i,p_i,t_i}$ by the compatible good polynomials of the Dwork specialization. At $p_i$ the specialization is irreducible by the first marking and disjointness, so that identification after semisimplification suffices.
+
+Here the negative valuation at $p_i$ is essential for this version of the construction. By \cite[Lemma 4.3]{Qian} the resulting cusp is $\iota_i$-ordinary. The lemma uses maximal monodromy of the other coefficient realization at these places and the consecutive labelled jumps. We now have an ordinary witness for $\alpha_i\overline r_i$. Disjointness from $D$ preserves the residual and cyclotomic image of $r_i$, the exclusion of $\zeta_{p_i}$, and decomposed genericity. For the last assertion impose the original residual test on the normal closure and identity on $L$ in Chebotarev. Scalar twists preserve the eigenvalue ratios and adequacy; for adequacy one may also pass to the projective image in \cite[Definition 4.10]{Mat}, since a finite scalar kernel has order prime to $p_i$. Indeed the degree zero and one cohomology with trivial or trace-zero adjoint coefficients is unaffected by such a kernel, and scalar multiplication preserves both semisimplicity of an element and its eigenspace projectors. Apply \cite[Theorem 4.56]{Mat} to $r_i$ twisted by the finite order lift of $\alpha_i$, again with empty comparison set, and untwist the resulting cusp. This proves the simultaneous assertion. The numerical sufficiency for adequacy is \cite[Proposition 4.11]{Mat}.
+
+\section{Completed products and Galois multiplicities}\label{products}
+Let $r_1,r_2$ satisfy the hypotheses of Theorem~\ref{main} for a common $E/F$, with possibly distinct primes $p_1,p_2$ and identifications $\iota_1,\iota_2$. Fix the two arithmetic realizations in $\C$, and write $w_i$ for the integers defined above. Let $W$ be a complex representation of $G=\Gal(E/F)$, with local representations $W_v$ on the Weil groups. At every place set
+\[
+   B_v=P_{1,v}\otimes P_{2,v}^{\vee}\otimes W_v,\qquad
+   \Lambda(s,B)=\prod_v L(s,B_v)
+\]
+using local Langlands factors including the archimedean ones. Fix a nontrivial character $\psi$ of $\A_F/F$ and use the trace characters over extensions and the corresponding self-dual measures. Enlarge $M$ to work with both systems and a model of $W$ over a number field.
+
+\begin{thm}[Twisted pole formula]\label{analytic}
+The product has meromorphic continuation and satisfies
+\[
+             \Lambda(s,B)=
+             \left(\prod_v\eps(s,B_v,\psi_v)\right)\Lambda(1-s,B^\vee).
+\]
+It is holomorphic and nonzero for $\Re s\ge1$ except possibly at $s=1$. At $1$ use positive order for a pole. If $w_1-w_2$ is odd, the order is zero. Otherwise set $d=(w_1-w_2)/2$. Choose a coefficient place $\lambda$ realizing the initial representation of the larger rank, either one in a tie. The order is
+\begin{equation}\label{hom}
+        \dim\Big(R_{1,\lambda}\otimes R_{2,\lambda}^{\vee}
+               \otimes\eps_\lambda^d\otimes W_\lambda\Big)^{G_F}.
+\end{equation}
+The same statement holds for any $\lambda$ where the larger member stays irreducible on $G_E$, or either one does in equal ranks. For an irreducible $W$ the order is at most one, and is zero unless the two ranks agree and $W$ has dimension one.
+\end{thm}
+
+\begin{proof}
+Use an integral Brauer formula $[W]=\sum_j b_j\Ind_{H_j}^G\chi_j$ with solvable $H_j$ and linear $\chi_j$. Inflate the characters or identify them with finite order Hecke characters as appropriate. In a common right half-plane we have
+\begin{equation}\label{formula}
+ \Lambda(s,B)=
+     \prod_j\Lambda\bigl(s,(P_{1,H_j}\otimes\chi_j)
+                                  \times P_{2,H_j}^{\vee}\bigr)^{b_j}.
+\end{equation}
+Indeed restriction of the parameters from $F$ to $F_{H_j}$ gives the parameters of the displayed unitary cusps by Section~\ref{local}. Apply the local coset formula for restriction of induction, the tensor identity and inductivity of local $L$-factors \cite{Ta,De}. This gives the equality including bad and infinite places. Convergence far to the right also follows directly at good places from the local bounds for unitary generic representations. For epsilon factors the possible correction from induction is the induction constant to the dimension of the inducing parameter. For each field separately the product of these constants is one, by applying the formula to the trivial representation and using the functional equations for the Dedekind zeta functions with the trace characters. Equivalently use induction in virtual dimension zero followed by the global permutation representation. Thus the product of the local epsilon factors is exactly the signed product of the Rankin--Selberg epsilon factors. Meromorphic continuation and the functional equation follow from the automorphic ones \cite{RS,Jac,JS,Sh}.
+
+Rankin--Selberg nonvanishing and the pole criterion for unitary cusps apply on and to the right of the line $\Re s=1$. A possible pole on that line away from $1$ would require an isomorphism after a nonzero imaginary norm twist. The exponents on $\C^\times$ at infinity are real in the present normalization, even at a real place after restriction. Hence no such twist occurs. At $1$ the order contributed before multiplying by $b_j$ is one or zero according as
+\begin{equation}\label{match}
+                     P_{1,H_j}\otimes\chi_j\simeq P_{2,H_j}
+\end{equation}
+or not. This includes rank one. At finite places the local factors are finite and nonzero at $1$ by the strict bounds on the centers of the unitary generic blocks. The archimedean factors have the same property since the normalized algebraic infinity types are tempered. The pole criterion can thus equally be applied with these factors removed.
+
+If the ranks differ, \eqref{match} fails. In equal ranks the arithmetic parameters at infinity restrict to characters with integral exponent pairs. A finite character is trivial on $\C^\times$, so \eqref{match} requires the shift $(w_1-w_2)/2$ to be an integer. This proves the odd case.
+
+Now take $d$ integral. Set $U=R_{1,\lambda}\otimes R_{2,\lambda}^\vee\otimes\eps_\lambda^d$. On good Frobenius elements of $F_{H_j}$ the ratio in \eqref{match} uses the power $Q^{-d}$, precisely the action of $\eps_\lambda^d$ for geometric Frobenius. When the ranks agree, \eqref{match} is equivalent to an isomorphism
+\[
+          R_{1,\lambda}|_{\Gamma_{H_j}}\otimes\eps_\lambda^d
+                           \otimes\chi_{j,\lambda}
+               \simeq R_{2,\lambda}|_{\Gamma_{H_j}} .
+\]
+One implication uses good polynomials and semisimplicity. The other uses strong multiplicity one, with the same arithmetic normalization on both sides because the ranks agree.
+
+For the allowed $\lambda$, the dimension of
+\[
+      (U\otimes\chi_{j,\lambda})^{\Gamma_{H_j}}=
+       \Hom_{\Gamma_{H_j}}\bigl(R_{2,\lambda},
+                   R_{1,\lambda}\otimes\eps_\lambda^d\otimes\chi_{j,\lambda}\bigr)
+\]
+is exactly the indicator of \eqref{match}. To see this, already over $G_E$ a nonzero map into or out of an irreducible larger member is impossible for unequal dimensions. For equal dimensions and either member irreducible over $G_E$, a nonzero map is an isomorphism and the space is a line. This argument avoids assuming simultaneous irreducibility at one coefficient prime. By Frobenius reciprocity and the Brauer formula the signed sum of these dimensions is $\dim (U\otimes W_\lambda)^{G_F}$, giving \eqref{hom}. In particular negative orders from \eqref{formula} have disappeared. Finally $U^{G_E}$ has dimension at most one. Only a linear irreducible twist can pair with it to give an invariant. This proves the last assertion.
+\end{proof}
+
+\begin{cor}\label{applications}
+Under the hypotheses of Theorem~\ref{ord}, let $J/F$ be a finite Galois extension of totally real or CM fields such that the same hypotheses hold after restriction to $G_J$. Then Theorem~\ref{analytic} holds for twists through $\Gal(J/F)$. For the self-product of an input with itself the pole order is $\dim W^{\Gal(J/F)}$. For the untwisted pair the only possible pole is simple, and in equal ranks and weights occurs exactly when the systems agree with the chosen realizations.
+\end{cor}
+\begin{proof}
+Apply Theorem~\ref{ord} over $J$, requiring $L$ disjoint from the normal closure of $J$ and all the residual data. Then $E=JL$ is Galois over $F$. The original inputs satisfy Theorem~\ref{main} for this common $E$. Inflate the twist and use uniqueness of the systems and parameters over $F$. In the self-product the invariant line over $G_E$ is the identity line, so the quotient acts trivially. For the last assertion compare the good polynomials at the prime furnished by Theorem~\ref{analytic}.
+\end{proof}
+
+For example, the condition over $J$ holds if $J=FJ_0$ with $J_0/\Q$ totally real or CM Galois and disjoint from the compositum of the initial residual normal closures, the normal closure of $F$ and all input cyclotomic fields. One may also use a common field of potential automorphy already available by a different argument. Taking the second representation to be the trivial character gives the corresponding standard functional equation. No claim of holomorphy in the open critical strip follows from a signed factorization.
+
+\section{Checks and limitations}
+The lifting step in Theorem~\ref{ord} is the ordinary theorem only. The main issues to check there are the simultaneous disjointness conditions, the marking determinants for a split switching prime, and the conversion of negative valuation of each parameter into ordinarity of its witness. In Theorem~\ref{main}, the density comparison is made for each fixed coefficient place against the initial one. No uniform Chebotarev assertion for infinitely many coefficient primes is needed. In Theorem~\ref{analytic}, use of a common field with both restrictions irreducible at their respective initial primes is essential.
+
+Twenty-seven Lean statements accompany the paper. They cover the signed integral inequality, pairing against an induction identity, orbit counting and a trace calculation on a permuted basis, solvability and restriction with given group data, and uniqueness for unlinked interval systems. The hypotheses on the character and restriction formulas in those statements are explicit. The construction of Galois attachments and the verification that they meet the hypotheses, the Dwork argument and the analytic results remain mathematical arguments in the text. The finite controls include $3{,}125$ signed sums for $S_4$ with normal Klein four-group. Of the $225$ sums with multiplicity-free restriction, nine pass the two subgroup tests and all nine have nonnegative coefficients. The interval test examines $15{,}504$ multisets of size at most five on five sites, including $2{,}848$ unlinked ones. They do not verify the theorems over number fields.
+
+\begin{thebibliography}{99}
+\bibitem{ACC} P. B. Allen et al., \href{https://arxiv.org/abs/1812.09999v2}{Potential automorphy over CM fields}, Ann. of Math. 197 (2023), 897--1113.
+\bibitem{AHTW} L. A'Campo, B. Hevesi, J. Thorne and D. Whitmore, \href{https://arxiv.org/abs/2607.11763v1}{Local-global compatibility of automorphic Galois representations over CM fields at $p$}, version 1.
+\bibitem{BLGGT} T. Barnet-Lamb, T. Gee, D. Geraghty and R. Taylor, \href{https://arxiv.org/abs/1010.2561v4}{Potential automorphy and change of weight}, Ann. of Math. 179 (2014), 501--609.
+\bibitem{Clo} L. Clozel, Motifs et formes automorphes, in \emph{Automorphic Forms, Shimura Varieties, and $L$-Functions}, vol. I, Perspectives in Math. 10 (1990), 77--159.
+\bibitem{De} P. Deligne, Les constantes des \'equations fonctionnelles des fonctions $L$, Lecture Notes in Mathematics 349 (1973), 501--597.
+\bibitem{HLTT} M. Harris, K.-W. Lan, R. Taylor and J. Thorne, On the rigid cohomology of certain Shimura varieties, Res. Math. Sci. 3 (2016), article 37.
+\bibitem{He} G. Henniart, Une preuve simple des conjectures de Langlands pour $\GL(n)$ sur un corps $p$-adique, Invent. Math. 139 (2000), 439--455. For induction see also \href{https://doi.org/10.24033/bsmf.2622}{Induction automorphe globale pour les corps de nombres}, Bull. Soc. Math. France 140 (2012), 1--17.
+\bibitem{JS} H. Jacquet and J. Shalika, On Euler products and the classification of automorphic representations I, II, Amer. J. Math. 103 (1981), 499--558 and 777--815.
+\bibitem{Jac} H. Jacquet, \href{https://www.math.columbia.edu/~hj/PerfectRankinSelberg.pdf}{Archimedean Rankin--Selberg integrals}, Contemp. Math. 489 (2009), 57--172.
+\bibitem{Lift} \emph{Automorphy lifting by change of weight over CM fields}, \href{https://github.com/arhancanli/langlands-research/blob/d8fd3a0d433494ed6b7d2d4d3afa39013560fb3f/claims/switch.pdf}{research draft}, 31 December 2026.
+\bibitem{Mat} K. Matsumoto, \href{https://arxiv.org/abs/2312.01551v3}{On the potential automorphy and the local-global compatibility for the monodromy operators at $p\ne\ell$ over CM fields}, version 3.
+\bibitem{Qian} L. Qian, \href{https://doi.org/10.1007/s00222-022-01161-6}{Potential automorphy for $\GL_n$}, Invent. Math. 231 (2023), 1239--1275. Numbering in the published version.
+\bibitem{RS} H. Jacquet, I. I. Piatetski-Shapiro and J. Shalika, Rankin--Selberg convolutions, Amer. J. Math. 105 (1983), 367--464.
+\bibitem{Sch} P. Scholze, On torsion in the cohomology of locally symmetric varieties, Ann. of Math. 182 (2015), 945--1066.
+\bibitem{Ser} J.-P. Serre, \emph{Abelian $\ell$-adic Representations and Elliptic Curves}, Benjamin (1968). See also the \href{https://math.stanford.edu/~conrad/DarmonCM/2011Notes/algebraicHeckecharacters.pdf}{notes on algebraic Hecke characters}.
+\bibitem{Sh} F. Shahidi, On non-vanishing of $L$-functions, Bull. Amer. Math. Soc. 2 (1980), 462--464.
+\bibitem{Ta} J. Tate, \href{https://www.math.ias.edu/~goresky/pdf/3-01Tate.pdf}{Number theoretic background}, Proc. Sympos. Pure Math. 33, part 2 (1979), 3--26.
+\bibitem{Va} I. Varma, \href{https://doi.org/10.1017/fms.2024.7}{Local-global compatibility for regular algebraic cuspidal automorphic representations when $\ell\ne p$}, Forum Math. Sigma 12 (2024), e21.
+\bibitem{Ze} A. V. Zelevinsky, \href{https://www.numdam.org/article/ASENS_1980_4_13_2_165_0.pdf}{Induced representations of reductive $\mathfrak p$-adic groups II. On irreducible representations of $\GL(n)$}, Ann. Sci. \'Ecole Norm. Sup. 13 (1980), 165--210.
+\end{thebibliography}
+\end{document}
