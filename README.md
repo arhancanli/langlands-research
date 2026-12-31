@@ -6,6 +6,8 @@ Research drafts, Lean 4 proofs and reproducible calculations on local converse t
 
 ## Main results under review
 
+[Integral Hecke operators on the Hodge polygon domain](claims/20270101-polygon.md) proposes a finite Hecke criterion and a proof of the integral closure prediction in Remark 4.21 of Caraiani et al. It treats arbitrary supercuspidal supports and the finite algebra question for the potentially semistable centre in Hevesi’s Remark 5.6. The bounds in the interior are at fixed level.
+
 [Companions by descent from potential automorphy](claims/20270101-companions.md) proposes descent of a compatible system from a single irreducible cuspidal restriction. It gives an ordinary application at different input primes, canonical generic local parameters and a twisted pole formula. The ordinary argument uses the cited literature independently of the change of weight draft.
 
 [Potential automorphy of regular compatible systems](claims/20261231-systems.md) deduces simultaneous potential automorphy over totally real and CM fields from the proposed change of weight theorem and cited inputs. The consequences include density-one irreducibility and full local compatibility for regular algebraic cusps, and a density-one weight–monodromy assertion for pure regular geometric systems.
@@ -120,6 +122,7 @@ For split odd orthogonal and symplectic groups, the [all-ranks draft](claims/dis
 
 | Question | Manuscript | Evidence and open steps |
 |---|---|---|
+| Which integral Hecke actions detect the Hodge polygon? | [A finite Hecke criterion and integral interpolation](claims/polygon.pdf) | [Review guide](claims/20270101-polygon.md) |
 | When does one potentially automorphic member determine companions at every prime? | [Descent, ordinary inputs and twisted poles](claims/companions.pdf) | [Review guide](claims/20270101-companions.md) |
 | Can every regular system be decomposed over one potential automorphy field? | [Simultaneous potential automorphy and the pole at one](claims/systems.pdf) | [Review guide](claims/20261231-systems.md) |
 | Can both weights and local components change in CM lifting? | [Change of weight and potential automorphy](claims/switch.pdf) | [Review guide](claims/20261231-switch.md) |
@@ -213,7 +216,7 @@ lake exe cache get
 python3 -I verify.py -j 2
 ```
 
-The [combined Lean report](lean-report.txt) records 3,221 selected theorems and 90,286 distinct declarations in their dependency closure, replayed together.
+The [combined Lean report](lean-report.txt) records 3,256 selected theorems and 90,418 distinct declarations in their dependency closure, replayed together.
 
 
 The [combined Python output](python-report.txt) records the numerical and exact examples. Run `shasum -a 256 -c SHA256SUMS` from the project root to check the research files against this snapshot.

@@ -567,6 +567,12 @@ Residue approximation at log phase by a continuous Fourier polynomial
   m 1001  difference 0.000417044
   m 10001  difference 5.14979e-5
 Synthetic finite coefficients. No arithmetic pole or vanishing is inferred.
+## check_polygon.py
+Ordered compositions through rank 6 63
+Vertices with all Levi central cancellations 1956
+Subset valuation identities including inverse 75972
+Exact Laurent minima and finite module remainders 3213
+Negative controls passed for subset, inverse, price order and residue degree
 ## check_principal.py
 A1 roots 2 chambers 2 projector residue 326531990
 A4 roots 20 chambers 120 projector residue 903365882

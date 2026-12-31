@@ -1,0 +1,415 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=29mm,top=27mm,bottom=27mm,headheight=14pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs,xcolor,fancyhdr,microtype,enumitem}
+\definecolor{ink}{HTML}{172940}
+\definecolor{teal}{HTML}{086A68}
+\usepackage[colorlinks=true,linkcolor=teal,urlcolor=teal,citecolor=teal,pdftitle={Integral Hecke operators on the Hodge polygon domain},pdfauthor={Research draft}]{hyperref}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\footnotesize\color{teal}\textsc{Langlands research}\enspace / \enspace Local Langlands}
+\fancyhead[R]{\footnotesize\color{ink}Review draft \enspace 1 January 2027}
+\fancyfoot[L]{\footnotesize\color{ink}Integral Hecke operators on the Hodge polygon domain}
+\fancyfoot[R]{\footnotesize\color{ink}\thepage}
+\renewcommand{\headrulewidth}{0.35pt}
+\setlength{\parskip}{3pt}
+\setlength{\parindent}{1em}
+\setlist{itemsep=3pt,topsep=4pt,leftmargin=1.6em}
+\setlength{\emergencystretch}{1.8em}
+\allowdisplaybreaks[2]
+\newtheorem{thm}{Theorem}
+\newtheorem{lem}[thm]{Lemma}
+\newtheorem{cor}[thm]{Corollary}
+\newtheorem{prop}[thm]{Proposition}
+\newcommand{\A}{\mathbb A}
+\newcommand{\C}{\mathbb C}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\OO}{\mathcal O}
+\newcommand{\GL}{\mathrm{GL}}
+\newcommand{\authnote}[1]{{\small\noindent\color{teal}#1\par}}
+\newcommand{\F}{\mathbb F}
+\newcommand{\SL}{\mathrm{SL}}
+\newcommand{\SO}{\mathrm{SO}}
+\newcommand{\Sp}{\mathrm{Sp}}
+\newcommand{\cusp}{\mathrm{cusp}}
+\newcommand{\disc}{\mathrm{disc}}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\LL}{\mathcal L}
+\newcommand{\bC}{\mathcal C}
+\newcommand{\U}{\mathbb U}
+\newcommand{\Spec}{\operatorname{Spec}}
+\newcommand{\Hom}{\operatorname{Hom}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\rank}{\operatorname{rk}}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\cO}{\mathcal O}
+\newcommand{\inv}{^{-1}}
+\newcommand{\mt}{\mathfrak m}
+\newcommand{\Frob}{\operatorname{Frob}}
+\newcommand{\ch}{\operatorname{ch}}
+\newcommand{\Tr}{\operatorname{tr}}
+\newcommand{\vol}{\operatorname{vol}}
+\newcommand{\wh}{\widehat}
+\begin{document}
+\begin{center}
+{\Large\bfseries\color{ink}Integral Hecke operators on the Hodge polygon domain\par}
+\medskip
+{\small\color{teal}A finite test on supercuspidal supports and an application to deformation rings}
+\end{center}
+\authnote{AI-assisted research draft. The proof is submitted for mathematical review. The accompanying Lean statements cover specified algebraic steps.}
+\newcommand{\Wd}{\operatorname{WD}}
+\newcommand{\HT}{\operatorname{HT}}
+\newcommand{\Gal}{\operatorname{Gal}}
+\newcommand{\End}{\operatorname{End}}
+\newcommand{\rec}{\operatorname{rec}}
+\newcommand{\cind}{\operatorname{c\text{-}Ind}}
+\newcommand{\Ind}{\operatorname{Ind}}
+\newcommand{\sm}{\mathrm{sm}}
+\newcommand{\alg}{\mathrm{alg}}
+\newcommand{\cH}{\mathcal H}
+\newcommand{\cD}{\mathcal D}
+\newcommand{\cM}{\mathcal M}
+\newcommand{\cV}{\mathcal V}
+\newcommand{\cP}{\mathcal P}
+\newcommand{\ov}{\overline}
+\newcommand{\gr}{\operatorname{gr}}
+\newcommand{\unr}{\operatorname{unr}}
+\newcommand{\diagb}{\operatorname{diag}}
+\newcommand{\Nm}{\operatorname{N}}
+\newcommand{\ord}{\operatorname{ord}}
+
+\begin{abstract}
+We give a proposed proof of the integrality prediction in Remark 4.21 of Caraiani, Emerton, Gee, Geraghty, Pa\v{s}k\=unas and Shin. The argument works with arbitrary supercuspidal supports, including wildly ramified ones. We characterize a polygon domain in an unramified character torus by boundedness of integral Hecke actions. On this domain every finite space of compact type maps has a lattice stable under all integral Hecke operators. Conversely, finitely many operators at a single sufficiently small principal congruence subgroup detect the domain. At its vertices an ordering of the inducing factors gives an invariant norm by parabolic induction. Applying this construction at Gauss valuations gives bounds at every point, including reducibility loci. The test characteristic coefficients also recover the ring of bounded Laurent polynomials by finite integral closure. For potentially semistable families the argument also controls the integral Bernstein centre whenever the corresponding rational interpolation map is given.
+\end{abstract}
+
+\section{The domain and the assertions}\label{theorems}
+Let $F/\Q_p$ be finite, with ramification index $e$, residue degree $f$, residue cardinality $q=p^f$, uniformizer $\varpi$ and $\OO_F$ its ring of integers. Use $v(p)=1$ and $|b|_p=p^{-v(b)}$ on the coefficient field. The local field absolute value is $|\varpi|_F=q^{-1}$. We work over a sufficiently large finite extension $E/\Q_p$ with integers $\OO$, allowing finite enlargement. Include a square root of $q$ and all embeddings of $F$. Write $G=\GL_n(F)$, $K=\GL_n(\OO_F)$. Use geometric Frobenius in reciprocity and Hodge--Tate weight $-1$ for the cyclotomic character.
+
+Fix strictly increasing labelled integers $h_{\tau,1},\ldots,h_{\tau,n}$ for every $\tau:F\to E$. Put
+\[
+ h_k=\frac{1}{ef}\sum_\tau h_{\tau,k},\qquad
+ H(D)=\sum_{k=1}^{D}h_k,\qquad H(0)=0.
+\]
+Let $W$ be the irreducible algebraic representation of the restriction of scalars, evaluated on $G$, with dominant highest weights for the upper Borel
+\begin{equation}\label{dual}
+                \xi_{\tau,k}=k-1-h_{\tau,k}.
+\end{equation}
+Thus if $h_{\tau,k}=a_{\tau,n+1-k}+k-1$, $W$ is the dual of the highest weight representation for $a$. This is the convention of \cite[\S1.8]{CEG}.
+
+Take smooth absolutely irreducible supercuspidals $\sigma_i$ of $\GL_{d_i}(F)$ for $1\le i\le r$, with $\sum_i d_i=n$. Write $\omega_i$ for their central characters. For $z=(z_i)\in(\ov E^\times)^r$ twist each factor by $\unr(z_i)\circ\det$, where $\unr(z_i)(\varpi)=z_i$. Denote the twisted factor by $\sigma_{i,z_i}$. Let $I(z)$ be the full normalized induction for a fixed ordering, using the corresponding upper block parabolic. Our convention for normalized induction uses the left transformation law $\delta_P^{1/2}\sigma_M$ and right translations.
+
+The arithmetic masses are
+\begin{equation}\label{mass}
+    x_i(z)=\frac{v(\omega_i(\varpi))+d_i v(z_i)}{f}
+                       +\frac{d_i(n-1)}{2}.
+\end{equation}
+Thus $f x_i$ is the valuation of the determinant on geometric Frobenius in the Weil block
+$\rec(\sigma_{i,z_i})\otimes|\cdot|_F^{(1-n)/2}$. The shift uses the full rank $n$. For $S\subset\{1,\ldots,r\}$ write $d_S=\sum_{i\in S}d_i$. Define $\cD$ by
+\begin{equation}\label{poly}
+      \sum_{i\in S}x_i(z)\ \ge\ H(d_S)\quad\text{for every }S,
+               \qquad \sum_i x_i(z)=H(n).
+\end{equation}
+
+For a compact open $J\subset K$ let $\tau_0$ be a smooth finite-dimensional representation of $J$, and let $L$ be any $J$-stable $\OO$-lattice in $W\otimes\tau_0$. Take the algebra of integral endomorphisms
+\[
+ \cH(L)=\End_{\OO[G]}(\cind_J^G L),\qquad
+ \cM(z)=\Hom_J(W\otimes\tau_0,W\otimes I(z)).
+\]
+Here compact induction is the algebraic compact induction on the discrete coset set, with coefficients carrying the given action. Use Frobenius reciprocity and precomposition for the right action on $\cM(z)$, extending scalars to a field of definition of $z$. No commutativity is required.
+
+\begin{thm}[Hecke criterion]\label{main}
+The following conditions on $z$ are equivalent.
+\begin{enumerate}
+\item $z\in\cD$.
+\item For every choice of $J,\tau_0,L$ as above there is a lattice in $\cM(z)$ stable under all of $\cH(L)$.
+\item For every such choice, every element of $\cH(L)$ acts with integral characteristic polynomial.
+\item At the single level $J=1+\varpi^m M_n(\OO_F)$ and with $L$ an algebraic weight lattice in $W$, the $n+1$ operators in Section~\ref{converse} have integral characteristic polynomials. Here $m\ge1$ can be any integer sufficiently large that every $\sigma_i$ has nonzero invariants under $1+\varpi^m M_{d_i}(\OO_F)$.
+\end{enumerate}
+For fixed $J,\tau_0,L$ and a fixed compact model basis, the entries of the matrices of all integral operators have a common bound on $\cD$, independent of the operator and of $z$. Their characteristic polynomial coefficients have bound one. These assertions hold for any fixed ordering of the inducing data.
+\end{thm}
+
+\begin{thm}[Integral interpolation]\label{interp}
+Use the locally algebraic type $\sigma=W\otimes\sigma(\tau)$ of \cite[\S4]{CEG} for any inertial type $\tau$, and a $K$-stable lattice $\sigma^\circ$. For the reduced flat potentially crystalline lifting ring $R$ of this type and the interpolation map of \cite[Theorem 4.1]{CEG},
+\[
+     \eta\bigl(\cH(\sigma^\circ)\bigr)
+                    \ \subset\ \ov R^{\,R[1/p]},
+\]
+where the right side denotes integral closure in the indicated generic fibre. In particular one obtains the containment predicted in \cite[Remark 4.21]{CEG} on all components, without an automorphy assumption on the components.
+
+More generally, take a reduced flat potentially semistable lifting ring of fixed regular labelled weights and inertial type, with a Bernstein centre interpolation map having the pointwise property in \cite[Theorem 5.5]{Hev}. A central element acting integrally on a compact type as above which occurs generically in the full inducing family also maps to this integral closure. The image of the whole integral subalgebra generates a finite algebra over $R$.
+\end{thm}
+
+In the second statement the centre acts through the smooth factor under untwisting by $W$. The occurrence condition and the meaning of integral action are made explicit in Section~\ref{rings}. The assertion is about integral closure. Direct containment in $R$ follows when $R$ is normal.
+
+\paragraph{Scope.}
+In the crystalline spherical case the integral bound was already noted in \cite[Remark 4.13]{CEG}. Their Proposition 4.12 gives a bound depending on the rational operator in the general case. See also \cite[Remark 5.6]{Hev} and the discussion of integral interpolation for generic tame types in \cite{Lee}. The question here is a bound of one for every integral operator, regardless of the chosen lattice. The proof uses no conjecture on invariant norms. It constructs such norms on the full locally algebraic induction at the vertices and controls finite Hecke actions in the interior. The latter conclusion alone does not establish the invariant norm conjecture of \cite{BS} for interior points.
+
+\section{The finite list of valuations}\label{vertices}
+For any ordering $i_1,\ldots,i_r$ put $D_j=\sum_{k\le j}d_{i_k}$ with $D_0=0$. Mark the mass vector
+\begin{equation}\label{mark}
+              y_{i_j}=H(D_j)-H(D_{j-1}).
+\end{equation}
+Every such vector satisfies \eqref{poly}. Indeed selecting whole intervals in the increasing list $h_1,\ldots,h_n$ has sum at least that of the first entries of the same total length. We refer to these vectors as vertices. Equality in the successive prefix inequalities determines this vector uniquely, so it is an extreme point.
+
+Write $Z_i$ for independent variables. At a vertex $y$ let $b_i$ be determined by \eqref{mass} with $v(z_i)$ replaced by $b_i$ and $x_i=y_i$. On Laurent polynomials use the Gauss valuation
+\[
+ v_y\left(\sum_m a_m Z^m\right)=
+             \min_{a_m\ne0}\left(v(a_m)+\sum_i m_i b_i\right).
+\]
+The value on zero is $+\infty$. One may enlarge $E$ to contain elements $c_i$ of valuations $b_i$. Then $Z_i=c_i T_i$ with the $T_i$ of value zero and algebraically independent residues. Multiplicativity follows by reducing a product of two polynomials of Gauss value zero over the residue field. This gives a valuation on $E(Z_1,\ldots,Z_r)$. Denote by $C_y$ a completed algebraic closure for an extension of this valuation.
+
+\begin{lem}[A maximum principle]\label{gauss}
+If $A\in E[Z_1^{\pm1},\ldots,Z_r^{\pm1}]$ satisfies $v_y(A)\ge B$ at every vertex, then $v(A(z))\ge B$ for every $z\in\cD$.
+\end{lem}
+\begin{proof}
+For one term $a_m Z^m$ its value as a function of the masses is
+\[
+               a+\sum_i c'_i x_i,\qquad c'_i=fm_i/d_i
+\]
+with $a$ a constant. Reorder the indices so that $c'_{i_j}$ decrease weakly and use the vertex \eqref{mark} for that ordering. Put $P_j=\sum_{k\le j}(x_{i_k}-y_{i_k})$. All $P_j\ge0$ and $P_r=0$. Thus
+\[
+ \sum_i c'_i(x_i-y_i)=
+   \sum_{j<r}(c'_{i_j}-c'_{i_{j+1}})P_j+c'_{i_r}P_r\ge0 .
+\]
+This works also for negative exponents. Each monomial has value at least $B$ at its minimizing vertex by the definition of the Gauss valuation. The ultrametric inequality proves the claim.
+\end{proof}
+
+An equivalent way to detect the Gauss value is to divide by a scalar of that valuation after the substitution $Z_i=c_i T_i$ and reduce. A nonzero Laurent polynomial over the algebraic closure of the residue field cannot vanish on the whole torus, or even on any nonempty open subset of it. One can avoid finitely many additional nonzero leading polynomials at once. This observation permits finite-extension tests with unrestricted residue degree. We use the Gauss field itself to make one change of basis valid for the entire integral Hecke algebra.
+
+\section{An invariant norm for an ordered induction}\label{norm}
+Fix a vertex and use the \emph{reverse} of the ordering in \eqref{mark} to form the parabolic $P=MN$. For a block of size $d=d_i$ preceded by $a$ entries of the $n$-dimensional standard space, the assigned mass is
+\[
+                y_i=\sum_{k=n-a-d+1}^{n-a}h_k .
+\]
+We will show that over $C_y$ the representation $W\otimes I_P(Z)$ has a $G$-invariant non-archimedean norm. The same construction works over finite extensions for specializations with these masses and this ordering.
+
+\paragraph{The central calculation.}
+The algebraic coinvariants $W_N$ for the upper unipotent radical are irreducible on the Levi. The highest weights for the given block are
+\[
+          \bigl(\xi_{\tau,n-a-d+1},\ldots,\xi_{\tau,n-a}\bigr)_\tau.
+\]
+Indeed dualize the highest weight description of the $N$-invariants of $W^\vee$, which keep the highest weight on the consecutive Levi blocks. One may compute algebraic coinvariants here because $N(F)$ is Zariski dense in the restriction of scalars. Denote this block factor of $W_N$ by $W_i$.
+
+Put $\Sigma=\bigotimes_i\sigma_{i,Z_i}$. Evaluate the central character of $\delta_P^{1/2}\Sigma\otimes W_N$ on $\varpi$ in the scalar subgroup of block $i$. The contributions to the valuation divided by $f$ are
+\[
+\begin{array}{rl}
+ \Sigma:& x_i-d(n-1)/2,\\
+ \delta_P^{1/2}:& -d(n-d-2a)/2,\\
+ W_N:& d\bigl(n-a-(d+1)/2\bigr)-
+                   \displaystyle\sum_{k=n-a-d+1}^{n-a}h_k .
+\end{array}
+\]
+The last line follows from $v(\tau(\varpi))=1/e$ and \eqref{dual}. For the middle line count the upper off-diagonal entries after and before the block. Their sum with the first and last lines is exactly $x_i-y_i=0$. Units act with absolute value one. This is the reason for reversing the order of the blocks.
+
+\begin{lem}\label{super}
+Let $S$ be a smooth supercuspidal of $\GL_d(F)$ and $V$ a finite-dimensional algebraic representation. Over a complete non-archimedean coefficient field in which they are defined, assume the central character of $S\otimes V$ has absolute value one. Then $S\otimes V$ admits an invariant norm.
+\end{lem}
+\begin{proof}
+Take a nonzero smooth linear functional $\ell$ on $S$ and any norm on $V$. For $w=\sum_j s_j\otimes v_j$ put
+\[
+           \|w\|=\sup_{g\in\GL_d(F)}
+               \left\|\sum_j\ell(g s_j)\,g v_j\right\|_V.
+\]
+Smooth supercuspidal matrix coefficients have compact support modulo the center. The norm of the displayed function is unchanged by the center and is bounded on compact subsets. The translates of $\ell$ separate points of $S$ by irreducibility. Removing the invertible $g$ on $V$ and testing the coordinates of $V$ shows that the seminorm has zero kernel. Translation gives invariance. The proof also works after scalar extension and unramified twisting. For a product of groups one can use the same formula with the tensor of the functionals, since the translates separate the algebraic tensor product. This is the supercuspidal case of the norm phenomenon in \cite{Sor}.
+\end{proof}
+
+\begin{prop}\label{vertexnorm}
+The locally algebraic induction $W\otimes I_P(Z)$ over $C_y$ admits an invariant norm for the ordering specified above.
+\end{prop}
+\begin{proof}
+Give $\delta_P^{1/2}\Sigma\otimes W_N$ the invariant norm of Lemma~\ref{super}, using the central calculation. For the smooth induction write its vectors as functions $u$ with $u(mng)=\delta_P^{1/2}(m)\Sigma(m)u(g)$. There is a $G$-map into functions on $G$ with the analogous transformation law for $\delta_P^{1/2}\Sigma\otimes W_N$ given by
+\begin{equation}\label{map}
+              u\otimes w\longmapsto
+                  \bigl[g\mapsto u(g)\otimes\operatorname{pr}_N(gw)\bigr].
+\end{equation}
+The covariance follows from passage to coinvariants. Evaluate the target with the supremum norm over $G$. This is finite on the image because $G=PK$ and the norm on the fibre is invariant under the Levi. The resulting seminorm is invariant for the right translations.
+
+For injectivity suppose a sum maps to zero. Fix $g_0$ and a neighborhood on which all the finitely many smooth functions $u_j$ are constant. The vector $\sum_j u_j(g_0)\otimes w_j$ is killed by every $1\otimes\operatorname{pr}_N g$ for $g$ in that neighborhood. These are algebraic equations on the restriction of scalars of $\GL_n$. The neighborhood is Zariski dense, as is seen on affine matrix coordinates over $\Q_p$. Thus all translates of the projection kill the vector. Their joint kernel on $W$ is an invariant proper subspace and is zero by irreducibility. It follows that the vector at $g_0$ is zero. This holds for every $g_0$, proving injectivity and the proposition.
+\end{proof}
+
+\section{Simultaneous bounds on the Hecke actions}\label{actions}
+We prove the forward direction of Theorem~\ref{main}. Fix any ordering for the initial compact model. We use geometric points of the ordered torus, before quotienting by self-twists or permutations.
+
+\begin{lem}\label{compact}
+There is a fixed finite-dimensional model for $\cM(z)$ in which the matrix entries of each $T\in\cH(L)$ are Laurent polynomials in $z$. The characteristic polynomial of each such matrix is independent of the ordering of the supercuspidal data, permuting the variables with the data.
+\end{lem}
+\begin{proof}
+For any $J$-map on $W\otimes\tau_0$ the images of a basis involve only a finite-dimensional space of smooth vectors in the induction. A common open subgroup of $J$ fixes those smooth vectors and $\tau_0$. This subgroup is Zariski dense for the algebraic factor, so Schur's lemma gives
+\[
+              \cM(z)=\Hom_J(\tau_0,I(z)).
+\]
+The isomorphism is tensoring by $1_W$. The restriction of the smooth induction to $K$ is the compact model on $K$ induced from $P\cap K$, independent of all unramified twists. The indicated Hom space is finite-dimensional by admissibility, and commutes with extension of coefficients. More concretely, choose an open normal subgroup of $J$ fixing $\tau_0$. Its fixed vectors in the induction are obtained by finitely many evaluations on $K$, with values in fixed spaces for open compact subgroups of the inducing factors. The resulting spaces and the finite quotient equivariance equations are defined over the original field.
+
+Use the notation $[g,w]=g[1,w]$ for a generator of compact induction, so $[gj,w]=[g,jw]$ for $j\in J$. For $T\in\cH(L)$ write
+\[
+                 T[1,w]=\sum_{gJ}[g,A_g w]
+\]
+with fixed representatives, finite support and $A_g\in\End_{\OO}(L)$. On the Hom space this acts by
+\begin{equation}\label{coset}
+            (u\cdot T)(w)=\sum_{gJ}(W\otimes I(z))(g)\,u(A_g w).
+\end{equation}
+Each evaluation in the compact picture uses only finitely many fixed decompositions $kg=pk'$ with $p\in P,\ k'\in K$. Its dependence on $z$ is via Laurent monomials in the unramified characters evaluated on the determinants of the blocks of $p$. Thus the entries are Laurent polynomials. This remains true in a basis of the Hom space since the coordinate extraction uses fixed linear functionals.
+
+Over an algebraic closure of $E(Z_1,\ldots,Z_r)$ all the ordered normalized inductions are irreducible and isomorphic. Indeed no two twisted factors can be related by the norm or its inverse, by the independence of the variables and comparison of central characters. Use the usual irreducibility and permutation results for unlinked supercuspidal segments \cite{Ze}. These smooth characteristic-zero statements apply over the indicated field by scalar transport. They can also be applied over $\C$ following a field isomorphism, since the algebraic closures here have the same transcendence degree and characteristic. Tensoring with $W$ and taking Hom gives an intertwiner for the entire Hecke algebra. The characteristic polynomials therefore agree over that field. Their coefficients already lie in the Laurent ring, which injects into the field. This proves the identity for every specialization, including points with reducible induction.
+\end{proof}
+
+\begin{prop}\label{uniform}
+In the fixed compact model the entries of the integral Hecke actions are uniformly bounded on $\cD$, and their characteristic polynomial coefficients have absolute value at most one there.
+\end{prop}
+\begin{proof}
+At one vertex pass to $C_y$. After reordering as in Proposition~\ref{vertexnorm}, the locally algebraic induction has an invariant norm. By Lemma~\ref{compact} and its proof, over the Gauss field the initial and reordered inductions are isomorphic after scalar extension. In detail the algebraic closure of the rational function field used in that proof embeds in $C_y$ over the rational function field, and the inducing models commute with this extension. Transport the norm to the initial order. This uses a single isomorphism at the vertex. Its norm need not be controlled as an operator between any two previously chosen infinite-dimensional norms.
+
+Give $\cM(Z)$ over $C_y$ the norm
+\[
+                        \|u\|_L=\sup_{w\in L}\|u(w)\|.
+\]
+It is the maximum over an $\OO$-basis of $L$ and is a norm on the finite-dimensional space of maps. Since the $A_g$ in \eqref{coset} preserve $L$, the ultrametric inequality gives $\|u\cdot T\|_L\le\|u\|_L$ for every $T\in\cH(L)$. There is no factor from the index of the double coset. By equivalence of norms on finite-dimensional spaces over complete valued fields, the absolute values of all matrix entries in the initial basis are bounded by a common constant $C(y,J,L)$ at this Gauss valuation. Every eigenvalue has absolute value at most one, by applying the norm inequality to an eigenvector over $C_y$. Equivalently one can test powers and use the spectral radius in finite dimension. Thus all characteristic polynomial coefficients have bound one.
+
+Apply Lemma~\ref{gauss} to each entry using the maximum of the finitely many constants, and to each characteristic coefficient with bound one. This proves both bounds. A generic intertwiner is never specialized at a pole.
+\end{proof}
+
+For a finite-extension point fix the lattice $L_0$ given by the chosen compact model basis of $\cM(z)$. If $\pi_E$ is a coefficient uniformizer, the uniform bound gives an integer $b\ge0$ such that
+\[
+                   L_0\ \subset\ \sum_{T\in\cH(L)}L_0 T\
+                                     \subset\ \pi_E^{-b} L_0.
+\]
+The middle module is a lattice since the valuation ring at the point is Noetherian. It is stable by multiplication of the integral operators, including in the noncommutative case. This proves (1) implies (2). In a basis of the stable lattice all the characteristic polynomials are integral, proving (2) implies (3).
+
+\section{The converse at one level}\label{converse}
+Set $J=1+\varpi^m M_n(\OO_F)$ with $m$ as in Theorem~\ref{main}, and use a product of algebraic lattices with their weight decompositions for $L\subset W$. For $1\le D\le n$ define
+\[
+ t_D=\diag(\varpi I_D,I_{n-D}),\qquad
+ c_D=\prod_\tau \tau(\varpi)^{\sum_{k=1}^D\xi_{\tau,k}} .
+\]
+Define the operator $T_D$ by
+\begin{equation}\label{operator}
+             [1,w]\longmapsto
+       \sum_{gJ\in Jt_DJ/J}[g,c_D W(g^{-1})w].
+\end{equation}
+The right side is independent of the representatives and $J$-equivariant in $w$, hence gives a $G$-endomorphism. It is integral. In fact the largest sum of a weight on the first $D$ coordinates is the sum of the first $D$ highest weight entries at each label. This follows from dominance. Consequently $c_D W(t_D^{-1})$ preserves $L$ and the same holds throughout the double coset. For $D=n$ it is the identity on the fibre, so $T_n$ is an invertible central translation. Use $T_1,\ldots,T_n,T_n^{-1}$ as the tests.
+
+Under the Hom identification with $I(z)^J$ the operation \eqref{operator} becomes
+\[
+                              c_D\sum_{gJ} I(z)(g)
+\]
+by cancellation of the two algebraic actions. Fix a nonempty subset $S$ and take $D=d_S$. For the characteristic polynomial of $T_D$ we may use an ordering putting exactly the factors from $S$ first by Lemma~\ref{compact}. Evaluation at $1$ on $I(z)^J$ surjects onto the invariants of the inducing representation under $M\cap J$. Indeed a fixed vector defines a function supported on $PJ$, by the induction rule. This space is nonzero by the choice of $m$.
+
+Choose representatives $g=ut_D$ for $Jt_DJ/J$, where $u$ has identity diagonal blocks and its upper right $D$ by $n-D$ rectangle has entries in $\varpi^m\OO_F$ taken modulo $\varpi^{m+1}$. These give representatives for $J/(J\cap t_DJt_D^{-1})$ before multiplying by $t_D$, since the only additional divisibility condition is on that rectangle. In detail one can clear the upper right block by left multiplication with such a unipotent, using invertibility of the bottom right block modulo $\varpi$. There are $q^{D(n-D)}$ terms, all with $u\in N$. Thus the operator at evaluation is scalar, with value
+\[
+          c_D q^{D(n-D)}
+                    q^{-D(n-D)/2}\prod_{i\in S}\omega_i(\varpi)z_i^{d_i}.
+\]
+This is an eigenvalue because it acts on a nonzero quotient. Its valuation divided by $f$ is
+\begin{align*}
+ &\frac{D(D-1)}2-H(D)+\frac{D(n-D)}2+
+                   \sum_{i\in S}x_i-\frac{D(n-1)}2\\
+ &\hspace{4em}=\sum_{i\in S}x_i-H(D).
+\end{align*}
+An integral characteristic polynomial forces this value to be nonnegative. For $D=n$ the inverse test also gives the opposite inequality. This proves (4) implies (1), and (3) implies (4) by specialization of the choices. Theorem~\ref{main} follows.
+
+\section{From weak admissibility to the domain}\label{newton}
+Let $r_F$ be a potentially semistable representation with the regular labelled weights used above. Use the covariant convention for filtered periods, with $N\varphi=p\varphi N$ and the filtration jumps of the cyclotomic character equal to $-1$. Forget monodromy in $\Wd(r_F)$ and semisimplify, writing the result as a sum of irreducible Weil representations $\rho_i$. The local Langlands supercuspidal support in the arithmetic normalization is described by
+\begin{equation}\label{support}
+              \rho_i=\rec(\sigma_{i,z_i})|\cdot|_F^{(1-n)/2}.
+\end{equation}
+In particular the same description works with a nontrivial monodromy operator, by using the entire Weil support of each segment. We recall the polygon argument in this convention, compare \cite[\S\S3--5]{BS}.
+
+\begin{lem}\label{wa}
+The masses in \eqref{support} satisfy \eqref{poly}.
+\end{lem}
+\begin{proof}
+Each irreducible Weil representation has all Frobenius slopes equal. Inertia has finite image, and a power of Frobenius centralizing it is central in the image of the Weil group, hence scalar. Order the slopes of the full Weil part as $s_1\le\cdots\le s_n$, dividing valuations by $f$. In this list each $\rho_i$ contributes $d_i$ copies of $x_i/d_i$.
+
+Pass to a finite Galois extension $F'/F$ over which the representation is semistable, killing also the finite inertia of the Weil part, and enlarge coefficients. If $f'$ denotes the residue degree of $F'$ over $\Q_p$, the eigenvalues of the linear power $\varphi^{f'}$ on a coefficient component of the period module have valuations $f's_j$. Indeed the Weil parameter restricts to the one over $F'$. A Frobenius there is a lift of a residue-degree power, possibly times inertia. Taking further powers to centralize and kill the finite inertia contributions shows that normalized valuations do not change. The conjugate coefficient components are permuted by $\varphi$.
+
+At any break $s_D<s_{D+1}$ the sum of the lowest $D$ generalized slope spaces in each component gives a $\varphi$-stable subobject. It is $N$-stable as well, since $\varphi^{f'}N=p^{-f'}N\varphi^{f'}$ and $N$ decreases slopes by one. At each embedding the induced filtration on a $D$-dimensional subspace has sum of jumps at least the sum of the lowest $D$ jumps of the ambient filtration, by injectivity on associated graded spaces. After averaging, this is $H(D)$, since each label of $F$ occurs equally often after restriction. Weak admissibility gives
+\[
+          H(D)\le \sum_{j\le D}s_j
+\]
+at every break and equality at $n$. In this normalization the Newton number is the valuation of the determinant of $\varphi^{f'}$ divided by $f'$, and the Hodge number is the average over embeddings. On an interval of equal slopes the Newton polygon is linear and the Hodge polygon is convex. The bound therefore holds at every integer rank. The sum over any $d_S$ slopes is at least the initial sum of that length. This gives \eqref{poly}.
+\end{proof}
+
+The argument makes no claim that the subspace for an arbitrary subset of the supercuspidal support is itself $N$-stable. Applying weak admissibility directly to every such subset would be unjustified.
+
+\section{The integral centre and the lifting ring}\label{rings}
+
+\begin{lem}[A bounded function]\label{bounded}
+Let $R$ be a reduced, complete Noetherian local $\OO$-algebra, flat over $\OO$ with finite residue field. If $u\in R[1/p]$ maps to elements of nonnegative valuation under all local maps $R\to\OO_{E'}$ for finite extensions $E'/E$, then $u$ is integral over $R$.
+\end{lem}
+\begin{proof}
+Pass to each minimal prime. All are horizontal by flatness, and the product of monic equations obtained on the domains gives one on $R$. In the domain case include a coefficient uniformizer $\pi$ in a system of parameters and take the finite injection
+\[
+                  S=\OO[[X_1,\ldots,X_b]]\longrightarrow R
+\]
+given by the remaining parameters. Finiteness follows by completeness and finiteness of the quotient by the parameter ideal, using successive approximation with lifts of a finite set of generators. Dimensions force injectivity. Let $P$ be the characteristic polynomial of multiplication by $u$ over $\operatorname{Frac}S$ in $\operatorname{Frac}R$. Its coefficients lie in $S[1/p]$ by integrality over that normal ring.
+
+Choose $0\ne a\in S$ so that $R[1/a]$ is free over $S[1/a]$. At a specialization of the variables to elements of positive valuation with $a$ nonzero, the roots of the specialized characteristic polynomial are the values of $u$ in the points of the finite generic fibre over this specialization, with multiplicities. These points give local maps to finite extension valuation rings. Indeed the images of elements of $R$ are integral there by finiteness, and reduction lies over the closed point of $S$, hence at the unique closed point of $R$. All the specialized coefficients of $P$ are therefore integral.
+
+For completeness a power series in $S[1/p]$ with one nonintegral coefficient cannot have this property. Factor out its minimum coefficient valuation. Among terms attaining that minimum take the least total degree $d$. Substitute $X_i=t u_i$ with $u_i$ units and $v(t)>0$ sufficiently small and rational. The terms of the indicated valuation and degree dominate the others if their leading form is nonzero at the residues of the $u_i$. Arrange this also for the leading form obtained from $a$, using a finite extension of the residue field. This avoids $a=0$ and keeps the valuation of the original series negative. The case of no variables is immediate. Thus $P\in S[T]$, as required.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{interp}]
+First take a potentially crystalline point of the lifting ring and the corresponding smooth representation $\pi_x$ under arithmetic normalization. By \cite[Theorem 3.7]{CEG}, the smooth type $\sigma(\tau)$ occurs in it with multiplicity one. The smooth representation is a constituent of the full induction of its supercuspidal support. On a compact group in smooth characteristic zero the functor of maps from the finite-dimensional smooth type is exact. This follows by averaging a lift over a finite quotient on the vectors involved. After tensoring with $W$ the same exactness on this class follows from the Hom identification in Lemma~\ref{compact}. The maps are equivariant for precomposition by the integral endomorphisms. Hence the Hecke eigenvalue on the type of $\pi_x$ is among the eigenvalues on the full inducing family.
+
+Lemma~\ref{wa} and Theorem~\ref{main} show that this eigenvalue is integral for every integral Hecke element. The characteristic-zero interpolation map \cite[Theorem 4.1]{CEG} has precisely this value at the point, including the determinant shift in \eqref{support}. Apply Lemma~\ref{bounded} to its image. One may enlarge coefficients to do the pointwise tests, since the test is on all finite extensions.
+
+For the more general assertion let $\Omega$ be the Bernstein component determined by the inertial support. Under the usual description of its centre by regular functions of supercuspidal support, a central element $z_\Omega$ gives a Laurent polynomial on the ordered unramified character torus. By integral action on a compact type we mean that its action after tensoring with the identity of $W$ is given by an element of $\cH(L)$ after extending scalars, or equivalently that the corresponding endomorphism of compact induction preserves its integral lattice. This includes the intersection defining the integral centre in \cite[\S5.3]{Hev}, with the dual algebraic coefficient as in \eqref{dual}.
+
+Take a type with $\cM(Z)\ne0$ on the generic family. On this family the said operator is the scalar $z_\Omega(Z)$. Its compact model matrix has Laurent entries. The scalar identity therefore holds at every specialization by equality in the Laurent ring. The space remains nonzero by the fixed compact model. Theorem~\ref{main} bounds the scalar by one at every point of $\cD$. In particular this applies to the support of the given Galois parameter by Lemma~\ref{wa}, regardless of its monodromy. For a type selected to detect a smaller monodromy stratum, occurrence in one irreducible subquotient suffices for the generic family test by the same compact exactness argument. The pointwise interpolation in \cite[Theorem 5.5]{Hev} and Lemma~\ref{bounded} give the conclusion.
+
+Finally $R$ is excellent, so its normalization in its total ring of fractions is finite. The integral closure inside $R[1/p]$ is an $R$-submodule of this finite module. Thus adjoining the images of all the integral operators still gives a finite $R$-algebra. No finite generation hypothesis on the integral Hecke algebra was used.
+\end{proof}
+
+\section{A finite algebra for the entire domain}\label{order}
+
+One can recover a ring of integral functions from the same $n+1$ tests. Write
+\[
+ A=E[Z_1^{\pm1},\ldots,Z_r^{\pm1}],\qquad
+ B=\{u\in A:v_y(u)\ge0\text{ at each vertex }y\}.
+\]
+By Lemma~\ref{gauss} and the unit specializations following it, $B$ consists exactly of the Laurent polynomials bounded by one on $\cD$, testing points over all finite coefficient extensions. It is a normal domain, since it is the intersection of $A$ with the indicated valuation rings in $\operatorname{Frac}A$. Let $A_0\subset B$ be the $\OO$-algebra generated by the characteristic coefficients of the $n+1$ tests in Theorem~\ref{main}(4). Use one sufficiently large principal level and one ordering throughout.
+
+\begin{thm}\label{finite}
+The integral closure of $A_0$ in $\operatorname{Frac}A$ is $B$, and $B$ is finite as an $A_0$-module. For arbitrary fixed $J,\tau_0,L$, the compact model over $A$ admits a finite torsion-free $B$-module spanning it after inverting $p$, stable under all integral operators.
+\end{thm}
+\begin{proof}
+For each nonempty subset $S$ the calculation in Section~\ref{converse} gives the Laurent monomial
+\[
+ U_S=c_{d_S}q^{d_S(n-d_S)/2}
+                    \prod_{i\in S}\omega_i(\varpi) Z_i^{d_i}.
+\]
+It is a root of the universal characteristic polynomial of $T_{d_S}$ over $A$. This follows by the same evaluation calculation over the rational function field and the identity of characteristic polynomials under reordering. For the full set $I$ we have also $U_I^{-1}$ from the last test. These monomials are integral over $A_0$, so adjoining them gives a finite algebra $A_1$ between $A_0$ and $B$.
+
+We describe finite $A_1$-module generators of $B$. Its membership condition is termwise by the Gauss formula. For a monomial $aZ^m$ in $B$, order the ratios $r_j=m_{i_j}/d_{i_j}$ weakly decreasingly. For the prefixes $S_j=\{i_1,\ldots,i_j\}$ put $b_j=r_j-r_{j+1}$ for $j<r$, and $b_r=r_r$. The exponent vector is
+\[
+                 m=\sum_{j=1}^r b_j u_j,\qquad
+           (u_j)_i=d_i\mathbf 1_{i\in S_j}.
+\]
+Divide $aZ^m$ by $\prod_j U_{S_j}^{\lfloor b_j\rfloor}$. Only the last power can be negative. At the vertex $y$ in the same order every $U_{S_j}$ has valuation zero. The remaining monomial has exponents $\sum_j (b_j-\lfloor b_j\rfloor)u_j$, so its ratios are still in the prescribed order. By the minimization in Lemma~\ref{gauss} its smallest vertex valuation is again at $y$ and hence nonnegative. Its exponent in coordinate $i$ is an integer in $[0,rd_i)$.
+
+Only finitely many such exponent vectors exist. For each fixed vector the admissible scalar coefficients form a principal fractional ideal of $\OO$, since the vertex conditions give finitely many lower bounds on the valuation in $E$. Using one generator for each gives the asserted finiteness. As $B[1/p]=A$ by the finite list of Gauss conditions, normality proves the integral closure assertion.
+
+Finally, identify the fixed compact model with $A^l$. Proposition~\ref{uniform}, at the Gauss valuations themselves, provides one $b$ such that
+\[
+             B^l\ \subset\ \sum_{T\in\cH(L)} B^l T\
+                              \subset\ \pi_E^{-b}B^l.
+\]
+The middle module works, since $B$ is Noetherian and the integral operators are closed under multiplication.
+\end{proof}
+
+This calculation takes place over the ordered parameter torus. It does not require a choice of eigenvectors in a family or local freeness of the stable module. In particular the ring obtained by adding the characteristic coefficients for \emph{all} compact types to $A_0$ is still a finite $A_0$-module, by containment in $B$.
+
+\paragraph{A mixed-rank example.}
+Take $(d_1,d_2,d_3)=(2,1,2)$ and $h=(-1,0,2,4,7)$. The prefix values of $H$ are $0,-1,-1,1,5,12$. In the order $(1,2,3)$ the vertex is $(-1,2,11)$ and its invariant norm is constructed for the order $(3,2,1)$. The mass vector $(2,2,8)$ is strictly inside the inequalities for proper nonempty subsets. The vector $(-2,7,7)$ has the correct total and is excluded by $T_2$ since the eigenvalue attached to the first block has valuation $-f$. Adding one to every entry of an admissible mass vector preserves all lower bounds but fails the inverse central test. Thus the total condition matters even at a single fixed level.
+
+\begin{thebibliography}{99}
+\bibitem{BS} C. Breuil and P. Schneider, \href{https://arxiv.org/abs/math/0603499}{First steps towards $p$-adic Langlands functoriality}.
+\bibitem{CEG} A. Caraiani, M. Emerton, T. Gee, D. Geraghty, V. Pa\v{s}k\=unas and S. W. Shin, \href{https://arxiv.org/abs/1310.0831v5}{Patching and the $p$-adic local Langlands correspondence}, version 5.
+\bibitem{Hev} B. Hevesi, \href{https://arxiv.org/abs/2311.13514v2}{Ordinary parts and local-global compatibility at $\ell=p$}, version 2.
+\bibitem{Lee} H. Lee, \href{https://arxiv.org/abs/2402.14011v2}{Spectral mod $p$ Satake isomorphism for $\GL_n$}, version 2.
+\bibitem{Sor} C. M. Sorensen, \href{https://arxiv.org/abs/1106.1427}{A proof of the Breuil--Schneider conjecture in the indecomposable case}.
+\bibitem{Ze} A. V. Zelevinsky, \href{https://www.numdam.org/article/ASENS_1980_4_13_2_165_0.pdf}{Induced representations of reductive $\mathfrak p$-adic groups II. On irreducible representations of $\GL(n)$}, Ann. Sci. \'Ecole Norm. Sup. 13 (1980), 165--210.
+\end{thebibliography}
+\end{document}

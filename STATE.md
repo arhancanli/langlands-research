@@ -1,8 +1,10 @@
-# Langlands status, 01 January 2027, 00:08 Dubai
+# Langlands status, 01 January 2027, 00:28 Dubai
 
 These notes distinguish research proposals from formally replayed results. See [the research scope](PROGRAM.md) and the [arithmetic literature updates](GLOBAL.md).
 
 ## New candidates for review
+
+[Integral Hecke operators on the Hodge polygon domain](claims/20270101-polygon.md) proposes a finite Hecke criterion and a proof of the integral closure prediction in Remark 4.21 of Caraiani et al. It treats arbitrary supercuspidal supports and the finite algebra question for the potentially semistable centre in Hevesi’s Remark 5.6. The bounds in the interior are at fixed level.
 
 [Companions by descent from potential automorphy](claims/20270101-companions.md) proposes descent of a compatible system from a single irreducible cuspidal restriction. It gives an ordinary application at different input primes, canonical generic local parameters and a twisted pole formula. The ordinary argument uses the cited literature independently of the change of weight draft.
 

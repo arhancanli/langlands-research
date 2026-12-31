@@ -1,7 +1,7 @@
 Lean (version 4.35.0, arm64-apple-darwin24.6.0, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)
 56a005855ea17e0b0958f73ec801ae140b0a1679
-Compiled 722 source modules, selected 3221 theorems
-Replaying 90286 declarations from an empty kernel at trust level 0
+Compiled 731 source modules, selected 3256 theorems
+Replaying 90418 declarations from an empty kernel at trust level 0
 Axioms [Classical.choice, Quot.sound, propext]
 PASS QV.Adelic.bounded_index_cover
 PASS QV.Adelic.central_cancel
@@ -1955,6 +1955,41 @@ PASS QV.Pole.solve_pair
 PASS QV.Pole.solve_two
 PASS QV.Pole.split_test
 PASS QV.Pole.test_zero
+PASS QV.Polygon.avoid_open
+PASS QV.Polygon.blocks_feasible
+PASS QV.Polygon.bounded_orbit_lattice
+PASS QV.Polygon.central_balance
+PASS QV.Polygon.central_equality
+PASS QV.Polygon.coefficient_from_lattice
+PASS QV.Polygon.consecutive
+PASS QV.Polygon.detect_coefficient
+PASS QV.Polygon.generic_polynomial
+PASS QV.Polygon.identity_evaluation
+PASS QV.Polygon.integral_coset_sum
+PASS QV.Polygon.later_block
+PASS QV.Polygon.lattice_polynomial
+PASS QV.Polygon.laurent_minimum
+PASS QV.Polygon.mass_succ
+PASS QV.Polygon.negative_minimum_break
+PASS QV.Polygon.nonzero_evaluation
+PASS QV.Polygon.orbit_contains
+PASS QV.Polygon.orbit_stable
+PASS QV.Polygon.polygon_at_every_rank
+PASS QV.Polygon.prefix_vertex
+PASS QV.Polygon.price_minimum
+PASS QV.Polygon.propagate_bound
+PASS QV.Polygon.residue_vanishes
+PASS QV.Polygon.root_integral
+PASS QV.Polygon.slope_subset
+PASS QV.Polygon.smallest_sublist
+PASS QV.Polygon.summation_by_parts
+PASS QV.Polygon.test_exact
+PASS QV.Polygon.test_nonnegative
+PASS QV.Polygon.torus_ext
+PASS QV.Polygon.total_vertex
+PASS QV.Polygon.translate_separates
+PASS QV.Polygon.twist_linear
+PASS QV.Polygon.unitary_vertex
 PASS QV.PrimeTest.change_degree
 PASS QV.PrimeTest.change_nonzero
 PASS QV.PrimeTest.change_value

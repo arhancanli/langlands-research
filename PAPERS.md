@@ -15,6 +15,8 @@ The prescription paper treats arbitrary fixed number fields and function fields.
 
 ## Number fields
 
+[Integral Hecke operators on the Hodge polygon domain](claims/polygon.pdf) uses a norm at each ordered vertex and Gauss valuations to bound the full integral Hecke action on each compact type. The same $n+1$ tests recover the bounded Laurent ring by finite integral closure.
+
 [Companions by descent from potential automorphy](claims/companions.pdf) uses an orbit count to prove positivity of an integral virtual descent. It treats ordinary inputs at distinct primes and gives a functional equation and a twisted pole formula for systems with a common field of potential automorphy.
 
 [Potential automorphy of regular compatible systems](claims/systems.pdf) gives a simultaneous residual construction and a signed pole count. Its nonordinary lifting input is the change of weight draft. The local conclusions include monodromy for a density-one set of coefficient primes.
@@ -69,6 +71,7 @@ The prescription paper treats arbitrary fixed number fields and function fields.
 
 | Manuscript | Pages | Source | Review | Lean |
 |---|---:|---|---|---|
+| [Integral Hecke operators on the Hodge polygon domain](claims/polygon.pdf) | 11 | [TeX](claims/polygon.tex) | [Guide](claims/20270101-polygon.md) | [Theorems](polygon.roots) |
 | [Companions by descent from potential automorphy](claims/companions.pdf) | 13 | [TeX](claims/companions.tex) | [Guide](claims/20270101-companions.md) | [Theorems](companions.roots) |
 | [Potential automorphy of regular compatible systems](claims/systems.pdf) | 13 | [TeX](claims/systems.tex) | [Guide](claims/20261231-systems.md) | [Theorems](systems.roots) |
 | [Automorphy lifting by change of weight over CM fields](claims/switch.pdf) | 17 | [TeX](claims/switch.tex) | [Guide](claims/20261231-switch.md) | [Theorems](switch.roots) |

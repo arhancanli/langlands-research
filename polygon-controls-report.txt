@@ -1,0 +1,5 @@
+Ordered compositions through rank 6 63
+Vertices with all Levi central cancellations 1956
+Subset valuation identities including inverse 75972
+Exact Laurent minima and finite module remainders 3213
+Negative controls passed for subset, inverse, price order and residue degree
