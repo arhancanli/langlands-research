@@ -1,0 +1,39 @@
+Lean (version 4.35.0, arm64-apple-darwin24.6.0, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)
+56a005855ea17e0b0958f73ec801ae140b0a1679
+Replaying 15563 declarations from an empty kernel at trust level 0
+Axioms [Classical.choice, Quot.sound, propext]
+PASS QV.Equalize.local_cover
+PASS QV.Equalize.cover_along
+PASS QV.Equalize.choose_components
+PASS QV.Equalize.global_special_fibre
+PASS QV.Equalize.prefix_gap
+PASS QV.Equalize.wide_shift
+PASS QV.Equalize.contact_free
+PASS QV.Equalize.separated_blocks
+PASS QV.Equalize.row_probe
+PASS QV.Equalize.row_separates
+PASS QV.Equalize.rank_one_probes
+PASS QV.Equalize.tensor_probes
+PASS QV.Equalize.tensor_spectrum
+PASS QV.Equalize.anticyclotomic_pair
+PASS QV.Equalize.sign_choices
+PASS QV.Equalize.relation_detected
+PASS QV.Equalize.compatible_dimension
+PASS QV.Equalize.fixed_in_ideal
+PASS QV.Equalize.determined_by_residue
+PASS QV.Equalize.fixed_unique
+PASS QV.Equalize.reduce_power_root
+PASS QV.Equalize.cancel_aux
+PASS QV.Equalize.tensor_finite
+PASS QV.Equalize.descend_finite_index
+PASS QV.Equalize.diagonal_preserved
+PASS QV.Equalize.symmetric_tensor
+PASS QV.Equalize.real_norm_diagonal
+PASS QV.Equalize.scalar_injection
+PASS QV.Equalize.detect_lift
+PASS QV.Equalize.exhaust_type
+PASS QV.Equalize.first_generic
+PASS QV.Equalize.count_lengths
+PASS QV.Equalize.same_segments
+PASS QV.Equalize.composite_bound
+PASS QV.Equalize.attain_minimum

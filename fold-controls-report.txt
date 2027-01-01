@@ -1,0 +1,6 @@
+Balanced tensors over all input contact sets through rank 8 1524
+Monomial and tensor span checks passed, including diagonal-only failure
+Characteristic two norm-image and rank-one checks passed
+Compatible local exponents tested, with an excess-valuation control 607
+Unlinked multisets with maximal monodromy ranks 2847
+Linked multisets rejected by a strict rank defect 12656

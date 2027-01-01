@@ -1,8 +1,10 @@
-# Langlands status, 01 January 2027, 00:28 Dubai
+# Langlands status, 01 January 2027, 11:16 Dubai
 
 These notes distinguish research proposals from formally replayed results. See [the research scope](PROGRAM.md) and the [arithmetic literature updates](GLOBAL.md).
 
 ## New candidates for review
+
+[Prescribed semistable components and invariant norms at every prime](claims/20270101-fold.md) proposes a globalization of individual components and an admissible unitary embedding in the generic Breuil–Schneider problem. It gives a shorter argument for odd primes prime to the rank. The all-prime proof uses Gu’s preprint and the reciprocity statement attributed there to an external Lean library. Reducible standard modules remain separate.
 
 [Integral Hecke operators on the Hodge polygon domain](claims/20270101-polygon.md) proposes a finite Hecke criterion and a proof of the integral closure prediction in Remark 4.21 of Caraiani et al. It treats arbitrary supercuspidal supports and the finite algebra question for the potentially semistable centre in Hevesi’s Remark 5.6. The bounds in the interior are at fixed level.
 

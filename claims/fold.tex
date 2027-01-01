@@ -1,0 +1,530 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=29mm,top=27mm,bottom=27mm,headheight=14pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs,xcolor,fancyhdr,microtype,enumitem}
+\definecolor{ink}{HTML}{172940}
+\definecolor{teal}{HTML}{086A68}
+\usepackage[colorlinks=true,linkcolor=teal,urlcolor=teal,citecolor=teal,pdftitle={Prescribed semistable components and invariant norms at every prime},pdfauthor={Research draft}]{hyperref}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\footnotesize\color{teal}\textsc{Langlands research}\enspace / \enspace Local and global lifts}
+\fancyhead[R]{\footnotesize\color{ink}Review draft \enspace 1 January 2027}
+\fancyfoot[L]{\footnotesize\color{ink}Prescribed semistable components and invariant norms at every prime}
+\fancyfoot[R]{\footnotesize\color{ink}\thepage}
+\renewcommand{\headrulewidth}{0.35pt}
+\setlength{\parskip}{3pt}
+\setlength{\parindent}{1em}
+\setlist{itemsep=3pt,topsep=4pt,leftmargin=1.6em}
+\setlength{\emergencystretch}{1.8em}
+\allowdisplaybreaks[2]
+\newtheorem{thm}{Theorem}
+\newtheorem{lem}[thm]{Lemma}
+\newtheorem{cor}[thm]{Corollary}
+\newtheorem{prop}[thm]{Proposition}
+\newcommand{\A}{\mathbb A}
+\newcommand{\C}{\mathbb C}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\OO}{\mathcal O}
+\newcommand{\GL}{\mathrm{GL}}
+\newcommand{\authnote}[1]{{\small\noindent\color{teal}#1\par}}
+\newcommand{\F}{\mathbb F}
+\newcommand{\SL}{\mathrm{SL}}
+\newcommand{\SO}{\mathrm{SO}}
+\newcommand{\Sp}{\mathrm{Sp}}
+\newcommand{\cusp}{\mathrm{cusp}}
+\newcommand{\disc}{\mathrm{disc}}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\LL}{\mathcal L}
+\newcommand{\bC}{\mathcal C}
+\newcommand{\U}{\mathbb U}
+\newcommand{\Spec}{\operatorname{Spec}}
+\newcommand{\Hom}{\operatorname{Hom}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\rank}{\operatorname{rk}}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\cO}{\mathcal O}
+\newcommand{\inv}{^{-1}}
+\newcommand{\mt}{\mathfrak m}
+\newcommand{\Frob}{\operatorname{Frob}}
+\newcommand{\ch}{\operatorname{ch}}
+\newcommand{\Tr}{\operatorname{tr}}
+\newcommand{\vol}{\operatorname{vol}}
+\newcommand{\wh}{\widehat}
+\begin{document}
+\begin{center}
+{\Large\bfseries\color{ink}Prescribed semistable components and invariant norms at every prime\par}
+\medskip
+{\small\color{teal}A comparison by tensor induction and reduction to crystalline supports}
+\end{center}
+\authnote{AI-assisted research draft for critical review. The all-prime argument uses recent preprints and a reciprocity result reported in an external formal library. Its precise dependencies are stated below.}
+\newcommand{\cG}{\mathcal G}
+\newcommand{\cX}{\mathcal X}
+\newcommand{\cA}{\mathcal A}
+\newcommand{\cH}{\mathcal H}
+\newcommand{\cOa}{\mathcal O}
+\newcommand{\Gal}{\operatorname{Gal}}
+\newcommand{\End}{\operatorname{End}}
+\newcommand{\Wd}{\operatorname{WD}}
+\newcommand{\rec}{\operatorname{rec}}
+\newcommand{\diagb}{\operatorname{diag}}
+\newcommand{\Ind}{\operatorname{Ind}}
+\newcommand{\ov}{\overline}
+\newcommand{\red}{\mathrm{red}}
+\newcommand{\cris}{\mathrm{cr}}
+\newcommand{\pst}{\mathrm{pst}}
+\newcommand{\Flag}{\operatorname{Flag}}
+\newcommand{\Supp}{\operatorname{Supp}}
+\newcommand{\sm}{\mathrm{sm}}
+\newcommand{\alg}{\mathrm{alg}}
+\newcommand{\wtild}{\widetilde}
+\newcommand{\ad}{\operatorname{ad}}
+\newcommand{\Art}{\operatorname{Art}}
+\newcommand{\ct}{\operatorname{Ct}}
+\newcommand{\restr}{\operatorname{Res}}
+\newcommand{\eps}{\varepsilon}
+
+\begin{abstract}
+We propose a globalization theorem for local lifting components and an application to the generic case of the Breuil--Schneider conjecture. At a prescribed local residual representation the same polarized global residual representation works for all regular Hodge types, all inertial types and all individual components of the potentially semistable rings. The proof uses two reductions. First, finiteness on crystalline components implies finiteness for potentially semistable lifts by comparing their reduced special fibres in a common framed ring. Second, we tensor two potentially crystalline representations of equal labelled weights by a single monomial representation of dimension two or three. The tensor products have no interior Newton--Hodge contacts, so a component comparison is possible after base change. We give a separate proof of the globalization step at odd primes prime to the rank which avoids the all-prime reciprocity input.
+\end{abstract}
+
+\section{Statements and inputs}\label{intro}
+Let $p$ be a prime, $F/\Q_p$ a finite extension, $n\ge 2$ and
+$\bar r:G_F\to\GL_n(\overline{\F}_p)$ a continuous representation. We use coefficient fields $E/\Q_p$ finite and sufficiently large for the data in question, with integers $\OO$, uniformizer $\pi$ and residue field $k$. We extend coefficients freely. All residual representations are taken in their given isomorphism class, including extension data. Use geometric local reciprocity, let $\eps$ denote the cyclotomic character and use filtration jumps with $\eps$ of jump $-1$.
+
+For strictly increasing labelled integer lists $h_{\tau,1}<\cdots<h_{\tau,n}$ and a finite inertial type $\tau_0$ extending to the Weil group, write
+\[
+ R^\square_{\bar r}(h,\tau_0,\pst)
+\]
+for the reduced flat framed lifting ring for potentially semistable lifts. The inertia condition prescribes the restriction of the Weil representation, allowing monodromy. Use $\cris$ instead of $\pst$ to impose zero monodromy. We use ``component'' to mean a geometric irreducible component of the generic fibre, realized over a finite extension of coefficients. The component quotient of a ring means its flat reduced closure. For the structure, dimension and generic smoothness results we use \cite{Kis,BG,Allen,EG}. In particular a nonempty regular type ring has relative dimension $n^2+[F:\Q_p]\binom n2$ and is equidimensional. A crystalline component is also a component of the corresponding potentially semistable ring by equality of dimensions.
+
+\begin{thm}[Prescribing components]\label{global}
+There exist a totally real field $K$, a CM quadratic extension $L/K$ unramified at finite places, a choice of $\tilde v$ in $L$ for each $v\mid p$ of $K$, an auxiliary split place $v_0\nmid p$ and an odd polarized residual representation $\bar R$ over this pair such that the following hold.
+\begin{enumerate}
+\item Each $v\mid p$ splits in $L$, and $L_{\tilde v}=K_v\simeq F$. The local residual representation there is $\bar r$. The matrix representation over $L$ is absolutely irreducible and unramified away from $p$.
+\item Independently at the chosen places prescribe any nonempty potentially semistable components as above. There is a regular algebraic conjugate self-dual cuspidal representation over $L$ whose associated $p$-adic representation lifts $\bar R$ and belongs to the prescribed components. It is unramified outside $p$ and the places above $v_0$.
+\item For the multiplier and the compatible choices of finite characters at $v_0$ in Section~\ref{count}, the corresponding global deformation rings are finite over $\OO$ and have nonzero generic fibre.
+\end{enumerate}
+\end{thm}
+
+We also give an argument for the following application. For a regular de Rham $r:G_F\to\GL_n(E)$ put
+\[
+ \pi_{\sm}(r)=\rec^{-1}(\Wd(r)^{F\text{-}\mathrm{ss}})
+                     \otimes|\det|_F^{(n-1)/2}.
+\]
+The algebraic representation $W$ has upper Borel highest weights
+$\xi_{\tau,j}=j-1-h_{\tau,j}$. This is the dual convention of \cite[\S1.8]{CEG}. In particular the shift in the smooth factor and the use of the dual in the algebraic factor are linked.
+
+\begin{thm}[Generic invariant norms]\label{norm}
+Suppose $\pi_{\sm}(r)$ is generic, meaning it has a Whittaker model. Then $W\otimes_E\pi_{\sm}(r)$ embeds in an admissible unitary Banach representation of $\GL_n(F)$ after a finite extension of $E$. In particular it admits an invariant non-archimedean norm. There is no restriction on $p$, the size of the gaps, the ramification or the monodromy.
+\end{thm}
+
+The norm descends by restriction of scalars to the original vectors. Rank one follows from the equality of Hodge and Newton numbers for a character. The theorem concerns the irreducible generic representation. The modified correspondence in \cite[Conjecture 4.3]{BS} can instead involve a reducible standard module. Existence of a nonzero map out of such a module need not give an invariant norm on it.
+
+\begin{cor}[The generic equivalence]\label{equivalence}
+For an absolutely irreducible generic smooth representation $\pi$ and a corresponding algebraic weight $W$ as above, the following are equivalent, allowing finite extensions of coefficients.
+\begin{enumerate}
+\item $W\otimes\pi$ admits an invariant norm.
+\item There is a potentially semistable representation of the indicated weights whose Frobenius-semisimplified parameter gives $\pi$ in the normalization above.
+\item $W\otimes\pi$ embeds into an admissible unitary Banach representation.
+\end{enumerate}
+\end{cor}
+\begin{proof}
+The implication from (1) to (2) is \cite[Theorem 1.2 and Corollary 1.4]{Hu} and the equivalence for weakly admissible filtered modules. The difference from the conventions of \cite{BS} is a unitary twist, as in \cite[\S5]{CEG}. Theorem~\ref{norm} gives (2) to (3), and restriction of the norm gives (3) to (1).
+\end{proof}
+
+\paragraph{Inputs and status.}
+The evidence in this draft is a proposed proof, not an independent verification of every input. For $p\nmid 2n$ the shorter route in Section~\ref{prime} uses \cite{BG,CEG,DF,Lift,EG,Pyv}. For the all-prime argument we use the following results in the form stated in the preprints.
+\begin{itemize}
+\item The potential component criterion of Dieulefait and Freitas \cite[Theorem 1.2]{DF}, at all primes. We need its sufficiency direction with no interior contacts.
+\item Gu's residual globalization, ordinary finiteness and polarized deformation calculations \cite[Propositions 3.2, 6.1, 7.2 and 9.2]{Gu}. We need the construction for an arbitrary local residual representation in Proposition 6.1. The special open used in the statement of Gu's Theorem 1.2 is not imposed in that proposition.
+\item Reciprocity in the precise form of \cite[Theorem 4.1]{Gu}, attributed there to \cite{GLN}, with compatibility at all places, and the accompanying comparison with definite unitary groups \cite[Proposition 4.2 and Corollary 4.3]{Gu}. In particular, a regular irreducible geometric lift with the prescribed polarization gives a cohomological cuspidal base change with the prescribed local parameters. This substantial input to the all-prime proof should be checked separately. The formal verification record \cite{Check} concerns the statements encoded in the source. It does not by itself establish the translation to the conventions in \cite{Gu}.
+\end{itemize}
+No genericity of the local residual representation, automorphy of a chosen component or conjectural form of Breuil--M\'ezard is assumed as an additional hypothesis. The local support argument uses only the qualitative geometry in \cite{EG}. We give it first, since it avoids having to interpolate monodromy at small primes.
+
+\section{A finite list of crystalline supports}\label{cover}
+
+\begin{lem}\label{coverlem}
+For each fixed $\bar r$ there are finitely many regular labelled weights $h^a$ such that, as closed sets in the spectrum of the special fibre of the unrestricted framed ring,
+\[
+ \big|\Spec R^\square_{\bar r}(h,\tau_0,\pst)/\pi\big|
+ \ \subseteq\
+ \bigcup_a\big|\Spec R^\square_{\bar r}(h^a,1,\cris)/\pi\big|
+\]
+for every regular type on the left. We may replace the rings on the right by the list of their individual component quotients.
+\end{lem}
+\begin{proof}
+By \cite[Theorem 8.1.4, (8.1.5)--(8.1.6)]{EG}, the support on the left is a union of supports of cycles $C_{\mathbf k}(\bar r)$ attached to the finitely many irreducible components of the reduced Emerton--Gee stack. We use Section 2 and correction (91) of the errata cited with \cite{EG}, in particular the semistable substack in the second fibre product. The proof of \cite[Lemma 8.1.3]{EG} places each such stack component in the reduced special fibre of a regular crystalline condition of trivial inertial type. Its inverse image in the framed ring, including every formal branch through the point, is contained in the corresponding crystalline support. This gives the finite list. A reduced flat quotient is the union of the closures of its generic components, since its minimal primes are horizontal. Intersect with the special fibre. One can make all choices after enlarging coefficients.
+\end{proof}
+
+\begin{cor}\label{coverglobal}
+Let a global deformation problem impose split local conditions as in Lemma~\ref{coverlem} at $p$. Suppose that for every choice of one of the crystalline components from the list at each such place there is a global problem finite over $\OO$ with those conditions. Allow the conditions away from $p$ to change provided the reduced special fibre of the original local condition is contained in that of the replacement. Keep the residual representation, allowed set of places and multiplier fixed. Then the original global ring is finite over $\OO$.
+\end{cor}
+\begin{proof}
+Work over the unrestricted global deformation ring with this multiplier, choosing a representative of its universal representation to give frames at the chosen split places. Local conditions are invariant under changes of frames. Modulo any prime of the special fibre satisfying the given conditions, the local map at each place over $p$ factors through at least one of the crystalline component quotients by Lemma~\ref{coverlem}. For this tuple choose the indicated replacement away from $p$. The resulting prime lies on a finite global ring, so is maximal. Thus the special fibre of the original complete Noetherian local ring is Artinian with finite residue field. Finiteness over $\OO$ follows by lifting generators successively modulo powers of $\pi$, using completeness.
+\end{proof}
+
+The proof changes the weights in characteristic $p$. It never identifies a semistable point in characteristic zero with a crystalline one. It also avoids assuming that the generic point of a formal branch through an arbitrary residual representation carries an ordinary flag.
+
+\section{The polarized calculation}\label{count}
+We spell out the part of the deformation calculation needed when the CM field contains roots of unity. At this stage let $L/K$ be a CM quadratic extension as in \cite[\S3]{Gu}, unramified at finite places, with $4\mid [K:\Q]$. Write $\delta$ for its quadratic character. In this section the rank is $d$ and
+\[
+ b=\binom d2,\qquad D=[K:\Q]b,\qquad
+             \mu=\eps^{1-d}\delta^d.
+\]
+Use the group $\cG_d=(\GL_d\times\mathbf G_m)\rtimes\langle j\rangle$ of \cite{Gu}, where
+$j(A,a)j=(a A^{-t},a)$ and the multiplier sends $j$ to $-1$. The residual pair is given by a map with multiplier $\bar\mu$, whose connected-component kernel is $G_L$. Write $\bar R$ also for the matrix part over $L$. It is absolutely irreducible on $G_{L(\mu_{p^\infty})}$. At each real conjugation $c$ the pairing matrix $C_c$ is symmetric and for $p=2$ nonalternating. The polarized global ring has the convention of \cite[Definition 3.1]{Gu}. It parametrizes lifts on $G_L$ with a symmetric pairing lifting the residual one, up to strict equivalence. In particular the scalar of the pairing is not a separate unframed deformation variable.
+
+Let $\Sigma$ consist of split finite places, including all places over $p$ and all allowed ramification. Choose one place over each and form the completed tensor product of the unrestricted local framed rings there. Let $t=|\Sigma|d^2$. Let $M=\mathfrak{gl}_d(k)$ with the adjoint action, with $c$ acting by $X\mapsto-C_cX^tC_c^{-1}$. Put $M^*=M^\vee(1)$ and
+\[
+ e_0=\dim H^0(K,M^*)=
+    \begin{cases}1&\delta\bar\eps=1,\\0&\text{otherwise}.\end{cases}
+\]
+Indeed invariants on the cyclotomic kernel are scalars, and the trace pairing on all matrices is perfect also if $p\mid d$.
+
+At an auxiliary split place $v_*$ outside $p$ take $\bar R$ unramified with $d$ distinct residual Frobenius eigenvalues and $q_*\equiv 1\bmod p$. For one ordering of those eigenvalues the framed ring there is
+\begin{equation}\label{twring}
+ \OO[\Delta_*][[Y_1,\ldots,Y_{d^2}]],\qquad
+ \Delta_*=\big(k(v_*)^\times(p)\big)^d
+\end{equation}
+by \cite[(3.4)]{Gu}, where $(p)$ denotes the maximal $p$-power quotient. We choose a character of $\Delta_*$, allowing a finite enlargement of $\OO$. These quotients all have the same special fibre.
+
+\paragraph{The two fields used for existence.}
+Write $p^*=p$ for odd $p$ and $p^*=4$ for $p=2$. We use the following choices.
+\begin{enumerate}
+\item In the original field $L$ is linearly disjoint from $\Q(\mu_{p^*})$. Thus $e_0=0$ for odd $p$ and $e_0=1$ for $p=2$. In the latter case take $q_*\equiv 3\bmod 4$.
+\item In the comparison field $L=K(\mu_{p^*})$. Then $e_0=1$ even for odd $p$. Take $p^s=|\mu_{p^\infty}(L)|$ and impose $v_p(q_*-1)=s$. For the first case with $p=2$ put $s=1$.
+\end{enumerate}
+When $e_0=1$ let $\zeta$ generate $\mu_{p^\infty}(L)$. In the first case this is $-1$. For each $v\in\Sigma$ let $R_v$ be the universal local lift. The additional compatibility condition on the local quotients is
+\begin{equation}\label{relation}
+        \prod_{v\in\Sigma}
+           (\det R_v\,\eps^b)(\Art_{L_{\tilde v}}(\zeta))=1 .
+\end{equation}
+We use the reciprocity map for each specified completion. If $e_0=0$ every choice is called compatible.
+
+\begin{lem}[Global dimension]\label{dim}
+At each place of $\Sigma$ take a nonempty flat component quotient of relative dimension $d^2+[K_v:\Q_p]b$ for $v\mid p$ and $d^2$ elsewhere. Suppose their determinants on units are fixed. Include $v_*$ as above. For each choice away from $v_*$ there is a compatible character at $v_*$. For every compatible choice the resulting unframed polarized deformation ring has dimension at least one. If it is finite over $\OO$, it has a characteristic-zero point.
+\end{lem}
+\begin{proof}
+By \cite[Proposition 3.2]{Gu} the unrestricted $\Sigma$-framed ring is a quotient of the local product with $g$ formal variables by at most $g+D+e_0$ equations. Removing the frames adds $t$ equations by \cite[(3.3)]{Gu}. The tangent and obstruction calculation uses absolute irreducibility, the scalar invariants just computed and the indicated conditions at real places. In particular it does not divide by $d$.
+
+When $e_0=1$ put $\chi=\det R\,\eps^b$ on $G_L$ for any global lift, also over Artin rings. Then $\chi^c=\chi^{-1}$ and $\chi(a^2)=1$ for $a\in G_K\setminus G_L$ by the formula for the square in $\cG_d$ and our multiplier. Consequently $\chi$ is trivial at inert places, where it is unramified. Choose $u\in L^\times$ with $u/u^c=\zeta$, possible by Hilbert 90. Global reciprocity applied to $u$ gives \eqref{relation}. At each split pair the two factors combine to the value on $\zeta$, a unit, so places outside $\Sigma$ contribute one.
+
+The left side of \eqref{relation} minus one belongs to the unrestricted relation ideal. It has nonzero linear term in the ambient local product with the $g$ variables. Indeed the image of $\zeta$ generates the $p$-part of $k(v_*)^\times$ by our exact valuation condition. Over $k[\eta]/(\eta^2)$ vary this generator on one ordered line by $1+\eta$, holding the other local data constant. Thus it is nonzero in the space of minimal relations. It can be included among the generators, and vanishes identically after imposing compatible local conditions. The fixed product at the other places is a $p^s$-th root of unity. Varying the character on that same line supplies every such value, giving existence.
+
+The local product after imposing the conditions has dimension $1+t+D$ by flatness and the dimension formula for completed tensor products. Hence after the $g$ variables, at most $g+D$ remaining global relations and removal of the frames, the dimension is at least one. The residual point ensures the quotient is nonzero. A finite $\OO$-algebra of that dimension cannot be supported on the special fibre alone.
+\end{proof}
+
+For a fixed potentially semistable type the determinant on units is determined by the labelled weights and determinant of inertia by rank-one local class field theory. Equality on all finite-extension points gives the same equality over the flat reduced component. The same observation applies to every auxiliary condition used below.
+
+\section{The shorter route for odd primes prime to the rank}\label{prime}
+This section does not use \cite{Gu,GLN}. We include the details to isolate what is gained by allowing the crystalline weights to vary.
+
+Use \cite[Theorem 6.4.4]{EG} to obtain a regular potentially diagonalizable crystalline lift of $\bar r$. Apply \cite[Lemma A.5, Proposition A.6 and Corollary A.7]{EG14} as in \cite[\S2.2]{CEG}. This gives a suitable globalization of the given local residual representation, with image over $L$ the full general linear group over a sufficiently large finite field, adequate on $G_{L(\mu_p)}$, $\mu_p\not\subset L$, unramified away from $p$, and multiplier $\bar\eps^{1-n}\delta^n$. The lift in the construction is potentially diagonalizable over $p$ and automorphic over the resulting field. In particular it supplies the potentially diagonalizably automorphic witness with multiplier $\eps^{1-n}\delta^n$. As in \cite[\S2.2]{CEG}, one can make $L/K$ unramified at finite places by solvable base change. Further totally real quadratic enlargements may be taken split over $p$ to ensure $4\mid[K:\Q]$. In making these enlargements avoid the finite residual and cyclotomic extension by ramifying at new places. The lift remains cuspidal by residual irreducibility and solvable base change. We may choose $v_0$ as in \eqref{twring} by Chebotarev, outside the ramification of the witness. In this range we do not need the extra disjointness from $\Q(\mu_p)$ of the first case in Section~\ref{count}, only $\mu_p\not\subset L$ and the stated residual properties.
+
+For every tuple of regular crystalline components and every choice in \eqref{twring}, the corresponding unframed polarized ring is finite over $\OO$. Indeed, this is exactly the finiteness claim proved in the proof of \cite[Theorem 5.2.1]{BG}, with auxiliary extension equal to the field itself. The discrete series and odd conditions hold for $\cG_n$ and our multiplier, all the finite places under consideration split, and every crystalline component is potentially diagonalizable by \cite[Theorem 1.1]{DF}. At $v_0$ the character quotient is the component for the ordered characters. There is no additional ramification needed outside the chosen set.
+
+Apply Corollary~\ref{coverglobal}, keeping the character at $v_0$ fixed. Thus the same finiteness holds for every tuple of potentially semistable components. By \cite[Corollary 5.1.1]{BG} each such ring has dimension at least one, and so has a characteristic-zero point. This point is regular de Rham, polarized and finitely ramified. Apply \cite[Theorem 1.1]{Lift}, using residual automorphy and adequacy over the cyclotomic extension. The lift is automorphic. Its multiplier gives conjugate self-duality in cohomological normalization, and local compatibility at $p$ gives the asserted parameters. This proves the globalization assertion in this range.
+
+For the norm application in this range one can use the setup of \cite[\S\S2,4]{CEG} and \cite[\S\S7--8]{Pyv}. Choose the specified local component at the distinguished place, keep the auxiliary potentially crystalline components at the other $p$-adic places and use the unramified choice at $v_0$. The argument gives a global automorphic point with these local conditions. At each $p$-adic place its Weil--Deligne parameter is generic by cuspidality and local compatibility, hence the point is smooth on the potentially semistable ring by \cite{Allen}. In particular the chosen component is the unique one there. It is an automorphic component in the sense of \cite[\S8]{Pyv}. For an arbitrary generic point of that component the conclusion follows from \cite[Theorem 8.1]{Pyv}. The argument below will also construct the required norms by patching at every prime.
+
+\section{Removing Newton--Hodge contacts}\label{tensor}
+Return to general $p$ and rank $n$. Set $m=2$ for odd $p$, $m=3$ for $p=2$, and $N=nm$. The features we use are that $m$ is prime and $p\nmid m$.
+
+\begin{lem}[One local factor]\label{wide}
+Let $V,V'$ be potentially crystalline representations of the same regular labelled weights over a local field $A/\Q_p$. Let $l,u$ be the smallest and largest of all their labelled jumps. Take an integer $B>N(u-l)$ and use the increasing list
+\[
+              b=(-B,B)\quad\text{or}\quad b=(-B,0,B)
+\]
+according to $m$. Suppose $S$ is crystalline of rank $m$, has jumps $b$ at every label and has all Newton slopes zero. Then $V\otimes S$ and $V'\otimes S$ have the same regular labelled weights and no interior contacts of their Hodge and Newton polygons. They lie on a common crystalline component after finite extension of $A$.
+\end{lem}
+\begin{proof}
+Normalize Newton slopes by dividing the valuation of a linear Frobenius power by the absolute residue degree, with $v(p)=1$. Use averaged labelled jumps for the slopes of the Hodge polygon. After passage to a field of crystallinity all Newton slopes of either input are in $[l,u]$, by the Newton inequality at ranks $1$ and $n-1$ and equality of the totals. Tensoring repeats these slopes $m$ times.
+
+At each label the ordered tensor jumps occur in $m$ consecutive blocks. Each block is a full input list shifted by one of the $b_j$, since $B>u-l$. At a rank $0<a<N$ the sum of shifts on the first $a$ entries is at most $-B$. Indeed the shifts form a nondecreasing zero-sum list beginning at $-B$ and ending at $B$. If the prefix ends at a nonpositive shift it includes the first term. Otherwise its complementary suffix has only positive shifts and includes the last term. Thus even before averaging, the initial sum is bounded by
+\[
+                         au-B<al.
+\]
+This is strictly below the Newton ordinate. The lists, including their ordering, coincide for the two tensor products. Apply \cite[Theorem 1.2]{DF}. That criterion allows passage to a field trivializing the reductions, and is independent of a chosen lattice after further restriction.
+\end{proof}
+
+\begin{prop}[Global auxiliary factor]\label{induced}
+Let $L_1/K_1$ be a CM pair with all places over $p$ split. Given regular weight lists at one chosen place above each such place of $K_1$, take $B$ large enough for Lemma~\ref{wide} at all of them. For a fixed residual representation $\bar R$ as in Section~\ref{count}, with image containing $\SL_n(k_1)$ over the cyclotomic extension for a sufficiently large finite field $k_1$, there is a finitely ramified geometric representation $S$ over $L_1$ with the following properties.
+\begin{enumerate}
+\item At all the chosen places it satisfies the hypotheses on $S$ in Lemma~\ref{wide}.
+\item $S^c\simeq S^\vee\eps^{n(1-m)}$ with symmetric pairing. The residual pairing at every real place is nonalternating when $p=2$. Tensoring a rank $n$ polarized lift of multiplier $\eps^{1-n}\delta^n$ with $S$ gives one of multiplier $\eps^{1-N}\delta^N$.
+\item In an induced basis the reduction is monomial of order prime to $p$. In the joint residual image over the cyclotomic extension we have $\SL_n(k_1)\times 1$, $1\times\mu_a^m$ for some prime $a>m$ different from $p$, and $(1,T)$ with $T$ a monomial matrix acting by a full cycle. The projection of that image to the first factor is contained in $\GL_n(k_1)$.
+\end{enumerate}
+In (3) we use the original field of definition $k_1$ for $\bar R$, retaining it when enlarging coefficients.
+\end{prop}
+\begin{proof}
+By Grunwald--Wang choose a totally real cyclic extension $H^+/K_1$ of degree $m$ unramified and inert at every place over $p$. There is no exceptional case in prime degree. Impose ramification at a further place away from $p$ split in $L_1$ where the residual extension is unramified. This ensures disjointness from the residual and cyclotomic extensions, and inertia there acts by a generator on the sheets. Put $H=H^+L_1$. At each chosen $p$-adic place the extension $H/L_1$ is unramified of degree $m$.
+
+Choose an odd prime $a>m$ different from $p$ and a finite place $w$ of $H$ above a completely split place in $H/K_1$ of residue cardinality $1$ modulo $a$, outside $p$ and the residual ramification. Use Chebotarev also splitting the $a$-th roots of unity. By \cite[Lemma 4.1.5]{CHT} choose a character $\theta_0$ of $G_H$, crystalline over $p$, unramified over this last place of $K_1$, satisfying
+\[
+                    \theta_0\theta_0^c=\eps^{n(1-m)} .
+\]
+Use the embeddings above the chosen places as the CM type. For the $m$ extensions of each such embedding of $L_1$ prescribe the $m$ jumps $b_j$ in any order. The character on the totally real field in the cited lemma is $\eps^{n(1-m)}$, which takes the same value at every real conjugation.
+
+Take a character $\psi$ of order $a$ by Grunwald--Wang, trivial at $p$, ramified of order $a$ on inertia at $w$ and trivial at the other places above its $K_1$-place. Put
+\[
+            \theta=\theta_0\psi/\psi^c,\qquad
+            S=\Ind_{G_H}^{G_{L_1}}\theta.
+\]
+The product with the conjugate is unchanged. At a chosen $p$-adic place restriction to the unramified extension gives $m$ characters, each with average jump zero. Indeed the residue extension permutes the extensions of every label transitively. Unramified induction of a crystalline character is crystalline, as is also seen from crystalline periods over the unramified extension by descent. This proves (1).
+
+For each real conjugation $c$ take coset representatives in $G_{K_1}$ fixing $L_1$ and indexing the $m$ real sheets. Conjugation by $c$ acts trivially on the set of sheets, since $H^+$ is totally real. More explicitly, write the representatives as $s_i\in G_{L_1}$. A pairing of the induced lines with their $c$-conjugates is diagonal in these bases. Invariance transports the pairing from one line to all the others by the character identity above. Its transpose is proportional to it by irreducibility, and the diagonal entries are nonzero, so it is symmetric. The entries can be taken to be units because all the character values are units. The same argument works for every real conjugation and diagonal units give nonalternating reduction at $2$. Here irreducibility follows already from the inertia calculation below. Tensor the two symmetric matrices. On $G_{L_1}$ the multipliers multiply to $\eps^{1-N}$, and on a real conjugation the required multiplier is $-1$, giving the displayed extension of the multiplier. Tensor products of nonalternating symmetric forms are nonalternating, by evaluation on pure tensors.
+
+On restricting to the cyclotomic kernel, inertia at $w$ supplies the $a$-th roots on exactly one coordinate of $\bar S$ and is trivial on $\bar R$. Its conjugates give all the coordinates. The ramification used to choose $H^+$ gives a full cycle on the same kernel and has trivial projection to $\bar R$. As $m$ is prime to $p$, the monomial projection is a finite group of order prime to $p$, and the diagonal group and the cycle act absolutely irreducibly. To obtain the first factor alone, take the inverse image in the joint group of $\SL_n(k_1)$ under the first projection. The other projection is solvable, whereas $\SL_n(k_1)$ is perfect for our choice of $k_1$. The derived series therefore gives $\SL_n(k_1)\times 1$.
+\end{proof}
+
+\section{Taylor--Wiles places after tensoring}\label{tw}
+The residual tensor image need not contain $\SL_N$. We verify the required prime-selection property for the actual image. This is also where the choice of the auxiliary degree matters.
+
+\begin{lem}\label{project}
+Let $U=k^n$ and $V=k^m$. Suppose a subgroup of $\GL(U)\times\GL(V)$ is contained in $\GL_n(k_1)\times B_0$ with $B_0$ monomial of order prime to $p$, and contains
+\[
+ \SL_n(k_1)\times 1,\qquad 1\times\mu_a^m,\qquad 1\times\langle T\rangle
+\]
+as in Proposition~\ref{induced}. Take $k_1$ sufficiently large in terms of $n,m$, and $k$ sufficiently large to split the finitely many eigenvalues. For the image $\Gamma$ on $U\otimes V$ we have
+\begin{enumerate}
+\item absolute irreducibility and $H^1(\Gamma,\End(U\otimes V))=0$,
+\item the rank-one spectral projectors of regular semisimple elements of $\Gamma$ span $\End(U\otimes V)$ over $k$.
+\end{enumerate}
+\end{lem}
+\begin{proof}
+The subgroup $\SL_n(k_1)\otimes 1$ is normal of index prime to $p$. Its first cohomology on $\End U$ vanishes for $k_1$ sufficiently large by \cite[Theorem 11.5(ii)]{GHT} as used in \cite[Lemma 9.1]{Gu}. On restriction, $\End(U\otimes V)$ is a direct sum of copies of $\End U$, so restriction and corestriction give the asserted vanishing. The tensor factors are separately absolutely irreducible under the two commuting subgroups, giving absolute irreducibility of the tensor product.
+
+For the second factor take diagonal elements of $\mu_a^m$ with distinct entries, and the elements $D T^j$ with $D\in\mu_a^m$ and $1\le j<m$. Every latter element is regular semisimple. Its support permutation is a full cycle and its characteristic polynomial has the form $X^m-c$ with $c\ne0$ and $p\nmid m$. These two collections span $\End V$. In the diagonal case vary a single entry, keeping all the entries distinct, possible since $a>m$. In a nontrivial cycle vary a single row by left diagonal multiplication. The differences isolate the matrix units on the cycle. The powers of the cycle account for all off-diagonal positions. Thus the spectral projectors of the listed elements also span $\End V$.
+
+For each listed element with eigenvalues $\beta_j$ choose $\alpha_i\in k_1^\times$ of product one with all $\alpha_i\beta_j$ distinct. For example take
+$\alpha_i=t^{2i-n-1}$ for $1\le i\le n$. For distinct $i,i'$ and any $j,j'$ the forbidden equation on $t$ has at most $2|i-i'|$ solutions. This is a bound independent of the splitting field. Conjugate this first diagonal element by all of $\SL_n(k_1)$. Its projectors include every rank-one idempotent defined over $k_1$, since a change of basis can be adjusted to determinant one by rescaling a basis vector. These span $\End U$ over $k$, using $E_{ii}$ and $E_{ii}+E_{ij}$ for $i\ne j$. Tensoring projectors gives spectral projectors of the tensor by the distinctness of the products. They span the desired algebra.
+\end{proof}
+
+For the original image containing $\SL_d(k_1)$ both assertions hold by the same proof with no second factor. They persist for the tensor after the following type of base change. Take a totally real enlargement linearly disjoint from a finite Galois extension containing the residual extensions and the first extra layer of the cyclotomic tower over $L_1$. More precisely one can require disjointness also from their compositum with a further finite layer so that all intersections with the cyclotomic tower are accounted for. Indeed the compositum over the finite residual extension has procyclic pro-$p$ group after taking a sufficiently high layer. A subgroup surjecting onto the first quotient of that group is the whole group. Thus the residual image over the infinite cyclotomic kernel is unchanged. Such totally real enlargements with prescribed local extensions at finitely many finite places exist by polynomial approximation, using the construction before \cite[Lemma 6.4]{Gu}. Take the total degree a multiple of the required local degrees, impose products of copies of the local fields, impose only real roots at infinity, and add total ramification at a new prime unramified in the field to be avoided. Distinct primitive polynomials for copies of the same completion make the local polynomial separable. Total ramification gives both irreducibility and disjointness.
+
+\begin{lem}\label{select}
+Over the original pair of Section~\ref{count} with disjointness from $\Q(\mu_{p^*})$, or a comparison pair $L=K(\mu_{p^*})$, suppose the residual image on $G_{L(\mu_{p^\infty})}$ satisfies Lemma~\ref{project} in rank $d$ or its single-factor form. There are arbitrarily deep sets of $r$ split Taylor--Wiles places with distinct residual eigenvalues, for one fixed sufficiently large $r$, such that the $\Sigma$-framed ring is a quotient of the local product with $dr-D$ variables. At these places use all $d$ ordered characters.
+\end{lem}
+\begin{proof}
+Use the notation $U_Q$ of \cite[Proposition 3.2]{Gu}. It is the kernel in $H^1(G_{K,\Sigma\cup Q},M^*)$ of restriction at $Q$ and at infinity. We explain why $\dim U_Q\le e_0$ can be achieved. A nonzero restriction of a class of $U_\varnothing$ to the cyclotomic kernel has a nonzero value $Y$ on the kernel there of the residual matrix representation, by inflation--restriction and Lemma~\ref{project}(1). By (2) some regular semisimple element has a spectral projector $e$ with $\Tr(eY)\ne0$. Lift the element to the cyclotomic kernel. Left multiplication of the lift by the kernel element adds $Y$ to the cocycle value. One of the two values is detected by $e$, hence is nonzero in the coinvariants. Chebotarev in the finite extension given by the cocycle, residual pair and the prescribed finite cyclotomic layer supplies a split place of any required depth detecting this class.
+
+Classes zero over the cyclotomic kernel inflate from $\Gal(L(\mu_{p^\infty})/K)$ on the scalar line of character $\delta\bar\eps$. In the comparison case the group is $C_2\times\Z_p$. In the original case at $2$ it is also $C_2\times\Z_2$, with complex conjugation generating $C_2$. At $2$ the map from real first cohomology of this line to that of $M^*$ is injective. Under $X\mapsto XC_c$ the scalar generator gives the nonalternating form $C_c$, whereas the norm image is alternating. The real local condition thus removes the $C_2$ contribution. At odd $p$ the finite group of order prime to $p$ has zero first cohomology and the procyclic contribution has dimension at most one if the character is trivial, zero otherwise. The Galois group here is abelian, so taking invariants under the finite factor gives this last assertion. In every case the remaining dimension is at most $e_0$.
+
+Apply the selection successively and pad the set to fixed cardinality with further distinct places. The zero local conditions at $Q$ ensure that no new classes appear there, since the cocycle descends after killing the added inertia. Formula (3.5) of \cite{Gu} gives at most $\dim U_Q-e_0-D+dr\le dr-D$ relative generators. We may add dummy variables.
+\end{proof}
+
+\section{Patching and finiteness on one component}\label{patch}
+We give the patching argument used twice below. The first use requires only fixed coefficients. For the second it is important to retain the action of the full group
+\[
+              G_p=\prod_{v\mid p}\GL_d(L_{\tilde v}),
+          \qquad K_p=\prod_{v\mid p}\GL_d(\OO_{L_{\tilde v}}).
+\]
+Use the setting of Lemma~\ref{select}, taking $\Sigma$ to consist of the $p$-adic places and one auxiliary place $v_*$ as in \eqref{twring}, over an odd rational prime unramified in $K$. Use first principal level there. We need no exact valuation requirement on $q_*-1$ for this patching step. Take the definite unitary group of \cite[\S4]{Gu}, hyperspecial away from $\Sigma$ and the Taylor--Wiles places. The particular residual images used here satisfy the absolute irreducibility and pairing requirements of that comparison. Suppose there is an automorphic point $y_0$ in cohomological normalization, lifting the residual representation, unramified away from $\Sigma$ and contributing at this auxiliary level.
+
+Write $B_Q$ for the unrestricted polarized global ring with ramification allowed at $\Sigma\cup Q$ and $B_Q^\Sigma$ for its $\Sigma$-framed version. Write $R_{\rm loc}$ for the completed tensor product of the unrestricted framed factors at $\Sigma$. For $r$ as in Lemma~\ref{select} put
+\begin{align*}
+ R_\infty&=R_{\rm loc}[[z_1,\ldots,z_{dr-D}]],\\
+ S_\infty&=\OO[[\Z_p^{dr}]][[f_1,\ldots,f_t]],&
+ S_Q&=\OO[\Delta_Q][[f_1,\ldots,f_t]],\quad
+ \Delta_Q=\prod_{v\in Q}\big(k(v)^\times(p)\big)^d .
+\end{align*}
+Let $\mathfrak a$ be the augmentation ideal of $S_\infty\to\OO$, including the frame variables. With choices of the frames we have
+\[
+ R_\infty\twoheadrightarrow B_Q^\Sigma
+       \twoheadrightarrow B_\varnothing,\qquad
+ S_\infty\twoheadrightarrow S_Q\longrightarrow B_Q^\Sigma .
+\]
+The second map in the first row kills the ordered inertia characters at $Q$ and removes the frames, so the composite from $S_\infty$ is augmentation. The kernel of $S_\infty\to S_Q$ lies in arbitrarily high powers of the maximal ideal along the chosen sequence. Indeed the cyclic factors have orders divisible by arbitrarily high powers of $p$.
+
+\paragraph{The finite-level modules.}
+Use the residual localization away from $\Sigma\cup Q$ of \cite[\S4]{Gu}. At $Q$ use the preimage in the Iwahori of the kernel of the maximal $p$-quotient on the diagonal residue units. Project to the summand given by one ordering of the distinct residual eigenvalues at each prime. We denote by $\mathcal A_Q$ the resulting integral space of continuous automorphic functions, with the $p$-level allowed to vary and then completed. Equivalently at modulus $\pi^b$ take the direct limit over $p$-levels, then take the inverse limit over $b$. Write $M_Q^0$ for its compact dual. We use the following facts.
+\begin{enumerate}
+\item $M_Q^0$ is finite projective over $\OO[\Delta_Q][[K_p]]$, and has commuting global deformation and $G_p$ actions. The $\Delta_Q$ action equals that from ordered inertia, using the same diamond convention on the dual.
+\item The coinvariants for $\Delta_Q$ are the corresponding compact dual $M_\varnothing^0$ at hyperspecial level at $Q$. This identification is compatible with $G_p$ and the map $B_Q\to B_\varnothing$.
+\end{enumerate}
+Here on a dual space a Hecke or deformation operator acts by precomposition. In defining the group action one uses the inverse, and one fixes the group ring coordinates for the diamond operators by precomposition.
+
+We detail the justification, following \cite[Lemma 8.3]{Gu}. Before the projections, the compact dual is finite free over the indicated group ring. Indeed double coset representatives at $K_p$ and Iwahori level provide copies of the regular compact module. The finite stabilizers are trivial by the first principal level at $v_*$ and the local logarithm. The residual and ordered projectors are commuting idempotents, compatible as one varies $p$-level. Passing to $\Delta_Q$-coinvariants corresponds on functions to invariants. At each fixed $p$-level compare the Iwahori summand at a place of $Q$ with hyperspecial level by inclusion and projection. Modulo $\pi$ the localized comparison of \cite[Proposition 3.1]{NT} used in \cite[Lemma 8.3]{Gu} applies since $q_v=1$ in $k$ and the discriminant is invertible. At a fixed ordering the completed ring of ordered roots equals the completed symmetric ring by Hensel's lemma for distinct roots. This compares the spaces integrally by freeness, one place at a time. These arguments use only tame level at $Q$ and commute with the full $p$-adic action.
+
+The action of $B_Q$ on each finite $p$-level is the one of \cite[Corollary 4.3]{Gu}. It is compatible in the tower by the characterization on characteristic polynomials at split unramified places. These polynomials topologically generate by absolute irreducibility and Chebotarev. The comparison of ordered inertia with diamond action on each characteristic-zero summand is the Jacquet calculation of \cite[Lemma 8.3]{Gu} at the Taylor--Wiles places. Neither this calculation nor the preceding level comparison uses the ordinary projection at $p$. Torsion freeness gives the integral identities. They also hold with locally algebraic coefficients in the $p$-variables. To see this directly, for a $K_p$-stable lattice $U$ the space of maps $\Hom_{K_p}(U,\mathcal A_Q)$ identifies by evaluation with the corresponding space of forms of coefficient $U^\vee$. The unramified Hecke actions agree by evaluation, giving the same deformation action. This also follows by reducing the coefficient modulo every power of $\pi$ and using a sufficiently deep level.
+
+
+\paragraph{Passage to the limit.}
+Put $M_Q=M_Q^0[[f_1,\ldots,f_t]]$, using $B_Q^\Sigma=B_Q[[f_1,\ldots,f_t]]$. There exist compatible maps and a compact module
+\begin{equation}\label{patched}
+ S_\infty\longrightarrow R_\infty\twoheadrightarrow B_\varnothing,
+ \qquad M_\infty/\mathfrak a M_\infty\simeq M_\varnothing^0
+\end{equation}
+where $M_\infty$ has commuting $R_\infty$ and $G_p$ actions, is finite projective over $S_\infty[[K_p]]$, and the composite in \eqref{patched} is augmentation. The identification respects both actions, using the displayed surjection. We recall the construction to specify its compatibility with changing coefficients.
+
+Lift the $dr+t$ parameters of $S_\infty$ to the maximal ideal of $R_\infty$ through each surjection to $B_Q^\Sigma$. By compactness take limits together with the maps to $B_\varnothing$, using images of the $z_i$ to specify the latter. The limiting map to $B_\varnothing$ remains surjective by reduction on relative cotangent spaces and completeness. Each $M_Q$ is a summand of a free $S_Q[[K_p]]$-module of bounded rank. To see the bound choose generators at augmentation, lift through the kernel generated by the group augmentation and the frames and apply compact Nakayama and projectivity. Equivalently one can first pass to a fixed normal pro-$p$ open subgroup of $K_p$ and reduce modulo its augmentation and $\pi$. That quotient has fixed finite dimension. Choose idempotents displaying the summands.
+
+Take simultaneous limits of these idempotents, actions and the identifications at augmentation. Here is a finite quotient description. Use powers of the maximal ideal of $S_\infty$ and coinvariants for decreasing normal principal levels $K_i$ of $K_p$. Each resulting quotient of the ambient free module is finite and independent of $Q$ sufficiently far in the sequence. For $R_\infty$ keep the matrices of finitely many topological generators. At each fixed quotient these actions factor through a uniform finite quotient of $R_\infty$, since the length of the finite module bounds the power of the maximal ideal annihilating it. The $G_p$ action for $g$ maps coinvariants at $K_j$ to those at $K_i$ when $gK_jg^{-1}\subset K_i$. Keep these maps for a finite set of generators outside $K_p$ and their inverses, namely uniformizer translations in individual coordinates. Keep all the reduction maps and identifications at augmentation. By diagonal subsequence these data stabilize at each finite precision. Every fixed relation in the generators and $K_p$ is checked on such quotients by starting sufficiently deep to handle its finitely many partial products. This gives a continuous group action commuting with $R_\infty$. The limiting idempotent gives projectivity. This is the partial action argument of \cite[\S2.8 and Propositions 2.10--2.13]{CEG}, with the auxiliary rings and maps just described. In particular there is no freeness assumption on an unrestricted local deformation ring.
+
+For $U$ as above, write
+\[
+ M_\infty(U)=U\widehat\otimes_{\OO[[K_p]]} M_\infty,
+ \qquad u\cdot k=k^{-1}u.
+\]
+This is finite projective over $S_\infty$, by the summand description. It is dual to the space of integral maps from $U$ into the continuous dual of $M_\infty$. The same construction with $M_Q$ commutes with the limit. Indeed modulo a fixed power of the maximal ideal of $S_\infty$, $U$ modulo the corresponding power of $\pi$ factors through a fixed finite quotient of $K_p$. Maps induced by a fixed integral endomorphism of compact induction also pass to the limit. They involve only its finite coset support and the actions just retained. For rational operators multiply by a fixed nonzero scalar first. Thus any fixed equality between such Hecke actions and elements of $R_{\rm loc}[1/p]$ true on every finite-level coefficient space passes to the patched space, after clearing the same denominators and using torsion freeness at finite level.
+
+For a finite-extension point $y$ of $R_\infty[1/p]$, put $\Pi_y$ equal to the continuous linear dual of the compact specialization $M_\infty\widehat\otimes_{R_\infty,y}\OO_y$ with values in $E_y$, with the supremum norm. As in \cite[Proposition 2.13]{CEG}, this is an admissible unitary Banach representation. Indeed the specialization is a quotient of finitely many copies of $\OO_y[[K_p]]$ since $S_\infty$ acts through $y$, and the compact lattice is $G_p$-stable. Evaluation gives
+\begin{equation}\label{maps}
+  \Hom_{K_p}(U\otimes E_y,\Pi_y)\simeq
+               (M_\infty(U)\otimes_{R_\infty,y}E_y)^\vee .
+\end{equation}
+
+\paragraph{Support.}
+For fixed regular weights write $W$ for the external tensor of the corresponding dual algebraic types. Fix a Bernstein component for the product group and let $\tau$ denote the tuple of inertial types of its supercuspidal supports. Take a product of compact open subgroups $J\subset K_p$ with a smooth type $\lambda$ for that block. For the argument one may use the Bushnell--Kutzko types of \cite[\S3]{CEG}. We use also the smooth summand $\sigma_{\min}$ of $\Ind_J^{K_p}\lambda$ detecting generic representations, with multiplicity one on them, as in \cite[\S\S2,6--7]{Pyv}. For a coefficient on $J$, induction to $K_p$ gives the same calculation by reciprocity.
+
+Let $R_\infty(h,\tau)$ be obtained from $R_\infty$ by imposing the regular potentially semistable quotients of weight $h$ and type $\tau$ at $p$, retaining the full ring \eqref{twring} at the auxiliary place. It has dimension
+\[
+                 1+t+D+dr-D=1+t+dr=\dim S_\infty .
+\]
+It is flat and equidimensional by the local dimension statements and the completed product formulas used in \cite[Corollary 7.3]{Gu}. We use the following support calculation.
+
+\begin{prop}\label{support}
+For a lattice $U$ in $W\otimes\Ind_J^{K_p}\lambda$, or in $W\otimes\sigma_{\min}$, $M_\infty(U)$ is a module over $R_\infty(h,\tau)$. For its generic fibre the centre of the block acts through the rational interpolation of the local parameters. Its support is a union of components, and on the regular locus of the indicated type ring it is locally free, allowing rank zero.
+\end{prop}
+\begin{proof}
+On the finite-level spaces the local conditions hold by the automorphic description and compatibility of \cite[\S4]{Gu}. A constituent containing the type has the required inertial support. Its weights are given by the dual coefficient in our convention. All finite-level characteristic-zero summands satisfy these conditions, and the coefficient spaces are torsion free. Thus the corresponding ideals annihilate the spaces integrally. Moreover on the characteristic-zero summands the centre acts by the smooth supercuspidal support, which is the pointwise action of the interpolation map of \cite[Theorem 3.3]{Pyv} or \cite[Theorem 5.5]{Hev}. Under the Hom identification one tensors the smooth operator with the identity on the algebraic factor, with the algebraic translation on the coset maps. Each fixed operator in the rational Hecke algebra can be scaled into the integral one, since it is supported on finitely many cosets. Lift its interpolated scalar to $R_{\rm loc}[1/p]$. The limit argument after \eqref{patched} now gives both assertions.
+
+We recall the depth argument. A nonzero $M_\infty(U)$ is finite free over the regular local ring $S_\infty$. It is finite over $R_\infty(h,\tau)$ since the scalar action factors through it. The image of that ring in the $S_\infty$-endomorphisms is finite over $S_\infty$. A system of parameters of $S_\infty$ therefore acts as a full regular sequence on the module, giving maximal Cohen--Macaulayness over $R_\infty(h,\tau)$. The latter is a complete equidimensional local ring. Localization preserves the maximal Cohen--Macaulay property on the support. Hence the support is a union of components and localization at a regular prime on the support gives a free module by Auslander--Buchsbaum. The assertions are immediate also for the zero module.
+\end{proof}
+
+\begin{cor}[A component with an automorphic point]\label{finite}
+Suppose that $y_0$ has the prescribed data at $p$ and lies on a tuple of specified components there. At $v_*$ select its character component. Then the unframed global ring for this tuple of component quotients is finite over $\OO$.
+\end{cor}
+\begin{proof}
+Work over sufficiently large coefficients, so the chosen components are geometrically irreducible and the eigenvalues at the auxiliary place are split. The point $y_0$ defines a point of $R_\infty$ by \eqref{patched}. Each $p$-adic factor there is regular by \cite[Lemma 1.2.5 and Theorem 1.2.7]{Allen}, since the local smooth representation is generic. Genericity gives vanishing of the maps to the twist by $1$ after Frobenius semisimplification and hence also before it. The auxiliary factor is regular by \eqref{twring}. The chosen product with the formal variables is the unique component through this point. Here we use the irreducibility of completed products of geometrically integral flat complete local component rings with the specified residue field, as in \cite[Corollary 7.3]{Gu}.
+
+Take $U$ for the block type. The coefficient space at augmentation is nonzero at this point by \eqref{patched} and automorphic occurrence. Thus by Proposition~\ref{support} the entire product component is in the support of $M_\infty(U)$. In particular its reduced coordinate ring is finite over $S_\infty$, being a quotient of the image in the endomorphisms of the finite free module. The unframed global ring with these component conditions is a quotient of this coordinate ring by \eqref{patched}, since the surjection respects the local maps and the chosen frames. The augmentation ideal acts trivially there. This proves finiteness over $\OO$.
+\end{proof}
+
+If desired, the last argument can be made with fixed coefficients only. For its later application with crystalline components, the automorphic point has zero monodromy, and the smoothness just invoked selects exactly that crystalline component even in the full potentially semistable space.
+
+\section{A comparison lift at arbitrary weights}\label{seed}
+Choose the original residual globalization $L/K,\bar R,v_0$ of $\bar r$ and the comparison extension $L_1/K_1$ of \cite[Proposition 6.1]{Gu}. In particular $L_1=LK_1=K_1(\mu_{p^*})$, the residual image over the cyclotomic extension still contains $\SL_n(k_1)$ and $\bar R$ is trivial locally above $p$ in $L_1$. We take the local degrees and groups of roots of unity there as large as needed in \cite[Definition 7.1]{Gu}. The construction allows $k_1$ large enough for Lemma~\ref{project}. Use the chosen places of $L_1$ above the chosen places of $L$.
+
+We first produce one geometric lift of this restriction at any regular labelled weights on the chosen side. It will serve only as a comparison point. The original local lifts can have completely different residual flags, gaps between Newton slopes or numbers of contacts.
+
+\begin{lem}\label{ordcomponent}
+At a place over $p$ of $L_1$ with trivial residual representation and given regular labelled weights $h$, there is a potentially crystalline component of these weights whose entire reduced special fibre is contained in the ordinary condition of \cite[Definition 7.1 and Proposition 7.2]{Gu}.
+\end{lem}
+\begin{proof}
+For $i=1,\ldots,n$ choose a crystalline character with jumps $h_{\tau,i}$ at the labels, by local class field theory. Multiply by the inverse Teichm\"uller lift of its reduction. The result is potentially crystalline and reduces to the trivial character. Take the direct sum and its component with the resulting finite inertial type. After killing that type by a finite extension the restricted sum has Newton slopes the averages of the $i$-th jumps. Its polygons meet at every rank. This remains true at every finite-extension point of this component. Indeed restriction maps it into a single crystalline component over the larger field. The contact set is constant there by \cite[Theorem 1.2, necessity]{DF}, and is unchanged by field extension.
+
+These slopes are strictly increasing. The initial slope spaces give a full flag preserved by Frobenius and the descent data. At each rank their Hodge number is at least the initial Hodge ordinate by the induced filtration, and at most the equal Newton ordinate by weak admissibility. Equality holds, also label by label in the first bound. The subobjects are weakly admissible and hence come from subrepresentations by the equivalence for potentially semistable representations. Their graded characters have the specified ordered jumps.
+
+Only finitely many lists of restrictions to inertia of these characters can occur. Indeed the jumps fix their algebraic parts and their finite parts come from the prescribed Weil inertia. Each such inertia character reduces to one whenever the flag occurs, since the residual representation is trivial, as one sees by intersecting the flag with the stable lattice. For each occurring list, the flag condition with these fixed inertia characters is closed on the relative flag variety. Its image in the component is closed by properness. The finitely many images cover all finite-extension points in characteristic zero and hence the whole flat component by density. Thus at every point of its special fibre a full invariant flag with unramified graded characters exists after scalar extension. Now apply the last assertion of \cite[Proposition 7.2]{Gu}. This use of properness is confined to a component on which the characteristic-zero flags were just constructed.
+\end{proof}
+
+\begin{prop}\label{ordinary}
+At any such tuple of weights there exists a polarized geometric lift $R_1$ of $\bar R|_{G_{L_1}}$ with multiplier $\eps^{1-n}\delta_{L_1/K_1}^n$, potentially crystalline of those weights at the chosen places and with finite inertia at every finite place away from $p$.
+\end{prop}
+\begin{proof}
+Use the auxiliary place $v_1$ of \cite[\S7]{Gu}, taking $v_p(q_{v_1}-1)=s$ as in Section~\ref{count} for $L_1$. This is possible by Chebotarev. On $G_{L_1}$ the first extra cyclotomic layer admits a nontrivial element, and we can multiply a lift by elements of $\SL_n(k_1)$ from the cyclotomic kernel to achieve distinct eigenvalues. More explicitly its residual coset contains every matrix of the given determinant in $\GL_n(k_1)$, including a diagonal one with distinct entries for sufficiently large $k_1$. We may avoid every other specified prime and the rational primes ramified in $K_1$. This still gives a Taylor--Wiles place of level one as required in that construction.
+
+At $p$ use the components in Lemma~\ref{ordcomponent}. At $\Sigma_b$ of \cite[Proposition 6.1]{Gu} impose the unramified conditions and at $v_1$ a compatible ordered character component by Lemma~\ref{dim}. The unramified condition is formally smooth of relative dimension $n^2$, with Frobenius as free matrix. On reduced special fibres these local conditions are all contained in those of the finite global ring in \cite[Proposition 9.2]{Gu}. At $p$ this follows from Lemma~\ref{ordcomponent}, at $\Sigma_b$ from \cite[Corollary 7.3]{Gu}, and at $v_1$ the cited problem is unrestricted. Thus each prime of the special fibre of the new global ring factors through that finite problem, using the same residual representation and multiplier. The new ring is finite by completeness and has a characteristic-zero point by Lemma~\ref{dim}. This point has the required properties by \eqref{twring} and the conditions away from $v_1$.
+\end{proof}
+
+\section{Finiteness on the original components}\label{compare}
+We now prove Theorem~\ref{global} for all primes. Start with any nonempty tuple of components of regular crystalline rings of trivial type over the chosen places of $L$, and at $v_0$ a compatible character component. The same proof works for potentially crystalline components. Write $B$ for the corresponding unframed global ring.
+
+Choose a point $V_v$ of each component. Pull the weights to $L_1$ and use Proposition~\ref{ordinary} to obtain $R_1$. Form $S$ by Proposition~\ref{induced} over $L_1$. At every chosen place over $p$ the restrictions of $V_v$ and of $R_1$ have the same labelled weights, so Lemma~\ref{wide} applies. Choose a further totally real extension $K_2/K_1$ as after Lemma~\ref{project}, and put $L_2=L_1K_2$, with the following local requirements.
+\begin{enumerate}
+\item At $p$ take extensions realizing all the connections of Lemma~\ref{wide}, retaining the common residual frames. One may restrict further so that both reductions are trivial. The relation of belonging to a common crystalline component persists under further restriction.
+\item Away from $p$ ensure that $R_1$ and $S$ become unramified and that the prescribed inertia characters at $v_0$ become trivial. Take the local extensions also splitting the CM extension at the finitely many places needing these conditions.
+\end{enumerate}
+The second requirement involves only finite inertia. At the original auxiliary place the universal inertia is already diagonal in the Frobenius eigenbasis by \eqref{twring}. Thus the condition applies even to the universal component quotient. The local extensions at conjugate places can be taken simultaneously by passage to a common normal extension. The prescribed extensions, disjointness and the split conditions can all be imposed as in the paragraph following Lemma~\ref{project}. The CM extension $L_2/K_2$ is still unramified at finite places by base change. It equals $K_2(\mu_{p^*})$ and has the required cyclotomic image.
+
+The representation
+\[
+                         (R_1\otimes S)|_{G_{L_2}}
+\]
+has absolutely irreducible reduction by Lemma~\ref{project}, and is regular crystalline at $p$ and unramified away from $p$. It is geometric with the required polarization of rank $N$. By \cite[Theorem 4.1 and Proposition 4.2]{Gu} it gives an automorphic point on the definite unitary group. Choose an additional regular auxiliary place $v_2$ of level one as in Section~\ref{patch} by Chebotarev using Lemma~\ref{project}. Select the unramified character there. By Corollary~\ref{finite} the global ring in rank $N$ for the crystalline components through this point is finite over $\OO$.
+
+
+The map on deformations obtained by restriction to $L_2$ and tensoring with $S|_{G_{L_2}}$ gives a map of this last finite ring into $B$. We check the component assertion in this step before passing to a special fibre. On each original flat local component quotient restriction and tensor product take all characteristic-zero points into the new crystalline lifting space. The target ideal vanishes in the source by reducedness, flatness and density. The image is irreducible. It contains the point arising from $V_v$ after tensoring, and that point is smooth on the crystalline space. By construction its unique component also contains the corresponding point of $R_1\otimes S$. Consequently the map factors through the required component quotient. Changes of frames preserve components, as in \cite[Lemma 3.4.1]{BG}. This argument is on the local quotients themselves and requires no flatness of $B$.
+
+Let $T=(B/\pi)_{\red}$. If it is nonzero the map of the finite global ring to $T$ factors through the residue field, since the source is complete local and the target reduced of characteristic $p$. Thus the tensor representation over $T$ has finite image up to conjugation. The reduction of the fixed factor $S$ also has finite image. Passing to its kernel shows that the restricted original representation has finite image too, since $A\mapsto A\otimes 1$ is injective. The full original representation then has finite image by finite index. All characteristic polynomial coefficients are constant in $T$. To see this, at every minimal prime the eigenvalues have bounded finite order, so one power of residue field Frobenius fixes all coefficients, hence fixes them in $T$. In a local ring an element in the maximal ideal fixed by such a power is zero. Subtract the residue of each coefficient. The characteristic polynomials topologically generate by \cite[Definition 3.1 and the paragraph following it]{Gu}. Hence $T=k$. The full special fibre is Artinian and $B$ is finite over $\OO$.
+
+For a tuple of potentially semistable components use Corollary~\ref{coverglobal}. At $v_0$ choose any compatible character for each replacement tuple by Lemma~\ref{dim}. This does not affect the special fibre. Thus the ring of the original tuple is finite. By Lemma~\ref{dim} it has a characteristic-zero point for every compatible choice. This is a regular irreducible geometric polarized lift. Apply \cite[Theorem 4.1 and Proposition 4.2]{Gu} over $L/K$ to conclude Theorem~\ref{global}.
+
+The auxiliary degrees in the two tensor factors and the final comparison extension are not asserted to be uniform in the weights. The original global field, residual representation and auxiliary place are fixed throughout.
+
+\section{Recovering the generic representation}\label{end}
+We give the argument at every prime. We keep track of multiplicities on the compact type and use only an inequality for the dimension of a Hecke module. This avoids requiring multiplicity one at the auxiliary level.
+
+\begin{lem}\label{sameK}
+If two finite-extension points on the same potentially semistable component have generic smooth local representations, then these smooth representations have isomorphic restrictions to the maximal compact subgroup, after extending scalars.
+\end{lem}
+\begin{proof}
+We explain the constancy of the segment lengths on the locus in question. For each orbit of an irreducible inertia representation under Frobenius, take the ranks of the powers of the monodromy operator on the corresponding isotypic sum. They are bounded above by their values at the generic point of the component, by the family of Weil--Deligne modules \cite{Kis,Hev}. They are unchanged by Frobenius semisimplification. Work geometrically at the generic point. Choose the segments of this last parameter, recording their lengths and the inertial lines of their starting supercuspidals.
+
+The locus of semisimple supports admitting a decomposition into strings of exactly these lengths on these lines is closed. Indeed the ordered unramified parameter torus maps finitely and surjectively to the Bernstein variety, with only permutations and finite self twists to divide out. On the torus the string conditions are a finite union of closed equalities of ratios, allowing the finite self twists. The semisimple support map to the Bernstein variety is regular by \cite[Theorem 5.5]{Hev}. Hence every support on the component admits at least one such decomposition.
+
+For a fixed semisimple Weil part the generic representation corresponds to the maximal ranks of all powers of monodromy. One verification uses the independent strings of twists by the norm. The arrows between successive multiplicity spaces form equioriented type $A$ quivers. Each composite has rank at most the minimum of the intervening dimensions. Decomposing into intervals without linked pairs realizes all these bounds. Indeed on every connected run the longest intervals must include an interval covering the run, since two meeting or adjacent intervals with neither containing the other would be linked. Remove one covering interval and repeat on the remaining runs. The resulting nested layers attain the minima on every subinterval. By the unlinked segment criterion \cite{Ze} this is precisely the generic representation. Multiplying by the dimensions of the Weil blocks and summing on each inertia orbit gives the claim on ranks.
+
+At a generic-representation point the ranks are consequently at least the values obtained with the recorded strings at the generic point, and thus equal to them. Successive differences of ranks recover the lengths with multiplicities on each inertial line. The smooth generic representations in the lemma are irreducible inductions of unlinked essentially discrete series. They differ only by unramified twists of the inducing factors and order. Their restrictions to the maximal compact agree by the compact picture, as in \cite[Lemma 7.4]{Pyv}.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{norm}]
+Choose a stable lattice for $r$ and apply Theorem~\ref{global} with its reduction. At a distinguished place take a component containing $r$. At the other chosen places we may take the same data. Fix a compatible auxiliary character and a characteristic-zero global lift. The local representations of this lift are generic. At $v_0$ the ordered inertia characters factor through the residue units and the Frobenius eigenlines have distinct residual eigenvalues. The local representation there has first principal invariants by the compact model of principal series. Thus the resulting automorphic point contributes at the level in Section~\ref{patch}.
+
+Let $y_0$ be the point in the patched space above this automorphic point, using augmentation as in \eqref{patched}. Let $y$ be a point of the same product component obtained by placing the specified $r$ at the distinguished place, leaving the other local data fixed. The $z_i$ may take their values from $y_0$. Both points are regular on the type ring by genericity and \cite{Allen}. Let $\pi_0,\pi$ be the products of the local smooth representations at $y_0,y$. They have the same inertial supports, and their restrictions to $K_p$ agree by Lemma~\ref{sameK}.
+
+For a point $x$ put
+\[
+                      V_x=\Hom_E(W,\Pi_x)^{\sm}
+\]
+with the diagonal action and the smooth vectors for $G_p$, over enlarged coefficients. For any smooth finite compact type $\lambda'$ on $K_p$ we have
+\[
+ \Hom_{K_p}(\lambda',V_x)=\Hom_{K_p}(W\otimes\lambda',\Pi_x).
+\]
+The image of $\lambda'$ in the Hom space consists of smooth vectors since the type is smooth. At $y_0$, evaluation at augmentation and the characteristic-zero decomposition of the forms in \cite[Proposition 4.2]{Gu} give a positive integer $c$ with
+\begin{equation}\label{counts}
+ \dim\Hom_{K_p}(\lambda',V_{y_0})
+                 =c\dim\Hom_{K_p}(\lambda',\pi_0)
+\end{equation}
+for both $\lambda'=\Ind_J^{K_p}\lambda$ and $\lambda'=\sigma_{\min}$. Indeed the simultaneous character is fixed away from finitely many places and determines the cuspidal base change by strong multiplicity one. The factors away from $p$ and the automorphic multiplicities give the same multiplier $c$ for both choices. The coefficient spaces at augmentation are ordinary characteristic-zero spaces of forms with the indicated coefficients, by the evaluation description in Section~\ref{patch}.
+
+For either choice the ranks from \eqref{maps} agree at $y_0,y$ by Proposition~\ref{support}. The locally free ranks are constant on the nonempty regular open in the irreducible product component. Thus \eqref{counts} holds at $y$ with $\pi$ in place of $\pi_0$. The smooth Bernstein component of $V_y$ associated with $(J,\lambda)$ has finite length by the type equivalence \cite[\S3]{CEG}, since $\Hom_J(\lambda,V_y)$ is finite-dimensional. Only this component contributes to either count. In it the centre acts through the supercuspidal support of $\pi$ by Proposition~\ref{support}. There is exactly one generic irreducible with that support.
+
+By \cite[Theorem 3.1 and Lemma 3.2]{PyvG}, the $\sigma_{\min}$ dimension counts precisely the generic constituents with multiplicity, taking external products for the different places. Compact smooth type maps are exact in characteristic zero. Hence $\pi$ occurs $c$ times among the composition factors. These occurrences exhaust the dimension of $\Hom_J(\lambda,V_y)$ by the other equality in \eqref{counts}. Every additional constituent in the block would contribute positively. Consequently there is an irreducible subrepresentation isomorphic to $\pi$. One can make this argument over the algebraic closure and descend the inclusion to a finite extension by the finite-dimensional type-module description.
+
+Evaluation now gives a nonzero map $W\otimes\pi\to\Pi_y$, which is injective by irreducibility of the locally algebraic tensor product. Alternatively, on a finite set of smooth vectors an open subgroup fixing them acts on $W$ through a Zariski dense subgroup, so its span gives all algebraic endomorphisms. This reduces irreducibility to smooth irreducibility.
+
+To isolate the distinguished place choose a finite-dimensional compact type in the product of the other factors, including their algebraic weights, with a nonzero map into that product. Take the corresponding compact Hom into $\Pi_y$. This is an admissible unitary Banach representation of the distinguished group, using the operator norm from a stable lattice. Indeed its compact dual is a quotient of finitely many copies of the Iwasawa algebra of the remaining compact group by the same finite-module calculation as in \eqref{maps}, or it embeds as a closed invariant subspace of the corresponding finite-coefficient Hom into finitely many copies of continuous functions on $K_p$. The injection just constructed gives an injection of $W_F\otimes\pi_{\sm}(r)$ into this space. The closed span is an admissible unitary completion and restriction gives the asserted invariant norm.
+\end{proof}
+
+\section{Scope of the argument}
+The prescribed-component result is an existence theorem over a specially chosen number field. It gives no prescription of the exact entries of local $p$-adic lifts. The passage to every generic point of the chosen component is made on the patched module. The proof uses neither a specialization of normalized intertwining operators at poles nor a uniform denominator for averaging over all compact open subgroups.
+
+The application addresses the existence of an invariant norm on the generic irreducible tensor product in \cite[Conjecture 5.1]{CEG} and \cite[Conjecture 1.1]{Pyv}. It leaves open the additional issue for reducible standard modules in the original formulation. At such a point it is insufficient to know that the generic subquotient has a norm, since the norm must also control its extensions by the other constituents.
+
+\begin{thebibliography}{99}
+\bibitem{Allen} P. B. Allen, \href{https://arxiv.org/abs/1411.7661v2}{Deformations of polarized automorphic Galois representations and adjoint Selmer groups}.
+\bibitem{BG} R. Bellovin and T. Gee, \href{https://arxiv.org/abs/1708.04885v3}{$G$-valued local deformation rings and global lifts}.
+\bibitem{BS} C. Breuil and P. Schneider, \href{https://arxiv.org/abs/math/0603499}{First steps towards $p$-adic Langlands functoriality}.
+\bibitem{CEG} A. Caraiani, M. Emerton, T. Gee, D. Geraghty, V. Pa\v{s}k\=unas and S. W. Shin, \href{https://arxiv.org/abs/1310.0831v5}{Patching and the $p$-adic local Langlands correspondence}, version 5.
+\bibitem{CHT} L. Clozel, M. Harris and R. Taylor, \href{https://www.numdam.org/item/10.1007/s10240-008-0016-1/}{Automorphy for some $\ell$-adic lifts of automorphic mod $\ell$ Galois representations}, Publ. Math. IHES 108 (2008), 1--181.
+\bibitem{Check} A. V. Sutherland, \href{https://math.mit.edu/~drew/gln/}{Verification files for Lean proofs of Langlands reciprocity for $\GL_n$ and related results}, MIT. The revision on the verification page is \texttt{2e2c0bfdd88e}. The \href{https://github.com/constantterm/gln/compare/2e2c0bfdd88e...9924a353b78b}{comparison} with the revision in \cite{Gu} changes the README only.
+\bibitem{DF} L. Dieulefait and N. Freitas, \href{https://hexagonmath.org/pdf/2612.04350v1}{Potentially crystalline representations are potentially diagonalizable}, version 1.
+\bibitem{EG} M. Emerton and T. Gee, \href{https://arxiv.org/abs/1908.07185v4}{Moduli stacks of \'etale $(\varphi,\Gamma)$-modules and the existence of crystalline lifts}. See also the \href{https://www.ma.imperial.ac.uk/~tsg/Index_files/moduli-errata.pdf}{errata}.
+\bibitem{EG14} M. Emerton and T. Gee, \href{https://arxiv.org/abs/1109.4226v3}{A geometric perspective on the Breuil--M\'ezard conjecture}.
+\bibitem{GHT} R. Guralnick, F. Herzig and P. H. Tiep, \href{https://arxiv.org/abs/1405.0043v3}{Adequate subgroups and indecomposable modules}.
+\bibitem{GLN} constantterm, \href{https://github.com/constantterm/gln/tree/9924a353b78b2920c20fdf585ae0e302d6206451}{Langlands reciprocity for $\GL_n$ over number fields}, external Lean source cited in \cite{Gu}. See in particular the definitions of geometric representations, matching and adic reciprocity in \href{https://github.com/constantterm/gln/blob/9924a353b78b2920c20fdf585ae0e302d6206451/Challenge.lean\#L23677-L23730}{the challenge}.
+\bibitem{Gu} Q. Gu, \href{https://hexagonmath.org/2612.12501v2}{The geometric Breuil--M\'ezard conjecture for potentially semistable $\GL_n$-valued lifts at all primes}, version 2.
+\bibitem{Hev} B. Hevesi, \href{https://arxiv.org/abs/2311.13514v2}{Ordinary parts and local-global compatibility at $\ell=p$}, version 2.
+\bibitem{Hu} Y. Hu, \href{https://arxiv.org/abs/0709.3122v2}{Normes invariantes et existence de filtrations admissibles}.
+\bibitem{Kis} M. Kisin, Potentially semi-stable deformation rings, J. Amer. Math. Soc. 21 (2008), 513--546.
+\bibitem{Lift} L. V. Dieulefait and N. Freitas, \href{https://hexagonmath.org/2612.11483v1}{Automorphy lifting for regular de Rham representations}, version 1.
+\bibitem{NT} J. Newton and J. A. Thorne, \href{https://arxiv.org/abs/1912.11265v3}{Adjoint Selmer groups of automorphic Galois representations of unitary type}.
+\bibitem{Pyv} A. Pyvovarov, \href{https://arxiv.org/abs/1803.01610v3}{On the Breuil--Schneider conjecture, generic case}.
+\bibitem{PyvG} A. Pyvovarov, \href{https://arxiv.org/abs/1803.02693v2}{Generic smooth representations}.
+\bibitem{Ze} A. V. Zelevinsky, \href{https://www.numdam.org/article/ASENS_1980_4_13_2_165_0.pdf}{Induced representations of reductive $\mathfrak p$-adic groups II. On irreducible representations of $\GL(n)$}, Ann. Sci. \'Ecole Norm. Sup. 13 (1980), 165--210.
+\end{thebibliography}
+\end{document}
