@@ -1,8 +1,10 @@
-# Langlands status, 01 January 2027, 11:16 Dubai
+# Langlands status, 01 January 2027, 22:19 Dubai
 
 These notes distinguish research proposals from formally replayed results. See [the research scope](PROGRAM.md) and the [arithmetic literature updates](GLOBAL.md).
 
 ## New candidates for review
+
+[Trace characters and simultaneous specialization](claims/20270101-slot.md) gives a two-way test for occurrence in parabolic induction and a criterion for prescribing several tame components through augmentation. It identifies the joint dimension bound needed for the comparison. Constructing the automorphic modules for the all-prime argument remains open.
 
 [Prescribed semistable components and invariant norms at every prime](claims/20270101-fold.md) proposes a globalization of individual components and an admissible unitary embedding in the generic Breuil–Schneider problem. It gives a shorter argument for odd primes prime to the rank. The all-prime proof uses Gu’s preprint and the reciprocity statement attributed there to an external Lean library. Reducible standard modules remain separate.
 

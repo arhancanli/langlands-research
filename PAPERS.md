@@ -15,6 +15,8 @@ The prescription paper treats arbitrary fixed number fields and function fields.
 
 ## Number fields
 
+[Trace characters and simultaneous specialization](claims/slot.pdf) tests all maximal parabolics and gives a finite-level criterion for one point on several prescribed local components. The [guide](claims/20270101-slot.md) identifies the arithmetic inputs still needed.
+
 [Prescribed semistable components and invariant norms at every prime](claims/fold.pdf) proposes a proof of the generic Breuil–Schneider equivalence. The construction combines a change of crystalline weights on the special fibre with a single auxiliary tensor factor. The [guide](claims/20270101-fold.md) separates the proof for odd primes prime to the rank from the all-prime argument using recent reciprocity claims.
 
 [Integral Hecke operators on the Hodge polygon domain](claims/polygon.pdf) uses a norm at each ordered vertex and Gauss valuations to bound the full integral Hecke action on each compact type. The same $n+1$ tests recover the bounded Laurent ring by finite integral closure.
@@ -73,6 +75,7 @@ The prescription paper treats arbitrary fixed number fields and function fields.
 
 | Manuscript | Pages | Source | Review | Lean |
 |---|---:|---|---|---|
+| [Trace characters and simultaneous specialization](claims/slot.pdf) | 7 | [TeX](claims/slot.tex) | [Guide](claims/20270101-slot.md) | [Theorems](slot.roots) |
 | [Prescribed semistable components and invariant norms at every prime](claims/fold.pdf) | 20 | [TeX](claims/fold.tex) | [Guide](claims/20270101-fold.md) | [Theorems](fold.roots) |
 | [Integral Hecke operators on the Hodge polygon domain](claims/polygon.pdf) | 11 | [TeX](claims/polygon.tex) | [Guide](claims/20270101-polygon.md) | [Theorems](polygon.roots) |
 | [Companions by descent from potential automorphy](claims/companions.pdf) | 13 | [TeX](claims/companions.tex) | [Guide](claims/20270101-companions.md) | [Theorems](companions.roots) |

@@ -1,0 +1,5 @@
+PASS F2 rank 2: 16 matrices x 3 subspaces, 2 elliptic, 0 reducible missed by lines and hyperplanes
+PASS F2 rank 3: 512 matrices x 14 subspaces, 48 elliptic, 0 reducible missed by lines and hyperplanes
+PASS F2 rank 4: 65536 matrices x 65 subspaces, 4032 elliptic, 1792 reducible missed by lines and hyperplanes
+PASS F4 rank 2: 256 matrices x 5 lines, 72 elliptic, 320 nonstable pairs missed without scaling
+PASS 5125 support/point pairs, separate projections fail for diagonal supports

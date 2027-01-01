@@ -1,0 +1,26 @@
+Lean (version 4.35.0, arm64-apple-darwin24.6.0, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)
+56a005855ea17e0b0958f73ec801ae140b0a1679
+Replaying 23514 declarations from an empty kernel at trust level 0
+Axioms [Classical.choice, Quot.sound, propext]
+PASS QV.Lifting.radical_square
+PASS QV.Lifting.trace_test
+PASS QV.Lifting.radical_full
+PASS QV.Lifting.character_detects
+PASS QV.Lifting.orbit_mem
+PASS QV.Lifting.stable_full
+PASS QV.Lifting.elliptic_exists
+PASS QV.Lifting.card_dvd
+PASS QV.Lifting.fixed_nonzero
+PASS QV.Lifting.change_coefficient
+PASS QV.Lifting.universal_trace
+PASS QV.Lifting.additive_character
+PASS QV.Lifting.no_parabolic_vectors
+PASS QV.Lifting.stable_trace_zero
+PASS QV.Lifting.radical_iff
+PASS QV.Lifting.all_blocks_iff
+PASS QV.Lifting.support_switch
+PASS QV.Lifting.horizontal_switch
+PASS QV.Lifting.force_branch
+PASS QV.Lifting.simultaneous_switch
+PASS QV.Lifting.every_fibre
+PASS QV.Lifting.switch_at_augmentation

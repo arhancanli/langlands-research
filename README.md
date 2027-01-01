@@ -6,6 +6,8 @@ Research drafts, Lean 4 proofs and reproducible calculations on local converse t
 
 ## Main results under review
 
+[Trace characters and simultaneous specialization](claims/20270101-slot.md) gives a two-way test for occurrence in parabolic induction and a criterion for prescribing several tame components through augmentation. It identifies the joint dimension bound needed for the comparison. Constructing the automorphic modules for the all-prime argument remains open.
+
 [Prescribed semistable components and invariant norms at every prime](claims/20270101-fold.md) proposes a globalization of individual components and an admissible unitary embedding in the generic Breuil–Schneider problem. It gives a shorter argument for odd primes prime to the rank. The all-prime proof uses Gu’s preprint and the reciprocity statement attributed there to an external Lean library. Reducible standard modules remain separate.
 
 [Integral Hecke operators on the Hodge polygon domain](claims/20270101-polygon.md) proposes a finite Hecke criterion and a proof of the integral closure prediction in Remark 4.21 of Caraiani et al. It treats arbitrary supercuspidal supports and the finite algebra question for the potentially semistable centre in Hevesi’s Remark 5.6. The bounds in the interior are at fixed level.
@@ -124,6 +126,7 @@ For split odd orthogonal and symplectic groups, the [all-ranks draft](claims/dis
 
 | Question | Manuscript | Evidence and open steps |
 |---|---|---|
+| When can one change weights and retain several tame components? | [Trace characters and simultaneous specialization](claims/slot.pdf) | [Review guide](claims/20270101-slot.md) |
 | Can prescribed semistable components give the generic Breuil–Schneider norm in every rank? | [Prescribed components and generic invariant norms](claims/fold.pdf) | [Review guide](claims/20270101-fold.md) |
 | Which integral Hecke actions detect the Hodge polygon? | [A finite Hecke criterion and integral interpolation](claims/polygon.pdf) | [Review guide](claims/20270101-polygon.md) |
 | When does one potentially automorphic member determine companions at every prime? | [Descent, ordinary inputs and twisted poles](claims/companions.pdf) | [Review guide](claims/20270101-companions.md) |
@@ -219,10 +222,10 @@ lake exe cache get
 python3 -I verify.py -j 2
 ```
 
-The [combined Lean report](lean-report.txt) records 3,291 selected theorems and 90,922 distinct declarations in their dependency closure, replayed together.
+The [combined Lean report](lean-report.txt) records 3,313 selected theorems and 91,255 distinct declarations in their dependency closure, replayed together.
 
 
-The [combined Python output](python-report.txt) records the numerical and exact examples. Run `shasum -a 256 -c SHA256SUMS` from the project root to check the research files against this snapshot.
+The [combined Python output](python-report.txt) records the numerical and exact examples. Run `python3 -I verify_snapshot.py` from the project root to check file hashes, relative links, manuscript entries and coverage of the selected statements and control scripts in the reports. This quick check reads the saved results. Use the commands above and below to rerun the proofs and calculations.
 
 
 The [verifier](verify.py) compiles project sources in an empty temporary directory, reads the theorem names from the `*.roots` files, and calls [Replay.lean](Replay.lean). Replay traces dependencies and builds a fresh kernel environment at trust level zero. It rejects unsafe and partial declarations and checks every axiom against an isolated import of `Init`. Only `propext`, `Quot.sound` and `Classical.choice` are permitted. The `-j` option limits simultaneous compiler processes.

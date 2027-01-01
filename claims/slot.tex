@@ -1,0 +1,240 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=29mm,top=27mm,bottom=27mm,headheight=14pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs,xcolor,fancyhdr,microtype,enumitem}
+\definecolor{ink}{HTML}{172940}
+\definecolor{teal}{HTML}{086A68}
+\usepackage[colorlinks=true,linkcolor=teal,urlcolor=teal,citecolor=teal,pdftitle={Trace characters and simultaneous specialization},pdfauthor={Research draft}]{hyperref}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\footnotesize\color{teal}\textsc{Langlands research}\enspace / \enspace Local types and support}
+\fancyhead[R]{\footnotesize\color{ink}Review draft \enspace 1 January 2027}
+\fancyfoot[L]{\footnotesize\color{ink}Trace characters and simultaneous specialization}
+\fancyfoot[R]{\footnotesize\color{ink}\thepage}
+\renewcommand{\headrulewidth}{0.35pt}
+\setlength{\parskip}{3pt}
+\setlength{\parindent}{1em}
+\setlist{itemsep=3pt,topsep=4pt,leftmargin=1.6em}
+\setlength{\emergencystretch}{1.8em}
+\allowdisplaybreaks[2]
+\newtheorem{thm}{Theorem}
+\newtheorem{lem}[thm]{Lemma}
+\newtheorem{cor}[thm]{Corollary}
+\newtheorem{prop}[thm]{Proposition}
+\newcommand{\A}{\mathbb A}
+\newcommand{\C}{\mathbb C}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\OO}{\mathcal O}
+\newcommand{\GL}{\mathrm{GL}}
+\newcommand{\authnote}[1]{{\small\noindent\color{teal}#1\par}}
+\newcommand{\F}{\mathbb F}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\Supp}{\operatorname{Supp}}
+\newcommand{\Spec}{\operatorname{Spec}}
+\newcommand{\Ann}{\operatorname{Ann}}
+\newcommand{\Ind}{\operatorname{Ind}}
+\newcommand{\fm}{\mathfrak m}
+\begin{document}
+\begin{center}
+{\Large\bfseries\color{ink}Trace characters and simultaneous specialization\par}
+\medskip
+{\small\color{teal}A first congruence test for $\GL_n$ and a criterion for changing tame components}
+\end{center}
+\authnote{AI-assisted research draft for review. The local and commutative algebra arguments are independent. The proposed global application still requires a patching construction.}
+
+\section{Which choices can a congruence preserve?}
+
+In an automorphy lifting argument one would like to change algebraic weights at places above $p$ while specifying several local deformation components away from $p$. A congruence between coefficient modules only sees their reductions. Two difficulties are already visible before any global comparison.
+
+First, one needs a small compact subgroup on which an auxiliary character both reduces to the trivial character and forces a supercuspidal smooth factor in characteristic zero. We give an exact test for a character of the first principal congruence subgroup. The criterion concerns whether \emph{any} proper parabolic induction can contain the character. Its proof works also for $p=2$ and $p\mid n$. The regular elliptic construction is classical. Compare the strongly cuspidal orbits of Aubert, Onn, Prasad and Stasinski \cite[Theorem A]{AOPS} for groups over finite rings. We make no classification assertion for individual compact types in the complementary orbits.
+
+Second, a patched support can project onto every local factor separately and still miss the desired tuple. We give a dimension test on the source of the change and a torsion test on the target. Together they produce a point with all the required component labels over \emph{every} prime of the patching parameter ring. In particular one can go back to the characteristic-zero augmentation fibre. Neither smoothness of the special fibre nor minimality of the contractions of patched components is needed. The crucial dimension bound concerns the fibre over the \emph{joint} local ring.
+
+\section{A local test in both directions}
+
+Let $F$ be a nonarchimedean local field with integers $\mathcal O_F$, uniformizer $\varpi$ and residue field $k$ of order $q$, characteristic $p$. Put $G=\GL_n(F)$, $K=\GL_n(\mathcal O_F)$, $J=1+\varpi M_n(\mathcal O_F)$. Work over an algebraically closed field $E$ of characteristic zero. Fix a nontrivial additive character $\psi:k\to E^\times$. For $A\in M_n(k)$ set
+\[
+ D(1+\varpi X)=\overline X,\qquad
+ \theta_A(j)=\psi\bigl(\tr(A D(j))\bigr).
+\]
+The product law modulo $\varpi^2$ makes $D$ additive on products. The character takes values in the $p$th roots of unity. Over a $p$-adic coefficient field containing these values it reduces to the trivial character.
+
+\begin{thm}\label{local}
+For $0<d<n$, let $P_d$ stabilize the standard $d$-plane. A smooth induction from the Levi of $P_d$ contains $\theta_A$ for some choice of smooth inducing representation if and only if $A$ stabilizes a $d$-plane over $k$. Consequently every irreducible smooth representation of $G$ containing $\theta_A$ is supercuspidal if and only if the characteristic polynomial of $A$ is irreducible over $k$.
+\end{thm}
+
+\begin{proof}
+For $V=k^n$ and $W\subset V$ put
+\[
+ \mathfrak u_W=\{X\in\operatorname{End}_k(V): X(V)\subset W,\ X(W)=0\}.
+\]
+If $AW\subset W$, then $(AX)^2=0$ on this space, so $\tr(AX)=0$. Otherwise take $w\in W$ with $Aw\notin W$. There is a linear form $f$ killing $W$ with $f(Aw)=1$. For $X(v)=c f(v)w$ one has
+\[
+ X\in\mathfrak u_W,\qquad X^2=0,\qquad \tr(AX)=c.
+\]
+Thus the trace ranges over $k$. The freedom to scale matters because $\psi$ may have a nonzero kernel.
+
+Write $U_d$ for the unipotent radical and $W_0$ for the standard plane over $k$. For $t\in K$ the image of $J\cap t^{-1}U_dt$ under $D$ is exactly $\mathfrak u_{\bar t^{-1} W_0}$. Indeed $J$ is normal in $K$ and the upper right block divided by $\varpi$ reduces onto every rectangular matrix. In the induced model a $\theta_A$-vector $f$ satisfies
+\[
+ f(t)=f(ut)=f(tj)=\theta_A(j) f(t)
+ \quad (u\in U_d,\ j=t^{-1}ut\in J).
+\]
+If no $d$-plane is stable, the preceding test kills $f(t)$ for every $t\in K$. Since $G=P_dK$ this kills $f$. The decomposition follows by choosing an integral basis adapted to the saturated lattice of a plane. The same argument applies to normalized induction.
+
+Conversely choose $t$ so that $\bar t^{-1}W_0$ is stable. Reduction of $K$ onto $\GL_n(k)$ is surjective. On $P_d\cap J$ the character $h\mapsto\theta_A(t^{-1}ht)$ is trivial on $U_d\cap J$ and therefore descends to a character $\eta$ of $J\cap L_d$ in the standard Levi $L_d$. Choose a smooth Levi representation with a nonzero vector $v$ of this character, for example compact induction of $\eta$ from $J\cap L_d$. One can use an irreducible quotient of the cyclic span of $v$, since a chain of proper submodules has union missing the generator. For this representation $\sigma$ define
+\[
+ f(ltj)=\sigma(l)v\,\theta_A(j)\quad(l\in P_d,\ j\in J),
+\]
+inflating $\sigma$ and extending by zero off $P_dtJ$. The intersection character gives well-definedness. The double coset is open and closed since it and its complement are unions of open right $J$-cosets. The function is smooth, nonzero and has the required character. A modulus factor in normalized induction is trivial on $P_d\cap J$.
+
+Taking the character space is exact on smooth representations in characteristic zero by averaging over $J$ with the inverse character. Transitivity of induction reduces all proper parabolics to maximal ones. Conversely the cyclic $G$-span of the displayed vector has an irreducible quotient retaining the vector, so in the stable case there is a nonsupercuspidal irreducible subquotient containing $\theta_A$. Finally $V$ is simple as a $k[T]$-module via $T=A$ exactly when the characteristic polynomial is irreducible. Indeed a simple module is $k[T]/(h)$ for an irreducible $h$, and a proper invariant plane gives a factorization by block triangularity.
+\end{proof}
+
+Multiplication by a generator of $\F_{q^n}^\times$ supplies such an $A$. Any nonzero stable space contains the entire multiplicative orbit of each nonzero vector in it. This uses no division by $n$.
+
+\paragraph{Two ways to miss a block.}
+In dimension four over $\F_2$, take two copies of the companion operator of $T^2+T+1$. There is no stable line or hyperplane, yet each summand is a stable plane. Over $\F_4$ the nontrivial character defined by absolute trace is trivial at $1$. Testing only a witness of trace $1$ fails. The independent enumeration in the accompanying code tests all block sizes and all scalar multiples.
+
+\paragraph{Changing coefficients.}
+If a pro-$p$ group acts continuously on a finite nonzero vector space over a finite field of characteristic $p$, the image is a finite $p$-group. Orbit counting gives a nonzero fixed vector. All simple subquotients are therefore trivial. If a nonzero invariant linear functional on a module is available, multiplying it by such a vector gives a nonzero equivariant map to the new coefficient space. More generally an exact additive functor nonzero on the trivial simple is nonzero on each such coefficient space by a composition series. Exactness here is an additional condition. In characteristic $p$, taking invariants of a pro-$p$ group need not be exact.
+
+\section{One point for several components}
+
+Let $S$ be a Noetherian domain and $R$ a commutative finite $S$-algebra. Let $M,N$ be finite $R$-modules, with $N$ torsion-free over $S$. In the application $M$ carries distinct tame characters and $N$ carries the trivial tame characters. Given $I\subset R$, assume a surjection
+\begin{equation}\label{surj}
+ N/IN\twoheadrightarrow M/IM\qquad\text{of } R\text{-modules}.
+\end{equation}
+The arrow points from the desired side to the known side. Let $g_i:A_i\to R$ be ring maps and $J_i\subset A_i$ ideals killing $N$. Fix minimal primes $P_i$ over $J_i$.
+
+\begin{thm}\label{switch}
+Suppose a prime $x\supset I+\Ann_R M$ has the following property for every $i$. The only minimal prime over $J_i$ contained in $g_i^{-1}(x)$ is $P_i$. Then there is a minimal prime $y$ over $\Ann_R N$, contained in $x$, such that
+\[
+ P_i\subseteq g_i^{-1}(y)\quad\text{for every }i,\qquad
+ \Spec(R/y)\longrightarrow\Spec S\quad\text{is onto}.
+\]
+In particular for any prime $\mathfrak a$ of $S$ one can find $z\in\Supp_R N$ above $\mathfrak a$ satisfying all these inclusions with $z$ in place of $y$.
+\end{thm}
+\begin{proof}
+For a finite module $L$, localization and Nakayama give
+$\Supp(L/IL)=\Supp L\cap V(I)$. Equation \eqref{surj} puts $x$ in $\Supp N$. Choose a minimal prime $y$ of $\Ann_R N$ under $x$. Then $g_i^{-1}(y)$ contains $J_i$ and hence some minimal prime over $J_i$. This prime lies under $g_i^{-1}(x)$ and must equal $P_i$. This is containment, which suffices at every specialization of $y$.
+
+For $s\ne0$ in $S$, multiplication by $s$ on $N$ is injective. It follows that multiplication by its image on $R/\Ann_R N$ is injective too, by evaluating on each element of $N$. Such an element belongs to no minimal prime. Indeed localizing at a minimal prime would make it nilpotent and still regular in a nonzero ring. Hence $y$ contracts to zero. The map $S\to R/y$ is injective and integral. Lying over gives $z$.
+\end{proof}
+
+At an augmentation prime $\mathfrak a$ the point also belongs to the support of $N/\mathfrak a N$ by the same Nakayama argument. If the augmentation quotient of $S$ is a discrete valuation ring, the residue field of $z$ is a finite extension of its fraction field. If one starts with a larger commutative algebra of operators acting $S$-linearly on both modules, one can take its image on $M\oplus N$ after adjoining $S$. This image is finite over $S$ when both modules are finite over $S$. Equivariance in \eqref{surj} must hold for the chosen operators, including $S$.
+
+\section{Obtaining the joint prime by a dimension bound}
+
+Here is a sufficient condition for the source point in Theorem~\ref{switch}. It involves the support of $M$ alone. In particular there is no need to choose, or match, individual components of the other local factors.
+
+\begin{prop}\label{dim}
+Let $B\to H$ be a local homomorphism of complete Noetherian local rings with finite residue field extension. Suppose $\Spec B$ is irreducible, $H\ne0$, and
+\begin{equation}\label{bound}
+ \dim H\ \geq\ \dim B+\dim(H/\fm_B H).
+\end{equation}
+Then $\Spec H\to\Spec B$ is onto. The same holds on each component of $H$ of dimension $\dim H$.
+\end{prop}
+
+\begin{proof}
+Put $r=\dim(H/\fm_B H)$ and lift a system of parameters of that fibre to $t_1,\ldots,t_r\in\fm_H$. The map
+\[
+ D=B[[T_1,\ldots,T_r]]\longrightarrow H,\qquad T_j\longmapsto t_j
+\]
+is finite. Indeed $\fm_D H$ is $\fm_H$-primary, so $H/\fm_D H$ is finite over the residue field of $D$. Lift a vector space basis. Successively correcting coefficients in $\fm_D^a$ expresses any element as a linear combination of the lifts modulo $\fm_D^{a+1}H$ at step $a$. Completeness of $D$ and separatedness of $H$ give the expression in $H$.
+
+The nilradical of $B$ is nilpotent. Extending it to $D$ gives a nilpotent ideal with domain quotient, so $D$ has a unique minimal prime. Its dimension is $\dim B+r$ by the power series dimension formula. For any top dimensional component $H/\mathfrak b$, integrality gives
+\[
+ \dim D/\ker(D\to H/\mathfrak b)=\dim H/\mathfrak b\geq\dim D.
+\]
+A prime strictly above the unique minimal prime would lower dimension by at least one, by extending chains at the bottom. Thus the kernel is the minimal prime. Every prime of $B$ extends to a prime of $D$ after adjoining the $T_j$ to its extended ideal. Lying over now proves the assertion.
+\end{proof}
+
+\begin{cor}\label{combined}
+Assume the module setting of Theorem~\ref{switch} and set $H=R/\Ann_R M$. Suppose $H$ and $B$ satisfy Proposition~\ref{dim} and $I=\pi R$ for a scalar $\pi$ coming from $B$. Suppose the composites $A_i\to H$ factor through $B$. If one prime $b$ of $B$ over $(\pi)$ has contractions containing $J_i$ with unique minimal primes $P_i$ below them over $J_i$, then all these labels occur above every prime of $S$ on the support of $N$.
+\end{cor}
+
+\begin{proof}
+Take a point of $\Spec H$ over $b$ and pull it back to $R$. This gives precisely $x$ in Theorem~\ref{switch}.
+\end{proof}
+
+For instance if $M$ is finite and faithful over a complete local parameter ring $S$ and $H$ is finite over $S$, then $\dim H=\dim S$. An upper bound $\dim(H/\fm_B H)\leq \dim S-\dim B$ suffices. One may obtain it from a presentation of the remaining local factors after killing $\fm_B$. The bound must be proved for the algebra acting on the source. A dimension calculation for the target alone gives no such conclusion.
+
+\begin{lem}\label{joint}
+Let $B_i$ be finitely many complete Noetherian local algebras over a complete discrete valuation ring $\OO$ with common residue field $k$ and uniformizer $\pi$ of $\OO$. Let $B$ be their completed tensor product over $\OO$. Given any primes $b_i$ containing $\pi$ in the respective rings, there is a prime $b$ of $B$ contracting to each $b_i$.
+\end{lem}
+
+\begin{proof}
+Pass to the completed tensor product $C$ over $k$ of the local domains $D_i=B_i/b_i$. This is a quotient of $B$. The map from each $D_i$ into $C$ sends every nonzero element to a non-zero-divisor. Indeed one may form $C$ by taking the inverse limit over the powers of the maximal ideals in the other factors, leaving $D_i$ complete. At each stage the resulting tensor product is finite free over $D_i$, since the other quotients are finite-dimensional $k$-spaces. Taking the limit preserves injectivity. The description follows by commuting inverse limits and using completeness of $D_i$. The ring $C$ maps onto $k$, so it is nonzero. Inverting the multiplicative set generated by all these elements leaves a nonzero ring. Contract any prime of that localization to $B$.
+\end{proof}
+
+\section{A finite-level criterion for the comparison}
+
+We give a version in which neither a patched congruence nor a dimension calculation on the patched support is an input. Let $\OO$ be the integers in a finite extension of $\Q_p$ with uniformizer $\pi$. All complete local $\OO$-algebras below are Noetherian with the same finite residue field. Maps between them are continuous local $\OO$-maps. Put
+\[
+ S=\OO[[s_1,\ldots,s_m]],\qquad \mathfrak a=(s_1,\ldots,s_m).
+\]
+Let $T$ be a common operator ring of this kind with maps from the $A_i$. Fix quotients $A_i\to B_i$ and write $B$ for their completed tensor product over $\OO$. Suppose $\Spec B$ is irreducible of dimension $1+b$. For each tuple $(P_i)$ under consideration require primes $b_i$ over $\pi$ on the $B_i$ with the uniqueness property of Corollary~\ref{combined} after contraction to $A_i$.
+
+\begin{thm}\label{finite}
+Let $L_j\subseteq\mathfrak a$ be ideals of $S$ eventually contained in each power of $\fm_S$. Suppose that for $S_j=S/L_j$ there are finite free $S_j$-modules $M_j,N_j$ of fixed positive ranks with $S_j$-linear $T$-actions. Require the following data.
+\begin{enumerate}
+\item There are maps $S\to T$ allowed to vary with $j$, inducing the given scalar actions on both modules. There are $S$- and $T$-linear surjections $N_j/\pi N_j\to M_j/\pi M_j$. The modules $N_j/\mathfrak a N_j$ are identified over $T$ with a fixed module $N_0^{\rm aug}$.
+\item The $J_i$ kill $N_j$. The $T$-action on $M_j$ factors through a fixed quotient $U$ of $T$. The maps $A_i\to U$ factor through $B_i$, giving $B\to U$. Suppose
+\[
+ \dim U/\fm_B U\le m-b .
+\]
+\end{enumerate}
+Then the support of $N_0^{\rm aug}[1/\pi]$ over $T[1/\pi]$ has a point on all the prescribed $P_i$ simultaneously.
+\end{thm}
+
+\begin{proof}
+Fix bases over $S_j$. For each $h$, eventually the reductions modulo $\fm_S^h$ are free over $S/\fm_S^h$ with fixed bases. On a module of length $l$ at this precision the action of $\fm_T^l$ is zero. Indeed every composition factor for the commutative image is a copy of the common residue field, and the scalar action factors through $T$. Thus the action factors through a fixed finite quotient of $T$. The same holds on the reduction of the fixed augmented module modulo $\pi^h$.
+
+At each precision there are finitely many choices of the action matrices, the maps of the reductions and the augmented identifications together with their inverses. Keep also the images of the $s_i$ modulo $\fm_T^h$. Pass to a diagonal subsequence stabilizing all these data. To test compatibility with the scalar action at precision $h$, retain the images of the $s_i$ to at least the length bound just proved. This gives a map $S\to T$, finite free $S$-modules $M,N$ with $T$-actions, and $N/\mathfrak a N\simeq N_0^{\rm aug}$ over $T$. The limiting map of reductions is surjective by Nakayama at precision one. The fixed annihilator relations on both sides hold at every precision.
+
+Take $R$ to be the image of $T$ on $M\oplus N$. It contains the scalars and is finite over $S$. Set $H=R/\Ann_R M$. Since $M$ is nonzero free over $S$, the map $S\to H$ is finite injective. Thus $\dim H=1+m$. The quotient $U\to H$ gives
+\[
+ \dim H/\fm_B H\le m-b=\dim H-\dim B.
+\]
+Lemma~\ref{joint} and Corollary~\ref{combined} now apply with $I=\pi R$. The prime over $\mathfrak a$ avoids $\pi$. Nakayama gives the desired point on the fixed augmented target after inverting $\pi$.
+\end{proof}
+
+\paragraph{Checking the numerical hypothesis.}
+Suppose $m=t+nr$ and the source action factors through a quotient of
+\[
+ (B\widehat\otimes_{\OO} C)[[z_1,\ldots,z_{nr-D}]],
+ \qquad \dim C/\pi C\le t-b+D,\qquad nr\ge D.
+\]
+Here $n$ is the rank, $r$ the number of Taylor--Wiles places, $t$ the number of frame variables and $D$ the total flag dimension in the proposed presentation. More precisely, take $U$ to be that quotient of the displayed algebra as well as a quotient of $T$, compatibly over $B$. Killing $\fm_B$ leaves dimension at most $t-b+D+nr-D=m-b$. This calculation allows $C$ to have several components, as can happen when the compact character above $p$ permits several inertial types. It does not require a choice among them.
+
+\section{What is required for a tame change}
+
+Take auxiliary places away from $p$ where the residual local representation is trivial. Suppose the residue cardinality $q_v$ is $1$ modulo a power of $p$ at least $n$. Choose $n$ distinct characters of $p$-power order of the residue units, enlarging coefficients if necessary. Let $A_v$ denote the unrestricted framed local ring. Use the quotients $B_v$ and $A_v/J_v$ defined by the respective inertial characteristic polynomials for the distinct characters and the all-trivial tuple, as in \cite[Proposition 3.16]{Thorne}. Their reductions agree because the defining characteristic polynomial equations agree modulo the uniformizer. This assertion concerns those equations before any additional quotient or saturation.
+
+In this setting Thorne gives irreducibility on the distinct side at a single place and uniqueness of the minimal prime under a prime minimal over the uniformizer on the trivial side. For a prescribed $P_v$ one needs a prime minimal over the uniformizer containing $P_v$. In the equidimensional complete local rings here, choose a prime minimal over $P_v+(\pi)$. The generic points have characteristic zero, so its height on this component is one by the principal ideal theorem. By catenarity and equidimensionality it has height one in the full ring. No height zero prime contains $\pi$, proving minimality over $(\pi)$. Via the common reduction this gives $b_v$ for Lemma~\ref{joint}.
+
+For the joint ring one gets $\dim B=1+\sum_v n^2$ and irreducibility as follows. Each $(B_v)_{\rm red}$ is a domain flat over $\OO$, since its generic point has characteristic zero. It is geometrically irreducible in the complete local sense of \cite[Lemma 3.3]{BLGHT}. Indeed the characteristic polynomial presentation commutes with finite extensions of coefficient integers by completed base change, and the distinct character assertion of \cite[Proposition 3.16]{Thorne} applies again. Quotienting by the extended nilradical does not change the spectrum. In fact the reduced ring remains reduced after such an extension, by flatness and separability on the generic fibre. Apply \cite[Lemma 3.3(2),(3)]{BLGHT} to the reduced factors. The quotient from the original product to their product has nilpotent kernel, the sum of the extended nilradicals. This gives the asserted dimension and irreducibility without assuming that the original factors are flat.
+
+The remaining arithmetic work for Theorem~\ref{finite} is to construct the finite free modules with a common scalar lift, the compatible reduction maps and the fixed local quotient of the stated size. One must also identify the augmented target with the intended automorphic space and check local-global compatibility. In particular it would be insufficient to know only an equality of residual systems of Hecke eigenvalues.
+Theorem~\ref{local} can serve to enforce a smooth supercuspidal factor above $p$. Obtaining potential crystallinity from this requires compatibility with the local Galois parameter. The argument does not prescribe the components above $p$. In particular these calculations do not yet remove the external reciprocity input from the earlier draft on invariant norms.
+
+\paragraph{Failure of separate projections.}
+Let $D=k[[u,v]]/(uv)$ and let $B_0$ be the completed tensor product of two copies over $k$. The multiplication quotient $B_0\to D$ gives a diagonal support surjecting to each factor. No prime of this quotient contracts to $(u)$ in the first copy and $(v)$ in the second, since the two maps to $D$ agree. Here the diagonal has dimension one and $B_0$ has dimension two. This is precisely the loss that a joint dimension bound must exclude.
+
+\paragraph{Failure at a nonunique branch.}
+Take $S=\OO[[t]]$, $R=S[X]/(X(X-\pi))$, $M=R/(X)$ and $N=R/(X-\pi)$. Both modules are free of rank one over $S$ and their reductions are isomorphic over $R$. The prime $(\pi,X)$ contains both minimal primes. No point of $\Supp N$ in characteristic zero lies on $X=0$. This also explains why a congruence alone cannot preserve an arbitrary chosen component at $p$.
+
+\paragraph{Verification boundary.}
+The accompanying Lean files prove the radical calculation in both directions, existence of the operator over a finite extension, a vanishing lemma for functions with specified intersection witnesses, a fixed-vector argument, and the support transfer through augmentation. In particular the statement \texttt{switch\_at\_augmentation} takes the joint prime as an input. The local representation theory, the construction of that prime by dimension, the finite-level passage and the application to deformation rings are written arguments.
+
+\begin{thebibliography}{9}
+\bibitem{AOPS} A.-M. Aubert, U. Onn, A. Prasad and A. Stasinski,
+\href{https://arxiv.org/abs/0706.0058v3}{On cuspidal representations of general linear groups over discrete valuation rings}.
+\bibitem{BLGHT} T. Barnet-Lamb, D. Geraghty, M. Harris and R. Taylor,
+\href{https://virtualmath1.stanford.edu/~rltaylor/cy2fin.pdf}{A family of Calabi--Yau varieties and potential automorphy II}, Lemma 3.3.
+\bibitem{Thorne} J. Thorne,
+\href{https://arxiv.org/abs/1107.5989v1}{On the automorphy of $\ell$-adic Galois representations with small residual image}, Proposition 3.16.
+\end{thebibliography}
+\end{document}
