@@ -1,7 +1,7 @@
 Lean (version 4.35.0, arm64-apple-darwin24.6.0, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)
 56a005855ea17e0b0958f73ec801ae140b0a1679
-Compiled 754 source modules, selected 3329 theorems
-Replaying 91678 declarations from an empty kernel at trust level 0
+Compiled 763 source modules, selected 3356 theorems
+Replaying 91750 declarations from an empty kernel at trust level 0
 Axioms [Classical.choice, Quot.sound, propext]
 PASS QV.Adelic.bounded_index_cover
 PASS QV.Adelic.central_cancel
@@ -1901,6 +1901,33 @@ PASS QV.Packets.triangular_even
 PASS QV.Packets.triangular_odd
 PASS QV.Packets.twice_triangular
 PASS QV.Packets.unique_fixed_preimage
+PASS QV.Paired.closed_cell
+PASS QV.Paired.column_expansion
+PASS QV.Paired.diagonal_obstruction
+PASS QV.Paired.exact_image
+PASS QV.Paired.full_lift
+PASS QV.Paired.group_reduction
+PASS QV.Paired.group_strict
+PASS QV.Paired.group_traces
+PASS QV.Paired.higher_le
+PASS QV.Paired.higher_map
+PASS QV.Paired.intertwine
+PASS QV.Paired.kills_difference
+PASS QV.Paired.lift_generators
+PASS QV.Paired.open_cell
+PASS QV.Paired.padded_surjection
+PASS QV.Paired.relations
+PASS QV.Paired.residual_zero
+PASS QV.Paired.select_value
+PASS QV.Paired.simple_injective
+PASS QV.Paired.simple_kernel
+PASS QV.Paired.simple_row
+PASS QV.Paired.simple_square
+PASS QV.Paired.simple_sub
+PASS QV.Paired.span_detects
+PASS QV.Paired.split_quotient
+PASS QV.Paired.strict_equivalence
+PASS QV.Paired.traces_determine
 PASS QV.Passage.add_eval
 PASS QV.Passage.diagonal_injective
 PASS QV.Passage.diagonal_perturbation

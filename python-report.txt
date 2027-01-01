@@ -460,6 +460,19 @@ determinant fibers and stabilizer norm identities 246
 cyclic product tests with arbitrary kernels 18898
 conductor products 11025 failures after dropping parity 1500
 projective torus tests with fixed determinant 68832
+## check_paired.py
+PASS GL2/U 2 3 cosets, square and ranks {2: 2, 3: 3, 5: 3, 7: 3}
+PASS GL2/U 3 16 cosets, square and ranks {2: 16, 3: 10, 5: 16, 7: 16}
+PASS GL2/U 5 96 cosets, square and ranks {2: 96, 3: 96, 5: 56, 7: 96}
+PASS GL2/U 7 288 cosets, square and ranks {2: 288, 3: 288, 5: 288, 7: 162}
+PASS n,p 2 2 group order 6 trace-fixed tangent = inner, dim 3
+PASS n,p 2 3 group order 48 trace-fixed tangent = inner, dim 3
+PASS n,p 3 2 group order 168 trace-fixed tangent = inner, dim 8
+PASS n,p 2 5 group order 240 trace-fixed tangent = inner, dim 3
+PASS fixed augmentation 2 21 pairs, 6 lifts per pair
+PASS fixed augmentation 3 208 pairs, 24 lifts per pair
+PASS fixed augmentation 5 2976 pairs, 120 lifts per pair
+PASS trace counterexample with reducible reduction at 2, 3 and 5
 ## check_passage.py
 Toric fans 1830 corner blowups 7002 max for one fan 716
 C3 p 2 indices (3, 6) ranks moved for g=2 5 top variables retained 6

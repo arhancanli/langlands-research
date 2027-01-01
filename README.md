@@ -6,9 +6,11 @@ Research drafts, Lean 4 proofs and reproducible calculations on local converse t
 
 ## Main results under review
 
+[Changing weights and lifting on prescribed components](claims/20270101-paired.md) proposes a simultaneous change of regular weights and tame components, and a separate finiteness and automorphy theorem on the components through an automorphic witness. The proofs start from a known automorphic lift and include explicit field and image conditions at every prime. The change of weight leaves the components above the coefficient prime unspecified.
+
 **Correction at 2.** The [second revision of the invariant norm paper](claims/20270101-fold.md) corrects an undercount of the scalar classes at the original field. Section 10 proposes an extra determinant equation at a separate place over 2. The [new Lean proofs](dyadic.roots) cover the character count in the finite model and the elimination of the variable over a complete local ring. The global argument still needs review.
 
-[Trace characters and simultaneous specialization](claims/20270101-slot.md) gives a two-way test for occurrence in parabolic induction and a criterion for prescribing several tame components through augmentation. It identifies the joint dimension bound needed for the comparison. Constructing the automorphic modules for the all-prime argument remains open.
+[Trace characters and simultaneous specialization](claims/20270101-slot.md) gives a two-way test for occurrence in parabolic induction and a criterion for prescribing several tame components through augmentation. It identifies the joint dimension bound needed for the comparison. The [follow-up](claims/20270101-paired.md) proposes the arithmetic construction with an automorphic witness.
 
 [Prescribed semistable components and invariant norms at every prime](claims/20270101-fold.md) proposes a globalization of individual components and an admissible unitary embedding in the generic Breuil–Schneider problem. It gives a shorter argument for odd primes prime to the rank. The all-prime proof uses Gu’s preprint and the reciprocity statement attributed there to an external Lean library. Reducible standard modules remain separate.
 
@@ -128,6 +130,7 @@ For split odd orthogonal and symplectic groups, the [all-ranks draft](claims/dis
 
 | Question | Manuscript | Evidence and open steps |
 |---|---|---|
+| Which lifts on the components through an automorphic witness are automorphic? | [Changing weights and lifting on prescribed components](claims/paired.pdf) | [Review guide](claims/20270101-paired.md) |
 | When can one change weights and retain several tame components? | [Trace characters and simultaneous specialization](claims/slot.pdf) | [Review guide](claims/20270101-slot.md) |
 | Can prescribed semistable components give the generic Breuil–Schneider norm in every rank? | [Prescribed components and generic invariant norms](claims/fold.pdf) | [Review guide](claims/20270101-fold.md) |
 | Which integral Hecke actions detect the Hodge polygon? | [A finite Hecke criterion and integral interpolation](claims/polygon.pdf) | [Review guide](claims/20270101-polygon.md) |
@@ -224,7 +227,7 @@ lake exe cache get
 python3 -I verify.py -j 2
 ```
 
-The [combined Lean report](lean-report.txt) records 3,329 selected theorems and 91,678 distinct declarations in their dependency closure, replayed together.
+The [combined Lean report](lean-report.txt) records 3,356 selected theorems and 91,750 distinct declarations in their dependency closure, replayed together.
 
 
 The [combined Python output](python-report.txt) records the numerical and exact examples. Run `python3 -I verify_snapshot.py` from the project root to check file hashes, relative links, manuscript entries and coverage of the selected statements and control scripts in the reports. This quick check reads the saved results. Use the commands above and below to rerun the proofs and calculations.

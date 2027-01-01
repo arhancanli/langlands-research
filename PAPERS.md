@@ -15,7 +15,9 @@ The prescription paper treats arbitrary fixed number fields and function fields.
 
 ## Number fields
 
-[Trace characters and simultaneous specialization](claims/slot.pdf) tests all maximal parabolics and gives a finite-level criterion for one point on several prescribed local components. The [guide](claims/20270101-slot.md) identifies the arithmetic inputs still needed.
+[Changing weights and lifting on prescribed components](claims/paired.pdf) constructs two spaces of automorphic forms with a common reduction. It proposes a change of weight with simultaneous choices at tame places and a lifting theorem on the components through a witness. The [guide](claims/20270101-paired.md) explains the difference between the two conclusions.
+
+[Trace characters and simultaneous specialization](claims/slot.pdf) tests all maximal parabolics and gives a finite-level criterion for one point on several prescribed local components. The [guide](claims/20270101-slot.md) identifies the arithmetic inputs addressed in the follow-up.
 
 [Prescribed semistable components and invariant norms at every prime](claims/fold.pdf), revision 2, corrects the count of scalar classes at 2 and proposes a proof of the generic Breuil–Schneider equivalence. The construction combines a change of crystalline weights on the special fibre with a single auxiliary tensor factor. The [guide](claims/20270101-fold.md) separates the proof for odd primes prime to the rank from the all-prime argument using recent reciprocity claims.
 
@@ -75,6 +77,7 @@ The prescription paper treats arbitrary fixed number fields and function fields.
 
 | Manuscript | Pages | Source | Review | Lean |
 |---|---:|---|---|---|
+| [Changing weights and lifting on prescribed components](claims/paired.pdf) | 14 | [TeX](claims/paired.tex) | [Guide](claims/20270101-paired.md) | [Theorems](paired.roots) |
 | [Trace characters and simultaneous specialization](claims/slot.pdf) | 7 | [TeX](claims/slot.tex) | [Guide](claims/20270101-slot.md) | [Theorems](slot.roots) |
 | [Prescribed semistable components and invariant norms at every prime](claims/fold.pdf) | 23 | [TeX](claims/fold.tex) | [Guide](claims/20270101-fold.md) | [Theorems](fold.roots) · [Correction](dyadic.roots) |
 | [Integral Hecke operators on the Hodge polygon domain](claims/polygon.pdf) | 11 | [TeX](claims/polygon.tex) | [Guide](claims/20270101-polygon.md) | [Theorems](polygon.roots) |
