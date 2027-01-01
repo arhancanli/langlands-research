@@ -1,0 +1,5 @@
+PASS real and deep split conditions leave four F2 characters, two in comparison, m=3..12
+PASS 18495 cyclic reciprocity models and 32 primitive eighth roots
+PASS 30676 unique determinant solutions, dual numbers False k=1.. 8
+PASS 25248 unique determinant solutions, dual numbers True k=1.. 4
+PASS the squared parameter can give an empty fibre or more than one point

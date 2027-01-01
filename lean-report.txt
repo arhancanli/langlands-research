@@ -1,7 +1,7 @@
 Lean (version 4.35.0, arm64-apple-darwin24.6.0, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)
 56a005855ea17e0b0958f73ec801ae140b0a1679
-Compiled 749 source modules, selected 3313 theorems
-Replaying 91255 declarations from an empty kernel at trust level 0
+Compiled 754 source modules, selected 3329 theorems
+Replaying 91678 declarations from an empty kernel at trust level 0
 Axioms [Classical.choice, Quot.sound, propext]
 PASS QV.Adelic.bounded_index_cover
 PASS QV.Adelic.central_cancel
@@ -813,6 +813,22 @@ PASS QV.DivisorRoot.scalar
 PASS QV.Dual.all_fixed
 PASS QV.Dual.parameters
 PASS QV.Dual.separates
+PASS QV.Dyadic.character_real
+PASS QV.Dyadic.comparison_dimension
+PASS QV.Dyadic.constants_bijective
+PASS QV.Dyadic.corrected_order
+PASS QV.Dyadic.correction_linear
+PASS QV.Dyadic.eighth_root
+PASS QV.Dyadic.eliminate_determinant
+PASS QV.Dyadic.extend_point
+PASS QV.Dyadic.extra_direction
+PASS QV.Dyadic.extract_square
+PASS QV.Dyadic.norm_two
+PASS QV.Dyadic.real_dimension
+PASS QV.Dyadic.real_formula
+PASS QV.Dyadic.relation_at_point
+PASS QV.Dyadic.split_ratio
+PASS QV.Dyadic.transport_square
 PASS QV.Edge.beta_large
 PASS QV.Edge.boundary
 PASS QV.Edge.central_room

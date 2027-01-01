@@ -1,0 +1,16 @@
+QV.Dyadic.character_real
+QV.Dyadic.real_formula
+QV.Dyadic.real_dimension
+QV.Dyadic.comparison_dimension
+QV.Dyadic.extra_direction
+QV.Dyadic.norm_two
+QV.Dyadic.eighth_root
+QV.Dyadic.split_ratio
+QV.Dyadic.extract_square
+QV.Dyadic.transport_square
+QV.Dyadic.correction_linear
+QV.Dyadic.corrected_order
+QV.Dyadic.constants_bijective
+QV.Dyadic.eliminate_determinant
+QV.Dyadic.extend_point
+QV.Dyadic.relation_at_point

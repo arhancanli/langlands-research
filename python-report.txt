@@ -184,6 +184,12 @@ PASS 60 order-four generators with either line giving the square root
 PASS 180 choices at orders six and ten fail the equality as required
 PASS {'minimal ordinary four': 4, 'minimal plane': 18, 'minimal spin four': 4, 'ordinary': 6316, 'spin': 1741} 38544 dimension-sensitive inequalities
 PASS 120 pole sizes and 14640 equality vectors for the plane order
+## check_dyadic.py
+PASS real and deep split conditions leave four F2 characters, two in comparison, m=3..12
+PASS 18495 cyclic reciprocity models and 32 primitive eighth roots
+PASS 30676 unique determinant solutions, dual numbers False k=1.. 8
+PASS 25248 unique determinant solutions, dual numbers True k=1.. 4
+PASS the squared parameter can give an empty fibre or more than one point
 ## check_edge.py
 36 quotient counts and 36 failed small-circle controls
 m 2 eta -1 contour 2.84104e-46 wrong signs 0.0737345 heights (6, 40) errors ['0.295857', '1.88406e-33']
