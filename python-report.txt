@@ -103,6 +103,14 @@ Repeated-type control: nonnegative on every cyclic restriction, trivial multipli
 Segments: 15504 multisets, 2848 unique unlinked supports, 12656 linked with a strict rank loss
 Twisted poles: 9 exact pairings including the two-dimensional twist
 Split switching prime: 616 determinant exponent identities
+## check_coprime.py
+2 x 2: 8100 pairs, 4850 interior contacts, 4860 width tests, 522 exact boundaries, 242 failures with separate diagrams
+3 x 2: 36900 pairs, 30384 interior contacts, 22140 width tests, 3508 exact boundaries, 1136 failures with separate diagrams
+2 x 4: 132390 pairs, 143161 interior contacts, 38880 width tests, 2592 exact boundaries, 7384 failures with separate diagrams
+3 x 3: 168100 pairs, 167006 interior contacts, 74620 width tests, 8404 exact boundaries, 12430 failures with separate diagrams
+3171310 ordinate comparisons including endpoints
+SL(2,4) and weighted shifts: 168 simple product spectra, projector span dimensions 4, 49, 196
+Swap coset: multiplicities 9, 9, 18. Block determinant onto for rank 9.
 ## check_cubic.py
 exact local p=5, r=2, f=1, |R|=25, sign=+1, z=20, pairs=8000
 exact local p=7, r=2, f=1, |R|=49, sign=+1, z=42, pairs=74088

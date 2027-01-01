@@ -1,8 +1,10 @@
-# Langlands status, 01 January 2027, 23:07 Dubai
+# Langlands status, 01 January 2027, 23:49 Dubai
 
 These notes distinguish research proposals from formally replayed results. See [the research scope](PROGRAM.md) and the [arithmetic literature updates](GLOBAL.md).
 
 ## New candidates for review
+
+[Tensor contacts and automorphy lifting at every prime](claims/20270101-coprime.md) gives an exact rule for tensor contact ranks and proposes automorphy lifting for regular potentially crystalline polarized representations over CM and totally real fields. The argument requires an automorphic witness for the residual pair and explicit image conditions. A separate result proposes existence of lifts on prescribed potentially semistable components with at most one further place.
 
 [Changing weights and lifting on prescribed components](claims/20270101-paired.md) proposes a simultaneous change of regular weights and tame components, and a separate finiteness and automorphy theorem on the components through an automorphic witness. The proofs start from a known automorphic lift and include explicit field and image conditions at every prime. The change of weight leaves the components above the coefficient prime unspecified.
 
